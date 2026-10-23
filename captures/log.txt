@@ -1,4 +1,18 @@
-bureau-sombre pellicule=1 images=15
-bureau-clair theme=light
-bureau-clair pellicule=1 images=15
-mobile-sombre pellicule=1 images=15
+bureau EXCEPTION: locator.screenshot: Timeout 29958.743000000002ms exceeded.
+Call log:
+  - taking element screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+  - attempting scroll into view action
+    - waiting for element to be stable
+
+    at /home/runner/work/kamicastle-site/kamicastle-site/captures_tools/prendre.mjs:19:101
+mobile EXCEPTION: locator.screenshot: Timeout 29987.338000000003ms exceeded.
+Call log:
+  - taking element screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+  - attempting scroll into view action
+    - waiting for element to be stable
+
+    at /home/runner/work/kamicastle-site/kamicastle-site/captures_tools/prendre.mjs:19:101
