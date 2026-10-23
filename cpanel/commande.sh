@@ -1,8 +1,8 @@
 cd cpanel/sortie
-J="$CP_HOST/json-api/cpanel?cpanel_jsonapi_apiversion=2&cpanel_jsonapi_module=Cron"
-H=(-sS -H "Authorization: cpanel $CP_USER:$CPANEL_TOKEN")
-# ajoute la relecture quotidienne de la veille (6h17 heure serveur) si absente
-if ! curl "${H[@]}" "$J&cpanel_jsonapi_func=listcron" | grep -q "veille.php"; then
-  curl "${H[@]}" --get "$J&cpanel_jsonapi_func=add_line" --data-urlencode "command=/usr/local/bin/php /home/jaunbxbm/public_html/veille/veille.php >/dev/null 2>&1" -d minute=17 -d hour=6 -d day='*' -d month='*' -d weekday='*' > cron_ajout.json
-fi
-curl "${H[@]}" "$J&cpanel_jsonapi_func=listcron" > cron.json
+P="K$(openssl rand -hex 16)!a"; echo "::add-mask::$P"
+curl -sS -H "Authorization: cpanel $CP_USER:$CPANEL_TOKEN" --get "$CP_HOST/execute/Ftp/passwd" --data-urlencode "user=Claude" --data-urlencode "domain=kamicastle.art" --data-urlencode "pass=$P" >/dev/null
+for f in KAMICASTLE_SITE_A_PUBLIER.zip JAUNE_SITE_A_PUBLIER.zip JAUNE_AVANT_KAMICASTLE_20261018.zip; do
+  curl -sS --ftp-pasv -u "Claude@kamicastle.art:$P" "ftp://server702.web-hosting.com/$f" -o "/tmp/$f" && unzip -l "/tmp/$f" > "liste_$f.txt"
+done
+# recherche de code source n'importe ou sur le compte
+curl -sS -u "Claude@kamicastle.art:$P" "ftp://server702.web-hosting.com/tmp/" --list-only > liste_tmp.txt || true
