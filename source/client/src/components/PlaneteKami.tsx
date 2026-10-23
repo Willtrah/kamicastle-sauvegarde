@@ -57,11 +57,13 @@ function rect(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: n
 function rond(g: CanvasRenderingContext2D, x: number, y: number, r: number, couleur: string) {
   g.fillStyle = couleur; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
 }
-function coeur(g: CanvasRenderingContext2D, x: number, y: number, s: number) {
+/** Étoile à cinq branches (le ballon des offres nouvelles). */
+function etoile(g: CanvasRenderingContext2D, x: number, y: number, r: number) {
   g.beginPath();
-  g.moveTo(x, y + s * 0.35);
-  g.bezierCurveTo(x - s * 0.55, y - s * 0.05, x - s * 0.32, y - s * 0.6, x, y - s * 0.28);
-  g.bezierCurveTo(x + s * 0.32, y - s * 0.6, x + s * 0.55, y - s * 0.05, x, y + s * 0.35);
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.5 : r;
+    if (i) g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); else g.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+  }
   g.closePath();
 }
 function etincelle(g: CanvasRenderingContext2D, x: number, y: number, r: number) {
@@ -159,15 +161,15 @@ function dessinerIle(g: CanvasRenderingContext2D, x: number, y: number, s: numbe
   const vent = Math.sin(t * 3 + I.graine * 9) * 0.012;
   g.beginPath(); g.moveTo(0, sommet - 0.13); g.lineTo(0.12, sommet - 0.105 + vent); g.lineTo(0, sommet - 0.075); g.closePath();
   g.fillStyle = I.neuve ? '#ff5fa2' : '#ffd36e'; g.fill();
-  // Offre nouvelle : un ballon en cœur.
+  // Offre nouvelle : un ballon en étoile rose.
   if (I.neuve) {
     const bx = 0.27, by = sommet + 0.02 + Math.sin(t * 1.6 + I.graine * 7) * 0.025;
     g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 0.008;
-    g.beginPath(); g.moveTo(bx, by + 0.06); g.quadraticCurveTo(bx - 0.06, by + 0.16, 0.12, -0.36); g.stroke();
+    g.beginPath(); g.moveTo(bx, by + 0.07); g.quadraticCurveTo(bx - 0.06, by + 0.16, 0.12, -0.36); g.stroke();
     const hg = g.createLinearGradient(bx, by - 0.08, bx, by + 0.07);
     hg.addColorStop(0, '#ffa6d2'); hg.addColorStop(1, '#ff4f97');
-    coeur(g, bx, by, 0.16); g.fillStyle = hg; g.fill();
-    rond(g, bx - 0.035, by - 0.035, 0.016, 'rgba(255,255,255,0.85)');
+    etoile(g, bx, by, 0.085); g.fillStyle = hg; g.fill(); g.strokeStyle = '#ff6aab'; g.lineWidth = 0.03; g.stroke();
+    rond(g, bx - 0.022, by - 0.02, 0.014, 'rgba(255,255,255,0.9)');
   }
   g.restore();
 }
@@ -326,7 +328,6 @@ function dessinerVisage(g: CanvasRenderingContext2D, cx: number, cy: number, R: 
 
 interface Scintille { x: number; y: number; r: number; p: number; v: number }
 interface Goutte { x: number; y: number; v: number; l: number; c: string }
-interface Bulle { x: number; y: number; v: number; s: number; p: number; c: string }
 interface Filante { t0: number; x: number; y: number; dx: number; dy: number; d: number }
 interface Cible { k: number; x: number; y: number; x0: number; x1: number; y0: number; y1: number; prof: number }
 
@@ -374,7 +375,7 @@ function Planete({ offres, depuisVisite }: Props) {
 
     let W = 0, H = 0, dpr = 1, R = 80, cx = 0, cy = 0, cyA = 0, ax = 0, ay = 0, tIle = 60;
     let fond: HTMLCanvasElement | null = null, corps: HTMLCanvasElement | null = null;
-    let scint: Scintille[] = [], pluie: Goutte[] = [], bulles: Bulle[] = [];
+    let scint: Scintille[] = [], pluie: Goutte[] = [];
     const MARGE = 16;
     const noms = new Map<string, string>();
 
@@ -420,11 +421,9 @@ function Planete({ offres, depuisVisite }: Props) {
       noms.clear();
       scint = Array.from({ length: Math.round((W * H) / 9000) + 8 }, () => ({ x: Math.random() * W, y: Math.random() * H * 0.85, r: 1.6 + Math.random() * 3.2, p: Math.random() * TAU, v: 0.6 + Math.random() * 1.6 }));
       pluie = Array.from({ length: Math.round(W / 11) }, () => nouvelleGoutte(true));
-      bulles = Array.from({ length: 6 }, () => nouvelleBulle(true));
     };
     const COULEURS_PLUIE = ['200,220,255', '255,190,230', '210,190,255', '190,255,240'];
     const nouvelleGoutte = (partout: boolean): Goutte => ({ x: Math.random() * (W + 80) - 40, y: partout ? Math.random() * H : -60 - Math.random() * 80, v: 50 + Math.random() * 70, l: 18 + Math.random() * 46, c: COULEURS_PLUIE[Math.floor(Math.random() * COULEURS_PLUIE.length)]! });
-    const nouvelleBulle = (partout: boolean): Bulle => ({ x: Math.random() * W, y: partout ? H * (0.3 + Math.random() * 0.7) : H + 20, v: 8 + Math.random() * 14, s: 5 + Math.random() * 6, p: Math.random() * TAU, c: Math.random() < 0.6 ? '#ff9ccc' : '#c8b6ff' });
     mesurer();
     const ro = new ResizeObserver(mesurer);
     ro.observe(el);
@@ -529,6 +528,8 @@ function Planete({ offres, depuisVisite }: Props) {
       if (!visible || document.hidden || !fond || !corps) return;
       const t = horloge();
       const dt = Math.min(0.05, Math.max(0, t - tAvant)); tAvant = t;
+      // Ce qui est dessiné (fanions, ballons, nuages, scintillements) avance par paliers, à 12 images/s, comme en animation.
+      const td = reduit ? 0 : Math.floor(t * 12) / 12;
       if (plongee) {
         const k = Math.min(1, (t - plongee.t0) / 0.45), e = k * k * (3 - 2 * k);
         cv.style.transform = `scale(${1 + 1.1 * e})`;
@@ -559,20 +560,20 @@ function Planete({ offres, depuisVisite }: Props) {
       }
 
       // Visage : clignements, joie qui retombe, petit rebond.
-      if (t > prochainCligne) { cligne = 1; prochainCligne = t + 2.2 + Math.random() * 3.8; }
+      if (!reduit && t > prochainCligne) { cligne = 1; prochainCligne = t + 2.2 + Math.random() * 3.8; }
       cligne = Math.max(0, cligne - dt * 7);
       joie = Math.max(0, joie - dt * 0.9);
       rebond = Math.max(0, rebond - dt * 2.2);
 
       // Parallaxe : le pointeur (ordinateur) ou une lente dérive.
-      const px = pointeur ? (pointeur.x / W - 0.5) : Math.sin(t * 0.13) * 0.35, py = pointeur ? (pointeur.y / H - 0.5) : Math.cos(t * 0.11) * 0.25;
+      const px = reduit ? 0 : pointeur ? (pointeur.x / W - 0.5) : Math.sin(t * 0.13) * 0.35, py = reduit ? 0 : pointeur ? (pointeur.y / H - 0.5) : Math.cos(t * 0.11) * 0.25;
 
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.drawImage(fond, -MARGE - px * 10, -MARGE - py * 8, W + MARGE * 2, H + MARGE * 2);
 
       // Étincelles qui scintillent.
       for (const s of scint) {
-        const a = reduit ? 0.6 : 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * s.v + s.p), 3);
+        const a = reduit ? 0.6 : 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(td * s.v + s.p), 3);
         g.fillStyle = `rgba(255,248,255,${a})`;
         etincelle(g, s.x - px * 16, s.y - py * 12, s.r * (0.6 + 0.4 * a)); g.fill();
       }
@@ -604,14 +605,6 @@ function Planete({ offres, depuisVisite }: Props) {
             g.fillStyle = `rgba(255,255,255,${1 - k})`; etincelle(g, hx, hy, 6); g.fill();
           }
         }
-        // Petits cœurs qui montent.
-        for (const b of bulles) {
-          b.y -= b.v * dt;
-          if (b.y < -20) Object.assign(b, nouvelleBulle(false));
-          g.globalAlpha = 0.55 * Math.min(1, (H - b.y) / 80);
-          coeur(g, b.x + Math.sin(t * 1.2 + b.p) * 8 - px * 14, b.y, b.s); g.fillStyle = b.c; g.fill();
-          g.globalAlpha = 1;
-        }
       }
 
       // Les îles du manège : places k autour de pos ; profondeur par l'angle.
@@ -623,7 +616,7 @@ function Planete({ offres, depuisVisite }: Props) {
           const prof = (1 + Math.cos(phi)) / 2;
           const I = ilesRef.current[mod(k, N)];
           if (!I) continue;
-          const flotte = reduit ? 0 : Math.sin(t * 1.1 + I.graine * TAU) * 0.025 * tIle;
+          const flotte = Math.sin(td * 1.1 + I.graine * TAU) * 0.025 * tIle;
           visibles.push({ k, phi, x: cx + ax * Math.sin(phi), y: cyA + ay * Math.cos(phi) + flotte, s: tIle * (0.55 + 0.45 * prof), prof });
         }
       }
@@ -632,10 +625,10 @@ function Planete({ offres, depuisVisite }: Props) {
 
       const anneau = (devant: boolean) => {
         for (let i = 0; i < 72; i++) {
-          const a = (i / 72) * TAU + (reduit ? 0 : t * 0.05);
+          const a = (i / 72) * TAU + td * 0.05;
           const c = Math.cos(a);
           if (devant !== c >= 0) continue;
-          const tw = 0.5 + 0.5 * Math.sin(t * 2 + i * 1.7);
+          const tw = 0.5 + 0.5 * Math.sin(td * 2 + i * 1.7);
           g.fillStyle = `rgba(255,240,255,${(devant ? 0.32 : 0.16) + tw * 0.25})`;
           g.beginPath(); g.arc(cx + ax * Math.sin(a), cyA + ay * c, devant ? 1.5 : 1.1, 0, TAU); g.fill();
         }
@@ -644,7 +637,7 @@ function Planete({ offres, depuisVisite }: Props) {
         const I = ilesRef.current[mod(v.k, N)];
         if (!I) return;
         const avant = Math.pow(Math.max(0, Math.cos(v.phi)), 10);
-        dessinerIle(g, v.x, v.y, v.s, I, t, avant, v.k === survol ? 1 : 0, 0.55 + 0.45 * v.prof);
+        dessinerIle(g, v.x, v.y, v.s, I, td, avant, v.k === survol ? 1 : 0, 0.55 + 0.45 * v.prof);
         if (v.prof > 0.7) dessinerNom(g, v.x, v.y, v.s, I, Math.min(1, (v.prof - 0.7) / 0.2), Math.min(v.s * 1.5, 2 * Math.min(v.x, W - v.x)), noms);
       };
 
@@ -652,7 +645,7 @@ function Planete({ offres, depuisVisite }: Props) {
       for (const v of visibles) if (Math.cos(v.phi) < 0) ile(v);
 
       // La planète (léger rebond quand on la touche) et son visage.
-      const echelle = 1 + Math.sin(rebond * Math.PI * 3) * 0.04 * rebond + (reduit ? 0 : Math.sin(t * 1.3) * 0.006);
+      const echelle = 1 + Math.sin(rebond * Math.PI * 3) * 0.04 * rebond + Math.sin(td * 1.3) * 0.006;
       g.save();
       g.translate(cx - px * 4, cy - py * 3); g.scale(echelle, echelle);
       const tc = corps.width / dpr;
@@ -660,7 +653,7 @@ function Planete({ offres, depuisVisite }: Props) {
       // Voiles de nuages qui passent lentement sur la planète (derrière le visage).
       g.save(); g.beginPath(); g.arc(0, 0, R * 0.985, 0, TAU); g.clip();
       for (const [y0, l, h, v, a, d] of VOILES) {
-        const x = (((reduit ? 0 : t) * v + d) % 2.8) * R - 1.4 * R;
+        const x = ((td * v + d) % 2.8) * R - 1.4 * R;
         g.globalAlpha = a; g.fillStyle = '#ffffff';
         g.beginPath(); g.ellipse(x, y0 * R, l * R, h * R, 0, 0, TAU); g.ellipse(x + l * R * 0.45, (y0 - h * 0.6) * R, l * R * 0.55, h * R * 0.95, 0, 0, TAU); g.fill();
       }
@@ -717,19 +710,19 @@ function Planete({ offres, depuisVisite }: Props) {
       <div className="kami-grain" ref={grain} aria-hidden="true" />
       <div className="kami-legende">
         <strong>Planète Kami <i aria-hidden="true">カミの星</i></strong>
-        <span>{iles.length} offres à découvrir{nbNeuves > 0 ? <> · <b>{nbNeuves} nouvelle{nbNeuves > 1 ? 's' : ''} ♥</b></> : null}</span>
+        <span>{iles.length} offres à découvrir{nbNeuves > 0 ? <>, dont <b>{nbNeuves} nouvelle{nbNeuves > 1 ? 's' : ''} en rose</b></> : null}</span>
       </div>
       {iles.length > 1 && <p className={`kami-astuce${astuce ? '' : ' est-cachee'}`} aria-hidden="true">{tactileRendu ? '← Glisse pour visiter les studios →' : 'Glisse ou clique une île pour visiter les studios ✨'}</p>}
       <div className="kami-bas" ref={bas}>
         {I ? (
           <a className={`kami-carte${I.neuve ? ' est-neuve' : ''}`} href={`#offre/${I.o.id}`} onClick={e => { if (api.current) { e.preventDefault(); api.current.ouvrir(); } }}>
-            <em>{I.neuve ? '♥ Nouvelle offre' : '✦ Offre vérifiée'} <span className="kami-rang">{courant + 1} / {iles.length}</span></em>
+            <em>{I.neuve ? '✦ Nouvelle offre' : 'Offre vérifiée'} <span className="kami-rang">{courant + 1} sur {iles.length}</span></em>
             <b>{I.nom}</b>
             <span className="kami-poste">{propre(I.o.titre)}</span>
-            <small>{[lieu, contrat].filter(Boolean).join(' · ')}<span className="kami-voir">Voir l’offre <span aria-hidden="true">↗</span></span></small>
+            <small><span className="kami-lieu">{lieu || 'Lieu non précisé'}{contrat ? <span className="kami-contrat">{contrat}</span> : null}</span><span className="kami-voir">Voir l’annonce</span></small>
           </a>
         ) : (
-          <p className="kami-carte kami-vide">La planète dort : aucune offre vérifiée pour l’instant. La veille repasse chaque matin.</p>
+          <p className="kami-carte kami-vide">Aucune offre vérifiée pour l’instant. Prochain passage de la veille demain à 6 h 17.</p>
         )}
         {iles.length > 1 && (
           <div className="kami-commandes">
