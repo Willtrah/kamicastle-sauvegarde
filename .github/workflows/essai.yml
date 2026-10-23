@@ -1,10 +1,10 @@
 name: Essai (construire sans publier)
-# Construit le site depuis la branche « essai » pour le vérifier avant la mise en ligne.
+# Construit le site depuis une branche « essai » ou « essai-… » pour le vérifier avant la mise en ligne.
 # Rien n'est envoyé sur le serveur : le résultat est rangé dans verif-essai/ sur la même branche.
 on:
   workflow_dispatch:
   push:
-    branches: ['essai']
+    branches: ['essai', 'essai-*']
     paths: ['source/**', '.github/workflows/essai.yml']
 permissions:
   contents: write
