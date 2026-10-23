@@ -1,0 +1,30 @@
+{
+    "site": {
+        "nom": "Kami",
+        "accroche": "Animatrice 2D cut-out · artiste · cosplayeuse",
+        "bio": "",
+        "dispo": "",
+        "liens": {
+            "instagram": "https://www.instagram.com/kamikami_art_cos/",
+            "linkedin": "",
+            "email": "",
+            "reel": "",
+            "portfolio": ""
+        }
+    },
+    "theme": {
+        "palette": "sakura",
+        "mode": ""
+    },
+    "commissions": {
+        "ouvert": false,
+        "intro": "",
+        "tarifs": [],
+        "conditions": "",
+        "places": ""
+    },
+    "textes": [],
+    "mur": [],
+    "v": 1,
+    "maj": "2026-10-18T17:11:47+00:00"
+}

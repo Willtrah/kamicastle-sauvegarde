@@ -1,0 +1,100 @@
+{
+    "site": {
+        "nom": "Kami",
+        "accroche": "Test ✦ accroche é",
+        "bio": "",
+        "dispo": "",
+        "liens": {
+            "instagram": "https://instagram.com/kamikami_art_cos",
+            "linkedin": "",
+            "email": "",
+            "reel": "",
+            "portfolio": ""
+        }
+    },
+    "theme": {
+        "palette": "elfique",
+        "mode": ""
+    },
+    "commissions": {
+        "ouvert": true,
+        "intro": "",
+        "tarifs": [
+            {
+                "id": "f9067d17",
+                "titre": "Chibi",
+                "prix": "25 €",
+                "note": "1 perso"
+            }
+        ],
+        "conditions": "",
+        "places": ""
+    },
+    "textes": {
+        "hero.titre": "Mon titre à moi"
+    },
+    "mur": [
+        {
+            "id": "6f060ef2c5f5",
+            "type": "image",
+            "fichier": "medias_test/ee0c7f23c8582d6d.webp",
+            "mini": "medias_test/ee0c7f23c8582d6d_m.webp",
+            "w": 1000,
+            "h": 340,
+            "titre": "Chibi du dimanche",
+            "cat": "dessin",
+            "public": true,
+            "date": "2026-10-18T15:34:16+00:00"
+        },
+        {
+            "id": "f6c6c5a1befc",
+            "type": "image",
+            "fichier": "medias_test/fb2677d54fd0bac1.webp",
+            "mini": "medias_test/fb2677d54fd0bac1_m.webp",
+            "w": 420,
+            "h": 640,
+            "titre": "Étude de lumière",
+            "cat": "wip",
+            "public": true,
+            "date": "2026-10-18T15:34:15+00:00"
+        },
+        {
+            "id": "00e3ae94f9ad",
+            "type": "image",
+            "fichier": "medias_test/08532398b08ce642.webp",
+            "mini": "medias_test/08532398b08ce642_m.webp",
+            "w": 520,
+            "h": 520,
+            "titre": "Carte de convention",
+            "cat": "dessin",
+            "public": true,
+            "date": "2026-10-18T15:34:14+00:00"
+        },
+        {
+            "id": "6a9e050e6402",
+            "type": "image",
+            "fichier": "medias_test/7fb0aca506153d0f.webp",
+            "mini": "medias_test/7fb0aca506153d0f_m.webp",
+            "w": 900,
+            "h": 520,
+            "titre": "Elfe des ruines",
+            "cat": "cosplay",
+            "public": true,
+            "date": "2026-10-18T15:34:14+00:00"
+        },
+        {
+            "id": "eecbf6a23431",
+            "type": "image",
+            "fichier": "medias_test/6b3f9f54be95e1e3.webp",
+            "mini": "medias_test/6b3f9f54be95e1e3_m.webp",
+            "w": 560,
+            "h": 720,
+            "titre": "Boucle de marche",
+            "cat": "animation",
+            "public": true,
+            "date": "2026-10-18T15:34:13+00:00"
+        }
+    ],
+    "v": 1,
+    "maj": "2026-10-18T15:34:51+00:00"
+}
