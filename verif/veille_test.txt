@@ -1,10 +1,10 @@
-7 annonce(s), 12 s
+7 annonce(s), 11.3 s
 
-real	0m12.089s
-user	0m0.428s
-sys	0m0.047s
+real	0m11.354s
+user	0m0.518s
+sys	0m0.055s
 
-duree 12 s ; offres 7
+duree 11.3 s ; offres 7
 ok         0  ankama: 10 annonces examinées, 0 retenue pour Joanna.
 ok         1  superprod: 4 annonces examinées, 1 retenue pour Joanna.
 ok         1  ashby-voodoo: 116 annonces examinées, 1 retenue pour Joanna.
@@ -15,6 +15,7 @@ ok         0  ashby-supercell: 38 annonces examinées, 0 retenue pour Joanna.
 ok         0  greenhouse-manvsmachine: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  smartrecruiters-dontnod: 3 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-dwarf: 0 annonce examinée, 0 retenue pour Joanna.
+non_configuree   0  alertes-email: Boîte alertes@kamicastle.art introuvable sur le serveur.
 ok         0  magelis: 8 annonces examinées, 0 retenue pour Joanna.
 ok         1  afjv: 87 annonces examinées, 1 retenue pour Joanna.
 erreur     0  jobvfx: Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affich
@@ -30,20 +31,21 @@ bamboohr-amuseanimation | 2D CONCEPT DESIGN ARTIST | Amuse Animation | Las Palma
 dribbble | Digital & Motion Designer | eternal.ag | None DE | 2026-08-25 | https://dribbble.com/jobs/309614-Digital-Motion-Designer?source=feed
 
 JOURNAL
-16:59:12 relecture démarrée
-16:59:12 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
-16:59:15 superprod : ok — 4 annonces examinées, 1 retenue pour Joanna.
-16:59:17 ashby-voodoo : ok — 116 annonces examinées, 1 retenue pour Joanna.
-16:59:17 lever-larian : ok — 77 annonces examinées, 0 retenue pour Joanna.
-16:59:17 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
-16:59:18 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
-16:59:18 ashby-supercell : ok — 38 annonces examinées, 0 retenue pour Joanna.
-16:59:18 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
-16:59:18 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
-16:59:18 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
-16:59:21 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
-16:59:23 afjv : ok — 87 annonces examinées, 1 retenue pour Joanna.
-16:59:23 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
-16:59:24 dribbble : ok — 52 annonces examinées, 1 retenue pour Joanna.
-16:59:24 wwr-design : ok — 31 annonces examinées, 1 retenue pour Joanna.
-16:59:24 terminé : 7 annonce(s) en 12 s
+17:15:39 relecture démarrée
+17:15:39 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
+17:15:42 superprod : ok — 4 annonces examinées, 1 retenue pour Joanna.
+17:15:43 ashby-voodoo : ok — 116 annonces examinées, 1 retenue pour Joanna.
+17:15:43 lever-larian : ok — 77 annonces examinées, 0 retenue pour Joanna.
+17:15:43 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
+17:15:44 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
+17:15:44 ashby-supercell : ok — 38 annonces examinées, 0 retenue pour Joanna.
+17:15:44 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
+17:15:44 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
+17:15:44 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
+17:15:44 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
+17:15:48 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
+17:15:49 afjv : ok — 87 annonces examinées, 1 retenue pour Joanna.
+17:15:49 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
+17:15:50 dribbble : ok — 52 annonces examinées, 1 retenue pour Joanna.
+17:15:50 wwr-design : ok — 31 annonces examinées, 1 retenue pour Joanna.
+17:15:50 terminé : 7 annonce(s) en 11.3 s
