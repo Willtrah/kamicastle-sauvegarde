@@ -303,3 +303,31 @@ export function playPorteChambreSound(): void {
     });
   } catch { /* silencieux */ }
 }
+
+/** Petite bulle kawaii : la Planète Kami montre une offre (aigu : on ouvre, ou on chatouille la planète). */
+export function playPlaneteBulleSound(aigu = false): void {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const f0 = aigu ? 660 : 520;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f0, now);
+    o.frequency.exponentialRampToValueAtTime(f0 * 1.9, now + 0.09);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.05, now + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now); o.stop(now + 0.25);
+    const c = ctx.createOscillator();
+    const cg = ctx.createGain();
+    c.type = 'triangle'; c.frequency.value = f0 * 3;
+    cg.gain.setValueAtTime(0.0001, now + 0.05);
+    cg.gain.linearRampToValueAtTime(0.02, now + 0.062);
+    cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+    c.connect(cg); cg.connect(ctx.destination);
+    c.start(now + 0.05); c.stop(now + 0.45);
+  } catch { /* silencieux */ }
+}
