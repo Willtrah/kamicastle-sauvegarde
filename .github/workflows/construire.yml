@@ -1,0 +1,26 @@
+name: Construire le site (verification)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['source/**', '.github/workflows/construire.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Construire et tester
+        working-directory: source
+        run: |
+          npm ci --no-audit --no-fund > ../build-log.txt 2>&1 || echo NPM_CI_ECHEC >> ../build-log.txt
+          (npm run build >> ../build-log.txt 2>&1 && echo BUILD_OK >> ../build-log.txt) || echo BUILD_ECHEC >> ../build-log.txt
+          (npx vitest run >> ../build-log.txt 2>&1 && echo TESTS_OK >> ../build-log.txt) || echo TESTS_ECHEC >> ../build-log.txt
+      - name: Enregistrer le resultat
+        run: |
+          mkdir -p verif && mv build-log.txt verif/ && (find source/dist -type f > verif/dist.txt 2>&1 || true)
+          git config user.name claude-bot; git config user.email noreply@anthropic.com
+          git add verif && git commit -m "resultat construction" || true
+          git pull --rebase && git push

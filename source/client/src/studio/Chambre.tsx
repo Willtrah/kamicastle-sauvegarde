@@ -1,0 +1,427 @@
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type DragEvent, type FormEvent, type RefObject } from 'react';
+import { CATEGORIES, PALETTES, apercuVideo, nomCategorie, preparerImage, urlMedia, type CatId, type MurItem, type Note } from './api';
+import { useStudio } from './Studio';
+import { FeuxDeFee, Sceau } from './Decors';
+import { TiroirIdees } from './BoiteIdees';
+const TableLumineuse = lazy(() => import('./TableLumineuse'));
+import { playPorteChambreSound } from '../utils/sound';
+
+const aleatoire = () => (Math.random().toString(36) + '00000000').slice(2, 10);
+
+export function EtatSauvegarde({ compact = false }: { compact?: boolean }) {
+  const { etat, derniereSauvegarde } = useStudio();
+  const heure = derniereSauvegarde ? new Date(derniereSauvegarde).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
+  const texte = etat === 'envoi' ? 'Enregistrement…' : etat === 'erreur' ? 'Pas enregistré — vérifie ta connexion' : etat === 'ok' ? `Enregistré${heure ? ` à ${heure}` : ''}` : 'Tout est enregistré automatiquement';
+  return <span className={`etat-sauvegarde est-${etat}${compact ? ' compact' : ''}`} role="status" aria-live="polite"><i aria-hidden="true" />{texte}</span>;
+}
+
+// ─── La porte ────────────────────────────────────────────────────────────────
+function Porte({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
+  const { ouvrir, indisponible } = useStudio();
+  const [cle, setCle] = useState('');
+  const [voir, setVoir] = useState(false);
+  const [durable, setDurable] = useState(true);
+  const [etat, setEtat] = useState<'attente' | 'essai' | 'refus' | 'patience' | 'ailleurs'>('attente');
+  const [attente, setAttente] = useState(0);
+  const champ = useRef<HTMLInputElement>(null);
+  useEffect(() => { champ.current?.focus(); }, []);
+
+  const tourner = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!cle.trim() || etat === 'essai') return;
+    setEtat('essai');
+    const r = await ouvrir(cle, durable);
+    if (r.ok) return;
+    if (r.err === 'cle') setEtat('refus');
+    else if (r.err === 'patience') { setEtat('patience'); setAttente(Math.ceil((r.attente ?? 900) / 60)); }
+    else setEtat('ailleurs');
+    champ.current?.focus();
+  };
+
+  return (
+    <section className="porte" aria-label="Entrée privée">
+      <div className="porte-ciel" aria-hidden="true"><i /><i /><i /><i /><i /><i /><b /></div>
+      <FeuxDeFee className="porte-guirlande" />
+      <div className={`porte-arche${etat === 'refus' ? ' secoue' : ''}`} aria-hidden="true">
+        <span className="porte-planche" /><span className="porte-planche" /><span className="porte-planche" />
+        <span className="porte-poignee" />
+        <Sceau className="porte-serrure" />
+      </div>
+      <form className="porte-formulaire" onSubmit={tourner}>
+        <p className="porte-kicker">Entrée privée</p>
+        <h1 tabIndex={-1} ref={headingRef}>Cette porte n’est sur aucun plan.</h1>
+        <p className="porte-texte">Murmure la clé pour entrer dans ta chambre.</p>
+        <label className="porte-champ">
+          <span className="sr-only">La clé</span>
+          <input ref={champ} type={voir ? 'text' : 'password'} value={cle} onChange={e => { setCle(e.target.value); if (etat !== 'essai') setEtat('attente'); }}
+            placeholder="la clé" autoComplete="current-password" autoCapitalize="none" spellCheck={false} aria-invalid={etat === 'refus'} />
+          <button type="button" onClick={() => setVoir(v => !v)} aria-pressed={voir} aria-label={voir ? 'Cacher la clé' : 'Montrer la clé'}>{voir ? '◉' : '○'}</button>
+        </label>
+        <label className="porte-souvenir"><input type="checkbox" checked={durable} onChange={e => setDurable(e.target.checked)} /> Rester ouverte sur cet appareil</label>
+        <button type="submit" className="btn primary porte-bouton" disabled={etat === 'essai' || !cle.trim()}>{etat === 'essai' ? 'La serrure tourne…' : 'Ouvrir la porte'}</button>
+        <p className={`porte-message${etat === 'attente' ? '' : ' visible'}`} role="alert">
+          {etat === 'refus' && 'Cette clé n’ouvre rien. Essaie encore — les majuscules et les accents ne comptent pas.'}
+          {etat === 'patience' && `Trop d’essais. Reprends dans ${attente} minute${attente > 1 ? 's' : ''}.`}
+          {etat === 'ailleurs' && (indisponible ? 'La chambre est injoignable depuis ici (elle vit sur le site en ligne).' : 'La porte ne répond pas. Réessaie dans un instant.')}
+        </p>
+        <a className="porte-retour" href="#today">← Retourner dans le site</a>
+      </form>
+    </section>
+  );
+}
+
+// ─── Tiroir « Le mur » ───────────────────────────────────────────────────────
+interface Envoi { id: string; nom: string; p: number; statut: 'prepare' | 'envoi' | 'ok' | 'erreur'; msg?: string }
+const MESSAGES: Record<string, string> = {
+  trop_gros: 'Fichier trop lourd.', type_refuse: 'Ce format n’est pas pris en charge.', quota: 'La place sur le serveur est pleine.',
+  mur_plein: 'Le mur est plein (400 pièces).', image_invalide: 'Image illisible.', image_illisible: 'Image illisible.', cle: 'La clé n’est plus valable : rouvre la porte.',
+  reseau: 'Connexion perdue.', indisponible: 'Serveur indisponible.',
+};
+
+function TiroirMur() {
+  const { contenu, ajouterOeuvre, modifierOeuvres, retirerOeuvre } = useStudio();
+  const [envois, setEnvois] = useState<Envoi[]>([]);
+  const [survol, setSurvol] = useState(false);
+  const [cat, setCat] = useState<CatId>('dessin');
+  const [publicDefaut, setPublicDefaut] = useState(true);
+  const [glisse, setGlisse] = useState<string | null>(null);
+  const [cible, setCible] = useState<string | null>(null);
+  const [confirmer, setConfirmer] = useState<string | null>(null);
+  const entree = useRef<HTMLInputElement>(null);
+  const mur = contenu.mur;
+
+  const traiter = useCallback(async (liste: File[]) => {
+    for (const f of liste) {
+      const id = aleatoire();
+      const maj = (p: Partial<Envoi>) => setEnvois(e => e.map(x => (x.id === id ? { ...x, ...p } : x)));
+      setEnvois(e => [...e, { id, nom: f.name, p: 0, statut: 'prepare' }]);
+      const estVideo = f.type.startsWith('video/');
+      const estImage = f.type.startsWith('image/');
+      if (!estVideo && !estImage) { maj({ statut: 'erreur', msg: 'Seules les images, GIF et vidéos sont acceptés.' }); continue; }
+      if (estVideo && f.size > 60 * 1024 * 1024) { maj({ statut: 'erreur', msg: 'Vidéo trop lourde (60 Mo maximum).' }); continue; }
+      let blob: Blob = f, nom = f.name, extra: { mini?: Blob; w?: number; h?: number } = {};
+      if (estImage) { const r = await preparerImage(f); blob = r.blob; nom = r.nom; }
+      else { const a = await apercuVideo(f); extra = { mini: a.mini ?? undefined, w: a.w, h: a.h }; }
+      maj({ statut: 'envoi' });
+      const r = await ajouterOeuvre(blob, nom, { titre: '', cat, public: publicDefaut }, extra, p => maj({ p }));
+      if (r.ok) maj({ statut: 'ok', p: 1 }); else maj({ statut: 'erreur', msg: MESSAGES[r.err] ?? 'Échec de l’envoi.' });
+    }
+    window.setTimeout(() => setEnvois(e => e.filter(x => x.statut !== 'ok')), 2500);
+  }, [ajouterOeuvre, cat, publicDefaut]);
+
+  const deposer = (e: DragEvent) => {
+    e.preventDefault(); setSurvol(false);
+    if (e.dataTransfer.files.length) void traiter(Array.from(e.dataTransfer.files));
+  };
+  const survolFichier = (e: DragEvent) => { if (Array.from(e.dataTransfer.types).includes('Files')) { e.preventDefault(); setSurvol(true); } };
+
+  const deplacer = (id: string, vers: number) => {
+    const ids = mur.map(m => m.id);
+    const de = ids.indexOf(id);
+    if (de < 0 || vers < 0 || vers >= ids.length) return;
+    ids.splice(vers, 0, ids.splice(de, 1)[0]!);
+    void modifierOeuvres({ ordre: ids });
+  };
+  const lacher = (e: DragEvent, idCible: string) => {
+    const id = e.dataTransfer.getData('text/kami-oeuvre');
+    setGlisse(null); setCible(null);
+    if (!id || id === idCible) return;
+    e.preventDefault();
+    deplacer(id, mur.findIndex(m => m.id === idCible));
+  };
+
+  return (
+    <div className="tiroir">
+      <h2>Ton mur</h2>
+      <p className="tiroir-intro">Épingle ici tes dessins, tes cosplays, tes essais d’animation. Ils apparaissent tout de suite sur ton atelier.</p>
+      <div className={`depot${survol ? ' est-survole' : ''}`} onDragOver={survolFichier} onDragLeave={() => setSurvol(false)} onDrop={deposer}>
+        <div className="depot-texte">
+          <strong>Dépose tes fichiers ici</strong>
+          <span>Images, GIF animés ou vidéos (60 Mo max). Les photos sont allégées automatiquement et leurs infos cachées (lieu, appareil) sont retirées.</span>
+        </div>
+        <div className="depot-reglages">
+          <label>Rangé dans
+            <select value={cat} onChange={e => setCat(e.target.value as CatId)}>{CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.signe} {c.nom}</option>)}</select>
+          </label>
+          <label className="depot-case"><input type="checkbox" checked={publicDefaut} onChange={e => setPublicDefaut(e.target.checked)} /> Visible par tout le monde</label>
+          <button type="button" className="btn primary" onClick={() => entree.current?.click()}>Choisir des fichiers</button>
+          <input ref={entree} type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden onChange={e => { if (e.target.files?.length) void traiter(Array.from(e.target.files)); e.target.value = ''; }} />
+        </div>
+      </div>
+      {envois.length > 0 && (
+        <ul className="envois" aria-live="polite">
+          {envois.map(e => (
+            <li key={e.id} className={`envoi est-${e.statut}`}>
+              <span className="envoi-nom">{e.nom}</span>
+              <span className="envoi-etat">{e.statut === 'prepare' ? 'Préparation…' : e.statut === 'envoi' ? `${Math.round(e.p * 100)} %` : e.statut === 'ok' ? 'Épinglé ✓' : e.msg}</span>
+              <span className="envoi-barre"><i style={{ width: `${Math.round((e.statut === 'ok' ? 1 : e.p) * 100)}%` }} /></span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {mur.length === 0 && envois.length === 0 && (
+        <div className="mur-vide petit"><Sceau className="mur-vide-sceau" /><p>Rien d’épinglé pour l’instant. Glisse ta première œuvre dans le cadre ci-dessus.</p></div>
+      )}
+      <ol className="cartes" aria-label="Œuvres épinglées">
+        {mur.map((m, i) => (
+          <li key={m.id} className={`carte${glisse === m.id ? ' est-glisse' : ''}${cible === m.id ? ' est-cible' : ''}${m.public ? '' : ' est-prive'}`}
+            draggable onDragStart={e => { e.dataTransfer.setData('text/kami-oeuvre', m.id); e.dataTransfer.effectAllowed = 'move'; setGlisse(m.id); }}
+            onDragEnd={() => { setGlisse(null); setCible(null); }}
+            onDragOver={e => { if (glisse && glisse !== m.id) { e.preventDefault(); setCible(m.id); } }} onDrop={e => lacher(e, m.id)}>
+            <div className="carte-image">
+              <img src={urlMedia(m.mini || m.fichier)} alt="" draggable={false} loading="lazy" />
+              {m.type !== 'image' && <span className="polaroid-badge">{m.type === 'gif' ? 'GIF' : '▶ vidéo'}</span>}
+              {!m.public && <span className="carte-prive">Privé</span>}
+            </div>
+            <input className="carte-titre" defaultValue={m.titre} placeholder="Un titre…" maxLength={120} aria-label="Titre"
+              onBlur={e => { if (e.target.value.trim() !== m.titre) void modifierOeuvres({ items: { [m.id]: { titre: e.target.value.trim() } } }); }}
+              onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }} />
+            <div className="carte-ligne">
+              <select value={m.cat} aria-label="Univers" onChange={e => void modifierOeuvres({ items: { [m.id]: { cat: e.target.value as CatId } } })}>
+                {CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.signe} {c.nom}</option>)}
+              </select>
+              <button type="button" className="carte-bouton" aria-pressed={m.public} onClick={() => void modifierOeuvres({ items: { [m.id]: { public: !m.public } } })} title={m.public ? 'Visible par tout le monde' : 'Seule toi la vois'}>{m.public ? 'Public' : 'Privé'}</button>
+            </div>
+            <div className="carte-ligne carte-actions">
+              <button type="button" className="carte-bouton" onClick={() => deplacer(m.id, i - 1)} disabled={i === 0} aria-label="Avancer">‹</button>
+              <button type="button" className="carte-bouton" onClick={() => deplacer(m.id, i + 1)} disabled={i === mur.length - 1} aria-label="Reculer">›</button>
+              {confirmer === m.id
+                ? <span className="carte-confirmation">Retirer ? <button type="button" onClick={() => { setConfirmer(null); void retirerOeuvre(m.id); }}>Oui</button><button type="button" onClick={() => setConfirmer(null)}>Non</button></span>
+                : <button type="button" className="carte-bouton danger" onClick={() => setConfirmer(m.id)} aria-label="Retirer du mur">Retirer</button>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      {mur.length > 1 && <p className="tiroir-note">Glisse une carte sur une autre pour changer l’ordre. Les œuvres retirées gardent une copie de secours 60 jours.</p>}
+    </div>
+  );
+}
+
+// ─── Tiroir « Mes mots » ─────────────────────────────────────────────────────
+function Champ({ nom, aide, children }: { nom: string; aide?: string; children: React.ReactNode }) {
+  return <label className="champ"><span className="champ-nom">{nom}</span>{children}{aide && <small>{aide}</small>}</label>;
+}
+
+function TiroirMots() {
+  const { contenu, patcher } = useStudio();
+  const s = contenu.site;
+  const liens = (k: keyof typeof s.liens, v: string) => patcher({ site: { liens: { [k]: v } } });
+  return (
+    <div className="tiroir">
+      <h2>Tes mots</h2>
+      <p className="tiroir-intro">Ce que le monde lit sur ton atelier. Tout s’enregistre pendant que tu écris.</p>
+      <div className="champs">
+        <Champ nom="Ton nom d’artiste"><input value={s.nom} maxLength={60} onChange={e => patcher({ site: { nom: e.target.value } })} /></Champ>
+        <Champ nom="Ta phrase d’accroche" aide="Une ligne : ce que tu fais, en quelques mots."><input value={s.accroche} maxLength={160} onChange={e => patcher({ site: { accroche: e.target.value } })} /></Champ>
+        <Champ nom="Ta présentation" aide="Raconte-toi comme tu veux. Une ligne vide sépare les paragraphes."><textarea rows={8} value={s.bio} maxLength={3000} onChange={e => patcher({ site: { bio: e.target.value } })} /></Champ>
+        <Champ nom="Ta disponibilité" aide="Par exemple : « Disponible immédiatement — séries TV, cut-out Harmony »."><input value={s.dispo} maxLength={200} onChange={e => patcher({ site: { dispo: e.target.value } })} /></Champ>
+      </div>
+      <h3 className="tiroir-sous">Tes liens</h3>
+      <div className="champs deux">
+        <Champ nom="Instagram"><input value={s.liens.instagram} placeholder="https://www.instagram.com/…" onChange={e => liens('instagram', e.target.value)} /></Champ>
+        <Champ nom="Portfolio"><input value={s.liens.portfolio} placeholder="https://…" onChange={e => liens('portfolio', e.target.value)} /></Champ>
+        <Champ nom="LinkedIn"><input value={s.liens.linkedin} placeholder="https://www.linkedin.com/in/…" onChange={e => liens('linkedin', e.target.value)} /></Champ>
+        <Champ nom="Adresse e-mail"><input type="email" value={s.liens.email} placeholder="toi@exemple.fr" onChange={e => liens('email', e.target.value)} /></Champ>
+        <Champ nom="Showreel" aide="Un lien YouTube ou Vimeo : la vidéo se lance au clic sur ton mur."><input value={s.liens.reel} placeholder="https://www.youtube.com/watch?v=…" onChange={e => liens('reel', e.target.value)} /></Champ>
+      </div>
+    </div>
+  );
+}
+
+// ─── Tiroir « L'ambiance » ───────────────────────────────────────────────────
+function TiroirAmbiance() {
+  const { contenu, patcher } = useStudio();
+  return (
+    <div className="tiroir">
+      <h2>L’ambiance</h2>
+      <p className="tiroir-intro">Choisis la lumière de ton site. Le changement est immédiat, pour toi comme pour tous ceux qui passent.</p>
+      <div className="palettes" role="radiogroup" aria-label="Palette">
+        {PALETTES.map(p => (
+          <button key={p.id} type="button" role="radio" aria-checked={contenu.theme.palette === p.id} className={`palette${contenu.theme.palette === p.id ? ' est-choisie' : ''}`}
+            onClick={() => patcher({ theme: { palette: p.id } }, true)}>
+            <span className="palette-puces">{p.puces.map(c => <i key={c} style={{ background: c }} />)}</span>
+            <strong>{p.nom}</strong><small>{p.mot}</small>
+          </button>
+        ))}
+      </div>
+      <h3 className="tiroir-sous">À la première visite</h3>
+      <div className="modes" role="radiogroup" aria-label="Mode d’affichage">
+        {([['', 'Selon l’appareil du visiteur'], ['dark', 'Salle noire'], ['light', 'Papier clair']] as const).map(([v, nom]) => (
+          <button key={v} type="button" role="radio" aria-checked={contenu.theme.mode === v} className={contenu.theme.mode === v ? 'est-choisi' : ''} onClick={() => patcher({ theme: { mode: v } }, true)}>{nom}</button>
+        ))}
+      </div>
+      <p className="tiroir-note">Les modes Glace et Nexus gardent toujours leurs propres couleurs.</p>
+    </div>
+  );
+}
+
+// ─── Tiroir « Commissions » ──────────────────────────────────────────────────
+function TiroirCommissions() {
+  const { contenu, patcher } = useStudio();
+  const c = contenu.commissions;
+  const majTarifs = (tarifs: typeof c.tarifs) => patcher({ commissions: { tarifs } });
+  return (
+    <div className="tiroir">
+      <h2>Commissions</h2>
+      <p className="tiroir-intro">Ouvre ou ferme tes commandes d’un geste. L’onglet « Commissions » de ton atelier se met à jour tout seul.</p>
+      <button type="button" className={`interrupteur${c.ouvert ? ' est-ouvert' : ''}`} role="switch" aria-checked={c.ouvert} onClick={() => patcher({ commissions: { ouvert: !c.ouvert } }, true)}>
+        <span className="interrupteur-piste"><i /></span>
+        <span><strong>{c.ouvert ? 'Commissions ouvertes' : 'Commissions fermées'}</strong><small>{c.ouvert ? 'Les visiteurs voient le voyant allumé.' : 'Le voyant est éteint pour l’instant.'}</small></span>
+      </button>
+      <div className="champs">
+        <Champ nom="Places disponibles" aide="Par exemple : « 3 places pour novembre »."><input value={c.places} maxLength={60} onChange={e => patcher({ commissions: { places: e.target.value } })} /></Champ>
+        <Champ nom="Mot d’accueil"><textarea rows={3} value={c.intro} maxLength={800} onChange={e => patcher({ commissions: { intro: e.target.value } })} /></Champ>
+      </div>
+      <h3 className="tiroir-sous">Tes tarifs</h3>
+      <ul className="tarifs-edition">
+        {c.tarifs.map((t, i) => (
+          <li key={t.id}>
+            <input value={t.titre} placeholder="Ex. Chibi" maxLength={80} aria-label="Formule" onChange={e => majTarifs(c.tarifs.map((x, j) => (j === i ? { ...x, titre: e.target.value } : x)))} />
+            <input value={t.prix} placeholder="25 €" maxLength={30} aria-label="Prix" onChange={e => majTarifs(c.tarifs.map((x, j) => (j === i ? { ...x, prix: e.target.value } : x)))} />
+            <input value={t.note} placeholder="Précision (facultatif)" maxLength={160} aria-label="Précision" onChange={e => majTarifs(c.tarifs.map((x, j) => (j === i ? { ...x, note: e.target.value } : x)))} />
+            <button type="button" className="carte-bouton danger" onClick={() => majTarifs(c.tarifs.filter((_, j) => j !== i))} aria-label="Supprimer cette formule">✕</button>
+          </li>
+        ))}
+      </ul>
+      {c.tarifs.length < 20 && <button type="button" className="btn" onClick={() => majTarifs([...c.tarifs, { id: aleatoire(), titre: 'Nouvelle formule', prix: '', note: '' }])}>+ Ajouter une formule</button>}
+      <div className="champs">
+        <Champ nom="Avant de commander" aide="Délais, paiement, droits d’usage…"><textarea rows={4} value={c.conditions} maxLength={1500} onChange={e => patcher({ commissions: { conditions: e.target.value } })} /></Champ>
+      </div>
+    </div>
+  );
+}
+
+// ─── Tiroir « Carnet » ───────────────────────────────────────────────────────
+function TiroirCarnet() {
+  const { carnet, enregistrerCarnet } = useStudio();
+  const [brouillon, setBrouillon] = useState('');
+  const notes = carnet.notes;
+  const ajouter = (e: FormEvent) => {
+    e.preventDefault();
+    const t = brouillon.trim();
+    if (!t) return;
+    setBrouillon('');
+    void enregistrerCarnet([{ id: aleatoire(), texte: t, fait: false, maj: new Date().toISOString() }, ...notes]);
+  };
+  const maj = (id: string, p: Partial<Note>) => void enregistrerCarnet(notes.map(n => (n.id === id ? { ...n, ...p } : n)));
+  return (
+    <div className="tiroir">
+      <h2>Ton carnet</h2>
+      <p className="tiroir-intro">Idées, listes, rappels. Seule toi vois cette page : rien de tout ça n’apparaît sur le site.</p>
+      <form className="carnet-ajout" onSubmit={ajouter}>
+        <input value={brouillon} onChange={e => setBrouillon(e.target.value)} placeholder="Une idée, une envie, quelque chose à ne pas oublier…" maxLength={4000} aria-label="Nouvelle note" />
+        <button type="submit" className="btn primary" disabled={!brouillon.trim()}>Noter</button>
+      </form>
+      {notes.length === 0 && <p className="muted">Ton carnet est vide — c’est le moment des premières idées.</p>}
+      <ul className="carnet">
+        {notes.map(n => (
+          <li key={n.id} className={n.fait ? 'est-fait' : ''}>
+            <button type="button" className="carnet-case" role="checkbox" aria-checked={n.fait} onClick={() => maj(n.id, { fait: !n.fait })} aria-label={n.fait ? 'Marquer à faire' : 'Marquer fait'}>{n.fait ? '✓' : ''}</button>
+            <textarea defaultValue={n.texte} rows={Math.max(1, Math.min(6, Math.ceil(n.texte.length / 60)))} maxLength={4000} aria-label="Note"
+              onBlur={e => { const t = e.target.value.trim(); if (t === '') void enregistrerCarnet(notes.filter(x => x.id !== n.id)); else if (t !== n.texte) maj(n.id, { texte: t }); }} />
+            <button type="button" className="carte-bouton danger" onClick={() => void enregistrerCarnet(notes.filter(x => x.id !== n.id))} aria-label="Supprimer la note">✕</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// ─── Tiroir « La clé » ───────────────────────────────────────────────────────
+function TiroirCle() {
+  const { nouvelleCle, fermer } = useStudio();
+  const [a, setA] = useState('');
+  const [b, setB] = useState('');
+  const [msg, setMsg] = useState<{ ok: boolean; texte: string } | null>(null);
+  const valider = async (e: FormEvent) => {
+    e.preventDefault();
+    if (a !== b) { setMsg({ ok: false, texte: 'Les deux phrases ne sont pas identiques.' }); return; }
+    if (a.trim().length < 8) { setMsg({ ok: false, texte: 'Choisis une phrase d’au moins 8 caractères.' }); return; }
+    const ok = await nouvelleCle(a);
+    setMsg(ok ? { ok: true, texte: 'C’est fait. Seule cette nouvelle clé ouvre la porte, maintenant.' } : { ok: false, texte: 'Le serveur n’a pas pu changer la clé. Réessaie.' });
+    if (ok) { setA(''); setB(''); }
+  };
+  return (
+    <div className="tiroir">
+      <h2>La clé</h2>
+      <p className="tiroir-intro">Cette clé est la seule façon d’entrer dans ta chambre. Choisis une phrase que toi seule connais — trois mots ou plus, c’est parfait.</p>
+      <form className="champs" onSubmit={valider}>
+        <Champ nom="Ta nouvelle clé"><input type="password" value={a} onChange={e => setA(e.target.value)} autoComplete="new-password" /></Champ>
+        <Champ nom="Une seconde fois"><input type="password" value={b} onChange={e => setB(e.target.value)} autoComplete="new-password" /></Champ>
+        <div><button type="submit" className="btn primary" disabled={!a || !b}>Changer la clé</button></div>
+        {msg && <p className={`message ${msg.ok ? 'bon' : 'mauvais'}`} role="status">{msg.texte}</p>}
+      </form>
+      <h3 className="tiroir-sous">Quitter la chambre</h3>
+      <p className="tiroir-intro">Referme la porte sur cet appareil. Il faudra la clé pour rentrer à nouveau.</p>
+      <button type="button" className="btn" onClick={fermer}>Verrouiller la porte</button>
+    </div>
+  );
+}
+
+// ─── La chambre ──────────────────────────────────────────────────────────────
+const TIROIRS = [
+  ['mur', 'Le mur', '❖'], ['idees', 'Boîte à idées', '☁'], ['mots', 'Mes mots', '✎'], ['dessin', 'Dessiner', '✐'], ['ambiance', 'L’ambiance', '☾'],
+  ['commissions', 'Commissions', '✦'], ['carnet', 'Carnet', '❡'], ['cle', 'La clé', '⚷'],
+] as const;
+type TiroirId = (typeof TIROIRS)[number][0];
+
+function Piece({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
+  const { contenu, setEdition, idees } = useStudio();
+  const [tiroir, setTiroir] = useState<TiroirId>('mur');
+  useEffect(() => { playPorteChambreSound(); }, []);
+  const nbPublic = contenu.mur.filter(m => m.public).length;
+  return (
+    <section className="piece" aria-label="Chambre de Kami">
+      <FeuxDeFee className="piece-guirlande" />
+      <header className="piece-tete">
+        <div>
+          <p className="piece-kicker">Pièce privée · ouverte rien que pour toi</p>
+          <h1 tabIndex={-1} ref={headingRef}>Ta chambre, {contenu.site.nom || 'Kami'}</h1>
+          <p className="piece-texte">Ce site est à toi. Tout ce que tu poses ici — images, mots, couleurs — devient l’atelier que tout le monde voit.</p>
+        </div>
+        <div className="piece-actions">
+          <a className="btn primary" href="#atelier">Voir mon atelier{nbPublic ? ` (${nbPublic})` : ''}</a>
+          <button type="button" className="btn" onClick={() => { setEdition(true); location.hash = 'today'; }}>✎ Écrire sur le site</button>
+          <EtatSauvegarde />
+        </div>
+      </header>
+      <div className="piece-corps">
+        <nav className="tiroirs" aria-label="Tiroirs de la chambre">
+          {TIROIRS.map(([id, nom, signe]) => <button key={id} type="button" aria-current={tiroir === id ? 'true' : undefined} onClick={() => setTiroir(id)}><span aria-hidden="true">{signe}</span>{nom}{id === 'idees' && idees.some(i => !i.fait) && <b className="tiroir-pastille">{idees.filter(i => !i.fait).length}</b>}</button>)}
+        </nav>
+        <div className="tiroir-zone">
+          {tiroir === 'mur' && <TiroirMur />}
+          {tiroir === 'idees' && <TiroirIdees />}
+          {tiroir === 'mots' && <TiroirMots />}
+          {tiroir === 'dessin' && <Suspense fallback={<p className="muted">Allumage de la table…</p>}><TableLumineuse /></Suspense>}
+          {tiroir === 'ambiance' && <TiroirAmbiance />}
+          {tiroir === 'commissions' && <TiroirCommissions />}
+          {tiroir === 'carnet' && <TiroirCarnet />}
+          {tiroir === 'cle' && <TiroirCle />}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Chambre({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
+  const { admin } = useStudio();
+  return admin ? <Piece headingRef={headingRef} /> : <Porte headingRef={headingRef} />;
+}
+
+/** Bandeau flottant quand Joanna est entrée : retour à la chambre, édition en direct, verrouillage. */
+export function Dock() {
+  const { admin, edition, setEdition, fermer } = useStudio();
+  if (!admin) return null;
+  return (
+    <aside className={`dock${edition ? ' est-edition' : ''}`} aria-label="Outils de Kami">
+      <a href="#chambre" className="dock-bouton">✦ Ma chambre</a>
+      <button type="button" className="dock-bouton" aria-pressed={edition} onClick={() => setEdition(!edition)}>{edition ? '✓ Terminer' : '✎ Écrire sur le site'}</button>
+      <EtatSauvegarde compact />
+      <button type="button" className="dock-bouton discret" onClick={fermer} aria-label="Verrouiller la chambre">🔒</button>
+    </aside>
+  );
+}
+
+export { nomCategorie };
+export type { MurItem };

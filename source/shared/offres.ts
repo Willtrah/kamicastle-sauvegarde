@@ -1,0 +1,71 @@
+import { normaliser } from '../collector/scoring/normaliser';
+import { offreSchema, type Offre, type OffreAnalysee, type Statut, type Specialite } from './types';
+
+export function urlCanonique(url: string): string {
+  const u = new URL(url);
+  u.hash = '';
+  for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$)/i.test(k)) u.searchParams.delete(k);
+  u.searchParams.sort();
+  return u.toString().replace(/\/$/, '');
+}
+
+export function signatureOffre(o: Pick<Offre, 'entreprise' | 'titre' | 'lieu'>): string {
+  return [o.entreprise, o.titre, o.lieu.ville ?? '', o.lieu.codePays ?? ''].map(normaliser).join('|');
+}
+
+export function identifiantOffre(signature: string): string {
+  let hash = 2166136261;
+  for (const c of signature) { hash ^= c.charCodeAt(0); hash = Math.imul(hash, 16777619); }
+  return `offre-${(hash >>> 0).toString(16)}`;
+}
+
+export function memeOffre(a: Offre, b: Offre): boolean {
+  if (a.origine === 'exemple' || b.origine === 'exemple') return a.origine === b.origine && a.id === b.id && signatureOffre(a) === signatureOffre(b);
+  return urlCanonique(a.urlOrigine) === urlCanonique(b.urlOrigine) || (
+    a.entreprise !== 'Entreprise non précisée' && b.entreprise !== 'Entreprise non précisée' &&
+    Boolean(a.lieu.ville || a.lieu.codePays) && Boolean(b.lieu.ville || b.lieu.codePays) &&
+    signatureOffre(a) === signatureOffre(b)
+  );
+}
+
+export function dedoublonner(offres: Offre[]): Offre[] {
+  const result: Offre[] = [];
+  for (const brut of offres) {
+    const offre = offreSchema.parse(brut);
+    const existante = result.find(o => memeOffre(o, offre));
+    if (!existante) {
+      if (result.some(o => o.id === offre.id)) throw new Error('Collision d’identifiant : données non écrites.');
+      result.push({ ...offre, sources: [...offre.sources], contacts: [...offre.contacts] });
+    } else {
+      for (const s of offre.sources) if (!existante.sources.some(x => urlCanonique(x.url) === urlCanonique(s.url))) existante.sources.push(s);
+      for (const c of offre.contacts) if (!existante.contacts.some(x => x.type === c.type && x.valeur === c.valeur)) existante.contacts.push(c);
+    }
+  }
+  return result;
+}
+
+/** Villes où Joanna veut chercher en priorité (animation 2D) : leurs offres passent devant les autres. */
+export const VILLES_PRIORITAIRES = ['Paris', 'Lille', 'Roubaix', 'Angoulême', 'Angers', 'Nantes', 'Lyon', 'Bordeaux'] as const;
+/** 0 = ville prioritaire, 1 = ailleurs en France, 2 = hors de France. */
+export function rangLieu(o: Pick<Offre, 'lieu'>): number {
+  const ville = normaliser(o.lieu.ville ?? '');
+  if (ville && VILLES_PRIORITAIRES.some(v => ville.includes(normaliser(v)))) return 0;
+  return o.lieu.codePays === 'FR' ? 1 : 2;
+}
+
+export interface Filtres {
+  recherche: string; specialites: Specialite[]; scoreMin: number; lieu: string;
+  contrat: string; teletravail: string; source: string; statut: string; origine: string; depuis: string;
+}
+export const filtresInitiaux: Filtres = { recherche: '', specialites: [], scoreMin: 0, lieu: '', contrat: '', teletravail: '', source: '', statut: '', origine: '', depuis: '' };
+export function filtrer(offres: OffreAnalysee[], f: Filtres, statuts: Record<string, Statut>): OffreAnalysee[] {
+  return offres.filter(o => {
+    const texte = normaliser(`${o.titre} ${o.entreprise} ${o.description}`);
+    return (!f.recherche || normaliser(f.recherche).split(' ').every(m => texte.includes(m))) &&
+      (!f.specialites.length || f.specialites.some(s => o.analyse.specialites.includes(s))) &&
+      o.analyse.score >= f.scoreMin && (!f.lieu || normaliser(`${o.lieu.ville ?? ''} ${o.lieu.pays ?? ''}`).includes(normaliser(f.lieu))) &&
+      (!f.contrat || o.contrat === f.contrat) && (!f.teletravail || o.teletravail === f.teletravail) &&
+      (!f.source || o.sources.some(s => s.sourceId === f.source)) && (!f.statut || (statuts[o.id] ?? 'nouvelle') === f.statut) &&
+      (!f.origine || o.origine === f.origine) && (!f.depuis || Boolean(o.datePublication && o.datePublication.slice(0, 10) >= f.depuis));
+  }).sort((a, b) => rangLieu(a) - rangLieu(b) || b.analyse.score - a.analyse.score || b.dateCollecte.localeCompare(a.dateCollecte) || a.id.localeCompare(b.id));
+}

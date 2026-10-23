@@ -1,0 +1,34 @@
+import { expect, it } from 'vitest';
+import { exemples } from './exemples';
+import { offreSchema, offresFichierSchema } from './types';
+import { dedoublonner, filtresInitiaux, filtrer } from './offres';
+import { analyserOffre } from '../collector/scoring/score';
+import { profil } from './profil-joanna';
+
+it('12 exemples sans contacts, dates de publication ni liens actuels', () => {
+  expect(exemples.offres).toHaveLength(12);
+  expect(exemples.offres.every(o => o.origine === 'exemple' && o.titre.startsWith('[EXEMPLE]') && !o.contacts.length && !o.datePublication)).toBe(true);
+  expect(offresFichierSchema.safeParse({ ...exemples, origine: 'reelle' }).success).toBe(false);
+});
+it('refuse lien script et date non ISO', () => {
+  expect(offreSchema.safeParse({ ...exemples.offres[0], urlOrigine: 'javascript:alert(1)' }).success).toBe(false);
+  expect(offreSchema.safeParse({ ...exemples.offres[0], dateCollecte: '123' }).success).toBe(false);
+  expect(offreSchema.safeParse({ ...exemples.offres[0], dateCollecte: '2026-02-30' }).success).toBe(false);
+});
+it('fusionne une offre multi-source sans perdre la provenance', () => {
+  const a = { ...exemples.offres[0]!, origine: 'reelle' as const, urlOrigine: 'https://studio.invalid/jobs/42' };
+  const b = { ...a, id: 'autre-id', urlOrigine: 'https://agence.invalid/annonce/42', sources: [{ ...a.sources[0]!, url: 'https://agence.invalid/annonce/42' }] };
+  const result = dedoublonner([a, b]); expect(result).toHaveLength(1); expect(result[0]!.sources).toHaveLength(2);
+  expect(a.sources).toHaveLength(1);
+});
+it('conserve les références différentes avec lieu différent et refuse collision d’id', () => {
+  const a = exemples.offres[0]!;
+  expect(() => dedoublonner([a, { ...exemples.offres[1]!, id: a.id, origine: 'reelle' }])).toThrow('Collision');
+});
+it('filtres combinés réellement appliqués', () => {
+  const offres = exemples.offres.map(o => ({ ...o, analyse: analyserOffre(o, profil) }));
+  const result = filtrer(offres, { ...filtresInitiaux, recherche: 'Moho', specialites: ['cut_out_2d'], contrat: 'CDD', origine: 'exemple' }, {});
+  expect(result.map(o => o.id)).toEqual(['exemple-8']);
+  expect(filtrer(offres, { ...filtresInitiaux, statut: 'postule' }, { 'exemple-8': 'postule' }).map(o => o.id)).toEqual(['exemple-8']);
+  expect(filtrer(offres, { ...filtresInitiaux, depuis: '2026-10-01' }, {})).toHaveLength(0);
+});

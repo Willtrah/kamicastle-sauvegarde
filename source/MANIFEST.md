@@ -1,0 +1,178 @@
+# MANIFEST — projet Kami (veille emploi de Joanna Albert)
+
+Chaque agent ajoute ou met à jour une ligne pour tout fichier qu’il crée ou modifie de façon importante.
+
+## JOA-012 — RELAIS 1 — 17 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/src/constellation/Constellation.tsx | Compteurs 24 i/s, indices frames, sémantique/focus du dialogue | validé, cf9b776 |
+| client/src/constellation/constellation.css | Réglette séquentielle, ouverture feuille/voile et mouvement réduit | validé, cf9b776 |
+| scripts/recette-motion-studio.mjs | 4 scénarios, compteurs, frames, focus, absence de boucle et 8 captures | réussi |
+| docs/JOURNAL.md | Résultats et transmission Astra | à jour |
+
+| Chemin | Rôle | Auteur | Statut |
+|---|---|---|---|
+| AGENTS.md | Règles communes ; priorité à la recherche d’emploi, aucune dédicace | Manus | corrigé (7 oct.) |
+| PLAN_DE_MISSION.md | Ordre des étapes, modèles et réglages ; nom de travail, sans signature personnelle | Manus | corrigé (7 oct.) |
+| MANIFEST.md | Inventaire des fichiers | Manus | à jour |
+| docs/MISSION.md | Spécification fonctionnelle (demande de Joanna, menus, barème) | Manus | validé |
+| docs/SOURCES.md | Sources d’offres autorisées et mode d’accès | Manus | validé |
+| docs/DIRECTION_ARTISTIQUE.md | Identité visuelle « Kami » au service des offres, sans tonalité personnelle ; barre de qualité | Manus | corrigé (7 oct.), nom modifiable |
+| docs/PASSATION_CODEX_ANTIGRAVITY.md | Chemins, modes conseillés et messages exacts pour les étapes 01, 02b, 02 | Manus | prêt (7 oct.) |
+| docs/SKILLS_EXTERNES.md | Registre et règles de sécurité des compétences externes | Manus | à jour |
+| docs/NOTES_RECHERCHE.md | Faits vérifiés : emplacements des skills, permissions, domaine | Manus | à jour |
+| docs/JOURNAL.md | Journal de passation entre agents | tous | vivant |
+| profil/joanna_profil.yaml | Profil de Joanna, pré-rempli depuis le CV, avec des « A_REMPLIR » | Manus | à vérifier par Codex (étape 01) |
+| 00_sources/CV_2026-10-06_Joanna_Albert.pdf | CV d’origine, 2 pages | Joanna | ne pas modifier |
+| design/planche-kami.html | Planche interactive (signature à 12 i/s, accès direct aux offres, démo fictive, Salle noire) | Manus | corrigé (7 oct.) |
+| design/captures/planche/*.png | Captures de la planche, mobile et ordinateur, deux thèmes | Manus | actualisées (7 oct.) |
+| design/versions/LISEZ-MOI.md | Distinction V1 historique / V2 active | Manus | prêt (7 oct.) |
+| design/versions/v1-originale/planche-kami.html et captures/ | Première maquette conservée intacte pour inspiration graphique | Manus | archivé en lecture seule |
+| design/versions/v2-emploi/planche-kami.html et captures/ | Copie figée de la V2 emploi, référence active | Manus | prêt (7 oct.) |
+| archives/v1-kit-original-2026-10-07.zip | Kit complet initial, historique, ne pas décompresser sur le travail actif | Manus | archivé en lecture seule |
+| .agents/skills/kami-direction-artistique/SKILL.md | Compétence de projet, prioritaire | Manus | active |
+| .agents/skills/frontend-design/ | Compétence officielle Anthropic (Apache-2.0) | Anthropic | active |
+| PROMPTS/00b_REFERENCE_SOFIENE_JOB_CHEMINS.txt | Carte des emplacements Sofiene Job : source Manus, vitrine publique, copie Windows et moteur local privé | Manus | contexte complémentaire en lecture seule (7 oct.) |
+| PROMPTS/00_CLAUDE_OPUS_ANTIGRAVITY_SITE_COMPLET.txt | Parcours autonome Claude seul : fondations, interface, tests et préparation de la collecte | Manus | parcours actif demandé (7 oct.) |
+| PROMPTS/01_CODEX_fondations.txt | Étape 01 | Manus | prêt |
+| PROMPTS/02_ANTIGRAVITY_interface.txt | Étape 02 : interface prioritairement orientée offres, sans signature personnelle | Manus | corrigé (7 oct.) |
+| PROMPTS/02b_ANTIGRAVITY_skills_instagram.txt | Examen des compétences vues sur Instagram (facultatif) | Manus | prêt |
+| PROMPTS/03_CODEX_collecteur.txt | Étape 03 | Manus | prêt |
+| PROMPTS/04_ANTIGRAVITY_recette.txt | Étape 04 | Manus | prêt |
+| PROMPTS/05_CODEX_audit_automatisation.txt | Étape 05 | Manus | prêt |
+| reference/sofiene-job/ | Copie en lecture seule du site Sofiene Job | Manus | ne pas modifier |
+| .env.example, .gitignore | Modèle de secrets, exclusions Git | Manus | prêt |
+
+## Reprise Codex — phase 1 — 7 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| docs/AUDIT_REPRISE.md | Audit des fichiers reçus, provenance CV, limites et sauvegarde locale | terminé |
+| docs/JOURNAL.md | Conservation phase 0, passation explicite et phase 1 vérifiée | à jour |
+| .gitignore | Exclusion tmp/ pour sauvegarde et rendus intermédiaires | terminé |
+| package.json, package-lock.json | Pile Claude conservée, installation existante vérifiée | repris |
+| tsconfig.json, vite.config.ts, vitest.config.ts, yaml-plugin.ts | Configurations strictes et plugin YAML conservés | repris |
+| shared/types.ts, shared/profil.ts, shared/profil-joanna.ts, shared/yaml.d.ts | Types de Claude, validation HTTP(S), durée non attestée nullable | vérifié |
+| profil/joanna_profil.yaml | Retrait des préférences, séniorités et durées inventées ; CV inchangé | vérifié sur 2 pages |
+| collector/scoring/{score,extraire,normaliser,vocabulaire,index}.ts | Moteur Claude conservé ; langues, contrat, télétravail et inconnues corrigés | testé |
+| collector/scoring/score.test.ts, shared/offres.test.ts | 24 tests de calcul, provenance, sécurité et doublons | réussi |
+| shared/exemples.ts | 12 fixtures fixes marquées EXEMPLE, sans contacts réels | terminé |
+| shared/offres.ts | Identité, fusion multi-source et filtres purs | testé |
+| client/index.html, client/src/{main,App}.tsx, client/src/index.css | Point d'entrée React et rendu provisoire fonctionnel | phase 1 |
+| client/src/assets/fonts/* | Deux WOFF2 et licences de Claude, hébergés localement | conservé |
+
+## Reprise Codex — phase 2 — 7 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| docs/DESIGN_PLAN.md | Parcours V2, écarts justifiés, système graphique et test du miroir | terminé |
+| docs/RECETTE.md | Mesures, contrastes, limites et commandes reproductibles | vérifié |
+| client/src/App.tsx | Navigation, filtres, détails, contacts, profil, ajout manuel, sources et états d'erreur | fonctionnel |
+| client/src/index.css | Papier/Salle noire, responsive, calques, panneaux, score et accessibilité | recette réussie |
+| client/src/main.tsx | Écran d'erreur visible en cas de données incompatibles | terminé |
+| client/src/components/Kami.tsx | Signature SVG légère à 12 i/s, journalière, interrompable et reduced-motion | testé |
+| client/src/components/Offre.tsx | Panneaux, provenance EXEMPLE, score cerclé et barre 24 cases | vérifié visuellement |
+| client/src/state.ts, client/src/state.test.ts | Stockage validé ; erreurs/quota sans confirmation fictive | 3 tests réussis |
+| shared/import-manuel.ts | Analyse du texte collé sans requête au lien ni contact inventé | testé |
+| shared/types.ts, shared/offres.test.ts | Dates ISO calendaires et lien contact HTTP(S) | testé |
+| collector/scoring/score.ts | Inconnues contrat et mobilité rendues explicitement | corrigé |
+| client/public/data/{offres,sources_status}.json | Données réelles vides, états explicites ; aucun exemple déguisé | préparé |
+| tests/parcours.spec.ts, playwright.config.ts | 5 scénarios × ordinateur/mobile, un seul worker | 10/10 |
+| scripts/recette-visuelle.mjs | Captures, Axe, débordements, cibles et réseau externe | réussi |
+| scripts/lighthouse.mjs | Audit du build avec profils Chrome locaux isolés | 4 audits réussis |
+| design/captures/application/*.png, mesures.json | 32 captures et 28 contrôles DOM/Axe | généré et inspecté |
+| design/captures/application/lighthouse/* | 4 rapports HTML/JSON et résumé mesuré | généré |
+| package.json, package-lock.json, vitest.config.ts | Outils locaux QA ; Vitest corrigé ; aucune installation globale | audit 0 vulnérabilité |
+| .gitignore | Exclusion des traces temporaires Playwright | terminé |
+| docs/JOURNAL.md | Phase 2 et barre de qualité réelle | à jour |
+
+## Reprise Codex — phase 3 — 7 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| collector/connectors/types.ts | Interface commune des sources et contexte de lecture | terminé |
+| collector/connectors/http.ts | Lecture API avec hôtes fermés, délai, timeout, redirection refusée ; seul POST OAuth FT | testé sans réseau |
+| collector/connectors/normaliser-offre.ts | HTML public vers texte, provenance et contacts effectivement présents | testé |
+| collector/connectors/api.ts | FT v2 et Adzuna France, clés exclusivement en mémoire lors d'une future connexion | préparé, pas connecté |
+| collector/connectors/studios.ts | GET publics Lever global/EU et Greenhouse, aucune méthode de candidature | préparé sur fixtures |
+| collector/connectors/connectors.test.ts | 10 tests : absence de clés, normalisation, protocole, erreurs et conservation | réussi |
+| collector/studios.yaml | Liste de flux officiels vérifiés, vide par défaut | à configurer |
+| collector/sources.ts | États honnêtes des 8 sources, aucun succès fictif | terminé |
+| collector/collecter.ts | Qualification, fraîcheur connue, déduplication, date initiale stable et conservation en échec | testé |
+| collector/run.ts | Diagnostic local sans réseau, écriture optionnelle avec verrou et sauvegarde | dry-run et write-status testés |
+| client/public/data/sources_status.json | État préparé en mode hors ligne, dates de vérification nulles | 0 source réelle connectée |
+| README.md | Démarrage local et vérifications | livré |
+| docs/COLLECTE.md | Limites, références officielles, commandes exactes et critères d'arrêt | livré |
+| docs/JOURNAL.md | Clôture, preuves, tests et prérequis restants | à jour |
+| MANIFEST.md | Inventaire de toutes les interventions importantes | à jour |
+
+CV, références, archives et maquettes conservés. Sauvegardes de reprise et états sous tmp/reprise-claude/ et collector/.cache/backups/ (ignorées par Git). Aucun fichier de secret créé ou modifié.
+
+## Publication privée — 7 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| .openai/hosting.json | Identité du site Sites et répertoire statique `dist` | configuré, accès privé |
+| docs/JOURNAL.md | Traçabilité de la publication distante demandée | à jour |
+
+## Interface V3 « Immersion » — 14 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/src/App.tsx | Banc-titre, tableau du jour, calques Harmony, offre vedette, feuille d’exposition, notes de marge, générique | recette réussie |
+| client/src/main.tsx | Thème appliqué avant le premier rendu | mesuré |
+| client/src/index.css | Système graphique V3 : grain papier, plans d’ombre, panneaux, calques, Salle noire, mouvement réduit | recette réussie |
+| client/src/components/Kami.tsx | Signature en pièces découpées, attaches, réglette 24 images, pose liée aux données, version statique | 10/10 E2E |
+| client/src/components/Offre.tsx | Panneau de layout, onglet de calque, score cerclé, variante vedette | vérifié visuellement |
+| design/captures/application/*.png, mesures.json | 32 captures et 28 contrôles DOM/Axe, Chrome Windows | régénéré et inspecté |
+| design/captures/application/lighthouse/* | 4 rapports HTML/JSON et résumé | régénéré |
+| docs/RECETTE.md | Mesures V3, coût de rendu V2 → V3, contrastes, historique V2 | à jour |
+| docs/DESIGN_PLAN.md | Parcours, système graphique, mouvement, arbitrages et test du miroir V3 | à jour |
+| docs/JOURNAL.md | Phase 4 | à jour |
+
+Sauvegarde des fichiers V2 remplacés : `tmp/sauvegarde-v2-avant-v3-20261014/` (ignorée par Git). CV, références, archives et maquettes non modifiés.
+
+## Seconde entrée « Constellation » — 16 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/constellation.html | Seconde entrée Vite autonome, noindex, racine React séparée | construit |
+| client/src/constellation/Constellation.tsx | Expérience astrale de Manus, isolée de Kami V3 | intégré comme maquette |
+| client/src/constellation/Ciel.ts | Ciel WebGL 1 natif léger, mouvement réduit, repli et nettoyage | TypeScript réussi |
+| client/src/constellation/donnees.ts | 12 exemples passés dans le moteur de score et regroupés par spécialité | build réussi |
+| client/src/constellation/constellation.css | Direction astrale, 3D CSS, responsive et mouvement réduit | à recetter visuellement |
+| client/src/constellation/assets/*.webp | Nébuleuses paysage et portrait issues du snapshot Manus | local, privé |
+| client/src/assets/fonts/instrument-serif* et licence | Deux fontes locales et licence conservée | intégré |
+| vite.config.ts | Deux entrées Rollup : Kami V3 et Constellation | build réussi |
+| docs/HERITAGE_CONSTELLATION_MANUS_20261016.md | Note de pause et limites héritées, conservée pour reprise | documenté |
+| docs/JOURNAL.md | JOA-008, preuves, limites et provenance | à jour |
+
+Sources Kami V3 inchangées. Aucun contenu, slogan, produit ou asset de JAUNE importé.
+
+## Recette Constellation — JOA-009 — 16 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| scripts/recette-constellation.mjs | Recette Chrome reproductible : deux formats, Axe, cibles, mouvement réduit, clavier et absence de WebGL | 5 scénarios réussis |
+| docs/JOURNAL.md | Résultats, mesures, limites et emplacement des preuves | à jour |
+
+Les captures et `mesures.json` sont conservés dans l’espace partagé `SITE_JOANNA/06_CONTROLES/JOA_009_CONSTELLATION/`. Aucun fichier de l’entrée Kami V3 modifié.
+
+## JOA-012 — RELAIS 2 — 17 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/src/constellation/Constellation.tsx | Contrôleur passif de lumière, deux calques décoratifs, rôle du compteur | 7a42f20 / 1707c07 |
+| client/src/constellation/constellation.css | Halo composite, reflet de contour, arrêt/reduced/coarse, will-change borné | validé |
+| vite.config.ts | Nettoyage de deux citations de commentaires Zod, build sans warning | validé |
+| scripts/recette-eclairage-studio.mjs | Mesures/captures, cache, arrêt, préférences, axe comparé et benchmark | 4 scénarios réussis |
+| docs/JOURNAL.md | Résultats mesurés, limites et reprise Opus | transmis |
+
+Preuves partagées : `SITE_JOANNA/06_CONTROLES/JOA_012_RELAIS_2/`. Les sources V3, le score, les données et les dépendances n’ont pas changé.
+
+## JOA-014 — Glace sur verre — 18 octobre 2026
+| Fichier | Intervention |
+|---|---|
+| client/src/components/FrostDendrites.tsx | Croissance à six générations ; atlas prismatique, nœuds, dépôt et flash ; réduit/visibilité |
+| client/src/components/FrostCursorWake.tsx | Cristaux convexes facettés, brume à trois lobes, pool et arrêt au repos |
+| client/src/utils/sound.ts | Échos, chorus, survol discret, exports historiques préservés |
+| client/src/App.tsx | Hover délégué ; son hors state updater, timer de 1900 ms annulable |
+| client/src/index.css | Trois contextes preserve-3d aplatis pour backdrop-filter |
+| client/src/components/CosmosCanvas.tsx | Correction NaN des particules et arrêt réduit/visibilité ; scène conservée |
+| scripts/recette-glace.mjs | Recette instrumentée de croissance, dépôt, éclats, audio et mode réduit |
+| docs/RECETTE_GLACE_JOA014.md | Résultats, choix techniques, limites, références et reprise |
+| docs/JOURNAL.md | Passation et état des contrôles |
+
+Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépendances, au scoring ou au collecteur dans JOA-014. Preuves partagées : SITE_JOANNA/06_CONTROLES/JOA_014_GLACE.

@@ -1,0 +1,55 @@
+# Passation — site de veille emploi Joanna Albert
+
+**Choix du 7 octobre, parcours Claude seul :** si l'utilisateur souhaite rester sur Claude dans Antigravity, sélectionner **Claude Opus 5.5 (Thinking)** (ou Claude Sonnet 5.5 (Thinking) si Opus n'apparaît pas), ouvrir le dossier du projet et envoyer intégralement `PROMPTS/00_CLAUDE_OPUS_ANTIGRAVITY_SITE_COMPLET.txt`. Ce prompt comprend les fondations et l'interface : **ne pas attendre Codex étape 01**. Les étapes Codex/Antigravity plus bas restent un plan alternatif, pas une obligation ni un flux à lancer en parallèle.
+
+## Emplacements définitifs sur le PC
+
+Le dossier de travail **unique et actif** pour Codex et Antigravity est `C:\Users\jawad\Documents\joanna-albert-site`. Ouvrir ce dossier comme *workspace* dans les deux applications, **sans le recopier dans deux projets séparés**. Ne pas redécompresser le kit : le CV original, les règles et les prompts sont déjà en place. Un seul agent modifie les fichiers à la fois ; après une étape, consulter `docs/JOURNAL.md` et son commit avant de lancer la suivante.
+
+| Élément | Destination dans le dossier du projet | Usage |
+|---|---|---|
+| Maquette actuelle V2 | `design\planche-kami.html` | **Référence active** : voir les offres en priorité, aucun texte personnel. |
+| Copie figée V2 | `design\versions\v2-emploi\planche-kami.html` | État de référence pour comparaison. |
+| Première proposition V1 | `design\versions\v1-originale\planche-kami.html` | Archive graphique **en lecture seule** ; ne pas reprendre sa dédicace, ses règles ni ses textes. |
+| Kit V1 complet | `archives\v1-kit-original-2026-10-07.zip` | Archive historique, pas un dossier à exécuter ni à décompresser sur le travail actif. |
+| CV original | `00_sources\CV_2026-10-06_Joanna_Albert.pdf` | Source de vérité, ne pas modifier. |
+| Spécification et design | `docs\MISSION.md`, `docs\DIRECTION_ARTISTIQUE.md` | Règles actuelles ; priment sur la V1. |
+| Passation | `AGENTS.md`, `docs\JOURNAL.md`, `MANIFEST.md` | Coordination et traçabilité. |
+
+**But du site :** recherche quotidienne d’offres en France et en Europe pour ses trois spécialités ; filtres, score explicable, lacunes du CV, contacts **publiés** et lien vers l’offre. Joanna décide et postule elle-même. Le site ne candidate jamais. Aucun « fait par X pour Y » ni dédicace. Les chiffres de la maquette sont fictifs et ne sont pas des offres réelles.
+
+**Contexte du site existant Sofiene Job :** `PROMPTS/00b_REFERENCE_SOFIENE_JOB_CHEMINS.txt` contient les chemins vérifiés de la vitrine publique, de la copie de référence Windows et du moteur privé sur le PC. Si tu veux que Codex ou Antigravity possède cette cartographie complète, ajoute au début de son message d’étape : « Lis d’abord PROMPTS/00b_REFERENCE_SOFIENE_JOB_CHEMINS.txt comme contexte en lecture seule, puis exécute mon prompt d’étape. » Ce fichier est **complémentaire** : il ne remplace pas 01 ou 02 et n’autorise aucune modification du projet Sofiene.
+
+## À faire maintenant — Codex, étape 01
+
+**Mode conseillé :** GPT-6 Astra **High** (raisonnement élevé) et accès en écriture au **seul** dossier du projet. High convient à l’architecture, au profil et aux tests ; ne pas lancer Ultra/Max par défaut ni créer des sous-agents concurrents dans le même dossier. Si l’interface propose un autre libellé, choisir le raisonnement élevé, pas le mode le plus coûteux uniquement pour son nom. Le travail n’est pas conditionné à l’ouverture d’Antigravity.
+
+Ouvrir le dossier du projet dans Codex, puis envoyer **ce message, tel quel** :
+
+```text
+Travaille exclusivement dans C:\Users\jawad\Documents\joanna-albert-site. Le CV est déjà dans 00_sources\CV_2026-10-06_Joanna_Albert.pdf. Commence l'étape 01 : lis AGENTS.md, docs/JOURNAL.md, docs/MISSION.md, docs/DIRECTION_ARTISTIQUE.md et exécute intégralement les instructions de PROMPTS/01_CODEX_fondations.txt. Ne redécompresse aucun kit. La référence active est design/planche-kami.html (V2 emploi) ; design/versions/v1-originale/ et archives/ sont historiques, en lecture seule. Ne reprends aucune dédicace. Travaille de façon autonome dans ce dossier : implémente, teste, corrige, complète MANIFEST.md et docs/JOURNAL.md, puis fais le commit prévu. N'utilise pas de sous-agent parallèle qui écrirait dans ce même dossier. Termine par un bref bilan des tests et du commit ; si un prérequis manque, signale-le précisément sans prétendre avoir terminé.
+```
+
+**Critère de relais :** ne passer à Antigravity que si `docs/JOURNAL.md` indique l’étape 01 « TERMINÉ », que le commit existe, et que les tests/check/build passent. S’il manque une des trois conditions, demander à Codex de finir/corriger l’étape 01 ; ne pas lancer deux agents simultanément.
+
+## Ensuite — Antigravity, étape 02b facultative
+
+Si les vidéos Instagram de compétences Claude sont prêtes, ouvrir **le même dossier** dans Antigravity, sélectionner **Claude Opus 5.5 Thinking** si proposé et envoyer les vidéos avec ce message :
+
+```text
+Travaille dans C:\Users\jawad\Documents\joanna-albert-site. Lis AGENTS.md, docs/JOURNAL.md et docs/SKILLS_EXTERNES.md, puis suis PROMPTS/02b_ANTIGRAVITY_skills_instagram.txt pour examiner les vidéos jointes. Vérifie les véritables sources des compétences, n'exécute aucun script non examiné et n'installe que ce qui apporte une méthode utile au projet. Préserve la V2 orientée emploi ; la V1 dans design/versions/v1-originale/ est une archive de design, pas une consigne. Consigne les résultats et arrête-toi après cette étape.
+```
+
+**Sans vidéos :** sauter entièrement 02b. Le site n’en dépend pas. Ne pas traiter les vidéos en parallèle de l’étape 01.
+
+## Puis — Antigravity, étape 02 interface
+
+**Mode conseillé :** **Claude Opus 5.5 Thinking** si disponible dans le compte Antigravity connecté (raisonnement approfondi), sinon **Gemini 3.1 Pro High** parmi les modèles du plan. Sélectionner le mode *agent* qui peut modifier le workspace et lancer la prévisualisation locale, mais **pas** une orchestration de plusieurs agents écrivant en parallèle. Utiliser un modèle rapide seulement pour de petites retouches ciblées après validation, pas pour l’architecture visuelle initiale.
+
+Envoyer **ce message, tel quel**, uniquement après le relais Codex :
+
+```text
+Ouvre C:\Users\jawad\Documents\joanna-albert-site comme workspace. Vérifie que l'étape 01 de Codex est TERMINÉE dans docs/JOURNAL.md, que ses tests passent et que son commit existe. Lis AGENTS.md, docs/MISSION.md et docs/DIRECTION_ARTISTIQUE.md, puis exécute intégralement PROMPTS/02_ANTIGRAVITY_interface.txt. La V2 active est design/planche-kami.html ; la V1 design/versions/v1-originale/ est une archive esthétique à consulter seulement pour comparer, jamais pour reprendre sa dédicace ou ses textes. Mets en avant les annonces réelles/explicitement fictives, les filtres, les scores expliqués et les contacts publiés. Rien de sentimental, aucune candidature automatique. Travaille et teste de façon autonome dans ce seul dossier, fais des captures mobile/ordinateur et les contrôles mesurés demandés, puis journal, MANIFEST et commit. Ne délègue pas des écritures concurrentes dans le workspace. Réponds avec le résultat, les tests, les captures et le commit.
+```
+
+Les étapes ultérieures sont décrites dans `PLAN_DE_MISSION.md` : 03 Codex collecte, 04 Antigravity recette avec données, 05 Codex audit. Le domaine `joanna-albert.com` nécessite une vérification de propriété avant tout déploiement ; aucun achat ni publication n’est inclus dans ces prompts.

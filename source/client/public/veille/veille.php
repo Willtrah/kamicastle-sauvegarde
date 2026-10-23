@@ -1,0 +1,1470 @@
+<?php
+/**
+ * La veille de Kami — relit toute seule les vraies annonces d'emploi.
+ *
+ * Ce que fait ce fichier :
+ *  - lit des sources publiques (JobVFX, Ankama, Superprod, AFJV, Magelis) ;
+ *  - ne garde que ce qui ressemble au métier de Joanna (animation 2D, layout, mapping…) ;
+ *  - vérifie que chaque annonce est encore en ligne et pas expirée (lien qui répond, pas de « offre pourvue ») ;
+ *  - écrit le résultat à côté du site (dossier kami_prive/veille), jamais dans les fichiers
+ *    qu'une mise en ligne remplace.
+ *
+ * Quand ça tourne :
+ *  - à la demande du site, au plus toutes les 6 heures (la page des offres le demande en arrivant) ;
+ *  - ou par une tâche planifiée du serveur (ligne de commande : php veille.php).
+ *
+ * Réglages et mots-clés : motifs.json (même dossier). Aucune dépendance.
+ */
+
+// ─── Réglages ────────────────────────────────────────────────────────────────
+const VEILLE_VERSION     = '1.0';
+const INTERVALLE_FRAIS   = 21600;   // 6 h : en dessous, la veille est considérée comme fraîche
+const INTERVALLE_MANUEL  = 900;     // bouton « actualiser » : au plus toutes les 15 min
+const DUREE_MAX          = 110;     // secondes : durée maximale d'une relecture
+const AGE_MAX_AGREGATEUR = 75;      // jours : annonce sans date de fin
+const AGE_MAX_FLUX_ATS   = 300;     // jours : flux officiel d'un studio (ne liste que les offres ouvertes)
+const MAX_OFFRES         = 60;
+const AGENT              = 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)';
+
+const TEAMTAILOR = [
+    ['id' => 'ankama', 'nom' => 'Ankama Recrutement', 'flux' => 'https://recrutement.ankama.com/jobs.rss', 'entreprise' => 'Ankama'],
+];
+const WERECRUIT = [
+    ['id' => 'superprod', 'nom' => 'Superprod — recrutement', 'liste' => 'https://careers.werecruit.io/en/superprod', 'entreprise' => 'Superprod'],
+];
+const HOTES_OK = [
+    'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
+];
+const EUROPE = ['FR', 'BE', 'LU', 'CH', 'ES', 'PT', 'DE', 'NL', 'DK', 'SE', 'NO', 'FI', 'IE', 'GB', 'IT', 'PL', 'CZ', 'HU', 'AT', 'CY', 'MT', 'GR', 'EE', 'LV', 'LT', 'RO', 'BG', 'SK', 'SI', 'HR', 'IS'];
+const FRANCOPHONE = ['FR', 'BE', 'LU', 'CH'];
+
+// ─── Chemins ─────────────────────────────────────────────────────────────────
+$DOC = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/\\');
+if ($DOC === '' || !is_dir($DOC)) {
+    $DOC = dirname(__DIR__);                                  // ligne de commande : .../public_html
+}
+$PRIVE      = dirname($DOC) . '/kami_prive/veille';           // hors du web
+$SNAPSHOT   = $PRIVE . '/snapshot.json';
+$ETAT       = $PRIVE . '/etat.json';
+$VERROU     = $PRIVE . '/verrou.lock';
+$JETON      = $PRIVE . '/jeton.txt';
+$STATIQUE   = $DOC . '/data';
+$JOURNAL    = [];
+$MOTIFS     = null;
+$HOTES_DYN  = [];
+
+// ─── Utilitaires ─────────────────────────────────────────────────────────────
+function maintenant(): string
+{
+    return gmdate('Y-m-d\TH:i:s\Z');
+}
+
+function note(string $message): void
+{
+    global $JOURNAL;
+    $JOURNAL[] = gmdate('H:i:s') . ' ' . $message;
+    if (count($JOURNAL) > 200) {
+        array_shift($JOURNAL);
+    }
+}
+
+function sortir(array $donnees, int $code = 200): void
+{
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    echo json_encode($donnees, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR);
+    exit;
+}
+
+function preparer_dossier(string $chemin): void
+{
+    if (!is_dir($chemin)) {
+        @mkdir($chemin, 0750, true);
+    }
+}
+
+function lire_json(string $chemin, $defaut)
+{
+    if (!is_file($chemin)) {
+        return $defaut;
+    }
+    $brut = @file_get_contents($chemin);
+    if ($brut === false || $brut === '') {
+        return $defaut;
+    }
+    $j = json_decode($brut, true);
+    return $j === null ? $defaut : $j;
+}
+
+function ecrire_json(string $chemin, $donnees): bool
+{
+    preparer_dossier(dirname($chemin));
+    $tmp = $chemin . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    $json = json_encode($donnees, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PRETTY_PRINT);
+    if ($json === false || @file_put_contents($tmp, $json, LOCK_EX) === false) {
+        @unlink($tmp);
+        return false;
+    }
+    return @rename($tmp, $chemin);
+}
+
+function motifs(): array
+{
+    global $MOTIFS;
+    if ($MOTIFS === null) {
+        $MOTIFS = lire_json(__DIR__ . '/motifs.json', []);
+    }
+    return $MOTIFS;
+}
+
+// ─── Texte ───────────────────────────────────────────────────────────────────
+function norm(string $s): string
+{
+    $s = mb_strtolower($s, 'UTF-8');
+    $s = strtr($s, [
+        'à' => 'a', 'â' => 'a', 'ä' => 'a', 'á' => 'a', 'ã' => 'a', 'å' => 'a', 'ç' => 'c',
+        'è' => 'e', 'é' => 'e', 'ê' => 'e', 'ë' => 'e', 'ì' => 'i', 'í' => 'i', 'î' => 'i', 'ï' => 'i',
+        'ñ' => 'n', 'ò' => 'o', 'ó' => 'o', 'ô' => 'o', 'ö' => 'o', 'õ' => 'o', 'ù' => 'u', 'ú' => 'u',
+        'û' => 'u', 'ü' => 'u', 'ý' => 'y', 'ÿ' => 'y', 'œ' => 'oe', 'æ' => 'ae',
+        '’' => "'", '‘' => "'", '`' => "'", '´' => "'", '–' => '-', '—' => '-',
+    ]);
+    $s = preg_replace('/\s+/u', ' ', $s);
+    return trim((string)$s);
+}
+
+function couper(string $t, int $max): string
+{
+    if (mb_strlen($t, 'UTF-8') <= $max) {
+        return $t;
+    }
+    return rtrim(mb_substr($t, 0, $max - 1, 'UTF-8')) . '…';
+}
+
+/** Transforme du HTML (même encodé deux fois, comme chez Teamtailor) en texte lisible. */
+function html_vers_texte(string $h, int $max = 2500): string
+{
+    if (strpos($h, '&lt;') !== false && strpos($h, '<') === false) {
+        $h = html_entity_decode($h, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+    $h = (string)preg_replace('#<(script|style)[^>]*>.*?</\1>#is', ' ', $h);
+    $h = (string)preg_replace('#<\s*(br|/p|/li|/h[1-6]|/div|/ul|/ol|/tr)\b[^>]*>#i', "\n", $h);
+    $h = (string)preg_replace('#<li[^>]*>#i', '• ', $h);
+    $t = html_entity_decode(strip_tags($h), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $t = (string)preg_replace('/[ \t\x{00A0}]+/u', ' ', $t);
+    $t = (string)preg_replace('/ ?\n ?/', "\n", $t);
+    $t = (string)preg_replace('/\n{3,}/', "\n\n", $t);
+    return couper(trim($t), $max);
+}
+
+/** Contenu d'une balise XML simple (CDATA retiré). */
+function balise(string $xml, string $nom): string
+{
+    $n = preg_quote($nom, '#');
+    if (!preg_match('#<' . $n . '(?:\s[^>]*)?>(.*?)</' . $n . '>#s', $xml, $m)) {
+        return '';
+    }
+    return trim((string)preg_replace('#^<!\[CDATA\[(.*)\]\]>$#s', '$1', trim($m[1])));
+}
+
+function date_vers_iso(string $s): ?string
+{
+    $s = trim($s);
+    if ($s === '') {
+        return null;
+    }
+    try {
+        $d = new DateTimeImmutable($s);
+        return $d->format('Y-m-d');
+    } catch (Throwable $e) {
+        return null;
+    }
+}
+
+function jours_depuis(?string $date): ?int
+{
+    if ($date === null) {
+        return null;
+    }
+    $t = strtotime($date);
+    return $t === false ? null : (int)floor((time() - $t) / 86400);
+}
+
+// ─── Réseau ──────────────────────────────────────────────────────────────────
+function hote_de(string $url): string
+{
+    return strtolower((string)parse_url($url, PHP_URL_HOST));
+}
+
+/** Une page d'employeur citée par une annonce (ATS : Workable, Lever, BambooHR…) : https, vrai nom de domaine public. */
+function autoriser_hote_externe(string $url): bool
+{
+    global $HOTES_DYN;
+    $p = parse_url($url);
+    if (!is_array($p) || ($p['scheme'] ?? '') !== 'https' || empty($p['host']) || isset($p['user']) || isset($p['pass'])) {
+        return false;
+    }
+    if (isset($p['port']) && (int)$p['port'] !== 443) {
+        return false;
+    }
+    $h = strtolower((string)$p['host']);
+    if (filter_var($h, FILTER_VALIDATE_IP) || strpos($h, '.') === false) {
+        return false;
+    }
+    $ip = gethostbyname($h);
+    if ($ip === $h || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+        return false;
+    }
+    $HOTES_DYN[$h] = true;
+    return true;
+}
+
+function hote_autorise(string $url): bool
+{
+    global $HOTES_DYN;
+    $h = hote_de($url);
+    if ($h === '' || !preg_match('#^https?://#i', $url)) {
+        return false;
+    }
+    if (in_array($h, HOTES_OK, true) || isset($HOTES_DYN[$h])) {
+        return true;
+    }
+    foreach (TEAMTAILOR as $s) {
+        if ($h === hote_de($s['flux'])) {
+            return true;
+        }
+    }
+    foreach (WERECRUIT as $s) {
+        if ($h === hote_de($s['liste'])) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function options_curl(string $url, int $delai): array
+{
+    return [
+        CURLOPT_URL            => $url,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_MAXREDIRS      => 4,
+        CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_TIMEOUT        => $delai,
+        CURLOPT_USERAGENT      => AGENT,
+        CURLOPT_ENCODING       => '',
+        CURLOPT_HTTPHEADER     => [
+            'Accept: text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.8',
+            'Accept-Language: fr,en;q=0.7',
+        ],
+    ];
+}
+
+function reponse_curl($ch, int $codeCurl, $corps): array
+{
+    return [
+        'code'   => (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE),
+        'url'    => (string)curl_getinfo($ch, CURLINFO_EFFECTIVE_URL),
+        'corps'  => is_string($corps) ? $corps : '',
+        'erreur' => $codeCurl !== 0 ? (string)curl_strerror($codeCurl) : '',
+    ];
+}
+
+function http_get(string $url, int $delai = 20): array
+{
+    if (!hote_autorise($url)) {
+        return ['code' => 0, 'url' => $url, 'corps' => '', 'erreur' => 'hôte non autorisé'];
+    }
+    $ch = curl_init();
+    curl_setopt_array($ch, options_curl($url, $delai));
+    $corps = curl_exec($ch);
+    $r = reponse_curl($ch, curl_errno($ch), $corps);
+    unset($ch);
+    return $r;
+}
+
+/** Plusieurs pages à la fois (au plus $simultanes en parallèle). Retourne url => réponse. */
+function http_multi(array $urls, int $simultanes = 5, int $delai = 20): array
+{
+    $urls = array_values(array_unique($urls));
+    $resultats = [];
+    $total = count($urls);
+    if ($total === 0) {
+        return $resultats;
+    }
+    $mh = curl_multi_init();
+    $enCours = [];
+    $suivant = 0;
+    do {
+        while ($suivant < $total && count($enCours) < $simultanes) {
+            $url = $urls[$suivant++];
+            if (!hote_autorise($url)) {
+                $resultats[$url] = ['code' => 0, 'url' => $url, 'corps' => '', 'erreur' => 'hôte non autorisé'];
+                continue;
+            }
+            $ch = curl_init();
+            curl_setopt_array($ch, options_curl($url, $delai));
+            curl_multi_add_handle($mh, $ch);
+            $enCours[spl_object_id($ch)] = [$url, $ch];
+        }
+        $actif = 0;
+        curl_multi_exec($mh, $actif);
+        while (($info = curl_multi_info_read($mh)) !== false) {
+            $ch = $info['handle'];
+            $id = spl_object_id($ch);
+            if (isset($enCours[$id])) {
+                $url = $enCours[$id][0];
+                $resultats[$url] = reponse_curl($ch, (int)$info['result'], curl_multi_getcontent($ch));
+                unset($enCours[$id]);
+            }
+            curl_multi_remove_handle($mh, $ch);
+        }
+        if (count($enCours) > 0 || $suivant < $total) {
+            if (curl_multi_select($mh, 1.0) === -1) {
+                usleep(30000);
+            }
+        }
+    } while (count($enCours) > 0 || $suivant < $total);
+    curl_multi_close($mh);
+    return $resultats;
+}
+
+// ─── Pays, contrat, télétravail ──────────────────────────────────────────────
+const NOMS_PAYS = [
+    'FR' => 'France', 'BE' => 'Belgique', 'LU' => 'Luxembourg', 'CH' => 'Suisse', 'ES' => 'Espagne', 'PT' => 'Portugal',
+    'DE' => 'Allemagne', 'NL' => 'Pays-Bas', 'DK' => 'Danemark', 'SE' => 'Suède', 'NO' => 'Norvège', 'FI' => 'Finlande',
+    'IE' => 'Irlande', 'GB' => 'Royaume-Uni', 'IT' => 'Italie', 'PL' => 'Pologne', 'CZ' => 'Tchéquie', 'HU' => 'Hongrie',
+    'AT' => 'Autriche', 'CY' => 'Chypre', 'MT' => 'Malte', 'GR' => 'Grèce', 'EE' => 'Estonie', 'LV' => 'Lettonie',
+    'LT' => 'Lituanie', 'RO' => 'Roumanie', 'BG' => 'Bulgarie', 'SK' => 'Slovaquie', 'SI' => 'Slovénie', 'HR' => 'Croatie',
+    'IS' => 'Islande',
+];
+
+const PAYS_SLUG = [
+    'france' => 'FR', 'belgium' => 'BE', 'luxembourg' => 'LU', 'switzerland' => 'CH', 'spain' => 'ES', 'portugal' => 'PT',
+    'germany' => 'DE', 'netherlands' => 'NL', 'denmark' => 'DK', 'sweden' => 'SE', 'norway' => 'NO', 'finland' => 'FI',
+    'ireland' => 'IE', 'united-kingdom' => 'GB', 'italy' => 'IT', 'poland' => 'PL', 'czech-republic' => 'CZ',
+    'hungary' => 'HU', 'austria' => 'AT', 'cyprus' => 'CY', 'malta' => 'MT', 'greece' => 'GR', 'estonia' => 'EE',
+    'latvia' => 'LV', 'lithuania' => 'LT', 'romania' => 'RO', 'bulgaria' => 'BG', 'slovakia' => 'SK', 'slovenia' => 'SI',
+    'croatia' => 'HR', 'iceland' => 'IS',
+];
+
+function code_pays(string $nom): ?string
+{
+    $n = norm($nom);
+    if (strlen($n) === 2 && in_array(strtoupper($n), EUROPE, true)) {
+        return strtoupper($n);
+    }
+    $table = [
+        'france' => 'FR', 'belgique' => 'BE', 'belgium' => 'BE', 'luxembourg' => 'LU', 'suisse' => 'CH', 'switzerland' => 'CH',
+        'espagne' => 'ES', 'spain' => 'ES', 'portugal' => 'PT', 'allemagne' => 'DE', 'germany' => 'DE', 'pays-bas' => 'NL',
+        'netherlands' => 'NL', 'danemark' => 'DK', 'denmark' => 'DK', 'suede' => 'SE', 'sweden' => 'SE', 'norvege' => 'NO',
+        'norway' => 'NO', 'finlande' => 'FI', 'finland' => 'FI', 'irlande' => 'IE', 'ireland' => 'IE', 'royaume-uni' => 'GB',
+        'united kingdom' => 'GB', 'uk' => 'GB', 'italie' => 'IT', 'italy' => 'IT', 'pologne' => 'PL', 'poland' => 'PL',
+        'tchequie' => 'CZ', 'czech republic' => 'CZ', 'czechia' => 'CZ', 'hongrie' => 'HU', 'hungary' => 'HU',
+        'autriche' => 'AT', 'austria' => 'AT', 'chypre' => 'CY', 'cyprus' => 'CY', 'malte' => 'MT', 'malta' => 'MT',
+        'grece' => 'GR', 'greece' => 'GR', 'estonie' => 'EE', 'estonia' => 'EE', 'lettonie' => 'LV', 'latvia' => 'LV',
+        'lituanie' => 'LT', 'lithuania' => 'LT', 'roumanie' => 'RO', 'romania' => 'RO', 'bulgarie' => 'BG', 'bulgaria' => 'BG',
+        'slovaquie' => 'SK', 'slovakia' => 'SK', 'slovenie' => 'SI', 'slovenia' => 'SI', 'croatie' => 'HR', 'croatia' => 'HR',
+        'islande' => 'IS', 'iceland' => 'IS',
+    ];
+    return $table[$n] ?? null;
+}
+
+/** Classe un court texte (intitulé, champ « type de contrat » d'une source) en type de contrat. */
+function classer_contrat(string $v): string
+{
+    $t = norm($v);
+    if (preg_match('/\bcddu\b|intermittent/', $t)) {
+        return 'CDDU';
+    }
+    if (preg_match('/\balternance\b|apprenti|apprenticeship|professionnalisation/', $t)) {
+        return 'Alternance';
+    }
+    if (preg_match('/\bstage\b|stagiaire|\bintern(ship)?\b/', $t)) {
+        return 'Stage';
+    }
+    if (preg_match('/\bcdi\b|permanent|indefinite|full[- ]time employee/', $t)) {
+        return 'CDI';
+    }
+    if (preg_match('/\bcdd\b|fixed[- ]term|temporary|temporaire|duree determinee/', $t)) {
+        return 'CDD';
+    }
+    if (preg_match('/freelance|free-lance|independant/', $t)) {
+        return 'Freelance';
+    }
+    return 'Inconnu';
+}
+
+/**
+ * Le contrat n'est jamais deviné au hasard dans une longue description (« early-stage » n'est pas un stage) :
+ * 1) mention explicite « Type de contrat : … », 2) intitulé et champ type de la source,
+ * 3) sigles CDI / CDD / CDDU en majuscules, 4) mots anglais sans ambiguïté, 5) salaire « brut/jour » = CDD.
+ */
+function detecter_contrat(string $titre, string $description, string $type = ''): string
+{
+    if (preg_match('/(?:contract type|type de contrat|type of contract)\s*[:：]\s*([^\n\r•|;]{2,60})/iu', $description, $m)) {
+        $c = classer_contrat($m[1]);
+        if ($c !== 'Inconnu') {
+            return $c;
+        }
+    }
+    $c = classer_contrat($titre . ' ' . $type);
+    if ($c !== 'Inconnu' && $c !== 'Freelance') {
+        return $c;
+    }
+    if (preg_match('/\b(CDDU|CDI|CDD)\b/u', $description, $m)) {
+        return $m[1];
+    }
+    if (preg_match('/\b(internship|intern)\b/i', $description)) {
+        return 'Stage';
+    }
+    if (preg_match('/\bapprenticeship\b/i', $description)) {
+        return 'Alternance';
+    }
+    if ($c === 'Freelance') {
+        return 'Freelance';
+    }
+    if (preg_match('/brut ?(\/|par) ?(jour|j)\b/iu', $description)) {
+        return 'CDD';
+    }
+    return 'Inconnu';
+}
+
+function detecter_teletravail(string $texte): string
+{
+    $t = norm($texte);
+    if (preg_match('/teletravail (impossible|non|exclu)|pas de teletravail|sur site|on[- ]?site|presentiel|in[- ]office/', $t)) {
+        return 'sur_site';
+    }
+    if (preg_match('/teletravail (complet|total|integral)|100 ?% ?(remote|teletravail|a distance)|full remote|fully remote|remote only|entierement a distance|distanciel/', $t)) {
+        return 'total';
+    }
+    if (preg_match('/hybride|hybrid|teletravail (partiel|possible|ponctuel)|jours? de teletravail|remote possible|home ?office/', $t)) {
+        return 'hybride';
+    }
+    return 'inconnu';
+}
+
+function extraire_contacts(string $texte): array
+{
+    $contacts = [];
+    if (preg_match_all('/[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}/', $texte, $m)) {
+        foreach (array_unique($m[0]) as $mail) {
+            if (preg_match('/noreply|no-reply|donotreply|privacy|dpo@|rgpd/i', $mail)) {
+                continue;
+            }
+            $contacts[] = ['type' => 'email', 'valeur' => strtolower($mail), 'libelle' => 'Adresse indiquée dans l’annonce'];
+            if (count($contacts) >= 3) {
+                break;
+            }
+        }
+    }
+    return $contacts;
+}
+
+// ─── Pertinence ──────────────────────────────────────────────────────────────
+function compter(string $cle, string $texte): int
+{
+    $M = motifs();
+    if (empty($M[$cle])) {
+        return 0;
+    }
+    return (int)@preg_match_all('~' . $M[$cle] . '~u', $texte);
+}
+
+/** Dit si une annonce ressemble au métier de Joanna. Même logique que tmp/veille/test_pertinence.cjs. */
+function pertinence(string $titre, string $texte): array
+{
+    $M = motifs();
+    $t = norm($titre);
+    $d = norm($texte);
+    $s = 0;
+    if (compter('fort2d', $t)) {
+        $s += compter('mixte23', $t) ? 2 : 5;            // « 2D/3D » : ambigu, on n'y croit qu'à moitié
+    } elseif (compter('anim', $t)) {
+        $s += 3;
+    } elseif (compter('direction', $t)) {
+        $s += 2;
+        if (compter('titreanim', $t)) {
+            $s += 2;
+        }
+    }
+    $n = compter('desc2d', $d);
+    $s += ($n >= 3) ? 2 : (($n >= 1) ? 1 : 0);
+    if (compter('exclu', $t) && !compter('fort2d', $t)) {
+        $s -= 6;
+    }
+    $vfx = compter('descvfx', $d);
+    if ($vfx >= 2 && !compter('outils2d', $d)) {
+        $s -= 5;                                         // « 2D supervisor » en effets visuels (Nuke, Maya…)
+    } elseif ($vfx > 0 && $n === 0) {
+        $s -= 2;
+    }
+    return ['score' => $s, 'ok' => $s >= (int)($M['seuil'] ?? 4)];
+}
+
+/** Vrai si la page annonce que l'offre est terminée. */
+function page_fermee(string $html): bool
+{
+    $M = motifs();
+    $titre = '';
+    if (preg_match('#<title[^>]*>(.*?)</title>#is', $html, $m)) {
+        $titre = $m[1];
+    }
+    $debut = mb_substr(html_vers_texte($html, 1800), 0, 900, 'UTF-8');
+    $vu = norm($titre . ' ' . $debut);
+    foreach (($M['fermeture'] ?? []) as $f) {
+        if ($f !== '' && strpos($vu, $f) !== false) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// ─── JSON-LD (fiche d'emploi lisible par les moteurs de recherche) ───────────
+function trouver_job_posting(string $html): ?array
+{
+    if (!preg_match_all('#<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>#is', $html, $m)) {
+        return null;
+    }
+    foreach ($m[1] as $brut) {
+        $brut = (string)preg_replace('/[\x00-\x1F]+/', ' ', $brut);
+        $j = json_decode($brut, true);
+        if (!is_array($j)) {
+            continue;
+        }
+        $liste = isset($j['@graph']) && is_array($j['@graph']) ? $j['@graph'] : (array_keys($j) === range(0, count($j) - 1) ? $j : [$j]);
+        foreach ($liste as $x) {
+            if (is_array($x) && isset($x['@type']) && (string)$x['@type'] === 'JobPosting') {
+                return $x;
+            }
+        }
+    }
+    return null;
+}
+
+function premier($v)
+{
+    if (is_array($v) && isset($v[0])) {
+        return $v[0];
+    }
+    return $v;
+}
+
+/** Construit une offre à partir d'une fiche JSON-LD. Retourne null si ce n'est pas exploitable. */
+function offre_depuis_jsonld(array $ld, array $src, string $urlPage): ?array
+{
+    $titre = trim(html_vers_texte((string)($ld['title'] ?? ''), 200));
+    $org = $ld['hiringOrganization'] ?? [];
+    $entreprise = is_array($org) ? trim((string)($org['name'] ?? '')) : trim((string)$org);
+    if ($titre === '' || $entreprise === '') {
+        return null;
+    }
+    $lieu = premier($ld['jobLocation'] ?? []);
+    $adresse = is_array($lieu) ? ($lieu['address'] ?? []) : [];
+    $ville = is_array($adresse) ? trim((string)($adresse['addressLocality'] ?? '')) : '';
+    $paysBrut = '';
+    if (is_array($adresse)) {
+        $p = $adresse['addressCountry'] ?? '';
+        $paysBrut = is_array($p) ? (string)($p['name'] ?? '') : (string)$p;
+    }
+    $code = code_pays($paysBrut);
+    $description = html_vers_texte((string)($ld['description'] ?? ''), 2500);
+    $type = is_array($ld['employmentType'] ?? null) ? implode(' ', $ld['employmentType']) : (string)($ld['employmentType'] ?? '');
+    $contrat = detecter_contrat($titre, $description, $type);
+    $tele = detecter_teletravail($description);
+    if ($tele === 'inconnu' && stripos((string)($ld['jobLocationType'] ?? ''), 'TELECOMMUTE') !== false) {
+        $tele = 'total';
+    }
+    $skills = is_array($ld['skills'] ?? null) ? implode(' ', $ld['skills']) : (string)($ld['skills'] ?? '');
+    $url = trim((string)($ld['url'] ?? ''));
+    if ($url === '' || hote_de($url) !== hote_de($urlPage)) {
+        $url = $urlPage;
+    }
+    return [
+        '_texte'      => $titre . ' ' . $description . ' ' . $skills,
+        '_fin'        => date_vers_iso((string)($ld['validThrough'] ?? '')),
+        'origine'     => 'reelle',
+        'titre'       => couper($titre, 200),
+        'entreprise'  => couper($entreprise, 120),
+        'lieu'        => [
+            'ville'    => $ville !== '' ? couper($ville, 80) : null,
+            'pays'     => $code !== null ? NOMS_PAYS[$code] : ($paysBrut !== '' ? couper($paysBrut, 60) : null),
+            'codePays' => $code,
+        ],
+        'teletravail' => $tele,
+        'contrat'     => $contrat,
+        'dureeLibelle'       => null,
+        'experienceLibelle'  => null,
+        'datePublication'    => date_vers_iso((string)($ld['datePosted'] ?? '')),
+        'description' => $description,
+        'urlOrigine'  => $url,
+        'sources'     => [['sourceId' => $src['id'], 'nom' => $src['nom'], 'url' => $url, 'vuLe' => gmdate('Y-m-d')]],
+        'contacts'    => extraire_contacts($description),
+        'contactsNote' => null,
+    ];
+}
+
+function nouvel_etat_source(string $id, string $nom, string $acces, string $couverture): array
+{
+    return [
+        'id' => $id, 'nom' => $nom, 'acces' => $acces, 'couverture' => $couverture, 'statut' => 'erreur',
+        'derniereVerification' => null, 'nbOffres' => 0, 'message' => 'Pas encore lue.', 'prerequis' => [],
+    ];
+}
+
+function etat_ok(array $etat, int $examinees, int $retenues, string $detail = ''): array
+{
+    $etat['statut'] = 'ok';
+    $etat['derniereVerification'] = maintenant();
+    $etat['nbOffres'] = $retenues;
+    $etat['message'] = $examinees . ' annonce' . ($examinees > 1 ? 's' : '') . ' examinée' . ($examinees > 1 ? 's' : '')
+        . ', ' . $retenues . ' retenue' . ($retenues > 1 ? 's' : '') . ' pour Joanna.' . ($detail !== '' ? ' ' . $detail : '');
+    return $etat;
+}
+
+function etat_erreur(array $etat, string $pourquoi): array
+{
+    $etat['statut'] = 'erreur';
+    $etat['message'] = 'Lecture impossible pour l’instant (' . $pourquoi . '). Les annonces déjà vérifiées restent affichées si elles sont récentes.';
+    return $etat;
+}
+
+// ─── Source : JobVFX (plan du site + fiches) ─────────────────────────────────
+function source_jobvfx(): array
+{
+    $src = ['id' => 'jobvfx', 'nom' => 'JobVFX'];
+    $etat = nouvel_etat_source('jobvfx', 'JobVFX', 'page_publique', 'Animation, jeu vidéo et effets visuels en Europe');
+    $r = http_get('https://jobvfx.com/sitemaps/jobs-1.xml', 40);
+    if ($r['code'] !== 200 || strpos($r['corps'], '<urlset') === false) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'plan du site indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    preg_match_all('#<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>#', $r['corps'], $m, PREG_SET_ORDER);
+    $limite = strtotime('-' . AGE_MAX_AGREGATEUR . ' days');
+    $largeRole = '~animat|2d|storyboard|layout|rigg|motion|illustr|character-design|concept|background|clean|colo|mapping|art-director|production-designer|visual-dev|poseur|posing|decor|graphiste~i';
+    $coeurRole = '~animator-2d|2d-animator|cut-?out|harmony|storyboard|layout-(artist|supervisor)(?!-3d)|rigging-artist-2d|poseur|posing|layout-supervisor-2d~i';
+    $candidats = [];
+    foreach ($m as $x) {
+        $url = trim($x[1]);
+        $lm = strtotime($x[2]);
+        if ($lm === false || $lm < $limite) {
+            continue;
+        }
+        $pos = strpos($url, '/jobs/');
+        if ($pos === false) {
+            continue;
+        }
+        $slug = trim(substr($url, $pos + 6), '/');
+        $code = null;
+        foreach (PAYS_SLUG as $mot => $c) {
+            if (strpos($slug, '-' . $mot . '-') !== false) {
+                $code = $c;
+                break;
+            }
+        }
+        if ($code === null) {
+            continue;
+        }
+        $regle = in_array($code, FRANCOPHONE, true) ? $largeRole : $coeurRole;
+        if (!preg_match($regle, $slug)) {
+            continue;
+        }
+        $candidats[] = ['url' => $url, 'lm' => $lm];
+    }
+    usort($candidats, function ($a, $b) {
+        return $b['lm'] <=> $a['lm'];
+    });
+    $examinees = count($candidats);
+    $candidats = array_slice($candidats, 0, 55);
+    $pages = http_multi(array_column($candidats, 'url'), 6, 25);
+    $offres = [];
+    $mortes = 0;
+    foreach ($candidats as $c) {
+        $p = $pages[$c['url']] ?? null;
+        if ($p === null || $p['code'] < 200 || $p['code'] >= 300) {
+            $mortes++;
+            continue;
+        }
+        $ld = trouver_job_posting($p['corps']);
+        if ($ld === null) {
+            continue;
+        }
+        $o = offre_depuis_jsonld($ld, $src, $c['url']);
+        if ($o === null) {
+            continue;
+        }
+        $o['id'] = 'jvfx-' . substr(md5($o['urlOrigine']), 0, 10);
+        $o['_verifie'] = true;
+        // Le bouton « postuler » de la fiche donne soit la page de l'employeur, soit son adresse e-mail.
+        $o['_employeur'] = null;
+        if (preg_match('#<(?:button|a)[^>]*id="slug-apply-btn"[^>]*>#i', $p['corps'], $bm)) {
+            if (preg_match('#data-url="([^"]+)"#', $bm[0], $um)) {
+                $o['_employeur'] = html_entity_decode($um[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            }
+            if (preg_match('#data-email-b64="([^"]+)"#', $bm[0], $em)) {
+                $dec = base64_decode($em[1], true);
+                if (is_string($dec) && filter_var(trim($dec), FILTER_VALIDATE_EMAIL)) {
+                    $mail = strtolower(trim($dec));
+                    $deja = false;
+                    foreach ($o['contacts'] as $ct) {
+                        if ($ct['valeur'] === $mail) {
+                            $deja = true;
+                        }
+                    }
+                    if (!$deja) {
+                        array_unshift($o['contacts'], ['type' => 'email', 'valeur' => $mail, 'libelle' => 'Candidature : adresse indiquée par l’employeur']);
+                    }
+                }
+            }
+        }
+        $offres[] = $o;
+    }
+    $offres = filtrer_offres($offres, 'agregateur');
+
+    // Page de l'employeur : si elle répond et n'est pas « pourvue », c'est elle l'annonce d'origine.
+    $aVerifier = [];
+    foreach ($offres as $i => $o) {
+        if (!empty($o['_employeur']) && autoriser_hote_externe($o['_employeur'])) {
+            $aVerifier[$i] = $o['_employeur'];
+        }
+    }
+    $reponses = http_multi(array_values($aVerifier), 6, 20);
+    $directs = 0;
+    foreach ($aVerifier as $i => $u) {
+        $r = $reponses[$u] ?? null;
+        $verdict = $r === null ? 'inconnu' : verdict_page_employeur($r, $u);
+        if ($verdict === 'mort') {
+            note('annonce retirée par l’employeur, écartée : ' . $offres[$i]['titre'] . ' (' . $offres[$i]['entreprise'] . ')');
+            unset($offres[$i]);
+            $mortes++;
+        } elseif ($verdict === 'ok') {
+            $offres[$i]['urlOrigine'] = $u;
+            $directs++;
+            if (count($offres[$i]['contacts']) === 0) {
+                $offres[$i]['contactsNote'] = 'Candidature via la page de l’employeur (lien « Voir l’annonce »).';
+            }
+        }
+    }
+    $offres = array_values($offres);
+    foreach ($offres as $k => $o) {
+        if (count($o['contacts']) === 0 && empty($o['contactsNote'])) {
+            $offres[$k]['contactsNote'] = 'Candidature via le lien de l’annonce.';
+        }
+    }
+    $detail = ($mortes > 0 ? $mortes . ' annonce(s) disparue(s) écartée(s). ' : '') . $directs . ' lien(s) direct(s) vers l’employeur.';
+    return ['offres' => $offres, 'etat' => etat_ok($etat, $examinees, count($offres), $detail)];
+}
+
+/** 'ok' : la page de l'employeur répond normalement ; 'mort' : supprimée ou pourvue ; 'inconnu' : impossible de savoir. */
+function verdict_page_employeur(array $r, string $urlAttendue): string
+{
+    if ($r['code'] === 404 || $r['code'] === 410) {
+        return 'mort';
+    }
+    if ($r['code'] < 200 || $r['code'] >= 300) {
+        return 'inconnu';
+    }
+    if (page_fermee($r['corps'])) {
+        return 'mort';
+    }
+    // Une offre fermée renvoie souvent vers la liste des offres (chemin plus court que celui demandé).
+    $avant = array_values(array_filter(explode('/', (string)parse_url($urlAttendue, PHP_URL_PATH))));
+    $apres = array_values(array_filter(explode('/', (string)parse_url($r['url'], PHP_URL_PATH))));
+    if (hote_de($r['url']) === hote_de($urlAttendue) && count($apres) < count($avant) && count($avant) >= 2) {
+        return 'mort';
+    }
+    return 'ok';
+}
+
+// ─── Sources : flux Teamtailor (Ankama…) ─────────────────────────────────────
+function source_teamtailor(array $s): array
+{
+    $src = ['id' => $s['id'], 'nom' => $s['nom']];
+    $etat = nouvel_etat_source($s['id'], $s['nom'], 'flux_ats', 'Annonces du studio ' . $s['entreprise']);
+    $r = http_get($s['flux'], 30);
+    if ($r['code'] !== 200 || strpos($r['corps'], '<item>') === false) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'flux indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    preg_match_all('#<item>(.*?)</item>#s', $r['corps'], $items);
+    $examinees = count($items[1]);
+    $retenues = [];
+    foreach ($items[1] as $it) {
+        $titre = html_vers_texte(balise($it, 'title'), 200);
+        $lien = trim(balise($it, 'link'));
+        $desc = html_vers_texte(balise($it, 'description'), 2500);
+        if ($titre === '' || $lien === '') {
+            continue;
+        }
+        $p = pertinence($titre, $desc . ' ' . balise($it, 'tt:department'));
+        if (!$p['ok']) {
+            continue;
+        }
+        $pub = date_vers_iso(balise($it, 'pubDate'));
+        $age = jours_depuis($pub);
+        if ($age !== null && $age > AGE_MAX_FLUX_ATS) {
+            continue;
+        }
+        $ville = html_vers_texte(balise($it, 'tt:city'), 80);
+        $code = code_pays(balise($it, 'tt:country'));
+        $remote = strtolower(balise($it, 'remoteStatus'));
+        $tele = $remote === 'hybrid' ? 'hybride' : (($remote === 'full' || $remote === 'fully' || $remote === 'remote') ? 'total' : ($remote === 'none' ? 'sur_site' : detecter_teletravail($desc)));
+        $contrat = detecter_contrat($titre, $desc);
+        $num = preg_match('#/jobs/(\d+)#', $lien, $mm) ? $mm[1] : substr(md5($lien), 0, 8);
+        $retenues[] = [
+            'id' => $s['id'] . '-' . $num,
+            '_texte' => $titre . ' ' . $desc,
+            '_fin' => null,
+            '_verifie' => true,
+            'origine' => 'reelle',
+            'titre' => couper($titre, 200),
+            'entreprise' => $s['entreprise'],
+            'lieu' => ['ville' => $ville !== '' ? $ville : null, 'pays' => $code !== null ? NOMS_PAYS[$code] : null, 'codePays' => $code],
+            'teletravail' => $tele,
+            'contrat' => $contrat,
+            'dureeLibelle' => null,
+            'experienceLibelle' => null,
+            'datePublication' => $pub,
+            'description' => $desc,
+            'urlOrigine' => $lien,
+            'sources' => [['sourceId' => $src['id'], 'nom' => $src['nom'], 'url' => $lien, 'vuLe' => gmdate('Y-m-d')]],
+            'contacts' => extraire_contacts($desc),
+            'contactsNote' => 'Candidature via le bouton « Postuler » de la page de recrutement du studio.',
+        ];
+    }
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, $examinees, count($retenues))];
+}
+
+// ─── Sources : WeRecruit (Superprod…) ────────────────────────────────────────
+/** Extrait la liste JSON des offres incluse dans la page (à partir du premier objet « Title »). */
+function tableau_json_dans_page(string $html, string $debutObjet): ?array
+{
+    $pos = strpos($html, $debutObjet);
+    if ($pos === false || $pos < 1 || $html[$pos - 1] !== '[') {
+        return null;
+    }
+    $deb = $pos - 1;
+    $profondeur = 0;
+    $dansTexte = false;
+    $echappe = false;
+    $len = strlen($html);
+    for ($i = $deb; $i < $len; $i++) {
+        $c = $html[$i];
+        if ($dansTexte) {
+            if ($echappe) {
+                $echappe = false;
+            } elseif ($c === '\\') {
+                $echappe = true;
+            } elseif ($c === '"') {
+                $dansTexte = false;
+            }
+            continue;
+        }
+        if ($c === '"') {
+            $dansTexte = true;
+        } elseif ($c === '[' || $c === '{') {
+            $profondeur++;
+        } elseif ($c === ']' || $c === '}') {
+            $profondeur--;
+            if ($profondeur === 0) {
+                $j = json_decode(substr($html, $deb, $i - $deb + 1), true);
+                return is_array($j) ? $j : null;
+            }
+        }
+    }
+    return null;
+}
+
+function source_werecruit(array $s): array
+{
+    $src = ['id' => $s['id'], 'nom' => $s['nom']];
+    $etat = nouvel_etat_source($s['id'], $s['nom'], 'flux_ats', 'Annonces du studio ' . $s['entreprise']);
+    $r = http_get($s['liste'], 30);
+    if ($r['code'] !== 200) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'page indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $liste = tableau_json_dans_page($r['corps'], '{"Title":{');
+    if ($liste === null) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste des offres introuvable dans la page')];
+    }
+    $examinees = count($liste);
+    $retenues = [];
+    foreach ($liste as $o) {
+        if (!is_array($o)) {
+            continue;
+        }
+        $titre = trim((string)($o['TitleTranslated'] ?? ''));
+        $url = trim((string)($o['Url'] ?? ''));
+        if ($titre === '' || $url === '' || stripos($url, 'spontaneous') !== false) {
+            continue;
+        }
+        $titreNet = trim((string)preg_replace('#\s*F/M\s*$|\s*F/H\s*$|\s*H/F\s*$#i', '', $titre));
+        $pub = date_vers_iso((string)($o['PublicationStartDate'] ?? ''));
+        $age = jours_depuis($pub);
+        if ($age !== null && $age > AGE_MAX_FLUX_ATS) {
+            continue;
+        }
+        // Page de l'offre : texte complet et vérification que la page répond.
+        $page = http_get($url, 25);
+        if ($page['code'] < 200 || $page['code'] >= 300 || page_fermee($page['corps'])) {
+            continue;
+        }
+        $texte = html_vers_texte($page['corps'], 6000);
+        $desc = $texte;
+        if (preg_match('/(Post description|Description du poste)(.*)$/su', $texte, $mm)) {
+            $desc = trim($mm[2]);
+        }
+        $desc = couper($desc, 2500);
+        $p = pertinence($titreNet, $desc);
+        if (!$p['ok']) {
+            continue;
+        }
+        $ville = trim((string)($o['Address_City'] ?? ''));
+        $code = code_pays((string)($o['Address_State'] ?? 'FR'));
+        $duree = (int)($o['Duration'] ?? 0);
+        $typeLib = trim((string)($o['TypeTranslated'] ?? ''));
+        $retenues[] = [
+            'id' => $s['id'] . '-' . substr((string)($o['Slug'] ?? md5($url)), 0, 12),
+            '_texte' => $titreNet . ' ' . $desc,
+            '_fin' => null,
+            '_verifie' => true,
+            'origine' => 'reelle',
+            'titre' => couper($titreNet, 200),
+            'entreprise' => $s['entreprise'],
+            'lieu' => ['ville' => $ville !== '' ? $ville : null, 'pays' => $code !== null ? NOMS_PAYS[$code] : null, 'codePays' => $code],
+            'teletravail' => detecter_teletravail($desc),
+            'contrat' => detecter_contrat($titre, $desc, $typeLib),
+            'dureeLibelle' => $duree > 0 && stripos($typeLib, 'month') !== false ? $duree . ' mois' : ($typeLib !== '' ? $typeLib : null),
+            'experienceLibelle' => null,
+            'datePublication' => $pub,
+            'description' => $desc,
+            'urlOrigine' => $url,
+            'sources' => [['sourceId' => $src['id'], 'nom' => $src['nom'], 'url' => $url, 'vuLe' => gmdate('Y-m-d')]],
+            'contacts' => extraire_contacts($desc),
+            'contactsNote' => 'Candidature uniquement via le formulaire en ligne de l’annonce.',
+        ];
+    }
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, $examinees, count($retenues))];
+}
+
+// ─── Source : AFJV (flux RSS jeu vidéo / infographie) ────────────────────────
+function source_afjv(): array
+{
+    $src = ['id' => 'afjv', 'nom' => 'AFJV — emploi jeu vidéo & infographie'];
+    $etat = nouvel_etat_source('afjv', $src['nom'], 'page_publique', 'France : jeu vidéo, infographie, animation');
+    $r = http_get('https://emploi.afjv.com/rss.xml', 30);
+    if ($r['code'] !== 200 || strpos($r['corps'], '<item>') === false) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'flux indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    preg_match_all('#<item>(.*?)</item>#s', $r['corps'], $items);
+    $examinees = count($items[1]);
+    $candidats = [];
+    foreach ($items[1] as $it) {
+        $titre = html_vers_texte(balise($it, 'title'), 200);
+        $lien = trim(balise($it, 'link'));
+        $desc = html_vers_texte(balise($it, 'description'), 400);
+        $pub = date_vers_iso(balise($it, 'pubDate'));
+        $age = jours_depuis($pub);
+        if ($titre === '' || $lien === '' || ($age !== null && $age > 60)) {
+            continue;
+        }
+        $p = pertinence($titre, $desc);
+        if ($p['score'] < 2) {
+            continue;
+        }
+        preg_match_all('#<category>([^<]*)</category>#', $it, $cm);
+        $candidats[] = ['titre' => $titre, 'lien' => $lien, 'pub' => $pub, 'rss' => $desc, 'cats' => implode(' ', $cm[1])];
+    }
+    $pages = http_multi(array_column($candidats, 'lien'), 3, 25);
+    $retenues = [];
+    foreach ($candidats as $c) {
+        $p = $pages[$c['lien']] ?? null;
+        if ($p === null || $p['code'] < 200 || $p['code'] >= 300 || page_fermee($p['corps'])) {
+            continue;
+        }
+        $texte = html_vers_texte($p['corps'], 7000);
+        $desc = $texte;
+        if (preg_match('/Description du poste(.*?)(Profil recherché|Pour postuler|Postuler|$)/su', $texte, $mm)) {
+            $desc = trim($mm[1]);
+        }
+        $desc = couper($desc, 2500);
+        $res = pertinence($c['titre'], $desc);
+        if (!$res['ok']) {
+            continue;
+        }
+        $entreprise = 'Entreprise non précisée';
+        if (preg_match('/^(.*?) recrute un/u', $c['rss'], $mm)) {
+            $entreprise = trim($mm[1]);
+        }
+        $ville = null;
+        if (preg_match('/basé à (.*?) \((\d+)\)/u', $c['rss'], $mm)) {
+            $ville = trim($mm[1]);
+        }
+        $tele = detecter_teletravail($desc);
+        if ($ville !== null && preg_match('/teletravail|remote|distanciel/', norm($ville))) {
+            $ville = null;                              // « Poste basé à Télétravail (00) » : ce n'est pas une ville
+            $tele = 'total';
+        }
+        $ref = preg_match('#/([A-Z0-9\-]+)$#', $c['lien'], $mm) ? $mm[1] : substr(md5($c['lien']), 0, 8);
+        $retenues[] = [
+            'id' => 'afjv-' . strtolower($ref),
+            '_texte' => $c['titre'] . ' ' . $desc,
+            '_fin' => null,
+            '_verifie' => true,
+            'origine' => 'reelle',
+            'titre' => couper($c['titre'], 200),
+            'entreprise' => couper($entreprise, 120),
+            'lieu' => ['ville' => $ville, 'pays' => 'France', 'codePays' => 'FR'],
+            'teletravail' => $tele,
+            'contrat' => detecter_contrat($c['titre'], $desc, $c['cats']),
+            'dureeLibelle' => null,
+            'experienceLibelle' => null,
+            'datePublication' => $c['pub'],
+            'description' => $desc,
+            'urlOrigine' => $c['lien'],
+            'sources' => [['sourceId' => 'afjv', 'nom' => $src['nom'], 'url' => $c['lien'], 'vuLe' => gmdate('Y-m-d')]],
+            'contacts' => extraire_contacts($desc),
+            'contactsNote' => 'Candidature via le lien de l’annonce AFJV.',
+        ];
+    }
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, $examinees, count($retenues))];
+}
+
+// ─── Source : Magelis (pôle image d'Angoulême) ───────────────────────────────
+function source_magelis(): array
+{
+    $src = ['id' => 'magelis', 'nom' => 'Magelis — pôle image Angoulême'];
+    $etat = nouvel_etat_source('magelis', $src['nom'], 'page_publique', 'Angoulême et Charente : studios d’animation et d’image');
+    $r = http_get('https://www.magelis.org/offre-demploi/', 40);
+    if ($r['code'] !== 200 || strpos($r['corps'], 'offre_demploi') === false) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'page indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    preg_match_all('#<article id="post-\d+"[^>]*class="([^"]*)"[^>]*>(.*?)</article>#s', $r['corps'], $arts, PREG_SET_ORDER);
+    $examinees = count($arts);
+    $candidats = [];
+    foreach ($arts as $a) {
+        $bloc = $a[2];
+        if (!preg_match('#<h2 class="fusion-post-title"><a href="([^"]+)">(.*?)</a>#s', $bloc, $lm)) {
+            continue;
+        }
+        $lien = html_entity_decode($lm[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $titre = html_vers_texte($lm[2], 200);
+        $date = null;
+        if (preg_match('#<p class="fusion-single-line-meta"><span>(\d{1,2})/(\d{2})/(\d{4})#', $bloc, $dm)) {
+            $date = sprintf('%04d-%02d-%02d', $dm[3], $dm[2], $dm[1]);
+        }
+        $age = jours_depuis($date);
+        if ($date === null || $age === null || $age > AGE_MAX_AGREGATEUR) {
+            continue;
+        }
+        $extrait = preg_match('#fusion-post-content-container">(.*?)</div>#s', $bloc, $em) ? html_vers_texte($em[1], 400) : '';
+        $cat = preg_match('#metier_offre_demploi-([a-z0-9\-]+)#', $a[1], $cm) ? str_replace('-', ' ', $cm[1]) : '';
+        $p = pertinence($titre, $extrait . ' ' . $cat);
+        if ($p['score'] < 2) {
+            continue;
+        }
+        $candidats[] = ['titre' => $titre, 'lien' => $lien, 'date' => $date, 'extrait' => $extrait];
+    }
+    $pages = http_multi(array_column($candidats, 'lien'), 2, 30);
+    $retenues = [];
+    foreach ($candidats as $c) {
+        $p = $pages[$c['lien']] ?? null;
+        if ($p === null || $p['code'] < 200 || $p['code'] >= 300) {
+            continue;
+        }
+        $article = preg_match('#<article.*?</article>#s', $p['corps'], $am) ? $am[0] : $p['corps'];
+        $texte = html_vers_texte($article, 4000);
+        if (page_fermee($p['corps'])) {
+            continue;
+        }
+        $res = pertinence($c['titre'], $texte);
+        if (!$res['ok']) {
+            continue;
+        }
+        $contrat = preg_match('/Type de contrat\s*:\s*([^|\n]+)/u', $texte, $mm) ? trim($mm[1]) : '';
+        $lieu = preg_match('/Lieu du poste\s*:\s*([^\n]+?)(?:\s*Salaire|\s*Pour postuler|\n|$)/u', $texte, $mm) ? trim($mm[1]) : '';
+        $contacts = [];
+        foreach (extraire_contacts(html_entity_decode($article, ENT_QUOTES | ENT_HTML5, 'UTF-8')) as $ct) {
+            if (!preg_match('/@magelis\.org$/i', $ct['valeur'])) {
+                $contacts[] = $ct;
+            }
+        }
+        $entreprise = preg_match('#<div class="entreprise">(.*?)</div>#s', $article, $mm) ? html_vers_texte($mm[1], 120) : 'Studio d’animation (Magelis)';
+        $desc = couper((string)preg_replace('/^.*?Intitulé de poste/su', '', $texte), 2500);
+        $slug = trim((string)parse_url($c['lien'], PHP_URL_PATH), '/');
+        $slug = substr($slug, (int)strrpos($slug, '/'));
+        $retenues[] = [
+            'id' => 'magelis-' . trim($slug, '/'),
+            '_texte' => $c['titre'] . ' ' . $texte,
+            '_fin' => null,
+            '_verifie' => true,
+            'origine' => 'reelle',
+            'titre' => couper($c['titre'], 200),
+            'entreprise' => couper($entreprise, 120),
+            'lieu' => ['ville' => $lieu !== '' ? couper($lieu, 80) : null, 'pays' => 'France', 'codePays' => 'FR'],
+            'teletravail' => detecter_teletravail($texte),
+            'contrat' => detecter_contrat($c['titre'], $texte, $contrat),
+            'dureeLibelle' => null,
+            'experienceLibelle' => null,
+            'datePublication' => $c['date'],
+            'description' => $desc !== '' ? $desc : $c['extrait'],
+            'urlOrigine' => $c['lien'],
+            'sources' => [['sourceId' => 'magelis', 'nom' => $src['nom'], 'url' => $c['lien'], 'vuLe' => gmdate('Y-m-d')]],
+            'contacts' => $contacts,
+            'contactsNote' => count($contacts) === 0 ? 'Candidature via le lien de l’annonce Magelis.' : null,
+        ];
+    }
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, $examinees, count($retenues))];
+}
+
+// ─── Filtre commun (pertinence, fin de validité, âge, pays) ──────────────────
+function filtrer_offres(array $offres, string $type): array
+{
+    $garde = [];
+    foreach ($offres as $o) {
+        $code = $o['lieu']['codePays'] ?? null;
+        if ($code !== null && !in_array($code, EUROPE, true)) {
+            continue;
+        }
+        $fin = $o['_fin'] ?? null;
+        if ($fin !== null && strtotime($fin) !== false && strtotime($fin) < time()) {
+            continue;                                   // la fiche annonce sa propre date de fin : dépassée
+        }
+        if ($type === 'agregateur' && $fin === null) {
+            $age = jours_depuis($o['datePublication'] ?? null);
+            if ($age === null || $age > AGE_MAX_AGREGATEUR) {
+                continue;
+            }
+        }
+        $p = pertinence((string)$o['titre'], (string)($o['_texte'] ?? ''));
+        if (!$p['ok']) {
+            continue;
+        }
+        $garde[] = $o;
+    }
+    return $garde;
+}
+
+// ─── Vérification des liens (pour les annonces gardées d'une lecture précédente) ─
+function verifier_liens(array $offres): array
+{
+    $reponses = http_multi(array_column($offres, 'urlOrigine'), 5, 20);
+    $ok = [];
+    foreach ($offres as $o) {
+        $r = $reponses[$o['urlOrigine']] ?? null;
+        $mort = false;
+        if ($r !== null) {
+            if ($r['code'] === 404 || $r['code'] === 410) {
+                $mort = true;
+            } elseif ($r['code'] >= 200 && $r['code'] < 300) {
+                $chemin = rtrim((string)parse_url($r['url'], PHP_URL_PATH), '/');
+                if (hote_de($r['url']) !== hote_de($o['urlOrigine']) || in_array($chemin, ['', '/jobs', '/offres', '/emplois'], true) || page_fermee($r['corps'])) {
+                    $mort = true;
+                } else {
+                    $o['_verifie'] = true;
+                }
+            }
+        }
+        if (!$mort) {
+            $ok[] = $o;
+        } else {
+            note('lien mort écarté : ' . $o['titre']);
+        }
+    }
+    return $ok;
+}
+
+// ─── Doublons : une même annonce vue par deux sources ────────────────────────
+function titres_proches(string $a, string $b): bool
+{
+    $a = norm($a);
+    $b = norm($b);
+    if ($a === $b) {
+        return true;
+    }
+    return strlen($a) >= 6 && strlen($b) >= 6 && (strpos($a, $b) !== false || strpos($b, $a) !== false);
+}
+
+/** La première version vue gagne (les flux officiels des studios passent avant les sites d'annonces). */
+function dedoublonner_offres(array $offres): array
+{
+    $res = [];
+    foreach ($offres as $o) {
+        $doublon = null;
+        foreach ($res as $i => $x) {
+            if (norm($x['entreprise']) !== norm($o['entreprise'])) {
+                continue;
+            }
+            $v1 = norm((string)($x['lieu']['ville'] ?? ''));
+            $v2 = norm((string)($o['lieu']['ville'] ?? ''));
+            if ($v1 !== '' && $v2 !== '' && $v1 !== $v2) {
+                continue;
+            }
+            if (titres_proches($x['titre'], $o['titre'])) {
+                $doublon = $i;
+                break;
+            }
+        }
+        if ($doublon === null) {
+            $res[] = $o;
+            continue;
+        }
+        foreach ($o['sources'] as $s) {
+            $res[$doublon]['sources'][] = $s;
+        }
+        foreach ($o['contacts'] as $c) {
+            $deja = false;
+            foreach ($res[$doublon]['contacts'] as $d) {
+                if ($d['type'] === $c['type'] && $d['valeur'] === $c['valeur']) {
+                    $deja = true;
+                }
+            }
+            if (!$deja) {
+                $res[$doublon]['contacts'][] = $c;
+            }
+        }
+    }
+    return $res;
+}
+
+// ─── Relecture complète ──────────────────────────────────────────────────────
+function lire_etat_execution(): array
+{
+    global $ETAT;
+    return lire_json($ETAT, []);
+}
+
+function ecrire_etat_execution(array $e): void
+{
+    global $ETAT;
+    ecrire_json($ETAT, $e);
+}
+
+function relire(): array
+{
+    global $SNAPSHOT, $STATIQUE, $JOURNAL;
+    @set_time_limit(DUREE_MAX);
+    @ignore_user_abort(true);
+    $debut = microtime(true);
+    $ancien = lire_json($SNAPSHOT, []);
+    $suivi = is_array($ancien['suivi'] ?? null) ? $ancien['suivi'] : [];
+    $anciennesOffres = is_array($ancien['offres'] ?? null) ? $ancien['offres'] : [];
+    ecrire_etat_execution(['enCours' => true, 'debut' => time()]);
+    note('relecture démarrée');
+
+    // Ordre : flux officiels des studios d'abord (ils gagnent en cas de doublon), sites d'annonces ensuite.
+    $adaptateurs = [];
+    foreach (TEAMTAILOR as $s) {
+        $adaptateurs[] = [$s['id'], function () use ($s) { return source_teamtailor($s); }];
+    }
+    foreach (WERECRUIT as $s) {
+        $adaptateurs[] = [$s['id'], function () use ($s) { return source_werecruit($s); }];
+    }
+    $adaptateurs[] = ['magelis', function () { return source_magelis(); }];
+    $adaptateurs[] = ['afjv', function () { return source_afjv(); }];
+    $adaptateurs[] = ['jobvfx', function () { return source_jobvfx(); }];
+
+    $toutes = [];
+    $etats = [];
+    $enPanne = [];
+    foreach ($adaptateurs as [$id, $fn]) {
+        if (microtime(true) - $debut > DUREE_MAX - 15) {
+            $etats[] = ['id' => $id, 'nom' => $id, 'acces' => 'page_publique', 'couverture' => '', 'statut' => 'erreur', 'derniereVerification' => null, 'nbOffres' => 0, 'message' => 'Pas lue cette fois : temps écoulé.', 'prerequis' => []];
+            $enPanne[] = $id;
+            continue;
+        }
+        try {
+            $res = $fn();
+        } catch (Throwable $e) {
+            $res = ['offres' => [], 'etat' => ['id' => $id, 'nom' => $id, 'acces' => 'page_publique', 'couverture' => '', 'statut' => 'erreur', 'derniereVerification' => null, 'nbOffres' => 0, 'message' => 'Lecture impossible pour l’instant (' . substr($e->getMessage(), 0, 120) . ').', 'prerequis' => []]];
+        }
+        $etats[] = $res['etat'];
+        note($id . ' : ' . $res['etat']['statut'] . ' — ' . $res['etat']['message']);
+        if ($res['etat']['statut'] !== 'ok') {
+            $enPanne[] = $id;
+        }
+        foreach ($res['offres'] as $o) {
+            $toutes[] = $o;
+        }
+    }
+
+    // Une source en panne : on garde ses annonces vérifiées depuis moins de 72 h, après revérification du lien.
+    if (count($enPanne) > 0) {
+        $reprises = [];
+        foreach ($anciennesOffres as $o) {
+            $sid = $o['sources'][0]['sourceId'] ?? '';
+            $ok = $suivi[$o['id']]['dernierOk'] ?? null;
+            if (in_array($sid, $enPanne, true) && $ok !== null && (time() - strtotime($ok)) < 72 * 3600) {
+                $o['_texte'] = ($o['titre'] ?? '') . ' ' . ($o['description'] ?? '');
+                $o['_fin'] = null;
+                $reprises[] = $o;
+            }
+        }
+        if (count($reprises) > 0) {
+            $toutes = array_merge($toutes, verifier_liens($reprises));
+        }
+    }
+
+    $toutes = dedoublonner_offres($toutes);
+    usort($toutes, function ($a, $b) {
+        return strcmp((string)($b['datePublication'] ?? ''), (string)($a['datePublication'] ?? '')) ?: strcmp((string)$a['titre'], (string)$b['titre']);
+    });
+    $toutes = array_slice($toutes, 0, MAX_OFFRES);
+
+    $maintenant = maintenant();
+    $publiques = [];
+    $nouveauSuivi = [];
+    foreach ($toutes as $o) {
+        $id = $o['id'];
+        $prem = $suivi[$id]['premiereVue'] ?? $maintenant;
+        $nouveauSuivi[$id] = ['premiereVue' => $prem, 'dernierOk' => $maintenant];
+        foreach (array_keys($o) as $k) {
+            if ($k[0] === '_') {
+                unset($o[$k]);
+            }
+        }
+        $o['dateCollecte'] = $prem;
+        $publiques[] = $o;
+    }
+
+    // État des sources : celles de la veille d'abord, puis les autres pistes (inchangées).
+    $statique = lire_json($STATIQUE . '/sources_status.json', []);
+    $idsVivants = array_column($etats, 'id');
+    $autres = [];
+    foreach (($statique['sources'] ?? []) as $s) {
+        if (!in_array($s['id'] ?? '', $idsVivants, true) && ($s['id'] ?? '') !== 'studios') {
+            $autres[] = $s;
+        }
+    }
+    $sourcesFichier = ['version' => 1, 'origine' => 'reelle', 'genereLe' => $maintenant, 'sources' => array_merge($etats, $autres)];
+    $offresFichier = ['version' => 1, 'origine' => 'reelle', 'genereLe' => $maintenant, 'offres' => $publiques];
+
+    $duree = round(microtime(true) - $debut, 1);
+    note('terminé : ' . count($publiques) . ' annonce(s) en ' . $duree . ' s');
+    $snapshot = [
+        'version' => 1,
+        'maj' => $maintenant,
+        'duree' => $duree,
+        'offres' => $publiques,
+        'sources' => $sourcesFichier['sources'],
+        'suivi' => $nouveauSuivi,
+        'journal' => $JOURNAL,
+    ];
+    $ecrit = ecrire_json($SNAPSHOT, $snapshot);
+    ecrire_etat_execution(['enCours' => false, 'debut' => (int)$debut, 'fin' => time(), 'ok' => $ecrit]);
+    return ['ok' => $ecrit, 'maj' => $maintenant, 'duree' => $duree, 'nbOffres' => count($publiques), 'journal' => $JOURNAL];
+}
+
+/** Lance la relecture si personne d'autre ne la fait déjà. */
+function relire_si_libre(): ?array
+{
+    global $VERROU;
+    preparer_dossier(dirname($VERROU));
+    $h = @fopen($VERROU, 'c');
+    if ($h === false) {
+        return null;
+    }
+    if (!flock($h, LOCK_EX | LOCK_NB)) {
+        fclose($h);
+        return null;
+    }
+    try {
+        return relire();
+    } finally {
+        flock($h, LOCK_UN);
+        fclose($h);
+    }
+}
+
+// ─── Lecture publique ────────────────────────────────────────────────────────
+function etat_public(): array
+{
+    global $SNAPSHOT;
+    $s = lire_json($SNAPSHOT, []);
+    $exec = lire_etat_execution();
+    $enCours = !empty($exec['enCours']) && (time() - (int)($exec['debut'] ?? 0)) < 300;
+    if (empty($s['maj'])) {
+        return ['ok' => true, 'vide' => true, 'enCours' => $enCours, 'intervalle' => INTERVALLE_FRAIS];
+    }
+    return [
+        'ok'         => true,
+        'maj'        => $s['maj'],
+        'ageSec'     => max(0, time() - (int)strtotime($s['maj'])),
+        'intervalle' => INTERVALLE_FRAIS,
+        'enCours'    => $enCours,
+        'offres'     => ['version' => 1, 'origine' => 'reelle', 'genereLe' => $s['maj'], 'offres' => $s['offres'] ?? []],
+        'sources'    => ['version' => 1, 'origine' => 'reelle', 'genereLe' => $s['maj'], 'sources' => $s['sources'] ?? []],
+    ];
+}
+
+function reponse_puis_travail(array $reponse, callable $travail): void
+{
+    ignore_user_abort(true);
+    $corps = (string)json_encode($reponse, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    http_response_code(200);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('Content-Length: ' . strlen($corps));
+    header('Connection: close');
+    echo $corps;
+    while (ob_get_level() > 0) {
+        @ob_end_flush();
+    }
+    flush();
+    if (function_exists('fastcgi_finish_request')) {
+        fastcgi_finish_request();
+    } elseif (function_exists('litespeed_finish_request')) {
+        litespeed_finish_request();
+    }
+    $travail();
+    exit;
+}
+
+// ─── Entrée ──────────────────────────────────────────────────────────────────
+if (PHP_SAPI === 'cli') {
+    $r = relire_si_libre();
+    echo $r === null ? "déjà en cours\n" : ($r['nbOffres'] . " annonce(s), " . $r['duree'] . " s\n");
+    exit(0);
+}
+
+$a = (string)($_GET['a'] ?? 'etat');
+
+if ($a === 'ping') {
+    $s = lire_json($SNAPSHOT, []);
+    sortir([
+        'ok' => true, 'version' => VEILLE_VERSION, 'php' => PHP_VERSION,
+        'curl' => function_exists('curl_init'), 'mbstring' => function_exists('mb_strtolower'),
+        'motifs' => count(motifs()) > 0, 'maj' => $s['maj'] ?? null,
+    ]);
+}
+
+if ($a === 'etat') {
+    sortir(etat_public());
+}
+
+if ($a === 'rafraichir') {
+    $e = etat_public();
+    $force = ($_GET['force'] ?? '') === '1';
+    $age = $e['ageSec'] ?? PHP_INT_MAX;
+    $seuil = $force ? INTERVALLE_MANUEL : INTERVALLE_FRAIS;
+    if (!empty($e['enCours'])) {
+        sortir(['ok' => true, 'demarre' => false, 'raison' => 'en_cours']);
+    }
+    if ($age < $seuil) {
+        sortir(['ok' => true, 'demarre' => false, 'raison' => 'frais', 'ageSec' => $age]);
+    }
+    reponse_puis_travail(['ok' => true, 'demarre' => true], function () {
+        relire_si_libre();
+    });
+}
+
+if ($a === 'forcer') {
+    $jeton = trim((string)@file_get_contents($JETON));
+    if ($jeton === '' || !hash_equals($jeton, (string)($_GET['jeton'] ?? ''))) {
+        sortir(['ok' => false, 'err' => 'jeton'], 403);
+    }
+    $r = relire_si_libre();
+    sortir($r === null ? ['ok' => false, 'err' => 'deja_en_cours'] : $r);
+}
+
+sortir(['ok' => false, 'err' => 'action'], 400);
