@@ -326,9 +326,10 @@ function Igloo({ offres, depuisVisite }: Props) {
 
     // Les cartes d'offres prises dans la glace (une par cube-offre). Opaques : la glace les voit par transparence.
     const geoCarte = garder(new THREE.PlaneGeometry(1, 1));
-    const localCarte = new THREE.Matrix4().compose(new THREE.Vector3(0, 0, 0.16), new THREE.Quaternion(), new THREE.Vector3(0.86, 0.84, 1));
-    // La glace bleue mange le rose : on ravive un peu les cartes pour qu'elles gardent leur couleur.
-    const eclatNeuve = new THREE.Color(1.7, 1.2, 1.3), eclat = new THREE.Color(1.25, 1.1, 1.05);
+    // Place de la carte dans son cube : au cœur de la glace, ou sortie devant quand on la lit (nette, sans reflets).
+    const localCarte = new THREE.Matrix4(), posCarte = new THREE.Vector3(), rotCarte = new THREE.Quaternion(), tailleCarte = new THREE.Vector3(0.86, 0.84, 1);
+    // La glace bleue mange le rose : on ravive les cartes prises dans la glace pour qu'elles gardent leur couleur.
+    const eclatNeuve = new THREE.Color(1.55, 1.15, 1.25), eclat = new THREE.Color(1.25, 1.1, 1.05), blanc = new THREE.Color(1, 1, 1);
     let cartes: THREE.Mesh[] = [];
     const viderCartes = () => {
       for (const c of cartes) {
@@ -434,7 +435,6 @@ function Igloo({ offres, depuisVisite }: Props) {
       viderCartes();
       for (let k = 0; k < M; k++) {
         const mat = new THREE.MeshBasicMaterial({ map: carteOffre(offreDeBloc[k]!, Boolean(neuve[k])), alphaTest: 0.5, toneMapped: false, fog: false });
-        mat.color.copy(neuve[k] ? eclatNeuve : eclat);
         const carte = new THREE.Mesh(geoCarte, mat);
         carte.matrixAutoUpdate = false;
         carte.frustumCulled = false;
@@ -459,7 +459,7 @@ function Igloo({ offres, depuisVisite }: Props) {
 
     // Poses.
     const zz = new THREE.Vector3(), xx = new THREE.Vector3(), yy = new THREE.Vector3(), mm = new THREE.Matrix4(), qq = new THREE.Quaternion();
-    const axeZ = new THREE.Vector3(0, 0, 1), haut = new THREE.Vector3(0, 1, 0), devant = new THREE.Vector3();
+    const axeZ = new THREE.Vector3(0, 0, 1), haut = new THREE.Vector3(0, 1, 0), devant = new THREE.Vector3(), origine = new THREE.Vector3();
     const posAnneau = (i: number, t: number, p: THREE.Vector3, q: THREE.Quaternion, s: THREE.Vector3) => {
       const tt = reduit ? 0 : t;
       const k = blocOffre[i]!;
@@ -484,8 +484,14 @@ function Igloo({ offres, depuisVisite }: Props) {
           p.lerp(devant, ra);
           s.multiplyScalar(1 + 1.5 * ra);
         }
-        mm.lookAt(camera.position, p, haut);
-        q.setFromRotationMatrix(mm).multiply(qq.setFromAxisAngle(axeZ, Math.sin(tt * 0.8 + k) * 0.06 * (1 - ra)));
+        // Comme un manège : tournée vers l'extérieur, un peu vers toi (celles de derrière te tournent le dos) ;
+        // bien de face dès qu'on la survole ou qu'on la touche.
+        devant.copy(camera.position).sub(p).normalize();
+        const w = 0.42 + 0.58 * Math.max(go, ra);
+        zz.set(Math.cos(a), 0, Math.sin(a)).multiplyScalar(1 - w).addScaledVector(devant, w);
+        if (zz.lengthSq() < 1e-6) zz.copy(devant);
+        mm.lookAt(zz.normalize(), origine, haut);
+        q.setFromRotationMatrix(mm).multiply(qq.setFromAxisAngle(axeZ, Math.sin(tt * 0.8 + k) * 0.06 * (1 - Math.max(go, ra))));
         return;
       }
       // Les autres blocs tournent plus haut, dans l'autre sens.
@@ -720,8 +726,11 @@ function Igloo({ offres, depuisVisite }: Props) {
         const ko = blocOffre[i]!;
         const carte = ko >= 0 ? cartes[ko] : undefined;
         if (carte) {
+          const sortie = Math.max(gonfle[i]!, rappr[i]!);
+          localCarte.compose(posCarte.set(0, 0, 0.16 + 0.42 * sortie), rotCarte, tailleCarte);
           carte.matrix.multiplyMatrices(m, localCarte);
           carte.matrixWorldNeedsUpdate = true;
+          (carte.material as THREE.MeshBasicMaterial).color.copy(neuve[ko] ? eclatNeuve : eclat).lerp(blanc, sortie);
         }
       }
       murs.instanceMatrix.needsUpdate = true;
