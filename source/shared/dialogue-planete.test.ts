@@ -39,7 +39,8 @@ it('« montre-moi tout » revient à toutes les offres', () => {
 it('met en premier l’offre qui coche tout', () => {
   const r = chercher(offres, comprendre('layout à Paris en CDI'));
   expect(ids(r.complets)).toEqual(['exemple-6']);
-  expect(reponse(r)).toMatch(/^Une annonce correspond à « layout \/ posing, Paris, CDI »/);
+  expect(reponse(r)).toBe('1 annonce pour « layout / posing, Paris, CDI ».');
+  expect(reponse(r, true)).toContain('En tête : Studio Cadre (fictif), Paris.');
 });
 
 it('vidéo mapping en télétravail : l’offre à distance', () => {
@@ -94,4 +95,25 @@ it('« Roubaix ou Lille » se lit comme un « ou »', () => {
 it('ne confond ni « UV mapping » ni « Storyboard Pro » avec un métier', () => {
   expect(ids(chercher(offres, comprendre('vidéo mapping en CDI')).proches)).not.toContain('exemple-12');
   expect(ids(chercher(offres, comprendre('un poste de storyboard')).complets)).not.toContain('exemple-6');
+});
+
+it('« storyboard ou layout » : l’un ou l’autre', () => {
+  const d = comprendre('storyboard ou layout, sans 3D');
+  const [a, b] = d.criteres;
+  expect(a?.groupe).toBeDefined();
+  expect(a?.groupe).toBe(b?.groupe);
+  expect(resume(d)).toBe('storyboard ou layout / posing, sans 3D');
+  expect(ids(chercher(offres, d).complets)).toEqual(expect.arrayContaining(['exemple-2', 'exemple-6', 'exemple-9']));
+});
+
+it('une question de classement repart de zéro, sauf « parmi celles-ci »', () => {
+  const avant = comprendre('du cut-out');
+  expect(comprendre('qu’est-ce qui me correspond le mieux ?', avant).criteres.map(c => c.cle)).toEqual(['profil']);
+  expect(comprendre('parmi celles-ci, lesquelles me correspondent le mieux ?', avant).criteres.map(c => c.cle)).toEqual(['specialite:cut_out_2d', 'profil']);
+});
+
+it('une offre en télétravail complet convient « à distance »', () => {
+  const r = chercher(offres, comprendre('animation à Paris'));
+  const distance = r.complets.find(x => x.offre.id === 'exemple-7');
+  expect(distance?.trouves.map(c => c.libelle)).toContain('Paris : à distance');
 });

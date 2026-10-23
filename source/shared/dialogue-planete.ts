@@ -26,6 +26,8 @@ export interface Critere {
   pays?: string[];
   villes?: string[];
   teletravail?: 'distance' | 'total' | 'hybride' | 'sur_site';
+  /** « storyboard ou animation 2D » : les critères d'un même groupe se lisent comme un « ou ». */
+  groupe?: string;
 }
 
 export interface Demande {
@@ -75,9 +77,13 @@ const MOTS_VIDES = new Set((
   'style niveau ville villes pays region domaine metier metiers quel quelle quels quelles est ce ya il y a the an in at for with of and or i want ' +
   'looking find please some any something like this that cherchant interesse interessee interesses envie besoin faut fallait aller aime aimer adore ' +
   'peu beaucoup trop assez encore deja alors donc puis car mais sinon juste chez vers entre sous apres avant pendant depuis quand comment combien ' +
-  'oui ok daccord voila voici tout toute studio studios entreprise entreprises societe boite agence'
+  'oui ok daccord voila voici tout toute studio studios entreprise entreprises societe boite agence celle celles celui ceux ci lesquelles lesquels ' +
+  'laquelle lequel mieux voir vois affiche afficher montrer proposer veut voudrait plait please trouver ' +
+  'te parmi'
 ).split(' '));
-const CONTINUATION = new Set(['et', 'plutot', 'mais', 'sinon', 'seulement', 'uniquement', 'avec', 'sans', 'pas', 'aussi', 'en', 'a', 'au', 'aux', 'dans', 'juste', 'surtout', 'ou', 'que', 'hors', 'sauf']);
+const CONTINUATION = new Set(['et', 'plutot', 'mais', 'sinon', 'seulement', 'uniquement', 'avec', 'sans', 'pas', 'aussi', 'en', 'a', 'au', 'aux', 'dans', 'juste', 'surtout', 'ou', 'que', 'hors', 'sauf', 'parmi']);
+/** Mots qui relient deux possibilités (« storyboard ou animation 2D »). */
+const OU = new Set(['ou', 'or', 'voire', 'sinon']);
 const RECOMMENCER = ['nouvelle recherche', 'autre chose', 'recommence', 'recommencer', 'oublie', 'efface tout', 'on recommence'];
 const TOUT = ['tout', 'toutes', 'tous', 'tout voir', 'tout afficher', 'toutes les offres', 'tout montrer', 'reinitialise', 'reinitialiser', 'annule', 'annuler', 'efface'];
 const PRINCIPAUX = new Set<TypeCritere>(['specialite', 'metier', 'logiciel', 'secteur', 'mot']);
@@ -203,6 +209,7 @@ function analyserTexte(texte: string): Analyse {
   const pris = new Array<boolean>(mots.length).fill(false);
   const criteres: Critere[] = [];
   const recommencer = RECOMMENCER.some(r => contient(n, r));
+  let finPrecedent = -1, groupes = 0;
   for (let i = 0; i < mots.length; i++) {
     if (pris[i]) continue;
     const d = dec.find(x => correspondA(mots, i, x) && !pris.slice(i, i + x.mots.length).some(Boolean));
@@ -217,9 +224,17 @@ function analyserTexte(texte: string): Analyse {
       if (!MOTS_VIDES.has(m)) vus++;
     }
     const c: Critere = { ...d.gabarit, negatif };
+    // Seuls « ou » et des petits mots entre ce critère et le précédent : les deux vont ensemble.
+    const entre = finPrecedent >= 0 ? mots.slice(finPrecedent, i) : [];
+    const precedent = criteres[criteres.length - 1];
+    if (precedent && entre.some(m => OU.has(m)) && entre.every(m => OU.has(m) || MOTS_VIDES.has(m))) {
+      precedent.groupe ??= `ou:${n}:${groupes++}`;
+      c.groupe = precedent.groupe;
+    }
     const deja = criteres.findIndex(x => x.cle === c.cle);
     if (deja >= 0) criteres[deja] = c; else criteres.push(c);
     i += d.mots.length - 1;
+    finPrecedent = i + 1;
   }
   const tout = TOUT.some(t => contient(n, t)) && criteres.length === 0;
   const libres: string[] = [];
@@ -240,7 +255,7 @@ export function comprendre(texte: string, precedente: Demande | null = null): De
   const base = precedente && !precedente.tout && !a.recommencer ? precedente.criteres : [];
   const suite = base.length > 0 && (
     CONTINUATION.has(a.mots[0] ?? '') ||
-    (!nouveaux.some(c => PRINCIPAUX.has(c.type)) && base.some(c => PRINCIPAUX.has(c.type)))
+    (!nouveaux.some(c => PRINCIPAUX.has(c.type)) && nouveaux.some(c => !CLASSEMENT.has(c.type)) && base.some(c => PRINCIPAUX.has(c.type)))
   );
   if (!suite) return { texte, criteres: nouveaux, tout: false };
   let fusion = base.filter(c => !nouveaux.some(x => x.cle === c.cle));
@@ -355,7 +370,7 @@ export function chercher<T extends OffreAnalysee>(offres: T[], demande: Demande,
   const groupes = new Map<string, Critere[]>();
   for (const c of criteres) {
     if (c.negatif) continue;
-    const cle = EXCLUSIFS.has(c.type) ? `type:${c.type}` : c.cle;
+    const cle = c.groupe ?? (EXCLUSIFS.has(c.type) ? `type:${c.type}` : c.cle);
     groupes.set(cle, [...(groupes.get(cle) ?? []), c]);
   }
   const negatifs = criteres.filter(c => c.negatif);
@@ -368,7 +383,11 @@ export function chercher<T extends OffreAnalysee>(offres: T[], demande: Demande,
       const vals = g.map(c => valeur(c, o, maintenant));
       const v = Math.max(...vals), poids = Math.max(...g.map(c => c.poids));
       max += poids; points += poids * v;
-      if (v >= 0.5) g.forEach((c, i) => { if (vals[i]! >= 0.5) trouves.push(c); });
+      if (v >= 0.5) g.forEach((c, i) => {
+        if (vals[i]! < 0.5) return;
+        // Une offre en télétravail complet convient où qu'on habite : on le dit plutôt que d'écrire « Paris ».
+        trouves.push(c.type === 'lieu' && vals[i] === 0.5 && o.teletravail === 'total' ? { ...c, libelle: `${c.libelle} : à distance` } : c);
+      });
       else if (!g.every(c => CLASSEMENT.has(c.type))) manques.push(...g);
     }
     res.push({ offre: o, part: max > 0 ? points / max : 1, trouves, manques });
@@ -385,38 +404,38 @@ export function resume(d: Demande): string {
   const vus = new Set<string>();
   for (const c of d.criteres) {
     if (c.negatif) { morceaux.push(`sans ${c.libelle}`); continue; }
-    if (EXCLUSIFS.has(c.type)) {
-      if (vus.has(c.type)) continue;
-      vus.add(c.type);
-      morceaux.push(d.criteres.filter(x => !x.negatif && x.type === c.type).map(x => x.libelle).join(' ou '));
-      continue;
-    }
-    morceaux.push(c.libelle);
+    const cle = c.groupe ?? (EXCLUSIFS.has(c.type) ? `type:${c.type}` : c.cle);
+    if (vus.has(cle)) continue;
+    vus.add(cle);
+    morceaux.push(d.criteres.filter(x => !x.negatif && (x.groupe ?? (EXCLUSIFS.has(x.type) ? `type:${x.type}` : x.cle)) === cle).map(x => x.libelle).join(' ou '));
   }
   return morceaux.join(', ');
 }
 
-/** Ce que répond la planète (phrases courtes et factuelles). */
-export function reponse(r: Recherche): string {
+/**
+ * Ce que répond la planète : phrases courtes et factuelles.
+ * `detail` ajoute l'offre en tête (pour la réponse dite à voix haute ; à l'écran, la carte la montre déjà).
+ */
+export function reponse(r: Recherche, detail = false): string {
   const { demande: d, complets, proches, inconnus, total } = r;
-  const absents = inconnus.length ? ` Je n’ai pas trouvé « ${inconnus.join(', ')} » dans les annonces.` : '';
+  const absents = inconnus.length ? ` « ${inconnus.join(', ')} » : introuvable dans les annonces.` : '';
   if (d.tout) return `Voici toutes les offres (${total}).`;
   if (!d.criteres.length) {
     return inconnus.length
-      ? `Je n’ai pas trouvé « ${inconnus.join(', ')} » dans les ${total} annonces. Essaie un métier, une ville, un logiciel ou un contrat.`
+      ? `« ${inconnus.join(', ')} » : introuvable dans les ${total} annonces. Essaie un métier, une ville, un logiciel ou un contrat.`
       : 'Je n’ai pas compris. Essaie un métier (cut-out, layout, storyboard), une ville, un logiciel ou un contrat.';
   }
   const premier = (complets[0] ?? proches[0])?.offre;
   const ou = premier ? [premier.lieu.ville, premier.lieu.pays].filter(Boolean)[0] : null;
-  const chez = premier ? `${premier.entreprise}${ou ? ` (${ou})` : ''}` : '';
+  const chez = premier ? `${premier.entreprise}${ou ? `, ${ou}` : ''}${premier.teletravail === 'total' ? ', à distance' : ''}` : '';
+  const enTete = detail && premier ? ` En tête : ${chez}.` : '';
   // Seulement « les plus récentes » ou « pour mon profil » : c'est un classement.
   if (d.criteres.every(c => CLASSEMENT.has(c.type)) && premier) {
-    if (d.criteres.some(c => c.type === 'profil')) return `Voici les offres classées pour ton profil. En tête : ${chez}, ${premier.analyse.score} % de correspondance.${absents}`;
-    return `Voici les offres, des plus récentes aux plus anciennes. La plus récente : ${chez}.${absents}`;
+    if (d.criteres.some(c => c.type === 'profil')) return `Les offres classées pour ton profil.${detail ? ` En tête : ${chez}, ${premier.analyse.score} %.` : ''}${absents}`;
+    return `Les offres, des plus récentes aux plus anciennes.${enTete}${absents}`;
   }
   const q = resume(d);
-  if (complets.length === 1) return `Une annonce correspond à « ${q} » : ${chez}.${absents}`;
-  if (complets.length > 1) return `${complets.length} annonces correspondent à « ${q} ». La plus proche : ${chez}.${absents}`;
-  if (proches.length) return `Aucune annonce ne coche tout pour « ${q} ». Voici les ${proches.length > 1 ? `${proches.length} plus proches` : 'plus proche'}.${absents}`;
-  return `Rien pour « ${q} » parmi les ${total} annonces du moment. Essaie un autre mot.${absents}`;
+  if (complets.length) return `${complets.length} annonce${complets.length > 1 ? 's' : ''} pour « ${q} ».${enTete}${absents}`;
+  if (proches.length) return `Rien ne coche tout pour « ${q} ». Voici ${proches.length > 1 ? `les ${proches.length} plus proches` : 'la plus proche'}.${enTete}${absents}`;
+  return `Rien pour « ${q} » parmi les ${total} annonces. Essaie un autre mot.${absents}`;
 }

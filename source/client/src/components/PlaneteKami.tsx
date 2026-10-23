@@ -801,6 +801,7 @@ function Planete({ offres, depuisVisite }: Props) {
       const d = comprendre(t, demandeRef.current);
       const r = chercher(tousRef.current.map(i => i.o), d);
       const phrase = reponse(r);
+      const phraseDite = reponse(r, true);
       const trouve = r.complets.length + r.proches.length > 0;
       if (d.tout) { demandeRef.current = null; setRecherche(null); }
       else if (d.criteres.length) { demandeRef.current = d; setRecherche(trouve ? r : null); }
@@ -808,7 +809,7 @@ function Planete({ offres, depuisVisite }: Props) {
       setParole(phrase);
       api.current?.humeur(d.tout || trouve ? 'contente' : 'desolee');
       playPlaneteBulleSound();
-      if (vocal) dire(phrase);
+      if (vocal) dire(phraseDite);
     }, reduit ? 120 : 700);
   };
   const toutVoir = () => {
