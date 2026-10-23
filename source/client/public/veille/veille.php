@@ -17,7 +17,7 @@
  */
 
 // ─── Réglages ────────────────────────────────────────────────────────────────
-const VEILLE_VERSION     = '1.0';
+const VEILLE_VERSION     = '1.1';
 const INTERVALLE_FRAIS   = 21600;   // 6 h : en dessous, la veille est considérée comme fraîche
 const INTERVALLE_MANUEL  = 900;     // bouton « actualiser » : au plus toutes les 15 min
 const DUREE_MAX          = 110;     // secondes : durée maximale d'une relecture
@@ -32,8 +32,27 @@ const TEAMTAILOR = [
 const WERECRUIT = [
     ['id' => 'superprod', 'nom' => 'Superprod — recrutement', 'liste' => 'https://careers.werecruit.io/en/superprod', 'entreprise' => 'Superprod'],
 ];
+/** Studios dont la plateforme de recrutement publie les offres en accès libre. Une ligne = une île de plus. */
+const STUDIOS_ATS = [
+    ['type' => 'ashby',           'slug' => 'voodoo',         'entreprise' => 'Voodoo'],
+    ['type' => 'lever',           'slug' => 'larian',         'entreprise' => 'Larian Studios'],
+    ['type' => 'lever',           'slug' => 'illumination',   'entreprise' => 'Illumination'],
+    ['type' => 'bamboohr',        'slug' => 'amuseanimation', 'entreprise' => 'Amuse Animation', 'lieu' => 'Las Palmas, Espagne'],
+    ['type' => 'ashby',           'slug' => 'supercell',      'entreprise' => 'Supercell'],
+    ['type' => 'greenhouse',      'slug' => 'manvsmachine',   'entreprise' => 'ManvsMachine'],
+    ['type' => 'smartrecruiters', 'slug' => 'dontnod',        'entreprise' => 'Don’t Nod'],
+    ['type' => 'workable',        'slug' => 'dwarf',          'entreprise' => 'Dwarf Animation'],
+];
+/** Sites d'offres à distance : seules les offres ouvertes à l'Europe sont gardées. */
+const FLUX_DISTANCE = [
+    ['id' => 'dribbble', 'nom' => 'Dribbble — offres', 'flux' => 'https://dribbble.com/jobs.rss'],
+    ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
+];
 const HOTES_OK = [
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
+    'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
+    'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
+    'dribbble.com', 'weworkremotely.com',
 ];
 const EUROPE = ['FR', 'BE', 'LU', 'CH', 'ES', 'PT', 'DE', 'NL', 'DK', 'SE', 'NO', 'FI', 'IE', 'GB', 'IT', 'PL', 'CZ', 'HU', 'AT', 'CY', 'MT', 'GR', 'EE', 'LV', 'LT', 'RO', 'BG', 'SK', 'SI', 'HR', 'IS'];
 const FRANCOPHONE = ['FR', 'BE', 'LU', 'CH'];
@@ -237,6 +256,11 @@ function hote_autorise(string $url): bool
     }
     foreach (WERECRUIT as $s) {
         if ($h === hote_de($s['liste'])) {
+            return true;
+        }
+    }
+    foreach (STUDIOS_ATS as $s) {
+        if ($s['type'] === 'bamboohr' && $h === strtolower($s['slug']) . '.bamboohr.com') {
             return true;
         }
     }
@@ -947,6 +971,358 @@ function source_werecruit(array $s): array
     return ['offres' => $retenues, 'etat' => etat_ok($etat, $examinees, count($retenues))];
 }
 
+// ─── Sources : pages carrières publiques des studios (Lever, Greenhouse, Ashby, BambooHR, SmartRecruiters, Workable) ─
+// Ces plateformes publient la liste des offres d'un studio en accès libre, pour l'afficher sur son site.
+// Ajouter un studio = ajouter une ligne ici (type + identifiant du studio sur la plateforme).
+
+/** Liste des offres d'un studio sur sa plateforme de recrutement. */
+function url_liste_ats(array $s): string
+{
+    $g = rawurlencode($s['slug']);
+    switch ($s['type']) {
+        case 'lever':           return 'https://api.lever.co/v0/postings/' . $g . '?mode=json';
+        case 'greenhouse':      return 'https://boards-api.greenhouse.io/v1/boards/' . $g . '/jobs?content=true';
+        case 'ashby':           return 'https://api.ashbyhq.com/posting-api/job-board/' . $g;
+        case 'bamboohr':        return 'https://' . $g . '.bamboohr.com/careers/list';
+        case 'smartrecruiters': return 'https://api.smartrecruiters.com/v1/companies/' . $g . '/postings?limit=100';
+        case 'workable':        return 'https://apply.workable.com/api/v1/widget/accounts/' . $g . '?details=true';
+    }
+    return '';
+}
+
+/** Les listes de tous les studios, lues en parallèle une seule fois par relecture. */
+function listes_ats(): array
+{
+    static $cache = null;
+    if ($cache === null) {
+        $urls = [];
+        foreach (STUDIOS_ATS as $s) {
+            $urls[] = url_liste_ats($s);
+        }
+        $cache = http_multi($urls, 6, 25);
+    }
+    return $cache;
+}
+
+/** Villes européennes fréquentes dans les annonces, pour situer une offre dont le pays n'est pas écrit. */
+const VILLES_EUROPE = [
+    'paris' => 'FR', 'lyon' => 'FR', 'montpellier' => 'FR', 'angouleme' => 'FR', 'bordeaux' => 'FR', 'lille' => 'FR',
+    'roubaix' => 'FR', 'tourcoing' => 'FR', 'nantes' => 'FR', 'angers' => 'FR', 'rennes' => 'FR', 'toulouse' => 'FR',
+    'marseille' => 'FR', 'annecy' => 'FR', 'valence' => 'FR', 'strasbourg' => 'FR', 'nice' => 'FR', 'arles' => 'FR',
+    'london' => 'GB', 'londres' => 'GB', 'manchester' => 'GB', 'bristol' => 'GB', 'guildford' => 'GB', 'leamington' => 'GB',
+    'dundee' => 'GB', 'edinburgh' => 'GB', 'glasgow' => 'GB', 'cardiff' => 'GB', 'brighton' => 'GB',
+    'dublin' => 'IE', 'kilkenny' => 'IE', 'galway' => 'IE', 'ghent' => 'BE', 'gent' => 'BE', 'brussels' => 'BE',
+    'bruxelles' => 'BE', 'liege' => 'BE', 'antwerp' => 'BE', 'anvers' => 'BE', 'barcelona' => 'ES', 'barcelone' => 'ES',
+    'madrid' => 'ES', 'valencia' => 'ES', 'las palmas' => 'ES', 'tenerife' => 'ES', 'bilbao' => 'ES', 'malaga' => 'ES',
+    'lisbon' => 'PT', 'lisboa' => 'PT', 'lisbonne' => 'PT', 'porto' => 'PT', 'berlin' => 'DE', 'hamburg' => 'DE',
+    'munich' => 'DE', 'cologne' => 'DE', 'stuttgart' => 'DE', 'frankfurt' => 'DE', 'amsterdam' => 'NL',
+    'utrecht' => 'NL', 'rotterdam' => 'NL', 'copenhagen' => 'DK', 'stockholm' => 'SE', 'malmo' => 'SE', 'oslo' => 'NO',
+    'helsinki' => 'FI', 'espoo' => 'FI', 'warsaw' => 'PL', 'varsovie' => 'PL', 'krakow' => 'PL', 'wroclaw' => 'PL',
+    'prague' => 'CZ', 'budapest' => 'HU', 'vienna' => 'AT', 'vienne' => 'AT', 'milan' => 'IT', 'rome' => 'IT',
+    'turin' => 'IT', 'tallinn' => 'EE', 'riga' => 'LV', 'vilnius' => 'LT', 'bucharest' => 'RO', 'sofia' => 'BG',
+    'athens' => 'GR', 'geneva' => 'CH', 'geneve' => 'CH', 'zurich' => 'CH', 'lausanne' => 'CH', 'luxembourg' => 'LU',
+    'limassol' => 'CY', 'valletta' => 'MT', 'ljubljana' => 'SI', 'zagreb' => 'HR', 'bratislava' => 'SK',
+];
+
+/**
+ * Situe une annonce. Retourne ['ok' => bool, 'code' => ?string, 'ville' => ?string].
+ * Règle stricte : une offre n'est gardée que si on sait qu'elle est en Europe, ou à distance depuis l'Europe / partout.
+ */
+function lieu_europeen(string $ville, string $pays, string $texteLieu, bool $distance): array
+{
+    $pays = trim($pays);
+    // Pays donné en code à deux lettres hors d'Europe (US, CA, TR…) : l'offre n'est pas pour Joanna.
+    if (strlen($pays) === 2 && !in_array(strtoupper($pays), EUROPE, true) && strtoupper($pays) !== 'UK') {
+        return ['ok' => false, 'code' => null, 'ville' => null];
+    }
+    $code = $pays !== '' ? code_pays($pays) : null;
+    $tout = norm($ville . ' , ' . $pays . ' , ' . $texteLieu);
+    if ($code === null && preg_match('/\b(us only|usa only|u\.s\. only|united states only|us-based|based in the us|must reside in the us|canada only|latam only|north america only|americas only|us citizens?|us time ?zones?)\b/u', $tout)) {
+        return ['ok' => false, 'code' => null, 'ville' => null];
+    }
+    if ($code === null) {
+        foreach (preg_split('/\s*[,;\/|•\-–()]\s*/u', $tout) as $morceau) {
+            $morceau = trim($morceau);
+            if ($morceau === '') {
+                continue;
+            }
+            $c = code_pays($morceau);
+            if ($c === null && isset(VILLES_EUROPE[$morceau])) {
+                $c = VILLES_EUROPE[$morceau];
+            }
+            if ($c !== null) {
+                $code = $c;
+                break;
+            }
+        }
+    }
+    if ($code === null) {
+        foreach (VILLES_EUROPE as $v => $c) {
+            if (preg_match('/\b' . preg_quote($v, '/') . '\b/u', $tout)) {
+                $code = $c;
+                break;
+            }
+        }
+    }
+    $villeNette = trim($ville) !== '' ? couper(trim($ville), 80) : null;
+    if ($code !== null) {
+        return ['ok' => in_array($code, EUROPE, true), 'code' => $code, 'ville' => $villeNette];
+    }
+    // À distance : seulement si l'annonce s'ouvre à l'Europe (ou au monde entier).
+    if ($distance || preg_match('/\b(remote|teletravail|a distance)\b/u', $tout)) {
+        if (preg_match('/\b(europe|emea|eu|anywhere|worldwide|partout|monde|world|global)\b/u', $tout)) {
+            return ['ok' => true, 'code' => null, 'ville' => 'À distance'];
+        }
+    }
+    return ['ok' => false, 'code' => null, 'ville' => $villeNette];
+}
+
+/** Fabrique l'annonce dans le format du site (même forme que les autres sources). */
+function offre_ats(array $s, string $sourceId, string $nomSource, array $x): array
+{
+    $lieu = $x['lieu'];
+    return [
+        'id' => $sourceId . '-' . substr(md5($x['lien']), 0, 10),
+        '_texte' => $x['titre'] . ' ' . $x['desc'],
+        '_fin' => null,
+        '_verifie' => true,
+        'origine' => 'reelle',
+        'titre' => couper($x['titre'], 200),
+        'entreprise' => $x['entreprise'] ?? $s['entreprise'],
+        'lieu' => ['ville' => $lieu['ville'], 'pays' => $lieu['code'] !== null ? (NOMS_PAYS[$lieu['code']] ?? null) : null, 'codePays' => $lieu['code']],
+        'teletravail' => $x['distance'] ? 'total' : detecter_teletravail($x['desc']),
+        'contrat' => detecter_contrat($x['titre'], $x['desc'], $x['type'] ?? ''),
+        'dureeLibelle' => null,
+        'experienceLibelle' => null,
+        'datePublication' => $x['pub'],
+        'description' => couper($x['desc'], 2500),
+        'urlOrigine' => $x['lien'],
+        'sources' => [['sourceId' => $sourceId, 'nom' => $nomSource, 'url' => $x['lien'], 'vuLe' => gmdate('Y-m-d')]],
+        'contacts' => extraire_contacts($x['desc']),
+        'contactsNote' => 'Candidature via la page de recrutement officielle du studio.',
+    ];
+}
+
+/** Lit les offres d'un studio, quelle que soit sa plateforme de recrutement. */
+function source_ats(array $s): array
+{
+    $id = $s['type'] . '-' . $s['slug'];
+    $nom = $s['entreprise'] . ' — recrutement';
+    $etat = nouvel_etat_source($id, $nom, 'flux_ats', 'Annonces du studio ' . $s['entreprise']);
+    $url = url_liste_ats($s);
+    $r = listes_ats()[$url] ?? http_get($url, 25);
+    if ($r['code'] !== 200) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $d = json_decode($r['corps'], true);
+    if (!is_array($d)) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'réponse illisible')];
+    }
+    $g = rawurlencode($s['slug']);
+    $brutes = [];      // chaque élément : titre, lien, desc, ville, pays, texteLieu, distance, pub, type, detail (url à lire pour le texte)
+    switch ($s['type']) {
+        case 'lever':
+            foreach ($d as $o) {
+                $listes = '';
+                foreach (($o['lists'] ?? []) as $l) {
+                    $listes .= "\n" . ($l['text'] ?? '') . "\n" . html_vers_texte((string)($l['content'] ?? ''), 2000);
+                }
+                $cat = $o['categories'] ?? [];
+                $brutes[] = [
+                    'titre' => trim((string)($o['text'] ?? '')), 'lien' => (string)($o['hostedUrl'] ?? ''),
+                    'desc' => trim((string)($o['descriptionPlain'] ?? '') . $listes . "\n" . (string)($o['additionalPlain'] ?? '')),
+                    'ville' => (string)($cat['location'] ?? ''), 'pays' => (string)($o['country'] ?? ''),
+                    'texteLieu' => implode(', ', (array)($cat['allLocations'] ?? [])),
+                    'distance' => ($o['workplaceType'] ?? '') === 'remote',
+                    'pub' => isset($o['createdAt']) ? gmdate('Y-m-d', (int)($o['createdAt'] / 1000)) : null,
+                    'type' => (string)($cat['commitment'] ?? ''),
+                ];
+            }
+            break;
+        case 'greenhouse':
+            foreach (($d['jobs'] ?? []) as $o) {
+                $brutes[] = [
+                    'titre' => trim((string)($o['title'] ?? '')), 'lien' => (string)($o['absolute_url'] ?? ''),
+                    'desc' => html_vers_texte((string)($o['content'] ?? ''), 6000),
+                    'ville' => (string)($o['location']['name'] ?? ''), 'pays' => '', 'texteLieu' => (string)($o['location']['name'] ?? ''),
+                    'distance' => false,
+                    'pub' => date_vers_iso((string)($o['first_published'] ?? $o['updated_at'] ?? '')),
+                    'type' => '',
+                ];
+            }
+            break;
+        case 'ashby':
+            foreach (($d['jobs'] ?? []) as $o) {
+                if (($o['isListed'] ?? true) === false) {
+                    continue;
+                }
+                $adr = $o['address']['postalAddress'] ?? [];
+                $autres = [];
+                foreach (($o['secondaryLocations'] ?? []) as $sl) {
+                    $autres[] = (string)($sl['location'] ?? '');
+                }
+                $brutes[] = [
+                    'titre' => trim((string)($o['title'] ?? '')), 'lien' => (string)($o['jobUrl'] ?? ''),
+                    'desc' => (string)($o['descriptionPlain'] ?? '') !== '' ? (string)$o['descriptionPlain'] : html_vers_texte((string)($o['descriptionHtml'] ?? ''), 6000),
+                    'ville' => (string)($adr['addressLocality'] ?? $o['location'] ?? ''), 'pays' => (string)($adr['addressCountry'] ?? ''),
+                    'texteLieu' => (string)($o['location'] ?? '') . ', ' . implode(', ', $autres),
+                    'distance' => (bool)($o['isRemote'] ?? false),
+                    'pub' => date_vers_iso((string)($o['publishedAt'] ?? '')),
+                    'type' => (string)($o['employmentType'] ?? ''),
+                ];
+            }
+            break;
+        case 'bamboohr':
+            foreach (($d['result'] ?? []) as $o) {
+                $loc = $o['atsLocation'] ?? ($o['location'] ?? []);
+                $num = (string)($o['id'] ?? '');
+                $brutes[] = [
+                    'titre' => trim((string)($o['jobOpeningName'] ?? '')), 'lien' => 'https://' . $g . '.bamboohr.com/careers/' . rawurlencode($num),
+                    'desc' => '', 'detail' => 'https://' . $g . '.bamboohr.com/careers/' . rawurlencode($num) . '/detail',
+                    'ville' => (string)($loc['city'] ?? ''), 'pays' => (string)($loc['country'] ?? ''),
+                    'texteLieu' => (string)($loc['state'] ?? '') . ', ' . (string)($s['lieu'] ?? ''),
+                    'distance' => (bool)($o['isRemote'] ?? false), 'pub' => null,
+                    'type' => (string)($o['employmentStatusLabel'] ?? ''),
+                ];
+            }
+            break;
+        case 'smartrecruiters':
+            foreach (($d['content'] ?? []) as $o) {
+                $num = (string)($o['id'] ?? '');
+                $loc = $o['location'] ?? [];
+                $brutes[] = [
+                    'titre' => trim((string)($o['name'] ?? '')), 'lien' => 'https://jobs.smartrecruiters.com/' . $g . '/' . rawurlencode($num),
+                    'desc' => '', 'detail' => (string)($o['ref'] ?? ''),
+                    'ville' => (string)($loc['city'] ?? ''), 'pays' => (string)($loc['country'] ?? ''), 'texteLieu' => '',
+                    'distance' => (bool)($loc['remote'] ?? false),
+                    'pub' => date_vers_iso((string)($o['releasedDate'] ?? '')),
+                    'type' => (string)($o['typeOfEmployment']['label'] ?? ''),
+                ];
+            }
+            break;
+        case 'workable':
+            foreach (($d['jobs'] ?? []) as $o) {
+                $l0 = $o['locations'][0] ?? [];
+                $brutes[] = [
+                    'titre' => trim((string)($o['title'] ?? '')), 'lien' => (string)($o['url'] ?? $o['shortlink'] ?? ''),
+                    'desc' => html_vers_texte((string)($o['description'] ?? ''), 6000),
+                    'ville' => (string)($o['city'] ?? $l0['city'] ?? ''), 'pays' => (string)($l0['countryCode'] ?? $o['country'] ?? ''), 'texteLieu' => '',
+                    'distance' => (bool)($o['telecommuting'] ?? false),
+                    'pub' => date_vers_iso((string)($o['published_on'] ?? $o['created_at'] ?? '')),
+                    'type' => (string)($o['employment_type'] ?? ''),
+                ];
+            }
+            break;
+    }
+
+    $examinees = count($brutes);
+    // Le titre seul dit déjà si l'annonce peut convenir (sans mot du métier dans le titre, le score ne peut pas atteindre le seuil).
+    $candidates = [];
+    foreach ($brutes as $x) {
+        if ($x['titre'] === '' || $x['lien'] === '' || !preg_match('#^https://#', $x['lien'])) {
+            continue;
+        }
+        if (pertinence($x['titre'], '')['score'] < 2) {
+            continue;
+        }
+        $candidates[] = $x;
+    }
+    // Plateformes dont la liste ne donne pas le texte : on lit la fiche de chaque candidate.
+    $details = [];
+    foreach ($candidates as $x) {
+        if (!empty($x['detail']) && hote_autorise($x['detail'])) {
+            $details[] = $x['detail'];
+        }
+    }
+    $pages = count($details) > 0 ? http_multi($details, 5, 20) : [];
+    $retenues = [];
+    foreach ($candidates as $x) {
+        if (!empty($x['detail'])) {
+            $p = $pages[$x['detail']] ?? null;
+            if ($p === null || $p['code'] !== 200) {
+                continue;                                    // fiche qui ne répond pas : on ne montre pas l'offre
+            }
+            $j = json_decode($p['corps'], true);
+            if ($s['type'] === 'bamboohr') {
+                $jo = $j['result']['jobOpening'] ?? [];
+                $x['desc'] = html_vers_texte((string)($jo['description'] ?? ''), 6000);
+                $x['pub'] = date_vers_iso((string)($jo['datePosted'] ?? '')) ?? $x['pub'];
+                $x['lien'] = (string)($jo['jobOpeningShareUrl'] ?? $x['lien']);
+                if ($x['ville'] === '') {
+                    $x['ville'] = (string)($jo['location']['city'] ?? '');
+                    $x['pays'] = (string)($jo['location']['country'] ?? $x['pays']);
+                }
+            } else {
+                $txt = '';
+                foreach (($j['jobAd']['sections'] ?? []) as $sec) {
+                    $txt .= "\n" . html_vers_texte((string)($sec['text'] ?? ''), 3000);
+                }
+                $x['desc'] = trim($txt);
+                if (!empty($j['postingUrl'])) {
+                    $x['lien'] = (string)$j['postingUrl'];
+                }
+            }
+        }
+        if (!pertinence($x['titre'], $x['desc'])['ok']) {
+            continue;
+        }
+        $age = jours_depuis($x['pub']);
+        if ($age !== null && $age > AGE_MAX_FLUX_ATS) {
+            continue;
+        }
+        $x['lieu'] = lieu_europeen($x['ville'], $x['pays'], $x['texteLieu'], $x['distance']);
+        if (!$x['lieu']['ok']) {
+            continue;
+        }
+        $retenues[] = offre_ats($s, $id, $nom, $x);
+    }
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, $examinees, count($retenues))];
+}
+
+// ─── Sources : sites d'offres à distance (flux RSS publics) ───────────────────
+function source_flux_distance(array $f): array
+{
+    $etat = nouvel_etat_source($f['id'], $f['nom'], 'page_publique', 'Offres à distance ouvertes à l’Europe');
+    $r = http_get($f['flux'], 25);
+    if ($r['code'] !== 200 || strpos($r['corps'], '<item') === false) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'flux indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    preg_match_all('#<item\b[^>]*>(.*?)</item>#s', $r['corps'], $items);
+    $examinees = count($items[1]);
+    $retenues = [];
+    foreach ($items[1] as $it) {
+        $brut = html_vers_texte(balise($it, 'title'), 300);
+        $lien = trim(balise($it, 'link'));
+        $desc = html_vers_texte(balise($it, 'description'), 4000);
+        $entreprise = '';
+        $titre = $brut;
+        $texteLieu = balise($it, 'region') . ', ' . balise($it, 'country');
+        if (preg_match('/^(.*?) is hiring for a position of (.*?)(?: in (.*))?$/u', $brut, $m)) {          // Dribbble
+            [$entreprise, $titre, $texteLieu] = [trim($m[1]), trim($m[2]), trim($m[3] ?? '')];
+        } elseif (preg_match('/^([^:]{2,80}):\s*(.+)$/u', $brut, $m)) {                                  // We Work Remotely
+            [$entreprise, $titre] = [trim($m[1]), trim($m[2])];
+        }
+        if ($titre === '' || $entreprise === '' || !preg_match('#^https://#', $lien)) {
+            continue;
+        }
+        if (!pertinence($titre, $desc)['ok']) {
+            continue;
+        }
+        $pub = date_vers_iso(balise($it, 'pubDate'));
+        $age = jours_depuis($pub);
+        if ($age === null || $age > AGE_MAX_AGREGATEUR) {
+            continue;
+        }
+        $lieu = lieu_europeen('', '', $texteLieu . ' ' . mb_substr($desc, 0, 400, 'UTF-8'), true);
+        if (!$lieu['ok']) {
+            continue;
+        }
+        $x = ['titre' => $titre, 'lien' => $lien, 'desc' => $desc, 'lieu' => $lieu, 'distance' => $lieu['code'] === null, 'pub' => $pub, 'type' => '', 'entreprise' => couper($entreprise, 120)];
+        $retenues[] = offre_ats(['entreprise' => $entreprise], $f['id'], $f['nom'], $x);
+    }
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, $examinees, count($retenues))];
+}
+
 // ─── Source : AFJV (flux RSS jeu vidéo / infographie) ────────────────────────
 function source_afjv(): array
 {
@@ -1260,9 +1636,15 @@ function relire(): array
     foreach (WERECRUIT as $s) {
         $adaptateurs[] = [$s['id'], function () use ($s) { return source_werecruit($s); }];
     }
+    foreach (STUDIOS_ATS as $s) {
+        $adaptateurs[] = [$s['type'] . '-' . $s['slug'], function () use ($s) { return source_ats($s); }];
+    }
     $adaptateurs[] = ['magelis', function () { return source_magelis(); }];
     $adaptateurs[] = ['afjv', function () { return source_afjv(); }];
     $adaptateurs[] = ['jobvfx', function () { return source_jobvfx(); }];
+    foreach (FLUX_DISTANCE as $f) {
+        $adaptateurs[] = [$f['id'], function () use ($f) { return source_flux_distance($f); }];
+    }
 
     $toutes = [];
     $etats = [];
