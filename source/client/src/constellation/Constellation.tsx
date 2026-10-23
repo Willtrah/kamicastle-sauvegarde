@@ -205,7 +205,7 @@ function useEclairageStudio(surface: React.RefObject<HTMLElement | null>, suspen
 
 export default function Constellation() {
   const [listeOffres, setListeOffres] = useState<OffreAnalysee[]>(offresExemples);
-  const [sourceTexte, setSourceTexte] = useState('12 exemples de test notés par le moteur de score');
+  const [sourceTexte, setSourceTexte] = useState('Chargement des annonces vérifiées…');
   const [estExemple, setEstExemple] = useState(true);
   const [categorie, setCategorie] = useState<'all' | 'key' | Specialite>('all');
   const [recherche, setRecherche] = useState('');

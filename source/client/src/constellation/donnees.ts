@@ -5,7 +5,6 @@
  * 2. Le repli propre sur les exemples contrôlés si le fichier distant est vide ou inaccessible
  * 3. L'intégration des imports manuels enregistrés localement dans le navigateur
  */
-import { exemples } from '../../../shared/exemples';
 import { profil } from '../../../shared/profil-joanna';
 import { analyserOffre } from '../../../collector/scoring/score';
 import { dedoublonner } from '../../../shared/offres';
@@ -45,13 +44,13 @@ export function preparerOffres(brutes: Offre[]): OffreAnalysee[] {
 }
 
 /** Jeu d'exemples par défaut pour initialisation instantanée */
-export const offresExemples: OffreAnalysee[] = preparerOffres(exemples.offres);
+export const offresExemples: OffreAnalysee[] = [];
 
 /** Charge le flux dynamique depuis public/data/offres.json avec prise en compte des imports locaux */
 export async function chargerFluxOffres(): Promise<{ offres: OffreAnalysee[]; estExemple: boolean; sourceTexte: string }> {
   let brutes: Offre[] = [];
   let estExemple = true;
-  let sourceTexte = 'Exemples contrôlés';
+  let sourceTexte = 'Aucune annonce vérifiée pour le moment';
 
   // 1) La veille automatique (annonces relues et vérifiées par le serveur) ;
   // 2) sinon les annonces vérifiées enregistrées lors de la dernière mise en ligne.
@@ -78,9 +77,8 @@ export async function chargerFluxOffres(): Promise<{ offres: OffreAnalysee[]; es
   }
 
   // Si aucune offre dans le fichier, repli sur les 12 exemples
-  if (brutes.length === 0) {
-    brutes = [...exemples.offres];
-  }
+  // Jamais d'offre fictive : sans annonce vérifiée, la constellation reste vide.
+  brutes = brutes.filter(o => o.origine !== 'exemple');
 
   // Intégrer les imports manuels locaux éventuels de l'utilisateur
   if (typeof localStorage !== 'undefined') {
