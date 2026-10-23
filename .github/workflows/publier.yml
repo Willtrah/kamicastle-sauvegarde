@@ -21,6 +21,7 @@ jobs:
           npm ci --no-audit --no-fund
           npm run build
           npx vitest run
+          npm run check > ../types.txt 2>&1 || echo TYPES_ECHEC >> ../types.txt
       - name: "Garde-fou - aucune offre fictive dans le site construit"
         run: |
           if grep -rl "example.invalid\|Démonstration fictive\|\"origine\":\"exemple\"\|\[EXEMPLE\] " source/dist; then echo "OFFRE FICTIVE DETECTEE"; exit 1; fi
@@ -47,7 +48,7 @@ jobs:
           lftp -u "Claude@kamicastle.art,$P" server702.web-hosting.com -e "$O; mirror -R --verbose source/dist /public_html; bye" | tee publication.txt
       - name: Journal
         run: |
-          mkdir -p verif && mv publication.txt verif/ || true
+          mkdir -p verif && mv publication.txt verif/ || true; mv types.txt verif/ || true
           git config user.name claude-bot; git config user.email noreply@anthropic.com
           git add verif && git commit -m "journal de publication" || true
           git pull --rebase && git push

@@ -11,6 +11,7 @@ import { Kami, KamiStatique } from './components/Kami';
 import { Planete } from './components/Planete';
 import { Hologramme999 } from './components/Hologramme999';
 import { OffreCarte, Score, dateLisible } from './components/Offre';
+import { Pellicule, ordreRecent } from './components/Pellicule';
 import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSound, playNexusActivationSound, prepareIceSound, stopIceSound, isStudioSoundEnabled, setStudioSoundEnabled } from './utils/sound';
 import { FrostCursorWake } from './components/FrostCursorWake';
 import { FrostDendrites } from './components/FrostDendrites';
@@ -113,7 +114,7 @@ export default function App() {
   const [local,setLocal]=useState(lecture.etat), [storageError,setStorageError]=useState(lecture.erreur);
   const visitePrecedente=useRef(lecture.etat.derniereVisite);
   const [donnees,setDonnees]=useState<OffresFichier|null>(null), [sources,setSources]=useState<SourcesFichier|null>(null);
-  const [dataError,setDataError]=useState(''), [demo,setDemo]=useState(false);
+  const [dataError,setDataError]=useState(''), [demo,setDemo]=useState(false), [tri,setTri]=useState<'score'|'recent'>('score');
   const [f,setF]=useState<Filtres>(filtresInitiaux), [notice,setNotice]=useState('');
   const [selection,setSelection]=useState(false);
   const [filtersOpen,setFiltersOpen]=useState(false);
@@ -184,7 +185,7 @@ export default function App() {
   const statut=(id:string,s:Statut)=>{if(ice)playIceCrackClickSound();if(enregistrer(avecStatut(local,id,s)))setNotice('Statut enregistré dans ce navigateur. Aucune candidature envoyée.');};
   const copier=async(s:string)=>{try{await navigator.clipboard.writeText(s);setNotice('Coordonnée copiée.');}catch{setNotice('Copie indisponible : sélectionnez le texte pour le copier.');}};
   const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...reelles.filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyserOffre(o,profil)}));},[donnees,local.imports,demo]);
-  const visibles=useMemo(()=>filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder'),[toutes,f,local.statuts,selection]);
+  const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordreRecent):l;},[toutes,f,local.statuts,selection,tri]);
   const nouvelles=toutes.filter(o=>o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)).length, pertinentes=toutes.filter(o=>o.analyse.poseCle).length, sauvees=toutes.filter(o=>local.statuts[o.id]==='a_regarder').length;
   const filtre=<K extends keyof Filtres>(k:K,v:Filtres[K])=>setF(current=>({...current,[k]:v}));
   const detailId=route.startsWith('offre/')?route.slice(6):null, detail=detailId?toutes.find(o=>o.id===detailId):null;
@@ -318,6 +319,7 @@ export default function App() {
           </div>
         </section>
       </div>
+      <Pellicule offres={toutes} depuisVisite={visitePrecedente.current??null} onToutVoir={()=>{setTri('recent');setF(filtresInitiaux);setSelection(false);location.hash='#offres';}}/>
       </>:(page==='atelier'||page==='chambre')?null:<section className="page-heading"><p className="page-context">{page==='offres'?`${visibles.length} résultat(s) dans la sélection`:page==='detail'?'Feuille d’exposition 24 ips':'Atelier Studio'}</p><h1 tabIndex={-1} ref={heading}>{titres[page]}</h1>{page==='offres'&&<VeilleLigne vue={veille} actualiser={actualiserVeille}/>}</section>}
       {page==='atelier'&&<Atelier sous={sousRoute} headingRef={heading}/>}
       {page==='chambre'&&<Chambre headingRef={heading}/>}
@@ -334,8 +336,12 @@ export default function App() {
         <div className="results">
           <div className="results-heading">
             <h2>{selection?'Ma sélection':accueil?'À l’affiche':'Les résultats'} <span>{visibles.length}</span></h2>
-            <p>{accueil&&visibles.length>5?`Les 5 meilleurs scores sur ${visibles.length}`:'Score décroissant'}</p>
+            <p>{tri==='recent'?(accueil&&visibles.length>5?`Les 5 plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):(accueil&&visibles.length>5?`Les 5 meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
             <div className="results-heading-actions">
+              <div className="tri-bascule" role="group" aria-label="Ordre des annonces">
+                <button type="button" aria-pressed={tri==='score'} onClick={()=>setTri('score')}>Meilleur score</button>
+                <button type="button" aria-pressed={tri==='recent'} onClick={()=>setTri('recent')}>Plus récentes</button>
+              </div>
               <button type="button" className={`selection-filter-pill ${selection?'is-active':''}`} aria-pressed={selection} onClick={()=>setSelection(v=>!v)}>
                 <span aria-hidden="true">★</span> Ma sélection <strong>{sauvees}</strong>
               </button>
