@@ -189,3 +189,7 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | package.json, package-lock.json | three 0.170.0, @types/three 0.170.0 | installé par la CI |
 | (dépôt) .github/workflows/publier.yml, essai.yml | Publication automatique ; essai sans publication | actifs |
 | docs/JOURNAL.md | Entrée du 23 octobre | à jour |
+| client/src/components/PlaneteKami.tsx, planete-kami.css | Planète Kami : scène kawaii du mode Nexus, manège d'îles portant les vraies offres | en ligne |
+| client/src/utils/sound.ts | Son « bulle » de la Planète Kami | en ligne |
+| client/src/App.tsx | Le mode Nexus ouvre la Planète Kami ; en sortir ramène la planète orbitale | en ligne |
+| (dépôt) .github/workflows/essai.yml | Essai aussi sur les branches `essai-*` | actif |

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Planète Kami (mode Nexus) : la scène 2D et ses calques.
+   Nuit pastel, papier découpé ; texte toujours clair sur la scène, encre violette sur la carte.
+   ========================================================================== */
+.kami-planete {
+  --kami-encre: #2b1d52;
+  --kami-rose: #ff5fa2;
+  --kami-lavande: #b9a4ff;
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 46vw, 640px);
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #090c2c, #1a1349 55%, #2d1858);
+  text-align: left;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  color: #fff;
+  outline: none;
+}
+.kami-planete:focus-visible { box-shadow: inset 0 0 0 3px #8db4f0; }
+.kami-planete > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.kami-grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; background-size: 96px 96px; mix-blend-mode: soft-light; opacity: 0.6; }
+
+.kami-legende {
+  position: absolute; left: 16px; top: 13px; z-index: 2; max-width: 74%; pointer-events: none;
+  font: 600 0.78rem/1.35 'Space Grotesk', sans-serif; color: #f1e9ff;
+  text-shadow: 0 1px 10px rgba(10, 6, 40, 0.85);
+}
+.kami-legende strong { display: block; margin-bottom: 2px; font: 400 1.55rem/1.05 'Instrument Serif', Georgia, serif; color: #fff; }
+.kami-legende i { margin-left: 6px; font: 600 0.72rem 'Space Grotesk', sans-serif; font-style: normal; letter-spacing: 0.08em; color: #ffc2de; vertical-align: middle; }
+.kami-legende b { color: #ffb3d6; font-weight: 800; }
+
+.kami-bas {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.kami-carte {
+  position: relative; display: block; box-sizing: border-box; width: min(100%, 440px); margin: 0;
+  padding: 11px 15px 12px; border-radius: 18px;
+  background: linear-gradient(180deg, #fffaff, #f7f0ff);
+  color: var(--kami-encre); text-decoration: none;
+  box-shadow: 0 14px 30px -12px rgba(8, 2, 36, 0.9), 0 0 0 3px rgba(185, 164, 255, 0.55), 0 0 26px -6px rgba(255, 140, 200, 0.55);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.kami-carte::before {
+  content: ''; position: absolute; left: 50%; top: -8px; width: 16px; height: 16px;
+  background: #fffaff; border-radius: 4px 0 0 0; transform: translateX(-50%) rotate(45deg);
+  box-shadow: -3px -3px 0 0 rgba(185, 164, 255, 0.55);
+}
+.kami-carte.est-neuve { box-shadow: 0 14px 30px -12px rgba(8, 2, 36, 0.9), 0 0 0 3px rgba(255, 110, 175, 0.85), 0 0 30px -4px rgba(255, 95, 162, 0.7); }
+.kami-carte.est-neuve::before { box-shadow: -3px -3px 0 0 rgba(255, 110, 175, 0.85); }
+a.kami-carte:hover { transform: translateY(-2px); }
+a.kami-carte:focus-visible { outline: 3px solid #8db4f0; outline-offset: 3px; }
+.kami-carte em {
+  display: flex; justify-content: space-between; gap: 8px; font-style: normal;
+  font: 700 0.76rem 'Space Grotesk', sans-serif; color: #5b45c4;
+}
+.kami-carte.est-neuve em { color: #c2236c; }
+.kami-rang { font-weight: 600; color: #625888; }
+.kami-carte b {
+  display: block; margin-top: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 400 1.38rem/1.1 'Instrument Serif', Georgia, serif; color: var(--kami-encre);
+}
+.kami-poste {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  margin-top: 2px; font: 600 0.86rem/1.28 'Space Grotesk', sans-serif;
+}
+.kami-carte small {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px;
+  font: 500 0.78rem/1.3 'Space Grotesk', sans-serif; color: #5d5190;
+}
+.kami-lieu { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.kami-contrat {
+  padding: 1px 7px; border-radius: 6px; font: 700 0.7rem/1.4 'Space Grotesk', sans-serif; color: #3d2f7a;
+  background: #ece5ff; border: 1px solid #cfc3fb;
+}
+.kami-voir {
+  flex: none; padding: 6px 12px; border-radius: 999px; font: 800 0.74rem 'Space Grotesk', sans-serif; color: #fff;
+  background: linear-gradient(180deg, #d72873, #bf1a62); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px -4px rgba(200, 30, 100, 0.8);
+}
+.kami-vide { font: 600 0.86rem/1.4 'Space Grotesk', sans-serif; text-align: center; }
+.kami-vide::before { display: none; }
+
+.kami-commandes { display: flex; gap: 14px; }
+.kami-commandes button {
+  width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  font: 400 1.6rem/1 'Space Grotesk', sans-serif; color: var(--kami-encre);
+  background: linear-gradient(180deg, #ffffff, #e9defe);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 -2px 0 rgba(150, 120, 230, 0.35), 0 8px 18px -8px rgba(8, 2, 36, 0.9), 0 0 16px -4px rgba(255, 150, 210, 0.7);
+  transition: transform 0.15s ease;
+}
+.kami-commandes svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.kami-commandes button:hover { transform: translateY(-1px); }
+.kami-commandes button:active { transform: scale(0.94); }
+.kami-commandes button:focus-visible { outline: 3px solid #8db4f0; outline-offset: 3px; }
+
+.kami-astuce {
+  position: absolute; left: 50%; top: 70px; z-index: 2; margin: 0; pointer-events: none; white-space: nowrap;
+  padding: 6px 13px; border-radius: 999px; font: 700 0.72rem 'Space Grotesk', sans-serif; color: #fff;
+  background: rgba(24, 16, 70, 0.82); border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 18px -8px rgba(8, 2, 36, 0.9);
+  transform: translateX(-50%); opacity: 1; transition: opacity 0.7s ease;
+  animation: kami-astuce-entree 0.7s ease 0.6s backwards;
+}
+.kami-astuce.est-cachee { opacity: 0; animation: none; }
+@keyframes kami-astuce-entree { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translateX(-50%); } }
+
+/* Plongée vers l'île de devant : le décor s'efface pendant le zoom. */
+.kami-legende, .kami-bas, .kami-grain { transition: opacity 0.3s ease; }
+.kami-planete.est-plongee .kami-legende, .kami-planete.est-plongee .kami-bas, .kami-planete.est-plongee .kami-astuce { opacity: 0; }
+.kami-planete.est-plongee { cursor: default; }
+
+.kami-repli { display: grid; place-items: center; padding: 24px; text-align: center; cursor: default; }
+.kami-repli p { margin: 0; max-width: 320px; font: 600 0.95rem/1.45 'Space Grotesk', sans-serif; color: #f1e9ff; }
+.kami-repli strong { display: block; margin-bottom: 6px; font: 400 1.6rem 'Instrument Serif', Georgia, serif; color: #fff; }
+
+/* Dans la scène élargie, la planète prend toute la place de la vitrine. */
+.stage.est-large .plane.plane-kami { max-width: none; flex: 1 1 auto; align-self: stretch; display: flex; flex-direction: column; }
+.plane-kami .kami-planete { flex: 1 1 auto; height: auto; min-height: clamp(460px, 46vw, 640px); }
+
+@media (max-width: 699px) {
+  .kami-planete { height: 500px; }
+  .plane-kami .kami-planete { min-height: 500px; }
+  .kami-legende { max-width: 86%; }
+  .kami-carte b { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kami-carte, .kami-commandes button, .kami-astuce { transition: none; animation: none; }
+}
