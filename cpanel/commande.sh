@@ -7,3 +7,4 @@ d=json.load(sys.stdin); print(json.dumps({k:v for k,v in d.items() if k!='offres
 curl -sS --max-time 30 "https://kamicastle.art/veille/veille.php?a=etat" | python3 -c "
 import json,sys
 d=json.load(sys.stdin); print(json.dumps(d, ensure_ascii=False)[:3000])" > veille_etat.json 2>&1
+# Fri Oct 23 18:49:49 CEST 2026
