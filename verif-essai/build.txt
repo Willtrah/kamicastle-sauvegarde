@@ -1,0 +1,29 @@
+
+> kami-veille-emploi@0.1.0 build
+> vite build
+
+[36mvite v7.3.7 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 184 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../dist/[22m[32mindex.html                                                          [39m[1m[2m  0.85 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+[2m../dist/[22m[32mconstellation.html                                                  [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2m../dist/[22m[2massets/[22m[32minstrument-serif-latin-400-italic-DKMiL14s.woff2             [39m[1m[2m 22.13 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[32mspace-grotesk-latin-normal-BhU9QXUp.woff2                    [39m[1m[2m 22.29 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[32matkinson-hyperlegible-next-latin-wght-normal-BcXVPD7q.woff2  [39m[1m[2m 34.00 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[35mIgloo-BKsVQLHU.css                                           [39m[1m[2m  4.04 kB[22m[1m[22m[2m │ gzip:   1.49 kB[22m
+[2m../dist/[22m[2massets/[22m[35mTableLumineuse-BqnzjM8j.css                                  [39m[1m[2m  8.06 kB[22m[1m[22m[2m │ gzip:   2.32 kB[22m
+[2m../dist/[22m[2massets/[22m[35mconstellation-DzPRO1-A.css                                   [39m[1m[2m 24.06 kB[22m[1m[22m[2m │ gzip:   6.32 kB[22m
+[2m../dist/[22m[2massets/[22m[35mindex-BjylAM70.css                                           [39m[1m[2m160.15 kB[22m[1m[22m[2m │ gzip:  34.36 kB[22m
+[2m../dist/[22m[2massets/[22m[36mTableLumineuse-Zu7rJTEi.js                                   [39m[1m[2m 20.79 kB[22m[1m[22m[2m │ gzip:   7.90 kB[22m
+[2m../dist/[22m[2massets/[22m[36mconstellation-CydMwEUu.js                                    [39m[1m[2m 27.06 kB[22m[1m[22m[2m │ gzip:   8.20 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-BZuv61ZT.js                                            [39m[1m[2m191.52 kB[22m[1m[22m[2m │ gzip:  63.52 kB[22m
+[2m../dist/[22m[2massets/[22m[36mErrorBoundary-iyiw6HUa.js                                    [39m[1m[2m387.52 kB[22m[1m[22m[2m │ gzip: 120.31 kB[22m
+[2m../dist/[22m[2massets/[22m[36mIgloo-BfFhKsPO.js                                            [39m[1m[33m516.35 kB[39m[22m[2m │ gzip: 134.49 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 6.12s[39m
