@@ -19,6 +19,8 @@ const mod = (a: number, n: number) => ((a % n) + n) % n;
 const TOITS = ['#ff8cc6', '#b9a4ff', '#8fd3ff', '#ffb38a', '#7fe0c4'] as const;
 const ENCRE = '#2b1d52';
 const MAX_ILES_ANNEAU = 10;
+/** Voiles de nuages sur la planète : hauteur, longueur, épaisseur, vitesse (en rayons/s), opacité, départ. */
+const VOILES: Array<[number, number, number, number, number, number]> = [[-0.5, 0.34, 0.06, 0.055, 0.2, 0.3], [0.36, 0.42, 0.07, 0.04, 0.16, 1.6], [0.66, 0.3, 0.05, 0.07, 0.14, 2.3], [-0.78, 0.22, 0.04, 0.05, 0.12, 1.1]];
 type Batisse = 'maisonnette' | 'tour' | 'dome' | 'champignon';
 
 interface Ile { o: OffreAnalysee; neuve: boolean; type: Batisse; toit: string; graine: number; nom: string }
@@ -91,8 +93,8 @@ function dessinerIle(g: CanvasRenderingContext2D, x: number, y: number, s: numbe
   g.fillStyle = 'rgba(18,8,52,0.3)'; nuage(g, 0.035, 0.05); g.fill();
   const cg = g.createLinearGradient(0, -0.28, 0, 0.3);
   cg.addColorStop(0, '#ffffff'); cg.addColorStop(1, '#d8cbff');
-  g.fillStyle = cg; nuage(g, 0, 0); g.fill();
-  g.strokeStyle = 'rgba(150,118,230,0.45)'; g.lineWidth = 0.014; g.stroke();
+  nuage(g, 0, 0); g.strokeStyle = 'rgba(150,118,230,0.55)'; g.lineWidth = 0.03; g.stroke();
+  g.fillStyle = cg; g.fill();
   // Pelouse et fleurs.
   g.fillStyle = '#8fe3bf'; g.beginPath(); g.ellipse(0, -0.17, 0.3, 0.075, 0, 0, TAU); g.fill();
   g.fillStyle = '#c3f7df'; g.beginPath(); g.ellipse(-0.05, -0.195, 0.2, 0.035, 0, 0, TAU); g.fill();
@@ -336,6 +338,8 @@ function Planete({ offres, depuisVisite }: Props) {
   const api = useRef<Api | null>(null);
   const [repli, setRepli] = useState(false);
   const [courant, setCourant] = useState(0);
+  const [astuce, setAstuce] = useState(true);
+  useEffect(() => { const id = window.setTimeout(() => setAstuce(false), 6500); return () => window.clearTimeout(id); }, []);
 
   const iles = useMemo<Ile[]>(() => offres
     .filter(o => o.origine !== 'exemple')
@@ -410,7 +414,7 @@ function Planete({ offres, depuisVisite }: Props) {
       cx = W / 2;
       cy = haut + R * 1.04 + Math.max(0, (dispo - 2.2 * R) * 0.4);
       cyA = cy + 0.28 * R; ax = 1.4 * R; ay = 0.6 * R;
-      tIle = 0.8 * R;
+      tIle = 0.86 * R;
       fond = preparerFond();
       corps = dessinerCorps(R, dpr);
       noms.clear();
@@ -629,7 +633,7 @@ function Planete({ offres, depuisVisite }: Props) {
         if (!I) return;
         const avant = Math.pow(Math.max(0, Math.cos(v.phi)), 10);
         dessinerIle(g, v.x, v.y, v.s, I, t, avant, v.k === survol ? 1 : 0, 0.55 + 0.45 * v.prof);
-        if (v.prof > 0.6) dessinerNom(g, v.x, v.y, v.s, I, Math.min(1, (v.prof - 0.6) / 0.25), Math.min(v.s * 1.5, 2 * Math.min(v.x, W - v.x)), noms);
+        if (v.prof > 0.7) dessinerNom(g, v.x, v.y, v.s, I, Math.min(1, (v.prof - 0.7) / 0.2), Math.min(v.s * 1.5, 2 * Math.min(v.x, W - v.x)), noms);
       };
 
       anneau(false);
@@ -641,6 +645,14 @@ function Planete({ offres, depuisVisite }: Props) {
       g.translate(cx - px * 4, cy - py * 3); g.scale(echelle, echelle);
       const tc = corps.width / dpr;
       g.drawImage(corps, -tc / 2, -tc / 2, tc, tc);
+      // Voiles de nuages qui passent lentement sur la planète (derrière le visage).
+      g.save(); g.beginPath(); g.arc(0, 0, R * 0.985, 0, TAU); g.clip();
+      for (const [y0, l, h, v, a, d] of VOILES) {
+        const x = (((reduit ? 0 : t) * v + d) % 2.8) * R - 1.4 * R;
+        g.globalAlpha = a; g.fillStyle = '#ffffff';
+        g.beginPath(); g.ellipse(x, y0 * R, l * R, h * R, 0, 0, TAU); g.ellipse(x + l * R * 0.45, (y0 - h * 0.6) * R, l * R * 0.55, h * R * 0.95, 0, 0, TAU); g.fill();
+      }
+      g.globalAlpha = 1; g.restore();
       // Regard : l'étoile filante, sinon le pointeur, sinon l'île de devant.
       let lx = 0, ly = 0.8;
       if (filante) { const k = (t - filante.t0) / filante.d; lx = (filante.x + filante.dx * k - cx) / W * 2; ly = (filante.y + filante.dy * k - cy) / H * 2; }
@@ -676,7 +688,9 @@ function Planete({ offres, depuisVisite }: Props) {
   const nbNeuves = iles.filter(i => i.neuve).length;
   const lieu = I ? [I.o.lieu.ville, I.o.lieu.pays].filter(Boolean).join(', ') : '';
   const contrat = I && I.o.contrat !== 'Inconnu' ? LIBELLE_CONTRAT[I.o.contrat] : '';
+  const tactileRendu = typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches;
   const clavier = (e: KeyboardEvent<HTMLDivElement>) => {
+    setAstuce(false);
     if (e.target !== e.currentTarget) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); api.current?.aller(1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); api.current?.aller(-1); }
@@ -685,7 +699,7 @@ function Planete({ offres, depuisVisite }: Props) {
 
   if (repli) return <PlaneteRepli total={iles.length} />;
   return (
-    <div className="kami-planete" ref={boite} tabIndex={0} onKeyDown={clavier}
+    <div className="kami-planete" ref={boite} tabIndex={0} onKeyDown={clavier} onPointerDown={() => setAstuce(false)}
       aria-label={`Planète Kami : ${iles.length} offres en manège. Flèches gauche et droite pour tourner, Entrée pour ouvrir l’offre de devant.`}>
       <canvas ref={toile} aria-hidden="true" />
       <div className="kami-grain" ref={grain} aria-hidden="true" />
@@ -693,6 +707,7 @@ function Planete({ offres, depuisVisite }: Props) {
         <strong>Planète Kami <i aria-hidden="true">カミの星</i></strong>
         <span>{iles.length} offres à découvrir{nbNeuves > 0 ? <> · <b>{nbNeuves} nouvelle{nbNeuves > 1 ? 's' : ''} ♥</b></> : null}</span>
       </div>
+      {iles.length > 1 && <p className={`kami-astuce${astuce ? '' : ' est-cachee'}`} aria-hidden="true">{tactileRendu ? '← Glisse pour visiter les studios →' : 'Glisse ou clique une île pour visiter les studios ✨'}</p>}
       <div className="kami-bas" ref={bas}>
         {I ? (
           <a className={`kami-carte${I.neuve ? ' est-neuve' : ''}`} href={`#offre/${I.o.id}`}>
@@ -706,8 +721,8 @@ function Planete({ offres, depuisVisite }: Props) {
         )}
         {iles.length > 1 && (
           <div className="kami-commandes">
-            <button type="button" onClick={() => api.current?.aller(-1)} aria-label="Offre précédente">‹</button>
-            <button type="button" onClick={() => api.current?.aller(1)} aria-label="Offre suivante">›</button>
+            <button type="button" onClick={() => api.current?.aller(-1)} aria-label="Offre précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg></button>
+            <button type="button" onClick={() => api.current?.aller(1)} aria-label="Offre suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></button>
           </div>
         )}
       </div>
