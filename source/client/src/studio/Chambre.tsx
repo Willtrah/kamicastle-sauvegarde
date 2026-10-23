@@ -412,7 +412,7 @@ function ReglagePlanete() {
         <div><button type="submit" className="btn primary" disabled={!cleApi.trim() || occupe}>{occupe ? 'Vérification…' : etat?.actif ? 'Remplacer la clé' : 'Activer le raisonnement avancé'}</button></div>
       </form>
       {etat?.actif && (
-        <div className="champs">
+        <div className="champs" style={{ marginTop: 22 }}>
           <Champ nom="Réflexion" aide="Approfondi réfléchit plus longtemps : réponses plus fines, un peu plus lentes.">
             <select value={etat.effort} disabled={occupe} onChange={e => void regler({ effort: e.target.value as EtatPlanete['effort'] }, 'Réglage enregistré.')}>
               {EFFORTS.map(([v, nom]) => <option key={v} value={v}>{nom}</option>)}
