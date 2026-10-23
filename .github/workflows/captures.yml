@@ -21,5 +21,5 @@ jobs:
         run: cd captures_tools && node prendre.mjs && rm -rf ../captures && mv captures ../captures
       - run: |
           git config user.name claude-bot; git config user.email noreply@anthropic.com
-          git add captures captures_echec.txt 2>/dev/null; git commit -m "captures du site" || true
+          git add captures; git commit -m "captures du site" || true
           git pull --rebase && git push
