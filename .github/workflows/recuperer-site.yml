@@ -1,0 +1,26 @@
+name: Recuperer le site en ligne
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/recuperer-site.yml', '.declencheur-recuperation']
+permissions:
+  contents: write
+jobs:
+  recuperer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Copier les fichiers du serveur (lecture seule)
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          mkdir -p serveur
+          if [ -z "$FTP_PASSWORD" ]; then echo "SECRET FTP_PASSWORD ABSENT" > serveur/ERREUR.txt; exit 0; fi
+          lftp -u "claude@kamicastle.art,$FTP_PASSWORD" server702.web-hosting.com -e "set ftp:ssl-allow yes; set ssl:verify-certificate no; cls -la / > serveur/RACINE.txt; bye" || true
+          lftp -u "claude@kamicastle.art,$FTP_PASSWORD" server702.web-hosting.com -e "set ftp:ssl-allow yes; set ssl:verify-certificate no; mirror --verbose --exclude-glob .well-known/ /kamicastle.art serveur/kamicastle.art; bye" > serveur/JOURNAL.txt 2>&1 || echo "ECHEC mirror" >> serveur/JOURNAL.txt
+          rm -f serveur/ERREUR.txt
+      - run: |
+          git config user.name "claude-bot"; git config user.email "noreply@anthropic.com"
+          git add serveur && git commit -m "copie du site en ligne" || echo rien
+          git push
