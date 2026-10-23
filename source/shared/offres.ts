@@ -45,7 +45,7 @@ export function dedoublonner(offres: Offre[]): Offre[] {
 }
 
 /** Villes où Joanna veut chercher en priorité (animation 2D) : leurs offres passent devant les autres. */
-export const VILLES_PRIORITAIRES = ['Paris', 'Lille', 'Roubaix', 'Angoulême', 'Angers', 'Nantes', 'Lyon', 'Bordeaux'] as const;
+export const VILLES_PRIORITAIRES = ['Paris', 'Lille', 'Roubaix', 'Angoulême', 'Angers', 'Nantes', 'Lyon', 'Bordeaux', 'Avignon', 'Valence', 'Rennes'] as const;
 /** Pays prioritaires pour Joanna : France (outre-mer compris) et Belgique. Le reste de l'Europe vient ensuite. */
 export const PAYS_PRIORITAIRES = ['FR', 'BE', 'RE', 'GP', 'MQ', 'GF', 'YT', 'PF', 'NC', 'PM', 'BL', 'MF', 'WF'] as const;
 /** 0 = ville prioritaire, 1 = ailleurs en France, outre-mer ou Belgique, 2 = reste de l'Europe. */

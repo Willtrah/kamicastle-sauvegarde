@@ -36,7 +36,11 @@ it('filtres combinés réellement appliqués', () => {
 it('France, outre-mer et Belgique passent avant le reste de l’Europe', () => {
   const lieu = (ville: string | null, pays: string | null, codePays: string | null) => ({ lieu: { ville, pays, codePays } });
   expect(rangLieu(lieu('Paris', 'France', 'FR'))).toBe(0);
-  expect(rangLieu(lieu('Valence', 'France', 'FR'))).toBe(1);
+  expect(rangLieu(lieu('Valence', 'France', 'FR'))).toBe(0);
+  expect(rangLieu(lieu('Avignon', 'France', 'FR'))).toBe(0);
+  expect(rangLieu(lieu('Rennes', 'France', 'FR'))).toBe(0);
+  expect(rangLieu(lieu('Valencia', 'Espagne', 'ES'))).toBe(2);
+  expect(rangLieu(lieu('Grenoble', 'France', 'FR'))).toBe(1);
   expect(rangLieu(lieu('Saint-Denis', 'La Réunion', 'RE'))).toBe(1);
   expect(rangLieu(lieu('Liège', 'Belgique', 'BE'))).toBe(1);
   expect(rangLieu(lieu('Barcelona', 'Espagne', 'ES'))).toBe(2);

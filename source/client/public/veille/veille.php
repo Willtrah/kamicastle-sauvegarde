@@ -1015,7 +1015,7 @@ function listes_ats(): array
 const VILLES_EUROPE = [
     'paris' => 'FR', 'lyon' => 'FR', 'montpellier' => 'FR', 'angouleme' => 'FR', 'bordeaux' => 'FR', 'lille' => 'FR',
     'roubaix' => 'FR', 'tourcoing' => 'FR', 'nantes' => 'FR', 'angers' => 'FR', 'rennes' => 'FR', 'toulouse' => 'FR',
-    'marseille' => 'FR', 'annecy' => 'FR', 'valence' => 'FR', 'strasbourg' => 'FR', 'nice' => 'FR', 'arles' => 'FR',
+    'marseille' => 'FR', 'annecy' => 'FR', 'valence' => 'FR', 'avignon' => 'FR', 'grenoble' => 'FR', 'montreuil' => 'FR', 'strasbourg' => 'FR', 'nice' => 'FR', 'arles' => 'FR',
     'london' => 'GB', 'londres' => 'GB', 'manchester' => 'GB', 'bristol' => 'GB', 'guildford' => 'GB', 'leamington' => 'GB',
     'dundee' => 'GB', 'edinburgh' => 'GB', 'glasgow' => 'GB', 'cardiff' => 'GB', 'brighton' => 'GB',
     'dublin' => 'IE', 'kilkenny' => 'IE', 'galway' => 'IE', 'ghent' => 'BE', 'gent' => 'BE', 'brussels' => 'BE',
