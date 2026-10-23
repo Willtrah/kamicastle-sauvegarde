@@ -107,6 +107,11 @@ a.kami-carte:focus-visible { outline: 3px solid #ff9ccc; outline-offset: 3px; }
 .kami-astuce.est-cachee { opacity: 0; animation: none; }
 @keyframes kami-astuce-entree { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translateX(-50%); } }
 
+/* Plongée vers l'île de devant : le décor s'efface pendant le zoom. */
+.kami-legende, .kami-bas, .kami-grain { transition: opacity 0.3s ease; }
+.kami-planete.est-plongee .kami-legende, .kami-planete.est-plongee .kami-bas, .kami-planete.est-plongee .kami-astuce { opacity: 0; }
+.kami-planete.est-plongee { cursor: default; }
+
 .kami-repli { display: grid; place-items: center; padding: 24px; text-align: center; cursor: default; }
 .kami-repli p { margin: 0; max-width: 320px; font: 600 0.95rem/1.45 'Space Grotesk', sans-serif; color: #f1e9ff; }
 .kami-repli strong { display: block; margin-bottom: 6px; font: 400 1.6rem 'Instrument Serif', Georgia, serif; color: #fff; }

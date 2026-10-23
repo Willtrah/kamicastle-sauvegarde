@@ -446,11 +446,17 @@ function Planete({ offres, depuisVisite }: Props) {
     const pxSlot = () => Math.max(30, ax * Math.sin(TAU / Math.max(3, nbPlaces())));
     const viser = (k: number) => { cible = k; dernierGeste = horloge(); };
     const aller = (delta: number) => { if (n() < 2) return; viser(Math.round(cible ?? pos) + delta); playPlaneteBulleSound(); joie = Math.max(joie, 0.6); };
+    // Ouvrir : on plonge vers l'île de devant (on « entre » dans le studio), puis la fiche s'ouvre.
+    let plongee: { t0: number; id: string } | null = null;
     const ouvrir = () => {
       const I = ilesRef.current[mod(Math.round(pos), Math.max(1, n()))];
-      if (!I) return;
+      if (!I || plongee) return;
       playPlaneteBulleSound(true);
-      location.hash = `#offre/${I.o.id}`;
+      if (reduit) { location.hash = `#offre/${I.o.id}`; return; }
+      joie = 1.4;
+      plongee = { t0: horloge(), id: I.o.id };
+      cv.style.transformOrigin = `${cx}px ${cyA + ay - tIle * 0.25}px`;
+      el.classList.add('est-plongee');
     };
     api.current = { aller, ouvrir };
 
@@ -523,6 +529,12 @@ function Planete({ offres, depuisVisite }: Props) {
       if (!visible || document.hidden || !fond || !corps) return;
       const t = horloge();
       const dt = Math.min(0.05, Math.max(0, t - tAvant)); tAvant = t;
+      if (plongee) {
+        const k = Math.min(1, (t - plongee.t0) / 0.45), e = k * k * (3 - 2 * k);
+        cv.style.transform = `scale(${1 + 1.1 * e})`;
+        cv.style.opacity = String(1 - 0.85 * e);
+        if (k >= 1) { const id = plongee.id; plongee = null; location.hash = `#offre/${id}`; cv.style.transform = ''; cv.style.opacity = ''; el.classList.remove('est-plongee'); }
+      }
       const N = n(), S = nbPlaces();
 
       // Le manège : élan, ressort vers la place visée, tournée automatique quand personne ne touche.
@@ -710,7 +722,7 @@ function Planete({ offres, depuisVisite }: Props) {
       {iles.length > 1 && <p className={`kami-astuce${astuce ? '' : ' est-cachee'}`} aria-hidden="true">{tactileRendu ? '← Glisse pour visiter les studios →' : 'Glisse ou clique une île pour visiter les studios ✨'}</p>}
       <div className="kami-bas" ref={bas}>
         {I ? (
-          <a className={`kami-carte${I.neuve ? ' est-neuve' : ''}`} href={`#offre/${I.o.id}`}>
+          <a className={`kami-carte${I.neuve ? ' est-neuve' : ''}`} href={`#offre/${I.o.id}`} onClick={e => { if (api.current) { e.preventDefault(); api.current.ouvrir(); } }}>
             <em>{I.neuve ? '♥ Nouvelle offre' : '✦ Offre vérifiée'} <span className="kami-rang">{courant + 1} / {iles.length}</span></em>
             <b>{I.nom}</b>
             <span className="kami-poste">{propre(I.o.titre)}</span>
