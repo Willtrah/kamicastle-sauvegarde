@@ -1,0 +1,44 @@
+== mail
+cur
+maildirsize
+.Sent
+.Trash
+tmp
+kamicastle.art
+.Drafts
+jaune.lol
+mailbox_format.cpanel
+new
+..
+.Junk
+.
+.alertes@kamicastle_art
+== mail/kamicastle.art
+alertes
+..
+.
+== mail/kamicastle.art/alertes
+dovecot.mailbox.log
+cur
+maildirsize
+.Sent
+.Trash
+dovecot-uidvalidity.6adb750a
+tmp
+subscriptions
+.Drafts
+dovecot.list.index.log
+new
+..
+.spam
+.Junk
+dovecot.index.log
+.
+dovecot-uidvalidity
+dovecot-uidlist
+== mail/kamicastle.art/alertes/new
+..
+.
+== mail/kamicastle.art/alertes/cur
+..
+.
