@@ -840,6 +840,8 @@ function Planete({ offres, depuisVisite }: Props) {
   const basculerDictee = () => {
     if (ecoute) { dicteeRef.current?.stop(); return; }
     if (!Micro) return;
+    // iPhone : la voix de la planète ne peut parler plus tard que si on l'a « réveillée » pendant ce toucher.
+    try { if (isStudioSoundEnabled() && 'speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch { /* rien */ }
     try {
       const r = new Micro();
       r.lang = 'fr-FR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
