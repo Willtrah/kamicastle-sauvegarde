@@ -20,7 +20,7 @@ jobs:
           (npx vitest run >> ../build-log.txt 2>&1 && echo TESTS_OK >> ../build-log.txt) || echo TESTS_ECHEC >> ../build-log.txt
       - name: Enregistrer le resultat
         run: |
-          mkdir -p verif && mv build-log.txt verif/ && (find source/dist -type f > verif/dist.txt 2>&1 || true)
+          rm -rf verif && mkdir -p verif && mv build-log.txt verif/ && (cp -r source/dist verif/dist || true)
           git config user.name claude-bot; git config user.email noreply@anthropic.com
           git add verif && git commit -m "resultat construction" || true
           git pull --rebase && git push
