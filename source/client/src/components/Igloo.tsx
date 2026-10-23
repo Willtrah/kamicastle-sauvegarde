@@ -54,8 +54,8 @@ function blocsIgloo(R: number): Bloc[] {
     taille: new THREE.Vector3(0.62, 0.62, 0.3), normale: new THREE.Vector3(0, 1, 0), anneau: K, tunnel: false,
   });
   // Le tunnel d'entrée : deux arches de cinq blocs.
-  const rt = 0.74, L = 0.56, z0 = R * 0.8;
-  for (let j = 0; j < 2; j++) {
+  const rt = 0.66, L = 0.5, z0 = R * 0.83;
+  for (let j = 0; j < 3; j++) {
     for (let i = 0; i < 5; i++) {
       const a = ((i + 0.5) / 5) * Math.PI;
       z.set(Math.cos(a), Math.sin(a), 0);
@@ -144,13 +144,13 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, petit ? 1.5 : 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 0.95;
     renderer.domElement.setAttribute('aria-hidden', 'true');
     (toile.current ?? el).appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const brume = new THREE.Color('#5d7d9c');
-    scene.fog = new THREE.FogExp2(brume, 0.032);
+    const brume = new THREE.Color('#4f6f90');
+    scene.fog = new THREE.FogExp2(brume, 0.05);
     const jetables: Array<{ dispose: () => void }> = [];
     const garder = <T extends { dispose: () => void }>(o: T): T => { jetables.push(o); return o; };
 
@@ -171,7 +171,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
           uniform float uTemps; varying vec3 vDir;
           void main(){
             vec3 d = normalize(vDir); float h = clamp(d.y * 0.5 + 0.5, 0.0, 1.0);
-            vec3 horizon = vec3(0.365, 0.49, 0.612); vec3 haut = vec3(0.02, 0.05, 0.12);
+            vec3 horizon = vec3(0.31, 0.435, 0.565); vec3 haut = vec3(0.02, 0.05, 0.12);
             vec3 c = mix(horizon, haut, smoothstep(0.47, 0.92, h));
             float ang = atan(d.z, d.x);
             float bande = smoothstep(0.56, 0.64, h) * smoothstep(0.9, 0.7, h);
@@ -199,16 +199,16 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       sp.setZ(i, (fbm(px * 0.18 + 3, 2) * 0.9 + fbm(py * 0.21, 5) * 0.6 - 0.75) * plat);
     }
     sol.computeVertexNormals();
-    const solMesh = new THREE.Mesh(sol, garder(new THREE.MeshStandardMaterial({ color: '#dce9f4', roughness: 0.93, metalness: 0 })));
+    const solMesh = new THREE.Mesh(sol, garder(new THREE.MeshStandardMaterial({ color: '#b9cde0', roughness: 0.95, metalness: 0, envMapIntensity: 0.35 })));
     solMesh.rotation.x = -Math.PI / 2;
     scene.add(solMesh);
 
     // Lumières : lune froide, ciel, et la lanterne rose à l'intérieur.
-    scene.add(new THREE.HemisphereLight('#a6c8ff', '#26324a', 0.7));
-    const lune = new THREE.DirectionalLight('#d7ebff', 1.6);
+    scene.add(new THREE.HemisphereLight('#9cc0ef', '#1d2840', 0.55));
+    const lune = new THREE.DirectionalLight('#cfe4ff', 1.3);
     lune.position.set(-6, 9, 5);
     scene.add(lune);
-    const lanterne = new THREE.PointLight('#ff6fae', 30, 8, 2);
+    const lanterne = new THREE.PointLight('#ff6fae', 40, 9, 2);
     lanterne.position.set(0, 0.75, 0.2);
     scene.add(lanterne);
     const flamme = new THREE.Mesh(garder(new THREE.SphereGeometry(0.16, 20, 12)), garder(new THREE.MeshBasicMaterial({ color: '#ffd3e6', toneMapped: false })));
@@ -216,7 +216,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     scene.add(flamme);
     // Intérieur sombre : donne de la profondeur à l'entrée et aux blocs.
     const R = 2;
-    const dedans = new THREE.Mesh(garder(new THREE.SphereGeometry(R - 0.3, 32, 16, 0, TAU, 0, Math.PI / 2)), garder(new THREE.MeshBasicMaterial({ color: '#0d2140', side: THREE.BackSide })));
+    const dedans = new THREE.Mesh(garder(new THREE.SphereGeometry(R - 0.3, 32, 16, 0, TAU, 0, Math.PI / 2)), garder(new THREE.MeshStandardMaterial({ color: '#c9def4', roughness: 1, metalness: 0, side: THREE.BackSide, envMapIntensity: 0.15 })));
     scene.add(dedans);
 
     // Les blocs de glace.
@@ -224,8 +224,8 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const N = blocs.length;
     const glace = garder(new THREE.MeshPhysicalMaterial({
       color: '#ffffff', transmission: 1, thickness: 0.5, ior: 1.31, roughness: 0.16, metalness: 0,
-      attenuationColor: new THREE.Color('#8fd8ff'), attenuationDistance: 0.9, clearcoat: 1, clearcoatRoughness: 0.08,
-      envMapIntensity: 0.9, specularIntensity: 1,
+      attenuationColor: new THREE.Color('#8fd8ff'), attenuationDistance: 1.2, clearcoat: 1, clearcoatRoughness: 0.08,
+      envMapIntensity: 0.75, specularIntensity: 1,
     }));
     const geoBloc = garder(new RoundedBoxGeometry(1, 1, 1, petit ? 1 : 2, 0.1));
     const murs = new THREE.InstancedMesh(geoBloc, glace, N);
@@ -275,8 +275,8 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const zz = new THREE.Vector3(), xx = new THREE.Vector3(), yy = new THREE.Vector3(), mm = new THREE.Matrix4(), qq = new THREE.Quaternion(), axeZ = new THREE.Vector3(0, 0, 1);
     const posAnneau = (i: number, t: number, p: THREE.Vector3, q: THREE.Quaternion) => {
       const a = (i / N) * TAU + t * 0.16;
-      const r = 3.25 + 0.22 * Math.sin(i * 1.7);
-      p.set(Math.cos(a) * r, 2.3 + 0.3 * Math.sin(a * 3 + t * 0.9) + 0.18 * Math.sin(i * 2.3), Math.sin(a) * r);
+      const r = 2.9 + 0.2 * Math.sin(i * 1.7);
+      p.set(Math.cos(a) * r, 2.0 + 0.25 * Math.sin(a * 3 + t * 0.9) + 0.16 * Math.sin(i * 2.3), Math.sin(a) * r);
       zz.set(Math.cos(a), 0, Math.sin(a)); xx.set(-Math.sin(a), 0, Math.cos(a)); yy.crossVectors(zz, xx);
       q.setFromRotationMatrix(mm.makeBasis(xx, yy, zz));
       q.multiply(qq.setFromAxisAngle(axeZ, Math.sin(i * 1.3 + t * 0.6) * 0.35));
@@ -333,7 +333,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       }
       for (let i = 0; i < N; i++) {
         const k = blocOffre[i]!;
-        teinte.set(k < 0 ? '#cfe6fb' : neuve[k] ? '#ffd6e7' : '#f1fbff');
+        teinte.set(k < 0 ? '#d6ebfb' : neuve[k] ? '#ffd6e7' : '#f1fbff');
         murs.setColorAt(i, teinte);
       }
       if (murs.instanceColor) murs.instanceColor.needsUpdate = true;
@@ -348,16 +348,17 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
 
     // Caméra : tourne lentement ; on peut la faire pivoter à la souris.
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
-    const cible = new THREE.Vector3(0, 1.0, 0.3);
-    let dist = 7.6, distAnneau = 7.6, az = -0.42, elev = 0.22, azMain = 0, elMain = 0;
+    const cible = new THREE.Vector3(0, 1.15, 0.2);
+    const vise = new THREE.Vector3();
+    let dist = 8.4, distAnneau = 11.5, az = -0.42, elev = 0.13, azMain = 0, elMain = 0;
     const redimensionner = () => {
       const w = el.clientWidth || 1, h = el.clientHeight || 1;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       const tg = Math.tan(THREE.MathUtils.degToRad(17)) * camera.aspect;
-      dist = Math.max(7.2, 2.9 / tg);
-      distAnneau = Math.max(8.2, 4.1 / tg);
+      dist = Math.max(8.4, 3.0 / tg);
+      distAnneau = Math.max(11.5, 4.4 / tg);
     };
     redimensionner();
     const ro = new ResizeObserver(redimensionner);
@@ -379,7 +380,8 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       const em = document.createElement('em'); em.textContent = neuve[k] ? '✦ Nouvelle offre' : 'Offre vérifiée';
       const s = document.createElement('b'); s.textContent = propre(o.entreprise);
       const ti = document.createElement('span'); ti.textContent = propre(o.titre);
-      const li = document.createElement('small'); li.textContent = lieu ? `${lieu} · toucher pour ouvrir` : 'Toucher pour ouvrir';
+      const li = document.createElement('small'); const geste = matchMedia('(hover: hover)').matches ? 'cliquer pour ouvrir' : 'toucher encore pour ouvrir';
+      li.textContent = lieu ? `${lieu} · ${geste}` : geste;
       b.append(em, s, ti, li);
       b.classList.toggle('est-neuve', Boolean(neuve[k]));
       b.classList.add('est-visible');
@@ -464,20 +466,29 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     io.observe(el);
 
     const m = new THREE.Matrix4(), s = new THREE.Vector3(), pDest = new THREE.Vector3(), qDest = new THREE.Quaternion();
-    let raf = 0, precedent = 0, dernierRayon = 0;
+    let raf = 0, precedent = 0, dernierRayon = 0, cumul = 0, nbImages = 0, bilan = 0;
+    let dpr = renderer.getPixelRatio();
     const image = () => {
       raf = requestAnimationFrame(image);
       if (!visible || document.hidden) return;
       const t = maintenant();
-      const dt = Math.min(0.05, t - precedent); precedent = t;
+      const brut = t - precedent;
+      const dt = Math.min(0.05, brut); precedent = t;
+      cumul += brut; nbImages++;
+      if (t - bilan > 2) {
+        if (nbImages > 0 && cumul / nbImages > 0.034 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); redimensionner(); }
+        bilan = t; cumul = 0; nbImages = 0;
+      }
 
       // Caméra.
       const azT = az + (reduit ? 0 : Math.sin(t * 0.05) * 0.55) + azMain;
       const elT = el0(elev + elMain);
       const ouv = Math.min(1, Math.max(0, cristal.scale.x));
       const d = dist + (distAnneau - dist) * ouv;
-      camera.position.set(cible.x + Math.sin(azT) * Math.cos(elT) * d, cible.y + Math.sin(elT) * d + ouv * 0.4, cible.z + Math.cos(azT) * Math.cos(elT) * d);
-      camera.lookAt(cible);
+      const e2 = elT + ouv * 0.08;
+      vise.set(cible.x, cible.y + ouv * 0.75, cible.z);
+      camera.position.set(vise.x + Math.sin(azT) * Math.cos(e2) * d, vise.y + Math.sin(e2) * d, vise.z + Math.cos(azT) * Math.cos(e2) * d);
+      camera.lookAt(vise);
 
       // Levée des blocs survolés.
       for (let i = 0; i < N; i++) {
@@ -520,7 +531,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       cristal.scale.setScalar(cristal.scale.x + (cible2 - cristal.scale.x) * Math.min(1, dt * 3));
       cristal.rotation.y += dt * 0.4; cristal.rotation.x = Math.sin(t * 0.5) * 0.2;
       cristal.position.y = 1.25 + Math.sin(t * 1.2) * 0.08;
-      lanterne.intensity = (ouvre ? 60 : 30) * (1 + 0.08 * Math.sin(t * 2.1));
+      lanterne.intensity = (ouvre ? 70 : 40) * (1 + 0.08 * Math.sin(t * 2.1));
       dedans.visible = !ouvre || t - debutEtat < 0.6;
 
       // Neige et aurore.
@@ -540,7 +551,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       placerBulle();
       renderer.render(scene, camera);
     };
-    const el0 = (v: number) => Math.max(0.05, Math.min(0.62, v));
+    const el0 = (v: number) => Math.max(0.04, Math.min(0.5, v));
     raf = requestAnimationFrame(image);
 
     return () => {
