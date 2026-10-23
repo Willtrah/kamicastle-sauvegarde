@@ -174,11 +174,11 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
             vec3 horizon = vec3(0.31, 0.435, 0.565); vec3 haut = vec3(0.02, 0.05, 0.12);
             vec3 c = mix(horizon, haut, smoothstep(0.47, 0.92, h));
             float ang = atan(d.z, d.x);
-            float bande = smoothstep(0.56, 0.64, h) * smoothstep(0.9, 0.7, h);
+            float bande = smoothstep(0.06, 0.13, d.y) * smoothstep(0.5, 0.2, d.y);
             float rideau = pow(max(0.0, sin(ang * 7.0 + sin(d.y * 12.0 + uTemps * 0.35) * 1.6 + uTemps * 0.07)), 3.0);
             float voile = 0.55 + 0.45 * sin(ang * 3.0 - uTemps * 0.11);
-            c += vec3(0.12, 0.95, 0.78) * rideau * bande * voile * 0.42;
-            c += vec3(0.95, 0.32, 0.62) * rideau * bande * smoothstep(0.72, 0.86, h) * 0.22;
+            c += vec3(0.12, 0.95, 0.78) * rideau * bande * voile * 0.6;
+            c += vec3(0.95, 0.32, 0.62) * rideau * bande * smoothstep(0.16, 0.32, d.y) * 0.3;
             gl_FragColor = vec4(c, 1.0);
           }`,
       })),
@@ -186,7 +186,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     scene.add(ciel);
 
     // Montagnes dans la brume (trois plans).
-    ([[26, 3.6, 3, '#1f3958'], [34, 5.8, 7, '#355172'], [46, 9, 11, '#56718f']] as const).forEach(([r, h, g, c]) => {
+    ([[26, 2.8, 3, '#1f3958'], [34, 4.4, 7, '#355172'], [46, 6.8, 11, '#56718f']] as const).forEach(([r, h, g, c]) => {
       scene.add(new THREE.Mesh(garder(anneauMontagnes(r, h, g)), garder(new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }))));
     });
 
@@ -239,8 +239,8 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const blocs = blocsIgloo(R);
     const N = blocs.length;
     const glace = garder(new THREE.MeshPhysicalMaterial({
-      color: '#ffffff', transmission: 1, thickness: 0.5, ior: 1.31, roughness: 0.16, metalness: 0,
-      attenuationColor: new THREE.Color('#8fd8ff'), attenuationDistance: 1.2, clearcoat: 1, clearcoatRoughness: 0.08,
+      color: '#ffffff', transmission: 1, thickness: 0.5, ior: 1.31, roughness: 0.12, metalness: 0,
+      attenuationColor: new THREE.Color('#6cc6ff'), attenuationDistance: 0.85, clearcoat: 1, clearcoatRoughness: 0.08,
       envMapIntensity: 0.75, specularIntensity: 1,
     }));
     const geoBloc = garder(new RoundedBoxGeometry(1, 1, 1, petit ? 1 : 2, 0.1));
@@ -263,6 +263,9 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     scene.add(cristal);
     const cristalCoeur = new THREE.Mesh(garder(new THREE.OctahedronGeometry(0.34, 0)), garder(new THREE.MeshBasicMaterial({ color: '#ff7ab4', toneMapped: false })));
     cristal.add(cristalCoeur);
+    const halo = new THREE.Sprite(garder(new THREE.SpriteMaterial({ map: degrade([[0, 'rgba(255,214,232,0.95)'], [0.25, 'rgba(255,120,180,0.45)'], [1, 'rgba(255,120,180,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })));
+    halo.scale.setScalar(3.4);
+    scene.add(halo);
 
     // Neige qui tombe.
     const nbNeige = petit ? 450 : 900;
@@ -349,7 +352,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       }
       for (let i = 0; i < N; i++) {
         const k = blocOffre[i]!;
-        teinte.set(k < 0 ? '#d6ebfb' : neuve[k] ? '#ffd6e7' : '#f1fbff');
+        teinte.set(k < 0 ? '#c9e4fb' : neuve[k] ? '#ffd6e7' : '#eef9ff');
         murs.setColorAt(i, teinte);
       }
       if (murs.instanceColor) murs.instanceColor.needsUpdate = true;
@@ -363,8 +366,8 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     majOffres(offresRef.current, depuisRef.current);
 
     // Caméra : tourne lentement ; on peut la faire pivoter à la souris.
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
-    const cible = new THREE.Vector3(0, 1.15, 0.2);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+    const cible = new THREE.Vector3(0, 1.3, 0.2);
     const vise = new THREE.Vector3();
     let dist = 8.4, distAnneau = 11.5, az = -0.42, elev = 0.13, azMain = 0, elMain = 0;
     const redimensionner = () => {
@@ -372,7 +375,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      const tg = Math.tan(THREE.MathUtils.degToRad(17)) * camera.aspect;
+      const tg = Math.tan(THREE.MathUtils.degToRad(19)) * camera.aspect;
       dist = Math.max(8.4, 3.0 / tg);
       distAnneau = Math.max(11.5, 4.4 / tg);
     };
@@ -551,6 +554,9 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       const ouvC = Math.min(1, Math.max(0, cristal.scale.x));
       lanterne.position.set(0, 0.75 + (2.0 - 0.75) * ouvC, 0.2 * (1 - ouvC));
       flamme.position.copy(lanterne.position);
+      halo.position.copy(cristal.position);
+      halo.material.opacity = ouvC * (0.85 + 0.15 * Math.sin(t * 2.4));
+      halo.visible = ouvC > 0.01;
       dedans.visible = etat === 'igloo';
       porte.visible = etat === 'igloo';
       ombre.visible = flaque.visible = !ouvre;
