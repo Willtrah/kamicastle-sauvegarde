@@ -21,7 +21,7 @@ jobs:
           npm ci --no-audit --no-fund
           npm run build
           npx vitest run
-      - name: Garde-fou : aucune offre fictive dans le site construit
+      - name: "Garde-fou - aucune offre fictive dans le site construit"
         run: |
           if grep -rl "example.invalid\|(fictif)\|Démonstration fictive" source/dist; then echo "OFFRE FICTIVE DETECTEE"; exit 1; fi
       - name: Mettre en ligne
