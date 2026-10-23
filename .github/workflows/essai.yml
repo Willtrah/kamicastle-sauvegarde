@@ -1,0 +1,33 @@
+name: Essai (construire sans publier)
+# Construit le site depuis la branche « essai » pour le vérifier avant la mise en ligne.
+# Rien n'est envoyé sur le serveur : le résultat est rangé dans verif-essai/ sur la même branche.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['essai']
+    paths: ['source/**', '.github/workflows/essai.yml']
+permissions:
+  contents: write
+concurrency: essai
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Construire, tester, verifier les types
+        working-directory: source
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build > ../build.txt 2>&1 || echo BUILD_ECHEC >> ../build.txt
+          npx vitest run > ../tests.txt 2>&1 || echo TESTS_ECHEC >> ../tests.txt
+          npm run check > ../types.txt 2>&1 || echo TYPES_ECHEC >> ../types.txt
+      - name: Journal d'essai
+        run: |
+          rm -rf verif-essai && mkdir -p verif-essai
+          mv build.txt tests.txt types.txt verif-essai/ || true
+          if [ -d source/dist ]; then cp -r source/dist verif-essai/dist; fi
+          git config user.name claude-bot; git config user.email noreply@anthropic.com
+          git add verif-essai && git commit -m "journal d'essai" || true
+          git pull --rebase && git push
