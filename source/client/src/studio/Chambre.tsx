@@ -393,9 +393,9 @@ function ReglagePlanete() {
     <>
       <h3 className="tiroir-sous">Planète Kami : raisonnement avancé</h3>
       <p className="tiroir-intro">
-        Avec une clé API Anthropic, la planète demande à Claude de lire les annonces et de raisonner sur ta demande (« chevalier », « quelque chose pour enfants près de Lille »).
-        La clé reste sur le serveur, hors du site, et n’est jamais renvoyée ici. Chaque question envoie à Anthropic la demande, un résumé des annonces affichées et le profil du CV, sans coordonnées.
-        Compte environ 0,2 centime par question, avec 150 questions par jour au plus. Sans clé, la planète garde son moteur local.
+        Avec une clé API Anthropic, la planète demande à Claude de raisonner sur les annonces (« chevalier », « quelque chose pour enfants près de Lille »).
+        La clé reste sur le serveur et n’est jamais réaffichée. Chaque question envoie la demande, un résumé des annonces et le profil du CV, sans coordonnées.
+        Environ 0,2 centime par question, 150 questions par jour au plus.
       </p>
       {etat && (
         <p className="message" role="status">

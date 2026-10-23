@@ -375,7 +375,7 @@ function dire(texte: string) {
     window.speechSynthesis.speak(u);
   } catch { /* silencieux */ }
 }
-const IDEES_DEPART = ['Cut-out', 'Layout', 'Vidéo mapping', 'Storyboard', 'En France', 'Télétravail', 'Les plus récentes', 'Pour mon profil'];
+const IDEES_DEPART = ['Cut-out', 'Layout', 'Vidéo mapping', 'Storyboard', 'Fantasy', 'Jeunesse', 'En France', 'Télétravail', 'Les plus récentes', 'Pour mon profil'];
 const IDEES_SUITE = ['En France', 'En CDI', 'En télétravail', 'Avec Harmony', 'Sans 3D', 'Pour mon profil', 'Tout voir'];
 const ACCUEIL = typo('Dis-moi ce que tu cherches : un métier, une ville, un contrat ou même un thème.');
 
