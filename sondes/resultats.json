@@ -376,22 +376,6 @@
   "exemples": []
  },
  {
-  "slug": "supercell",
-  "plateforme": "recruitee",
-  "url": "https://supercell.recruitee.com/api/offers/",
-  "nb": 0,
-  "pertinents": [],
-  "exemples": []
- },
- {
-  "slug": "playrix",
-  "plateforme": "recruitee",
-  "url": "https://playrix.recruitee.com/api/offers/",
-  "nb": 0,
-  "pertinents": [],
-  "exemples": []
- },
- {
   "slug": "peakgames",
   "plateforme": "bamboohr",
   "url": "https://peakgames.bamboohr.com/careers/list",

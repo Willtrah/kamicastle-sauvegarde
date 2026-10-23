@@ -1,0 +1,392 @@
+[
+ {
+  "url": "https://careers.forticheprod.com/feed/",
+  "code": 0,
+  "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn"
+ },
+ {
+  "url": "https://careers.forticheprod.com/wp-json/wp/v2/types",
+  "code": 0,
+  "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn"
+ },
+ {
+  "url": "https://forticheprod.com/feed/",
+  "code": 200,
+  "genre": "rss",
+  "nb": 10,
+  "pertinents": [
+   "Fortiche x Inoxtag: animated teaser for the Valorant “Road to Immo” Twitch challenge!",
+   "Shaping the future: Fortiche at the heart of the French animation boom",
+   "Fortiche at the Senate: standing up for animation excellence"
+  ],
+  "exemples": [
+   "Stratégies 2026 Awards: 2 Major Honors for Fortiche&#8217;s Arcane Exhibition at the Annecy Festival!",
+   "Notée 4,7/5, voici la meilleure série de tous les temps (et ce n&#8217;est ni Game of Thrones ni Friends)",
+   "Fortiche x Inoxtag: animated teaser for the Valorant “Road to Immo” Twitch challenge!",
+   "Behind the Scenes of Arcane: Fortiche Brings the Exhibition to Hyperactive Festival in Montpellier!",
+   "Twilight’s End selected for the Annecy Festival &#8211; MIFA 2026!"
+  ],
+  "debut": ""
+ },
+ {
+  "url": "https://www.awn.com/jobs/feed",
+  "code": 404
+ },
+ {
+  "url": "https://www.awn.com/rss/jobs",
+  "code": 404
+ },
+ {
+  "url": "https://www.awn.com/jobs/rss.xml",
+  "code": 200,
+  "genre": "html",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": [],
+  "debut": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: http://ogp.me/ns#\">\n<head>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  <!--[i"
+ },
+ {
+  "url": "https://hitmarker.net/feed",
+  "code": 404
+ },
+ {
+  "url": "https://hitmarker.net/jobs/feed",
+  "code": 404
+ },
+ {
+  "url": "https://workwithindies.com/feed",
+  "code": 404
+ },
+ {
+  "url": "https://workwithindies.com/rss",
+  "code": 404
+ },
+ {
+  "url": "https://jobs.gamesindustry.biz/rss",
+  "code": 404
+ },
+ {
+  "url": "https://www.gamesjobsdirect.com/rss.xml",
+  "code": 404
+ },
+ {
+  "url": "https://remotegamejobs.com/feed",
+  "code": 404
+ },
+ {
+  "url": "https://www.profilculture.com/rss/offres.xml",
+  "code": 200,
+  "genre": "html",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": [],
+  "debut": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"\n\t\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n\n<html>\n<head>\n\t<title>ProfilCulture "
+ },
+ {
+  "url": "https://www.profilculture.com/rss",
+  "code": 200,
+  "genre": "html",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": [],
+  "debut": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"\n\t\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n\n<html>\n<head>\n\t<title>ProfilCulture "
+ },
+ {
+  "url": "https://www.jobotropo.fr/feed",
+  "code": 0,
+  "err": "<urlopen error [Errno -2] Name or service not known>"
+ },
+ {
+  "url": "https://www.jobotropo.fr/feed/",
+  "code": 0,
+  "err": "<urlopen error [Errno -2] Name or service not known>"
+ },
+ {
+  "url": "https://www.animationmagazine.net/jobs/feed/",
+  "code": 404
+ },
+ {
+  "url": "https://www.cartoonbrew.com/jobs/feed",
+  "code": 200,
+  "genre": "rss",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": [],
+  "debut": ""
+ },
+ {
+  "url": "https://motionographer.com/jobs/feed/",
+  "code": 200,
+  "genre": "rss",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": [],
+  "debut": ""
+ },
+ {
+  "url": "https://dribbble.com/jobs.rss",
+  "code": 200,
+  "genre": "rss",
+  "nb": 52,
+  "pertinents": [
+   "Miaplaza is hiring for a position of Snr Product Designer Illustration/Motion in Remote",
+   "eternal.ag is hiring for a position of Digital &amp; Motion Designer in Köln, Germany",
+   "Sam and Colby is hiring for a position of Illustrator and Designer (apparel) in United States",
+   "EFK is hiring for a position of Motion Designer / Video Editor in Remote"
+  ],
+  "exemples": [
+   "Jumpspeak is hiring for a position of Sr. Product Designer - Consumer Mobile in Remote",
+   "TradeGenius is hiring for a position of Senior Product Designers in New York City, NY",
+   "Friends of the Earth is hiring for a position of Senior Multimedia Designer in Remote",
+   "Birdeye is hiring for a position of Principal Designer, Website &amp; Digital in United States",
+   "Codeway is hiring for a position of Product Designer (Mobile Apps) in Barcelona, Spain"
+  ],
+  "debut": ""
+ },
+ {
+  "url": "https://weworkremotely.com/categories/remote-design-jobs.rss",
+  "code": 200,
+  "genre": "rss",
+  "nb": 31,
+  "pertinents": [
+   "iLogos: 2D Artist Props and Customization"
+  ],
+  "exemples": [
+   "Cata-Kor: Graphic Designer",
+   "Workiva: Principal Experience Designer - Visual Design &amp; Design Systems",
+   "Current: Senior Product Designer (Webflow) Temp to Perm",
+   "Yubico Inc.: Enterprise Account Director, West",
+   "Yubico Inc.: Channel Account Manager"
+  ],
+  "debut": ""
+ },
+ {
+  "url": "https://remoteok.com/remote-animation-jobs.rss",
+  "code": 410
+ },
+ {
+  "url": "https://remoteok.com/remote-design-jobs.rss",
+  "code": 410
+ },
+ {
+  "url": "https://www.coroflot.com/jobs/rss",
+  "code": 200,
+  "genre": "rss",
+  "nb": 30,
+  "pertinents": [],
+  "exemples": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "debut": ""
+ },
+ {
+  "url": "https://www.creativepool.com/jobs/rss",
+  "code": 404
+ },
+ {
+  "url": "https://www.pictanovo.com/feed/",
+  "code": 200,
+  "genre": "rss",
+  "nb": 10,
+  "pertinents": [],
+  "exemples": [
+   "En salles : « Gabin », l&#8217;un des films les plus émouvants du Festival de Cannes",
+   "Une très belle sélection de films made in Hauts-de-France au Arras Film Festival 2026",
+   "🐶 En salles : Mochy, le chien le plus moche du monde",
+   "Une journée de découverte de l&#8217;écoproduction pour le réseau Film Friendly",
+   "Créatalents 2026 : And the winners are&#8230;"
+  ],
+  "debut": ""
+ },
+ {
+  "url": "https://www.pictanovo.com/offres-emploi/feed/",
+  "code": 404
+ },
+ {
+  "url": "https://www.polepixel.fr/feed/",
+  "code": 0,
+  "err": "The read operation timed out"
+ },
+ {
+  "url": "https://www.polepixel.fr/offres-emploi/feed/",
+  "code": 0,
+  "err": "The read operation timed out"
+ },
+ {
+  "url": "https://www.capdigital.com/feed/",
+  "code": 200,
+  "genre": "rss",
+  "nb": 211,
+  "pertinents": [
+   "Structurer les studios pour faire de la région IDF une place mondiale du cinéma d’animation !"
+  ],
+  "exemples": [
+   "IA—ction revient pour une saison 2 : toujours plus de puissance de calcul et de business pour les start-up deeptech !",
+   "Appel à manifestation d’intérêt : Accélérer l’innovation au service de la souveraineté numérique",
+   "À la croisée : Cap Digital ouvre sa grande consultation sur le futur de l’innovation numérique",
+   "Installez votre équipe dans un lieu vivant, connecté et inspirant",
+   "From France to Hollywood : la délégation française est de retour au SIGGRAPH"
+  ],
+  "debut": ""
+ },
+ {
+  "url": "https://www.ciclic.fr/feed",
+  "code": 500
+ },
+ {
+  "url": "https://www.animationuk.org/subpages/job-vacancies/",
+  "code": 200,
+  "genre": "html",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": [],
+  "debut": "<!doctype html>\n<html lang=\"en-GB\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <link rel"
+ },
+ {
+  "url": "https://www.animationireland.com/feed/",
+  "code": 200,
+  "genre": "rss",
+  "nb": 10,
+  "pertinents": [
+   "Budget 2027 a ‘Missed Opportunity’ for Ireland&#8217;s World-Leading Animation Industry, says Animation Ireland",
+   "Irish-Australian Co-production Opportunities in Animation",
+   "Kilkenny Animated Unveils 2026 Programme with Guest Director Naoko Yamada Headlining a Global Industry Line-Up",
+   "TG4 announces Irish Language Animation Development funding!",
+   "Animation Ireland at Annecy!",
+   "ANiMPACT: New Sustainability Standards for Animation and Free Green Animation Training",
+   "StoryToys proudly sponsors,  the Careers &#038; Recruitment Fair at Animation Dingle"
+  ],
+  "exemples": [
+   "An evening with Pixar&#8217;s Nicole Paradis Grindle",
+   "Budget 2027 a ‘Missed Opportunity’ for Ireland&#8217;s World-Leading Animation Industry, says Animation Ireland",
+   "Irish-Australian Co-production Opportunities in Animation",
+   "Kilkenny Animated Unveils 2026 Programme with Guest Director Naoko Yamada Headlining a Global Industry Line-Up",
+   "TG4 announces Irish Language Animation Development funding!"
+  ],
+  "debut": ""
+ },
+ {
+  "url": "https://animationireland.com/jobs/feed/",
+  "code": 404
+ },
+ {
+  "url": "https://www.screenskills.com/jobs/feed/",
+  "code": 403
+ },
+ {
+  "url": "https://www.grid.be/jobs",
+  "code": 0,
+  "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn"
+ },
+ {
+  "url": "https://www.cartoon-media.eu/feed/",
+  "code": 404
+ },
+ {
+  "url": "https://www.annecyfestival.com/feed",
+  "code": 0,
+  "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl"
+ },
+ {
+  "url": "https://www.mifa-annecy.com/feed",
+  "code": 0,
+  "err": "<urlopen error [Errno -2] Name or service not known>"
+ },
+ {
+  "url": "https://animationjobs.ie/feed/",
+  "code": 0,
+  "err": "<urlopen error [Errno -2] Name or service not known>"
+ },
+ {
+  "url": "https://www.indeed.fr/rss?q=animateur+2d",
+  "code": 403
+ },
+ {
+  "url": "https://www.welcometothejungle.com/fr/jobs.rss",
+  "code": 200,
+  "genre": "html",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": [],
+  "debut": "<!DOCTYPE html><html lang=\"fr\"><head><script type=\"text/javascript\">window.env = {\"ALERTS_API_HOST\":\"alerts.welcometothejungle.com\",\"ALGOLIA_API_KEY_CLIENT\":\"4b"
+ },
+ {
+  "url": "https://www.artstation.com/jobs.rss",
+  "code": 404
+ },
+ {
+  "url": "https://www.artstation.com/api/v2/jobs/public/jobs.json",
+  "code": 400
+ },
+ {
+  "url": "https://www.gamejobs.co/rss",
+  "code": 404
+ },
+ {
+  "url": "https://www.workinentertainment.com/feed",
+  "code": 0,
+  "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn"
+ },
+ {
+  "url": "https://www.jobs.ac.uk/feeds/subject-areas/art-and-design",
+  "code": 404
+ },
+ {
+  "url": "https://www.mediajobs.fr/rss",
+  "code": 0,
+  "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn"
+ },
+ {
+  "url": "https://www.cinemaemploi.com/rss",
+  "code": 0,
+  "err": "<urlopen error [Errno -2] Name or service not known>"
+ },
+ {
+  "url": "https://www.emploi-spectacle.fr/rss",
+  "code": 0,
+  "err": "<urlopen error [Errno -2] Name or service not known>"
+ },
+ {
+  "url": "https://www.lafeuilleducinema.fr/feed",
+  "code": 0,
+  "err": "<urlopen error [Errno -2] Name or service not known>"
+ },
+ {
+  "url": "https://jobs.creativeskillset.org/feed",
+  "code": 0,
+  "err": "<urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "url": "https://www.lesjeudis.com/rss",
+  "code": 404
+ },
+ {
+  "url": "https://www.talent.com/rss?k=animateur+2d&l=France",
+  "code": 404
+ },
+ {
+  "url": "https://fr.jooble.org/rss?ukw=animateur%202d",
+  "code": 403
+ },
+ {
+  "url": "https://www.jobijoba.com/fr/rss?what=animateur+2d",
+  "code": 410
+ },
+ {
+  "url": "https://www.meteojob.com/rss?what=animateur%202d",
+  "code": 404
+ },
+ {
+  "url": "https://www.optioncarriere.com/rss?s=animateur+2d&l=France",
+  "code": 404
+ },
+ {
+  "url": "https://www.careerjet.fr/rss?s=animateur+2d&l=France",
+  "code": 0,
+  "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn"
+ }
+]
