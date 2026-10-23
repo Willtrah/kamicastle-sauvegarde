@@ -1,7 +1,9 @@
 cd cpanel/sortie
-# Boîte de réception dédiée aux alertes emploi (préparation de la passerelle)
-if ! api Email/list_pops | grep -q '"alertes@kamicastle.art"'; then
-  P="A$(openssl rand -hex 18)#k"; echo "::add-mask::$P"
-  api Email/add_pop --get --data-urlencode "email=alertes" --data-urlencode "domain=kamicastle.art" --data-urlencode "password=$P" --data-urlencode "quota=2048" | sed "s/$P/***/g" > boite_creation.json
-fi
-api Email/list_pops > mail_comptes.json
+curl -sS --max-time 30 "https://kamicastle.art/veille/veille.php?a=ping" > veille_ping.json
+J=$(tr -d ' \n\r' < ../../serveur/kami_prive/veille/jeton.txt); echo "::add-mask::$J"
+curl -sS --max-time 150 "https://kamicastle.art/veille/veille.php?a=forcer&jeton=$J" | python3 -c "
+import json,sys
+d=json.load(sys.stdin); print(json.dumps({k:v for k,v in d.items() if k!='offres'}, ensure_ascii=False)[:1500])" > veille_forcee.json 2>&1
+curl -sS --max-time 30 "https://kamicastle.art/veille/veille.php?a=etat" | python3 -c "
+import json,sys
+d=json.load(sys.stdin); print(json.dumps(d, ensure_ascii=False)[:3000])" > veille_etat.json 2>&1
