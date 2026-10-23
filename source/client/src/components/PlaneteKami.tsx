@@ -177,10 +177,8 @@ function dessinerIle(g: CanvasRenderingContext2D, x: number, y: number, s: numbe
 }
 
 /** L'étiquette du studio, sous le nuage (taille de texte en pixels, jamais sous 9 px). */
-function dessinerNom(g: CanvasRenderingContext2D, x: number, y: number, s: number, I: Ile, alpha: number, largeurMax: number, cache: Map<string, string>) {
+function mesurerNom(g: CanvasRenderingContext2D, s: number, I: Ile, largeurMax: number, cache: Map<string, string>) {
   const taille = Math.max(9, Math.min(13, s * 0.15));
-  g.save();
-  g.globalAlpha = alpha;
   g.font = `700 ${taille}px "Space Grotesk", system-ui, sans-serif`;
   const cle = `${I.nom}|${taille}|${Math.round(largeurMax)}`;
   let texte = cache.get(cle);
@@ -193,7 +191,13 @@ function dessinerNom(g: CanvasRenderingContext2D, x: number, y: number, s: numbe
     }
     cache.set(cle, texte);
   }
-  const w = g.measureText(texte).width + taille, h = taille * 1.55, yy = y + s * 0.27;
+  return { texte, taille, w: g.measureText(texte).width + taille, h: taille * 1.55 };
+}
+function dessinerNom(g: CanvasRenderingContext2D, x: number, y: number, s: number, I: Ile, alpha: number, largeurMax: number, cache: Map<string, string>) {
+  g.save();
+  g.globalAlpha = alpha;
+  const { texte, w, h } = mesurerNom(g, s, I, largeurMax, cache);
+  const yy = y + s * 0.27;
   rect(g, x - w / 2, yy, w, h, h / 2);
   g.fillStyle = 'rgba(255,255,255,0.93)'; g.fill();
   g.lineWidth = 1.5; g.strokeStyle = I.neuve ? 'rgba(255,95,162,0.9)' : 'rgba(185,164,255,0.8)'; g.stroke();
@@ -520,7 +524,9 @@ function Planete({ offres, depuisVisite }: Props) {
     const n = () => ilesRef.current.length;
     const nbPlaces = () => Math.max(1, Math.min(MAX_ILES_ANNEAU, n()));
     /** Distance du doigt pour avancer d'une place. */
-    const pxSlot = () => Math.max(30, ax * Math.sin(TAU / Math.max(3, nbPlaces())));
+    /** Écart entre deux îles : un tour complet, ou un arc devant la planète quand il y en a peu (toutes visibles). */
+    const pasAngle = () => { const S = nbPlaces(); return S <= 3 ? Math.min(TAU / S, 1.15) : TAU / S; };
+    const pxSlot = () => Math.max(30, ax * Math.sin(Math.min(pasAngle(), 1.4)));
     const viser = (k: number) => { cible = k; dernierGeste = horloge(); };
     const aller = (delta: number) => { if (n() < 2) return; viser(Math.round(cible ?? pos) + delta); playPlaneteBulleSound(); joie = Math.max(joie, 0.6); };
     // Ouvrir : on plonge vers l'île de devant (on « entre » dans le studio), puis la fiche s'ouvre.
@@ -697,20 +703,23 @@ function Planete({ offres, depuisVisite }: Props) {
       }
 
       // Les îles du manège : places k autour de pos ; profondeur par l'angle.
-      const visibles: Array<{ k: number; phi: number; x: number; y: number; s: number; prof: number }> = [];
+      const visibles: Array<{ k: number; phi: number; x: number; y: number; s: number; prof: number; bord: number }> = [];
       if (N > 0) {
+        const pas = pasAngle(), demi = (S / 2) * pas, arc = demi < Math.PI - 0.05;
         const kMin = Math.ceil(pos - S / 2);
         for (let k = kMin; k < kMin + S; k++) {
-          const phi = ((k - pos) / S) * TAU;
+          const phi = (k - pos) * pas;
+          // En arc (peu d'îles), une île apparaît et s'efface en douceur aux deux bouts.
+          const bord = arc ? Math.max(0, Math.min(1, (demi - Math.abs(phi)) / (0.55 * pas))) : 1;
           const prof = (1 + Math.cos(phi)) / 2;
           const I = ilesRef.current[mod(k, N)];
           if (!I) continue;
           const flotte = Math.sin(td * 1.1 + I.graine * TAU) * 0.025 * tIle;
-          visibles.push({ k, phi, x: cx + ax * Math.sin(phi), y: cyA + ay * Math.cos(phi) + flotte, s: tIle * (0.55 + 0.45 * prof), prof });
+          if (bord > 0.01) visibles.push({ k, phi, x: cx + ax * Math.sin(phi), y: cyA + ay * Math.cos(phi) + flotte, s: tIle * (0.55 + 0.45 * prof), prof, bord });
         }
       }
       visibles.sort((a, b) => a.prof - b.prof);
-      cibles = visibles.filter(v => v.prof > 0.25).map(v => ({ k: v.k, x: v.x, y: v.y, prof: v.prof, x0: v.x - v.s * 0.48, x1: v.x + v.s * 0.48, y0: v.y - v.s * 0.85, y1: v.y + v.s * 0.32 }));
+      cibles = visibles.filter(v => v.prof > 0.25 && v.bord > 0.4).map(v => ({ k: v.k, x: v.x, y: v.y, prof: v.prof, x0: v.x - v.s * 0.48, x1: v.x + v.s * 0.48, y0: v.y - v.s * 0.85, y1: v.y + v.s * 0.32 }));
 
       const anneau = (devant: boolean) => {
         for (let i = 0; i < 72; i++) {
@@ -722,12 +731,21 @@ function Planete({ offres, depuisVisite }: Props) {
           g.beginPath(); g.arc(cx + ax * Math.sin(a), cyA + ay * c, devant ? 1.5 : 1.1, 0, TAU); g.fill();
         }
       };
+      const premiere = visibles[visibles.length - 1];
+      const iPremiere = premiere ? ilesRef.current[mod(premiere.k, N)] : undefined;
+      const demiPremiere = premiere && iPremiere ? mesurerNom(g, premiere.s, iPremiere, Math.min(premiere.s * 1.5, 2 * Math.min(premiere.x, W - premiere.x)), noms).w / 2 : 0;
       const ile = (v: (typeof visibles)[number]) => {
         const I = ilesRef.current[mod(v.k, N)];
         if (!I) return;
         const avant = Math.pow(Math.max(0, Math.cos(v.phi)), 10);
-        dessinerIle(g, v.x, v.y, v.s, I, td, avant, v.k === survol ? 1 : 0, 0.55 + 0.45 * v.prof);
-        if (v.prof > 0.7) dessinerNom(g, v.x, v.y, v.s, I, Math.min(1, (v.prof - 0.7) / 0.2), Math.min(v.s * 1.5, 2 * Math.min(v.x, W - v.x)), noms);
+        dessinerIle(g, v.x, v.y, v.s, I, td, avant, v.k === survol ? 1 : 0, (0.55 + 0.45 * v.prof) * v.bord);
+        if (v.prof <= 0.7) return;
+        let largeur = Math.min(v.s * 1.5, 2 * Math.min(v.x, W - v.x));
+        if (v !== premiere && premiere) {
+          largeur = Math.min(largeur, 2 * (Math.abs(v.x - premiere.x) - demiPremiere - 6));
+          if (largeur < 44) return;
+        }
+        dessinerNom(g, v.x, v.y, v.s, I, Math.min(1, (v.prof - 0.7) / 0.2) * v.bord, largeur, noms);
       };
 
       anneau(false);
