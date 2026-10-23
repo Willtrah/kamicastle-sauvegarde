@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -9,14 +9,19 @@ import './igloo.css';
 /**
  * L'igloo des offres — Dimension de Glace.
  * Un igloo de blocs de glace sous une aurore, dans la brume des montagnes.
- * Chaque bloc qui porte un cœur lumineux est une vraie offre : cyan = déjà vue, rose = nouvelle.
- * Survol : le bloc sort du mur et donne son nom ; clic : l'annonce s'ouvre.
- * « Ouvrir l'igloo » : les blocs s'envolent en anneau autour du cœur de cristal.
+ * Chaque vraie offre est une petite carte (studio, poste, ville) prise dans un cube de glace :
+ * bord cyan, ou rose si elle est nouvelle.
+ * « Faire léviter les offres » : les cubes-offres flottent sur deux étages autour du cœur de cristal
+ * en se tournant vers toi, les autres blocs tournent plus haut.
+ * Ordinateur : survoler une offre l'approche et la décrit, cliquer l'ouvre.
+ * Téléphone : toucher une offre l'amène devant toi, la toucher encore l'ouvre ; glisser fait tourner.
  */
 
 const propre = (t: string) => t.replace(/^\[EXEMPLE\]\s*/i, '').replace(/\s*\(fictif\)/gi, '');
 const TAU = Math.PI * 2;
-const MAX_COEURS = 200;
+const MAX_CARTES = 60;
+const Y_BAS = 1.45, PAS_Y = 0.98;
+const TAILLE_LEVITATION = new THREE.Vector3(0.98, 0.7, 0.52);
 type Etat = 'assemblage' | 'igloo' | 'ouverture' | 'anneau' | 'fermeture';
 
 interface Bloc { pos: THREE.Vector3; quat: THREE.Quaternion; taille: THREE.Vector3; normale: THREE.Vector3; anneau: number; tunnel: boolean; }
@@ -37,8 +42,8 @@ function blocsIgloo(R: number): Bloc[] {
       const d = Math.abs(((th - entree + Math.PI) % TAU + TAU) % TAU - Math.PI);
       if (k < 2 && d < 0.36) continue;                    // l'ouverture de l'entrée
       z.set(Math.cos(phi) * Math.cos(th), Math.sin(phi), Math.cos(phi) * Math.sin(th));
-      x.set(-Math.sin(th), 0, Math.cos(th));
-      y.crossVectors(z, x);
+      x.set(Math.sin(th), 0, -Math.cos(th));                // « droite » vue de dehors : la carte se lit à l'endroit
+      y.crossVectors(z, x);                                // « haut » le long du dôme
       base.makeBasis(x, y, z);
       const largeur = ((TAU * R * Math.cos(phi)) / n) * 0.93;
       blocs.push({
@@ -53,7 +58,7 @@ function blocsIgloo(R: number): Bloc[] {
     quat: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)),
     taille: new THREE.Vector3(0.62, 0.62, 0.3), normale: new THREE.Vector3(0, 1, 0), anneau: K, tunnel: false,
   });
-  // Le tunnel d'entrée : deux arches de cinq blocs.
+  // Le tunnel d'entrée : trois arches de cinq blocs.
   const rt = 0.66, L = 0.5, z0 = R * 0.83;
   for (let j = 0; j < 3; j++) {
     for (let i = 0; i < 5; i++) {
@@ -112,18 +117,88 @@ function texturePoint(): THREE.CanvasTexture {
   return t;
 }
 
+/** Coupe un texte en lignes qui tiennent dans la largeur ; « … » quand il déborde. */
+function lignes(g: CanvasRenderingContext2D, texte: string, largeur: number, max: number): string[] {
+  const mots = texte.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const res: string[] = [];
+  let cur = '', i = 0;
+  for (; i < mots.length; i++) {
+    const mot = mots[i]!;
+    const essai = cur ? `${cur} ${mot}` : mot;
+    if (!cur || g.measureText(essai).width <= largeur) { cur = essai; continue; }
+    res.push(cur);
+    cur = mot;
+    if (res.length === max) break;
+  }
+  const deborde = i < mots.length;
+  if (!deborde && cur) res.push(cur);
+  const ajuster = (l: string, forcer: boolean) => {
+    if (!forcer && g.measureText(l).width <= largeur) return l;
+    let x = l;
+    while (x.length > 1 && g.measureText(`${x}…`).width > largeur) x = x.slice(0, -1);
+    return `${x.trimEnd()}…`;
+  };
+  return res.map((l, k) => ajuster(l, deborde && k === res.length - 1));
+}
+
+/** La petite carte d'une offre, dessinée pour être prise dans la glace. */
+function carteOffre(o: OffreAnalysee, estNeuve: boolean): THREE.CanvasTexture {
+  const W = 320, H = 224;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d')!;
+  const acc = estNeuve ? '#ff6fa8' : '#7fe3ff';
+  const arrondi = (x: number, y: number, w: number, h: number, r: number) => {
+    g.beginPath(); g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  };
+  arrondi(8, 8, W - 16, H - 16, 24);
+  const fond = g.createLinearGradient(0, 0, 0, H);
+  fond.addColorStop(0, '#13335a'); fond.addColorStop(1, '#06111f');
+  g.fillStyle = fond; g.fill();
+  g.lineWidth = 7; g.strokeStyle = acc; g.shadowColor = acc; g.shadowBlur = 16; g.stroke(); g.shadowBlur = 0;
+  const m = 28, larg = W - m * 2;
+  const ville = (o.lieu.ville ?? o.lieu.pays ?? '').trim();
+  g.fillStyle = acc;
+  g.font = '700 19px "Space Grotesk", system-ui, sans-serif';
+  g.fillText(lignes(g, `${estNeuve ? 'NOUVELLE' : 'OFFRE'}${ville ? ` · ${ville.toUpperCase()}` : ''}`, larg, 1)[0] ?? '', m, 46);
+  // Le studio en grand (lisible même de loin) : la taille s'adapte au mot le plus long.
+  const studioTexte = propre(o.entreprise);
+  let taille = 54;
+  for (; taille > 34; taille -= 4) {
+    g.font = `400 ${taille}px "Instrument Serif", Georgia, serif`;
+    if (Math.max(0, ...studioTexte.split(/\s+/).map(mot => g.measureText(mot).width)) <= larg) break;
+  }
+  g.font = `400 ${taille}px "Instrument Serif", Georgia, serif`;
+  g.fillStyle = '#ffffff';
+  const studio = lignes(g, studioTexte, larg, 2);
+  const y1 = 56 + taille * 0.8, pasLigne = taille * 0.92;
+  studio.forEach((l, i) => g.fillText(l, m, y1 + i * pasLigne));
+  g.fillStyle = '#d4e9fb';
+  g.font = '600 22px "Space Grotesk", system-ui, sans-serif';
+  const yTitre = y1 + (studio.length - 1) * pasLigne + 34;
+  const titre = lignes(g, propre(o.titre), larg, Math.max(1, Math.floor((206 - yTitre) / 27) + 1));
+  titre.forEach((l, i) => g.fillText(l, m, yTitre + i * 27));
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
 interface Api { majOffres: (o: OffreAnalysee[], depuis: string | null) => void; basculer: () => void; }
+interface Props { offres: OffreAnalysee[]; depuisVisite: string | null }
 
-export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[]; depuisVisite: string | null }) {
+function Igloo({ offres, depuisVisite }: Props) {
   const boite = useRef<HTMLDivElement | null>(null);
   const bulle = useRef<HTMLDivElement | null>(null);
   const toile = useRef<HTMLDivElement | null>(null);
   const api = useRef<Api | null>(null);
   const [repli, setRepli] = useState(false);
   const [ouvert, setOuvert] = useState(false);
+  const [lecture, setLecture] = useState(false);
   const offresRef = useRef(offres);
   offresRef.current = offres;
   const depuisRef = useRef(depuisVisite);
@@ -133,6 +208,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const el = boite.current;
     if (!el) return;
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tactile = !window.matchMedia('(hover: hover)').matches;
     const petit = Math.min(window.innerWidth, window.innerHeight) < 700 || (navigator.hardwareConcurrency ?? 8) <= 4;
     let renderer: THREE.WebGLRenderer;
     try {
@@ -149,18 +225,16 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     (toile.current ?? el).appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const brume = new THREE.Color('#4f6f90');
-    scene.fog = new THREE.FogExp2(brume, 0.036);
+    scene.fog = new THREE.FogExp2(new THREE.Color('#4f6f90'), 0.036);
     const jetables: Array<{ dispose: () => void }> = [];
     const garder = <T extends { dispose: () => void }>(o: T): T => { jetables.push(o); return o; };
 
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const salle = new RoomEnvironment();
-    const env = pmrem.fromScene(salle, 0.04).texture;
+    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = env;
     garder(env); garder(pmrem);
 
-    // Ciel : dégradé de nuit et aurore qui ondule.
+    // Ciel : dégradé de nuit et aurore qui ondule, juste au-dessus des montagnes.
     const ciel = new THREE.Mesh(
       garder(new THREE.SphereGeometry(80, 48, 24)),
       garder(new THREE.ShaderMaterial({
@@ -203,7 +277,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     solMesh.rotation.x = -Math.PI / 2;
     scene.add(solMesh);
 
-    // Lumières : lune froide, ciel, et la lanterne rose à l'intérieur.
+    // Lumières : lune froide, ciel, et la lanterne ambrée à l'intérieur.
     scene.add(new THREE.HemisphereLight('#9cc0ef', '#1d2840', 0.55));
     const lune = new THREE.DirectionalLight('#cfe4ff', 1.3);
     lune.position.set(-6, 9, 5);
@@ -214,7 +288,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const flamme = new THREE.Mesh(garder(new THREE.SphereGeometry(0.16, 20, 12)), garder(new THREE.MeshBasicMaterial({ color: '#ffe7c4', toneMapped: false })));
     flamme.position.copy(lanterne.position);
     scene.add(flamme);
-    // Intérieur sombre : donne de la profondeur à l'entrée et aux blocs.
+    // Intérieur éclairé par la lanterne : la glace s'illumine de l'intérieur.
     const R = 2;
     const dedans = new THREE.Mesh(garder(new THREE.SphereGeometry(R - 0.3, 32, 16, 0, TAU, 0, Math.PI / 2)), garder(new THREE.MeshStandardMaterial({ color: '#c9def4', roughness: 1, metalness: 0, side: THREE.BackSide, envMapIntensity: 0.15 })));
     scene.add(dedans);
@@ -239,7 +313,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const blocs = blocsIgloo(R);
     const N = blocs.length;
     const glace = garder(new THREE.MeshPhysicalMaterial({
-      color: '#ffffff', transmission: 1, thickness: 0.5, ior: 1.31, roughness: 0.12, metalness: 0,
+      color: '#ffffff', transmission: 1, thickness: 0.5, ior: 1.31, roughness: 0.1, metalness: 0,
       attenuationColor: new THREE.Color('#6cc6ff'), attenuationDistance: 0.85, clearcoat: 1, clearcoatRoughness: 0.08,
       envMapIntensity: 0.75, specularIntensity: 1,
     }));
@@ -249,22 +323,31 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     murs.frustumCulled = false;
     murs.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1.5, 0), 16);
     scene.add(murs);
-    const geoCoeur = garder(new THREE.OctahedronGeometry(0.5, 0));
-    const coeurs = new THREE.InstancedMesh(geoCoeur, garder(new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false })), MAX_COEURS);
-    coeurs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    coeurs.count = 0;
-    coeurs.frustumCulled = false;
-    scene.add(coeurs);
 
-    // Le cœur de cristal (visible quand l'igloo s'ouvre).
-    const cristal = new THREE.Mesh(garder(new THREE.IcosahedronGeometry(0.85, 0)), glace);
-    cristal.position.set(0, 2.0, 0);
+    // Les cartes d'offres prises dans la glace (une par cube-offre). Opaques : la glace les voit par transparence.
+    const geoCarte = garder(new THREE.PlaneGeometry(1, 1));
+    const localCarte = new THREE.Matrix4().compose(new THREE.Vector3(0, 0, 0.16), new THREE.Quaternion(), new THREE.Vector3(0.86, 0.84, 1));
+    // La glace bleue mange le rose : on ravive un peu les cartes pour qu'elles gardent leur couleur.
+    const eclatNeuve = new THREE.Color(1.7, 1.2, 1.3), eclat = new THREE.Color(1.25, 1.1, 1.05);
+    let cartes: THREE.Mesh[] = [];
+    const viderCartes = () => {
+      for (const c of cartes) {
+        scene.remove(c);
+        const mat = c.material as THREE.MeshBasicMaterial;
+        mat.map?.dispose(); mat.dispose();
+      }
+      cartes = [];
+    };
+
+    // Le cœur de cristal (visible quand les offres lévitent).
+    const cristal = new THREE.Mesh(garder(new THREE.IcosahedronGeometry(0.62, 0)), glace);
+    cristal.position.set(0, 1.95, 0);
     cristal.scale.setScalar(0.001);
     scene.add(cristal);
-    const cristalCoeur = new THREE.Mesh(garder(new THREE.OctahedronGeometry(0.34, 0)), garder(new THREE.MeshBasicMaterial({ color: '#ff7ab4', toneMapped: false })));
+    const cristalCoeur = new THREE.Mesh(garder(new THREE.OctahedronGeometry(0.26, 0)), garder(new THREE.MeshBasicMaterial({ color: '#ff7ab4', toneMapped: false })));
     cristal.add(cristalCoeur);
     const halo = new THREE.Sprite(garder(new THREE.SpriteMaterial({ map: degrade([[0, 'rgba(255,214,232,0.95)'], [0.25, 'rgba(255,120,180,0.45)'], [1, 'rgba(255,120,180,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })));
-    halo.scale.setScalar(3.4);
+    halo.scale.setScalar(2.8);
     scene.add(halo);
 
     // Neige qui tombe.
@@ -281,40 +364,162 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const neige = new THREE.Points(geoNeige, garder(new THREE.PointsMaterial({ size: 0.07, map: flocon, transparent: true, opacity: 0.9, depthWrite: false, color: '#ffffff' })));
     scene.add(neige);
 
-    // État de chaque bloc : pose courante, départ, tempo.
-    const cur = blocs.map(b => ({ p: b.pos.clone(), q: b.quat.clone() }));
-    const dep = blocs.map(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion() }));
-    const t0 = new Float32Array(N), duree = new Float32Array(N), levee = new Float32Array(N);
+    // Caméra : tourne lentement ; on peut la faire pivoter (souris ou glisser du doigt).
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+    const cible = new THREE.Vector3(0, 1.3, 0.2);
+    const vise = new THREE.Vector3();
+    let dist = 8.4, tg = 0.36;
+    const az = -0.42, elev = 0.13;
+    let azMain = 0, elMain = 0;
+    const redimensionner = () => {
+      const w = el.clientWidth || 1, h = el.clientHeight || 1;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      tg = Math.tan(THREE.MathUtils.degToRad(19)) * camera.aspect;
+      dist = Math.max(8.4, 3.0 / tg);
+    };
+    redimensionner();
+    const ro = new ResizeObserver(redimensionner);
+    ro.observe(el);
+
+    // État de chaque bloc : pose courante (position, rotation, taille), départ, tempo.
+    const cur = blocs.map(b => ({ p: b.pos.clone(), q: b.quat.clone(), s: b.taille.clone() }));
+    const dep = blocs.map(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3() }));
+    const t0 = new Float32Array(N), duree = new Float32Array(N);
+    const levee = new Float32Array(N), gonfle = new Float32Array(N), rappr = new Float32Array(N);
     const hasard = blocs.map((_, i) => { const s = Math.sin(i * 91.7 + 3.1) * 43758.5; return s - Math.floor(s); });
     let etat: Etat = reduit ? 'igloo' : 'assemblage';
-    let debutEtat = 0;
     const horloge = new THREE.Clock();
     const maintenant = () => horloge.getElapsedTime();
 
-    const zz = new THREE.Vector3(), xx = new THREE.Vector3(), yy = new THREE.Vector3(), mm = new THREE.Matrix4(), qq = new THREE.Quaternion(), axeZ = new THREE.Vector3(0, 0, 1);
-    const posAnneau = (i: number, t: number, p: THREE.Vector3, q: THREE.Quaternion) => {
-      const a = (i / N) * TAU + t * 0.16;
-      const r = 2.9 + 0.2 * Math.sin(i * 1.7);
-      p.set(Math.cos(a) * r, 2.0 + 0.25 * Math.sin(a * 3 + t * 0.9) + 0.16 * Math.sin(i * 2.3), Math.sin(a) * r);
-      zz.set(Math.cos(a), 0, Math.sin(a)); xx.set(-Math.sin(a), 0, Math.cos(a)); yy.crossVectors(zz, xx);
-      q.setFromRotationMatrix(mm.makeBasis(xx, yy, zz));
-      q.multiply(qq.setFromAxisAngle(axeZ, Math.sin(i * 1.3 + t * 0.6) * 0.35));
+    // Offres → blocs. Les plus récentes sur la face qu'on voit d'abord.
+    let blocOffre = new Int32Array(N).fill(-1);
+    let rangSimple = new Int32Array(N).fill(0);
+    let nbSimples = N, nbEtages = 2, parEtage = 1, rayonOffres = 2.3, yCristal = 1.95, yHaut = 3.6;
+    let offreDeBloc: OffreAnalysee[] = [];
+    let neuve: boolean[] = [];
+    let signature = '';
+    const teinte = new THREE.Color();
+    const majOffres = (liste: OffreAnalysee[], depuis: string | null, forcer = false) => {
+      const jour = (iso: string) => Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+      const tri = liste.filter(o => o.origine !== 'exemple').slice().sort((a, b) => b.dateCollecte.localeCompare(a.dateCollecte));
+      const face = new THREE.Vector3(0.32, 0.1, 1).normalize();
+      const visibles = blocs.map((b, i) => ({ i, s: b.tunnel ? -9 : b.normale.dot(face) - b.anneau * 0.04 })).filter(x => x.s > -9).sort((a, b) => b.s - a.s);
+      const M = Math.min(tri.length, visibles.length, MAX_CARTES);
+      const estNeuve = tri.slice(0, M).map(o => (depuis ? o.dateCollecte > depuis : jour(o.dateCollecte) <= 1));
+      const sig = tri.slice(0, M).map((o, k) => `${o.id}:${estNeuve[k] ? 1 : 0}`).join('|');
+      if (sig === signature && !forcer) return;
+      signature = sig;
+      const pas = visibles.length >= M * 2 ? 2 : 1;
+      blocOffre = new Int32Array(N).fill(-1);
+      offreDeBloc = tri.slice(0, M);
+      neuve = estNeuve;
+      for (let k = 0; k < M; k++) blocOffre[visibles[Math.min(visibles.length - 1, k * pas)]!.i] = k;
+      // Les offres lévitent sur deux étages (plus s'il y en a beaucoup), les autres blocs au-dessus.
+      nbEtages = Math.min(4, Math.max(2, Math.ceil(M / 16)));
+      parEtage = Math.max(1, Math.ceil(M / nbEtages));
+      rayonOffres = Math.max(2.1, (parEtage * 1.12) / TAU);
+      yCristal = Y_BAS + ((nbEtages - 1) * PAS_Y) / 2;
+      yHaut = Y_BAS + (nbEtages - 1) * PAS_Y + 1.15;
+      rangSimple = new Int32Array(N).fill(0);
+      nbSimples = 0;
+      for (let i = 0; i < N; i++) {
+        const k = blocOffre[i]!;
+        if (k < 0) rangSimple[i] = nbSimples++;
+        teinte.set(k < 0 ? '#c9e4fb' : neuve[k] ? '#ffe3ee' : '#f2fbff');
+        murs.setColorAt(i, teinte);
+      }
+      if (murs.instanceColor) murs.instanceColor.needsUpdate = true;
+      viderCartes();
+      for (let k = 0; k < M; k++) {
+        const mat = new THREE.MeshBasicMaterial({ map: carteOffre(offreDeBloc[k]!, Boolean(neuve[k])), alphaTest: 0.5, toneMapped: false, fog: false });
+        mat.color.copy(neuve[k] ? eclatNeuve : eclat);
+        const carte = new THREE.Mesh(geoCarte, mat);
+        carte.matrixAutoUpdate = false;
+        carte.frustumCulled = false;
+        scene.add(carte);
+        cartes.push(carte);
+      }
     };
-    const posDome = (i: number, p: THREE.Vector3, q: THREE.Quaternion) => {
+    majOffres(offresRef.current, depuisRef.current);
+    // Les polices du site arrivent parfois après la scène : on redessine les cartes une fois prêtes.
+    let actif = true;
+    if (document.fonts?.load) {
+      Promise.all([document.fonts.load('400 54px "Instrument Serif"'), document.fonts.load('700 19px "Space Grotesk"'), document.fonts.load('600 22px "Space Grotesk"')])
+        .then(() => { if (actif) majOffres(offresRef.current, depuisRef.current, true); })
+        .catch(() => { /* polices de secours */ });
+    }
+
+    // Interaction (déclarée tôt : les poses en dépendent).
+    let survol = -1, approche = -1;
+    let lectureCourante = false;
+    const majLecture = (v: boolean) => { if (v !== lectureCourante) { lectureCourante = v; setLecture(v); } };
+    let phase = 0, vitesse = 1;
+
+    // Poses.
+    const zz = new THREE.Vector3(), xx = new THREE.Vector3(), yy = new THREE.Vector3(), mm = new THREE.Matrix4(), qq = new THREE.Quaternion();
+    const axeZ = new THREE.Vector3(0, 0, 1), haut = new THREE.Vector3(0, 1, 0), devant = new THREE.Vector3();
+    const posAnneau = (i: number, t: number, p: THREE.Vector3, q: THREE.Quaternion, s: THREE.Vector3) => {
+      const tt = reduit ? 0 : t;
+      const k = blocOffre[i]!;
+      if (k >= 0) {
+        // Les offres lévitent autour du cristal et se tournent vers toi.
+        const etage = k % nbEtages, rang = Math.floor(k / nbEtages);
+        const a = (rang / parEtage) * TAU + etage * (Math.PI / parEtage) + phase;
+        p.set(Math.cos(a) * rayonOffres, Y_BAS + etage * PAS_Y + 0.07 * Math.sin(tt * 1.3 + k), Math.sin(a) * rayonOffres);
+        s.copy(TAILLE_LEVITATION);
+        const go = gonfle[i]!, ra = rappr[i]!;
+        if (go > 0.001) {
+          // Survol à la souris : l'offre avance un peu et grossit.
+          devant.copy(camera.position).sub(p).normalize();
+          p.addScaledVector(devant, 0.65 * go);
+          s.multiplyScalar(1 + 0.24 * go);
+        }
+        if (ra > 0.001) {
+          // Toucher : l'offre vient devant toi, assez grande pour être lue.
+          const dCarte = Math.max(5.1, 5.5 / camera.aspect);
+          devant.copy(vise).sub(camera.position).normalize().multiplyScalar(dCarte).add(camera.position);
+          devant.y += 0.12;
+          p.lerp(devant, ra);
+          s.multiplyScalar(1 + 1.5 * ra);
+        }
+        mm.lookAt(camera.position, p, haut);
+        q.setFromRotationMatrix(mm).multiply(qq.setFromAxisAngle(axeZ, Math.sin(tt * 0.8 + k) * 0.06 * (1 - ra)));
+        return;
+      }
+      // Les autres blocs tournent plus haut, dans l'autre sens.
+      const j = rangSimple[i]!, P = Math.max(1, nbSimples);
+      const a = (j / P) * TAU - tt * 0.07;
+      const r = rayonOffres + 1.2 + 0.25 * Math.sin(j * 1.7);
+      p.set(Math.cos(a) * r, yHaut + 0.22 * Math.sin(a * 3 + tt * 0.8) + 0.14 * Math.sin(j * 2.3), Math.sin(a) * r);
+      zz.set(Math.cos(a), 0, Math.sin(a)); xx.set(-Math.sin(a), 0, Math.cos(a)); yy.crossVectors(zz, xx);
+      q.setFromRotationMatrix(mm.makeBasis(xx, yy, zz)).multiply(qq.setFromAxisAngle(axeZ, Math.sin(j * 1.3 + tt * 0.6) * 0.35));
+      s.copy(blocs[i]!.taille).multiplyScalar(0.8);
+    };
+    const posDome = (i: number, p: THREE.Vector3, q: THREE.Quaternion, s: THREE.Vector3) => {
       const b = blocs[i]!;
       p.copy(b.pos).addScaledVector(b.normale, levee[i]!);
       q.copy(b.quat);
+      s.copy(b.taille);
     };
 
     const lancer = (suivant: Etat) => {
       const t = maintenant();
-      etat = suivant; debutEtat = t;
+      etat = suivant;
+      approche = -1;
+      majLecture(false);
+      if (suivant === 'ouverture') {
+        // Les offres les plus récentes arrivent face à toi.
+        phase = Math.atan2(camera.position.z, camera.position.x) - 0.16;
+        vitesse = 1;
+      }
       for (let i = 0; i < N; i++) {
-        dep[i]!.p.copy(cur[i]!.p); dep[i]!.q.copy(cur[i]!.q);
+        dep[i]!.p.copy(cur[i]!.p); dep[i]!.q.copy(cur[i]!.q); dep[i]!.s.copy(cur[i]!.s);
         const b = blocs[i]!, h = hasard[i]!;
         if (reduit) { t0[i] = t; duree[i] = 0.001; continue; }
         if (suivant === 'assemblage') { t0[i] = t + 0.2 + b.anneau * 0.17 + h * 0.25; duree[i] = 1.05; }
-        if (suivant === 'ouverture') { t0[i] = t + h * 0.4; duree[i] = 1.35; }
+        if (suivant === 'ouverture') { t0[i] = t + h * 0.4 + (blocOffre[i]! >= 0 ? 0.15 : 0); duree[i] = 1.45; }
         if (suivant === 'fermeture') { t0[i] = t + b.anneau * 0.09 + h * 0.22; duree[i] = 1.15; }
       }
     };
@@ -328,78 +533,25 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       lancer('assemblage');
     }
 
-    // Offres → blocs. Les plus récentes sur la face qu'on voit d'abord.
-    let blocOffre = new Int32Array(N).fill(-1);
-    let offreDeBloc: OffreAnalysee[] = [];
-    let neuve: boolean[] = [];
-    const teinte = new THREE.Color();
-    const majOffres = (liste: OffreAnalysee[], depuis: string | null) => {
-      const jour = (iso: string) => Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-      const tri = liste.filter(o => o.origine !== 'exemple').slice().sort((a, b) => b.dateCollecte.localeCompare(a.dateCollecte));
-      const face = new THREE.Vector3(0.32, 0.1, 1).normalize();
-      const visibles = blocs.map((b, i) => ({ i, s: b.tunnel ? -9 : b.normale.dot(face) - b.anneau * 0.04 })).filter(x => x.s > -9).sort((a, b) => b.s - a.s);
-      const M = Math.min(tri.length, visibles.length, MAX_COEURS);
-      const pas = visibles.length >= M * 2 ? 2 : 1;
-      blocOffre = new Int32Array(N).fill(-1);
-      offreDeBloc = [];
-      neuve = [];
-      for (let k = 0; k < M; k++) {
-        const v = visibles[Math.min(visibles.length - 1, k * pas)]!;
-        blocOffre[v.i] = k;
-        const o = tri[k]!;
-        offreDeBloc.push(o);
-        neuve.push(depuis ? o.dateCollecte > depuis : jour(o.dateCollecte) <= 1);
-      }
-      for (let i = 0; i < N; i++) {
-        const k = blocOffre[i]!;
-        teinte.set(k < 0 ? '#c9e4fb' : neuve[k] ? '#ffd6e7' : '#eef9ff');
-        murs.setColorAt(i, teinte);
-      }
-      if (murs.instanceColor) murs.instanceColor.needsUpdate = true;
-      coeurs.count = M;
-      for (let k = 0; k < M; k++) {
-        teinte.set(neuve[k] ? '#ff4f93' : '#6fe3ff');
-        coeurs.setColorAt(k, teinte);
-      }
-      if (coeurs.instanceColor) coeurs.instanceColor.needsUpdate = true;
-    };
-    majOffres(offresRef.current, depuisRef.current);
-
-    // Caméra : tourne lentement ; on peut la faire pivoter à la souris.
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
-    const cible = new THREE.Vector3(0, 1.3, 0.2);
-    const vise = new THREE.Vector3();
-    let dist = 8.4, distAnneau = 11.5, az = -0.42, elev = 0.13, azMain = 0, elMain = 0;
-    const redimensionner = () => {
-      const w = el.clientWidth || 1, h = el.clientHeight || 1;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      const tg = Math.tan(THREE.MathUtils.degToRad(19)) * camera.aspect;
-      dist = Math.max(8.4, 3.0 / tg);
-      distAnneau = Math.max(11.5, 4.4 / tg);
-    };
-    redimensionner();
-    const ro = new ResizeObserver(redimensionner);
-    ro.observe(el);
-
-    // Survol, clic, glisser.
+    // Survol, clic, toucher, glisser.
     const lanceur = new THREE.Raycaster();
     const souris = new THREE.Vector2(9, 9);
-    let survol = -1, aChercher = false, glisse = false, x0 = 0, y0 = 0, bouge = false;
+    let aChercher = false, glisse = false, doigt = false, x0 = 0, y0 = 0, xPrec = 0, bouge = false;
     const ecran = new THREE.Vector3();
     const majBulle = () => {
       const b = bulle.current;
       if (!b) return;
       const k = survol >= 0 ? blocOffre[survol]! : -1;
-      if (k < 0) { b.classList.remove('est-visible'); el.style.cursor = glisse ? 'grabbing' : 'grab'; return; }
+      // L'offre amenée devant soi se lit directement : pas de bulle par-dessus.
+      if (k < 0 || (approche >= 0 && survol === approche)) { b.classList.remove('est-visible'); el.style.cursor = glisse ? 'grabbing' : k < 0 ? 'grab' : 'pointer'; return; }
       const o = offreDeBloc[k]!;
       const lieu = [o.lieu.ville, o.lieu.pays].filter(Boolean).join(', ');
       b.innerHTML = '';
       const em = document.createElement('em'); em.textContent = neuve[k] ? '✦ Nouvelle offre' : 'Offre vérifiée';
       const s = document.createElement('b'); s.textContent = propre(o.entreprise);
       const ti = document.createElement('span'); ti.textContent = propre(o.titre);
-      const li = document.createElement('small'); const geste = matchMedia('(hover: hover)').matches ? 'cliquer pour ouvrir' : 'toucher encore pour ouvrir';
+      const li = document.createElement('small');
+      const geste = tactile ? 'toucher encore pour ouvrir' : 'cliquer pour ouvrir';
       li.textContent = lieu ? `${lieu} · ${geste}` : geste;
       b.append(em, s, ti, li);
       b.classList.toggle('est-neuve', Boolean(neuve[k]));
@@ -408,12 +560,21 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     };
     const placerBulle = () => {
       const b = bulle.current;
-      if (!b || survol < 0 || blocOffre[survol]! < 0) return;
-      ecran.copy(cur[survol]!.p).project(camera);
+      if (!b || survol < 0 || blocOffre[survol]! < 0 || survol === approche) return;
+      const c = cur[survol]!;
       const w = el.clientWidth, h = el.clientHeight;
+      // Au-dessus du cube ; en dessous s'il n'y a pas la place.
+      ecran.set(0, c.s.y * 0.5, 0).applyQuaternion(c.q).add(c.p).project(camera);
       const px = Math.min(w - 130, Math.max(130, (ecran.x * 0.5 + 0.5) * w));
-      const py = Math.max(90, (-ecran.y * 0.5 + 0.5) * h);
-      b.style.transform = `translate(${px}px, ${py}px) translate(-50%, calc(-100% - 16px))`;
+      let py = (-ecran.y * 0.5 + 0.5) * h;
+      const hb = b.offsetHeight || 96;
+      if (py - hb - 12 < 4) {
+        ecran.set(0, -c.s.y * 0.5, 0).applyQuaternion(c.q).add(c.p).project(camera);
+        py = (-ecran.y * 0.5 + 0.5) * h;
+        b.style.transform = `translate(${px}px, ${py}px) translate(-50%, 12px)`;
+        return;
+      }
+      b.style.transform = `translate(${px}px, ${py}px) translate(-50%, calc(-100% - 12px))`;
     };
     const pointer = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
@@ -439,41 +600,57 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const dansScene = (e: Event) => e.target instanceof Node && el.contains(e.target) && !(e.target instanceof Element && e.target.closest('button, a'));
     const surDown = (e: PointerEvent) => {
       if (!dansScene(e)) return;
-      x0 = e.clientX; y0 = e.clientY; bouge = false;
+      x0 = e.clientX; y0 = e.clientY; xPrec = e.clientX; bouge = false;
       if (e.pointerType === 'mouse' && e.button === 0) { glisse = true; el.style.cursor = 'grabbing'; }
+      if (e.pointerType === 'touch') doigt = true;
     };
     const surMove = (e: PointerEvent) => {
       if (glisse) {
-        const dx = e.clientX - x0, dy = e.clientY - y0;
-        if (Math.abs(dx) + Math.abs(dy) > 4) bouge = true;
+        if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 4) bouge = true;
         azMain -= (e.movementX || 0) * 0.006;
         elMain = Math.max(-0.12, Math.min(0.42, elMain + (e.movementY || 0) * 0.004));
+      }
+      if (doigt && e.pointerType === 'touch') {
+        // Glisser horizontal : la scène tourne (le défilement vertical de la page reste libre).
+        const dx = e.clientX - xPrec; xPrec = e.clientX;
+        if (Math.abs(e.clientX - x0) > 8) bouge = true;
+        if (bouge) azMain -= dx * 0.008;
       }
       if ((e.pointerType === 'mouse' || e.pointerType === 'pen') && (glisse || dansScene(e))) { pointer(e); aChercher = true; }
     };
     const surUp = (e: PointerEvent) => {
       const etaitGlisse = glisse;
       glisse = false;
-      if (!dansScene(e)) { if (etaitGlisse) majBulle(); return; }
       if (e.pointerType === 'touch') {
-        if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 10) return;
+        const etaitDoigt = doigt;
+        doigt = false;
+        // Un défilement de la page (pointercancel) ou un glisser n'est pas un toucher.
+        if (e.type === 'pointercancel' || !etaitDoigt || bouge || !dansScene(e)) return;
         const avant = survol;
         pointer(e); chercher();
-        if (survol >= 0 && survol === avant) ouvrirOffre();      // deuxième toucher sur le même bloc : on ouvre
+        souris.set(9, 9);
+        const estOffre = survol >= 0 && blocOffre[survol]! >= 0;
+        if (estOffre && survol === avant) { ouvrirOffre(); return; }          // deuxième toucher : on ouvre
+        approche = etat === 'anneau' && estOffre ? survol : -1;                // premier toucher : l'offre s'approche
+        majLecture(approche >= 0);
+        majBulle();
         return;
       }
+      if (e.type === 'pointercancel' || !dansScene(e)) { if (etaitGlisse) majBulle(); return; }
       if (etaitGlisse && !bouge) ouvrirOffre();
       majBulle();
     };
-    const surLeave = () => { if (!glisse) { souris.set(9, 9); survol = -1; majBulle(); } };
+    const surLeave = () => { if (!glisse && !tactile) { souris.set(9, 9); survol = -1; majBulle(); } };
     el.addEventListener('pointerdown', surDown);
     window.addEventListener('pointermove', surMove);
     window.addEventListener('pointerup', surUp);
+    window.addEventListener('pointercancel', surUp);
     el.addEventListener('pointerleave', surLeave);
 
     api.current = {
-      majOffres,
+      majOffres: (o, depuis) => majOffres(o, depuis),
       basculer: () => {
+        survol = -1; majBulle();
         if (etat === 'igloo' || etat === 'assemblage') { lancer('ouverture'); setOuvert(true); playIceCrackClickSound(); }
         else { lancer('fermeture'); setOuvert(false); playIceCrackClickSound(); }
       },
@@ -484,9 +661,10 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const io = new IntersectionObserver(([e]) => { visible = Boolean(e?.isIntersecting); }, { threshold: 0.01 });
     io.observe(el);
 
-    const m = new THREE.Matrix4(), s = new THREE.Vector3(), pDest = new THREE.Vector3(), qDest = new THREE.Quaternion();
+    const m = new THREE.Matrix4(), pDest = new THREE.Vector3(), qDest = new THREE.Quaternion(), sDest = new THREE.Vector3();
     let raf = 0, precedent = 0, dernierRayon = 0, cumul = 0, nbImages = 0, bilan = 0;
     let dpr = renderer.getPixelRatio();
+    const el0 = (v: number) => Math.max(0.04, Math.min(0.5, v));
     const image = () => {
       raf = requestAnimationFrame(image);
       if (!visible || document.hidden) return;
@@ -495,67 +673,73 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       const dt = Math.min(0.05, brut); precedent = t;
       cumul += brut; nbImages++;
       if (t - bilan > 2) {
+        // Qualité adaptative : moins de pixels si l'appareil peine.
         if (nbImages > 0 && cumul / nbImages > 0.034 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); redimensionner(); }
         bilan = t; cumul = 0; nbImages = 0;
       }
 
-      // Caméra.
-      const azT = az + (reduit ? 0 : Math.sin(t * 0.05) * 0.55) + azMain;
-      const elT = el0(elev + elMain);
+      // Caméra (plus haute et plus loin quand les offres lévitent).
       const ouv = Math.min(1, Math.max(0, cristal.scale.x));
+      const azT = az + (reduit ? 0 : Math.sin(t * 0.05) * (0.55 - 0.4 * ouv)) + azMain;
+      const elT = el0(elev + elMain) + ouv * 0.12;
+      const distAnneau = Math.max(9.6, (rayonOffres + 1.0) / tg);
       const d = dist + (distAnneau - dist) * ouv;
-      const e2 = elT + ouv * 0.25;
-      vise.set(cible.x, cible.y + ouv * 0.8, cible.z);
-      camera.position.set(vise.x + Math.sin(azT) * Math.cos(e2) * d, vise.y + Math.sin(e2) * d, vise.z + Math.cos(azT) * Math.cos(e2) * d);
+      vise.set(cible.x, cible.y + ouv * (yCristal - cible.y), cible.z * (1 - ouv));
+      camera.position.set(vise.x + Math.sin(azT) * Math.cos(elT) * d, vise.y + Math.sin(elT) * d, vise.z + Math.cos(azT) * Math.cos(elT) * d);
       camera.lookAt(vise);
 
-      // Levée des blocs survolés.
+      // Survol et toucher : levée (igloo fermé), offre qui avance (souris) ou qui vient devant soi (doigt).
+      const kLev = reduit ? 1 : Math.min(1, dt * 12), kGo = reduit ? 1 : Math.min(1, dt * 8), kRa = reduit ? 1 : Math.min(1, dt * 5);
       for (let i = 0; i < N; i++) {
-        const vise = i === survol && blocOffre[i]! >= 0 && (etat === 'igloo') ? 0.16 : 0;
-        levee[i] = levee[i]! + (vise - levee[i]!) * Math.min(1, dt * 12);
+        const offre = blocOffre[i]! >= 0, vise1 = i === survol && offre;
+        levee[i] = levee[i]! + ((vise1 && etat === 'igloo' ? 0.16 : 0) - levee[i]!) * kLev;
+        gonfle[i] = gonfle[i]! + ((vise1 && etat === 'anneau' && !tactile ? 1 : 0) - gonfle[i]!) * kGo;
+        rappr[i] = rappr[i]! + ((i === approche && etat === 'anneau' ? 1 : 0) - rappr[i]!) * kRa;
       }
+      // Le manège s'arrête pendant qu'on lit une offre.
+      const arret = reduit || approche >= 0 || (!tactile && survol >= 0 && blocOffre[survol]! >= 0);
+      vitesse += ((arret ? 0 : 1) - vitesse) * Math.min(1, dt * 3);
+      phase += dt * 0.08 * vitesse;
 
       let fini = true;
       for (let i = 0; i < N; i++) {
-        if (etat === 'anneau') posAnneau(i, t, cur[i]!.p, cur[i]!.q);
-        else if (etat === 'igloo') posDome(i, cur[i]!.p, cur[i]!.q);
+        const c = cur[i]!;
+        if (etat === 'anneau') posAnneau(i, t, c.p, c.q, c.s);
+        else if (etat === 'igloo') posDome(i, c.p, c.q, c.s);
         else {
-          if (etat === 'ouverture') posAnneau(i, t, pDest, qDest); else posDome(i, pDest, qDest);
+          if (etat === 'ouverture') posAnneau(i, t, pDest, qDest, sDest); else posDome(i, pDest, qDest, sDest);
           const e = Math.max(0, Math.min(1, (t - t0[i]!) / duree[i]!));
           if (e < 1) fini = false;
           const k = etat === 'assemblage' ? easeOut(e) : easeInOut(e);
-          cur[i]!.p.lerpVectors(dep[i]!.p, pDest, k);
-          cur[i]!.q.slerpQuaternions(dep[i]!.q, qDest, k);
+          c.p.lerpVectors(dep[i]!.p, pDest, k);
+          c.q.slerpQuaternions(dep[i]!.q, qDest, k);
+          c.s.lerpVectors(dep[i]!.s, sDest, k);
         }
-        m.compose(cur[i]!.p, cur[i]!.q, blocs[i]!.taille);
+        m.compose(c.p, c.q, c.s);
         murs.setMatrixAt(i, m);
         const ko = blocOffre[i]!;
-        if (ko >= 0) {
-          const pulse = neuve[ko] ? 1 + 0.12 * Math.sin(t * 3 + i) : 1;
-          const grand = i === survol ? 1.45 : 1;
-          s.setScalar(0.3 * pulse * grand * Math.min(blocs[i]!.taille.x, blocs[i]!.taille.y) / 0.4);
-          m.compose(cur[i]!.p, cur[i]!.q, s);
-          coeurs.setMatrixAt(ko, m);
+        const carte = ko >= 0 ? cartes[ko] : undefined;
+        if (carte) {
+          carte.matrix.multiplyMatrices(m, localCarte);
+          carte.matrixWorldNeedsUpdate = true;
         }
       }
       murs.instanceMatrix.needsUpdate = true;
-      coeurs.instanceMatrix.needsUpdate = true;
       if (fini && etat === 'assemblage') etat = 'igloo';
       if (fini && etat === 'fermeture') etat = 'igloo';
       if (fini && etat === 'ouverture') etat = 'anneau';
 
       // Cœur de cristal et lanterne.
       const ouvre = etat === 'ouverture' || etat === 'anneau';
-      const cible2 = ouvre ? 1 : 0.001;
-      cristal.scale.setScalar(cristal.scale.x + (cible2 - cristal.scale.x) * Math.min(1, dt * 3));
+      cristal.scale.setScalar(cristal.scale.x + ((ouvre ? 1 : 0.001) - cristal.scale.x) * Math.min(1, dt * 3));
       cristal.rotation.y += dt * 0.4; cristal.rotation.x = Math.sin(t * 0.5) * 0.2;
-      cristal.position.y = 2.0 + Math.sin(t * 1.2) * 0.08;
+      cristal.position.y = yCristal + Math.sin(t * 1.2) * 0.08;
       lanterne.intensity = (ouvre ? 70 : 40) * (1 + 0.08 * Math.sin(t * 2.1));
       const ouvC = Math.min(1, Math.max(0, cristal.scale.x));
-      lanterne.position.set(0, 0.75 + (2.0 - 0.75) * ouvC, 0.2 * (1 - ouvC));
+      lanterne.position.set(0, 0.75 + (yCristal - 0.75) * ouvC, 0.2 * (1 - ouvC));
       flamme.position.copy(lanterne.position);
       halo.position.copy(cristal.position);
-      halo.material.opacity = ouvC * (0.85 + 0.15 * Math.sin(t * 2.4));
+      halo.material.opacity = ouvC * (0.75 + 0.15 * Math.sin(t * 2.4));
       halo.visible = ouvC > 0.01;
       dedans.visible = etat === 'igloo';
       porte.visible = etat === 'igloo';
@@ -573,23 +757,25 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
         (ciel.material as THREE.ShaderMaterial).uniforms.uTemps!.value = t;
       }
 
-      if (souris.x < 2 && t - dernierRayon > 0.05) { aChercher = true; }
+      if (!tactile && souris.x < 2 && t - dernierRayon > 0.05) aChercher = true;
       if (aChercher) { aChercher = false; dernierRayon = t; chercher(); }
       placerBulle();
       renderer.render(scene, camera);
     };
-    const el0 = (v: number) => Math.max(0.04, Math.min(0.5, v));
     raf = requestAnimationFrame(image);
 
     return () => {
+      actif = false;
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect();
       el.removeEventListener('pointerdown', surDown);
       window.removeEventListener('pointermove', surMove);
       window.removeEventListener('pointerup', surUp);
+      window.removeEventListener('pointercancel', surUp);
       el.removeEventListener('pointerleave', surLeave);
       api.current = null;
-      murs.dispose(); coeurs.dispose();
+      viderCartes();
+      murs.dispose();
       for (const j of jetables) j.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
@@ -601,29 +787,51 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
 
   const reelles = offres.filter(o => o.origine !== 'exemple');
   const nbNeuves = reelles.filter(o => (depuisVisite ? o.dateCollecte > depuisVisite : Date.now() - new Date(o.dateCollecte).getTime() < 2 * 86400000)).length;
+  const tactile = typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches;
 
-  if (repli) {
-    return (
-      <div className="igloo igloo-repli" role="img" aria-label="L'igloo des offres">
-        <p><strong>L’igloo des offres</strong>{reelles.length} vraies offres t’attendent. Ce navigateur ne peut pas afficher la scène 3D.</p>
-      </div>
-    );
-  }
+  if (repli) return <IglooRepli total={reelles.length} />;
   return (
     <div className="igloo" ref={boite}>
       <div className="igloo-toile" ref={toile} />
       <div className="igloo-legende">
         <strong>L’igloo des offres</strong>
-        <span>Chaque bloc qui brille est une vraie offre · {reelles.length} au total{nbNeuves > 0 ? <> · <b className="rose">{nbNeuves} nouvelle{nbNeuves > 1 ? 's' : ''} en rose</b></> : null}</span>
+        <span>Chaque carte prise dans la glace est une vraie offre · {reelles.length} au total{nbNeuves > 0 ? <> · <b className="rose">{nbNeuves} nouvelle{nbNeuves > 1 ? 's' : ''} en rose</b></> : null}</span>
       </div>
-      <p className={`igloo-annonce${ouvert ? ' est-visible' : ''}`} aria-live="polite">{ouvert ? `${reelles.length} offres vérifiées, rien que pour toi` : ''}</p>
+      <p className={`igloo-annonce${ouvert ? ' est-visible' : ''}`} aria-live="polite">
+        {!ouvert ? '' : lecture
+          ? <>Touche-la encore pour ouvrir l’annonce<small>Touche ailleurs pour la reposer</small></>
+          : <>{reelles.length} offres en lévitation<small>{tactile ? 'Touche une offre pour l’approcher · glisse pour tourner' : 'Survole une offre pour la lire · clique pour l’ouvrir'}</small></>}
+      </p>
       <div className="igloo-bulle" ref={bulle} aria-hidden="true" />
       <button type="button" className="igloo-bouton" onClick={() => api.current?.basculer()} aria-pressed={ouvert}>
-        <span aria-hidden="true">{ouvert ? '⌂' : '❄'}</span> {ouvert ? 'Refermer l’igloo' : 'Ouvrir l’igloo'}
+        <span aria-hidden="true">{ouvert ? '⌂' : '❄'}</span> {ouvert ? 'Refermer l’igloo' : 'Faire léviter les offres'}
       </button>
       <ul className="sr-only">
-        {reelles.slice(0, 60).map(o => <li key={o.id}><a href={`#offre/${o.id}`}>{propre(o.entreprise)} — {propre(o.titre)}</a></li>)}
+        {reelles.slice(0, MAX_CARTES).map(o => <li key={o.id}><a href={`#offre/${o.id}`}>{propre(o.entreprise)} — {propre(o.titre)}</a></li>)}
       </ul>
     </div>
+  );
+}
+
+function IglooRepli({ total }: { total: number }) {
+  return (
+    <div className="igloo igloo-repli" role="img" aria-label="L'igloo des offres">
+      <p><strong>L’igloo des offres</strong>{total} vraies offres t’attendent dans la liste juste en dessous.</p>
+    </div>
+  );
+}
+
+/** Filet de sécurité : si la scène 3D plante, le reste du site continue de marcher. */
+class GardeIgloo extends Component<{ total: number; children: ReactNode }, { erreur: boolean }> {
+  override state = { erreur: false };
+  static getDerivedStateFromError() { return { erreur: true }; }
+  override render() { return this.state.erreur ? <IglooRepli total={this.props.total} /> : this.props.children; }
+}
+
+export default function IglooProtege(props: Props) {
+  return (
+    <GardeIgloo total={props.offres.filter(o => o.origine !== 'exemple').length}>
+      <Igloo {...props} />
+    </GardeIgloo>
   );
 }
