@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { CosmosCanvas } from './components/CosmosCanvas';
 import { profil } from '../../shared/profil-joanna';
 import { champsARemplir } from '../../shared/profil';
@@ -12,6 +12,8 @@ import { Planete } from './components/Planete';
 import { Hologramme999 } from './components/Hologramme999';
 import { OffreCarte, Score, dateLisible } from './components/Offre';
 import { Pellicule, ordreRecent } from './components/Pellicule';
+// L'igloo (three.js) ne se charge que dans la Dimension de Glace.
+const Igloo = lazy(() => import('./components/Igloo'));
 import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSound, playNexusActivationSound, prepareIceSound, stopIceSound, isStudioSoundEnabled, setStudioSoundEnabled } from './utils/sound';
 import { FrostCursorWake } from './components/FrostCursorWake';
 import { FrostDendrites } from './components/FrostDendrites';
@@ -118,7 +120,7 @@ export default function App() {
   const [f,setF]=useState<Filtres>(filtresInitiaux), [notice,setNotice]=useState('');
   const [selection,setSelection]=useState(false);
   const [filtersOpen,setFiltersOpen]=useState(false);
-  const [sceneMode,setSceneMode]=useState<'astrolabe'|'planete'|'hologramme'>('astrolabe');
+  const [sceneMode,setSceneMode]=useState<'astrolabe'|'planete'|'hologramme'|'igloo'>(()=>{try{return localStorage.getItem('kami-ice-v1')==='true'?'igloo':'astrolabe';}catch{return 'astrolabe';}});
   const [dark,setDark]=useState(()=>{try{const t=localStorage.getItem('kami-cosmos-v5');return t?t==='dark':true;}catch{return true;}});
   const [ice,setIce]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')==='true';}catch{return false;}});
   const [nexus,setNexus]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')!=='true'&&localStorage.getItem('kami-nexus-v1')==='true';}catch{return false;}});
@@ -167,6 +169,8 @@ export default function App() {
     const next=!ice;window.clearTimeout(freezeTimer.current);
     if(next){window.clearTimeout(nexusTimer.current);setNexus(false);setNexusActivating(false);}
     setIce(next);playFreezeShockwaveSound(next);setFreezing(next);
+    // La glace ouvre l'igloo des offres ; en sortant, on revient à la planète.
+    setSceneMode(m=>next?'igloo':(m==='igloo'?'planete':m));
     if(next)freezeTimer.current=window.setTimeout(()=>setFreezing(false),1900);
   };
   const veilleActive=useRef(false);
@@ -272,10 +276,11 @@ export default function App() {
               <button type="button" className={sceneMode==='astrolabe'?'is-active':''} aria-pressed={sceneMode==='astrolabe'} onClick={()=>setSceneMode('astrolabe')}>✦ Astrolabe 3D</button>
               <button type="button" className={sceneMode==='planete'?'is-active':''} aria-pressed={sceneMode==='planete'} onClick={()=>setSceneMode('planete')}>🪐 Planète Orbitale</button>
               <button type="button" className={sceneMode==='hologramme'?'is-active':''} aria-pressed={sceneMode==='hologramme'} onClick={()=>setSceneMode('hologramme')}>🧬 Hologramme 999Hz</button>
+              {ice&&<button type="button" className={sceneMode==='igloo'?'is-active':''} aria-pressed={sceneMode==='igloo'} onClick={()=>setSceneMode('igloo')}>❄️ Igloo des offres</button>}
             </div>
             <svg className="field-guide" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:6},(_,i)=><rect key={i} x={24+i*26} y={18+i*15} width={552-i*52} height={268-i*30}/>)}<path d="M300 137v34M283 154h34"/></svg>
-            <div className="plane">
-              {sceneMode==='astrolabe'?<Kami poseCle={pertinentes>0} offres={visibles}/>:sceneMode==='planete'?<Planete offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>:<Hologramme999 offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>}
+            <div className={`plane${sceneMode==='igloo'?' plane-igloo':''}`}>
+              {sceneMode==='igloo'&&ice?<Suspense fallback={<div className="igloo igloo-repli"><p><strong>L’igloo des offres</strong>Le froid s’installe…</p></div>}><Igloo offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='astrolabe'||sceneMode==='igloo'?<Kami poseCle={pertinentes>0} offres={visibles}/>:sceneMode==='planete'?<Planete offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>:<Hologramme999 offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>}
             </div>
             <svg className="peg-bar" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect className="bar" x="0" y="10" width="600" height="16" rx="3"/><rect className="peg" x="186" y="4" width="54" height="12" rx="6"/><circle className="peg" cx="300" cy="10" r="9"/><rect className="peg" x="360" y="4" width="54" height="12" rx="6"/></svg>
           </div>
