@@ -1,7 +1,9 @@
 import { Component, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { LIBELLE_CONTRAT, type OffreAnalysee, type Specialite } from '../../../shared/types';
-import { chercher, comprendre, reponse, type Demande, type Recherche } from '../../../shared/dialogue-planete';
+import { chercher, comprendre, lexiqueOffres, reponse, typo, type Demande, type Recherche } from '../../../shared/dialogue-planete';
+import { profil } from '../../../shared/profil-joanna';
 import { isStudioSoundEnabled, playPlaneteBulleSound } from '../utils/sound';
+import { compacter, demanderAvance, modeAvanceDisponible, resumeProfil, type Echange } from './planete-avancee';
 import './planete-kami.css';
 
 /**
@@ -12,6 +14,10 @@ import './planete-kami.css';
  * Le manège est sans fin : une île qui passe derrière la planète revient avec l'offre suivante.
  * Glisser fait tourner ; toucher une île l'amène devant ; toucher celle de devant ouvre la fiche.
  * Dessin 2D façon papier découpé (« kami », c'est aussi le papier).
+ *
+ * On lui parle : son moteur local comprend les fautes, les thèmes (« chevalier » → fantasy, histoire) et les
+ * petites phrases. Quand une clé Anthropic est réglée sur le serveur, elle passe en raisonnement avancé (Claude)
+ * et garde le moteur local en repli.
  */
 
 const TAU = Math.PI * 2;
@@ -371,7 +377,7 @@ function dire(texte: string) {
 }
 const IDEES_DEPART = ['Cut-out', 'Layout', 'Vidéo mapping', 'Storyboard', 'En France', 'Télétravail', 'Les plus récentes', 'Pour mon profil'];
 const IDEES_SUITE = ['En France', 'En CDI', 'En télétravail', 'Avec Harmony', 'Sans 3D', 'Pour mon profil', 'Tout voir'];
-const ACCUEIL = 'Dis-moi ce que tu cherches : un métier, une ville, un logiciel ou un contrat.';
+const ACCUEIL = typo('Dis-moi ce que tu cherches : un métier, une ville, un contrat ou même un thème.');
 
 /** Le petit portrait de la planète, à côté de ce qu'elle dit. */
 function Portrait() {
@@ -409,12 +415,23 @@ function Planete({ offres, depuisVisite }: Props) {
   const [pense, setPense] = useState(false);
   const [ecoute, setEcoute] = useState(false);
   const [idees, setIdees] = useState(false);
+  /** Mode avancé (Claude) : réglé sur le serveur ? La réponse affichée en vient-elle ? Ses raisons, offre par offre. */
+  const [avance, setAvance] = useState(false);
+  const [parAvance, setParAvance] = useState(false);
+  const [raisons, setRaisons] = useState<Map<string, string> | null>(null);
+  const histoire = useRef<Echange[]>([]);
+  const enCours = useRef<AbortController | null>(null);
   const demandeRef = useRef<Demande | null>(null);
   const dicteeRef = useRef<Dictee | null>(null);
   const champ = useRef<HTMLInputElement | null>(null);
   const minuteur = useRef<number | undefined>(undefined);
   const Micro = useMemo(dicteeDisponible, []);
   useEffect(() => { const id = window.setTimeout(() => setAstuce(false), 6500); return () => window.clearTimeout(id); }, []);
+  useEffect(() => {
+    const c = new AbortController();
+    void modeAvanceDisponible(c.signal).then(ok => { if (!c.signal.aborted) setAvance(ok); });
+    return () => c.abort();
+  }, []);
 
   const iles = useMemo<Ile[]>(() => offres
     .filter(o => o.origine !== 'exemple')
@@ -434,6 +451,8 @@ function Planete({ offres, depuisVisite }: Props) {
   ilesRef.current = affichees;
   const tousRef = useRef(iles);
   tousRef.current = iles;
+  /** Les mots des annonces : un mot écrit tel quel n'est jamais « corrigé ». */
+  const lexique = useMemo(() => lexiqueOffres(iles.map(i => i.o)), [iles]);
 
   useEffect(() => {
     const el = boite.current, cv = toile.current;
@@ -802,11 +821,15 @@ function Planete({ offres, depuisVisite }: Props) {
   useEffect(() => { api.current?.recentrer(); api.current?.tournee(!recherche); }, [affichees, recherche]);
   useEffect(() => () => {
     dicteeRef.current?.abort();
+    enCours.current?.abort();
     window.clearTimeout(minuteur.current);
     try { window.speechSynthesis?.cancel(); } catch { /* rien */ }
   }, []);
 
-  /** On parle à la planète : elle réfléchit, comprend, cherche, répond, et amène les offres devant. */
+  /**
+   * On parle à la planète : elle réfléchit, comprend, cherche, répond, et amène les offres devant.
+   * En mode avancé, la question part vers Claude ; si la réponse n'arrive pas (réseau, quota, erreur), le moteur local répond.
+   */
   const envoyer = (texte: string, vocal = false) => {
     const t = texte.trim().slice(0, 200);
     if (!t) return;
@@ -815,25 +838,69 @@ function Planete({ offres, depuisVisite }: Props) {
     setPense(true);
     api.current?.humeur('pense');
     window.clearTimeout(minuteur.current);
+    enCours.current?.abort();
+    enCours.current = null;
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    minuteur.current = window.setTimeout(() => {
-      const d = comprendre(t, demandeRef.current);
-      const r = chercher(tousRef.current.map(i => i.o), d);
-      const phrase = reponse(r);
-      const phraseDite = reponse(r, true);
-      const trouve = r.complets.length + r.proches.length > 0;
-      if (d.tout) { demandeRef.current = null; setRecherche(null); }
-      else if (d.criteres.length) { demandeRef.current = d; setRecherche(trouve ? r : null); }
+    const offresDispo = tousRef.current.map(i => i.o);
+    const d = comprendre(t, demandeRef.current, lexique);
+    const finir = (phrase: string, dite: string, humeur: Humeur, ids: string[]) => {
       setPense(false);
       setParole(phrase);
-      api.current?.humeur(d.tout || trouve ? 'contente' : 'desolee');
+      api.current?.humeur(humeur);
       playPlaneteBulleSound();
-      if (vocal) dire(phraseDite);
-    }, reduit ? 120 : 700);
+      if (vocal) dire(dite);
+      histoire.current = [...histoire.current, { question: t, reponse: phrase, annonces: ids.slice(0, 8) }].slice(-4);
+    };
+    const local = () => {
+      const r = chercher(offresDispo, d);
+      const trouve = r.complets.length + r.proches.length > 0;
+      // Une petite phrase seule (« merci ») laisse la recherche en cours telle quelle.
+      if (d.tout) { demandeRef.current = null; setRecherche(null); setRaisons(null); }
+      else if (d.criteres.length) { demandeRef.current = d; setRecherche(trouve ? r : null); setRaisons(null); }
+      setParAvance(false);
+      finir(reponse(r), reponse(r, true), d.tout || trouve || Boolean(d.intention) ? 'contente' : 'desolee', [...r.complets, ...r.proches].map(x => x.offre.id));
+    };
+    // Sans mode avancé, ou pour « montre-moi tout », le moteur local suffit.
+    if (!avance || d.tout) { minuteur.current = window.setTimeout(local, reduit ? 120 : 700); return; }
+    const ctrl = new AbortController();
+    enCours.current = ctrl;
+    const garde = window.setTimeout(() => ctrl.abort(), 30000);
+    const debut = Date.now();
+    void demanderAvance({ question: t, historique: histoire.current, offres: compacter(offresDispo), profil: resumeProfil(profil) }, ctrl.signal).then(rep => {
+      window.clearTimeout(garde);
+      if (enCours.current !== ctrl) return; // une autre question est partie entre-temps
+      enCours.current = null;
+      minuteur.current = window.setTimeout(() => {
+        if (!rep) { local(); return; }
+        const parId = new Map(offresDispo.map(o => [o.id, o]));
+        const choisies = rep.annonces.filter(a => parId.has(a.id));
+        const phrase = typo(rep.reponse);
+        if (choisies.length) {
+          const resultats = choisies.map(a => ({ offre: parId.get(a.id)!, part: 1, trouves: [], manques: [] }));
+          if (d.criteres.length) demandeRef.current = d;
+          setRecherche({ demande: { texte: t, criteres: d.criteres, tout: false }, complets: rep.exact ? resultats : [], proches: rep.exact ? [] : resultats, inconnus: [], pistes: [], total: offresDispo.length });
+          setRaisons(new Map(choisies.map(a => [a.id, a.raison])));
+        } else if (rep.sujet === 'annonces') {
+          // Une vraie recherche sans résultat : on revient à toutes les offres, comme le moteur local.
+          setRecherche(null); setRaisons(null);
+        }
+        setParAvance(true);
+        const premier = choisies[0] ? parId.get(choisies[0].id) : undefined;
+        const ou = premier ? [premier.lieu.ville, premier.lieu.pays].filter(Boolean)[0] : null;
+        finir(phrase, premier ? `${phrase} En tête : ${premier.entreprise}${ou ? `, ${ou}` : ''}.` : phrase,
+          choisies.length || rep.sujet === 'autre' ? 'contente' : 'desolee', choisies.map(a => a.id));
+      }, Math.max(0, (reduit ? 120 : 700) - (Date.now() - debut)));
+    });
   };
   const toutVoir = () => {
+    window.clearTimeout(minuteur.current);
+    enCours.current?.abort();
+    enCours.current = null;
+    setPense(false);
     demandeRef.current = null;
     setRecherche(null);
+    setRaisons(null);
+    setParAvance(false);
     setParole(`Voici toutes les offres (${iles.length}).`);
     api.current?.humeur('contente');
   };
@@ -872,6 +939,7 @@ function Planete({ offres, depuisVisite }: Props) {
 
   const I = affichees[courant] ?? affichees[0];
   const res = I && resultats ? resultats.find(r => r.offre.id === I.o.id) : undefined;
+  const raison = I ? raisons?.get(I.o.id) : undefined;
   const nbNeuves = iles.filter(i => i.neuve).length;
   const lieu = I ? [I.o.lieu.ville, I.o.lieu.pays].filter(Boolean).join(', ') : '';
   const contrat = I && I.o.contrat !== 'Inconnu' ? LIBELLE_CONTRAT[I.o.contrat] : '';
@@ -904,7 +972,10 @@ function Planete({ offres, depuisVisite }: Props) {
       <div className="kami-bas" ref={bas}>
         <div className={`kami-dit${pense ? ' est-pensif' : ''}`}>
           <span className="kami-portrait"><Portrait /></span>
-          <p aria-live="polite">{pense ? <span className="kami-points" role="img" aria-label="La planète réfléchit"><i /><i /><i /></span> : parole}</p>
+          <p aria-live="polite">
+            {pense ? <span className="kami-points" role="img" aria-label="La planète réfléchit"><i /><i /><i /></span> : parole}
+            {parAvance && !pense ? <span className="kami-source" title="Réponse de Claude (Anthropic), à partir des annonces affichées">Raisonnement avancé</span> : null}
+          </p>
           {recherche && !pense ? <button type="button" className="kami-dit-tout" onClick={toutVoir}>Tout voir</button> : null}
         </div>
         {I ? (
@@ -917,7 +988,7 @@ function Planete({ offres, depuisVisite }: Props) {
             <a className="kami-carte-corps" href={`#offre/${I.o.id}`} onClick={e => { if (api.current) { e.preventDefault(); api.current.ouvrir(); } }}>
               <b>{I.nom}</b>
               <span className="kami-poste">{propre(I.o.titre)}</span>
-              {res && (res.trouves.length || res.manques.length) ? (
+              {raison ? <span className="kami-raison">{raison}</span> : res && (res.trouves.length || res.manques.length) ? (
                 <span className="kami-criteres">
                   {res.trouves.map(c => <span key={c.cle} className="oui">✓ {c.libelle}</span>)}
                   {res.manques.map(c => <span key={c.cle} className="non">✗ {c.libelle}</span>)}

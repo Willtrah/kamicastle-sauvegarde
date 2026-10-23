@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type DragEvent, type FormEvent, type RefObject } from 'react';
-import { CATEGORIES, PALETTES, apercuVideo, nomCategorie, preparerImage, urlMedia, type CatId, type MurItem, type Note } from './api';
+import { CATEGORIES, PALETTES, apercuVideo, nomCategorie, preparerImage, urlMedia, type CatId, type EtatPlanete, type MurItem, type Note } from './api';
 import { useStudio } from './Studio';
 import { FeuxDeFee, Sceau } from './Decors';
 import { TiroirIdees } from './BoiteIdees';
@@ -351,10 +351,78 @@ function TiroirCle() {
         <div><button type="submit" className="btn primary" disabled={!a || !b}>Changer la clé</button></div>
         {msg && <p className={`message ${msg.ok ? 'bon' : 'mauvais'}`} role="status">{msg.texte}</p>}
       </form>
+      <ReglagePlanete />
       <h3 className="tiroir-sous">Quitter la chambre</h3>
       <p className="tiroir-intro">Referme la porte sur cet appareil. Il faudra la clé pour rentrer à nouveau.</p>
       <button type="button" className="btn" onClick={fermer}>Verrouiller la porte</button>
     </div>
+  );
+}
+
+// ─── Raisonnement avancé de la Planète Kami ─────────────────────────────────
+const EFFORTS: Array<[EtatPlanete['effort'], string]> = [['low', 'Rapide'], ['medium', 'Équilibré'], ['high', 'Approfondi']];
+const ERREURS_PLANETE: Record<string, string> = {
+  cle_format: 'Ce n’est pas une clé Anthropic : elle commence par « sk-ant- ».',
+  cle_refusee: 'Anthropic refuse cette clé. Vérifie-la, ou crée-en une nouvelle dans la console.',
+  cle: 'La porte a été refermée : rouvre la chambre avec ta clé.',
+  patience: 'Trop d’essais d’affilée : réessaie dans quelques minutes.',
+  ecriture: 'Le serveur n’a pas pu enregistrer. Réessaie.',
+  non_configure: 'La clé de la chambre n’est pas réglée sur le serveur.',
+};
+function ReglagePlanete() {
+  const { planete } = useStudio();
+  const [etat, setEtat] = useState<EtatPlanete | null>(null);
+  const [cleApi, setCleApi] = useState('');
+  const [occupe, setOccupe] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; texte: string } | null>(null);
+  useEffect(() => {
+    let actif = true;
+    void planete().then(r => { if (actif && r.ok) setEtat(r.planete); });
+    return () => { actif = false; };
+  }, [planete]);
+  const regler = async (corps: Parameters<typeof planete>[0], reussite: string) => {
+    setOccupe(true); setMsg(null);
+    const r = await planete(corps);
+    setOccupe(false);
+    if (r.ok) { setEtat(r.planete); setMsg({ ok: true, texte: reussite }); setCleApi(''); }
+    else setMsg({ ok: false, texte: ERREURS_PLANETE[r.err] ?? 'Le serveur ne répond pas. Réessaie dans un moment.' });
+  };
+  const poser = (e: FormEvent) => { e.preventDefault(); void regler({ cle_api: cleApi.trim() }, 'Clé enregistrée sur le serveur. La planète raisonne maintenant avec Claude.'); };
+  const cout = etat ? etat.jour.cout.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 3 }) : '';
+  return (
+    <>
+      <h3 className="tiroir-sous">Planète Kami : raisonnement avancé</h3>
+      <p className="tiroir-intro">
+        Avec une clé API Anthropic, la planète demande à Claude de lire les annonces et de raisonner sur ta demande (« chevalier », « quelque chose pour enfants près de Lille »).
+        La clé reste sur le serveur, hors du site, et n’est jamais renvoyée ici. Chaque question envoie à Anthropic la demande, un résumé des annonces affichées et le profil du CV, sans coordonnées.
+        Compte environ 0,2 centime par question, avec 150 questions par jour au plus. Sans clé, la planète garde son moteur local.
+      </p>
+      {etat && (
+        <p className="message" role="status">
+          {etat.actif
+            ? `Actif : clé terminant par ${etat.fin}${etat.verifiee === false ? ' (refusée par Anthropic)' : etat.verifiee === null ? ' (non vérifiée)' : ''}, modèle ${etat.modele}. Aujourd’hui : ${etat.jour.questions} question${etat.jour.questions > 1 ? 's' : ''}, environ ${cout} $.`
+            : 'Inactif : la planète répond avec son moteur local.'}
+          {etat.erreur ? ` Dernier souci : ${etat.erreur}` : ''}
+        </p>
+      )}
+      <form className="champs" onSubmit={poser}>
+        <Champ nom={etat?.actif ? 'Remplacer la clé API' : 'Clé API Anthropic'} aide="Elle commence par sk-ant-. Elle se crée sur console.anthropic.com, rubrique API keys.">
+          <input type="password" value={cleApi} onChange={e => setCleApi(e.target.value)} autoComplete="off" spellCheck={false} placeholder="sk-ant-…" />
+        </Champ>
+        <div><button type="submit" className="btn primary" disabled={!cleApi.trim() || occupe}>{occupe ? 'Vérification…' : etat?.actif ? 'Remplacer la clé' : 'Activer le raisonnement avancé'}</button></div>
+      </form>
+      {etat?.actif && (
+        <div className="champs">
+          <Champ nom="Réflexion" aide="Approfondi réfléchit plus longtemps : réponses plus fines, un peu plus lentes.">
+            <select value={etat.effort} disabled={occupe} onChange={e => void regler({ effort: e.target.value as EtatPlanete['effort'] }, 'Réglage enregistré.')}>
+              {EFFORTS.map(([v, nom]) => <option key={v} value={v}>{nom}</option>)}
+            </select>
+          </Champ>
+          <div><button type="button" className="btn" disabled={occupe} onClick={() => void regler({ retirer: true }, 'Clé retirée du serveur. La planète repasse sur son moteur local.')}>Retirer la clé</button></div>
+        </div>
+      )}
+      {msg && <p className={`message ${msg.ok ? 'bon' : 'mauvais'}`} role="status">{msg.texte}</p>}
+    </>
   );
 }
 
