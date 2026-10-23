@@ -1,0 +1,17 @@
+Archive:  /tmp/KAMICASTLE_SITE_A_PUBLIER.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+    33996  2026-10-18 14:55   assets/atkinson-hyperlegible-next-latin-wght-normal-BcXVPD7q.woff2
+    26944  2026-10-18 14:55   assets/constellation-DeciKVRo.js
+    24060  2026-10-18 14:55   assets/constellation-DzPRO1-A.css
+   391682  2026-10-18 14:55   assets/ErrorBoundary-Cvk46e6G.js
+    68142  2026-10-18 14:55   assets/index-5WnDSjS1.css
+    94333  2026-10-18 14:55   assets/index-DgDsdEvb.js
+    22128  2026-10-18 14:55   assets/instrument-serif-latin-400-italic-DKMiL14s.woff2
+    22288  2026-10-18 14:55   assets/space-grotesk-latin-normal-BhU9QXUp.woff2
+      834  2026-10-18 14:55   constellation.html
+    18635  2026-10-18 14:20   data/offres.json
+     3471  2026-10-07 11:16   data/sources_status.json
+      785  2026-10-18 14:55   index.html
+---------                     -------
+   707298                     12 files

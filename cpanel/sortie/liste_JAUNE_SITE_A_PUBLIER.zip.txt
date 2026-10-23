@@ -1,0 +1,36 @@
+Archive:  /tmp/JAUNE_SITE_A_PUBLIER.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+    97854  2026-10-12 13:48   assets/balaclava.webp
+    24836  2026-10-12 15:35   assets/body.woff2
+   323660  2026-10-12 22:57   assets/campaign.webp
+    98950  2026-10-12 13:48   assets/cap.webp
+    22444  2026-10-12 15:35   assets/display.woff2
+      273  2026-10-12 13:40   assets/favicon.svg
+   115600  2026-10-12 15:36   assets/jersey.webp
+   575234  2026-10-12 22:57   assets/ninja-artwork.webp
+   289416  2026-10-12 22:57   assets/tee-ninja.webp
+    52332  2026-10-12 15:36   assets/tee-proxy.webp
+    51954  2026-10-12 16:38   assets/tee-tenebres-back.webp
+   260208  2026-10-12 16:38   assets/tee-tenebres-detail.webp
+    78836  2026-10-12 15:36   assets/tee-tenebres.webp
+   130656  2026-10-12 13:48   assets/tote.webp
+   226700  2026-10-12 13:38   assets/vest.webp
+     1081  2026-10-13 07:50   vendor/three/LICENSE
+   381124  2026-10-13 07:50   vendor/three/three.core.min.js
+   338908  2026-10-13 07:50   vendor/three/three.module.min.js
+    24184  2026-10-13 10:57   app.js
+     3884  2026-10-13 09:45   cinema-renderer.js
+     1264  2026-10-13 07:53   cinema-state.mjs
+    10339  2026-10-13 09:45   cinema.css
+     7666  2026-10-13 08:07   cinema.js
+     7161  2026-10-13 08:03   garment.js
+    17682  2026-10-13 08:05   index.html
+     2442  2026-10-13 07:56   motion.js
+      303  2026-10-13 10:56   payment-config.mjs
+     2413  2026-10-13 10:56   payment.mjs
+    11834  2026-10-13 06:51   premium.css
+     8345  2026-10-12 22:58   store.mjs
+    36687  2026-10-12 17:13   styles.css
+---------                     -------
+  3204270                     31 files
