@@ -1,0 +1,26 @@
+name: Captures du site en ligne
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.declencheur-captures', 'captures_tools/**']
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Playwright
+        working-directory: captures_tools
+        run: |
+          npm init -y >/dev/null && npm i playwright --no-audit --no-fund >/dev/null 2>&1
+          npx playwright install --with-deps chromium >/dev/null 2>&1
+          cd .. && NODE_PATH=captures_tools/node_modules node --input-type=module -e "import('./captures_tools/prendre.mjs')" || cp captures_tools/prendre.mjs /tmp/ && true
+      - name: Lancer
+        run: cd captures_tools && node prendre.mjs && mv captures ../captures || echo ECHEC > ../captures_echec.txt
+      - run: |
+          git config user.name claude-bot; git config user.email noreply@anthropic.com
+          git add captures captures_echec.txt 2>/dev/null; git commit -m "captures du site" || true
+          git pull --rebase && git push
