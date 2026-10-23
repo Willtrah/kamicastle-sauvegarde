@@ -193,3 +193,5 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/utils/sound.ts | Son « bulle » de la Planète Kami | en ligne |
 | client/src/App.tsx | Le mode Nexus ouvre la Planète Kami ; en sortir ramène la planète orbitale | en ligne |
 | (dépôt) .github/workflows/essai.yml | Essai aussi sur les branches `essai-*` | actif |
+| shared/dialogue-planete.ts, shared/dialogue-planete.test.ts | Parler à la planète : compréhension d'une demande et classement des vraies offres, 17 tests | testé |
+| client/src/components/PlaneteKami.tsx, planete-kami.css | Conversation avec la planète : champ, idées, bulle, micro, voix, résultats sur le manège, critères ✓/✗ | en ligne |

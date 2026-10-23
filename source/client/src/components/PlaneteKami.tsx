@@ -1,6 +1,7 @@
 import { Component, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { LIBELLE_CONTRAT, type OffreAnalysee, type Specialite } from '../../../shared/types';
-import { playPlaneteBulleSound } from '../utils/sound';
+import { chercher, comprendre, reponse, type Demande, type Recherche } from '../../../shared/dialogue-planete';
+import { isStudioSoundEnabled, playPlaneteBulleSound } from '../utils/sound';
 import './planete-kami.css';
 
 /**
@@ -25,7 +26,8 @@ type Batisse = 'maisonnette' | 'tour' | 'dome' | 'champignon';
 
 interface Ile { o: OffreAnalysee; neuve: boolean; type: Batisse; toit: string; graine: number; nom: string }
 interface Props { offres: OffreAnalysee[]; depuisVisite: string | null }
-interface Api { aller: (delta: number) => void; ouvrir: () => void }
+type Humeur = 'pense' | 'contente' | 'desolee' | 'neutre';
+interface Api { aller: (delta: number) => void; ouvrir: () => void; recentrer: () => void; humeur: (h: Humeur) => void; tournee: (active: boolean) => void }
 
 function hachage(s: string): number {
   let h = 2166136261;
@@ -175,10 +177,8 @@ function dessinerIle(g: CanvasRenderingContext2D, x: number, y: number, s: numbe
 }
 
 /** L'étiquette du studio, sous le nuage (taille de texte en pixels, jamais sous 9 px). */
-function dessinerNom(g: CanvasRenderingContext2D, x: number, y: number, s: number, I: Ile, alpha: number, largeurMax: number, cache: Map<string, string>) {
+function mesurerNom(g: CanvasRenderingContext2D, s: number, I: Ile, largeurMax: number, cache: Map<string, string>) {
   const taille = Math.max(9, Math.min(13, s * 0.15));
-  g.save();
-  g.globalAlpha = alpha;
   g.font = `700 ${taille}px "Space Grotesk", system-ui, sans-serif`;
   const cle = `${I.nom}|${taille}|${Math.round(largeurMax)}`;
   let texte = cache.get(cle);
@@ -191,7 +191,13 @@ function dessinerNom(g: CanvasRenderingContext2D, x: number, y: number, s: numbe
     }
     cache.set(cle, texte);
   }
-  const w = g.measureText(texte).width + taille, h = taille * 1.55, yy = y + s * 0.27;
+  return { texte, taille, w: g.measureText(texte).width + taille, h: taille * 1.55 };
+}
+function dessinerNom(g: CanvasRenderingContext2D, x: number, y: number, s: number, I: Ile, alpha: number, largeurMax: number, cache: Map<string, string>) {
+  g.save();
+  g.globalAlpha = alpha;
+  const { texte, w, h } = mesurerNom(g, s, I, largeurMax, cache);
+  const yy = y + s * 0.27;
   rect(g, x - w / 2, yy, w, h, h / 2);
   g.fillStyle = 'rgba(255,255,255,0.93)'; g.fill();
   g.lineWidth = 1.5; g.strokeStyle = I.neuve ? 'rgba(255,95,162,0.9)' : 'rgba(185,164,255,0.8)'; g.stroke();
@@ -275,13 +281,18 @@ function dessinerCorps(R: number, dpr: number): HTMLCanvasElement {
   return c;
 }
 
-/** Le visage : yeux brillants qui suivent, clignements, joie (yeux ^ ^), sommeil s'il n'y a aucune offre. */
-function dessinerVisage(g: CanvasRenderingContext2D, cx: number, cy: number, R: number, rx: number, ry: number, cligne: number, joie: number, dort: boolean) {
+/** Le visage : yeux brillants qui suivent, clignements, joie (yeux ^ ^), réflexion, inquiétude, sommeil s'il n'y a aucune offre. */
+function dessinerVisage(g: CanvasRenderingContext2D, cx: number, cy: number, R: number, rx: number, ry: number, cligne: number, joie: number, dort: boolean, pense = false, souci = 0) {
   g.save();
   g.lineCap = 'round'; g.lineJoin = 'round';
   for (const sx of [-1, 1]) {
     const ex = cx + sx * 0.31 * R + rx * 0.035 * R, ey = cy - 0.13 * R + ry * 0.03 * R;
-    if (dort || joie > 0.5) {
+    if (souci > 0.3 && !dort) {
+      // Sourcils inquiets : le bout intérieur remonte.
+      g.strokeStyle = ENCRE; g.lineWidth = 0.022 * R;
+      g.beginPath(); g.moveTo(ex - sx * 0.05 * R, ey - 0.225 * R); g.lineTo(ex + sx * 0.075 * R, ey - 0.18 * R); g.stroke();
+    }
+    if (dort || (joie > 0.5 && souci <= 0.3 && !pense)) {
       g.strokeStyle = ENCRE; g.lineWidth = 0.034 * R;
       g.beginPath();
       if (dort) g.arc(ex, ey - 0.03 * R, 0.075 * R, 0.15 * Math.PI, 0.85 * Math.PI);
@@ -313,7 +324,11 @@ function dessinerVisage(g: CanvasRenderingContext2D, cx: number, cy: number, R: 
   }
   const mx = cx + rx * 0.015 * R, my = cy + 0.03 * R;
   g.strokeStyle = ENCRE; g.lineWidth = 0.022 * R;
-  if (joie > 0.3 && !dort) {
+  if (pense && !dort) {
+    g.beginPath(); g.arc(mx + 0.01 * R, my + 0.02 * R, 0.026 * R, 0, TAU); g.stroke();
+  } else if (souci > 0.3 && !dort) {
+    g.beginPath(); g.arc(mx, my + 0.07 * R, 0.05 * R, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke();
+  } else if (joie > 0.3 && !dort) {
     g.beginPath(); g.moveTo(mx - 0.07 * R, my - 0.005 * R); g.quadraticCurveTo(mx, my + 0.12 * R, mx + 0.07 * R, my - 0.005 * R); g.closePath();
     g.fillStyle = '#7a2752'; g.fill(); g.stroke();
     g.fillStyle = '#ff8fb8'; g.beginPath(); g.ellipse(mx, my + 0.055 * R, 0.032 * R, 0.02 * R, 0, 0, TAU); g.fill();
@@ -322,6 +337,54 @@ function dessinerVisage(g: CanvasRenderingContext2D, cx: number, cy: number, R: 
     g.beginPath(); g.arc(mx + 0.031 * R, my, 0.031 * R, 0, Math.PI); g.stroke();
   }
   g.restore();
+}
+
+// ─── Parler à la planète ──────────────────────────────────────────────────────────────────────
+
+/** Dictée du navigateur (Chrome, Safari) : seulement quand on touche le micro. */
+interface ResultatDictee { isFinal: boolean; readonly length: number; [i: number]: { transcript: string } | undefined }
+interface EvenementDictee { results: { readonly length: number; [i: number]: ResultatDictee | undefined } }
+interface Dictee {
+  lang: string; interimResults: boolean; continuous: boolean; maxAlternatives: number;
+  start(): void; stop(): void; abort(): void;
+  onresult: ((e: EvenementDictee) => void) | null;
+  onerror: ((e: { error?: string }) => void) | null;
+  onend: (() => void) | null;
+}
+type ConstructeurDictee = new () => Dictee;
+function dicteeDisponible(): ConstructeurDictee | null {
+  if (typeof window === 'undefined') return null;
+  const w = window as unknown as { SpeechRecognition?: ConstructeurDictee; webkitSpeechRecognition?: ConstructeurDictee };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+/** La planète lit sa réponse à voix haute : seulement si on lui a parlé, et si le son du site est activé. */
+function dire(texte: string) {
+  try {
+    if (!isStudioSoundEnabled() || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(texte.replace(/[«»]/g, ''));
+    u.lang = 'fr-FR'; u.pitch = 1.5; u.rate = 1.03;
+    const voix = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('fr'));
+    if (voix) u.voice = voix;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  } catch { /* silencieux */ }
+}
+const IDEES_DEPART = ['Cut-out', 'Layout', 'Vidéo mapping', 'Storyboard', 'En France', 'Télétravail', 'Les plus récentes', 'Pour mon profil'];
+const IDEES_SUITE = ['En France', 'En CDI', 'En télétravail', 'Avec Harmony', 'Sans 3D', 'Pour mon profil', 'Tout voir'];
+const ACCUEIL = 'Dis-moi ce que tu cherches : un métier, une ville, un logiciel ou un contrat.';
+
+/** Le petit portrait de la planète, à côté de ce qu'elle dit. */
+function Portrait() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <defs><radialGradient id="kami-portrait" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff2f9" /><stop offset="0.5" stopColor="#f9b4da" /><stop offset="1" stopColor="#ad90f2" /></radialGradient></defs>
+      <circle cx="16" cy="16" r="14" fill="url(#kami-portrait)" />
+      <ellipse cx="11.6" cy="14.5" rx="1.9" ry="2.5" fill="#2b1d52" /><ellipse cx="20.4" cy="14.5" rx="1.9" ry="2.5" fill="#2b1d52" />
+      <circle cx="11" cy="13.6" r="0.75" fill="#fff" /><circle cx="19.8" cy="13.6" r="0.75" fill="#fff" />
+      <ellipse cx="8.6" cy="18" rx="2.2" ry="1.3" fill="#ff7ab4" opacity="0.55" /><ellipse cx="23.4" cy="18" rx="2.2" ry="1.3" fill="#ff7ab4" opacity="0.55" />
+      <path d="M14.6 18.1q0.7 0.9 1.4 0q0.7 0.9 1.4 0" fill="none" stroke="#2b1d52" strokeWidth="0.9" strokeLinecap="round" />
+    </svg>
+  );
 }
 
 // ─── La scène ─────────────────────────────────────────────────────────────────────────────────
@@ -340,6 +403,17 @@ function Planete({ offres, depuisVisite }: Props) {
   const [repli, setRepli] = useState(false);
   const [courant, setCourant] = useState(0);
   const [astuce, setAstuce] = useState(true);
+  const [recherche, setRecherche] = useState<Recherche<OffreAnalysee> | null>(null);
+  const [parole, setParole] = useState(ACCUEIL);
+  const [saisie, setSaisie] = useState('');
+  const [pense, setPense] = useState(false);
+  const [ecoute, setEcoute] = useState(false);
+  const [idees, setIdees] = useState(false);
+  const demandeRef = useRef<Demande | null>(null);
+  const dicteeRef = useRef<Dictee | null>(null);
+  const champ = useRef<HTMLInputElement | null>(null);
+  const minuteur = useRef<number | undefined>(undefined);
+  const Micro = useMemo(dicteeDisponible, []);
   useEffect(() => { const id = window.setTimeout(() => setAstuce(false), 6500); return () => window.clearTimeout(id); }, []);
 
   const iles = useMemo<Ile[]>(() => offres
@@ -350,8 +424,16 @@ function Planete({ offres, depuisVisite }: Props) {
       const gr = hachage(o.id);
       return { o, neuve: estNeuve(o, depuisVisite), type: batisse(o.analyse?.specialitePrincipale), toit: TOITS[Math.floor(gr * TOITS.length) % TOITS.length]!, graine: gr, nom: propre(o.entreprise) };
     }), [offres, depuisVisite]);
-  const ilesRef = useRef(iles);
-  ilesRef.current = iles;
+  const resultats = recherche ? (recherche.complets.length ? recherche.complets : recherche.proches) : null;
+  const affichees = useMemo<Ile[]>(() => {
+    if (!resultats) return iles;
+    const parId = new Map(iles.map(i => [i.o.id, i]));
+    return resultats.map(r => parId.get(r.offre.id)).filter((x): x is Ile => Boolean(x));
+  }, [resultats, iles]);
+  const ilesRef = useRef(affichees);
+  ilesRef.current = affichees;
+  const tousRef = useRef(iles);
+  tousRef.current = iles;
 
   useEffect(() => {
     const el = boite.current, cv = toile.current;
@@ -434,7 +516,7 @@ function Planete({ offres, depuisVisite }: Props) {
     let glisse = false, x0 = 0, pos0 = 0, bouge = false, vx = 0, xPrec = 0, tPrec = 0;
     let dernierGeste = -10, prochainTour = 5;
     let survol = -1, pointeur: { x: number; y: number } | null = null;
-    let cligne = 0, prochainCligne = 2.5, joie = 0, rebond = 0;
+    let cligne = 0, prochainCligne = 2.5, joie = 0, rebond = 0, pense = false, souci = 0, tourneeActive = true;
     let filante: Filante | null = null, prochaineFilante = 3 + Math.random() * 4;
     let iCourant = -1;
     let cibles: Cible[] = [];
@@ -442,7 +524,9 @@ function Planete({ offres, depuisVisite }: Props) {
     const n = () => ilesRef.current.length;
     const nbPlaces = () => Math.max(1, Math.min(MAX_ILES_ANNEAU, n()));
     /** Distance du doigt pour avancer d'une place. */
-    const pxSlot = () => Math.max(30, ax * Math.sin(TAU / Math.max(3, nbPlaces())));
+    /** Écart entre deux îles : un tour complet, ou un arc devant la planète quand il y en a peu (toutes visibles). */
+    const pasAngle = () => { const S = nbPlaces(); return S <= 3 ? Math.min(TAU / S, 1.15) : TAU / S; };
+    const pxSlot = () => Math.max(30, ax * Math.sin(Math.min(pasAngle(), 1.4)));
     const viser = (k: number) => { cible = k; dernierGeste = horloge(); };
     const aller = (delta: number) => { if (n() < 2) return; viser(Math.round(cible ?? pos) + delta); playPlaneteBulleSound(); joie = Math.max(joie, 0.6); };
     // Ouvrir : on plonge vers l'île de devant (on « entre » dans le studio), puis la fiche s'ouvre.
@@ -457,7 +541,17 @@ function Planete({ offres, depuisVisite }: Props) {
       cv.style.transformOrigin = `${cx}px ${cyA + ay - tIle * 0.25}px`;
       el.classList.add('est-plongee');
     };
-    api.current = { aller, ouvrir };
+    api.current = {
+      aller, ouvrir,
+      // Nouvelle liste (réponse de la planète) : la meilleure offre devant, avec un petit rebond.
+      recentrer: () => { pos = 0; vel = 0; cible = 0; iCourant = -1; rebond = 0.6; dernierGeste = horloge(); },
+      humeur: h => {
+        pense = h === 'pense';
+        if (h === 'contente') { joie = 1.6; souci = 0; rebond = Math.max(rebond, 0.5); }
+        if (h === 'desolee') { souci = 2.2; joie = 0; }
+      },
+      tournee: active => { tourneeActive = active; },
+    };
 
     const debut = performance.now();
     const horloge = () => (performance.now() - debut) / 1000;
@@ -474,7 +568,7 @@ function Planete({ offres, depuisVisite }: Props) {
       if (Math.hypot(x - cx, y - cy) < R) { joie = 1.4; rebond = 1; playPlaneteBulleSound(true); dernierGeste = horloge(); }
     };
     const local = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-    const dansScene = (e: Event) => e.target instanceof Node && el.contains(e.target) && !(e.target instanceof Element && e.target.closest('a, button'));
+    const dansScene = (e: Event) => e.target instanceof Node && el.contains(e.target) && !(e.target instanceof Element && e.target.closest('a, button, input, form, .kami-bas'));
     const surDown = (e: PointerEvent) => {
       if (!dansScene(e) || (e.pointerType === 'mouse' && e.button !== 0)) return;
       glisse = true; bouge = false; x0 = e.clientX; xPrec = e.clientX; tPrec = performance.now(); pos0 = pos; vx = 0;
@@ -549,7 +643,7 @@ function Planete({ offres, depuisVisite }: Props) {
           vel += a * dt; pos += vel * dt;
           if (Math.abs(cible - pos) < 0.0015 && Math.abs(vel) < 0.01) { pos = cible; vel = 0; }
         }
-        if (!reduit && N > 1 && cible !== null && t - dernierGeste > 7 && t > prochainTour) { cible = Math.round(cible) + 1; prochainTour = t + 4.2; }
+        if (!reduit && tourneeActive && N > 1 && cible !== null && t - dernierGeste > 7 && t > prochainTour) { cible = Math.round(cible) + 1; prochainTour = t + 4.2; }
       }
       const front = Math.round(pos);
       const iF = N > 0 ? mod(front, N) : -1;
@@ -563,6 +657,7 @@ function Planete({ offres, depuisVisite }: Props) {
       if (!reduit && t > prochainCligne) { cligne = 1; prochainCligne = t + 2.2 + Math.random() * 3.8; }
       cligne = Math.max(0, cligne - dt * 7);
       joie = Math.max(0, joie - dt * 0.9);
+      souci = Math.max(0, souci - dt * 0.45);
       rebond = Math.max(0, rebond - dt * 2.2);
 
       // Parallaxe : le pointeur (ordinateur) ou une lente dérive.
@@ -608,20 +703,24 @@ function Planete({ offres, depuisVisite }: Props) {
       }
 
       // Les îles du manège : places k autour de pos ; profondeur par l'angle.
-      const visibles: Array<{ k: number; phi: number; x: number; y: number; s: number; prof: number }> = [];
+      const visibles: Array<{ k: number; phi: number; x: number; y: number; s: number; prof: number; bord: number }> = [];
       if (N > 0) {
-        const kMin = Math.ceil(pos - S / 2);
-        for (let k = kMin; k < kMin + S; k++) {
-          const phi = ((k - pos) / S) * TAU;
+        // Beaucoup d'îles : un tour complet (elles changent derrière la planète).
+        // Trois au plus : un arc devant la planète, toutes visibles ; aux deux bouts elles apparaissent et s'effacent en douceur.
+        const pas = pasAngle(), arc = S <= 3;
+        const debutFenetre = arc ? pos - S / 2 + (S % 2 === 0 ? 0.5 : 0) : pos - S / 2;
+        for (let k = Math.ceil(debutFenetre); k < debutFenetre + S; k++) {
+          const phi = (k - pos) * pas;
+          const bord = arc ? Math.max(0, Math.min(1, Math.min(k - debutFenetre, debutFenetre + S - k) / 0.5)) : 1;
           const prof = (1 + Math.cos(phi)) / 2;
           const I = ilesRef.current[mod(k, N)];
           if (!I) continue;
           const flotte = Math.sin(td * 1.1 + I.graine * TAU) * 0.025 * tIle;
-          visibles.push({ k, phi, x: cx + ax * Math.sin(phi), y: cyA + ay * Math.cos(phi) + flotte, s: tIle * (0.55 + 0.45 * prof), prof });
+          if (bord > 0.01) visibles.push({ k, phi, x: cx + ax * Math.sin(phi), y: cyA + ay * Math.cos(phi) + flotte, s: tIle * (0.55 + 0.45 * prof), prof, bord });
         }
       }
       visibles.sort((a, b) => a.prof - b.prof);
-      cibles = visibles.filter(v => v.prof > 0.25).map(v => ({ k: v.k, x: v.x, y: v.y, prof: v.prof, x0: v.x - v.s * 0.48, x1: v.x + v.s * 0.48, y0: v.y - v.s * 0.85, y1: v.y + v.s * 0.32 }));
+      cibles = visibles.filter(v => v.prof > 0.25 && v.bord > 0.4).map(v => ({ k: v.k, x: v.x, y: v.y, prof: v.prof, x0: v.x - v.s * 0.48, x1: v.x + v.s * 0.48, y0: v.y - v.s * 0.85, y1: v.y + v.s * 0.32 }));
 
       const anneau = (devant: boolean) => {
         for (let i = 0; i < 72; i++) {
@@ -633,12 +732,21 @@ function Planete({ offres, depuisVisite }: Props) {
           g.beginPath(); g.arc(cx + ax * Math.sin(a), cyA + ay * c, devant ? 1.5 : 1.1, 0, TAU); g.fill();
         }
       };
+      const premiere = visibles[visibles.length - 1];
+      const iPremiere = premiere ? ilesRef.current[mod(premiere.k, N)] : undefined;
+      const demiPremiere = premiere && iPremiere ? mesurerNom(g, premiere.s, iPremiere, Math.min(premiere.s * 1.5, 2 * Math.min(premiere.x, W - premiere.x)), noms).w / 2 : 0;
       const ile = (v: (typeof visibles)[number]) => {
         const I = ilesRef.current[mod(v.k, N)];
         if (!I) return;
         const avant = Math.pow(Math.max(0, Math.cos(v.phi)), 10);
-        dessinerIle(g, v.x, v.y, v.s, I, td, avant, v.k === survol ? 1 : 0, 0.55 + 0.45 * v.prof);
-        if (v.prof > 0.7) dessinerNom(g, v.x, v.y, v.s, I, Math.min(1, (v.prof - 0.7) / 0.2), Math.min(v.s * 1.5, 2 * Math.min(v.x, W - v.x)), noms);
+        dessinerIle(g, v.x, v.y, v.s, I, td, avant, v.k === survol ? 1 : 0, (0.55 + 0.45 * v.prof) * v.bord);
+        if (v.prof <= 0.7) return;
+        let largeur = Math.min(v.s * 1.5, 2 * Math.min(v.x, W - v.x));
+        if (v !== premiere && premiere) {
+          largeur = Math.min(largeur, 2 * (Math.abs(v.x - premiere.x) - demiPremiere - 6));
+          if (largeur < 44) return;
+        }
+        dessinerNom(g, v.x, v.y, v.s, I, Math.min(1, (v.prof - 0.7) / 0.2) * v.bord, largeur, noms);
       };
 
       anneau(false);
@@ -660,11 +768,12 @@ function Planete({ offres, depuisVisite }: Props) {
       g.globalAlpha = 1; g.restore();
       // Regard : l'étoile filante, sinon le pointeur, sinon l'île de devant.
       let lx = 0, ly = 0.8;
-      if (filante) { const k = (t - filante.t0) / filante.d; lx = (filante.x + filante.dx * k - cx) / W * 2; ly = (filante.y + filante.dy * k - cy) / H * 2; }
+      if (pense) { lx = -0.55; ly = -1; }
+      else if (filante) { const k = (t - filante.t0) / filante.d; lx = (filante.x + filante.dx * k - cx) / W * 2; ly = (filante.y + filante.dy * k - cy) / H * 2; }
       else if (pointeur) { lx = (pointeur.x - cx) / (W * 0.5); ly = (pointeur.y - cy) / (H * 0.5); }
       else if (survol >= 0) { const v = visibles.find(w => w.k === survol); if (v) { lx = (v.x - cx) / (W * 0.5); ly = (v.y - cy) / (H * 0.5); } }
       const ln = Math.hypot(lx, ly) || 1, lk = Math.min(1, ln);
-      dessinerVisage(g, 0, 0, R, (lx / ln) * lk, (ly / ln) * lk, cligne, joie, N === 0);
+      dessinerVisage(g, 0, 0, R, (lx / ln) * lk, (ly / ln) * lk, cligne, joie, N === 0 && !pense, pense, souci);
       if (N === 0) {
         g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = `700 ${Math.round(R * 0.18)}px "Space Grotesk", sans-serif`;
         for (let i = 0; i < 3; i++) { const k = (t * 0.4 + i / 3) % 1; g.globalAlpha = 1 - k; g.fillText('z', R * (0.55 + k * 0.4), -R * (0.55 + k * 0.6)); }
@@ -689,11 +798,85 @@ function Planete({ offres, depuisVisite }: Props) {
     };
   }, []);
 
-  const I = iles[courant] ?? iles[0];
+  // Nouvelle réponse : la meilleure offre vient devant ; pas de tournée automatique pendant qu'on lit les résultats.
+  useEffect(() => { api.current?.recentrer(); api.current?.tournee(!recherche); }, [affichees, recherche]);
+  useEffect(() => () => {
+    dicteeRef.current?.abort();
+    window.clearTimeout(minuteur.current);
+    try { window.speechSynthesis?.cancel(); } catch { /* rien */ }
+  }, []);
+
+  /** On parle à la planète : elle réfléchit, comprend, cherche, répond, et amène les offres devant. */
+  const envoyer = (texte: string, vocal = false) => {
+    const t = texte.trim().slice(0, 200);
+    if (!t) return;
+    setSaisie(''); setIdees(false); setAstuce(false);
+    champ.current?.blur();
+    setPense(true);
+    api.current?.humeur('pense');
+    window.clearTimeout(minuteur.current);
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    minuteur.current = window.setTimeout(() => {
+      const d = comprendre(t, demandeRef.current);
+      const r = chercher(tousRef.current.map(i => i.o), d);
+      const phrase = reponse(r);
+      const phraseDite = reponse(r, true);
+      const trouve = r.complets.length + r.proches.length > 0;
+      if (d.tout) { demandeRef.current = null; setRecherche(null); }
+      else if (d.criteres.length) { demandeRef.current = d; setRecherche(trouve ? r : null); }
+      setPense(false);
+      setParole(phrase);
+      api.current?.humeur(d.tout || trouve ? 'contente' : 'desolee');
+      playPlaneteBulleSound();
+      if (vocal) dire(phraseDite);
+    }, reduit ? 120 : 700);
+  };
+  const toutVoir = () => {
+    demandeRef.current = null;
+    setRecherche(null);
+    setParole(`Voici toutes les offres (${iles.length}).`);
+    api.current?.humeur('contente');
+  };
+  const basculerDictee = () => {
+    if (ecoute) { dicteeRef.current?.stop(); return; }
+    if (!Micro) return;
+    // iPhone : la voix de la planète ne peut parler plus tard que si on l'a « réveillée » pendant ce toucher.
+    try { if (isStudioSoundEnabled() && 'speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch { /* rien */ }
+    try {
+      const r = new Micro();
+      r.lang = 'fr-FR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+      let final = '';
+      r.onresult = e => {
+        let txt = '';
+        for (let i = 0; i < e.results.length; i++) {
+          const res = e.results[i], alt = res?.[0];
+          if (!res || !alt) continue;
+          txt += alt.transcript;
+          if (res.isFinal) final = txt;
+        }
+        setSaisie(txt);
+      };
+      r.onerror = e => {
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') setParole('Je n’ai pas accès au micro. Tu peux m’écrire.');
+        else if (e.error === 'no-speech') setParole('Je n’ai rien entendu. Réessaie, ou écris-moi.');
+      };
+      r.onend = () => { setEcoute(false); dicteeRef.current = null; if (final.trim()) envoyer(final, true); };
+      dicteeRef.current = r;
+      r.start();
+      setEcoute(true); setAstuce(false);
+    } catch {
+      setEcoute(false);
+      setParole('Le micro n’est pas disponible ici. Tu peux m’écrire.');
+    }
+  };
+
+  const I = affichees[courant] ?? affichees[0];
+  const res = I && resultats ? resultats.find(r => r.offre.id === I.o.id) : undefined;
   const nbNeuves = iles.filter(i => i.neuve).length;
   const lieu = I ? [I.o.lieu.ville, I.o.lieu.pays].filter(Boolean).join(', ') : '';
   const contrat = I && I.o.contrat !== 'Inconnu' ? LIBELLE_CONTRAT[I.o.contrat] : '';
   const tactileRendu = typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches;
+  const titreCarte = recherche ? (recherche.complets.length ? 'Résultat' : 'Plus proche') : I?.neuve ? '✦ Nouvelle offre' : 'Offre vérifiée';
   const clavier = (e: KeyboardEvent<HTMLDivElement>) => {
     setAstuce(false);
     if (e.target !== e.currentTarget) return;
@@ -701,11 +884,16 @@ function Planete({ offres, depuisVisite }: Props) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); api.current?.aller(-1); }
     if (e.key === 'Enter') { e.preventDefault(); api.current?.ouvrir(); }
   };
+  const fleche = (sens: -1 | 1) => (
+    <button type="button" className="kami-fleche" onClick={() => api.current?.aller(sens)} aria-label={sens < 0 ? 'Offre précédente' : 'Offre suivante'}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={sens < 0 ? 'M14.5 5.5 8 12l6.5 6.5' : 'M9.5 5.5 16 12l-6.5 6.5'} /></svg>
+    </button>
+  );
 
   if (repli) return <PlaneteRepli total={iles.length} />;
   return (
     <div className="kami-planete" ref={boite} tabIndex={0} onKeyDown={clavier} onPointerDown={() => setAstuce(false)}
-      aria-label={`Planète Kami : ${iles.length} offres en manège. Flèches gauche et droite pour tourner, Entrée pour ouvrir l’offre de devant.`}>
+      aria-label={`Planète Kami : ${affichees.length} offres en manège. Flèches gauche et droite pour tourner, Entrée pour ouvrir l’offre de devant.`}>
       <canvas ref={toile} aria-hidden="true" />
       <div className="kami-grain" ref={grain} aria-hidden="true" />
       <div className="kami-legende">
@@ -714,25 +902,56 @@ function Planete({ offres, depuisVisite }: Props) {
       </div>
       {iles.length > 1 && <p className={`kami-astuce${astuce ? '' : ' est-cachee'}`} aria-hidden="true">{tactileRendu ? '← Glisse pour visiter les studios →' : 'Glisse ou clique une île pour visiter les studios ✨'}</p>}
       <div className="kami-bas" ref={bas}>
+        <div className={`kami-dit${pense ? ' est-pensif' : ''}`}>
+          <span className="kami-portrait"><Portrait /></span>
+          <p aria-live="polite">{pense ? <span className="kami-points" role="img" aria-label="La planète réfléchit"><i /><i /><i /></span> : parole}</p>
+          {recherche && !pense ? <button type="button" className="kami-dit-tout" onClick={toutVoir}>Tout voir</button> : null}
+        </div>
         {I ? (
-          <a className={`kami-carte${I.neuve ? ' est-neuve' : ''}`} href={`#offre/${I.o.id}`} onClick={e => { if (api.current) { e.preventDefault(); api.current.ouvrir(); } }}>
-            <em>{I.neuve ? '✦ Nouvelle offre' : 'Offre vérifiée'} <span className="kami-rang">{courant + 1} sur {iles.length}</span></em>
-            <b>{I.nom}</b>
-            <span className="kami-poste">{propre(I.o.titre)}</span>
-            <small><span className="kami-lieu">{lieu || 'Lieu non précisé'}{contrat ? <span className="kami-contrat">{contrat}</span> : null}</span><span className="kami-voir">Voir l’annonce</span></small>
-          </a>
+          <article className={`kami-carte${I.neuve ? ' est-neuve' : ''}`}>
+            <header className="kami-carte-tete">
+              {affichees.length > 1 ? fleche(-1) : null}
+              <em>{titreCarte} <span className="kami-rang">{courant + 1} sur {affichees.length}</span></em>
+              {affichees.length > 1 ? fleche(1) : null}
+            </header>
+            <a className="kami-carte-corps" href={`#offre/${I.o.id}`} onClick={e => { if (api.current) { e.preventDefault(); api.current.ouvrir(); } }}>
+              <b>{I.nom}</b>
+              <span className="kami-poste">{propre(I.o.titre)}</span>
+              {res && (res.trouves.length || res.manques.length) ? (
+                <span className="kami-criteres">
+                  {res.trouves.map(c => <span key={c.cle} className="oui">✓ {c.libelle}</span>)}
+                  {res.manques.map(c => <span key={c.cle} className="non">✗ {c.libelle}</span>)}
+                </span>
+              ) : null}
+              <small><span className="kami-lieu">{lieu || 'Lieu non précisé'}{contrat ? <span className="kami-contrat">{contrat}</span> : null}</span><span className="kami-voir">Voir l’annonce</span></small>
+            </a>
+          </article>
         ) : (
           <p className="kami-carte kami-vide">Aucune offre vérifiée pour l’instant. Prochain passage de la veille demain à 6 h 17.</p>
         )}
-        {iles.length > 1 && (
-          <div className="kami-commandes">
-            <button type="button" onClick={() => api.current?.aller(-1)} aria-label="Offre précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg></button>
-            <button type="button" onClick={() => api.current?.aller(1)} aria-label="Offre suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></button>
+        {idees && (
+          <div className="kami-idees" aria-label="Idées de demandes">
+            {(recherche ? IDEES_SUITE : IDEES_DEPART).map(idee => (
+              <button key={idee} type="button" onPointerDown={e => e.preventDefault()} onClick={() => envoyer(idee)}>{idee}</button>
+            ))}
           </div>
         )}
+        <form className="kami-parler" onSubmit={e => { e.preventDefault(); envoyer(saisie); }}>
+          {Micro ? (
+            <button type="button" className={`kami-micro${ecoute ? ' est-actif' : ''}`} onClick={basculerDictee} aria-pressed={ecoute}
+              aria-label={ecoute ? 'Arrêter la dictée' : 'Parler à la planète (dictée du navigateur)'}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>
+            </button>
+          ) : null}
+          <input ref={champ} type="text" value={saisie} onChange={e => setSaisie(e.target.value)} onFocus={() => { setIdees(true); setAstuce(false); }} onBlur={() => setIdees(false)}
+            placeholder={ecoute ? 'Je t’écoute…' : 'Je cherche…'} aria-label="Dis à la planète ce que tu cherches" maxLength={200} autoComplete="off" enterKeyHint="send" />
+          <button type="submit" className="kami-envoyer" aria-label="Envoyer à la planète" disabled={!saisie.trim() || pense}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5" /></svg>
+          </button>
+        </form>
       </div>
       <ul className="sr-only">
-        {iles.map(i => <li key={i.o.id}><a href={`#offre/${i.o.id}`}>{i.nom} — {propre(i.o.titre)}</a></li>)}
+        {affichees.map(i => <li key={i.o.id}><a href={`#offre/${i.o.id}`}>{i.nom} — {propre(i.o.titre)}</a></li>)}
       </ul>
     </div>
   );
