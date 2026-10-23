@@ -705,12 +705,13 @@ function Planete({ offres, depuisVisite }: Props) {
       // Les îles du manège : places k autour de pos ; profondeur par l'angle.
       const visibles: Array<{ k: number; phi: number; x: number; y: number; s: number; prof: number; bord: number }> = [];
       if (N > 0) {
-        const pas = pasAngle(), demi = (S / 2) * pas, arc = demi < Math.PI - 0.05;
-        const kMin = Math.ceil(pos - S / 2);
-        for (let k = kMin; k < kMin + S; k++) {
+        // Beaucoup d'îles : un tour complet (elles changent derrière la planète).
+        // Trois au plus : un arc devant la planète, toutes visibles ; aux deux bouts elles apparaissent et s'effacent en douceur.
+        const pas = pasAngle(), arc = S <= 3;
+        const debutFenetre = arc ? pos - S / 2 + (S % 2 === 0 ? 0.5 : 0) : pos - S / 2;
+        for (let k = Math.ceil(debutFenetre); k < debutFenetre + S; k++) {
           const phi = (k - pos) * pas;
-          // En arc (peu d'îles), une île apparaît et s'efface en douceur aux deux bouts.
-          const bord = arc ? Math.max(0, Math.min(1, (demi - Math.abs(phi)) / (0.55 * pas))) : 1;
+          const bord = arc ? Math.max(0, Math.min(1, Math.min(k - debutFenetre, debutFenetre + S - k) / 0.5)) : 1;
           const prof = (1 + Math.cos(phi)) / 2;
           const I = ilesRef.current[mod(k, N)];
           if (!I) continue;
