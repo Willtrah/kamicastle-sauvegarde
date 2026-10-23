@@ -1,16 +1,11 @@
 cd cpanel/sortie
-# Relance la veille puis lit (en privé) les confirmations reçues sur alertes@kamicastle.art
-J=$(tr -d ' \n\r' < ../../serveur/kami_prive/veille/jeton.txt); echo "::add-mask::$J"
-curl -sS --max-time 150 "https://kamicastle.art/veille/veille.php?a=forcer&jeton=$J" | python3 -c "
-import json,sys
-d=json.load(sys.stdin); print(json.dumps({k:v for k,v in d.items() if k!='offres'}, ensure_ascii=False)[:2500])" > veille_forcee.json 2>&1
-P="K$(openssl rand -hex 16)!a"; echo "::add-mask::$P"
-curl -sS -H "Authorization: cpanel $CP_USER:$CPANEL_TOKEN" --get "$CP_HOST/execute/Ftp/passwd" --data-urlencode "user=Claude" --data-urlencode "domain=kamicastle.art" --data-urlencode "pass=$P" >/dev/null
-curl -sS --ftp-pasv -u "Claude@kamicastle.art:$P" "ftp://server702.web-hosting.com/kami_prive/veille/alertes.json" -o /tmp/alertes.json 2>/dev/null
-python3 -c "
-import json
-try: m=json.load(open('/tmp/alertes.json'))
-except Exception as e: print('pas encore de fichier', e); raise SystemExit
-print('confirmations:', json.dumps(m.get('confirmations',[]), ensure_ascii=False, indent=1))
-print('plateformes:', json.dumps(m.get('plateformes',{}), ensure_ascii=False))
-print('annonces en stock:', len(m.get('offres',{})))" > alertes_prive.txt
+# Vérifie la Planète Kami en ligne (aucune clé utilisée) : état du raisonnement avancé et réponses attendues sans clé.
+# L'ancienne commande (lecture des confirmations d'alertes) reviendra quand le transfert Gmail sera fait.
+{
+  echo "etat : $(curl -sS --max-time 20 'https://kamicastle.art/planete/api.php?a=etat')"
+  echo "demander sans cle API : $(curl -sS --max-time 20 -X POST -H 'Content-Type: application/json' -H 'Origin: https://kamicastle.art' --data '{"question":"chevalier","offres":[{"id":"x","titre":"t"}]}' -w ' [HTTP %{http_code}]' 'https://kamicastle.art/planete/api.php?a=demander')"
+  echo "demander depuis un autre site : $(curl -sS --max-time 20 -X POST -H 'Origin: https://ailleurs.example' --data '{}' -w ' [HTTP %{http_code}]' 'https://kamicastle.art/planete/api.php?a=demander')"
+  echo "reglages sans cle de chambre : $(curl -sS --max-time 20 -X POST -w ' [HTTP %{http_code}]' 'https://kamicastle.art/planete/api.php?a=reglages')"
+  echo "page d'accueil : HTTP $(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' 'https://kamicastle.art/')"
+  echo "morceau de la planete : HTTP $(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' 'https://kamicastle.art/assets/PlaneteKami-D87-sULA.js')"
+} > planete_en_ligne.txt 2>&1
