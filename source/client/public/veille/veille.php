@@ -1367,6 +1367,27 @@ const PLATEFORMES_ALERTES = [
     'malt'          => ['nom' => 'Malt',                  'domaines' => ['malt.fr', 'malt.com']],
 ];
 
+/** Plateformes dont la veille n'ouvre jamais les pages (leurs conditions interdisent les robots).
+ *  Leurs annonces viennent seulement du texte de l'alerte reçue par e-mail. */
+const ALERTES_SANS_VISITE = ['linkedin', 'indeed', 'glassdoor'];
+
+/** Vrai si la veille ne doit pas visiter ce lien : plateforme interdite, ou adresse sur un de ses domaines. */
+function sans_visite(string $plateforme, string $url): bool
+{
+    if (in_array($plateforme, ALERTES_SANS_VISITE, true)) {
+        return true;
+    }
+    $hote = strtolower((string)parse_url($url, PHP_URL_HOST));
+    foreach (ALERTES_SANS_VISITE as $id) {
+        foreach (PLATEFORMES_ALERTES[$id]['domaines'] ?? [] as $d) {
+            if ($hote === $d || substr($hote, -strlen($d) - 1) === '.' . $d) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 /** Lien canonique d'une offre si l'URL (même cachée dans un lien de suivi) en désigne une. Sinon null. */
 function lien_offre_canonique(string $url): ?array
 {
@@ -1773,10 +1794,14 @@ function source_alertes_email(): array
             }
         }
         // Liens de suivi (HelloWork, Welcome to the Jungle…) : on les déroule pour trouver l'offre.
-        if ($plat !== null) {
+        // Jamais pour LinkedIn, Indeed ou Glassdoor : on ne garde que les liens d'offres déjà lisibles dans l'e-mail.
+        if ($plat !== null && !in_array($plat, ALERTES_SANS_VISITE, true)) {
             foreach ($liens['aDerouler'] as $d) {
                 if ($deroules >= ALERTES_MAX_REDIR) {
                     break;
+                }
+                if (sans_visite('', $d['href'])) {
+                    continue;
                 }
                 $deroules++;
                 $vrai = derouler_lien($d['href']);
@@ -1793,9 +1818,13 @@ function source_alertes_email(): array
     }
 
     // 2) Les nouvelles annonces : on ouvre la fiche en ligne (texte complet, offre encore ouverte ?).
+    //    Sauf LinkedIn, Indeed et Glassdoor : là, l'annonce est faite avec ce que dit l'e-mail, sans visite.
     $aOuvrir = [];
-    foreach (array_slice(array_keys($nouvelles), 0, ALERTES_MAX_PAGES) as $url) {
-        if (autoriser_hote_externe($url)) {
+    foreach ($nouvelles as $url => $n) {
+        if (count($aOuvrir) >= ALERTES_MAX_PAGES) {
+            break;
+        }
+        if (!sans_visite((string)$n['x']['plateforme'], (string)$url) && autoriser_hote_externe((string)$url)) {
             $aOuvrir[] = $url;
         }
     }
@@ -1834,6 +1863,9 @@ function source_alertes_email(): array
         $offre['datePublication'] = $offre['datePublication'] ?? substr($n['recuLe'], 0, 10);
         $offre['_verifie'] = $p !== null && $p['code'] === 200;
         $stock[$url] = ['offre' => $offre, 'recuLe' => $n['recuLe'], 'plateforme' => $x['plateforme'], 'verifieLe' => gmdate('Y-m-d\TH:i:s\Z')];
+        if (sans_visite((string)$x['plateforme'], (string)$url)) {
+            $stock[$url]['bloque'] = true;                 // jamais revérifiée en ligne : on se fie à l'alerte et à sa date
+        }
     }
 
     // 3) Les annonces déjà connues : on en revérifie quelques-unes à chaque passage, et on oublie les trop vieilles.
@@ -1843,7 +1875,7 @@ function source_alertes_email(): array
             unset($stock[$url]);
             continue;
         }
-        if (!empty($s['bloque']) || isset($pages[$url])) {
+        if (!empty($s['bloque']) || isset($pages[$url]) || sans_visite((string)($s['plateforme'] ?? ''), (string)$url)) {
             continue;
         }
         $aRevoir[$url] = (string)($s['verifieLe'] ?? '');
@@ -1900,6 +1932,9 @@ function source_alertes_email(): array
         $e['message'] = (int)$info['nbEmails'] . ' alerte' . ((int)$info['nbEmails'] > 1 ? 's' : '') . ' reçue' . ((int)$info['nbEmails'] > 1 ? 's' : '')
             . ', ' . $e['nbOffres'] . ' annonce' . ($e['nbOffres'] > 1 ? 's' : '') . ' retenue' . ($e['nbOffres'] > 1 ? 's' : '') . ' pour Joanna. Dernière alerte : '
             . substr((string)$info['dernierEmail'], 0, 10) . '.';
+        if (in_array($id, ALERTES_SANS_VISITE, true)) {
+            $e['message'] .= ' Lues dans l’e-mail seulement : la veille ne visite jamais ' . (PLATEFORMES_ALERTES[$id]['nom'] ?? $id) . '.';
+        }
         $etatsExtra[] = $e;
     }
     if (count($plats) === 0) {

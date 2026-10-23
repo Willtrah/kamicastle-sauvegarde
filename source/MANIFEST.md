@@ -176,3 +176,16 @@ Preuves partagées : `SITE_JOANNA/06_CONTROLES/JOA_012_RELAIS_2/`. Les sources V
 | docs/JOURNAL.md | Passation et état des contrôles |
 
 Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépendances, au scoring ou au collecteur dans JOA-014. Preuves partagées : SITE_JOANNA/06_CONTROLES/JOA_014_GLACE.
+
+## Claude (claude.ai) — 23 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/public/veille/veille.php | Veille v1.3 : studios en direct, flux à distance, priorité France/outre-mer/Belgique, lecteur d'alertes e-mail ; LinkedIn, Indeed, Glassdoor jamais visités | en ligne |
+| shared/offres.ts, shared/offres.test.ts | Villes prioritaires (+ Avignon, Valence, Rennes) ; rang des lieux (outre-mer = France) | testé |
+| client/src/App.tsx | Plus d'exemples ; tri « Plus récentes » ; pellicule ; bouton « Igloo des offres » | en ligne |
+| client/src/constellation/donnees.ts, Constellation.tsx | Plus d'exemples de repli | en ligne |
+| client/src/components/Pellicule.tsx, pellicule.css | Pellicule « Les dernières trouvailles » | en ligne |
+| client/src/components/Igloo.tsx, igloo.css | L'igloo des offres : cartes d'offres prises dans la glace, lévitation en manège, filet de sécurité | en ligne |
+| package.json, package-lock.json | three 0.170.0, @types/three 0.170.0 | installé par la CI |
+| (dépôt) .github/workflows/publier.yml, essai.yml | Publication automatique ; essai sans publication | actifs |
+| docs/JOURNAL.md | Entrée du 23 octobre | à jour |
