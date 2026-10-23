@@ -23,7 +23,7 @@ jobs:
           npx vitest run
       - name: "Garde-fou - aucune offre fictive dans le site construit"
         run: |
-          if grep -rl "example.invalid\|(fictif)\|Démonstration fictive" source/dist; then echo "OFFRE FICTIVE DETECTEE"; exit 1; fi
+          if grep -rl "example.invalid\|Démonstration fictive\|\"origine\":\"exemple\"\|\[EXEMPLE\] " source/dist; then echo "OFFRE FICTIVE DETECTEE"; exit 1; fi
       - name: Mettre en ligne
         env:
           CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
