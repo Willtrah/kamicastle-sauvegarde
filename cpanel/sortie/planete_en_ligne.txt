@@ -1,0 +1,6 @@
+etat : {"ok":true,"avance":false}
+demander sans cle API : {"ok":false,"err":"non_configure"} [HTTP 503]
+demander depuis un autre site : {"ok":false,"err":"origine"} [HTTP 403]
+reglages sans cle de chambre : {"ok":false,"err":"cle"} [HTTP 401]
+page d'accueil : HTTP 200
+morceau de la planete : HTTP 200
