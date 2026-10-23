@@ -695,7 +695,7 @@ function Igloo({ offres, depuisVisite }: Props) {
       camera.lookAt(vise);
 
       // Survol et toucher : levée (igloo fermé), offre qui avance (souris) ou qui vient devant soi (doigt).
-      const kLev = reduit ? 1 : Math.min(1, dt * 12), kGo = reduit ? 1 : Math.min(1, dt * 8), kRa = reduit ? 1 : Math.min(1, dt * 5);
+      const kLev = reduit ? 1 : Math.min(1, dt * 12), kGo = reduit ? 1 : Math.min(1, dt * 8), kRa = reduit ? 1 : Math.min(1, dt * 6);
       for (let i = 0; i < N; i++) {
         const offre = blocOffre[i]! >= 0, vise1 = i === survol && offre;
         levee[i] = levee[i]! + ((vise1 && etat === 'igloo' ? 0.16 : 0) - levee[i]!) * kLev;
@@ -726,7 +726,8 @@ function Igloo({ offres, depuisVisite }: Props) {
         const ko = blocOffre[i]!;
         const carte = ko >= 0 ? cartes[ko] : undefined;
         if (carte) {
-          const sortie = Math.max(gonfle[i]!, rappr[i]!);
+          // La carte sort vite de la glace (avant que le cube ne grandisse) : elle reste nette pendant tout le geste.
+          const sortie = Math.min(1, Math.max(gonfle[i]!, rappr[i]!) * 2.5);
           localCarte.compose(posCarte.set(0, 0, 0.16 + 0.42 * sortie), rotCarte, tailleCarte);
           carte.matrix.multiplyMatrices(m, localCarte);
           carte.matrixWorldNeedsUpdate = true;
