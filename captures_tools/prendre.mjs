@@ -6,6 +6,7 @@ const log = [];
 const attendre = (p, ms) => p.waitForTimeout(ms);
 
 for (const [nom, w, h] of [['bureau', 1440, 900], ['mobile', 390, 844]]) {
+ try {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: nom === 'mobile' });
   // Repartir d'un navigateur neuf, mode glace éteint, son coupé (pas de geste utilisateur en test).
   await ctx.addInitScript(() => { try { localStorage.setItem('kami-sound-v1', 'off'); } catch {} });
@@ -60,6 +61,8 @@ for (const [nom, w, h] of [['bureau', 1440, 900], ['mobile', 390, 844]]) {
   }
   await p.screenshot({ path: `captures/${nom}-page.png` });
   await ctx.close();
+ } catch (e) { log.push(`${nom} EXCEPTION: ${e && e.stack ? e.stack.slice(0, 900) : e}`); }
+ fs.writeFileSync('captures/log.txt', log.join('\n'));
 }
 fs.writeFileSync('captures/log.txt', log.join('\n'));
 await b.close();
