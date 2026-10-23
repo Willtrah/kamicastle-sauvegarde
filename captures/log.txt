@@ -1,0 +1,4 @@
+bureau-sombre pellicule=1 images=15
+bureau-clair theme=light
+bureau-clair pellicule=1 images=15
+mobile-sombre pellicule=1 images=15
