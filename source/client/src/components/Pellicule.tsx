@@ -62,7 +62,9 @@ export function Pellicule({ offres, depuisVisite, onToutVoir }: Props) {
   };
 
   if (images.length === 0) return null;
-  const nouvelles = images.filter(({ o }) => !depuisVisite || o.dateCollecte > depuisVisite).length;
+  // Première visite : on ne marque « nouvelles » que les trouvailles des deux derniers jours.
+  const estNeuve = (o: OffreAnalysee) => depuisVisite ? o.dateCollecte > depuisVisite : jourDe(o.dateCollecte, maintenant) <= 1;
+  const nouvelles = images.filter(({ o }) => estNeuve(o)).length;
 
   return (
     <section className="pellicule" aria-labelledby="pellicule-titre">
@@ -71,7 +73,7 @@ export function Pellicule({ offres, depuisVisite, onToutVoir }: Props) {
           <p className="pellicule-kicker"><span className="pellicule-rec" aria-hidden="true" />Fraîchement repérées</p>
           <h2 id="pellicule-titre">Les dernières trouvailles</h2>
           <p className="pellicule-sous">
-            Dans l’ordre où la veille les a découvertes{nouvelles > 0 ? <> · <strong>{nouvelles} nouvelle{nouvelles > 1 ? 's' : ''} depuis ta dernière visite</strong></> : null}.
+            Dans l’ordre où la veille les a découvertes{nouvelles > 0 ? <> · <strong>{nouvelles} nouvelle{nouvelles > 1 ? 's' : ''} {depuisVisite ? 'depuis ta dernière visite' : 'ces deux derniers jours'}</strong></> : null}.
           </p>
         </div>
         <div className="pellicule-commandes">
@@ -83,7 +85,7 @@ export function Pellicule({ offres, depuisVisite, onToutVoir }: Props) {
       <div className="pellicule-film">
         <div className="pellicule-rail" ref={rail} onScroll={majBords} tabIndex={0} role="list" aria-label="Annonces, de la plus récente à la plus ancienne">
           {images.map(({ o, i, groupe, amorce }) => {
-            const neuve = !depuisVisite || o.dateCollecte > depuisVisite;
+            const neuve = estNeuve(o);
             const lieu = [o.lieu.ville, o.lieu.pays].filter(Boolean).join(', ');
             return (
               <div className="pellicule-element" role="listitem" key={o.id}>
@@ -99,7 +101,7 @@ export function Pellicule({ offres, depuisVisite, onToutVoir }: Props) {
                     <span className="pellicule-titre">{propre(o.titre)}</span>
                     <span className="pellicule-pastilles">
                       {lieu && <span>{lieu}</span>}
-                      <span>{LIBELLE_CONTRAT[o.contrat]}</span>
+                      {o.contrat !== 'Inconnu' && <span>{LIBELLE_CONTRAT[o.contrat]}</span>}
                     </span>
                     <span className="pellicule-voir">Voir l’annonce <span aria-hidden="true">→</span></span>
                   </span>
