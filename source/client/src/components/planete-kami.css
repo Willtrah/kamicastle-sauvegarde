@@ -157,6 +157,8 @@
   font: 500 16px 'Space Grotesk', sans-serif; color: var(--kami-encre);
 }
 .kami-parler input::placeholder { color: #6e6396; }
+/* Le contour bleu du champ entier suffit : pas de second contour autour du texte. */
+.kami-parler input:focus, .kami-parler input:focus-visible { outline: none; box-shadow: none; }
 .kami-micro, .kami-envoyer {
   flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
 }
