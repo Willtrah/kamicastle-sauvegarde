@@ -138,6 +138,30 @@ export const changerCle = (cle: string, nouvelle: string) => appeler<object>('ch
 export const ajouterIdee = (cle: string, texte: string, source: Idee['source']) => appeler<{ idee: unknown; idees: unknown }>('idee_ajouter', { cle, corps: { texte, source } });
 export const majIdee = (cle: string, id: string, patch: { fait?: boolean; supprimer?: boolean }) => appeler<{ idees: unknown }>('idee_maj', { cle, corps: { id, ...patch } });
 
+// ─── Planète Kami : raisonnement avancé (la clé Anthropic reste sur le serveur) ──
+export interface EtatPlanete {
+  actif: boolean;
+  /** Quatre derniers caractères de la clé : la clé elle-même n'est jamais renvoyée. */
+  fin: string;
+  modele: string;
+  effort: 'low' | 'medium' | 'high';
+  plafond: number;
+  verifiee: boolean | null;
+  maj: string;
+  jour: { questions: number; cout: number };
+  erreur: string;
+}
+/** Sans `corps` : lit l'état. Avec : pose ou remplace la clé, change l'effort, ou retire la clé. */
+export async function reglagesPlanete(cle: string, corps?: { cle_api?: string; retirer?: boolean; effort?: EtatPlanete['effort'] }): Promise<Succes<{ planete: EtatPlanete }> | Echec> {
+  const entetes: Record<string, string> = { 'Content-Type': 'application/json', 'X-Kami-Cle': normaliserCle(cle) };
+  if (import.meta.env.DEV) entetes['X-Kami-Bac'] = 'test';
+  try {
+    const r = await fetch(new URL(`planete/api.php?a=${corps ? 'regler' : 'reglages'}`, document.baseURI).toString(), { method: 'POST', headers: entetes, body: JSON.stringify(corps ?? {}), cache: 'no-store' });
+    const texte = await r.text();
+    try { return JSON.parse(texte); } catch { return { ok: false, err: 'indisponible' }; }
+  } catch { return { ok: false, err: 'reseau' }; }
+}
+
 export function normaliserIdees(brut: unknown): Idee[] {
   return (Array.isArray(brut) ? brut : [])
     .filter((i: any) => i && typeof i.texte === 'string' && typeof i.id === 'string')

@@ -195,3 +195,10 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | (dépôt) .github/workflows/essai.yml | Essai aussi sur les branches `essai-*` | actif |
 | shared/dialogue-planete.ts, shared/dialogue-planete.test.ts | Parler à la planète : compréhension d'une demande et classement des vraies offres, 17 tests | testé |
 | client/src/components/PlaneteKami.tsx, planete-kami.css | Conversation avec la planète : champ, idées, bulle, micro, voix, résultats sur le manège, critères ✓/✗ | en ligne |
+| shared/themes-planete.ts | Thèmes de la planète : mots qu'on peut taper et indices pondérés lus dans les annonces (18 thèmes) | testé |
+| shared/dialogue-planete.ts, shared/dialogue-planete.test.ts | Raisonnement local : fautes et pluriels, thèmes, petites phrases, offres à distance dites franchement ; 25 tests | testé |
+| client/public/planete/api.php | Raisonnement avancé : Claude côté serveur, clé Anthropic hors du site, quotas, repli sur le moteur local | en ligne |
+| client/src/components/planete-avancee.ts | Envoi de la question, du fil, des annonces résumées et du profil sans coordonnées | en ligne |
+| client/src/components/PlaneteKami.tsx, planete-kami.css | Réponses du mode avancé (raison sur la carte, étiquette « Raisonnement avancé »), idées Fantasy et Jeunesse | en ligne |
+| client/src/studio/Chambre.tsx, Studio.tsx, api.ts | Chambre, tiroir « La clé » : poser, vérifier ou retirer la clé Anthropic, effort de réflexion, coût du jour | en ligne |
+

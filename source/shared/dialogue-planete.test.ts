@@ -2,11 +2,13 @@ import { expect, it } from 'vitest';
 import { exemples } from './exemples';
 import { analyserOffre } from '../collector/scoring/score';
 import { profil } from './profil-joanna';
-import { chercher, comprendre, reponse, resume, type Resultat } from './dialogue-planete';
+import { chercher, comprendre, distance, lexiqueOffres, reponse, resume, typo, type Resultat } from './dialogue-planete';
 
 // Fixtures fictives des tests (jamais affichées sur le site).
 const offres = exemples.offres.map(o => ({ ...o, analyse: analyserOffre(o, profil) }));
 const ids = (r: Resultat[]) => r.map(x => x.offre.id);
+/** Les réponses suivent la typographie française (espaces insécables) : on les compare avec des espaces simples. */
+const sans = (s: string) => s.replace(/[\u00a0\u202f]/g, ' ');
 
 it('comprend un métier, une ville et un contrat', () => {
   const d = comprendre('Je veux du cut-out à Paris en CDI');
@@ -33,14 +35,14 @@ it('précise la demande précédente, ou repart de zéro', () => {
 
 it('« montre-moi tout » revient à toutes les offres', () => {
   expect(comprendre('montre-moi tout').tout).toBe(true);
-  expect(reponse(chercher(offres, comprendre('montre-moi tout')))).toBe('Voici toutes les offres (12).');
+  expect(sans(reponse(chercher(offres, comprendre('montre-moi tout'))))).toBe('Voici toutes les offres (12).');
 });
 
 it('met en premier l’offre qui coche tout', () => {
   const r = chercher(offres, comprendre('layout à Paris en CDI'));
   expect(ids(r.complets)).toEqual(['exemple-6']);
-  expect(reponse(r)).toBe('1 annonce pour « layout / posing, Paris, CDI ».');
-  expect(reponse(r, true)).toContain('En tête : Studio Cadre (fictif), Paris.');
+  expect(sans(reponse(r))).toBe('1 annonce pour « layout / posing, Paris, CDI ».');
+  expect(sans(reponse(r, true))).toContain('En tête : Studio Cadre (fictif), Paris.');
 });
 
 it('vidéo mapping en télétravail : l’offre à distance', () => {
@@ -66,7 +68,7 @@ it('signale un mot introuvable sans bloquer la réponse', () => {
   const r = chercher(offres, comprendre('cut-out zorglub'));
   expect(r.inconnus).toEqual(['zorglub']);
   expect(r.complets.length).toBeGreaterThan(0);
-  expect(reponse(r)).toContain('« zorglub »');
+  expect(sans(reponse(r))).toContain('« zorglub »');
 });
 
 it('dit quand elle n’a pas compris', () => {
@@ -116,4 +118,87 @@ it('une offre en télétravail complet convient « à distance »', () => {
   const r = chercher(offres, comprendre('animation à Paris'));
   const distance = r.complets.find(x => x.offre.id === 'exemple-7');
   expect(distance?.trouves.map(c => c.libelle)).toContain('Paris : à distance');
+});
+
+// ─── Raisonnement local : fautes, thèmes, petites phrases ────────────────────────────────────
+
+/** Deux offres fictives à thème, pour vérifier les associations (« chevalier » → fantasy, histoire). */
+const aTheme = (id: string, titre: string, entreprise: string, description: string) => {
+  const o = { ...exemples.offres[0]!, id, titre, entreprise, description };
+  return { ...o, analyse: analyserOffre(o, profil) };
+};
+const avecThemes = [
+  ...offres,
+  aTheme('x-fantasy', 'Animateur 2D', 'Studio Lunaria (fictif)', 'Jeu mobile de fantasy : dragons, sorciers et batailles épiques.'),
+  aTheme('x-histoire', 'Storyboarder', 'Chronique (fictif)', 'Série éducative sur l’histoire, de l’Antiquité au Moyen Âge.'),
+];
+const lexique = lexiqueOffres(avecThemes);
+
+it('corrige les fautes de frappe et les pluriels', () => {
+  const d = comprendre('du layout à lilles');
+  expect(d.criteres.map(c => c.cle)).toEqual(['specialite:layout_posing', 'lieu:ville:lille']);
+  expect(d.corrections).toEqual([{ de: 'lilles', vers: 'lille' }]);
+  expect(comprendre('storybord').criteres.map(c => c.cle)).toEqual(['metier:storyboard']);
+  expect(comprendre('anmation 2D').criteres.map(c => c.cle)).toEqual(['metier:animation-2d']);
+  expect(comprendre('à Barcelonne').criteres.map(c => c.cle)).toEqual(['lieu:ville:barcelone']);
+  expect(distance('lyno', 'lyon')).toBe(1);
+  expect(distance('abc', 'xyz', 1)).toBe(2);
+});
+
+it('ne corrige jamais un mot écrit tel quel dans les annonces', () => {
+  expect(comprendre('lyonn').criteres.map(c => c.cle)).toEqual(['lieu:ville:lyon']);
+  expect(comprendre('lyonn', null, new Set(['lyonn'])).criteres.map(c => c.cle)).toEqual(['mot:lyonn']);
+  // Un nom de studio mal tapé retrouve celui de l'annonce.
+  const r = chercher(avecThemes, comprendre('Lunarai', null, lexique));
+  expect(ids(r.complets)).toEqual(['x-fantasy']);
+});
+
+it('relie un mot à son thème et montre les indices lus dans l’annonce', () => {
+  const r = chercher(avecThemes, comprendre('chevalier', null, lexique));
+  expect(ids(r.complets).slice(0, 2)).toEqual(['x-fantasy', 'x-histoire']);
+  expect(r.pistes).toEqual([{ mot: 'chevalier', theme: 'médiéval et fantasy' }]);
+  expect(r.complets[0]!.trouves[0]!.libelle).toContain('dragons');
+  expect(sans(reponse(r))).toBe('« chevalier » : je cherche du côté médiéval et fantasy. 2 annonces en rapport.');
+  // Le mot écrit tel quel dans une annonce : pas besoin d'expliquer.
+  expect(chercher(avecThemes, comprendre('des dragons', null, lexique)).pistes).toEqual([]);
+  // Refuser un thème écarte les annonces qui le portent.
+  expect(ids(chercher(avecThemes, comprendre('animation sans fantasy', null, lexique)).complets)).not.toContain('x-fantasy');
+});
+
+it('dit franchement quand rien ne correspond, même par thème', () => {
+  const r = chercher(offres, comprendre('chevalier'));
+  expect(r.complets).toHaveLength(0);
+  expect(sans(reponse(r))).toBe('Rien sur « chevalier », même du côté médiéval et fantasy.');
+});
+
+it('répond aux petites phrases puis ramène aux annonces', () => {
+  const salut = comprendre('salut');
+  expect(salut.intention).toBe('salut');
+  expect(sans(reponse(chercher(offres, salut)))).toContain('Dis-moi ce que tu cherches');
+  expect(comprendre('salut, ça va ?').intention).toBe('forme');
+  const merci = comprendre('merci pour tout');
+  expect(merci.tout).toBe(false);
+  expect(merci.intention).toBe('merci');
+  expect(sans(reponse(chercher(offres, comprendre('qui es-tu ?'))))).toContain('je trie les 12 annonces');
+  // Avec une vraie demande, « salut » devient un simple bonjour et « super » n'est pas un mot à chercher.
+  const d = comprendre('salut, du layout à Paris en CDI');
+  expect(d.criteres.map(c => c.cle)).toEqual(['specialite:layout_posing', 'lieu:ville:paris', 'contrat:CDI']);
+  expect(sans(reponse(chercher(offres, d)))).toBe('Bonjour. 1 annonce pour « layout / posing, Paris, CDI ».');
+  expect(comprendre('super, du storyboard').criteres.map(c => c.cle)).toEqual(['metier:storyboard']);
+});
+
+it('sans offre sur place, dit que ce sont des annonces à distance', () => {
+  const r = chercher(offres, comprendre('à Marseille'));
+  expect(ids(r.complets)).toEqual(['exemple-7']);
+  expect(sans(reponse(r))).toBe('Rien sur place pour « Marseille ». 1 annonce en télétravail complet.');
+});
+
+it('comprend l’Île-de-France', () => {
+  const d = comprendre('layout en Île-de-France');
+  expect(d.criteres.map(c => c.cle)).toEqual(['specialite:layout_posing', 'lieu:region:ile-de-france']);
+  expect(ids(chercher(offres, d).complets)).toContain('exemple-6');
+});
+
+it('suit la typographie française', () => {
+  expect(typo('« a » : b ? 75 %')).toBe('«\u00a0a\u00a0»\u202f: b\u202f? 75\u00a0%');
 });

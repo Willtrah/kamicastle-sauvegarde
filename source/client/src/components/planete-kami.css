@@ -117,6 +117,13 @@
 .kami-criteres span { padding: 1px 7px; border-radius: 6px; font: 700 0.7rem/1.5 'Space Grotesk', sans-serif; }
 .kami-criteres .oui { color: #1c5a3e; background: #dcf6e9; border: 1px solid #a7e3c5; }
 .kami-criteres .non { color: #7a2440; background: #fde5ed; border: 1px solid #f3bccd; }
+/* Raison donnée par le raisonnement avancé : une phrase tirée de l'annonce. */
+.kami-raison {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  margin-top: 6px; padding: 3px 8px; border-radius: 8px;
+  font: 600 0.75rem/1.38 'Space Grotesk', sans-serif; color: #2f2a6e; background: #eef3ff; border: 1px solid #cddcfb;
+}
+.kami-source { display: block; margin-top: 2px; font: 600 0.7rem/1.3 'Space Grotesk', sans-serif; color: #ffc2de; }
 .kami-carte small {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 7px;
   font: 500 0.78rem/1.3 'Space Grotesk', sans-serif; color: #5d5190;
