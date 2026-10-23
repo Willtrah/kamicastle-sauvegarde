@@ -1,0 +1,2 @@
+npm install --save-exact --no-audit --no-fund three@0.170.0
+npm install --save-exact --save-dev --no-audit --no-fund @types/three@0.170.0
