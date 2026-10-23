@@ -17,10 +17,10 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[35mPlaneteKami-p38lNWje.css                                     [39m[1m[2m  8.88 kB[22m[1m[22m[2m │ gzip:   2.62 kB[22m
 [2m../dist/[22m[2massets/[22m[35mconstellation-DzPRO1-A.css                                   [39m[1m[2m 24.06 kB[22m[1m[22m[2m │ gzip:   6.32 kB[22m
 [2m../dist/[22m[2massets/[22m[35mindex-BjylAM70.css                                           [39m[1m[2m160.15 kB[22m[1m[22m[2m │ gzip:  34.36 kB[22m
-[2m../dist/[22m[2massets/[22m[36mTableLumineuse-Bly4e7eW.js                                   [39m[1m[2m 20.79 kB[22m[1m[22m[2m │ gzip:   7.90 kB[22m
+[2m../dist/[22m[2massets/[22m[36mTableLumineuse-D10jy77P.js                                   [39m[1m[2m 20.79 kB[22m[1m[22m[2m │ gzip:   7.90 kB[22m
 [2m../dist/[22m[2massets/[22m[36mconstellation-C4M9mD4Y.js                                    [39m[1m[2m 27.06 kB[22m[1m[22m[2m │ gzip:   8.21 kB[22m
-[2m../dist/[22m[2massets/[22m[36mPlaneteKami-jiw6yPT0.js                                      [39m[1m[2m 49.47 kB[22m[1m[22m[2m │ gzip:  18.91 kB[22m
-[2m../dist/[22m[2massets/[22m[36mindex-B4AoENs6.js                                            [39m[1m[2m192.20 kB[22m[1m[22m[2m │ gzip:  63.69 kB[22m
+[2m../dist/[22m[2massets/[22m[36mPlaneteKami-BIs3k2AN.js                                      [39m[1m[2m 49.96 kB[22m[1m[22m[2m │ gzip:  19.15 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-P8uHMAz3.js                                            [39m[1m[2m192.20 kB[22m[1m[22m[2m │ gzip:  63.69 kB[22m
 [2m../dist/[22m[2massets/[22m[36mErrorBoundary-oQXwWxl5.js                                    [39m[1m[2m388.34 kB[22m[1m[22m[2m │ gzip: 120.49 kB[22m
 [2m../dist/[22m[2massets/[22m[36mIgloo-DExVM4h7.js                                            [39m[1m[33m516.68 kB[39m[22m[2m │ gzip: 134.59 kB[22m
 [33m
@@ -28,4 +28,4 @@ computing gzip size...
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 5.99s[39m
+[32m✓ built in 5.94s[39m
