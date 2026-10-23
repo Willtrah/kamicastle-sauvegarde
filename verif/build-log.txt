@@ -1,0 +1,40 @@
+
+added 278 packages in 9s
+
+> kami-veille-emploi@0.1.0 build
+> vite build
+
+[36mvite v7.3.7 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 178 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../dist/[22m[32mindex.html                                                          [39m[1m[2m  0.85 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+[2m../dist/[22m[32mconstellation.html                                                  [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2m../dist/[22m[2massets/[22m[32minstrument-serif-latin-400-italic-DKMiL14s.woff2             [39m[1m[2m 22.13 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[32mspace-grotesk-latin-normal-BhU9QXUp.woff2                    [39m[1m[2m 22.29 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[32matkinson-hyperlegible-next-latin-wght-normal-BcXVPD7q.woff2  [39m[1m[2m 34.00 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[35mTableLumineuse-BqnzjM8j.css                                  [39m[1m[2m  8.06 kB[22m[1m[22m[2m │ gzip:   2.32 kB[22m
+[2m../dist/[22m[2massets/[22m[35mconstellation-DzPRO1-A.css                                   [39m[1m[2m 24.06 kB[22m[1m[22m[2m │ gzip:   6.32 kB[22m
+[2m../dist/[22m[2massets/[22m[35mindex-D74pchpC.css                                           [39m[1m[2m153.98 kB[22m[1m[22m[2m │ gzip:  33.16 kB[22m
+[2m../dist/[22m[2massets/[22m[36mTableLumineuse-BOYrtStM.js                                   [39m[1m[2m 20.79 kB[22m[1m[22m[2m │ gzip:   7.90 kB[22m
+[2m../dist/[22m[2massets/[22m[36mconstellation-Bm1yGZGj.js                                    [39m[1m[2m 27.06 kB[22m[1m[22m[2m │ gzip:   8.21 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-twqpqHUM.js                                            [39m[1m[2m185.39 kB[22m[1m[22m[2m │ gzip:  61.70 kB[22m
+[2m../dist/[22m[2massets/[22m[36mErrorBoundary-DSUnrvqf.js                                    [39m[1m[2m390.06 kB[22m[1m[22m[2m │ gzip: 121.12 kB[22m
+[32m✓ built in 4.28s[39m
+BUILD_OK
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/home/runner/work/kamicastle-site/kamicastle-site/source[39m
+
+ [32m✓[39m shared/lettres.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m collector/connectors/connectors.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m collector/scoring/score.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m shared/offres.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m client/src/state.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m50 passed[39m[22m[90m (50)[39m
+[2m   Start at [22m 12:07:50
+[2m   Duration [22m 1.46s[2m (transform 295ms, setup 0ms, import 730ms, tests 137ms, environment 0ms)[22m
+
+TESTS_OK
