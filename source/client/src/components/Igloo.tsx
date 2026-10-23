@@ -150,7 +150,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
 
     const scene = new THREE.Scene();
     const brume = new THREE.Color('#4f6f90');
-    scene.fog = new THREE.FogExp2(brume, 0.05);
+    scene.fog = new THREE.FogExp2(brume, 0.036);
     const jetables: Array<{ dispose: () => void }> = [];
     const garder = <T extends { dispose: () => void }>(o: T): T => { jetables.push(o); return o; };
 
@@ -186,7 +186,7 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     scene.add(ciel);
 
     // Montagnes dans la brume (trois plans).
-    ([[22, 5.5, 3, '#2f4a6b'], [30, 9, 7, '#4e6b8e'], [40, 13, 11, '#7792b2']] as const).forEach(([r, h, g, c]) => {
+    ([[26, 3.6, 3, '#1f3958'], [34, 5.8, 7, '#355172'], [46, 9, 11, '#56718f']] as const).forEach(([r, h, g, c]) => {
       scene.add(new THREE.Mesh(garder(anneauMontagnes(r, h, g)), garder(new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }))));
     });
 
@@ -208,16 +208,32 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     const lune = new THREE.DirectionalLight('#cfe4ff', 1.3);
     lune.position.set(-6, 9, 5);
     scene.add(lune);
-    const lanterne = new THREE.PointLight('#ff6fae', 40, 9, 2);
+    const lanterne = new THREE.PointLight('#ffc58a', 40, 9, 2);
     lanterne.position.set(0, 0.75, 0.2);
     scene.add(lanterne);
-    const flamme = new THREE.Mesh(garder(new THREE.SphereGeometry(0.16, 20, 12)), garder(new THREE.MeshBasicMaterial({ color: '#ffd3e6', toneMapped: false })));
+    const flamme = new THREE.Mesh(garder(new THREE.SphereGeometry(0.16, 20, 12)), garder(new THREE.MeshBasicMaterial({ color: '#ffe7c4', toneMapped: false })));
     flamme.position.copy(lanterne.position);
     scene.add(flamme);
     // Intérieur sombre : donne de la profondeur à l'entrée et aux blocs.
     const R = 2;
     const dedans = new THREE.Mesh(garder(new THREE.SphereGeometry(R - 0.3, 32, 16, 0, TAU, 0, Math.PI / 2)), garder(new THREE.MeshStandardMaterial({ color: '#c9def4', roughness: 1, metalness: 0, side: THREE.BackSide, envMapIntensity: 0.15 })));
     scene.add(dedans);
+    const porte = new THREE.Mesh(garder(new THREE.CircleGeometry(0.5, 28, 0, Math.PI)), garder(new THREE.MeshBasicMaterial({ color: '#0a1526' })));
+    porte.position.set(0, 0.02, R * 0.83 + 0.03);
+    scene.add(porte);
+    const degrade = (stops: Array<[number, string]>) => {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const g = c.getContext('2d')!; const d = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      for (const [o, col] of stops) d.addColorStop(o, col);
+      g.fillStyle = d; g.fillRect(0, 0, 128, 128);
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return garder(tx);
+    };
+    const ombre = new THREE.Mesh(garder(new THREE.PlaneGeometry(7.5, 7.5)), garder(new THREE.MeshBasicMaterial({ map: degrade([[0, 'rgba(8,18,36,0.6)'], [0.45, 'rgba(8,18,36,0.32)'], [1, 'rgba(8,18,36,0)']]), transparent: true, depthWrite: false })));
+    ombre.rotation.x = -Math.PI / 2; ombre.position.y = 0.012;
+    scene.add(ombre);
+    const flaque = new THREE.Mesh(garder(new THREE.PlaneGeometry(3.2, 3.2)), garder(new THREE.MeshBasicMaterial({ map: degrade([[0, 'rgba(255,190,120,0.55)'], [1, 'rgba(255,190,120,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+    flaque.rotation.x = -Math.PI / 2; flaque.position.set(0, 0.02, R * 0.83 + 1.9);
+    scene.add(flaque);
 
     // Les blocs de glace.
     const blocs = blocsIgloo(R);
@@ -241,11 +257,11 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
     scene.add(coeurs);
 
     // Le cœur de cristal (visible quand l'igloo s'ouvre).
-    const cristal = new THREE.Mesh(garder(new THREE.IcosahedronGeometry(0.62, 0)), glace);
-    cristal.position.set(0, 1.25, 0);
+    const cristal = new THREE.Mesh(garder(new THREE.IcosahedronGeometry(0.85, 0)), glace);
+    cristal.position.set(0, 2.0, 0);
     cristal.scale.setScalar(0.001);
     scene.add(cristal);
-    const cristalCoeur = new THREE.Mesh(garder(new THREE.OctahedronGeometry(0.26, 0)), garder(new THREE.MeshBasicMaterial({ color: '#ff7ab4', toneMapped: false })));
+    const cristalCoeur = new THREE.Mesh(garder(new THREE.OctahedronGeometry(0.34, 0)), garder(new THREE.MeshBasicMaterial({ color: '#ff7ab4', toneMapped: false })));
     cristal.add(cristalCoeur);
 
     // Neige qui tombe.
@@ -485,8 +501,8 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       const elT = el0(elev + elMain);
       const ouv = Math.min(1, Math.max(0, cristal.scale.x));
       const d = dist + (distAnneau - dist) * ouv;
-      const e2 = elT + ouv * 0.08;
-      vise.set(cible.x, cible.y + ouv * 0.75, cible.z);
+      const e2 = elT + ouv * 0.25;
+      vise.set(cible.x, cible.y + ouv * 0.8, cible.z);
       camera.position.set(vise.x + Math.sin(azT) * Math.cos(e2) * d, vise.y + Math.sin(e2) * d, vise.z + Math.cos(azT) * Math.cos(e2) * d);
       camera.lookAt(vise);
 
@@ -530,9 +546,14 @@ export default function Igloo({ offres, depuisVisite }: { offres: OffreAnalysee[
       const cible2 = ouvre ? 1 : 0.001;
       cristal.scale.setScalar(cristal.scale.x + (cible2 - cristal.scale.x) * Math.min(1, dt * 3));
       cristal.rotation.y += dt * 0.4; cristal.rotation.x = Math.sin(t * 0.5) * 0.2;
-      cristal.position.y = 1.25 + Math.sin(t * 1.2) * 0.08;
+      cristal.position.y = 2.0 + Math.sin(t * 1.2) * 0.08;
       lanterne.intensity = (ouvre ? 70 : 40) * (1 + 0.08 * Math.sin(t * 2.1));
-      dedans.visible = !ouvre || t - debutEtat < 0.6;
+      const ouvC = Math.min(1, Math.max(0, cristal.scale.x));
+      lanterne.position.set(0, 0.75 + (2.0 - 0.75) * ouvC, 0.2 * (1 - ouvC));
+      flamme.position.copy(lanterne.position);
+      dedans.visible = etat === 'igloo';
+      porte.visible = etat === 'igloo';
+      ombre.visible = flaque.visible = !ouvre;
 
       // Neige et aurore.
       if (!reduit) {
