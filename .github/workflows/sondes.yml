@@ -2,7 +2,7 @@ name: Sonder les pages carrieres
 on:
   workflow_dispatch:
   push:
-    paths: ['sondes/candidats.txt', 'sondes/sonder.py', '.github/workflows/sondes.yml']
+    paths: ['sondes/candidats.txt', 'sondes/sonder.py', 'sondes/urls.txt', 'sondes/sonder_urls.py', '.github/workflows/sondes.yml']
 permissions:
   contents: write
 jobs:
@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 sondes/sonder.py
+      - run: python3 sondes/sonder.py && python3 sondes/sonder_urls.py
       - run: |
           git config user.name claude-bot; git config user.email noreply@anthropic.com
-          git add sondes/resultats.json && git commit -m "resultats des sondes" || true
+          git add sondes/resultats.json sondes/resultats_urls.json && git commit -m "resultats des sondes" || true
           git pull --rebase && git push
