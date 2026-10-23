@@ -46,11 +46,15 @@ export function dedoublonner(offres: Offre[]): Offre[] {
 
 /** Villes où Joanna veut chercher en priorité (animation 2D) : leurs offres passent devant les autres. */
 export const VILLES_PRIORITAIRES = ['Paris', 'Lille', 'Roubaix', 'Angoulême', 'Angers', 'Nantes', 'Lyon', 'Bordeaux'] as const;
-/** 0 = ville prioritaire, 1 = ailleurs en France, 2 = hors de France. */
+/** Pays prioritaires pour Joanna : France (outre-mer compris) et Belgique. Le reste de l'Europe vient ensuite. */
+export const PAYS_PRIORITAIRES = ['FR', 'BE', 'RE', 'GP', 'MQ', 'GF', 'YT', 'PF', 'NC', 'PM', 'BL', 'MF', 'WF'] as const;
+/** 0 = ville prioritaire, 1 = ailleurs en France, outre-mer ou Belgique, 2 = reste de l'Europe. */
 export function rangLieu(o: Pick<Offre, 'lieu'>): number {
   const ville = normaliser(o.lieu.ville ?? '');
   if (ville && VILLES_PRIORITAIRES.some(v => ville.includes(normaliser(v)))) return 0;
-  return o.lieu.codePays === 'FR' ? 1 : 2;
+  const code = (o.lieu.codePays ?? '').toUpperCase();
+  if ((PAYS_PRIORITAIRES as readonly string[]).includes(code)) return 1;
+  return /\b(france|belgique|belgium)\b/.test(normaliser(o.lieu.pays ?? '')) ? 1 : 2;
 }
 
 export interface Filtres {

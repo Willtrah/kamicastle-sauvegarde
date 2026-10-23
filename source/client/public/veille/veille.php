@@ -17,13 +17,13 @@
  */
 
 // ─── Réglages ────────────────────────────────────────────────────────────────
-const VEILLE_VERSION     = '1.1';
+const VEILLE_VERSION     = '1.2';
 const INTERVALLE_FRAIS   = 21600;   // 6 h : en dessous, la veille est considérée comme fraîche
 const INTERVALLE_MANUEL  = 900;     // bouton « actualiser » : au plus toutes les 15 min
 const DUREE_MAX          = 110;     // secondes : durée maximale d'une relecture
 const AGE_MAX_AGREGATEUR = 75;      // jours : annonce sans date de fin
 const AGE_MAX_FLUX_ATS   = 300;     // jours : flux officiel d'un studio (ne liste que les offres ouvertes)
-const MAX_OFFRES         = 60;
+const MAX_OFFRES         = 100;
 const AGENT              = 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)';
 
 const TEAMTAILOR = [
@@ -391,6 +391,13 @@ function code_pays(string $nom): ?string
         'lituanie' => 'LT', 'lithuania' => 'LT', 'roumanie' => 'RO', 'romania' => 'RO', 'bulgarie' => 'BG', 'bulgaria' => 'BG',
         'slovaquie' => 'SK', 'slovakia' => 'SK', 'slovenie' => 'SI', 'slovenia' => 'SI', 'croatie' => 'HR', 'croatia' => 'HR',
         'islande' => 'IS', 'iceland' => 'IS',
+        // Outre-mer : c'est la France (demande de Joanna : France, outre-mer et Belgique en priorité).
+        're' => 'FR', 'gp' => 'FR', 'mq' => 'FR', 'gf' => 'FR', 'yt' => 'FR', 'pf' => 'FR', 'nc' => 'FR', 'pm' => 'FR',
+        'bl' => 'FR', 'mf' => 'FR', 'wf' => 'FR', 'reunion' => 'FR', 'la reunion' => 'FR', 'guadeloupe' => 'FR',
+        'martinique' => 'FR', 'guyane' => 'FR', 'french guiana' => 'FR', 'mayotte' => 'FR', 'polynesie francaise' => 'FR',
+        'french polynesia' => 'FR', 'tahiti' => 'FR', 'nouvelle-caledonie' => 'FR', 'new caledonia' => 'FR',
+        'saint-pierre-et-miquelon' => 'FR', 'saint-barthelemy' => 'FR', 'saint-martin' => 'FR', 'wallis-et-futuna' => 'FR',
+        'dom-tom' => 'FR', 'outre-mer' => 'FR',
     ];
     return $table[$n] ?? null;
 }
@@ -1031,12 +1038,20 @@ const VILLES_EUROPE = [
 function lieu_europeen(string $ville, string $pays, string $texteLieu, bool $distance): array
 {
     $pays = trim($pays);
-    // Pays donné en code à deux lettres hors d'Europe (US, CA, TR…) : l'offre n'est pas pour Joanna.
-    if (strlen($pays) === 2 && !in_array(strtoupper($pays), EUROPE, true) && strtoupper($pays) !== 'UK') {
+    $code = $pays !== '' ? code_pays($pays) : null;
+    // Pays donné en code à deux lettres hors d'Europe et hors outre-mer (US, CA, TR…) : l'offre n'est pas pour Joanna.
+    if ($code === null && strlen($pays) === 2) {
         return ['ok' => false, 'code' => null, 'ville' => null];
     }
-    $code = $pays !== '' ? code_pays($pays) : null;
     $tout = norm($ville . ' , ' . $pays . ' , ' . $texteLieu);
+    if ($code === null && preg_match('/\b(la reunion|reunion island|guadeloupe|martinique|guyane|french guiana|mayotte|polynesie|polynesia|tahiti|papeete|caledonie|caledonia|noumea|saint-pierre-et-miquelon|saint-barthelemy|fort-de-france|pointe-a-pitre|cayenne|mamoudzou|outre-mer|dom-tom)\b/u', $tout, $om)) {
+        $noms = ['la reunion' => 'La Réunion', 'reunion island' => 'La Réunion', 'guyane' => 'Guyane', 'french guiana' => 'Guyane',
+            'polynesie' => 'Polynésie française', 'polynesia' => 'Polynésie française', 'caledonie' => 'Nouvelle-Calédonie',
+            'caledonia' => 'Nouvelle-Calédonie', 'noumea' => 'Nouméa', 'papeete' => 'Papeete', 'saint-barthelemy' => 'Saint-Barthélemy',
+            'fort-de-france' => 'Fort-de-France', 'pointe-a-pitre' => 'Pointe-à-Pitre', 'outre-mer' => 'Outre-mer', 'dom-tom' => 'Outre-mer'];
+        $nom = $noms[$om[1]] ?? mb_convert_case($om[1], MB_CASE_TITLE, 'UTF-8');
+        return ['ok' => true, 'code' => 'FR', 'ville' => trim($ville) !== '' ? couper(trim($ville), 80) : $nom];
+    }
     if ($code === null && preg_match('/\b(us only|usa only|u\.s\. only|united states only|us-based|based in the us|must reside in the us|canada only|latam only|north america only|americas only|us citizens?|us time ?zones?)\b/u', $tout)) {
         return ['ok' => false, 'code' => null, 'ville' => null];
     }
@@ -1691,7 +1706,15 @@ function relire(): array
     usort($toutes, function ($a, $b) {
         return strcmp((string)($b['datePublication'] ?? ''), (string)($a['datePublication'] ?? '')) ?: strcmp((string)$a['titre'], (string)$b['titre']);
     });
-    $toutes = array_slice($toutes, 0, MAX_OFFRES);
+    if (count($toutes) > MAX_OFFRES) {
+        // Trop d'annonces : France (outre-mer compris) et Belgique passent d'abord, puis le reste de l'Europe.
+        $prio = array_values(array_filter($toutes, function ($o) { return in_array($o['lieu']['codePays'] ?? null, ['FR', 'BE'], true); }));
+        $autres = array_values(array_filter($toutes, function ($o) { return !in_array($o['lieu']['codePays'] ?? null, ['FR', 'BE'], true); }));
+        $toutes = array_slice(array_merge($prio, $autres), 0, MAX_OFFRES);
+        usort($toutes, function ($a, $b) {
+            return strcmp((string)($b['datePublication'] ?? ''), (string)($a['datePublication'] ?? '')) ?: strcmp((string)$a['titre'], (string)$b['titre']);
+        });
+    }
 
     $maintenant = maintenant();
     $publiques = [];

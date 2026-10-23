@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { exemples } from './exemples';
 import { offreSchema, offresFichierSchema } from './types';
-import { dedoublonner, filtresInitiaux, filtrer } from './offres';
+import { dedoublonner, filtresInitiaux, filtrer, rangLieu } from './offres';
 import { analyserOffre } from '../collector/scoring/score';
 import { profil } from './profil-joanna';
 
@@ -31,4 +31,13 @@ it('filtres combinés réellement appliqués', () => {
   expect(result.map(o => o.id)).toEqual(['exemple-8']);
   expect(filtrer(offres, { ...filtresInitiaux, statut: 'postule' }, { 'exemple-8': 'postule' }).map(o => o.id)).toEqual(['exemple-8']);
   expect(filtrer(offres, { ...filtresInitiaux, depuis: '2026-10-01' }, {})).toHaveLength(0);
+});
+
+it('France, outre-mer et Belgique passent avant le reste de l’Europe', () => {
+  const lieu = (ville: string | null, pays: string | null, codePays: string | null) => ({ lieu: { ville, pays, codePays } });
+  expect(rangLieu(lieu('Paris', 'France', 'FR'))).toBe(0);
+  expect(rangLieu(lieu('Valence', 'France', 'FR'))).toBe(1);
+  expect(rangLieu(lieu('Saint-Denis', 'La Réunion', 'RE'))).toBe(1);
+  expect(rangLieu(lieu('Liège', 'Belgique', 'BE'))).toBe(1);
+  expect(rangLieu(lieu('Barcelona', 'Espagne', 'ES'))).toBe(2);
 });
