@@ -1,2 +1,1 @@
-compteurs: {"jour": "2026-10-24", "questions": 4, "cout": 0, "erreur": "10:20 UTC — HTTP 400 : This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use. Add the header, or use an API key that is scoped to a workspace."}
-reglages: {'verifiee': None, 'maj': '2026-10-24T10:18:53+00:00'} cle presente: True
+compteurs: {"jour": "2026-10-24", "questions": 7, "cout": 0.0578928, "erreur": ""}
