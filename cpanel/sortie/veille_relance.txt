@@ -1,8 +1,8 @@
 {"ok":true,"demarre":true}
-maj 2026-10-24T11:53:16Z | age 9 s | en cours False
-annonces : 59
-par source : {'jobvfx': 22, 'jobicy': 1, 'eures': 6, 'himalayas': 20, 'ashby-voodoo': 1, 'wwr-design': 1, 'bamboohr-amuseanimation': 2, 'artstation': 2, 'afjv': 1, 'greenhouse-scopely': 1, 'superprod': 1, 'dribbble': 1}
-par pays : {'FR': 10, 'GB': 5, 'distance': 9, 'NL': 3, 'DE': 2, 'BE': 3, 'LV': 1, 'LU': 1, 'EE': 2, 'PL': 2, 'CZ': 1, 'ES': 9, 'SE': 3, 'LT': 1, 'BG': 2, 'IE': 3, 'AT': 2}
+maj 2026-10-24T14:32:44Z | age 8 s | en cours False
+annonces : 72
+par source : {'jobvfx': 23, 'jobicy': 1, 'smartrecruiters-cdprojektred': 1, 'eures': 9, 'himalayas': 25, 'smartrecruiters-Gameloft': 1, 'ashby-voodoo': 1, 'wwr-design': 1, 'bamboohr-amuseanimation': 2, 'artstation': 2, 'afjv': 1, 'greenhouse-scopely': 3, 'superprod': 1, 'dribbble': 1}
+par pays : {'FR': 12, 'GB': 5, 'distance': 11, 'PL': 4, 'NL': 4, 'DE': 3, 'BE': 3, 'RO': 1, 'LV': 1, 'LU': 1, 'EE': 2, 'CZ': 1, 'ES': 11, 'SE': 3, 'LT': 1, 'BG': 2, 'IE': 3, 'AT': 3, 'PT': 1}
 ok         0  ankama: 10 annonces examinées, 0 retenue pour Joanna.
 ok         0  embark: 19 annonces examinées, 0 retenue pour Joanna.
 ok         0  sharkmob: 7 annonces examinées, 0 retenue pour Joanna.
@@ -17,21 +17,21 @@ ok         0  greenhouse-manvsmachine: 1 annonce examinée, 0 retenue pour Joann
 ok         0  smartrecruiters-dontnod: 3 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-dwarf: 0 annonce examinée, 0 retenue pour Joanna.
 ok         0  greenhouse-tripledotstudios: 97 annonces examinées, 0 retenue pour Joanna.
-ok         1  greenhouse-scopely: 181 annonces examinées, 1 retenue pour Joanna.
-ok         0  smartrecruiters-Gameloft: 58 annonces examinées, 0 retenue pour Joanna.
-ok         0  smartrecruiters-cdprojektred: 47 annonces examinées, 0 retenue pour Joanna.
+ok         4  greenhouse-scopely: 181 annonces examinées, 4 retenues pour Joanna.
+ok         1  smartrecruiters-Gameloft: 58 annonces examinées, 1 retenue pour Joanna.
+ok         1  smartrecruiters-cdprojektred: 47 annonces examinées, 1 retenue pour Joanna.
 ok         0  smartrecruiters-Ubisoft2: 203 annonces examinées, 0 retenue pour Joanna.
 non_configuree   0  alertes-email: Boîte prête (alertes@kamicastle.art). En attente des premières alertes de vos comptes.
 ok         0  magelis: 8 annonces examinées, 0 retenue pour Joanna.
 ok         1  afjv: 87 annonces examinées, 1 retenue pour Joanna.
-ok        25  jobvfx: 43 annonces examinées, 25 retenues pour Joanna. 2 annonce(s) disparue(s) écartée(s). 17 lien(s) direct(s) vers l’employe
+ok        26  jobvfx: 43 annonces examinées, 26 retenues pour Joanna. 2 annonce(s) disparue(s) écartée(s). 18 lien(s) direct(s) vers l’employe
 ok         3  artstation: 109 annonces examinées, 3 retenues pour Joanna.
-ok         7  eures: 492 annonces examinées, 7 retenues pour Joanna. 10 recherche(s) lue(s).
-ok        20  himalayas: 328 annonces examinées, 20 retenues pour Joanna. 20 recherche(s) lue(s).
-ok         1  jobicy: 42 annonces examinées, 1 retenue pour Joanna.
+ok        10  eures: 492 annonces examinées, 10 retenues pour Joanna. 10 recherche(s) lue(s).
+ok        25  himalayas: 328 annonces examinées, 25 retenues pour Joanna. 20 recherche(s) lue(s).
+ok         1  jobicy: 43 annonces examinées, 1 retenue pour Joanna.
 ok         0  remoteok: 5 annonces examinées, 0 retenue pour Joanna.
 ok         1  dribbble: 52 annonces examinées, 1 retenue pour Joanna.
-ok         1  wwr-design: 31 annonces examinées, 1 retenue pour Joanna.
+ok         1  wwr-design: 29 annonces examinées, 1 retenue pour Joanna.
 non_configuree   0  france-travail: Adaptateur préparé et testé sur fixtures, pas de test API authentifié.
 non_configuree   0  adzuna: Adaptateur France préparé et testé sur fixtures. Description partielle. Aucun appel authentifié.
 a_implementer   0  jobotropo: Import manuel uniquement pour le moment. Pas de lecture de contacts derrière compte.
