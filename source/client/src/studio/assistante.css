@@ -155,7 +155,6 @@ html[data-theme="light"] .retouche-champ { color: color-mix(in srgb, var(--kraft
   .assistante-tete { grid-template-columns: auto minmax(0, 1fr); }
   .assistante-planete { width: 68px; height: 68px; }
   .assistante-nouvelle { grid-column: 1 / -1; justify-self: start; }
-  .assistante-fil { max-height: 58vh; }
   .bulle { max-width: 100%; }
   .bulle.de-toi { max-width: 88%; }
   .assistante-saisie .btn { padding: 0 14px; }
