@@ -247,3 +247,5 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | (dépôt) sondes/sonder_api.py, sondes/sonder_pertinence.php | Sondes des sources d'annonces et de la pertinence | outil |
 | client/src/components/FondPrairie.tsx, index.css, App.tsx | Décor « Prairie » en SVG (soir et jour), réglage `theme.fond` | testé |
 | client/src/studio/Chambre.tsx, api.ts, shared/assistant-chambre.ts, chambre/api.php, planete/api.php | « Le décor » dans L'ambiance ; Kami pose ou retire la prairie | testé |
+| docs/FICHE_TECHNIQUE.md | Fiche de réalisation du style (outils, emplacements, jetons, recettes) pour Kami et Claude Code | à jour |
+| shared/decors.ts, client/src/decors.tsx | Registre ouvert des décors (theme.fond) | testé |

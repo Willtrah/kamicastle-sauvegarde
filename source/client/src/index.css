@@ -3727,6 +3727,6 @@ html[data-nexus="true"][data-fusion-level="transcendance"] .offer-panel {
   .fond-prairie .fp-vent, .fond-prairie .fp-luciole { animation: none; }
   .fond-prairie .fp-luciole { opacity: 0.6; }
 }
-/* Sur la prairie, les panneaux laissent voir le décor (flouté) sans perdre la lisibilité du texte. */
-html[data-fond="prairie"][data-theme="dark"]:not([data-nexus="true"]):not([data-ice="true"]) { --glass: rgba(6, 12, 16, 0.64); --glass-elevated: rgba(8, 14, 20, 0.78); }
-html[data-fond="prairie"][data-theme="light"]:not([data-nexus="true"]):not([data-ice="true"]) { --glass: rgba(255, 255, 255, 0.76); }
+/* Sur un décor (autre que le ciel), les panneaux laissent voir le décor (flouté) sans perdre la lisibilité du texte. */
+html[data-fond]:not([data-fond="ciel"])[data-theme="dark"]:not([data-nexus="true"]):not([data-ice="true"]) { --glass: rgba(6, 12, 16, 0.64); --glass-elevated: rgba(8, 14, 20, 0.78); }
+html[data-fond]:not([data-fond="ciel"])[data-theme="light"]:not([data-nexus="true"]):not([data-ice="true"]) { --glass: rgba(255, 255, 255, 0.76); }

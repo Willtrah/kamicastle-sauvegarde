@@ -20,7 +20,7 @@ import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSoun
 import { FrostCursorWake } from './components/FrostCursorWake';
 import { FrostDendrites } from './components/FrostDendrites';
 import { NexusCanvas } from './components/NexusCanvas';
-import { FondPrairie } from './components/FondPrairie';
+import { SCENES_DECOR } from './decors';
 import { appliquerFusion, appliquerTeinte, ecouterNexus, lireFusion, lireNexus } from './nexus';
 import { appliquerPalettePerso } from './palette';
 import { InterrupteurMode } from './components/Modes';
@@ -221,7 +221,7 @@ export default function App() {
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
-    {contenu.theme.fond==='prairie'&&!ice&&!nexus?<FondPrairie dark={dark}/>:<CosmosCanvas dark={dark} ice={ice}/>}
+    {(()=>{const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;return Decor?<Decor dark={dark}/>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
     <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
     <FrostDendrites freezing={freezing}/>
     <FrostCursorWake active={ice}/>
