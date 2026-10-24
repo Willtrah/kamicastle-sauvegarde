@@ -194,6 +194,24 @@ function exiger_cle(): void
 }
 
 // ─── Contenu ─────────────────────────────────────────────────────────────────
+/** Palette sur mesure : quatre couleurs #rrggbb (principale, vive, douce, d'appoint) et un nom court ; sinon null. */
+function palette_perso(mixed $v): ?array
+{
+    if (!is_array($v)) {
+        return null;
+    }
+    $r = [];
+    foreach (['cool', 'hot', 'warm', 'violet'] as $k) {
+        $h = $v[$k] ?? null;
+        if (!is_string($h) || !preg_match('/^#[0-9a-f]{6}$/i', $h)) {
+            return null;
+        }
+        $r[$k] = strtolower($h);
+    }
+    $nom = texte($v['nom'] ?? '', 40);
+    return ['nom' => $nom !== '' ? $nom : 'Sur mesure'] + $r;
+}
+
 function contenu_defaut(): array
 {
     return [
@@ -209,7 +227,7 @@ function contenu_defaut(): array
                 'linkedin' => '', 'email' => '', 'reel' => '', 'portfolio' => '',
             ],
         ],
-        'theme' => ['palette' => 'nuit', 'mode' => ''],
+        'theme' => ['palette' => 'nuit', 'mode' => '', 'nexus' => 'rouge', 'perso' => null],
         'textes' => [],
         'commissions' => ['ouvert' => false, 'intro' => '', 'tarifs' => [], 'conditions' => '', 'places' => ''],
         'mur' => [],
@@ -281,11 +299,22 @@ function appliquer_site(array $c, array $p): array
         }
     }
     if (isset($p['theme']) && is_array($p['theme'])) {
-        if (isset($p['theme']['palette']) && in_array($p['theme']['palette'], PALETTES, true)) {
-            $c['theme']['palette'] = $p['theme']['palette'];
+        // La palette sur mesure d'abord : un même envoi peut la créer et la choisir.
+        if (array_key_exists('perso', $p['theme'])) {
+            $c['theme']['perso'] = palette_perso($p['theme']['perso']);
+        }
+        $pal = $p['theme']['palette'] ?? null;
+        if (is_string($pal) && (in_array($pal, PALETTES, true) || ($pal === 'perso' && !empty($c['theme']['perso'])))) {
+            $c['theme']['palette'] = $pal;
+        }
+        if (($c['theme']['palette'] ?? '') === 'perso' && empty($c['theme']['perso'])) {
+            $c['theme']['palette'] = 'nuit';
         }
         if (array_key_exists('mode', $p['theme']) && in_array($p['theme']['mode'], ['', 'dark', 'light'], true)) {
             $c['theme']['mode'] = $p['theme']['mode'];
+        }
+        if (isset($p['theme']['nexus']) && in_array($p['theme']['nexus'], ['rouge', 'bleu'], true)) {
+            $c['theme']['nexus'] = $p['theme']['nexus'];
         }
     }
     if (isset($p['textes']) && is_array($p['textes'])) {

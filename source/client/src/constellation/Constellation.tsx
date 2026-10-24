@@ -19,7 +19,7 @@ import { casseTitre, typo } from '../../../shared/texte-fr';
 import { SEUIL, chargerFluxOffres } from './donnees';
 import { avecStatut, ecrireEtat, etatVide, lireEtat, type EtatLocal } from '../state';
 import { playFreezeShockwaveSound, playNexusActivationSound } from '../utils/sound';
-import { appliquerFusion, ecouterNexus, ecrireNexus, lireFusion, lireNexus } from '../nexus';
+import { appliquerFusion, appliquerTeinte, ecouterNexus, ecrireNexus, lireFusion, lireNexus, teinteMemorisee } from '../nexus';
 
 type Calque = Specialite | 'hors';
 const CALQUES: Calque[] = [...SPECIALITES, 'hors'];
@@ -341,6 +341,8 @@ export default function Constellation() {
     return ecouterNexus(() => { setNexus(lireNexus()); appliquerFusion(lireFusion()); });
   }, []);
   useEffect(() => { document.documentElement.dataset.nexus = nexus ? 'true' : 'false'; }, [nexus]);
+  // La teinte du Nexus est un réglage du site : celle connue sur cet appareil (rouge par défaut).
+  useEffect(() => { appliquerTeinte(teinteMemorisee()); }, []);
   useEffect(() => { if (!annonce) return; const t = window.setTimeout(() => setAnnonce(''), 5000); return () => window.clearTimeout(t); }, [annonce]);
 
   const basculerGlace = () => {

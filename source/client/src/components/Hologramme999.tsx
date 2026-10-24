@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
 import { casseTitre } from '../../../shared/texte-fr';
 import { playHologramPulseSound } from '../utils/sound';
-import { appliquerFusion, ecrireFusion, lireFusion, nomFusion } from '../nexus';
+import { ENCRES, appliquerFusion, ecrireFusion, encresNexus, lireFusion, nomFusion } from '../nexus';
 import { InterrupteurMode } from './Modes';
 
 interface CubeOffre {
@@ -20,9 +20,12 @@ interface CubeOffre {
   /** Dernière position à l'écran, pour le survol et le toucher. */
   sx: number; sy: number; ss: number;
 }
-interface VortexRay { angle: number; speed: number; radiusInner: number; radiusOuter: number; twist: number; alpha: number; hue: number; width: number }
+/** `n` : numéro du rayon, qui choisit sa teinte (glace, ou teinte du Nexus). */
+interface VortexRay { angle: number; speed: number; radiusInner: number; radiusOuter: number; twist: number; alpha: number; n: number; width: number }
 
 const TEINTE: Record<Specialite | 'hors', number> = { cut_out_2d: 32, layout_posing: 215, video_mapping: 258, hors: 186 };
+/** En mode glace, l'hologramme garde ses couleurs d'origine (cyan et bleu de glace), quelle que soit la teinte du Nexus. */
+const ENCRES_GLACE = ENCRES.bleu;
 const NOM_SPE: Record<Specialite, string> = { cut_out_2d: 'Cut-out 2D', layout_posing: 'Layout et posing', video_mapping: 'Vidéo mapping' };
 const propre = (s: string) => s.replace(/^\[EXEMPLE\]\s*/i, '').replace(/\s*\(fictif\)/gi, '').trim();
 const DEUX_JOURS = 2 * 24 * 3600 * 1000;
@@ -131,7 +134,7 @@ export function Hologramme999({
       radiusInner: 6 + Math.random() * 28, radiusOuter: 95 + Math.random() * 145,
       twist: (0.35 + Math.random() * 0.75) * (i % 3 === 0 ? -1 : 1),
       alpha: 0.25 + Math.random() * 0.65,
-      hue: ice ? (i % 3 === 0 ? 192 : 182) : i % 4 === 0 ? 188 : 174,
+      n: i,
       width: 0.7 + Math.random() * 1.4,
     }));
     // Un cube par vraie annonce (36 au plus), complété de cubes anonymes pour garder la nuée.
@@ -196,6 +199,8 @@ export function Hologramme999({
     const render = () => {
       const fusion = fusionRef.current;
       const chaos = Math.min(1, Math.max(0, (fusion - 100) / 899));
+      const E = encresNexus();
+      const K = ice ? 1 : E.derive;
       const rawSpeed = (actif ? 1.15 : 0.45) * (0.7 + (fusion / 100) * 0.9);
       const speedFactor = fusion <= 100 ? rawSpeed : Math.min(18, rawSpeed);
       t += (reduceMotion ? 0 : 0.018) * speedFactor;
@@ -206,16 +211,17 @@ export function Hologramme999({
       const bg = ctx.createRadialGradient(W * 0.5 + pointer.x * 18, H * 0.48 + pointer.y * 14, 4, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
       const a = actif ? 0.55 : 0.97;
       if (ice) { bg.addColorStop(0, `rgba(8, 52, 86, ${a})`); bg.addColorStop(0.45, `rgba(4, 22, 44, ${a})`); bg.addColorStop(1, `rgba(2, 8, 18, ${a})`); }
-      else { bg.addColorStop(0, `rgba(4, 38, 52, ${a * 0.95})`); bg.addColorStop(0.45, `rgba(2, 14, 24, ${a})`); bg.addColorStop(1, `rgba(1, 4, 10, ${a})`); }
+      else { bg.addColorStop(0, `rgba(${E.holoFond[0]}, ${a * 0.95})`); bg.addColorStop(0.45, `rgba(${E.holoFond[1]}, ${a})`); bg.addColorStop(1, `rgba(${E.holoFond[2]}, ${a})`); }
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
       const cx = W * 0.5 + pointer.x * 22, cy = H * 0.48 + pointer.y * 16;
       const fusionScale = Math.min(2.8, 0.82 + (Math.min(fusion, 280) / 100) * 0.42);
       // 1. Halo
       const coreGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 135 * fusionScale);
-      coreGlow.addColorStop(0, `rgba(${Math.floor(224 + chaos * 31)},${Math.floor(255 * (1 - chaos * 0.85))},${Math.floor(255 * (1 - chaos * 0.2))},${actif ? 0.92 : 0.45})`);
-      coreGlow.addColorStop(0.18, chaos > 0.5 ? `rgba(${Math.floor(200 + chaos * 55)},${Math.floor(50 * (1 - chaos))},${Math.floor(255 * (0.4 + chaos * 0.6))},${actif ? 0.8 : 0.28})` : `rgba(0,255,225,${actif ? 0.65 : 0.28})`);
-      coreGlow.addColorStop(0.52, `rgba(14, 165, 233, ${actif ? 0.26 + chaos * 0.4 : 0.1})`);
+      const encre = ice ? '0,255,225' : E.holo;
+      coreGlow.addColorStop(0, `rgba(${(ice ? ENCRES_GLACE : E).holoCoeur(chaos)},${actif ? 0.92 : 0.45})`);
+      coreGlow.addColorStop(0.18, chaos > 0.5 ? `rgba(${(ice ? ENCRES_GLACE : E).holoChaud(chaos)},${actif ? 0.8 : 0.28})` : `rgba(${encre},${actif ? 0.65 : 0.28})`);
+      coreGlow.addColorStop(0.52, `rgba(${ice ? '14,165,233' : E.holoLueur}, ${actif ? 0.26 + chaos * 0.4 : 0.1})`);
       coreGlow.addColorStop(1, 'transparent');
       ctx.fillStyle = coreGlow; ctx.beginPath(); ctx.arc(cx, cy, 135 * fusionScale, 0, Math.PI * 2); ctx.fill();
       // 2. Faisceaux
@@ -227,7 +233,8 @@ export function Hologramme999({
         const x0 = cx + Math.cos(a0) * rIn, y0 = cy + Math.sin(a0) * rIn * 0.86;
         const x1 = cx + Math.cos(a1) * rOut, y1 = cy + Math.sin(a1) * rOut * 0.86;
         const aMid = (a0 + a1) * 0.5 + 0.28, rMid = (rIn + rOut) * 0.48;
-        const hue = Math.round(r.hue + chaos * (Math.sin(t * 1.8 + r.angle * 2) * 60 + 80)) % 360;
+        const base = ice ? (r.n % 3 === 0 ? 192 : 182) : E.holoRayons[r.n % 4 === 0 ? 0 : 1];
+        const hue = Math.round(base + chaos * (Math.sin(t * 1.8 + r.angle * 2) * 60 + 80) * K) % 360;
         const al = Math.min(1, r.alpha * (actif ? 0.88 : 0.38) * (1 + chaos));
         const g = ctx.createLinearGradient(x0, y0, x1, y1);
         g.addColorStop(0, `hsla(${hue}, 100%, ${Math.round(92 + chaos * 8)}%, ${al})`);
@@ -239,7 +246,7 @@ export function Hologramme999({
       if (chaos > 0.05 && !reduceMotion) {
         for (let gb = 0; gb < Math.floor(chaos * 6); gb++) {
           if (Math.random() < 0.22 * chaos) {
-            ctx.fillStyle = `rgba(${chaos > 0.6 ? Math.floor(Math.random() * 256) : 0},${chaos > 0.6 ? Math.floor(Math.random() * 256) : Math.floor(255 * (1 - chaos))},${Math.floor(180 + chaos * 75)},${0.08 + chaos * 0.18})`;
+            ctx.fillStyle = `rgba(${(ice ? ENCRES_GLACE : E).holoParasite(chaos)},${0.08 + chaos * 0.18})`;
             ctx.fillRect(0, Math.random() * H, W, 1 + Math.random() * Math.max(1, 12 * chaos));
           }
         }
@@ -249,7 +256,8 @@ export function Hologramme999({
       for (let k = 1; k <= ringCount; k++) {
         const rr = (26 + k * 28) * fusionScale + Math.sin(t * 2.4 - k) * 4;
         ctx.beginPath(); ctx.ellipse(cx, cy, rr, rr * 0.84, t * 0.25 * (k % 2 === 0 ? 1 : -1), 0, Math.PI * 2);
-        const ringHue = chaos > 0.2 ? Math.round(182 + chaos * k * 18) % 360 : 182;
+        const anneau = ice ? 182 : E.holoAnneau;
+        const ringHue = chaos > 0.2 ? Math.round(anneau + chaos * k * 18 * K) % 360 : anneau;
         ctx.strokeStyle = `hsla(${ringHue}, 100%, ${Math.round(72 + chaos * 28)}%, ${Math.min(1, (0.36 / k) * (actif ? 1 + chaos : 0.4))})`;
         ctx.lineWidth = 1.1 + chaos * k * 0.4; ctx.setLineDash(k % 2 === 0 ? [6, 10] : []); ctx.stroke();
       }
@@ -264,7 +272,7 @@ export function Hologramme999({
         const sz = Math.min(26, c.taille * scale * 0.85) * (lu ? 1.5 : 1);
         c.sx = sx; c.sy = sy; c.ss = sz;
         const alpha = Math.min(0.95, (1 - c.z / 2.1) * (actif ? 1.1 : 0.6)) * (c.offre ? 1 : 0.55);
-        const hue = c.neuve ? 330 : c.hue;
+        const hue = c.neuve ? 330 : c.offre ? c.hue : ice ? 186 : E.holoAnneau;
         ctx.save();
         ctx.translate(sx, sy); ctx.rotate(c.rot);
         ctx.fillStyle = `hsla(${hue}, ${c.offre ? 90 : 100}%, ${c.offre ? 66 : 70}%, ${alpha * 0.75})`;
@@ -290,7 +298,7 @@ export function Hologramme999({
         if (el > 1.8) { clickPulses.splice(p, 1); continue; }
         const pa = Math.max(0, 1 - el / 1.8);
         ctx.beginPath(); ctx.arc(pulse.x, pulse.y, el * 55 + 5, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(0, 255, 225, ${pa * 0.9})`; ctx.lineWidth = 2.5 * pa; ctx.stroke();
+        ctx.strokeStyle = `rgba(${encre}, ${pa * 0.9})`; ctx.lineWidth = 2.5 * pa; ctx.stroke();
       }
       raf = requestAnimationFrame(render);
     };

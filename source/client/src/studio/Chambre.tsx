@@ -1,6 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type DragEvent, type FormEvent, type RefObject } from 'react';
 import { CATEGORIES, PALETTES, apercuVideo, nomCategorie, preparerImage, urlMedia, type CatId, type EtatPlanete, type MurItem, type Note } from './api';
 import { useStudio } from './Studio';
+import { CLES_PERSO, ROLES_PERSO, type PalettePerso } from '../../../shared/palette-perso';
+import { TEINTES_NEXUS } from '../nexus';
 import { FeuxDeFee, Sceau } from './Decors';
 import { TiroirIdees } from './BoiteIdees';
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
@@ -230,8 +232,12 @@ function TiroirMots() {
 }
 
 // ─── Tiroir « L'ambiance » ───────────────────────────────────────────────────
+/** La palette sur mesure proposée la première fois : les couleurs de la Nuit étoilée, à retoucher. */
+const PERSO_DEPART: PalettePerso = { nom: 'Sur mesure', cool: '#38bdf8', hot: '#ff4d8d', warm: '#f2d59b', violet: '#a78bfa' };
+
 function TiroirAmbiance() {
   const { contenu, patcher } = useStudio();
+  const perso = contenu.theme.perso ?? PERSO_DEPART;
   return (
     <div className="tiroir">
       <h2>L’ambiance</h2>
@@ -244,6 +250,36 @@ function TiroirAmbiance() {
             <strong>{p.nom}</strong><small>{p.mot}</small>
           </button>
         ))}
+        <button type="button" role="radio" aria-checked={contenu.theme.palette === 'perso'} className={`palette${contenu.theme.palette === 'perso' ? ' est-choisie' : ''}`}
+          onClick={() => patcher({ theme: { perso: perso, palette: 'perso' } }, true)}>
+          <span className="palette-puces">{CLES_PERSO.map(k => <i key={k} style={{ background: perso[k] }} />)}</span>
+          <strong>{contenu.theme.perso ? perso.nom : 'Sur mesure'}</strong><small>{contenu.theme.perso ? 'Tes quatre couleurs' : 'Choisis tes quatre couleurs'}</small>
+        </button>
+      </div>
+      {contenu.theme.palette === 'perso' && (
+        <fieldset className="palette-perso">
+          <legend>Ta palette sur mesure</legend>
+          <p className="tiroir-note">Kami peut aussi la composer : dis-lui par exemple « fais-moi une palette vert sapin et or ». Chaque couleur est ajustée pour rester lisible.</p>
+          <div className="perso-couleurs">
+            {CLES_PERSO.map(k => (
+              <label key={k} className="perso-couleur">
+                <input type="color" value={perso[k]} onChange={e => patcher({ theme: { perso: { ...perso, [k]: e.target.value } } })} />
+                <span>{ROLES_PERSO[k]}</span>
+              </label>
+            ))}
+          </div>
+          <Champ nom="Son nom"><input value={perso.nom} maxLength={40} onChange={e => patcher({ theme: { perso: { ...perso, nom: e.target.value } } })} /></Champ>
+        </fieldset>
+      )}
+      <h3 className="tiroir-sous">Le Nexus</h3>
+      <div className="palettes palettes-nexus" role="radiogroup" aria-label="Teinte du Nexus">
+        {TEINTES_NEXUS.map(t => (
+          <button key={t.id} type="button" role="radio" aria-checked={contenu.theme.nexus === t.id} className={`palette${contenu.theme.nexus === t.id ? ' est-choisie' : ''}`}
+            onClick={() => patcher({ theme: { nexus: t.id } }, true)}>
+            <span className="palette-puces">{t.puces.map(c => <i key={c} style={{ background: c }} />)}</span>
+            <strong>{t.nom}</strong><small>{t.mot}</small>
+          </button>
+        ))}
       </div>
       <h3 className="tiroir-sous">À la première visite</h3>
       <div className="modes" role="radiogroup" aria-label="Mode d’affichage">
@@ -251,7 +287,7 @@ function TiroirAmbiance() {
           <button key={v} type="button" role="radio" aria-checked={contenu.theme.mode === v} className={contenu.theme.mode === v ? 'est-choisi' : ''} onClick={() => patcher({ theme: { mode: v } }, true)}>{nom}</button>
         ))}
       </div>
-      <p className="tiroir-note">Les modes Glace et Nexus gardent toujours leurs propres couleurs.</p>
+      <p className="tiroir-note">Le mode Glace garde toujours ses couleurs. Le mode Nexus prend la teinte choisie ici, pour tout le site.</p>
     </div>
   );
 }

@@ -92,6 +92,8 @@ export interface EncresNexus {
   parasite: (chaos: number) => string;
   /** L'hologramme : sa couleur, son fond (centre, milieu, bord), la lueur de second plan, la teinte de ses rayons et anneaux. */
   holo: string; holoFond: [string, string, string]; holoLueur: string; holoRayons: [number, number]; holoAnneau: number;
+  /** Cœur de l'hologramme (« r,g,b »), sa couleur quand il surchauffe, et ses parasites. */
+  holoCoeur: (chaos: number) => string; holoChaud: (chaos: number) => string; holoParasite: (chaos: number) => string;
 }
 
 export const ENCRES: Record<TeinteNexus, EncresNexus> = {
@@ -101,6 +103,9 @@ export const ENCRES: Record<TeinteNexus, EncresNexus> = {
     fond: c => [`${Math.round(2 + c * 8)},${Math.round(6 + c * 4)},32`, '1,4,16', '0,1,8'],
     parasite: c => `${Math.floor(c * 90)},${Math.floor(200 * (1 - c))},255`,
     holo: '0,255,225', holoFond: ['4,38,52', '2,14,24', '1,4,10'], holoLueur: '14,165,233', holoRayons: [188, 174], holoAnneau: 182,
+    holoCoeur: c => `${Math.floor(224 + c * 31)},${Math.floor(255 * (1 - c * 0.85))},${Math.floor(255 * (1 - c * 0.2))}`,
+    holoChaud: c => `${Math.floor(200 + c * 55)},${Math.floor(50 * (1 - c))},${Math.floor(255 * (0.4 + c * 0.6))}`,
+    holoParasite: c => `${c > 0.6 ? Math.floor(Math.random() * 256) : 0},${c > 0.6 ? Math.floor(Math.random() * 256) : Math.floor(255 * (1 - c))},${Math.floor(180 + c * 75)}`,
   },
   rouge: {
     a: 352, b: 18, milieu: 5, derive: 0.3,
@@ -108,6 +113,9 @@ export const ENCRES: Record<TeinteNexus, EncresNexus> = {
     fond: c => [`${Math.round(34 + c * 16)},${Math.round(3 + c * 6)},8`, '14,1,4', '6,0,2'],
     parasite: c => `255,${Math.floor(60 + 150 * c)},${Math.floor(50 * (1 - c))}`,
     holo: '255,90,110', holoFond: ['56,6,16', '24,2,7', '10,1,3'], holoLueur: '233,40,70', holoRayons: [356, 12], holoAnneau: 352,
+    holoCoeur: c => `255,${Math.floor(226 - c * 70)},${Math.floor(214 - c * 150)}`,
+    holoChaud: c => `255,${Math.floor(110 + c * 110)},${Math.floor(40 + c * 30)}`,
+    holoParasite: c => `${Math.floor(180 + c * 75)},${c > 0.6 ? Math.floor(Math.random() * 200) : Math.floor(90 * (1 - c))},${c > 0.6 ? Math.floor(Math.random() * 120) : 40}`,
   },
 };
 
