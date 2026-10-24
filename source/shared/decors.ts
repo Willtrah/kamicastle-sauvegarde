@@ -9,6 +9,8 @@ export interface Decor { id: string; nom: string; mot: string; puces: readonly s
 export const DECORS: readonly Decor[] = [
   { id: 'ciel', nom: 'Ciel étoilé', mot: 'Le décor d’origine', puces: ['#0e152d', '#7c8cff', '#f8f3ff'] },
   { id: 'prairie', nom: 'Prairie dessinée', mot: 'Herbe et arbres en papier découpé', puces: ['#1f4d2b', '#6fae4a', '#f2c46b'] },
+  // L'image de fond (theme.photo) : créée par Kami avec Higgsfield. Sans image posée, c'est le ciel étoilé.
+  { id: 'photo', nom: 'Image de Kami', mot: 'La dernière image mise en fond', puces: ['#1b2a3a', '#8fb6d9', '#f4e3c3'] },
 ];
 
 /** Forme d'un identifiant de décor (même règle que chambre/api.php). */

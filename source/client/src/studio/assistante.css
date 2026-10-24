@@ -176,3 +176,9 @@ html[data-theme="light"] .retouche-champ { color: color-mix(in srgb, var(--kraft
   .assistante-planete .ap-flotte, .assistante-planete .ap-yeux, .assistante-planete .ap-pensees circle, .pense-points i { animation: none !important; }
   .assistante-planete .ap-yeux, .assistante-planete .ap-yeux-heureux, .assistante-planete .ap-bouche { transition: none; }
 }
+
+/* Image créée par Kami (Higgsfield) */
+.carte-image .image-kami { margin: 10px 0 4px; }
+.carte-image .image-kami img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--glass-border); box-shadow: var(--plane-0); }
+.carte-image .format-image { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 0.85rem; color: var(--graphite); }
+.carte-image .format-image select { min-height: 44px; border-radius: 999px; padding: 0 12px; background: var(--glass-elevated); border: 1px solid var(--glass-border-strong); color: var(--ink); }

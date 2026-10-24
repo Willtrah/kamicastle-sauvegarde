@@ -7,8 +7,8 @@
  */
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import {
-  EVOLUTION_FINIE, annulerEvolution, lancerEvolution, lireMemoire, listerEvolutions, oublierSouvenir, reglerGithub,
-  type EtatGithub, type Evolution, type Souvenir,
+  EVOLUTION_FINIE, FORMATS_IMAGE, annulerEvolution, creerImage, lancerEvolution, lireImages, lireMemoire, listerEvolutions, oublierSouvenir, reglerGithub, reglerHiggs, urlMedia,
+  type EtatGithub, type EtatHiggs, type Evolution, type ImageKami, type Souvenir,
 } from './api';
 import { useStudio } from './Studio';
 
@@ -28,6 +28,13 @@ const ERREURS: Record<string, string> = {
   cle: 'La porte s’est refermée : rouvre la chambre avec ta clé.',
   patience: 'Trop d’essais d’affilée : réessaie dans quelques minutes.',
   vide: 'La consigne est vide.',
+  higgs_absent: 'Il faut d’abord poser la clé Higgsfield (tiroir La clé).',
+  higgs_refuse: 'Higgsfield refuse la clé : vérifie l’identifiant et le secret dans le tiroir La clé.',
+  higgs_credits: 'Plus assez de crédits sur le compte Higgsfield.',
+  higgs_injoignable: 'Higgsfield ne répond pas pour l’instant. Réessaie dans un moment.',
+  higgs_format: 'La clé Higgsfield n’a pas la bonne forme : colle l’identifiant (Key ID) et le secret (Key Secret) séparément.',
+  higgs_modele: 'Le modèle doit être un chemin d’API, par exemple /bytedance/seedream/v4/text-to-image.',
+  plafond_images: 'Vingt images aujourd’hui : c’est le plafond du jour.',
   ecriture: 'Le serveur n’a pas pu enregistrer. Réessaie.',
 };
 export const messageErreur = (r: { err: string; message?: string }) =>
@@ -248,6 +255,167 @@ export function MemoireKami() {
           {confirmer
             ? <div className="evolution-actions"><button type="button" className="btn" onClick={() => void oublier({ tout: true })}>Oui, tout oublier</button><button type="button" className="btn discret" onClick={() => setConfirmer(false)}>Non</button></div>
             : <button type="button" className="btn discret" onClick={() => setConfirmer(true)}>Tout oublier</button>}
+        </>
+      )}
+    </>
+  );
+}
+
+// ─── Les images : Kami les fait peindre par Higgsfield ──────────────────────
+export interface BulleImage { description: string; format?: string; ref?: string; ecartee?: boolean; avant?: { photo: string; fond: string } | null }
+
+/** Suit les images et l'état de Higgsfield ; relit toutes les 4 s tant qu'une image est en cours. */
+function useImages(actif = true) {
+  const { avecCle, admin } = useStudio();
+  const [liste, setListe] = useState<ImageKami[]>([]);
+  const [higgs, setHiggs] = useState<EtatHiggs | null>(null);
+  const charger = useCallback(async () => {
+    const r = await avecCle(c => lireImages(c));
+    if (r.ok) { setListe(r.images); setHiggs(r.higgsfield); }
+  }, [avecCle]);
+  useEffect(() => { if (actif && admin) void charger(); }, [actif, admin, charger]);
+  const enCours = liste.some(i => i.etat === 'en_cours');
+  useEffect(() => {
+    if (!actif || !enCours) return;
+    const t = window.setInterval(() => { if (!document.hidden) void charger(); }, 4000);
+    return () => window.clearInterval(t);
+  }, [actif, enCours, charger]);
+  return { liste, higgs, setHiggs, charger, garder: (i: ImageKami) => setListe(l => [i, ...l.filter(x => x.ref !== i.ref)]) };
+}
+
+/** La carte d'image dans la conversation : la description à relire, puis l'image, puis « Mettre en fond ». */
+export function CarteImage({ img, onChange, onRegler }: { img: BulleImage; onChange: (i: BulleImage) => void; onRegler: () => void }) {
+  const { avecCle, patcher, contenu } = useStudio();
+  const { liste, higgs, charger, garder } = useImages();
+  const [retouche, setRetouche] = useState(false);
+  const [occupe, setOccupe] = useState(false);
+  const [erreur, setErreur] = useState('');
+  const image = img.ref ? liste.find(i => i.ref === img.ref) : undefined;
+  const creer = async () => {
+    setOccupe(true); setErreur('');
+    const r = await avecCle(c => creerImage(c, img.description.trim(), img.format ?? '16:9'));
+    setOccupe(false);
+    if (r.ok) { garder(r.image); onChange({ ...img, ref: r.image.ref }); void charger(); }
+    else setErreur(messageErreur(r as { err: string }));
+  };
+  const mettreEnFond = () => {
+    if (!image?.fichier) return;
+    onChange({ ...img, avant: { photo: contenu.theme.photo, fond: contenu.theme.fond } });
+    patcher({ theme: { photo: image.fichier, fond: 'photo' } }, true);
+  };
+  const defaire = () => {
+    if (!img.avant) return;
+    patcher({ theme: { photo: img.avant.photo, fond: img.avant.fond } }, true);
+    onChange({ ...img, avant: null });
+  };
+  if (img.ecartee) return <p className="bulle-note">Écartée : aucune image créée.</p>;
+  const posee = Boolean(image?.fichier && contenu.theme.fond === 'photo' && contenu.theme.photo === image.fichier);
+  return (
+    <div className="evolution carte-image">
+      <span className="retouche-champ">Image à créer avec Higgsfield</span>
+      {retouche || (!img.ref && !img.description)
+        ? <textarea aria-label="Description de l’image (en anglais)" value={img.description} maxLength={1500} rows={5} onChange={e => onChange({ ...img, description: e.target.value })} />
+        : <blockquote className="evolution-consigne" lang="en">{img.description}</blockquote>}
+      {image?.etat === 'prete' && image.fichier && (
+        <figure className="image-kami">
+          <img src={urlMedia(image.fichier)} alt={`Image créée par Kami : ${image.description.slice(0, 120)}`} loading="lazy" />
+        </figure>
+      )}
+      {image?.etat === 'en_cours' && <p className="evolution-etat"><span className="pense-points" aria-hidden="true"><i /><i /><i /></span><strong>Higgsfield peint l’image</strong><span>Souvent moins d’une minute.</span></p>}
+      {image?.etat === 'echec' && <p className="evolution-erreur">{image.erreur || 'L’image n’a pas pu être créée.'}</p>}
+      {img.ref && !image && <p className="bulle-note">Image demandée à Higgsfield…</p>}
+      {!img.ref && <p className="evolution-note">{higgs?.actif ? 'Higgsfield crée une vraie image en 2K à partir de cette description (crédits Higgsfield). Tu choisis ensuite de la mettre en fond.' : 'Pour créer l’image, pose d’abord la clé Higgsfield dans le tiroir La clé.'}</p>}
+      {erreur && <p className="message mauvais" role="alert">{erreur}</p>}
+      <div className="retouche-actions">
+        {!img.ref && (higgs?.actif
+          ? <button type="button" className="btn primary" onClick={() => void creer()} disabled={occupe || img.description.trim().length < 8}>{occupe ? 'Envoi…' : 'Créer l’image'}</button>
+          : <button type="button" className="btn primary" onClick={onRegler}>Poser la clé Higgsfield</button>)}
+        {!img.ref && (
+          <label className="format-image">Format
+            <select value={img.format ?? '16:9'} onChange={e => onChange({ ...img, format: e.target.value })}>
+              {FORMATS_IMAGE.map(f => <option key={f} value={f}>{f === '16:9' ? '16:9 (fond de site)' : f}</option>)}
+            </select>
+          </label>
+        )}
+        {image?.etat === 'prete' && !posee && <button type="button" className="btn primary" onClick={mettreEnFond}>Mettre en fond</button>}
+        {posee && img.avant && <button type="button" className="btn" onClick={defaire}>Retirer ce fond</button>}
+        {posee && <a className="btn" href="#today">Voir le site</a>}
+        {(image?.etat === 'prete' || image?.etat === 'echec') && <button type="button" className="btn" onClick={() => { onChange({ ...img, ref: undefined }); setRetouche(true); }}>Une autre version</button>}
+        {!img.ref && <button type="button" className="btn" aria-pressed={retouche} onClick={() => setRetouche(!retouche)}>{retouche ? 'Fini de retoucher' : 'Retoucher'}</button>}
+        {!img.ref && <button type="button" className="btn discret" onClick={() => onChange({ ...img, ecartee: true })}>Pas ça</button>}
+      </div>
+    </div>
+  );
+}
+
+// ─── Dans le tiroir La clé : la clé Higgsfield et les images ────────────────
+export function ReglageHiggsfield() {
+  const { avecCle, patcher, contenu } = useStudio();
+  const { liste, higgs, setHiggs } = useImages();
+  const [id, setId] = useState('');
+  const [secret, setSecret] = useState('');
+  const [modele, setModele] = useState('');
+  const [occupe, setOccupe] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; texte: string } | null>(null);
+  const regler = async (corps: { id: string; secret: string; modele: string } | { retirer: true }, reussite: string) => {
+    setOccupe(true); setMsg(null);
+    const r = await avecCle(c => reglerHiggs(c, corps));
+    setOccupe(false);
+    if (r.ok) { setHiggs(r.higgsfield); setId(''); setSecret(''); setMsg({ ok: true, texte: r.higgsfield.message || reussite }); }
+    else setMsg({ ok: false, texte: messageErreur(r as { err: string }) });
+  };
+  const pretes = liste.filter(i => i.etat === 'prete' && i.fichier);
+  return (
+    <>
+      <h3 className="tiroir-sous">Kami et les images (Higgsfield)</h3>
+      <p className="tiroir-intro">
+        Claude ne peint pas d’image. Avec une clé Higgsfield, Kami écrit la description et Higgsfield crée une vraie image en 2K
+        (fond de site, illustration, bannière). Chaque image se lance d’un toucher et se paie en crédits Higgsfield. La clé reste sur le serveur.
+      </p>
+      <details className="evolution-aide">
+        <summary>Créer la clé Higgsfield</summary>
+        <ol>
+          <li>Sur <a href="https://cloud.higgsfield.ai" target="_blank" rel="noopener noreferrer">cloud.higgsfield.ai</a>, connecte-toi, puis ouvre la page des clés d’API (API keys).</li>
+          <li>Crée une clé : Higgsfield donne un identifiant (Key ID) et un secret (Key Secret). Copie les deux.</li>
+          <li>Colle-les ici, chacun dans sa case, puis touche « Donner les images à Kami ».</li>
+        </ol>
+      </details>
+      {higgs && (
+        <p className="message" role="status">
+          {higgs.actif ? `Actif : clé terminant par ${higgs.fin}, modèle ${higgs.modele}.${higgs.message ? ` ${higgs.message}` : ''}` : 'Inactif : Kami décrit l’image, mais ne peut pas encore la créer.'}
+        </p>
+      )}
+      <form className="champs" onSubmit={e => { e.preventDefault(); void regler({ id: id.trim(), secret: secret.trim(), modele: modele.trim() }, 'Clé enregistrée sur le serveur.'); }}>
+        <Champ nom="Identifiant (Key ID)"><input value={id} onChange={e => setId(e.target.value)} autoComplete="off" spellCheck={false} /></Champ>
+        <Champ nom="Secret (Key Secret)"><input type="password" value={secret} onChange={e => setSecret(e.target.value)} autoComplete="off" spellCheck={false} /></Champ>
+        <details className="evolution-aide">
+          <summary>Réglage avancé : le modèle</summary>
+          <Champ nom="Chemin du modèle" aide="Laisse vide pour Seedream 4 (/bytedance/seedream/v4/text-to-image), très bon pour les paysages et les illustrations.">
+            <input value={modele} onChange={e => setModele(e.target.value)} placeholder="/bytedance/seedream/v4/text-to-image" autoComplete="off" spellCheck={false} />
+          </Champ>
+        </details>
+        <div className="evolution-actions">
+          <button type="submit" className="btn primary" disabled={!id.trim() || !secret.trim() || occupe}>{occupe ? 'Enregistrement…' : higgs?.actif ? 'Remplacer la clé' : 'Donner les images à Kami'}</button>
+          {higgs?.actif && <button type="button" className="btn" disabled={occupe} onClick={() => void regler({ retirer: true }, 'Clé retirée du serveur.')}>Retirer la clé</button>}
+        </div>
+      </form>
+      {msg && <p className={`message ${msg.ok ? 'bon' : 'mauvais'}`} role="status">{msg.texte}</p>}
+      {pretes.length > 0 && (
+        <>
+          <h3 className="tiroir-sous">Dernières images</h3>
+          <ul className="images-kami">
+            {pretes.slice(0, 8).map(i => {
+              const posee = contenu.theme.fond === 'photo' && contenu.theme.photo === i.fichier;
+              return (
+                <li key={i.ref}>
+                  <img src={urlMedia(i.fichier)} alt={`Image créée par Kami : ${i.description.slice(0, 100)}`} loading="lazy" />
+                  {posee
+                    ? <button type="button" className="btn" onClick={() => patcher({ theme: { fond: 'ciel' } }, true)}>Retirer du fond</button>
+                    : <button type="button" className="btn" onClick={() => patcher({ theme: { photo: i.fichier, fond: 'photo' } }, true)}>Mettre en fond</button>}
+                </li>
+              );
+            })}
+          </ul>
         </>
       )}
     </>

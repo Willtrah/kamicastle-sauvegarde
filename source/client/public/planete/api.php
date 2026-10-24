@@ -32,6 +32,10 @@ $ESSAIS      = $PRIVE . '/essais' . $BAC . '.json';
 $MEMOIRE     = $PRIVE . '/memoire' . $BAC . '.json';       // ce que Kami retient de Joanna (privé)
 $GITHUB      = $PRIVE . '/github' . $BAC . '.json';        // jeton GitHub des évolutions (0600, jamais renvoyé)
 $EVOLUTIONS  = $PRIVE . '/evolutions' . $BAC . '.json';    // évolutions du code confiées à Claude Code
+$HIGGS       = $PRIVE . '/higgsfield' . $BAC . '.json';    // clé Higgsfield des images (0600, jamais renvoyée)
+$IMAGES      = $PRIVE . '/images' . $BAC . '.json';        // images demandées à Higgsfield
+$MEDIAS_NOM  = 'medias' . $BAC;                               // même dossier que le mur de la chambre
+$MEDIAS      = $DOC . '/chambre/' . $MEDIAS_NOM;
 
 const MODELE_DEFAUT = 'claude-opus-5-5';      // demandé : le meilleur raisonnement pour la planète et l'assistante
 const MODELE_COMMENTAIRES = 'claude-haiku-5-5'; // les petits mots des îles : rapides et presque gratuits
@@ -60,6 +64,13 @@ function url_api(string $chemin): string
 }
 
 /** Adresse de l'API GitHub (le serveur de test local peut la remplacer ; jamais le vrai serveur). */
+/** Adresse de Higgsfield (images). Le serveur de test local (php -S) peut la remplacer ; jamais le vrai serveur. */
+function url_higgs(string $chemin): string
+{
+    $test = PHP_SAPI === 'cli-server' ? getenv('KAMI_HIGGS_API') : false;
+    return ($test ? rtrim((string)$test, '/') : 'https://api.higgsfield.ai') . $chemin;
+}
+
 function url_github(string $chemin): string
 {
     $test = PHP_SAPI === 'cli-server' ? getenv('KAMI_GITHUB_API') : false;
@@ -197,6 +208,7 @@ Règles :
 - Pas de dédicace, pas de signature, pas de ton romantique ou affectif, pas d'émoji sauf si elle en demande.
 - Ce que les opérations ne couvrent pas : une évolution (point 2). La boîte à idées (sujet = "idee", idee = sa demande reformulée en une ou deux phrases) reste pour ce qu'elle veut seulement noter pour plus tard, ou quand elle préfère ne pas lancer d'évolution.
 - Pour ajouter des œuvres, dessiner, prendre des notes ou changer la clé de la chambre : sujet = "tiroir" et tiroir = mur, dessin, carnet ou cle.
+- Les images (Higgsfield) : quand elle veut une vraie image (un fond HD, une photo, une illustration, une bannière), écris dans image une description complète en anglais, comme pour un illustrateur : sujet, plans, lumière, couleurs, style (« cinematic matte painting », « Studio Ghibli-like hand-painted », « 2D cut-out paper style »…), cadrage large, sans texte ni logo, sans personne réelle ni personnage protégé. Pour un fond de site : une scène calme sans élément important au centre, pour que le texte reste lisible. reponse dit en une phrase ce que tu vas créer ; la chambre montre la description, Joanna touche « Créer l'image », puis « Mettre en fond » si elle lui plaît. Sinon image = "". Une image ne remplace pas une évolution : pour un décor animé ou dessiné en code, c'est une évolution.
 - Tu peux aussi simplement discuter, conseiller (candidature, portfolio, présentation) et expliquer comment se servir du site d'après le guide (sujet = "question" ou "autre", sans opération).
 - reponse : en français, tutoiement, une ou deux phrases pour un changement ; jusqu'à 700 caractères pour une explication ou un conseil ; factuelle, sans point d'exclamation. Ne recopie pas le texte proposé : la chambre l'affiche avec un avant et un après, et Joanna l'applique elle-même.
 - Tu as l'heure exacte (ligne « Maintenant » de la demande) et un outil de recherche web : utilise-le seulement quand la question porte sur une information actuelle hors du site (actualité, studio, événement, salon, logiciel, météo…), cite la source en une phrase, et reste bref. Ta réponse finale est toujours le JSON demandé.
@@ -213,6 +225,7 @@ const SCHEMA_CHAMBRE = [
         'evolution'  => ['type' => 'string'],
         'memoriser'  => ['type' => 'string'],
         'oublier'    => ['type' => 'string'],
+        'image'      => ['type' => 'string'],
         'operations' => [
             'type' => 'array',
             'items' => [
@@ -228,7 +241,7 @@ const SCHEMA_CHAMBRE = [
             ],
         ],
     ],
-    'required' => ['sujet', 'reponse', 'tiroir', 'idee', 'evolution', 'memoriser', 'oublier', 'operations'],
+    'required' => ['sujet', 'reponse', 'tiroir', 'idee', 'evolution', 'memoriser', 'oublier', 'image', 'operations'],
     'additionalProperties' => false,
 ];
 
@@ -753,6 +766,193 @@ function suivre_evolutions(): array
         }
         ecrire_evolutions($actuelles);
     });
+    return $liste;
+}
+
+// ─── Images : Higgsfield (Claude ne génère pas d'image) ─────────────────────
+const MODELE_IMAGE_DEFAUT = '/bytedance/seedream/v4/text-to-image';   // Seedream 4 : paysages et illustrations, 2K
+const IMAGES_PAR_JOUR = 20;
+const FORMATS_IMAGE = ['16:9', '21:9', '4:3', '1:1', '3:4', '9:16'];
+const ETATS_IMAGE_FINIS = ['prete', 'echec'];
+
+function reglages_higgs(): array
+{
+    global $HIGGS;
+    $g = lire_json($HIGGS, []);
+    $g = is_array($g) ? $g : [];
+    $id = (string)($g['id'] ?? '');
+    $secret = (string)($g['secret'] ?? '');
+    $modele = (string)($g['modele'] ?? '');
+    $ok = preg_match('/^[A-Za-z0-9_-]{8,128}$/', $id) && preg_match('/^[A-Za-z0-9_.\-]{8,256}$/', $secret);
+    return [
+        'id' => $ok ? $id : '', 'secret' => $ok ? $secret : '',
+        'modele' => preg_match('~^(/[a-z0-9._-]+){2,6}$~', $modele) ? $modele : MODELE_IMAGE_DEFAUT,
+        'message' => texte($g['message'] ?? '', 300), 'maj' => (string)($g['maj'] ?? ''),
+    ];
+}
+
+function etat_higgs(): array
+{
+    $g = reglages_higgs();
+    return ['actif' => $g['id'] !== '', 'fin' => $g['id'] !== '' ? substr($g['id'], -4) : '', 'modele' => $g['modele'], 'message' => $g['message'], 'maj' => $g['maj']];
+}
+
+/** @return array{0:int,1:string,2:string} code HTTP, corps, erreur réseau */
+function http_higgs(string $methode, string $url, array $g, ?array $corps = null): array
+{
+    $ch = curl_init($url);
+    $entetes = ['Authorization: Key ' . $g['id'] . ':' . $g['secret'], 'Accept: application/json'];
+    $o = [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_USERAGENT => 'kami-planete/1'];
+    if ($methode !== 'GET') {
+        $o[CURLOPT_CUSTOMREQUEST] = $methode;
+    }
+    if ($corps !== null) {
+        $entetes[] = 'Content-Type: application/json';
+        $o[CURLOPT_POSTFIELDS] = json_encode($corps, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+    }
+    $o[CURLOPT_HTTPHEADER] = $entetes;
+    curl_setopt_array($ch, $o);
+    $rep = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $err = curl_error($ch);
+    unset($ch);
+    return [$code, is_string($rep) ? $rep : '', $err];
+}
+
+function images(): array
+{
+    global $IMAGES;
+    $l = lire_json($IMAGES, []);
+    return is_array($l) ? array_values(array_filter($l, 'is_array')) : [];
+}
+
+function ecrire_images(array $liste): void
+{
+    global $IMAGES;
+    ecrire_json($IMAGES, array_slice(array_values($liste), -40), 0600);
+}
+
+/** Ce que la chambre voit d'une image (jamais de clé). */
+function image_publique(array $e): array
+{
+    return [
+        'ref' => (string)($e['ref'] ?? ''), 'etat' => (string)($e['etat'] ?? ''), 'description' => (string)($e['description'] ?? ''),
+        'format' => (string)($e['format'] ?? ''), 'fichier' => (string)($e['fichier'] ?? ''), 'erreur' => (string)($e['erreur'] ?? ''),
+        'date' => (string)($e['date'] ?? ''),
+    ];
+}
+
+function images_pour_claude(): string
+{
+    $g = etat_higgs();
+    return $g['actif']
+        ? 'Images : Higgsfield est réglé (génération d’images réelles). Tu peux proposer une image (champ image).'
+        : 'Images : Higgsfield n’est pas encore réglé (tiroir La clé). Tu peux quand même proposer l’image (champ image) : la chambre dira qu’il faut d’abord poser la clé.';
+}
+
+/** Lance une image. Renvoie [entrée, erreur]. */
+function lancer_image(string $description, string $format): array
+{
+    $g = reglages_higgs();
+    if ($g['id'] === '') {
+        return [null, 'higgs_absent'];
+    }
+    $aujourdhui = gmdate('Y-m-d');
+    if (count(array_filter(images(), fn($e) => str_starts_with((string)($e['date'] ?? ''), $aujourdhui))) >= IMAGES_PAR_JOUR) {
+        return [null, 'plafond_images'];
+    }
+    $url = url_higgs($g['modele']);
+    [$code, $corps, $err] = http_higgs('POST', $url, $g, ['prompt' => $description, 'aspect_ratio' => $format, 'resolution' => '2K']);
+    if ($code >= 400 && $code < 500 && $code !== 401 && $code !== 403) {
+        // Un modèle qui ne connaît pas ces réglages : on réessaie avec la description seule.
+        [$code, $corps, $err] = http_higgs('POST', $url, $g, ['prompt' => $description]);
+    }
+    if ($code === 401 || $code === 403) {
+        return [null, 'higgs_refuse'];
+    }
+    $j = json_decode($corps, true);
+    $id = is_array($j) ? (string)($j['request_id'] ?? '') : '';
+    if ($code < 200 || $code >= 300 || !preg_match('/^[A-Za-z0-9_-]{6,80}$/', $id)) {
+        return [null, $code === 402 ? 'higgs_credits' : 'higgs_injoignable'];
+    }
+    $e = ['ref' => 'img-' . bin2hex(random_bytes(5)), 'requete' => $id, 'etat' => 'en_cours', 'description' => $description, 'format' => $format, 'fichier' => '', 'erreur' => '', 'date' => gmdate('c')];
+    avec_verrou(function () use ($e) { $l = images(); $l[] = $e; ecrire_images($l); });
+    return [$e, ''];
+}
+
+/** Récupère une image finie et la range dans les médias du site. Renvoie le chemin relatif (medias/…) ou ''. */
+function ranger_image(string $url, string $ref): string
+{
+    global $MEDIAS, $MEDIAS_NOM;
+    $test = PHP_SAPI === 'cli-server' && getenv('KAMI_HIGGS_API');
+    if (!preg_match($test ? '~^https?://~' : '~^https://~', $url)) {
+        return '';
+    }
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 40, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3,
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | ($test ? CURLPROTO_HTTP : 0), CURLOPT_MAXFILESIZE => 25 * 1024 * 1024, CURLOPT_USERAGENT => 'kami-planete/1']);
+    $octets = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    unset($ch);
+    if (!is_string($octets) || $code !== 200 || strlen($octets) < 1000 || strlen($octets) > 25 * 1024 * 1024) {
+        return '';
+    }
+    $info = @getimagesizefromstring($octets);
+    $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$info['mime'] ?? ''] ?? '';
+    if ($ext === '') {
+        return '';
+    }
+    if (!is_dir($MEDIAS)) {
+        @mkdir($MEDIAS, 0755, true);
+    }
+    if (!is_file($MEDIAS . '/.htaccess')) {
+        @file_put_contents($MEDIAS . '/.htaccess', "Options -Indexes -ExecCGI\n<FilesMatch \"\\.(php|phtml|php[0-9]|phar|pl|py|cgi|sh)$\">\n  Require all denied\n</FilesMatch>\n");
+    }
+    $nom = 'kami-' . preg_replace('/[^a-z0-9-]/', '', $ref) . '.' . $ext;
+    return @file_put_contents($MEDIAS . '/' . $nom, $octets) ? $MEDIAS_NOM . '/' . $nom : '';
+}
+
+/** Met à jour les images en cours (au plus une fois toutes les 3 secondes). */
+function suivre_images(): array
+{
+    $g = reglages_higgs();
+    $liste = images();
+    if ($g['id'] === '') {
+        return $liste;
+    }
+    $change = false;
+    foreach ($liste as $i => $e) {
+        if (in_array($e['etat'] ?? '', ETATS_IMAGE_FINIS, true) || time() - (int)strtotime((string)($e['vu'] ?? '1970-01-01')) < 3) {
+            continue;
+        }
+        $liste[$i]['vu'] = gmdate('c');
+        $change = true;
+        [$code, $corps] = http_higgs('GET', url_higgs('/requests/' . rawurlencode((string)$e['requete']) . '/status'), $g);
+        $j = $code === 200 ? json_decode($corps, true) : null;
+        $statut = is_array($j) ? (string)($j['status'] ?? '') : '';
+        if ($statut === 'completed') {
+            $url = (string)($j['images'][0]['url'] ?? '');
+            $fichier = $url !== '' ? ranger_image($url, (string)$e['ref']) : '';
+            $liste[$i]['etat'] = $fichier !== '' ? 'prete' : 'echec';
+            $liste[$i]['fichier'] = $fichier;
+            $liste[$i]['erreur'] = $fichier !== '' ? '' : 'L’image est faite mais n’a pas pu être rangée sur le site.';
+        } elseif (in_array($statut, ['failed', 'nsfw', 'canceled'], true)) {
+            $liste[$i]['etat'] = 'echec';
+            $liste[$i]['erreur'] = $statut === 'nsfw' ? 'Higgsfield a refusé cette description (modération).' : 'Higgsfield n’a pas pu faire cette image.';
+        } elseif (time() - (int)strtotime((string)$e['date']) > 900) {
+            $liste[$i]['etat'] = 'echec';
+            $liste[$i]['erreur'] = 'Higgsfield n’a pas répondu à temps.';
+        }
+    }
+    if ($change) {
+        avec_verrou(function () use ($liste) {
+            $actuelles = images();
+            $parRef = [];
+            foreach ($liste as $e) { $parRef[$e['ref']] = $e; }
+            foreach ($actuelles as $k => $e) { if (isset($parRef[$e['ref']])) { $actuelles[$k] = $parRef[$e['ref']]; } }
+            ecrire_images($actuelles);
+        });
+    }
     return $liste;
 }
 
@@ -1303,7 +1503,7 @@ function chambre(): never
     reserver_question($r);
 
     $donnees = GUIDE_SITE . "\n\nDate du jour : " . gmdate('Y-m-d') . ".\n\n"
-        . memoire_pour_claude() . "\n\n" . evolutions_pour_claude() . "\n\n"
+        . memoire_pour_claude() . "\n\n" . evolutions_pour_claude() . "\n" . images_pour_claude() . "\n\n"
         . ($profil !== '' ? "Profil du CV de Joanna (n'y ajoute rien) :\n{$profil}\n\n" : '')
         . "Contenu actuel du site (JSON) :\n" . json_encode($etat, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE);
     $msg = '';
@@ -1348,6 +1548,7 @@ function chambre(): never
         'evolution'  => $evolution,
         'retenu'     => $retenu['texte'] ?? '',
         'oublie'     => $oubli,
+        'image'      => texte_long($j['image'] ?? '', 1500),
         'operations' => $ops,
         'modele'     => $r['modele'],
     ]);
@@ -1374,7 +1575,7 @@ if ($action === 'chambre') {
 }
 
 // Tout ce qui suit : seulement avec la clé de la chambre.
-if (!in_array($action, ['reglages', 'regler', 'memoire', 'oublier', 'github', 'github_regler', 'evoluer', 'evolutions', 'annuler_evolution'], true)) {
+if (!in_array($action, ['reglages', 'regler', 'memoire', 'oublier', 'github', 'github_regler', 'evoluer', 'evolutions', 'annuler_evolution', 'images', 'images_regler', 'image_creer'], true)) {
     sortir(['ok' => false, 'err' => 'inconnu'], 404);
 }
 controler_origine();
@@ -1416,6 +1617,44 @@ if ($action === 'github_regler') {
         sortir(['ok' => false, 'err' => 'ecriture'], 500);
     }
     sortir(['ok' => true, 'github' => etat_github()]);
+}
+
+// Les images (Higgsfield) : la clé, en créer une, les suivre.
+if ($action === 'images') {
+    sortir(['ok' => true, 'higgsfield' => etat_higgs(), 'images' => array_map('image_publique', array_reverse(suivre_images()))]);
+}
+if ($action === 'images_regler') {
+    $p = corps_json();
+    if (!empty($p['retirer'])) {
+        @unlink($HIGGS);
+        sortir(['ok' => true, 'higgsfield' => etat_higgs()]);
+    }
+    $id = preg_replace('/\s+/', '', (string)($p['id'] ?? '')) ?? '';
+    $secret = preg_replace('/\s+/', '', (string)($p['secret'] ?? '')) ?? '';
+    $modele = trim((string)($p['modele'] ?? ''));
+    if (!preg_match('/^[A-Za-z0-9_-]{8,128}$/', $id) || !preg_match('/^[A-Za-z0-9_.\-]{8,256}$/', $secret)) {
+        sortir(['ok' => false, 'err' => 'higgs_format'], 400);
+    }
+    if ($modele !== '' && !preg_match('~^(/[a-z0-9._-]+){2,6}$~', $modele)) {
+        sortir(['ok' => false, 'err' => 'higgs_modele'], 400);
+    }
+    if (!ecrire_json($HIGGS, ['id' => $id, 'secret' => $secret, 'modele' => $modele, 'message' => 'Clé posée : elle sera vérifiée à la première image.', 'maj' => gmdate('c')], 0600)) {
+        sortir(['ok' => false, 'err' => 'ecriture'], 500);
+    }
+    sortir(['ok' => true, 'higgsfield' => etat_higgs()]);
+}
+if ($action === 'image_creer') {
+    $p = corps_json();
+    $description = texte_long($p['description'] ?? '', 1500);
+    $format = in_array($p['format'] ?? '', FORMATS_IMAGE, true) ? $p['format'] : '16:9';
+    if (mb_strlen($description) < 8) {
+        sortir(['ok' => false, 'err' => 'vide'], 400);
+    }
+    [$e, $err] = lancer_image($description, $format);
+    if ($e === null) {
+        sortir(['ok' => false, 'err' => $err], $err === 'higgs_absent' ? 400 : ($err === 'plafond_images' ? 429 : 502));
+    }
+    sortir(['ok' => true, 'image' => image_publique($e)]);
 }
 
 // Les évolutions : les suivre, en lancer une, en annuler une.

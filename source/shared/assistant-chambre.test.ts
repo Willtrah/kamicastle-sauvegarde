@@ -201,5 +201,5 @@ it('décors : un décor prêt se pose tout de suite, une description part au rai
   // Seuls les décors enregistrés dans shared/decors.ts passent.
   expect(nettoyerOperations([{ champ: 'theme.fond', valeur: 'Prairie' }, { champ: 'theme.fond', valeur: 'jungle' }], etat())).toEqual([{ champ: 'theme.fond', cle: '', valeur: 'prairie', note: '' }]);
   expect(sansEffet(op, enPrairie)).toBe(true);
-  expect(contexteAssistante(etat(), { oeuvres: 0, publiques: 0 }).theme.decors.map(d => d.id)).toEqual(['ciel', 'prairie']);
+  expect(contexteAssistante(etat(), { oeuvres: 0, publiques: 0 }).theme.decors.map(d => d.id)).toEqual(['ciel', 'prairie', 'photo']);
 });

@@ -20,7 +20,8 @@ import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSoun
 import { FrostCursorWake } from './components/FrostCursorWake';
 import { FrostDendrites } from './components/FrostDendrites';
 import { NexusCanvas } from './components/NexusCanvas';
-import { SCENES_DECOR } from './decors';
+import { SCENES_DECOR, FondPhoto } from './decors';
+import { urlMedia } from './studio/api';
 import { appliquerFusion, appliquerTeinte, ecouterNexus, lireFusion, lireNexus } from './nexus';
 import { appliquerPalettePerso } from './palette';
 import { InterrupteurMode } from './components/Modes';
@@ -221,7 +222,7 @@ export default function App() {
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
-    {(()=>{const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;return Decor?<Decor dark={dark}/>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
+    {(()=>{if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;return Decor?<Decor dark={dark}/>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
     <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
     <FrostDendrites freezing={freezing}/>
     <FrostCursorWake active={ice}/>

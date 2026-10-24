@@ -3730,3 +3730,9 @@ html[data-nexus="true"][data-fusion-level="transcendance"] .offer-panel {
 /* Sur un décor (autre que le ciel), les panneaux laissent voir le décor (flouté) sans perdre la lisibilité du texte. */
 html[data-fond]:not([data-fond="ciel"])[data-theme="dark"]:not([data-nexus="true"]):not([data-ice="true"]) { --glass: rgba(6, 12, 16, 0.64); --glass-elevated: rgba(8, 14, 20, 0.78); }
 html[data-fond]:not([data-fond="ciel"])[data-theme="light"]:not([data-nexus="true"]):not([data-ice="true"]) { --glass: rgba(255, 255, 255, 0.76); }
+
+/* ── Image de fond créée par Kami (theme.fond = photo) ─────────────────────── */
+.fond-photo { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #05050b center / cover no-repeat; }
+.fond-photo-voile { position: absolute; inset: 0; }
+.fond-photo-voile.est-sombre { background: linear-gradient(180deg, rgba(4, 6, 14, 0.42) 0%, rgba(4, 6, 14, 0.22) 45%, rgba(4, 6, 14, 0.55) 100%); }
+.fond-photo-voile.est-clair { background: linear-gradient(180deg, rgba(255, 253, 248, 0.38) 0%, rgba(255, 253, 248, 0.18) 50%, rgba(255, 253, 248, 0.45) 100%); }

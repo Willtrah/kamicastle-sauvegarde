@@ -227,7 +227,7 @@ function contenu_defaut(): array
                 'linkedin' => '', 'email' => '', 'reel' => '', 'portfolio' => '',
             ],
         ],
-        'theme' => ['palette' => 'nuit', 'mode' => '', 'nexus' => 'rouge', 'perso' => null, 'fond' => 'ciel'],
+        'theme' => ['palette' => 'nuit', 'mode' => '', 'nexus' => 'rouge', 'perso' => null, 'fond' => 'ciel', 'photo' => ''],
         'textes' => [],
         'commissions' => ['ouvert' => false, 'intro' => '', 'tarifs' => [], 'conditions' => '', 'places' => ''],
         'mur' => [],
@@ -315,6 +315,14 @@ function appliquer_site(array $c, array $p): array
         }
         if (isset($p['theme']['nexus']) && in_array($p['theme']['nexus'], ['rouge', 'bleu'], true)) {
             $c['theme']['nexus'] = $p['theme']['nexus'];
+        }
+        // L'image de fond (créée par Kami avec Higgsfield, ou une image du mur) : un fichier des médias du site.
+        if (array_key_exists('photo', $p['theme'])) {
+            global $MEDIAS, $MEDIAS_NOM;
+            $ph = is_string($p['theme']['photo']) ? $p['theme']['photo'] : '';
+            if ($ph === '' || (preg_match('~^' . preg_quote($MEDIAS_NOM, '~') . '/([a-z0-9_-]{1,80}\.(?:webp|jpe?g|png))$~', $ph, $m) && is_file($MEDIAS . '/' . $m[1]))) {
+                $c['theme']['photo'] = $ph;
+            }
         }
         // Tout identifiant de décor (shared/decors.ts) : un décor ajouté côté site n'a pas besoin de toucher ce script.
         if (isset($p['theme']['fond']) && is_string($p['theme']['fond']) && preg_match('/^[a-z0-9][a-z0-9-]{0,29}$/', $p['theme']['fond'])) {

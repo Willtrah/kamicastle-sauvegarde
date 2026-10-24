@@ -40,9 +40,10 @@ Ordre d'autorité : `AGENTS.md` > `docs/MISSION.md` > `docs/DIRECTION_ARTISTIQUE
 | Vitest | 4 (`jsdom`, Testing Library) | `source/shared/*.test.ts`, `client/src/*.test.ts` | Tests ; la logique nouvelle a son test |
 | Playwright, axe-core, Lighthouse | npm (développement) | `source/scripts/recette-*.mjs`, `lighthouse.mjs` | Recette visuelle et accessibilité (lancées par un humain ou un agent qui a un terminal) |
 | Claude (API Anthropic) | Opus 5.5 ; îles en Haiku 5.5 | `client/public/planete/api.php` (protégé) | Le raisonnement de Kami ; la clé reste sur le serveur |
+| Higgsfield (API) | `https://api.higgsfield.ai`, modèle par défaut Seedream 4 (`/bytedance/seedream/v4/text-to-image`), 2K | `client/public/planete/api.php` (protégé) ; clé dans `kami_prive/higgsfield.json` | Les vraies images (fond de site, illustration) : Kami écrit la description, Joanna lance ; l'image est rangée dans `chambre/medias/` |
 | Claude Code | GitHub Actions | `.github/workflows/kami-evolution.yml` (protégé) | Les évolutions du code demandées à Kami |
 
-Ce qui n'existe pas et qu'il ne faut pas inventer : aucun générateur d'images, aucune banque d'images, aucune bibliothèque d'animation (GSAP, Framer Motion, Lottie). Les illustrations du site sont **dessinées en code** (SVG, Canvas) ou viennent du **mur de Joanna** (ses images, `urlMedia()`).
+Ce qui n'existe pas et qu'il ne faut pas inventer : aucune banque d'images, aucune bibliothèque d'animation (GSAP, Framer Motion, Lottie). Les illustrations du site sont **dessinées en code** (SVG, Canvas), **créées par Higgsfield** à la demande de Kami (§ 8.8), ou viennent du **mur de Joanna** (ses images, `urlMedia()`).
 
 ---
 
@@ -205,6 +206,14 @@ Dans `utils/sound.ts`, synthétisé avec Web Audio (oscillateurs, bruit filtré,
 
 Ses images sont sur le mur (`contenu.mur`, chaque élément a `fichier` et `mini`) ; URL avec `urlMedia(item.fichier)`. Ne jamais placer une image trouvée ailleurs : droits inconnus.
 
+### 8.8 Une vraie image (photo, peinture, illustration) avec Higgsfield
+
+Claude ne génère pas d'image ; Kami décrit, Higgsfield peint. Dans la chambre, Kami renvoie un champ `image` (description en anglais) : la carte « Image à créer avec Higgsfield » la montre, Joanna touche « Créer l'image », l'image arrive en 2K dans `chambre/medias/kami-img-….png|jpg|webp`, puis « Mettre en fond » pose `theme.photo` et `theme.fond = 'photo'` (composant `FondPhoto` de `client/src/decors.tsx`, couvrant, avec un voile pour la lisibilité).
+
+Une bonne description : sujet, plans (premier plan, lointain), lumière et heure, palette, style (« cinematic matte painting », « hand-painted animation background », « 2D cut-out paper »), cadrage large, **centre calme** (le texte du site passe devant), « no text, no logo », jamais de personne réelle ni de personnage protégé. Format 16:9 pour un fond, 21:9 pour une bannière.
+
+Pour un décor **animé** ou qui doit réagir à la palette, c'est un décor en code (§ 8.1), pas une image.
+
 ### 8.7 Couleurs nouvelles
 
 Ne pas ajouter de couleurs en dur : demander une palette (Kami pose une palette sur mesure directement) ou utiliser les jetons. Pour un élément qui doit avoir sa propre couleur (un décor), la choisir en accord avec les jetons de la palette « nuit » et vérifier le contraste du texte posé dessus.
@@ -231,7 +240,7 @@ Le workflow vérifie seul : types (`npm run check`), tests (`npx vitest run`), c
 
 | Limite | Pourquoi | Ce qu'on fait |
 |---|---|---|
-| Pas de photo ni d'illustration peinte générée | Claude écrit du texte et du code, il ne génère pas d'image | Dessiner en code (§ 8.1, de bonne qualité), ou utiliser une image du mur de Joanna |
+| Claude ne génère pas d'image | Claude écrit du texte et du code | Higgsfield (§ 8.8) quand la clé est posée ; sinon dessiner en code (§ 8.1) ou une image du mur |
 | Scripts du serveur (`*.php`), `package.json`, configuration de construction | Ils gardent les clés et tournent avec des droits ; une évolution ne peut pas les toucher | Les décors, textes et rubriques n'en ont pas besoin ; sinon, la boîte à idées |
 | Pas de nouvelle dépendance npm | Pas de `npm install` pendant une évolution | Faire avec React, three.js, Canvas, SVG et CSS |
 | Pas de navigateur pendant l'évolution | Claude Code n'a ni commande ni réseau | Relire soigneusement ; le workflow vérifie types, tests et construction |
