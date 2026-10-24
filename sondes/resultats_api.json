@@ -1,0 +1,812 @@
+[
+ {
+  "url": "https://remoteok.com/api?tag=animation",
+  "code": 200,
+  "taille": 15417,
+  "genre": "json",
+  "cles": [
+   "slug",
+   "id",
+   "epoch",
+   "date",
+   "company",
+   "company_logo",
+   "position",
+   "tags",
+   "description",
+   "location",
+   "apply_url",
+   "salary_min",
+   "salary_max",
+   "logo",
+   "url"
+  ],
+  "nb": 4,
+  "pertinents": [
+   "2D Artist"
+  ],
+  "exemples": [
+   "2D Artist",
+   "Expression of Interest SMG Studio",
+   "3D Modeling & Python Specialist Freelance AI Trainer Project",
+   "VFX Artist AI Training Vancouver Canada"
+  ]
+ },
+ {
+  "url": "https://remoteok.com/api?tag=design",
+  "code": 200,
+  "taille": 617845,
+  "genre": "json",
+  "cles": [
+   "slug",
+   "id",
+   "epoch",
+   "date",
+   "company",
+   "company_logo",
+   "position",
+   "tags",
+   "description",
+   "location",
+   "apply_url",
+   "salary_min",
+   "salary_max",
+   "logo",
+   "url"
+  ],
+  "nb": 100,
+  "pertinents": [],
+  "exemples": [
+   "Accounting and Implementation Manager",
+   "Accounting & Finance Manager",
+   "Technical Account Manager",
+   "SAP RE FX Consultant",
+   "Associate Data Scientist"
+  ]
+ },
+ {
+  "url": "https://remoteok.com/api?tag=illustration",
+  "code": 200,
+  "taille": 400,
+  "genre": "json",
+  "cles": [],
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "https://remotive.com/api/remote-jobs?category=design",
+  "code": 200,
+  "taille": 114847,
+  "genre": "json",
+  "cles": [
+   "00-warning",
+   "0-legal-notice",
+   "job-count",
+   "total-job-count",
+   "jobs"
+  ],
+  "nb": 10,
+  "pertinents": [],
+  "exemples": [
+   "AI Trainer - Video Annotation",
+   "Software Engineer, AI Coding Tasks",
+   "Tech Lead Full-Stack Rails Engineer",
+   "Remote Office Assistant",
+   "Inside Sales Contractor"
+  ]
+ },
+ {
+  "url": "https://remotive.com/api/remote-jobs?search=animation",
+  "code": 200,
+  "taille": 114847,
+  "genre": "json",
+  "cles": [
+   "00-warning",
+   "0-legal-notice",
+   "job-count",
+   "total-job-count",
+   "jobs"
+  ],
+  "nb": 10,
+  "pertinents": [],
+  "exemples": [
+   "AI Trainer - Video Annotation",
+   "Software Engineer, AI Coding Tasks",
+   "Tech Lead Full-Stack Rails Engineer",
+   "Remote Office Assistant",
+   "Inside Sales Contractor"
+  ]
+ },
+ {
+  "url": "https://himalayas.app/jobs/api?limit=50",
+  "code": 200,
+  "taille": 141342,
+  "genre": "json",
+  "cles": [
+   "comments",
+   "updatedAt",
+   "offset",
+   "limit",
+   "totalCount",
+   "nextCursor",
+   "jobs"
+  ],
+  "nb": 20,
+  "pertinents": [],
+  "exemples": [
+   "Senior Associate, Client Solutions- Network Solutions",
+   "Underwriter (Real Estate Investment Lending)",
+   "Product Builder, Merchant Portal",
+   "Senior PVD Equipment Engineer",
+   "Law Clerk (2L or 3L) - Remote (Illinois or Wisconsin)"
+  ]
+ },
+ {
+  "url": "https://himalayas.app/jobs/api/search?q=animator",
+  "code": 200,
+  "taille": 104260,
+  "genre": "json",
+  "cles": [
+   "comments",
+   "updatedAt",
+   "offset",
+   "limit",
+   "totalCount",
+   "jobs"
+  ],
+  "nb": 20,
+  "pertinents": [
+   "Game Animator (Character & Combat Animation)",
+   "Technical Animator / Senior Technical Animator — Quadrupeds, Unreal Engine",
+   "Senior Gameplay Animator",
+   "Senior Gameplay Animator",
+   "Animator",
+   "3D Senior Animator (freelancer)",
+   "Animator",
+   "3D Gameplay Animator (Freelance)",
+   "Animateur(-trice) de jouabilité sénior(e) / Senior Gameplay Animator - Remote",
+   "3D Animator",
+   "Senior Animator",
+   "Character Performance Animator",
+   "Senior Gameplay Animator",
+   "Animation Designer",
+   "2D Animator"
+  ],
+  "exemples": [
+   "Game Animator (Character & Combat Animation)",
+   "Technical Animator / Senior Technical Animator — Quadrupeds, Unreal Engine",
+   "Senior Gameplay Animator",
+   "Senior Gameplay Animator",
+   "Animator"
+  ]
+ },
+ {
+  "url": "https://himalayas.app/jobs/api/search?q=motion%20designer",
+  "code": 200,
+  "taille": 119139,
+  "genre": "json",
+  "cles": [
+   "comments",
+   "updatedAt",
+   "offset",
+   "limit",
+   "totalCount",
+   "jobs"
+  ],
+  "nb": 20,
+  "pertinents": [
+   "Staff Motion Designer - 3D",
+   "Motion Designer",
+   "Senior Motion Designer",
+   "Creative (Motion Design)",
+   "Senior Motion Designer",
+   "Senior Motion Designer",
+   "Broadcast Motion Designer- 1648",
+   "Motion Designer",
+   "Motion Graphic Designer",
+   "Senior Motion Graphic Designer",
+   "Freelance/ Project Based Motion Designer",
+   "Motion Designer / Video Editor (Contract)",
+   "Junior 2D Motion Designer",
+   "Senior Manager, Motion Designer (EU)",
+   "Project-Based Motion Graphic Designer"
+  ],
+  "exemples": [
+   "Staff Motion Designer - 3D",
+   "Motion Designer",
+   "Senior Motion Designer",
+   "Creative (Motion Design)",
+   "Senior Motion Designer"
+  ]
+ },
+ {
+  "url": "https://jobicy.com/api/v2/remote-jobs?count=50&tag=animation",
+  "code": 200,
+  "taille": 80265,
+  "genre": "json",
+  "cles": [
+   "apiVersion",
+   "documentationUrl",
+   "friendlyNotice",
+   "jobCount",
+   "lastUpdate",
+   "nextCursor",
+   "hasMore",
+   "appliedFilters",
+   "jobs",
+   "statusCode",
+   "success"
+  ],
+  "nb": 10,
+  "pertinents": [
+   "Creative (Motion Design)"
+  ],
+  "exemples": [
+   "UI Artist for Games",
+   "Senior Manager, Visual Design",
+   "Learning Experience Designer",
+   "Creative (Motion Design)",
+   "C++/Rust Graphics and Windowing System Software Engineer - Mir"
+  ]
+ },
+ {
+  "url": "https://jobicy.com/api/v2/remote-jobs?count=50&industry=design-multimedia",
+  "code": 200,
+  "taille": 265415,
+  "genre": "json",
+  "cles": [
+   "apiVersion",
+   "documentationUrl",
+   "friendlyNotice",
+   "jobCount",
+   "lastUpdate",
+   "nextCursor",
+   "hasMore",
+   "appliedFilters",
+   "jobs",
+   "statusCode",
+   "success"
+  ],
+  "nb": 31,
+  "pertinents": [
+   "Creative (Motion Design)",
+   "Creative (Illustrator)"
+  ],
+  "exemples": [
+   "Senior Product Designer",
+   "UI Artist for Games",
+   "Staff Product Designer",
+   "Senior Product Designer (Fully Remote - anywhere in South America)",
+   "Content Designer II (Remote Eligible - Costa Rica)"
+  ]
+ },
+ {
+  "url": "https://www.workingnomads.com/api/exposed_jobs/",
+  "code": 200,
+  "taille": 188352,
+  "genre": "json",
+  "cles": [
+   "url",
+   "title",
+   "description",
+   "company_name",
+   "category_name",
+   "tags",
+   "location",
+   "pub_date"
+  ],
+  "nb": 41,
+  "pertinents": [],
+  "exemples": [
+   "Senior Angular Developer",
+   "Senior DevOps Engineer",
+   "Quality Assurance Rater - Spanish speakers in Spain",
+   "Quality Assurance Rater - French speakers in France",
+   "Quality Assurance Rater - German speakers in Germany"
+  ]
+ },
+ {
+  "url": "https://www.arbeitnow.com/api/job-board-api",
+  "code": 200,
+  "taille": 4285435,
+  "genre": "json",
+  "cles": [
+   "data",
+   "links",
+   "meta"
+  ],
+  "nb": 300,
+  "pertinents": [],
+  "exemples": [
+   "HR-Generalist (m/w/d) – Personaladministration, Recruiting & Digitalisierung",
+   "IT-Generalist (m/w/d) – Linux, IT-Support & Digitalisierung",
+   "Associate Director Marketing Lifecycle, CC outbound",
+   "Associate Director, Customer Compensation & Policy",
+   "Tactical Data Link Expert (All Genders)"
+  ]
+ },
+ {
+  "url": "https://www.arbeitnow.com/api/job-board-api?page=2",
+  "code": 200,
+  "taille": 2222496,
+  "genre": "json",
+  "cles": [
+   "data",
+   "links",
+   "meta"
+  ],
+  "nb": 300,
+  "pertinents": [
+   "Senior Product Designer - Store layout (f/m/d)"
+  ],
+  "exemples": [
+   "Account Director, Southern Europe - Public Sector",
+   "Account Director, Private Sector (DACH)",
+   "Account Director, Private Sector (CEE & Central Asia)",
+   "IT Cloud Administrator (f/m/d)",
+   "Staff Product Manager - Platform"
+  ]
+ },
+ {
+  "url": "https://www.artstation.com/api/v2/jobs/public/jobs.json?page=1",
+  "code": 400,
+  "debut": "{\"data\":\"per_page should be given\"}"
+ },
+ {
+  "url": "https://www.artstation.com/api/v2/jobs/public/jobs.json?page=1&per_page=50&sorting=recent",
+  "code": 200,
+  "taille": 408330,
+  "genre": "json",
+  "cles": [
+   "total_count",
+   "data"
+  ],
+  "nb": 100,
+  "pertinents": [
+   "2D Rigger and Animator for Character Paintings",
+   "Senior 3D Character Modeller",
+   "Senior Animator",
+   "Character Rigger",
+   "Marketing Illustrator – Creatives Studio",
+   "AI Video Producer / Video Animator",
+   "Lead Character Artist",
+   "3D Rigger",
+   "Concept Artist",
+   "3D Animator",
+   "3D Character Artist",
+   "Senior Gameplay Animator",
+   "Spine Animator",
+   "Senior Animation Engineer | Unity3D | Remote | Stylized Games",
+   "Graphiste 2D/3D (H/F)"
+  ],
+  "exemples": [
+   "Draft + Ink Artist ",
+   "Kinkoid",
+   "2D Rigger and Animator for Character Paintings",
+   "Ink It Thru Publishing",
+   "Junior Game Developer"
+  ]
+ },
+ {
+  "url": "https://www.artstation.com/jobs.json",
+  "code": 200,
+  "taille": 91603,
+  "genre": "html",
+  "debut": "<!doctype html> <html lang=\"en\" data-beasties-container> <head><base href=\"/\"> <meta content=\"website\" property=\"og:type\" /><meta content=\"ArtStation\" property=\"og:site_name\" /><meta conten",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "https://www.artstation.com/api/v2/jobs/jobs.json?page=1",
+  "code": 500,
+  "debut": "An unhandled lowlevel error occurred. The application logs may have details.\n"
+ },
+ {
+  "url": "https://hitmarker.net/api/jobs",
+  "code": 404,
+  "debut": "{\"name\":\"Not Found\",\"message\":\"Page not found.\",\"code\":0,\"error\":\"Page not found.\",\"status\":404}"
+ },
+ {
+  "url": "https://hitmarker.net/jobs?format=json",
+  "code": 200,
+  "taille": 67094,
+  "genre": "html",
+  "debut": "<!DOCTYPE html> <html lang=\"en\" data-theme=\"dark\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"home\" href=\"https:/",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "https://hitmarker.net/sitemap.xml",
+  "code": 200,
+  "taille": 1462,
+  "genre": "html",
+  "debut": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> <sitemap> <loc>https://hitmarker.net/sitemap-jobs.xml/p1</loc> ",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "https://www.workwithindies.com/api/jobs",
+  "code": 404,
+  "debut": "<!DOCTYPE html><!-- Last Published: Mon Oct 19 2026 15:47:41 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain=\"www.workwithindies.com\" data-wf-page=\"5e97cc25234469d940e07967\" data-wf-site"
+ },
+ {
+  "url": "https://workwithindies.com/careers.json",
+  "code": 200,
+  "taille": 629,
+  "genre": "html",
+  "debut": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003}Tao�0\u0010�+�U� A �\u0005J�Ik;ih�:��˖i2��x8vd;e\u0011��B�\u0012h�/�{�{��Η-�h d�%�\u0005'3r WW\u0010\u000e��p\u0015\u000e�`ʮF4\u0004>%=� P\u0007�QaZ8\b\u0007��E8y\u001aNf��l8\u000eF��\u000fL�A���o֒�ʥ�\u0004h�}c�\u0011�{ ��P\\o\u0002�\u0019uB��@&)\u0003?\"�s����o�Yo�K0Q� �N#ҽ���yM���b2�0W � �",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "https://www.animationireland.com/feed/",
+  "code": 200,
+  "taille": 66500,
+  "genre": "xml",
+  "liens": [
+   "https://animationireland.com/",
+   "https://animationireland.com/an-evening-with-pixars-nicole-paradis-grindle/",
+   "https://animationireland.com/budget-2027/"
+  ],
+  "nb": 10,
+  "pertinents": [
+   "Budget 2027 a ‘Missed Opportunity’ for Ireland&#8217;s World-Leading Animation Industry, says Animation Ireland",
+   "Irish-Australian Co-production Opportunities in Animation",
+   "Kilkenny Animated Unveils 2026 Programme with Guest Director Naoko Yamada Headlining a Global Industry Line-Up",
+   "TG4 announces Irish Language Animation Development funding!",
+   "Animation Ireland at Annecy!",
+   "ANiMPACT: New Sustainability Standards for Animation and Free Green Animation Training",
+   "StoryToys proudly sponsors,  the Careers &#038; Recruitment Fair at Animation Dingle"
+  ],
+  "exemples": [
+   "An evening with Pixar&#8217;s Nicole Paradis Grindle",
+   "Budget 2027 a ‘Missed Opportunity’ for Ireland&#8217;s World-Leading Animation Industry, says Animation Ireland",
+   "Irish-Australian Co-production Opportunities in Animation",
+   "Kilkenny Animated Unveils 2026 Programme with Guest Director Naoko Yamada Headlining a Global Industry Line-Up",
+   "TG4 announces Irish Language Animation Development funding!"
+  ]
+ },
+ {
+  "url": "https://forticheprod.com/feed/",
+  "code": 200,
+  "taille": 62561,
+  "genre": "xml",
+  "liens": [
+   "https://forticheprod.com/",
+   "https://forticheprod.com/blog/strategies-2026-awards-2-major-honors-for-fortiches-arcane-exhibition-at-the-annecy-festival/",
+   "https://forticheprod.com/news/meilleure-serie-de-tous-les-temps/"
+  ],
+  "nb": 10,
+  "pertinents": [
+   "Fortiche x Inoxtag: animated teaser for the Valorant “Road to Immo” Twitch challenge!",
+   "Shaping the future: Fortiche at the heart of the French animation boom",
+   "Fortiche at the Senate: standing up for animation excellence"
+  ],
+  "exemples": [
+   "Stratégies 2026 Awards: 2 Major Honors for Fortiche&#8217;s Arcane Exhibition at the Annecy Festival!",
+   "Notée 4,7/5, voici la meilleure série de tous les temps (et ce n&#8217;est ni Game of Thrones ni Friends)",
+   "Fortiche x Inoxtag: animated teaser for the Valorant “Road to Immo” Twitch challenge!",
+   "Behind the Scenes of Arcane: Fortiche Brings the Exhibition to Hyperactive Festival in Montpellier!",
+   "Twilight’s End selected for the Annecy Festival &#8211; MIFA 2026!"
+  ]
+ },
+ {
+  "url": "https://motionographer.com/jobs/feed/",
+  "code": 200,
+  "taille": 718,
+  "genre": "xml",
+  "liens": [],
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "https://www.cartoonbrew.com/jobs/feed",
+  "code": 200,
+  "taille": 690,
+  "genre": "xml",
+  "liens": [],
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "https://jobs.lever.co/skydance?mode=json",
+  "code": 200,
+  "taille": 723589,
+  "genre": "html",
+  "debut": "<!DOCTYPE html><html><head prefix=\"og: http://ogp.me/ns#\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "https://api.lever.co/v0/postings/skydance?mode=json",
+  "code": 200,
+  "taille": 102832,
+  "genre": "json",
+  "cles": [
+   "additionalPlain",
+   "additional",
+   "categories",
+   "createdAt",
+   "descriptionPlain",
+   "description",
+   "id",
+   "lists",
+   "text",
+   "country",
+   "workplaceType",
+   "opening",
+   "openingPlain",
+   "descriptionBody",
+   "descriptionBodyPlain",
+   "hostedUrl",
+   "applyUrl"
+  ],
+  "nb": 7,
+  "pertinents": [
+   "Animator",
+   "Senior Layout Artist",
+   "Senior Rigging Artist"
+  ],
+  "exemples": [
+   "Animator",
+   "Principal Engineer",
+   "Senior Layout Artist",
+   "Senior Linux Administrator",
+   "Senior Rigging Artist"
+  ]
+ },
+ {
+  "url": "https://www.gamesjobsdirect.com/feed",
+  "code": 404,
+  "debut": "<!DOCTYPE html>\r\n<html>\r\n    <head>\r\n        <title>The resource cannot be found.</title>\r\n        <meta name=\"viewport\" content=\"width=device-width\" />\r\n        <style>\r\n         body {font-family:\"V"
+ },
+ {
+  "url": "https://www.gamejobs.co/api/jobs",
+  "code": 404,
+  "debut": "<!doctype html><html lang=\"en\"><meta name=\"robots\" content=\"noindex, nofollow\"><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width,initial-scale=1,shrink-to-fit=no\"><link rel=\"icon\" "
+ },
+ {
+  "url": "https://grackle.gg/api/jobs",
+  "code": 0,
+  "err": "<urlopen error [Errno -2] Name or service not known>"
+ },
+ {
+  "url": "https://www.creativeskillset.org/feed",
+  "code": 403,
+  "debut": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
+ },
+ {
+  "url": "https://www.authenticjobs.com/feed/",
+  "code": 200,
+  "taille": 124704,
+  "genre": "xml",
+  "liens": [
+   "https://authenticjobs.com",
+   "https://authenticjobs.com/hiring-developers-and-designers-in-the-age-of-ai/",
+   "https://authenticjobs.com/if-you-want-a-real-remote-job-right-now-stop-applying-to-big-companies/"
+  ],
+  "nb": 10,
+  "pertinents": [],
+  "exemples": [
+   "Hiring Developers and Designers in the Age of AI: What Actually Works in 2026",
+   "If You Want a Real Remote Job Right Now, Stop Applying to Big Companies",
+   "How to Talk About Your AI Skills in a Job Interview",
+   "How to Become a Vibe Coder: A Career Transition Guide for 2026",
+   "How to Get a Design Job in 2026: The Complete Guide"
+  ]
+ },
+ {
+  "url": "https://jobspresso.co/feed/?post_type=job_listing",
+  "code": 200,
+  "taille": 120645,
+  "genre": "xml",
+  "liens": [
+   "https://jobspresso.co",
+   "https://jobspresso.co/job/learning-experience-designer/",
+   "https://jobspresso.co/job/integrated-campaign-strategist/"
+  ],
+  "nb": 20,
+  "pertinents": [
+   "2D Designer"
+  ],
+  "exemples": [
+   "Learning Experience Designer",
+   "Integrated Campaign Strategist",
+   "Account Executive 4",
+   "iOS Engineer &#8211; Creative App",
+   "Android Engineer &#8211; Creative App"
+  ]
+ },
+ {
+  "url": "https://www.coroflot.com/jobs/rss",
+  "code": 200,
+  "taille": 14733,
+  "genre": "xml",
+  "liens": [
+   "https://www.coroflot.com/design-jobs/Digital-Operations-Associate-Earthjustice-United-States-684764",
+   "https://www.coroflot.com/design-jobs/Assistant-Arts-Professor-of-Visual-Multidisciplinary-Art-NYU-Tisch-School-of-the-Arts-New-York-NY-684763",
+   "https://www.coroflot.com/design-jobs/Assistant-Teaching-Professor-of-Visual-Communication-Design-University-of-Kansas-Lawrence-KS-684757"
+  ],
+  "nb": 30,
+  "pertinents": [],
+  "exemples": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "url": "https://www.krop.com/jobs/rss",
+  "code": 200,
+  "taille": 48456,
+  "genre": "html",
+  "debut": "<!DOCTYPE html><html lang=\"en\"><head><title>Krop Online Portfolio Website Builder</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"description\" content=\"Easy to u",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "https://www.behance.net/joblist/rss",
+  "code": 200,
+  "taille": 603345,
+  "genre": "html",
+  "debut": "<!DOCTYPE html> <!--[if IE 7 ]> <html class=\"ie ie7\"> <![endif]--> <!--[if IE 8 ]> <html class=\"ie ie8\"> <![endif]--> <!--[if IE 9 ]> <html class=\"ie ie9\"> <![endif]--> <!--[if (gt IE 9)|!(IE)]><!--> ",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "url": "EURES animateur 2D",
+  "code": 200,
+  "taille": 354617,
+  "genre": "json",
+  "cles": [
+   "numberRecords",
+   "jvs",
+   "facets"
+  ],
+  "nb": 50,
+  "pertinents": [
+   "Konstrukteur_in / Technische_r Zeichner_in / Layoutplaner_in Maschinen- & Anlagenbau"
+  ],
+  "exemples": [
+   "Unterrichtsstunden Jazz-Posaune und Vertretungsstunden Posaune",
+   "Konstrukteur_im für Maschinen- und Anlagenbau",
+   "Metalltechniker_in/Schlosser_in für Maschinen- und Anlagenbau",
+   "Einkauf Elektronik (m/w/d)",
+   "Buchhalter:in | Anlagen"
+  ],
+  "total": 15799,
+  "premier": "{\"title\": \"Unterrichtsstunden Jazz-Posaune und Vertretungsstunden Posaune\", \"description\": \"An der Magistratsabteilung 13 - Musik- und Singschule Wien ist folgende Stelle ab 1. September 2014 zu besetzen: 1 Unterrichtsstunden Jazz-Posaune und Vertretungsstunden Posaune Ihr Aufgabengebiet<p>Ihr Aufgabengebiet umfasst den Unterricht mit 7 Wochenstunden Posaune am Standort Musikschule Alsergrund sowie 6 Wochenstunden Jazz-Posaune am Standort Musikschule Floridsdorf der Musikschulen der Stadt Wien.</p><p></p><p> * Sie wirken bei der Umsetzung der gesamtstrategischen Ziele und des Bildungsauftrages der Musikschule Wien mit</p><p> * Sie unterrichten entsprechend den aktuellen Bildungs- und Lehrplanzielen der Musikschule Wien</p><p> * Sie organisieren Ihren Unterricht selbst und schaffen damit einen kreativen, der individuellen Schüler*innenpersönlichkeit entsprechenden Zugang zur Musik</p><p> "
+ },
+ {
+  "url": "EURES 2D animator",
+  "code": 200,
+  "taille": 345364,
+  "genre": "json",
+  "cles": [
+   "numberRecords",
+   "jvs",
+   "facets"
+  ],
+  "nb": 50,
+  "pertinents": [
+   "Konstrukteur_in / Technische_r Zeichner_in / Layoutplaner_in Maschinen- & Anlagenbau"
+  ],
+  "exemples": [
+   "Unterrichtsstunden Jazz-Posaune und Vertretungsstunden Posaune",
+   "Konstrukteur_im für Maschinen- und Anlagenbau",
+   "Metalltechniker_in/Schlosser_in für Maschinen- und Anlagenbau",
+   "Einkauf Elektronik (m/w/d)",
+   "Buchhalter:in | Anlagen"
+  ],
+  "total": 24338,
+  "premier": "{\"title\": \"Unterrichtsstunden Jazz-Posaune und Vertretungsstunden Posaune\", \"description\": \"An der Magistratsabteilung 13 - Musik- und Singschule Wien ist folgende Stelle ab 1. September 2014 zu besetzen: 1 Unterrichtsstunden Jazz-Posaune und Vertretungsstunden Posaune Ihr Aufgabengebiet<p>Ihr Aufgabengebiet umfasst den Unterricht mit 7 Wochenstunden Posaune am Standort Musikschule Alsergrund sowie 6 Wochenstunden Jazz-Posaune am Standort Musikschule Floridsdorf der Musikschulen der Stadt Wien.</p><p></p><p> * Sie wirken bei der Umsetzung der gesamtstrategischen Ziele und des Bildungsauftrages der Musikschule Wien mit</p><p> * Sie unterrichten entsprechend den aktuellen Bildungs- und Lehrplanzielen der Musikschule Wien</p><p> * Sie organisieren Ihren Unterricht selbst und schaffen damit einen kreativen, der individuellen Schüler*innenpersönlichkeit entsprechenden Zugang zur Musik</p><p> "
+ },
+ {
+  "url": "EURES motion designer",
+  "code": 200,
+  "taille": 351525,
+  "genre": "json",
+  "cles": [
+   "numberRecords",
+   "jvs",
+   "facets"
+  ],
+  "nb": 50,
+  "pertinents": [],
+  "exemples": [
+   "K O C H   /   K Ö C H _ I N   I N   V O L L Z E I T   (40 H  /  W O C H E)",
+   "Buchhalter_in (m/w/x) mit Erfahrung beim Steuerberater, ab 20h/Woche",
+   "Maschinenbediener_in im Bereich Spritzguss",
+   "Verkäufer:in Feinkost",
+   "Netzzugang - Trassen-/Kapazitätsmanager:in Baubetriebsplanung"
+  ],
+  "total": 371687,
+  "premier": "{\"title\": \"K O C H   /   K Ö C H _ I N   I N   V O L L Z E I T   (40 H  /  W O C H E)\", \"description\": \"W I L L K O M M E N B E I D A S B I E R O<p></p><p>Bei uns geht es um gutes Essen, eine lässige Atmosphäre und ehrliche Gastfreundschaft. </p><p>Wir mögen Menschen, die mitdenken, anpacken und ihren eigenen Charakter mitbringen. </p><p>Keine großen Allüren, kein unnötiges Drama - sondern ein Team, das zusammenhält und </p><p>gerne gute Arbeit macht.</p><p></p><p>Wir suchen für 1080 Wien 1 K O C H   /   K Ö C H _ I N   I N   V O L L Z E I T   (40 H  /  W O C H E) </p><p></p><p>Wir suchen jemanden, die_der gerne kocht. Die_Der Geschmack ernst nimmt. </p><p>Die_Der auch dann einen kühlen Kopf bewahrt, wenn in der Küche richtig was los ist!</p><p>Und die_der weiß, dass hinter einem guten Lokal immer Menschen stehen, </p><p>die gemeinsam etwas auf die Beine stellen.</p><p></p><p></p><p>W A "
+ },
+ {
+  "url": "EURES storyboard",
+  "code": 200,
+  "taille": 351144,
+  "genre": "json",
+  "cles": [
+   "numberRecords",
+   "jvs",
+   "facets"
+  ],
+  "nb": 50,
+  "pertinents": [
+   "Stagiair Illustrator / Designer",
+   "2D/3D Game Artist (Mid-level/Senior) (w/m/d) (Game Artist)",
+   "Layout Designer (Fachkraft - Automatisierungstechnik)",
+   "Motion Designer (m/f/d)",
+   "Art-Director // Illustrator"
+  ],
+  "exemples": [
+   "Content Creator & Social Media Manager (m/m/w), 30-32 Std./Woche, Wien (AT)",
+   "Destination Employer Branding Mitarbeiter_in",
+   "Multimedia Content Creator 100%",
+   "Social Media & AI Marketingstage",
+   "Stage App - Stage Advertising"
+  ],
+  "total": 209,
+  "premier": "{\"title\": \"Content Creator & Social Media Manager (m/m/w), 30-32 Std./Woche, Wien (AT)\", \"description\": \"1 Content Creator &amp; Social Media Manager (m/m/w), 30-32 Std./Woche, Wien (AT) Du möchtest kreative Ideen in Content verwandeln und unsere Marke auf Social Media sichtbar und erlebbar machen? Als Content Creator &amp; Social Media Manager (m/w/d) am Standort Wien entwickelst du unsere Social-Media-Präsenz gemeinsam mit unserer Agentur weiter. Dabei verbindest du strategisches Denken mit deiner Leidenschaft für Content und setzt deine Ideen auch selbst um - von der Konzeption über den Dreh bis zum fertigen Video. Deine Aufgaben  * Weiterentwicklung unserer Content- und Social-Media-Strategie gemeinsam mit dem Corporate Marketing und unserer Agentur.  * Planung und laufende Optimierung des Redaktionsplans in Abstimmung mit internen Stakeholdern und unseren Länderorganisationen.  * Ko"
+ },
+ {
+  "url": "EURES layout artist",
+  "code": 200,
+  "taille": 381180,
+  "genre": "json",
+  "cles": [
+   "numberRecords",
+   "jvs",
+   "facets"
+  ],
+  "nb": 50,
+  "pertinents": [
+   "Layoutplaner:in Anlagenbau"
+  ],
+  "exemples": [
+   "Verkäufer:in Fokus Kassa",
+   "Verkäufer:in Fokus Kassa",
+   "Senior Spezialist*in Öffentliche Sicherheit (Casemanagement)",
+   "Lagermitarbeiter_in mit Staplertätigkeit Graz",
+   "Fachliche Assistenz (m/w/d) der Geschäftsführung"
+  ],
+  "total": 150101,
+  "premier": "{\"title\": \"Verkäufer:in Fokus Kassa\", \"description\": \"Sie haben Freude am Umgang mit Menschen, Ihr Herz schlägt für frische Lebensmittel, Sie lieben Abwechslung und packen gerne mit an? Dann freuen wir uns, Sie in einem unserer über 1.200 Märkte willkommen zu heißen. Als einer der größten Arbeitgeber Österreichs bieten wir vielfältige Jobmöglichkeiten und Karrierewege für jeden Geschmack. Familienfreundliche Angebote, attraktive Mitarbeiter:innen-Rabatte und viele weitere Vorteile begeistern bereits über 30.000 Mitarbeitende. Werden auch Sie Teil unserer Erfolgsgeschichte!<p></p><p>Wir fördern ein vielfältiges und inklusives Arbeitsumfeld. Daher freuen wir uns über Bewerbungen von Menschen unterschiedlichen Geschlechts, Alters, kulturellen und sozialen Hintergrunds, unterschiedlicher sexueller Identität und Bewerbungen von Menschen mit Behinderungen. Zusätzlich möchten wir als REWE Group"
+ },
+ {
+  "url": "EURES video mapping",
+  "code": 200,
+  "taille": 383423,
+  "genre": "json",
+  "cles": [
+   "numberRecords",
+   "jvs",
+   "facets"
+  ],
+  "nb": 50,
+  "pertinents": [],
+  "exemples": [
+   "Sicherheitskoordinator/in (40h)\n",
+   "Maschinenbediener (m/w/d)",
+   "NextGen COPYWRITER m/w/d",
+   "Pflegefachassistenz (w/m/d)",
+   "Heimhilfe (w/m/d)"
+  ],
+  "total": 51408,
+  "premier": "{\"title\": \"Sicherheitskoordinator/in (40h)\\n\", \"description\": \"Der Österreichische Integrationsfonds (ÖIF) ist ein Fonds der Republik Österreich und fördert Flüchtlinge und Zugewanderte in ihrer Integration. Dafür stellt der ÖIF Integrationszentren in allen Landeshauptstädten, Deutschkurse, Werte- und Orientierungskurse und Integrationsprüfungen zur Verfügung. Darüber hinaus setzt der ÖIF viele weitere Initiativen zur Förderung der sprachlichen, beruflichen und gesellschaftlichen Integration um. Der ÖIF ist auch Ansprechpartner für Institutionen, Organisationen und Multiplikator/innen im Integrations-, Sozial- und Bildungsbereich. Lernen Sie den ÖIF näher kennen auf: https://www.integrationsfonds.at.<p></p><p>Der Österreichische Integrationsfonds sucht zur Verstärkung seines Teams: 1 Sicherheitskoordinator/in (40h)</p><p> Ihr Aufgabenfeld</p><p> * Planung, Koordination und Umsetzung von "
+ }
+]
