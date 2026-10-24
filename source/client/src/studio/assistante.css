@@ -160,6 +160,18 @@ html[data-theme="light"] .retouche-champ { color: color-mix(in srgb, var(--kraft
   .assistante-saisie .btn { padding: 0 14px; }
 }
 
+/* ── Dans le panneau Kami (toutes les pages) : une seule zone qui défile, la saisie toujours en bas ── */
+.assistante.est-flottante { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 12px; }
+.assistante.est-flottante .assistante-tete { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
+.assistante.est-flottante .assistante-planete { width: 56px; height: 56px; }
+.assistante.est-flottante .assistante-tete h2 { margin: 0; font-size: 1.7rem; }
+.assistante.est-flottante .assistante-moteur { margin: 2px 0 0; font-size: 0.78rem; line-height: 1.35; }
+.assistante.est-flottante .assistante-nouvelle { width: 44px; padding: 0; justify-content: center; grid-column: auto; }
+.assistante.est-flottante .assistante-nouvelle .nouvelle-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.assistante.est-flottante .assistante-fil { max-height: none; min-height: 0; overflow-y: auto; padding-right: 6px; }
+.assistante.est-flottante .assistante-saisie { position: static; box-shadow: none; }
+.assistante.est-flottante .bulle { max-width: 100%; }
+
 @media (prefers-reduced-motion: reduce) {
   .assistante-planete .ap-flotte, .assistante-planete .ap-yeux, .assistante-planete .ap-pensees circle, .pense-points i { animation: none !important; }
   .assistante-planete .ap-yeux, .assistante-planete .ap-yeux-heureux, .assistante-planete .ap-bouche { transition: none; }

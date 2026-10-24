@@ -931,10 +931,11 @@ function Planete({ offres, depuisVisite }: Props) {
       finir(reponse(r), reponse(r, true), d.tout || trouve || Boolean(d.intention) ? 'contente' : 'desolee',
         [...r.complets, ...r.proches].map(x => ({ id: x.offre.id })), { avance: false, exact: r.complets.length > 0 });
     };
-    // Chambre ouverte, sans raisonnement avancé : une demande nette de changement du site part vers Kami.
-    if (admin && !avance && !d.tout) {
+    // Chambre ouverte : une demande nette de changement du site part tout de suite vers Kami ; sans raisonnement
+    // avancé, les demandes à composer (« une palette vert sapin ») et les idées de structure aussi.
+    if (admin && !d.tout) {
       const c = comprendreChambre(t, contenu);
-      if (c.genre === 'modification' || c.genre === 'composer' || (c.genre === 'idee' && c.idee)) {
+      if ((c.genre === 'modification' && c.confiance === 'haute') || (!avance && (c.genre === 'composer' || (c.genre === 'idee' && c.idee)))) {
         minuteur.current = window.setTimeout(() => {
           setAConfier(t);
           finir('C’est pour ton site : je m’en occupe avec toi, avant et après sous les yeux.', 'C’est pour ton site, je m’en occupe avec toi.', 'contente', [], { avance: false, exact: true });

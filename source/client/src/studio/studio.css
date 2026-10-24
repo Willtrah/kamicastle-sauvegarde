@@ -64,24 +64,24 @@
 /* ── Kami sur toutes les pages : le panneau du bouton « Kami » ─────────────── */
 .kami-panneau {
   position: fixed; z-index: 61; right: 20px; bottom: 92px;
-  width: min(460px, calc(100vw - 40px)); max-height: calc(100dvh - 130px); overflow-y: auto; overscroll-behavior: contain;
+  width: min(460px, calc(100vw - 40px)); height: min(680px, calc(100dvh - 130px)); overflow: hidden; overscroll-behavior: contain;
   border-radius: 26px; background: var(--glass-elevated); border: 1px solid rgba(var(--pal-warm-rgb), 0.45);
   backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 34px rgba(var(--pal-warm-rgb), 0.16);
   animation: kami-panneau-entree 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
 }
 @keyframes kami-panneau-entree { from { transform: translateY(14px); opacity: 0; } }
-.kami-panneau .tiroir.assistante { padding: 18px 16px 14px; margin: 0; border: 0; background: transparent; box-shadow: none; }
-.kami-panneau .assistante-tete { padding-right: 48px; }
+.kami-panneau .tiroir.assistante { padding: 14px 14px 12px; margin: 0; border: 0; background: transparent; box-shadow: none; }
+.kami-panneau .assistante-tete { padding-right: 50px; }
 .kami-panneau-fermer {
-  position: sticky; float: right; top: 10px; margin: 10px 10px -54px 0; z-index: 2;
+  position: absolute; top: 14px; right: 12px; z-index: 2;
   width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
   border: 1px solid var(--line); background: var(--glass); color: var(--ink); cursor: pointer;
 }
 .kami-panneau-fermer svg { width: 18px; height: 18px; }
 .kami-panneau-fermer:hover { border-color: rgba(var(--pal-warm-rgb), 0.7); }
 @media (max-width: 1049px) {
-  .kami-panneau { left: 8px; right: 8px; width: auto; bottom: 150px; max-height: calc(100dvh - 180px); }
+  .kami-panneau { left: 8px; right: 8px; width: auto; bottom: 150px; height: calc(100dvh - 180px); }
 }
 @media (prefers-reduced-motion: reduce) { .kami-panneau { animation: none; } }
 

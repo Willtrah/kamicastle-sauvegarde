@@ -495,7 +495,7 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
         </div>
         <button type="button" className="assistante-nouvelle" onClick={nouvelleDiscussion}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          Nouvelle discussion
+          <span className="nouvelle-texte">Nouvelle discussion</span>
         </button>
       </header>
 
