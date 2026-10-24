@@ -12,5 +12,6 @@
  "duree": 63,
  "date": "2026-10-24T14:33:44Z",
  "erreur": "",
- "etat": "publiee"
+ "etat": "annulee",
+ "annuleeLe": "2026-10-24T14:35:15Z"
 }
