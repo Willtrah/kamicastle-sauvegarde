@@ -60,6 +60,12 @@
   .dock { left: 10px; right: 10px; bottom: 88px; justify-content: space-between; padding: 6px 8px; }
   .dock .etat-sauvegarde { display: none; }
 }
+/* Téléphone : « Écrire » suffit, pour que les quatre boutons tiennent sans couper le cadenas. */
+@media (max-width: 440px) {
+  .dock { gap: 6px; padding: 6px; }
+  .dock-long { display: none; }
+  .dock-bouton { padding: 7px 11px; }
+}
 
 /* ── Kami sur toutes les pages : le panneau du bouton « Kami » ─────────────── */
 .kami-panneau {

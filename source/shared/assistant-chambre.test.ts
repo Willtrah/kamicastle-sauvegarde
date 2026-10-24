@@ -162,7 +162,7 @@ it('règle la teinte du Nexus et reconnaît une palette sur mesure', () => {
   expect(allume.texte).toContain('interrupteur');
   // « bleu » à côté de « Nexus » ne change pas la palette du site.
   expect(ops('nexus bleu stp')).toEqual(['theme.nexus=bleu']);
-  for (const m of ['fais-moi une palette vert sapin et or', 'je veux une palette sur mesure', 'mets du bordeaux et du doré partout']) {
+  for (const m of ['fais-moi une palette vert sapin et or', 'je veux une palette sur mesure', 'mets du bordeaux et du doré partout', 'Invente-moi une palette rien qu’à moi']) {
     const r = comprendreChambre(m, etat());
     expect(r.genre, m).toBe('composer');
     expect(r.tiroir, m).toBe('ambiance');

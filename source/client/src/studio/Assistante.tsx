@@ -69,6 +69,8 @@ function ecrireFil(f: Bulle[]) {
   try { if (f.length) sessionStorage.setItem(FIL, JSON.stringify(f.slice(-MAX_BULLES))); else sessionStorage.removeItem(FIL); } catch { /* le fil reste en mémoire */ }
 }
 const heureCourte = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+/** Le nom du site dans le bonjour, sauf quand c'est « Kami » : Kami ne se salue pas elle-même. */
+const nomSalut = (nom: string) => (nom.trim() && nom.trim().toLowerCase() !== 'kami' ? ` ${nom.trim()}` : '');
 const nouvelId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 const enPatch = (p: PatchSite) => p as unknown as Patch;
 
@@ -477,7 +479,7 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
   };
 
   const heure = new Date().getHours();
-  const depart = [...suggestions(contenu), ...(avance ? ['Propose-moi une accroche plus courte'] : [])];
+  const depart = [...suggestions(contenu), ...(avance ? ['Invente-moi une palette rien qu’à moi'] : [])];
   const dernierKami = [...fil].reverse().find(b => b.de === 'kami')?.id;
 
   return (
@@ -499,10 +501,10 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
         </button>
       </header>
 
-      <ol className="assistante-fil" ref={liste} aria-live="polite" aria-label="Conversation avec ton assistante">
+      <ol className="assistante-fil" ref={liste} aria-live="polite" aria-label="Conversation avec Kami">
         <li className="bulle de-kami est-accueil">
           <span className="sr-only">Kami : </span>
-          <p className="bulle-texte">{typo(`${heure >= 18 || heure < 5 ? 'Bonsoir' : 'Bonjour'} ${contenu.site.nom || 'Kami'}. Que veux-tu changer sur ton site ? Ta palette, tes mots, tes liens, tes commissions…`)}</p>
+          <p className="bulle-texte">{typo(`${heure >= 18 || heure < 5 ? 'Bonsoir' : 'Bonjour'}${nomSalut(contenu.site.nom)}. Que veux-tu changer sur ton site ? Ta palette, tes mots, tes liens, tes commissions…`)}</p>
           {!fil.length && (
             <div className="bulle-choix">
               {depart.map(c => <button key={c} type="button" onClick={() => void envoyer(c)} disabled={pense}>{c}</button>)}

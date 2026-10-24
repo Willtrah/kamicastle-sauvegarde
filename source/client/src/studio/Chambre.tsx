@@ -593,7 +593,7 @@ export function Dock() {
       <aside className={`dock${edition ? ' est-edition' : ''}`} aria-label="Outils de Kami">
         <button type="button" ref={bouton} className="dock-bouton dock-kami" aria-expanded={kami} onClick={() => setKami(!kami)}><SignePlanete />Kami</button>
         <a href="#chambre" className="dock-bouton">Ma chambre</a>
-        <button type="button" className="dock-bouton" aria-pressed={edition} onClick={() => setEdition(!edition)}>{edition ? 'Terminer' : 'Écrire sur le site'}</button>
+        <button type="button" className="dock-bouton" aria-pressed={edition} aria-label={edition ? undefined : 'Écrire sur le site'} onClick={() => setEdition(!edition)}>{edition ? 'Terminer' : <>Écrire<span className="dock-long"> sur le site</span></>}</button>
         <EtatSauvegarde compact />
         <button type="button" className="dock-bouton discret" onClick={fermer} aria-label="Verrouiller la chambre">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
