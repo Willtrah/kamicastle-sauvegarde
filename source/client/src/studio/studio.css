@@ -66,6 +66,11 @@
   .dock-long { display: none; }
   .dock-bouton { padding: 7px 11px; }
 }
+@media (max-width: 359px) {
+  .dock { gap: 4px; padding: 5px; }
+  .dock-bouton { padding: 7px 9px; }
+  .dock-bouton.discret { padding: 7px; min-width: 44px; justify-content: center; }
+}
 
 /* ── Kami sur toutes les pages : le panneau du bouton « Kami » ─────────────── */
 .kami-panneau {
