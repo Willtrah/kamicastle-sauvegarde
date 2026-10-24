@@ -5,16 +5,20 @@ on:
     branches: [main]
     paths: ['source/**', '.github/workflows/publier.yml']
 permissions:
-  contents: write
+  contents: read
 concurrency: serveur
 jobs:
-  publier:
+  # Construire et tester sur une machine sans aucun secret : c'est la seule où le code du dépôt s'exécute.
+  construire:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
       - name: Construire et tester
         working-directory: source
         run: |
@@ -25,6 +29,28 @@ jobs:
       - name: "Garde-fou - aucune offre fictive dans le site construit"
         run: |
           if grep -rl "example.invalid\|Démonstration fictive\|\"origine\":\"exemple\"\|\[EXEMPLE\] " source/dist; then echo "OFFRE FICTIVE DETECTEE"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: |
+            source/dist
+            types.txt
+          include-hidden-files: true
+          retention-days: 3
+
+  # Mettre en ligne depuis une machine neuve : elle reçoit le site construit et n'exécute rien du dépôt.
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: .
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
       - name: Mettre en ligne
         env:
           CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}

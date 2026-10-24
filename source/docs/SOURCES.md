@@ -13,6 +13,21 @@ Règle : privilégier les **API officielles**, puis les pages publiques consult�
 | Facebook (groupes) | Variable | **Pas de scraping.** Import manuel (« Ajouter une annonce ») | Joanna colle le texte ou le lien |
 | Alertes e-mail (option V2) | — | Lecture d’un libellé Gmail dédié via l’API Gmail, avec l’accord de Joanna | Permet d’intégrer LinkedIn, Indeed, etc. sans scraping |
 
+## Veille du serveur (`client/public/veille/veille.php`, v1.4)
+Relecture chaque jour (et à la demande depuis le site), sans compte ni connexion, Europe stricte (France, outre-mer et Belgique d'abord) :
+
+| Source | Accès | Remarques |
+|---|---|---|
+| Pages carrières des studios | Flux publics Lever, Greenhouse, Ashby, BambooHR, SmartRecruiters, Workable, Teamtailor | Liste `STUDIOS_ATS` et `TEAMTAILOR` ; une ligne par studio |
+| ArtStation Jobs | Liste publique en JSON | Lieu, télétravail, dates de publication et de fin fournis |
+| EURES (portail européen de l'emploi) | Recherche publique de la Commission européenne | Métiers ISCO 2166 (graphistes, animation) et 2651 (artistes plasticiens), mots du métier, offres du dernier mois |
+| Himalayas, Jobicy, Remote OK | API publiques d'offres à distance | Gardées seulement si ouvertes à l'Europe ; lien d'origine et nom de la source affichés |
+| jobvfx, AFJV, Magelis, Superprod | Pages publiques | Lecture légère, annonces disparues écartées |
+| Dribbble, We Work Remotely | Flux RSS publics | Offres à distance ouvertes à l'Europe |
+| Alertes e-mail (`alertes@kamicastle.art`) | Messages transférés par Joanna | LinkedIn, Indeed et Glassdoor ne sont jamais visités : l'annonce est faite avec le texte de l'alerte |
+
+Les mots qui décident si une annonce est pour Joanna sont dans `client/public/veille/motifs.json` (modifiable sans toucher au programme).
+
 ## Mots-clés de recherche par spécialité (point de départ)
 - **2D cut-out** : animation cut-out, cut out, animateur 2D, animatrice 2D, 2D animator, rigging 2D, Toon Boom Harmony, Moho
 - **Chara layout / posing** : layout posing, posing artist, character layout, layout personnages, layout 2D, Storyboard Pro, Toon Boom Harmony, TVPaint
