@@ -1,80 +1,66 @@
-"""Sonde des sources d'annonces sans clé (API JSON, flux) : joignables ? combien d'annonces ? lesquelles pour Joanna ?
+"""Sonde détaillée des sources d'annonces sans clé : forme des données et requêtes utiles.
 Résultat dans sondes/resultats_api.json. Lancé par .github/workflows/sondes.yml."""
 import json, re, urllib.request, urllib.error, concurrent.futures as cf
 MOT = re.compile(r'\b(2d|animat|storyboard|story artist|layout|posing|cut.?out|harmony|toon ?boom|tvpaint|moho|spine|motion design|motion graphic|mapping|clean.?up|inbetween|intervall|character design|chara|illustrat|background|decor|concept art|visdev|rigg)', re.I)
 UA = 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)'
-GET = [
-    'https://remoteok.com/api?tag=animation', 'https://remoteok.com/api?tag=design', 'https://remoteok.com/api?tag=illustration',
-    'https://remotive.com/api/remote-jobs?category=design', 'https://remotive.com/api/remote-jobs?search=animation',
-    'https://himalayas.app/jobs/api?limit=50', 'https://himalayas.app/jobs/api/search?q=animator', 'https://himalayas.app/jobs/api/search?q=motion%20designer',
-    'https://jobicy.com/api/v2/remote-jobs?count=50&tag=animation', 'https://jobicy.com/api/v2/remote-jobs?count=50&industry=design-multimedia',
-    'https://www.workingnomads.com/api/exposed_jobs/',
-    'https://www.arbeitnow.com/api/job-board-api', 'https://www.arbeitnow.com/api/job-board-api?page=2',
-    'https://www.artstation.com/api/v2/jobs/public/jobs.json?page=1', 'https://www.artstation.com/api/v2/jobs/public/jobs.json?page=1&per_page=50&sorting=recent',
-    'https://www.artstation.com/jobs.json', 'https://www.artstation.com/api/v2/jobs/jobs.json?page=1',
-    'https://hitmarker.net/api/jobs', 'https://hitmarker.net/jobs?format=json', 'https://hitmarker.net/sitemap.xml',
-    'https://www.workwithindies.com/api/jobs', 'https://workwithindies.com/careers.json',
-    'https://www.animationireland.com/feed/', 'https://forticheprod.com/feed/', 'https://motionographer.com/jobs/feed/', 'https://www.cartoonbrew.com/jobs/feed',
-    'https://jobs.lever.co/skydance?mode=json', 'https://api.lever.co/v0/postings/skydance?mode=json',
-    'https://www.gamesjobsdirect.com/feed', 'https://www.gamejobs.co/api/jobs', 'https://grackle.gg/api/jobs',
-    'https://www.creativeskillset.org/feed', 'https://www.authenticjobs.com/feed/', 'https://jobspresso.co/feed/?post_type=job_listing',
-    'https://www.coroflot.com/jobs/rss', 'https://www.krop.com/jobs/rss', 'https://www.behance.net/joblist/rss',
-]
-EURES = 'https://europa.eu/eures/api/jv-searchengine/public/jv-search/search'
-def resume(url, code, body, ct=''):
-    r = {'url': url, 'code': code, 'taille': len(body)}
-    s = body.lstrip()
-    titres = []
-    if s[:1] in '[{':
-        try:
-            d = json.loads(s)
-            r['genre'] = 'json'
-            def cherche(o, prof=0):
-                if prof > 4: return
-                if isinstance(o, list):
-                    for x in o[:400]: cherche(x, prof + 1)
-                elif isinstance(o, dict):
-                    t = o.get('title') or o.get('position') or o.get('jobTitle') or o.get('name') or o.get('text')
-                    if isinstance(t, str) and (o.get('company') or o.get('company_name') or o.get('companyName') or o.get('url') or o.get('slug') or o.get('id')):
-                        titres.append(t)
-                    for k, v in o.items():
-                        if isinstance(v, (list, dict)): cherche(v, prof + 1)
-            cherche(d)
-            r['cles'] = list(d.keys())[:15] if isinstance(d, dict) else (list(d[1].keys())[:20] if isinstance(d, list) and len(d) > 1 and isinstance(d[1], dict) else [])
-        except Exception as e:
-            r['genre'] = 'json?'; r['err'] = str(e)[:80]
-    elif '<rss' in s[:800] or '<feed' in s[:800] or '<urlset' in s[:800]:
-        r['genre'] = 'xml'
-        titres = [re.sub(r'<.*?>|<!\[CDATA\[|\]\]>', '', x).strip() for x in re.findall(r'<(?:item|entry)\b.*?<title[^>]*>(.*?)</title>', s, re.S)]
-        r['liens'] = re.findall(r'<link>(.*?)</link>', s)[1:4]
-    else:
-        r['genre'] = 'html'; r['debut'] = re.sub(r'\s+', ' ', s[:200])
-    r['nb'] = len(titres); r['pertinents'] = [t for t in titres if MOT.search(t)][:15]; r['exemples'] = titres[:5]
-    return r
-def get(url):
+def court(v, n=160):
+    if isinstance(v, str): return v[:n]
+    if isinstance(v, (list, tuple)): return [court(x, 60) for x in v[:6]]
+    if isinstance(v, dict): return {k: court(x, 60) for k, x in list(v.items())[:12]}
+    return v
+def appel(url, corps=None):
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json, application/rss+xml, */*'})
-        with urllib.request.urlopen(req, timeout=20) as rep:
-            return resume(url, rep.status, rep.read(6_000_000).decode('utf-8', 'replace'), rep.headers.get('content-type', ''))
-    except urllib.error.HTTPError as e: return {'url': url, 'code': e.code, 'debut': e.read(200).decode('utf-8', 'replace')}
-    except Exception as e: return {'url': url, 'code': 0, 'err': str(e)[:120]}
-def eures(mots):
-    corps = {'resultsPerPage': 50, 'page': 1, 'sortSearch': 'MOST_RECENT', 'keywords': [{'keyword': mots, 'specificSearchCode': 'EVERYWHERE'}],
-             'publicationPeriod': None, 'occupationUris': [], 'skillUris': [], 'requiredExperienceCodes': [], 'positionScheduleCodes': [], 'sectorCodes': [],
+        h = {'User-Agent': UA, 'Accept': 'application/json'}
+        data = None
+        if corps is not None:
+            data = json.dumps(corps).encode(); h['Content-Type'] = 'application/json'
+        with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=25) as r:
+            return r.status, json.loads(r.read(8_000_000).decode('utf-8', 'replace'))
+    except urllib.error.HTTPError as e: return e.code, e.read(300).decode('utf-8', 'replace')
+    except Exception as e: return 0, str(e)[:150]
+def liste(d, cle):
+    if isinstance(d, list): return [x for x in d if isinstance(x, dict) and x.get(cle)]
+    for k in ('jobs', 'data', 'jvs', 'results'):
+        if isinstance(d, dict) and isinstance(d.get(k), list): return d[k]
+    return []
+def resume(nom, url, corps=None, titre='title'):
+    code, d = appel(url, corps)
+    r = {'nom': nom, 'url': url, 'code': code}
+    if not isinstance(d, (dict, list)):
+        r['err'] = d; return r
+    if isinstance(d, dict):
+        r['meta'] = {k: court(v, 80) for k, v in d.items() if not isinstance(v, list)}
+    items = liste(d, titre)
+    r['nb'] = len(items)
+    if items: r['premier'] = court(items[0], 400)
+    r['titres'] = [str(x.get(titre) or x.get('position') or x.get('jobTitle') or '') for x in items][:60]
+    r['pertinents'] = [t for t in r['titres'] if MOT.search(t)]
+    return r
+def eures(mots, code='TITLE', periode=None, tri='MOST_RECENT', page=1):
+    corps = {'resultsPerPage': 50, 'page': page, 'sortSearch': tri, 'keywords': [{'keyword': mots, 'specificSearchCode': code}],
+             'publicationPeriod': periode, 'occupationUris': [], 'skillUris': [], 'requiredExperienceCodes': [], 'positionScheduleCodes': [], 'sectorCodes': [],
              'educationAndQualificationLevelCodes': [], 'positionOfferingCodes': [], 'locationCodes': [], 'euresFlagCodes': [], 'otherBenefitsCodes': [],
              'requiredLanguages': [], 'minNumberPost': None, 'sessionId': 'kami'}
-    try:
-        req = urllib.request.Request(EURES, data=json.dumps(corps).encode(), headers={'User-Agent': UA, 'Content-Type': 'application/json', 'Accept': 'application/json'})
-        with urllib.request.urlopen(req, timeout=25) as rep:
-            b = rep.read(6_000_000).decode('utf-8', 'replace')
-            r = resume('EURES ' + mots, rep.status, b)
-            try:
-                d = json.loads(b); r['total'] = d.get('numberRecords'); r['premier'] = json.dumps((d.get('jvs') or [{}])[0], ensure_ascii=False)[:900]
-            except Exception: pass
-            return r
-    except urllib.error.HTTPError as e: return {'url': 'EURES ' + mots, 'code': e.code, 'debut': e.read(300).decode('utf-8', 'replace')}
-    except Exception as e: return {'url': 'EURES ' + mots, 'code': 0, 'err': str(e)[:120]}
-with cf.ThreadPoolExecutor(16) as ex:
-    res = list(ex.map(get, GET)) + list(ex.map(eures, ['animateur 2D', '2D animator', 'motion designer', 'storyboard', 'layout artist', 'video mapping']))
+    r = resume(f'EURES {mots} {code} {periode} {tri}', 'https://europa.eu/eures/api/jv-searchengine/public/jv-search/search', corps)
+    return r
+T = []
+for p in (1, 2, 3):
+    T.append(lambda p=p: resume(f'artstation p{p}', f'https://www.artstation.com/api/v2/jobs/public/jobs.json?page={p}&per_page=100&sorting=recent'))
+T.append(lambda: resume('artstation 2d', 'https://www.artstation.com/api/v2/jobs/public/jobs.json?page=1&per_page=100&sorting=recent&query=2d'))
+T.append(lambda: resume('artstation animation', 'https://www.artstation.com/api/v2/jobs/public/jobs.json?page=1&per_page=100&sorting=recent&skill_ids[]=animation'))
+for q in ('2d animator', '2d artist', 'storyboard', 'illustrator', 'animator', 'character designer', 'spine animator', 'motion designer'):
+    T.append(lambda q=q: resume('himalayas ' + q, 'https://himalayas.app/jobs/api/search?q=' + urllib.request.quote(q)))
+T.append(lambda: resume('himalayas page2 animator', 'https://himalayas.app/jobs/api/search?q=animator&page=2'))
+T.append(lambda: resume('jobicy design', 'https://jobicy.com/api/v2/remote-jobs?count=100&industry=design-multimedia'))
+T.append(lambda: resume('jobicy anim', 'https://jobicy.com/api/v2/remote-jobs?count=50&tag=animation'))
+T.append(lambda: resume('remotive design', 'https://remotive.com/api/remote-jobs?category=design&limit=100'))
+T.append(lambda: resume('remoteok design', 'https://remoteok.com/api?tag=design', titre='position'))
+T.append(lambda: resume('remoteok anim', 'https://remoteok.com/api?tag=animation', titre='position'))
+for mots in ('animateur 2D', 'animatrice 2D', 'animator', 'animation 2D', 'storyboard', 'motion designer', 'layout', 'illustrateur', 'mapping', 'graphiste motion', 'character designer', 'infographiste 2D'):
+    T.append(lambda mots=mots: eures(mots))
+T.append(lambda: eures('animateur 2D', 'EVERYWHERE', 'LAST_MONTH', 'BEST_MATCH'))
+T.append(lambda: eures('2D animator', 'EVERYWHERE', 'LAST_MONTH', 'BEST_MATCH'))
+with cf.ThreadPoolExecutor(12) as ex:
+    res = list(ex.map(lambda f: f(), T))
 json.dump(res, open('sondes/resultats_api.json', 'w'), ensure_ascii=False, indent=1)
 print(len(res), 'sondes')
