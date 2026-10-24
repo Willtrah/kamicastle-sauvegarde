@@ -29,16 +29,18 @@ $VERROU    = $PRIVE . '/planete' . $BAC . '.lock';
 $CLE_CHAMBRE = $PRIVE . '/cle' . $BAC . '.json';
 $ESSAIS      = $PRIVE . '/essais' . $BAC . '.json';
 
-const MODELE_DEFAUT = 'claude-haiku-5-5';
-const MODELES       = ['claude-haiku-5-5', 'claude-sonnet-5-5'];
+const MODELE_DEFAUT = 'claude-opus-5-5';      // demandé : le meilleur raisonnement pour la planète et l'assistante
+const MODELE_COMMENTAIRES = 'claude-haiku-5-5'; // les petits mots des îles : rapides et presque gratuits
+const MODELES       = ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'];
 const EFFORTS       = ['low', 'medium', 'high'];
 const PAR_HEURE     = 30;     // questions par adresse et par heure
-const PLAFOND_JOUR  = 150;    // questions par jour, toutes adresses confondues
+const PLAFOND_JOUR  = 60;     // questions par jour, toutes adresses confondues
 const MAX_OFFRES    = 120;
 /** Dollars par million de jetons : entrée, écriture du cache, lecture du cache, sortie (réflexion comprise). */
 const PRIX = [
     'claude-haiku-5-5'  => [0.10, 0.125, 0.01, 0.50],
     'claude-sonnet-5-5' => [2.00, 2.50, 0.10, 10.00],
+    'claude-opus-5-5'   => [4.00, 5.00, 0.40, 20.00],
 ];
 const SPECIALITES = ['cut_out_2d', 'layout_posing', 'video_mapping'];
 
@@ -561,8 +563,11 @@ function reserver_question(array $r): void
  * Un appel à Claude avec sortie JSON structurée. Note le coût du jour ; en cas d'échec, note le souci et répond
  * une erreur (la page retombe alors sur son moteur local). Renvoie le JSON décodé.
  */
-function appeler_claude(array $r, string $consignes, string $donnees, string $message, array $schema, int $maxJetons, ?string $effort = null): array
+function appeler_claude(array $r, string $consignes, string $donnees, string $message, array $schema, int $maxJetons, ?string $effort = null, ?string $modele = null): array
 {
+    if ($modele !== null) {
+        $r['modele'] = $modele;
+    }
     $corps = [
         'model'      => $r['modele'],
         'max_tokens' => $maxJetons,
@@ -685,7 +690,7 @@ function commenter(): never
     $ids = array_fill_keys(array_column($offres, 'id'), true);
     reserver_question($r);
     $j = appeler_claude($r, CONSIGNES_COMMENTAIRES, donnees_annonces($offres, texte($p['profil'] ?? '', 1500)),
-        'Écris un commentaire pour chacune des ' . count($offres) . ' annonces.', SCHEMA_COMMENTAIRES, 9000, 'low');
+        'Écris un commentaire pour chacune des ' . count($offres) . ' annonces.', SCHEMA_COMMENTAIRES, 9000, 'low', MODELE_COMMENTAIRES);
     $sortie = [];
     foreach ((array)($j['commentaires'] ?? []) as $c) {
         $id = is_array($c) ? identifiant($c['id'] ?? '') : '';
