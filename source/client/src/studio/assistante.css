@@ -140,8 +140,8 @@ html[data-theme="light"] .assistante-saisie:focus-within { outline-color: #713cb
 .assistante-provisoire { margin: -8px 0 0; padding: 0 16px; color: var(--graphite); font-style: italic; }
 
 /* Couleurs sur papier clair : les tons pâles de la nuit deviennent leurs versions foncées. */
-html[data-theme="light"] .assistante :is(.lien-bouton, .retouche-statut a, .bulle-avance) { color: var(--cobalt); }
-html[data-theme="light"] .retouche-champ { color: var(--kraft); }
+html[data-theme="light"] .assistante :is(.lien-bouton, .retouche-statut a, .bulle-avance) { color: color-mix(in srgb, var(--sapphire) 85%, #000); }
+html[data-theme="light"] .retouche-champ { color: color-mix(in srgb, var(--kraft) 80%, #000); }
 
 @media (min-width: 1050px) { .assistante-saisie { bottom: 16px; } }
 /* Tant que la barre d'onglets est en bas : la conversation défile avec la page, la saisie reste en vue. */
