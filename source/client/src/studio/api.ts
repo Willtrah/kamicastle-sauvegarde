@@ -148,11 +148,13 @@ export interface EtatPlanete {
   plafond: number;
   verifiee: boolean | null;
   maj: string;
+  /** Identifiant d'espace de travail Anthropic (wrkspc_…), pour une clé sans espace. */
+  espace: string;
   jour: { questions: number; cout: number };
   erreur: string;
 }
 /** Sans `corps` : lit l'état. Avec : pose ou remplace la clé, change l'effort, ou retire la clé. */
-export async function reglagesPlanete(cle: string, corps?: { cle_api?: string; retirer?: boolean; effort?: EtatPlanete['effort'] }): Promise<Succes<{ planete: EtatPlanete }> | Echec> {
+export async function reglagesPlanete(cle: string, corps?: { cle_api?: string; retirer?: boolean; effort?: EtatPlanete['effort']; espace?: string }): Promise<Succes<{ planete: EtatPlanete }> | Echec> {
   const entetes: Record<string, string> = { 'Content-Type': 'application/json', 'X-Kami-Cle': normaliserCle(cle) };
   if (import.meta.env.DEV) entetes['X-Kami-Bac'] = 'test';
   try {

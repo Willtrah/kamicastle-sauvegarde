@@ -919,7 +919,7 @@ function Planete({ offres, depuisVisite }: Props) {
     if (!avance || d.tout) { minuteur.current = window.setTimeout(local, reduit ? 120 : 700); return; }
     const ctrl = new AbortController();
     enCours.current = ctrl;
-    const garde = window.setTimeout(() => ctrl.abort(), 30000);
+    const garde = window.setTimeout(() => ctrl.abort(), 95000);
     const debut = Date.now();
     void demanderAvance({ question: t, historique: histoire.current, offres: compacter(offresDispo), profil: resumeProfil(profil) }, ctrl.signal).then(rep => {
       window.clearTimeout(garde);

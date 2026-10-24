@@ -369,6 +369,7 @@ const ERREURS_PLANETE: Record<string, string> = {
   patience: 'Trop d’essais d’affilée : réessaie dans quelques minutes.',
   ecriture: 'Le serveur n’a pas pu enregistrer. Réessaie.',
   non_configure: 'La clé de la chambre n’est pas réglée sur le serveur.',
+  espace_format: 'L’identifiant d’espace de travail commence par « wrkspc_ ».',
 };
 function ReglagePlanete() {
   const { planete } = useStudio();
@@ -419,11 +420,25 @@ function ReglagePlanete() {
               {EFFORTS.map(([v, nom]) => <option key={v} value={v}>{nom}</option>)}
             </select>
           </Champ>
+          <EspaceTravail actuel={etat.espace} occupe={occupe} regler={e => void regler({ espace: e }, e ? 'Espace de travail enregistré.' : 'Espace de travail retiré.')} />
           <div><button type="button" className="btn" disabled={occupe} onClick={() => void regler({ retirer: true }, 'Clé retirée du serveur. La planète repasse sur son moteur local.')}>Retirer la clé</button></div>
         </div>
       )}
       {msg && <p className={`message ${msg.ok ? 'bon' : 'mauvais'}`} role="status">{msg.texte}</p>}
     </>
+  );
+}
+
+/** Pour une clé Anthropic qui n'appartient à aucun espace de travail : l'identifiant wrkspc_… de la console. */
+function EspaceTravail({ actuel, occupe, regler }: { actuel: string; occupe: boolean; regler: (e: string) => void }) {
+  const [v, setV] = useState(actuel);
+  return (
+    <form onSubmit={e => { e.preventDefault(); regler(v.trim()); }}>
+      <Champ nom="Espace de travail (si Anthropic le demande)" aide="Console Anthropic, menu Espaces de travail : l’identifiant commence par wrkspc_.">
+        <input value={v} onChange={e => setV(e.target.value)} placeholder="wrkspc_…" spellCheck={false} autoComplete="off" />
+      </Champ>
+      <div style={{ marginTop: 10 }}><button type="submit" className="btn" disabled={occupe || v.trim() === actuel}>Enregistrer l’espace</button></div>
+    </form>
   );
 }
 

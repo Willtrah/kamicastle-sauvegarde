@@ -359,12 +359,14 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
     const c = contenuRef.current;
     const local = comprendreChambre(texte, c);
     if (local.genre === 'annuler') { annulerDernier(); return; }
-    if (local.confiance === 'basse' && avance) {
+    // Avec le raisonnement avancé, tout ce qui n'est pas un ordre net (conversation, question, conseil) part vers Claude.
+    const conversation = ['salut', 'merci', 'aide', 'question', 'inconnu', 'idee', 'composer'].includes(local.genre);
+    if ((local.confiance === 'basse' || conversation) && avance) {
       setPense(true);
       humer('reflechit');
       const ctrl = new AbortController();
       controleur.current = ctrl;
-      const delai = window.setTimeout(() => ctrl.abort(), 60_000);
+      const delai = window.setTimeout(() => ctrl.abort(), 95_000);
       const r = await assistante({
         message: texte, historique: passe, profil: resumeProfil(profil),
         contenu: contexteAssistante(c, { oeuvres: c.mur.length, publiques: c.mur.filter(m => m.public).length }),
