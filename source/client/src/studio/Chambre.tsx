@@ -396,7 +396,7 @@ function ReglagePlanete() {
       <p className="tiroir-intro">
         Avec une clé API Anthropic, la planète demande à Claude de raisonner sur les annonces (« chevalier », « quelque chose pour enfants près de Lille »).
         La clé reste sur le serveur et n’est jamais réaffichée. Chaque question envoie la demande, un résumé des annonces et le profil du CV, sans coordonnées.
-        Environ 0,2 centime par question, 150 questions par jour au plus.
+        Modèle Claude Opus 5.5 : environ 9 centimes par question, 60 questions par jour au plus.
       </p>
       {etat && (
         <p className="message" role="status">
