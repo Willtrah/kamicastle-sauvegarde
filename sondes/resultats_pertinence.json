@@ -1,0 +1,1793 @@
+[
+    {
+        "studio": "tripledotstudios",
+        "titre": "2D Artist",
+        "lieu": "Jakarta",
+        "pub": "2026-10-20",
+        "age": 4,
+        "score_titre": 5,
+        "score": 7,
+        "fort2d": [
+            "2d"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 4411
+    },
+    {
+        "studio": "tripledotstudios",
+        "titre": "2D Marketing Artist",
+        "lieu": "Jakarta",
+        "pub": "2026-10-08",
+        "age": 16,
+        "score_titre": 5,
+        "score": 7,
+        "fort2d": [
+            "2d"
+        ],
+        "anim": [],
+        "exclu": [
+            "marketing"
+        ],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 4734
+    },
+    {
+        "studio": "tripledotstudios",
+        "titre": "Animator",
+        "lieu": "Jakarta",
+        "pub": "2026-09-16",
+        "age": 38,
+        "score_titre": 3,
+        "score": 4,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "spine 2d"
+        ],
+        "descvfx": [
+            "blender",
+            "maya"
+        ],
+        "outils2d": [
+            "spine"
+        ],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 5357
+    },
+    {
+        "studio": "tripledotstudios",
+        "titre": "Motion Designer",
+        "lieu": "Jakarta",
+        "pub": "2026-10-10",
+        "age": 14,
+        "score_titre": 5,
+        "score": 6,
+        "fort2d": [
+            "motion designer"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 4668
+    },
+    {
+        "studio": "tripledotstudios",
+        "titre": "Senior Unity UI Animator",
+        "lieu": "Limassol",
+        "pub": "2026-08-07",
+        "age": 78,
+        "score_titre": -3,
+        "score": -2,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "unity"
+        ],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [
+            "spine"
+        ],
+        "europe": true,
+        "code": "CY",
+        "fiche": null,
+        "long_desc": 2938
+    },
+    {
+        "studio": "tripledotstudios",
+        "titre": "Senior Unity UI Animator",
+        "lieu": "Tblisi",
+        "pub": "2026-08-07",
+        "age": 78,
+        "score_titre": -3,
+        "score": -2,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "unity"
+        ],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [
+            "spine"
+        ],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 2940
+    },
+    {
+        "studio": "tripledotstudios",
+        "titre": "Senior Unity UI Animator",
+        "lieu": "Minsk",
+        "pub": "2026-08-07",
+        "age": 78,
+        "score_titre": -3,
+        "score": -2,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "unity"
+        ],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [
+            "spine"
+        ],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 3104
+    },
+    {
+        "studio": "tripledotstudios",
+        "titre": "VFX Artist / Animator",
+        "lieu": "Jakarta",
+        "pub": "2026-09-22",
+        "age": 32,
+        "score_titre": -3,
+        "score": -5,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "vfx"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "blender"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 4425
+    },
+    {
+        "studio": "scopely",
+        "titre": "2D Artist",
+        "lieu": "ES - Barcelona, Spain",
+        "pub": "2026-09-09",
+        "age": 45,
+        "score_titre": 5,
+        "score": 7,
+        "fort2d": [
+            "2d"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": true,
+        "code": "ES",
+        "fiche": null,
+        "long_desc": 5758
+    },
+    {
+        "studio": "scopely",
+        "titre": "AI  Artist (2D Generalist ) - Bingo Bash",
+        "lieu": "IN - Bangalore, India",
+        "pub": "2026-08-06",
+        "age": 79,
+        "score_titre": 5,
+        "score": 1,
+        "fort2d": [
+            "2d"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "blender",
+            "zbrush"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 5697
+    },
+    {
+        "studio": "scopely",
+        "titre": "Animation Lead",
+        "lieu": "ES - Barcelona, Spain",
+        "pub": "2026-08-18",
+        "age": 67,
+        "score_titre": 0,
+        "score": -5,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "ES",
+        "fiche": null,
+        "long_desc": 6000
+    },
+    {
+        "studio": "scopely",
+        "titre": "Art Director",
+        "lieu": "CH - Shanghai, China",
+        "pub": "2026-09-04",
+        "age": 50,
+        "score_titre": 2,
+        "score": 3,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "CH",
+        "fiche": null,
+        "long_desc": 6000
+    },
+    {
+        "studio": "scopely",
+        "titre": "Associate Art Director",
+        "lieu": "CA - Canada",
+        "pub": "2026-10-21",
+        "age": 3,
+        "score_titre": 2,
+        "score": 3,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 6000
+    },
+    {
+        "studio": "scopely",
+        "titre": "Associate Art Director",
+        "lieu": "US - United States",
+        "pub": "2026-10-21",
+        "age": 3,
+        "score_titre": 2,
+        "score": 3,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 5999
+    },
+    {
+        "studio": "scopely",
+        "titre": "Lead 2D Artist",
+        "lieu": "ES - Barcelona, Spain",
+        "pub": "2026-09-21",
+        "age": 33,
+        "score_titre": 5,
+        "score": 2,
+        "fort2d": [
+            "2d"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "maya",
+            "blender"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "ES",
+        "fiche": null,
+        "long_desc": 5999
+    },
+    {
+        "studio": "scopely",
+        "titre": "Senior 2D Marketing Artist",
+        "lieu": "IN - Bangalore, India",
+        "pub": "2026-09-28",
+        "age": 26,
+        "score_titre": 5,
+        "score": 2,
+        "fort2d": [
+            "2d"
+        ],
+        "anim": [],
+        "exclu": [
+            "marketing"
+        ],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "compositing",
+            "blender",
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": null,
+        "long_desc": 6000
+    },
+    {
+        "studio": "scopely",
+        "titre": "Senior Animator – MONOPOLY GO!",
+        "lieu": "ES - Barcelona, Spain",
+        "pub": "2026-08-21",
+        "age": 64,
+        "score_titre": 3,
+        "score": 3,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": true,
+        "code": "ES",
+        "fiche": null,
+        "long_desc": 6000
+    },
+    {
+        "studio": "scopely",
+        "titre": "Senior Engineer, Graphics - Unannounced Project",
+        "lieu": "ES - Barcelona, Spain; ES - Spain; GB - United Kingdom; IE - Ireland; PT - Portugal",
+        "pub": "2026-07-27",
+        "age": 89,
+        "score_titre": -16,
+        "score": -16,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "engineer"
+        ],
+        "horsmetier": [
+            "engineer"
+        ],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": true,
+        "code": "ES",
+        "fiche": null,
+        "long_desc": 5981
+    },
+    {
+        "studio": "scopely",
+        "titre": "Senior Motion Designer",
+        "lieu": "ES - Barcelona, Spain",
+        "pub": "2026-08-31",
+        "age": 54,
+        "score_titre": 5,
+        "score": 0,
+        "fort2d": [
+            "motion designer"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "cinema 4d",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "ES",
+        "fiche": null,
+        "long_desc": 5547
+    },
+    {
+        "studio": "scopely",
+        "titre": "Sr Motion Designer",
+        "lieu": "ES - Barcelona, Spain",
+        "pub": "2026-08-18",
+        "age": 67,
+        "score_titre": 5,
+        "score": 1,
+        "fort2d": [
+            "motion designer"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "cinema 4d",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "ES",
+        "fiche": null,
+        "long_desc": 5753
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "3D Graphic Artist",
+        "lieu": "Hanoi, , Vietnam",
+        "pub": "2026-10-23",
+        "age": 1,
+        "score_titre": -6,
+        "score": -10,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "3d"
+        ],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "maya",
+            "3ds max",
+            "blender",
+            "zbrush",
+            "substance"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 5044
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "Graphic Designer (Middle/Senior)",
+        "lieu": "Ho Chi Minh City, Ho Chi Minh, Vietnam",
+        "pub": "2026-10-22",
+        "age": 2,
+        "score_titre": 0,
+        "score": 1,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 5938
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "Video Editor & Motion Designer",
+        "lieu": "Bucharest, Bucharest, Romania",
+        "pub": "2026-10-20",
+        "age": 4,
+        "score_titre": 5,
+        "score": 1,
+        "fort2d": [
+            "motion designer"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "blender",
+            "maya",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "RO",
+        "fiche": 200,
+        "long_desc": 4977
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "Video Artist",
+        "lieu": "Bucharest, Bucharest, Romania",
+        "pub": "2026-10-16",
+        "age": 8,
+        "score_titre": 0,
+        "score": -4,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "blender",
+            "3ds max",
+            "maya",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "RO",
+        "fiche": 200,
+        "long_desc": 5043
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "2D Artist",
+        "lieu": "Lviv, Lviv Oblast, Ukraine",
+        "pub": "2026-10-07",
+        "age": 17,
+        "score_titre": 5,
+        "score": 7,
+        "fort2d": [
+            "2d"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d",
+            "cartoon"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3893
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "Senior Concept Artist",
+        "lieu": "Barcelona, CT, Spain",
+        "pub": "2026-10-06",
+        "age": 18,
+        "score_titre": 5,
+        "score": 3,
+        "fort2d": [
+            "concept artist"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "blender"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "ES",
+        "fiche": 200,
+        "long_desc": 4948
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "[Dungeons & Dragons PC-Console] Artiste de concept intermédiaire - Intermediate Concept Artist",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-10-01",
+        "age": 23,
+        "score_titre": 5,
+        "score": 6,
+        "fort2d": [
+            "concept artist"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 8200
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "Senior Animation Programmer",
+        "lieu": "Brisbane, QLD, Australia",
+        "pub": "2026-09-29",
+        "age": 25,
+        "score_titre": -6,
+        "score": -11,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "programmer"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 7199
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "Senior Concept Artist",
+        "lieu": "Bucharest, Bucharest, Romania",
+        "pub": "2026-09-22",
+        "age": 32,
+        "score_titre": 5,
+        "score": 0,
+        "fort2d": [
+            "concept artist"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "blender",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "RO",
+        "fiche": 200,
+        "long_desc": 6102
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "Video Artist",
+        "lieu": "Sofia, Sofia City Province, Bulgaria",
+        "pub": "2026-09-22",
+        "age": 32,
+        "score_titre": 0,
+        "score": -5,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine",
+            "blender",
+            "3ds max"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "BG",
+        "fiche": 200,
+        "long_desc": 4530
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "Artiste en animation graphique (Marketing) Contrat Temporaire - Motion Designer (Marketing) Temporary Contract",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-08-25",
+        "age": 60,
+        "score_titre": 5,
+        "score": 1,
+        "fort2d": [
+            "motion designer"
+        ],
+        "anim": [],
+        "exclu": [
+            "marketing"
+        ],
+        "horsmetier": [],
+        "desc2d": [
+            "animation 2d"
+        ],
+        "descvfx": [
+            "3ds max",
+            "blender",
+            "maya",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 7978
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "Senior Graphic Designer",
+        "lieu": "Brisbane, QLD, Australia",
+        "pub": "2026-08-20",
+        "age": 65,
+        "score_titre": 0,
+        "score": -5,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "blender",
+            "maya",
+            "3ds max",
+            "cinema 4d",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 7815
+    },
+    {
+        "studio": "Gameloft",
+        "titre": "[Dungeons & Dragons PC-Console] Artiste de concept - Concept Artist",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-03-19",
+        "age": 219,
+        "score_titre": 5,
+        "score": 6,
+        "fort2d": [
+            "concept artist"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 8184
+    },
+    {
+        "studio": "cdprojektred",
+        "titre": "Senior Technical Animator (contract)",
+        "lieu": "Warsaw, , Poland",
+        "pub": "2026-10-21",
+        "age": 3,
+        "score_titre": -3,
+        "score": -8,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "technical"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "PL",
+        "fiche": 200,
+        "long_desc": 7662
+    },
+    {
+        "studio": "cdprojektred",
+        "titre": "Senior Environment Concept Artist",
+        "lieu": "Boston, MA, United States",
+        "pub": "2026-10-21",
+        "age": 3,
+        "score_titre": 5,
+        "score": 6,
+        "fort2d": [
+            "concept artist"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 4601
+    },
+    {
+        "studio": "cdprojektred",
+        "titre": "Senior 2D Motion Designer",
+        "lieu": "Warsaw, Masovian Voivodeship, Poland",
+        "pub": "2026-10-21",
+        "age": 3,
+        "score_titre": 5,
+        "score": 2,
+        "fort2d": [
+            "2d",
+            "motion designer"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "cinema 4d",
+            "blender",
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "PL",
+        "fiche": 200,
+        "long_desc": 5881
+    },
+    {
+        "studio": "cdprojektred",
+        "titre": "Senior Cinematic Animator (contract)",
+        "lieu": "Warsaw, Masovian Voivodeship, Poland",
+        "pub": "2026-10-19",
+        "age": 5,
+        "score_titre": 3,
+        "score": -2,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "PL",
+        "fiche": 200,
+        "long_desc": 7982
+    },
+    {
+        "studio": "cdprojektred",
+        "titre": "Brand Art Director",
+        "lieu": "Warsaw, Masovian Voivodeship, Poland",
+        "pub": "2026-10-01",
+        "age": 23,
+        "score_titre": 2,
+        "score": 2,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": true,
+        "code": "PL",
+        "fiche": 200,
+        "long_desc": 7029
+    },
+    {
+        "studio": "cdprojektred",
+        "titre": "Senior Cinematic Animator",
+        "lieu": "Boston, MA, United States",
+        "pub": "2026-09-09",
+        "age": 45,
+        "score_titre": 3,
+        "score": -2,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine",
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 5567
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Animateur-trice jouabilité sénior - [Rainbow Six Siege]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-10-19",
+        "age": 5,
+        "score_titre": 3,
+        "score": 3,
+        "fort2d": [],
+        "anim": [
+            "animateur"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3007
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Retainer Concept Artist",
+        "lieu": "Pune, MH, India",
+        "pub": "2026-10-16",
+        "age": 8,
+        "score_titre": 5,
+        "score": 0,
+        "fort2d": [
+            "concept artist"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "blender",
+            "maya",
+            "zbrush",
+            "3ds max"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3816
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Animateur·trice technique sénior - [March of Giants]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-10-15",
+        "age": 9,
+        "score_titre": -3,
+        "score": -5,
+        "fort2d": [],
+        "anim": [
+            "animateur"
+        ],
+        "exclu": [
+            "technique"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2558
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Animateur-trice jouabilité sénior (première personne) - [Far Cry]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-10-15",
+        "age": 9,
+        "score_titre": 3,
+        "score": 3,
+        "fort2d": [],
+        "anim": [
+            "animateur"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2931
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Gameplay Animation Director - Beyond Good & Evil 2 - H/F/NB",
+        "lieu": "Montpellier, Occitanie, France",
+        "pub": "2026-10-15",
+        "age": 9,
+        "score_titre": -6,
+        "score": -6,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "gameplay"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": true,
+        "code": "FR",
+        "fiche": 200,
+        "long_desc": 6271
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Animateur-trice jouabilité sénior - [March of Giants]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-10-13",
+        "age": 11,
+        "score_titre": 3,
+        "score": -2,
+        "fort2d": [],
+        "anim": [
+            "animateur"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2413
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Marketing Graphic & Motion Artist – The Crew Motorfest (F/H/NB)",
+        "lieu": "Lyon, Auvergne-Rhône-Alpes, France",
+        "pub": "2026-10-08",
+        "age": 16,
+        "score_titre": -6,
+        "score": -8,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "marketing"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "blender"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "FR",
+        "fiche": 200,
+        "long_desc": 2528
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Animateur-trice jouabilité sénior (PNJ) - [Far Cry]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-08-06",
+        "age": 79,
+        "score_titre": 3,
+        "score": 3,
+        "fort2d": [],
+        "anim": [
+            "animateur"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2465
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Technical Animation Director (F/H/NB) [AAA Project]",
+        "lieu": "Annecy, Auvergne-Rhône-Alpes, France",
+        "pub": "2026-07-27",
+        "age": 89,
+        "score_titre": -6,
+        "score": -11,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "technical"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya",
+            "blender"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "FR",
+        "fiche": 200,
+        "long_desc": 3973
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Directeur.rice technique animation (projet non annoncé)",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-07-22",
+        "age": 94,
+        "score_titre": -6,
+        "score": -11,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "technique"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine",
+            "3ds max",
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2828
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Art Director (Rainbow Six Siege)",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-10-22",
+        "age": 2,
+        "score_titre": 2,
+        "score": 2,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3149
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Art Director [Art Team]",
+        "lieu": "Chengdu, Sichuan, China",
+        "pub": "2026-10-22",
+        "age": 2,
+        "score_titre": 2,
+        "score": 3,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3505
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Gameplay Animator - [Rainbow Six Siege]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-10-19",
+        "age": 5,
+        "score_titre": -3,
+        "score": -3,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "gameplay"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2657
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Gameplay Animator [Tom Clancy's The Division 3]",
+        "lieu": "Malmö, Skåne County, Sweden",
+        "pub": "2026-10-19",
+        "age": 5,
+        "score_titre": -3,
+        "score": -5,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "gameplay"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "SE",
+        "fiche": 200,
+        "long_desc": 3824
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Technical Animator",
+        "lieu": "Chengdu, Sichuan, China",
+        "pub": "2026-10-16",
+        "age": 8,
+        "score_titre": -3,
+        "score": -8,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "technical"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "3ds max"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3711
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Technical Animator - [March of Giants]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-10-15",
+        "age": 9,
+        "score_titre": -3,
+        "score": -5,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "technical"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2156
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Animation Director [Rainbow Six]",
+        "lieu": "Shanghai, Shanghai, China",
+        "pub": "2026-10-15",
+        "age": 9,
+        "score_titre": 0,
+        "score": 0,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3932
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Gameplay Animator - [March of Giants]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-10-13",
+        "age": 11,
+        "score_titre": -3,
+        "score": -8,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "gameplay"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya",
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 1854
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Cinematic Animator",
+        "lieu": "Toronto, ON, Canada",
+        "pub": "2026-10-07",
+        "age": 17,
+        "score_titre": 3,
+        "score": 4,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [
+            "2d"
+        ],
+        "descvfx": [
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2924
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Animation Programmer",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-09-15",
+        "age": 39,
+        "score_titre": -6,
+        "score": -8,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "programmer"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 1958
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Programmeur.euse Animation",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-09-15",
+        "age": 39,
+        "score_titre": -6,
+        "score": -8,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "programmeur"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2536
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Gameplay Animator (AI) – [Far Cry]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-08-06",
+        "age": 79,
+        "score_titre": -3,
+        "score": -3,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "gameplay"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 1993
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Lead Animator",
+        "lieu": "Da Nang, , Vietnam",
+        "pub": "2026-08-03",
+        "age": 82,
+        "score_titre": 3,
+        "score": 1,
+        "fort2d": [],
+        "anim": [
+            "lead animator"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 4296
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Créateur.rice de systèmes animables (Rigger Sénior) - [Rainbow Six Siege]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-07-30",
+        "age": 86,
+        "score_titre": 0,
+        "score": -5,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "3ds max"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2386
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Technical Animation Director (F/M/NB) [AAA Project]",
+        "lieu": "Annecy, Auvergne-Rhône-Alpes, France",
+        "pub": "2026-07-27",
+        "age": 89,
+        "score_titre": -6,
+        "score": -11,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "technical"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya",
+            "3ds max",
+            "blender"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "FR",
+        "fiche": 200,
+        "long_desc": 3882
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Gameplay Animator (First-Person) – [Far Cry]",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-07-24",
+        "age": 92,
+        "score_titre": -3,
+        "score": -3,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "gameplay"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2583
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Technical Animation Director (unannounced project)",
+        "lieu": "Montreal, QC, Canada",
+        "pub": "2026-07-22",
+        "age": 94,
+        "score_titre": -6,
+        "score": -11,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "technical"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "unreal engine",
+            "3ds max",
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2395
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Lead Animator",
+        "lieu": "Chengdu, Sichuan, China",
+        "pub": "2026-07-17",
+        "age": 99,
+        "score_titre": 3,
+        "score": -2,
+        "fort2d": [],
+        "anim": [
+            "lead animator"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya",
+            "3ds max"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 2768
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Technical Animator [Rainbow Six]",
+        "lieu": "Newcastle upon Tyne, England, United Kingdom",
+        "pub": "2026-04-14",
+        "age": 193,
+        "score_titre": -3,
+        "score": -8,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "technical"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "3ds max",
+            "maya"
+        ],
+        "outils2d": [],
+        "europe": true,
+        "code": "GB",
+        "fiche": 200,
+        "long_desc": 3369
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Animator (Rainbow Six)",
+        "lieu": "Chengdu, Sichuan, China",
+        "pub": "2026-03-18",
+        "age": 220,
+        "score_titre": 3,
+        "score": -2,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "maya",
+            "3ds max"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3791
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Gameplay Animation Director - BGE2 - M/F/NB",
+        "lieu": "Montpellier, Occitanie, France",
+        "pub": "2026-03-03",
+        "age": 235,
+        "score_titre": -6,
+        "score": -6,
+        "fort2d": [],
+        "anim": [],
+        "exclu": [
+            "gameplay"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": true,
+        "code": "FR",
+        "fiche": 200,
+        "long_desc": 5664
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Technical Animator (Assassin's Creed)",
+        "lieu": "Chengdu, Sichuan, China",
+        "pub": "2026-02-26",
+        "age": 240,
+        "score_titre": -3,
+        "score": -8,
+        "fort2d": [],
+        "anim": [
+            "animator"
+        ],
+        "exclu": [
+            "technical"
+        ],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [
+            "3ds max"
+        ],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3071
+    },
+    {
+        "studio": "Ubisoft2",
+        "titre": "Senior Weapon Concept Artist",
+        "lieu": "Chengdu, Sichuan, China",
+        "pub": "2026-08-24",
+        "age": 61,
+        "score_titre": 5,
+        "score": 5,
+        "fort2d": [
+            "concept artist"
+        ],
+        "anim": [],
+        "exclu": [],
+        "horsmetier": [],
+        "desc2d": [],
+        "descvfx": [],
+        "outils2d": [],
+        "europe": false,
+        "code": null,
+        "fiche": 200,
+        "long_desc": 3013
+    }
+]
