@@ -131,3 +131,42 @@ html[data-theme="light"] .holo-planete, html[data-theme="light"] .planete-legend
   .stage-mode-switch { flex-wrap: wrap; justify-content: center; row-gap: 4px; border-radius: 18px; width: calc(100% - 20px); }
   .stage.est-large, .stage { padding-top: 84px; }
 }
+
+/* ─── L'hologramme, poste de pilotage du Nexus ─────────────────────────────── */
+.holo-cadre .holo-telemetry { letter-spacing: 0.01em; font-family: 'Space Grotesk', sans-serif; font-size: 0.72rem; gap: 3px; }
+.holo-cadre .holo-telemetry span { color: #a5f3fc; }
+.holo-cadre .holo-telemetry span::after { content: '\00a0:'; }
+.holo-cadre .holo-action-btn { min-height: 44px; padding: 0 14px; text-transform: none; letter-spacing: 0.01em; font-size: 0.78rem; }
+.holo-cadre .holo-fusion-badge { min-width: 5.5em; text-align: center; }
+.hologram-999-stage.est-nexus { background: rgba(1, 6, 14, 0.45); border-color: rgba(0, 255, 225, 0.65); }
+.holo-cadre .holo-veille {
+  position: absolute; z-index: 4; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: 10px; width: min(88%, 340px); pointer-events: none;
+}
+.holo-cadre .holo-veille p { margin: 0; text-align: center; color: #a5f3fc; font: italic 400 1.45rem/1.15 'Instrument Serif', serif; text-shadow: 0 0 18px rgba(0, 255, 225, 0.5); }
+.holo-cadre .holo-veille small { display: block; margin-top: 5px; font: 500 0.76rem 'Space Grotesk', sans-serif; letter-spacing: 0; color: #c7f5ff; }
+.holo-ouvrir {
+  pointer-events: auto; min-height: 46px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+  font: 700 0.92rem 'Space Grotesk', sans-serif; color: #021018; background: #7ff7ea; border: 0;
+  box-shadow: 0 0 24px rgba(0, 255, 225, 0.55);
+}
+.holo-ouvrir:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.holo-lecture {
+  position: absolute; z-index: 5; right: 12px; top: 12px; display: grid; gap: 1px; max-width: min(58%, 260px);
+  padding: 8px 12px; border-radius: 10px; text-decoration: none; color: #eafdff;
+  background: rgba(2, 12, 26, 0.9); border: 1px solid rgba(0, 255, 225, 0.6); box-shadow: 0 0 18px rgba(0, 255, 225, 0.25);
+}
+.holo-lecture strong { font: 700 0.9rem 'Space Grotesk', sans-serif; }
+.holo-lecture span { font-size: 0.76rem; color: #bdeffd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.holo-lecture b { font: 700 0.8rem 'Space Grotesk', sans-serif; color: #7ff7ea; }
+.holo-console-titre { margin: 2px 0 0; font: 700 0.74rem 'Space Grotesk', sans-serif; color: #9de9f7; }
+.holo-destinations { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.holo-destinations a, .holo-destinations button {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 44px; padding: 6px 10px; border-radius: 10px;
+  font: 700 0.74rem/1.2 'Space Grotesk', sans-serif; text-align: left; text-decoration: none; color: #e4fbff; cursor: pointer;
+  background: rgba(2, 16, 30, 0.75); border: 1px solid rgba(0, 255, 225, 0.25);
+}
+.holo-destinations b { flex: none; color: #f2d59b; font-size: 0.74rem; }
+.holo-destinations a:hover, .holo-destinations button:hover { border-color: rgba(0, 255, 225, 0.7); background: rgba(0, 255, 225, 0.12); }
+.holo-destinations a:focus-visible, .holo-destinations button:focus-visible, .holo-lecture:focus-visible { outline: 3px solid #8db4f0; outline-offset: 2px; }
+.holo-cadre .holo-disciplines > li > button { min-height: 44px; font-size: 0.76rem; }

@@ -3,7 +3,9 @@ import { LIBELLE_CONTRAT, type OffreAnalysee, type Specialite } from '../../../s
 import { chercher, comprendre, lexiqueOffres, reponse, typo, type Demande, type Recherche } from '../../../shared/dialogue-planete';
 import { profil } from '../../../shared/profil-joanna';
 import { isStudioSoundEnabled, playPlaneteBulleSound } from '../utils/sound';
-import { compacter, demanderAvance, modeAvanceDisponible, resumeProfil, type Echange } from './planete-avancee';
+import { commentairesEnSession, commenterAvance, compacter, demanderAvance, modeAvanceDisponible, resumeProfil, type Echange } from './planete-avancee';
+import { commenter } from '../../../shared/commentaires-planete';
+import { casseTitre } from '../../../shared/texte-fr';
 import './planete-kami.css';
 
 /**
@@ -40,6 +42,7 @@ function hachage(s: string): number {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return (h >>> 0) / 4294967295;
 }
+const hachageEntier = (s: string) => Math.floor(hachage(s) * 997);
 const batisse = (s: Specialite | null | undefined): Batisse =>
   s === 'cut_out_2d' ? 'maisonnette' : s === 'layout_posing' ? 'tour' : s === 'video_mapping' ? 'dome' : 'champignon';
 
@@ -379,6 +382,39 @@ const IDEES_DEPART = ['Cut-out', 'Layout', 'Vidéo mapping', 'Storyboard', 'Fant
 const IDEES_SUITE = ['En France', 'En CDI', 'En télétravail', 'Avec Harmony', 'Sans 3D', 'Pour mon profil', 'Tout voir'];
 const ACCUEIL = typo('Dis-moi ce que tu cherches : un métier, une ville, un contrat ou même un thème.');
 
+/** Une bulle de la discussion en cours, gardée le temps de la session de l'onglet (rien n'est envoyé ailleurs). */
+interface Bulle {
+  id: string;
+  de: 'toi' | 'kami';
+  texte: string;
+  heure: string;
+  avance?: boolean;
+  exact?: boolean;
+  annonces?: Array<{ id: string; raison?: string }>;
+}
+const FIL = 'kami-planete-fil-v1';
+const MAX_BULLES = 80;
+function lireFil(): Bulle[] {
+  try {
+    const j: unknown = JSON.parse(sessionStorage.getItem(FIL) ?? '[]');
+    if (!Array.isArray(j)) return [];
+    return j.filter((b): b is Bulle => Boolean(b) && typeof b === 'object' && typeof b.texte === 'string' && (b.de === 'toi' || b.de === 'kami')).slice(-MAX_BULLES);
+  } catch { return []; }
+}
+function ecrireFil(f: Bulle[]) {
+  try { if (f.length) sessionStorage.setItem(FIL, JSON.stringify(f.slice(-MAX_BULLES))); else sessionStorage.removeItem(FIL); } catch { /* stockage indisponible : le fil reste en mémoire */ }
+}
+/** Les derniers échanges (question, réponse, annonces) : le contexte du raisonnement avancé. */
+function echangesDepuis(fil: Bulle[]): Echange[] {
+  const r: Echange[] = [];
+  fil.forEach((b, i) => {
+    const q = fil[i - 1];
+    if (b.de === 'kami' && q?.de === 'toi') r.push({ question: q.texte, reponse: b.texte, annonces: (b.annonces ?? []).map(a => a.id).slice(0, 8) });
+  });
+  return r.slice(-4);
+}
+const heureCourte = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
 /** Le petit portrait de la planète, à côté de ce qu'elle dit. */
 function Portrait() {
   return (
@@ -419,7 +455,22 @@ function Planete({ offres, depuisVisite }: Props) {
   const [avance, setAvance] = useState(false);
   const [parAvance, setParAvance] = useState(false);
   const [raisons, setRaisons] = useState<Map<string, string> | null>(null);
-  const histoire = useRef<Echange[]>([]);
+  /** Moment du dernier geste qui a fait tourner le manège (glisser, flèche, toucher d'une île) : la planète commente alors l'île de devant. */
+  const rotationUtilisateur = useRef(0);
+  const minuteurCommentaire = useRef<number | undefined>(undefined);
+  const nbCommentaires = useRef(0);
+  const penseRef = useRef(false);
+  /** Commentaires écrits par Claude (mode avancé), demandés une fois par session au premier tour de manège. */
+  const commentairesIA = useRef(new Map<string, string>());
+  const commentairesDemandes = useRef(false);
+  const [fil, setFil] = useState<Bulle[]>(lireFil);
+  const [filOuvert, setFilOuvert] = useState(false);
+  const histoire = useRef<Echange[]>(echangesDepuis(fil));
+  const boutonFil = useRef<HTMLButtonElement | null>(null);
+  const panneauFil = useRef<HTMLDivElement | null>(null);
+  useEffect(() => { ecrireFil(fil); }, [fil]);
+  const ajouterBulle = (b: Omit<Bulle, 'id' | 'heure'>) =>
+    setFil(f => [...f, { ...b, id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, heure: heureCourte() }].slice(-MAX_BULLES));
   const enCours = useRef<AbortController | null>(null);
   const demandeRef = useRef<Demande | null>(null);
   const dicteeRef = useRef<Dictee | null>(null);
@@ -547,7 +598,7 @@ function Planete({ offres, depuisVisite }: Props) {
     const pasAngle = () => { const S = nbPlaces(); return S <= 3 ? Math.min(TAU / S, 1.15) : TAU / S; };
     const pxSlot = () => Math.max(30, ax * Math.sin(Math.min(pasAngle(), 1.4)));
     const viser = (k: number) => { cible = k; dernierGeste = horloge(); };
-    const aller = (delta: number) => { if (n() < 2) return; viser(Math.round(cible ?? pos) + delta); playPlaneteBulleSound(); joie = Math.max(joie, 0.6); };
+    const aller = (delta: number) => { if (n() < 2) return; rotationUtilisateur.current = performance.now(); viser(Math.round(cible ?? pos) + delta); playPlaneteBulleSound(); joie = Math.max(joie, 0.6); };
     // Ouvrir : on plonge vers l'île de devant (on « entre » dans le studio), puis la fiche s'ouvre.
     let plongee: { t0: number; id: string } | null = null;
     const ouvrir = () => {
@@ -563,7 +614,7 @@ function Planete({ offres, depuisVisite }: Props) {
     api.current = {
       aller, ouvrir,
       // Nouvelle liste (réponse de la planète) : la meilleure offre devant, avec un petit rebond.
-      recentrer: () => { pos = 0; vel = 0; cible = 0; iCourant = -1; rebond = 0.6; dernierGeste = horloge(); },
+      recentrer: () => { pos = 0; vel = 0; cible = 0; iCourant = -1; rebond = 0.6; dernierGeste = horloge(); rotationUtilisateur.current = 0; },
       humeur: h => {
         pense = h === 'pense';
         if (h === 'contente') { joie = 1.6; souci = 0; rebond = Math.max(rebond, 0.5); }
@@ -580,14 +631,14 @@ function Planete({ offres, depuisVisite }: Props) {
       for (const c of [...cibles].sort((a, b) => b.prof - a.prof)) {
         if (x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1) {
           if (c.k === Math.round(pos) && Math.abs(pos - c.k) < 0.2) ouvrir();
-          else { viser(c.k); playPlaneteBulleSound(); joie = Math.max(joie, 0.5); }
+          else { rotationUtilisateur.current = performance.now(); viser(c.k); playPlaneteBulleSound(); joie = Math.max(joie, 0.5); }
           return;
         }
       }
       if (Math.hypot(x - cx, y - cy) < R) { joie = 1.4; rebond = 1; playPlaneteBulleSound(true); dernierGeste = horloge(); }
     };
     const local = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-    const dansScene = (e: Event) => e.target instanceof Node && el.contains(e.target) && !(e.target instanceof Element && e.target.closest('a, button, input, form, .kami-bas'));
+    const dansScene = (e: Event) => e.target instanceof Node && el.contains(e.target) && !(e.target instanceof Element && e.target.closest('a, button, input, form, .kami-bas, .kami-fil, .kami-fil-actions'));
     const surDown = (e: PointerEvent) => {
       if (!dansScene(e) || (e.pointerType === 'mouse' && e.button !== 0)) return;
       glisse = true; bouge = false; x0 = e.clientX; xPrec = e.clientX; tPrec = performance.now(); pos0 = pos; vx = 0;
@@ -608,6 +659,7 @@ function Planete({ offres, depuisVisite }: Props) {
       const dx = e.clientX - x0;
       if (Math.abs(dx) > 7) bouge = true;
       if (bouge) {
+        rotationUtilisateur.current = performance.now();
         pos = pos0 - dx / pxSlot();
         const tn = performance.now(), dtm = Math.max(1, tn - tPrec);
         vx = vx * 0.6 + ((e.clientX - xPrec) / dtm) * 1000 * 0.4;
@@ -843,13 +895,15 @@ function Planete({ offres, depuisVisite }: Props) {
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const offresDispo = tousRef.current.map(i => i.o);
     const d = comprendre(t, demandeRef.current, lexique);
-    const finir = (phrase: string, dite: string, humeur: Humeur, ids: string[]) => {
+    ajouterBulle({ de: 'toi', texte: t });
+    const finir = (phrase: string, dite: string, humeur: Humeur, annonces: Array<{ id: string; raison?: string }>, extra: { avance: boolean; exact: boolean }) => {
       setPense(false);
       setParole(phrase);
       api.current?.humeur(humeur);
       playPlaneteBulleSound();
       if (vocal) dire(dite);
-      histoire.current = [...histoire.current, { question: t, reponse: phrase, annonces: ids.slice(0, 8) }].slice(-4);
+      histoire.current = [...histoire.current, { question: t, reponse: phrase, annonces: annonces.map(a => a.id).slice(0, 8) }].slice(-4);
+      ajouterBulle({ de: 'kami', texte: phrase, annonces: annonces.slice(0, 12), ...extra });
     };
     const local = () => {
       const r = chercher(offresDispo, d);
@@ -858,7 +912,8 @@ function Planete({ offres, depuisVisite }: Props) {
       if (d.tout) { demandeRef.current = null; setRecherche(null); setRaisons(null); }
       else if (d.criteres.length) { demandeRef.current = d; setRecherche(trouve ? r : null); setRaisons(null); }
       setParAvance(false);
-      finir(reponse(r), reponse(r, true), d.tout || trouve || Boolean(d.intention) ? 'contente' : 'desolee', [...r.complets, ...r.proches].map(x => x.offre.id));
+      finir(reponse(r), reponse(r, true), d.tout || trouve || Boolean(d.intention) ? 'contente' : 'desolee',
+        [...r.complets, ...r.proches].map(x => ({ id: x.offre.id })), { avance: false, exact: r.complets.length > 0 });
     };
     // Sans mode avancé, ou pour « montre-moi tout », le moteur local suffit.
     if (!avance || d.tout) { minuteur.current = window.setTimeout(local, reduit ? 120 : 700); return; }
@@ -888,7 +943,7 @@ function Planete({ offres, depuisVisite }: Props) {
         const premier = choisies[0] ? parId.get(choisies[0].id) : undefined;
         const ou = premier ? [premier.lieu.ville, premier.lieu.pays].filter(Boolean)[0] : null;
         finir(phrase, premier ? `${phrase} En tête : ${premier.entreprise}${ou ? `, ${ou}` : ''}.` : phrase,
-          choisies.length || rep.sujet === 'autre' ? 'contente' : 'desolee', choisies.map(a => a.id));
+          choisies.length || rep.sujet === 'autre' ? 'contente' : 'desolee', choisies, { avance: true, exact: rep.exact });
       }, Math.max(0, (reduit ? 120 : 700) - (Date.now() - debut)));
     });
   };
@@ -904,6 +959,81 @@ function Planete({ offres, depuisVisite }: Props) {
     setParole(`Voici toutes les offres (${iles.length}).`);
     api.current?.humeur('contente');
   };
+  // Après un geste qui fait tourner le manège, la planète commente l'annonce de devant (une fois le manège posé).
+  penseRef.current = pense;
+  useEffect(() => {
+    if (performance.now() - rotationUtilisateur.current > 4000) return;
+    window.clearTimeout(minuteurCommentaire.current);
+    const ile = affichees[courant];
+    if (!ile) return;
+    // Mode avancé : au premier tour, un seul appel donne un commentaire de Claude pour chaque annonce.
+    if (avance && !commentairesDemandes.current) {
+      commentairesDemandes.current = true;
+      const toutes = tousRef.current.map(i => i.o);
+      const garde = commentairesEnSession(toutes);
+      if (garde) commentairesIA.current = garde;
+      else {
+        const ctrl = new AbortController();
+        window.setTimeout(() => ctrl.abort(), 60000);
+        void commenterAvance({ offres: compacter(toutes), profil: resumeProfil(profil) }, ctrl.signal).then(m => { if (m) commentairesIA.current = m; });
+      }
+    }
+    minuteurCommentaire.current = window.setTimeout(() => {
+      if (penseRef.current) return;
+      const n = nbCommentaires.current++;
+      const ia = commentairesIA.current.get(ile.o.id);
+      setParole(typo(ia ?? commenter(ile.o, { neuve: ile.neuve, variante: n + hachageEntier(ile.o.id), seuil: profil.score.seuil_pose_cle })));
+      setParAvance(Boolean(ia));
+      if (ile.o.analyse.poseCle || ile.neuve) api.current?.humeur('contente');
+    }, 420);
+    return () => window.clearTimeout(minuteurCommentaire.current);
+  }, [courant, affichees, avance]);
+
+  /** Repartir de zéro : le fil, le contexte du raisonnement et la sélection d'annonces sont effacés. */
+  const nouvelleDiscussion = () => {
+    window.clearTimeout(minuteur.current);
+    enCours.current?.abort();
+    enCours.current = null;
+    try { window.speechSynthesis?.cancel(); } catch { /* rien */ }
+    setFil([]);
+    histoire.current = [];
+    demandeRef.current = null;
+    setRecherche(null);
+    setRaisons(null);
+    setParAvance(false);
+    setPense(false);
+    setParole(ACCUEIL);
+    setFilOuvert(false);
+    api.current?.humeur('contente');
+    playPlaneteBulleSound();
+    champ.current?.focus({ preventScroll: true });
+  };
+  /** Revoir les annonces d'une ancienne réponse, telles qu'elles avaient été proposées. */
+  const revoir = (b: Bulle) => {
+    const parId = new Map(tousRef.current.map(i => [i.o.id, i.o]));
+    const choix = (b.annonces ?? []).filter(a => parId.has(a.id));
+    if (!choix.length) return;
+    const resultats = choix.map(a => ({ offre: parId.get(a.id)!, part: 1, trouves: [], manques: [] }));
+    setRecherche({ demande: { texte: b.texte, criteres: [], tout: false }, complets: b.exact === false ? [] : resultats, proches: b.exact === false ? resultats : [], inconnus: [], pistes: [], total: parId.size });
+    const avecRaison = choix.filter(a => a.raison);
+    setRaisons(avecRaison.length ? new Map(avecRaison.map(a => [a.id, a.raison!])) : null);
+    setParAvance(Boolean(b.avance));
+    setParole(b.texte);
+    setFilOuvert(false);
+    api.current?.humeur('contente');
+  };
+  // Le panneau du fil : Échap le ferme, le focus revient au bouton qui l'a ouvert.
+  useEffect(() => {
+    if (!filOuvert) return;
+    const panneau = panneauFil.current;
+    panneau?.querySelector<HTMLElement>('.kami-fil-fermer')?.focus({ preventScroll: true });
+    panneau?.querySelector('.kami-fil-liste')?.scrollTo({ top: 1e6 });
+    const clavier = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setFilOuvert(false); } };
+    document.addEventListener('keydown', clavier);
+    return () => { document.removeEventListener('keydown', clavier); boutonFil.current?.focus({ preventScroll: true }); };
+  }, [filOuvert]);
+  const nbEchanges = fil.filter(b => b.de === 'toi').length;
+
   const basculerDictee = () => {
     if (ecoute) { dicteeRef.current?.stop(); return; }
     if (!Micro) return;
@@ -968,6 +1098,50 @@ function Planete({ offres, depuisVisite }: Props) {
         <strong>Planète Kami <i aria-hidden="true">カミの星</i></strong>
         <span>{iles.length} offres{nbNeuves > 0 ? <>, dont <b>{nbNeuves} nouvelle{nbNeuves > 1 ? 's' : ''} en rose</b></> : ' à découvrir'}</span>
       </div>
+      {fil.length > 0 && (
+        <div className="kami-fil-actions">
+          <button type="button" ref={boutonFil} className="kami-fil-bouton" aria-expanded={filOuvert} aria-controls="kami-fil" onClick={() => setFilOuvert(o => !o)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H10l-4.5 3.5V15.5H5z" /></svg>
+            Historique <b>{nbEchanges}</b>
+          </button>
+          <button type="button" className="kami-nouvelle" onClick={nouvelleDiscussion}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" /></svg>
+            Nouvelle discussion
+          </button>
+        </div>
+      )}
+      {filOuvert && (
+        <div className="kami-fil" id="kami-fil" ref={panneauFil} role="dialog" aria-modal="false" aria-label="Historique de la discussion">
+          <header className="kami-fil-tete">
+            <strong>Historique de la discussion</strong>
+            <span>{nbEchanges} échange{nbEchanges > 1 ? 's' : ''}, gardé{nbEchanges > 1 ? 's' : ''} tant que l’onglet reste ouvert</span>
+            <button type="button" className="kami-fil-fermer" onClick={() => setFilOuvert(false)} aria-label="Fermer l’historique">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </header>
+          <ol className="kami-fil-liste">
+            {fil.map(b => (
+              <li key={b.id} className={b.de === 'toi' ? 'de-toi' : 'de-kami'}>
+                {b.de === 'kami' ? <span className="kami-portrait"><Portrait /></span> : null}
+                <div>
+                  <p>{b.texte}</p>
+                  <small>
+                    <time>{b.heure}</time>
+                    {b.avance ? <span className="kami-fil-avance">Raisonnement avancé</span> : null}
+                    {b.de === 'kami' && b.annonces?.length ? (
+                      <button type="button" onClick={() => revoir(b)}>Revoir {b.annonces.length > 1 ? `les ${b.annonces.length} annonces` : 'l’annonce'}</button>
+                    ) : null}
+                  </small>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <button type="button" className="kami-nouvelle est-large" onClick={nouvelleDiscussion}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" /></svg>
+            Nouvelle discussion
+          </button>
+        </div>
+      )}
       {iles.length > 1 && <p className={`kami-astuce${astuce ? '' : ' est-cachee'}`} aria-hidden="true">{tactileRendu ? '← Glisse pour visiter les studios →' : 'Glisse ou clique une île pour visiter les studios ✨'}</p>}
       <div className="kami-bas" ref={bas}>
         <div className={`kami-dit${pense ? ' est-pensif' : ''}`}>
@@ -987,7 +1161,7 @@ function Planete({ offres, depuisVisite }: Props) {
             </header>
             <a className="kami-carte-corps" href={`#offre/${I.o.id}`} onClick={e => { if (api.current) { e.preventDefault(); api.current.ouvrir(); } }}>
               <b>{I.nom}</b>
-              <span className="kami-poste">{propre(I.o.titre)}</span>
+              <span className="kami-poste">{casseTitre(propre(I.o.titre))}</span>
               {raison ? <span className="kami-raison">{raison}</span> : res && (res.trouves.length || res.manques.length) ? (
                 <span className="kami-criteres">
                   {res.trouves.map(c => <span key={c.cle} className="oui">✓ {c.libelle}</span>)}

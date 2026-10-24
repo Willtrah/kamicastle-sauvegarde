@@ -89,3 +89,33 @@ export async function demanderAvance(
     return null;
   }
 }
+
+/** Commentaires de la planète écrits par Claude, gardés pour la session de l'onglet (même lot d'annonces). */
+const COMMENTAIRES = 'kami-planete-commentaires-v1';
+const cleLot = (offres: readonly { id: string }[]) => offres.map(o => o.id).sort().join('|');
+export function commentairesEnSession(offres: readonly { id: string }[]): Map<string, string> | null {
+  try {
+    const j = JSON.parse(sessionStorage.getItem(COMMENTAIRES) ?? 'null') as { lot?: string; textes?: Record<string, string> } | null;
+    if (j?.lot === cleLot(offres) && j.textes) return new Map(Object.entries(j.textes).filter(([, t]) => typeof t === 'string'));
+  } catch { /* rien en session */ }
+  return null;
+}
+export async function commenterAvance(
+  corps: { offres: ReturnType<typeof compacter>; profil: string },
+  signal: AbortSignal,
+): Promise<Map<string, string> | null> {
+  try {
+    const r = await fetch(url('commenter'), {
+      method: 'POST', cache: 'no-store', signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(corps),
+    });
+    const j = (await r.json()) as { ok?: boolean; commentaires?: Record<string, unknown> };
+    if (!r.ok || j.ok !== true || !j.commentaires) return null;
+    const textes = Object.fromEntries(Object.entries(j.commentaires).filter((e): e is [string, string] => typeof e[1] === 'string'));
+    try { sessionStorage.setItem(COMMENTAIRES, JSON.stringify({ lot: cleLot(corps.offres), textes })); } catch { /* en mémoire seulement */ }
+    return new Map(Object.entries(textes));
+  } catch {
+    return null;
+  }
+}
