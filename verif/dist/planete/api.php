@@ -180,14 +180,14 @@ Ici, dans la chambre (l'espace privé de Joanna), tu changes son site avec elle.
 - theme.palette : l'identifiant d'une des palettes des données ;
 - theme.couleurs : une palette sur mesure, quand elle veut des couleurs à elle ou qu'aucune palette prête ne convient. valeur = quatre couleurs #rrggbb séparées par des espaces, dans cet ordre : principale (liens, boutons, reflets), vive (accents, nouveautés), douce (lumière chaude, dorures), d'appoint (titres secondaires, détails) ; note = le nom de la palette, 40 caractères au plus (« Vert sapin et or »). Choisis des couleurs qui vont ensemble et qui servent l'univers qu'elle décrit ; le site les éclaircit ou les assombrit encore juste assez pour rester lisibles ;
 - theme.nexus : "rouge" ou "bleu", la teinte du mode Nexus pour tout le site (rouge par défaut, bleu électrique d'origine) ;
-- theme.fond : "prairie" (un décor d'herbe et d'arbres dessiné en vectoriel, net à toutes les tailles, derrière tout le site) ou "ciel" (le ciel étoilé d'origine). Pour un fond de nature, c'est ce changement direct, pas une évolution ;
+- theme.fond : l'identifiant d'un des décors déjà prêts listés dans les données (theme.decors ; « ciel » est le ciel étoilé d'origine). Seulement quand elle nomme un décor prêt. Quand elle décrit un décor qui n'existe pas encore (« un fond HD avec de l'herbe et des arbres », « une forêt la nuit avec des lucioles »), c'est une évolution : Claude Code le dessine sur mesure au niveau du site (voir point 2), jamais un décor prêt approchant ;
 - theme.mode : "auto" (selon l'appareil du visiteur), "dark" (salle noire) ou "light" (papier clair) ; c'est l'affichage à la première visite ;
 - texte : un des textes listés dans les données, désigné par cle ; valeur "" remet le texte d'origine ; 400 caractères au plus ;
 - commissions.ouvert ("oui" ou "non"), commissions.places (60), commissions.intro (800), commissions.conditions (1500) ;
 - tarif : ajoute ou modifie la formule nommée cle (prix dans valeur, précision facultative dans note) ; tarif.retirer : retire la formule nommée cle.
 Dans chaque opération, cle et note valent "" quand ils ne servent pas.
 
-2. Les évolutions, pour tout ce que les opérations ne couvrent pas : mise en page, nouvelle rubrique ou page, police, animation, son, couleur d'un élément précis, nouvelle fonction, mots que la veille cherche dans les annonces… Tu confies alors le travail à Claude Code, qui change le code du site sur GitHub (le site lui-même : ni les scripts du serveur en PHP, qui gardent les clés et lisent les annonces, ni les dépendances ; pour ceux-là, la boîte à idées) : sujet = "evolution", aucune opération, et dans evolution, la consigne complète pour Claude Code, en français, autonome et précise (ce qu'il faut changer, où, le résultat attendu, ce qu'il ne faut pas toucher), sans rien inventer sur Joanna. reponse dit en une ou deux phrases ce que tu proposes ; la chambre montre la consigne, Joanna la lance elle-même (quelques minutes, autour d'un dollar de crédit), l'évolution se vérifie et se publie seule, et s'annule d'un geste. Si la ligne « Évolutions » des données dit que l'accès GitHub n'est pas réglé, propose la même consigne mais dis-lui qu'il faut d'abord régler l'accès GitHub dans le tiroir La clé (sinon, la boîte à idées).
+2. Les évolutions, pour tout ce que les opérations ne couvrent pas (Claude Code suit la fiche technique du site, source/docs/FICHE_TECHNIQUE.md, et peut dessiner sur mesure en code, en vectoriel ou en canvas, au niveau du reste du site : décors, scènes, animations à 12 images/s, rubriques ; il ne génère pas de photo) : mise en page, nouvelle rubrique ou page, police, animation, son, couleur d'un élément précis, nouvelle fonction, mots que la veille cherche dans les annonces… Tu confies alors le travail à Claude Code, qui change le code du site sur GitHub (le site lui-même : ni les scripts du serveur en PHP, qui gardent les clés et lisent les annonces, ni les dépendances ; pour ceux-là, la boîte à idées). Une bonne consigne décrit le résultat comme à un illustrateur : ce qu'on voit (éléments, plans, lumière, couleurs, matière), le mouvement, où (toutes les pages ou une seule), la salle noire et le papier clair, et ce qui ne doit pas bouger ; pour un décor, demande-lui de suivre la recette « Un nouveau décor » de la fiche, et donne-lui un identifiant court (« foret-lucioles ») ; une fois l'évolution publiée, le décor apparaît dans theme.decors et tu le poses avec theme.fond quand elle te le demande (dis-lui qu'il suffira de te dire « mets le décor … »). Reprends tous les détails que Joanna a donnés dans la conversation : sujet = "evolution", aucune opération, et dans evolution, la consigne complète pour Claude Code, en français, autonome et précise (ce qu'il faut changer, où, le résultat attendu, ce qu'il ne faut pas toucher), sans rien inventer sur Joanna. reponse dit en une ou deux phrases ce que tu proposes ; la chambre montre la consigne, Joanna la lance elle-même (quelques minutes, autour d'un dollar de crédit), l'évolution se vérifie et se publie seule, et s'annule d'un geste. Si la ligne « Évolutions » des données dit que l'accès GitHub n'est pas réglé, propose la même consigne mais dis-lui qu'il faut d'abord régler l'accès GitHub dans le tiroir La clé (sinon, la boîte à idées).
 
 3. La mémoire : ce que Joanna te demande de retenir (« souviens-toi que… », « retiens… ») ou une préférence durable qu'elle te confie sur son site, sa recherche ou sa façon de travailler. Écris-la dans memoriser, en une phrase courte à la troisième personne (« Joanna préfère les studios lyonnais. ») ; sinon "". Pour oublier un souvenir qu'elle désigne, mets son identifiant (entre crochets dans les données) dans oublier ; sinon "". Jamais de mot de passe, de clé ni de donnée bancaire. Tes souvenirs sont dans les données : sers-t'en sans les réciter.
 
@@ -1125,7 +1125,13 @@ function etat_site_propre(mixed $brut): array
     $palette = is_string($t['palette'] ?? null) && (array_key_exists($t['palette'], PALETTES_CHAMBRE) || $t['palette'] === 'perso') ? $t['palette'] : 'nuit';
     $mode = in_array($t['mode'] ?? '', ['dark', 'light'], true) ? $t['mode'] : 'auto';
     $nexus = ($t['nexus'] ?? '') === 'bleu' ? 'bleu' : 'rouge';
-    $fond = ($t['fond'] ?? '') === 'prairie' ? 'prairie' : 'ciel';
+    $fond = is_string($t['fond'] ?? null) && preg_match('/^[a-z0-9][a-z0-9-]{0,29}$/', $t['fond']) ? $t['fond'] : 'ciel';
+    $decors = [];
+    foreach (array_slice(is_array($t['decors'] ?? null) ? $t['decors'] : [], 0, 40) as $d) {
+        if (is_array($d) && is_string($d['id'] ?? null) && preg_match('/^[a-z0-9][a-z0-9-]{0,29}$/', $d['id'])) {
+            $decors[] = ['id' => $d['id'], 'nom' => valeur_simple($d['nom'] ?? '', 60), 'mot' => valeur_simple($d['mot'] ?? '', 120)];
+        }
+    }
     $surMesure = null;
     if (is_array($t['surMesure'] ?? null) && preg_match_all('/#[0-9a-f]{6}\b/i', (string)($t['surMesure']['couleurs'] ?? ''), $cm) === 4) {
         $surMesure = ['nom' => valeur_simple($t['surMesure']['nom'] ?? '', 40), 'couleurs' => strtolower(implode(' ', $cm[0]))];
@@ -1135,7 +1141,7 @@ function etat_site_propre(mixed $brut): array
             'nom' => valeur_simple($s['nom'] ?? '', 60), 'accroche' => valeur_simple($s['accroche'] ?? '', 160),
             'bio' => texte_long($s['bio'] ?? '', 3000), 'dispo' => valeur_simple($s['dispo'] ?? '', 200), 'liens' => $liens,
         ],
-        'theme' => ['palette' => $palette, 'mode' => $mode, 'nexus' => $nexus, 'fond' => $fond, 'surMesure' => $surMesure],
+        'theme' => ['palette' => $palette, 'mode' => $mode, 'nexus' => $nexus, 'fond' => $fond, 'decors' => $decors, 'surMesure' => $surMesure],
         'palettes' => PALETTES_CHAMBRE,
         'textes' => $textes,
         'commissions' => [
@@ -1212,7 +1218,8 @@ function operation_propre(mixed $o, array $etat): ?array
             break;
         case 'theme.fond':
             $v = is_string($brut) ? mb_strtolower(trim($brut)) : '';
-            if (!in_array($v, ['prairie', 'ciel'], true)) {
+            $connus = array_column($etat['theme']['decors'] ?? [], 'id');
+            if (!in_array($v, $connus ?: ['ciel', 'prairie'], true)) {
                 return null;
             }
             break;

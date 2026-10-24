@@ -316,7 +316,8 @@ function appliquer_site(array $c, array $p): array
         if (isset($p['theme']['nexus']) && in_array($p['theme']['nexus'], ['rouge', 'bleu'], true)) {
             $c['theme']['nexus'] = $p['theme']['nexus'];
         }
-        if (isset($p['theme']['fond']) && in_array($p['theme']['fond'], ['ciel', 'prairie'], true)) {
+        // Tout identifiant de décor (shared/decors.ts) : un décor ajouté côté site n'a pas besoin de toucher ce script.
+        if (isset($p['theme']['fond']) && is_string($p['theme']['fond']) && preg_match('/^[a-z0-9][a-z0-9-]{0,29}$/', $p['theme']['fond'])) {
             $c['theme']['fond'] = $p['theme']['fond'];
         }
     }
