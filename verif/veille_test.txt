@@ -1,11 +1,13 @@
-37 annonce(s), 23.9 s
+38 annonce(s), 29.6 s
 
-real	0m23.981s
-user	0m1.306s
-sys	0m0.092s
+real	0m29.652s
+user	0m1.060s
+sys	0m0.066s
 
-duree 23.9 s ; offres 37
+duree 29.6 s ; offres 38
 ok         0  ankama: 10 annonces examinées, 0 retenue pour Joanna.
+ok         0  embark: 19 annonces examinées, 0 retenue pour Joanna.
+ok         0  sharkmob: 7 annonces examinées, 0 retenue pour Joanna.
 ok         1  superprod: 4 annonces examinées, 1 retenue pour Joanna.
 ok         1  ashby-voodoo: 116 annonces examinées, 1 retenue pour Joanna.
 ok         0  lever-larian: 77 annonces examinées, 0 retenue pour Joanna.
@@ -16,6 +18,11 @@ ok         0  ashby-supercell: 38 annonces examinées, 0 retenue pour Joanna.
 ok         0  greenhouse-manvsmachine: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  smartrecruiters-dontnod: 3 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-dwarf: 0 annonce examinée, 0 retenue pour Joanna.
+ok         0  greenhouse-tripledotstudios: 97 annonces examinées, 0 retenue pour Joanna.
+ok         1  greenhouse-scopely: 181 annonces examinées, 1 retenue pour Joanna.
+ok         0  smartrecruiters-Gameloft: 58 annonces examinées, 0 retenue pour Joanna.
+ok         0  smartrecruiters-cdprojektred: 47 annonces examinées, 0 retenue pour Joanna.
+ok         0  smartrecruiters-Ubisoft2: 203 annonces examinées, 0 retenue pour Joanna.
 non_configuree   0  alertes-email: Boîte alertes@kamicastle.art introuvable sur le serveur.
 ok         0  magelis: 8 annonces examinées, 0 retenue pour Joanna.
 ok         1  afjv: 87 annonces examinées, 1 retenue pour Joanna.
@@ -61,33 +68,41 @@ himalayas | 2D Animator Slot Games Talent Pool | RecruitPro | None AT | 2026-09-
 himalayas | 2D Artist Talent Pool | RecruitPro | None AT | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/2d-artist-talent-pool
 himalayas | Middle+/Senior 2D Artist for AAA-slots Studio | RecruitPro | None BG | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/middle-senior-2d-artist-for-aaa-slots-studio
 artstation | UI Animator | Aristocrat | None ES | 2026-09-13 | https://www.artstation.com/jobs/6yOX
+greenhouse-scopely | 2D Artist | Scopely | ES - Barcelona, Spain ES | 2026-09-09 | https://job-boards.greenhouse.io/scopely/jobs/5409498008?gh_jid=5409498008
 himalayas | Senior Manager, Motion Designer (EU) | Athletic Greens | À distance None | 2026-09-05 | https://himalayas.app/companies/athletic-greens/jobs/senior-manager-motion-designer-eu
 superprod | Production Designer, Adult Animated Series | Superprod | Paris FR | 2026-09-04 | https://careers.werecruit.io/en/superprod/offers/production-designer-adult-animated-series-899bac
 bamboohr-amuseanimation | 2D CONCEPT DESIGN ARTIST | Amuse Animation | Las Palmas de Gran Canaria ES | 2026-09-01 | https://amuseanimation.bamboohr.com/careers/180
 dribbble | Digital & Motion Designer | eternal.ag | None DE | 2026-08-25 | https://dribbble.com/jobs/309614-Digital-Motion-Designer?source=feed
 
 JOURNAL
-11:36:35 relecture démarrée
-11:36:35 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
-11:36:38 superprod : ok — 4 annonces examinées, 1 retenue pour Joanna.
-11:36:40 ashby-voodoo : ok — 116 annonces examinées, 1 retenue pour Joanna.
-11:36:40 lever-larian : ok — 77 annonces examinées, 0 retenue pour Joanna.
-11:36:40 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
-11:36:40 lever-skydance : ok — 7 annonces examinées, 0 retenue pour Joanna.
-11:36:41 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
-11:36:41 ashby-supercell : ok — 38 annonces examinées, 0 retenue pour Joanna.
-11:36:41 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
-11:36:41 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
-11:36:41 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
-11:36:41 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
-11:36:46 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
-11:36:48 afjv : ok — 87 annonces examinées, 1 retenue pour Joanna.
-11:36:48 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
-11:36:49 artstation : ok — 109 annonces examinées, 3 retenues pour Joanna.
-11:36:54 eures : ok — 492 annonces examinées, 7 retenues pour Joanna. 10 recherche(s) lue(s).
-11:36:56 himalayas : ok — 328 annonces examinées, 20 retenues pour Joanna. 20 recherche(s) lue(s).
-11:36:57 jobicy : ok — 44 annonces examinées, 1 retenue pour Joanna.
-11:36:57 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
-11:36:58 dribbble : ok — 52 annonces examinées, 1 retenue pour Joanna.
-11:36:59 wwr-design : ok — 31 annonces examinées, 1 retenue pour Joanna.
-11:36:59 terminé : 37 annonce(s) en 23.9 s
+11:37:31 relecture démarrée
+11:37:32 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
+11:37:33 embark : ok — 19 annonces examinées, 0 retenue pour Joanna.
+11:37:34 sharkmob : ok — 7 annonces examinées, 0 retenue pour Joanna.
+11:37:37 superprod : ok — 4 annonces examinées, 1 retenue pour Joanna.
+11:37:39 ashby-voodoo : ok — 116 annonces examinées, 1 retenue pour Joanna.
+11:37:39 lever-larian : ok — 77 annonces examinées, 0 retenue pour Joanna.
+11:37:39 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
+11:37:39 lever-skydance : ok — 7 annonces examinées, 0 retenue pour Joanna.
+11:37:40 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
+11:37:40 ashby-supercell : ok — 38 annonces examinées, 0 retenue pour Joanna.
+11:37:40 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
+11:37:40 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
+11:37:40 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
+11:37:40 greenhouse-tripledotstudios : ok — 97 annonces examinées, 0 retenue pour Joanna.
+11:37:40 greenhouse-scopely : ok — 181 annonces examinées, 1 retenue pour Joanna.
+11:37:41 smartrecruiters-Gameloft : ok — 58 annonces examinées, 0 retenue pour Joanna.
+11:37:41 smartrecruiters-cdprojektred : ok — 47 annonces examinées, 0 retenue pour Joanna.
+11:37:43 smartrecruiters-Ubisoft2 : ok — 203 annonces examinées, 0 retenue pour Joanna.
+11:37:43 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
+11:37:48 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
+11:37:49 afjv : ok — 87 annonces examinées, 1 retenue pour Joanna.
+11:37:49 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
+11:37:50 artstation : ok — 109 annonces examinées, 3 retenues pour Joanna.
+11:37:58 eures : ok — 492 annonces examinées, 7 retenues pour Joanna. 10 recherche(s) lue(s).
+11:37:59 himalayas : ok — 328 annonces examinées, 20 retenues pour Joanna. 20 recherche(s) lue(s).
+11:37:59 jobicy : ok — 44 annonces examinées, 1 retenue pour Joanna.
+11:38:00 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
+11:38:01 dribbble : ok — 52 annonces examinées, 1 retenue pour Joanna.
+11:38:01 wwr-design : ok — 31 annonces examinées, 1 retenue pour Joanna.
+11:38:01 terminé : 38 annonce(s) en 29.6 s
