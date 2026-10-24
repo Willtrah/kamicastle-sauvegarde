@@ -34,6 +34,8 @@ $GITHUB      = $PRIVE . '/github' . $BAC . '.json';        // jeton GitHub des �
 $EVOLUTIONS  = $PRIVE . '/evolutions' . $BAC . '.json';    // évolutions du code confiées à Claude Code
 $HIGGS       = $PRIVE . '/higgsfield' . $BAC . '.json';    // clé Higgsfield des images (0600, jamais renvoyée)
 $IMAGES      = $PRIVE . '/images' . $BAC . '.json';        // images demandées à Higgsfield
+$CLES_VEILLE = $PRIVE . '/veille/cles_api.json';          // clés France Travail et Adzuna de la veille (0600)
+$ALERTES     = $PRIVE . '/veille/alertes.json';            // boîte alertes@kamicastle.art lue par la veille
 $MEDIAS_NOM  = 'medias' . $BAC;                               // même dossier que le mur de la chambre
 $MEDIAS      = $DOC . '/chambre/' . $MEDIAS_NOM;
 
@@ -95,7 +97,7 @@ Le site kamicastle.art, pièce par pièce (tu le connais par cœur et tu expliqu
 - Profil (#profil) : ce que le CV atteste, productions, formations, informations à compléter, compétences souvent demandées ; « Sources » : état de chaque source de la veille.
 - Atelier (#atelier) : la vitrine publique de Kami (nom, accroche, présentation, mur d'œuvres, showreel, liens, commissions).
 - Kami Studio (constellation.html, lien en pied de page) : la table lumineuse (disque des 12 meilleures annonces), la pile de feuilles par spécialité, la fiche « Feuille d'exposition » / « Préparer ma candidature », l'export tableur.
-- La chambre (#chambre, porte cachée par l'étoile du pied de page, ouverte avec la clé) : tiroirs Assistante (moi, pour changer le site), Le mur (déposer images, GIF, vidéos), Boîte à idées (idées pour le développeur ; elles deviennent des issues GitHub), Mes mots, Dessiner (table à dessin), L'ambiance (six palettes, une palette sur mesure à quatre couleurs, le décor ciel étoilé ou prairie, la teinte du Nexus, l'affichage à la première visite), Commissions (ouvrir, places, formules), Carnet (notes privées), La clé (changer la clé, raisonnement avancé, accès GitHub pour les évolutions, ce que je retiens). « Écrire sur le site » permet de toucher un texte pour le réécrire. Quand la chambre est ouverte sur un appareil, un bouton « Kami » flotte sur toutes les pages : on me parle de partout.
+- La chambre (#chambre, porte cachée par l'étoile du pied de page, ouverte avec la clé) : tiroirs Assistante (moi, pour changer le site), Le mur (déposer images, GIF, vidéos), Boîte à idées (idées pour le développeur ; elles deviennent des issues GitHub), Mes mots, Dessiner (table à dessin), L'ambiance (six palettes, une palette sur mesure à quatre couleurs, le décor ciel étoilé ou prairie, la teinte du Nexus, l'affichage à la première visite), Commissions (ouvrir, places, formules), Carnet (notes privées), Mes comptes emploi (alertes e-mail de ses comptes Indeed, HelloWork, LinkedIn, Welcome to the Jungle, France Travail… transférées vers alertes@kamicastle.art, filtre Gmail à copier, code de confirmation de Gmail, clés des API officielles France Travail et Adzuna pour décupler les annonces ; le site ne se connecte jamais aux comptes avec un mot de passe), La clé (changer la clé, raisonnement avancé, accès GitHub pour les évolutions, ce que je retiens). « Écrire sur le site » permet de toucher un texte pour le réécrire. Quand la chambre est ouverte sur un appareil, un bouton « Kami » flotte sur toutes les pages : on me parle de partout.
 - Évolutions : avec l'accès GitHub réglé, je confie à Claude Code les changements profonds du site (mise en page, nouvelle rubrique, police, animation, nouvelle fonction ; pas les scripts du serveur) ; chaque évolution est vérifiée (types, tests, construction), publiée seule, et s'annule d'un geste.
 - Alertes e-mail : les alertes des sites d'emploi transférées à alertes@kamicastle.art sont lues par la veille ; LinkedIn, Indeed et Glassdoor ne sont jamais visités.
 - Le site ne postule jamais et n'envoie rien : Joanna candidate elle-même.
@@ -178,7 +180,7 @@ const CHAMPS_CHAMBRE = [
     'tarif', 'tarif.retirer',
 ];
 const PALETTES_CHAMBRE = ['nuit' => 'Nuit étoilée', 'sakura' => 'Sakura', 'elfique' => 'Forêt elfique', 'braise' => 'Braise', 'aurore' => 'Aurore', 'argent' => 'Lune d’argent'];
-const TIROIRS_CHAMBRE = ['', 'mur', 'idees', 'mots', 'dessin', 'ambiance', 'commissions', 'carnet', 'cle'];
+const TIROIRS_CHAMBRE = ['', 'mur', 'idees', 'mots', 'dessin', 'ambiance', 'commissions', 'carnet', 'cle', 'comptes'];
 const SUJETS_CHAMBRE = ['modification', 'evolution', 'question', 'idee', 'tiroir', 'autre'];
 
 const CONSIGNES_CHAMBRE = PERSONNAGE . <<<'TXT'
@@ -956,6 +958,62 @@ function suivre_images(): array
     return $liste;
 }
 
+// ─── Mes comptes emploi : alertes reçues, clés des API officielles ──────────
+const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna'];
+
+function etat_comptes(): array
+{
+    global $CLES_VEILLE, $ALERTES;
+    $cles = lire_json($CLES_VEILLE, []);
+    $cles = is_array($cles) ? $cles : [];
+    $api = [];
+    foreach (SERVICES_VEILLE as $k => $nom) {
+        $c = is_array($cles[$k] ?? null) ? $cles[$k] : [];
+        $api[$k] = ['nom' => $nom, 'actif' => !empty($c['id']) && !empty($c['secret']), 'fin' => !empty($c['id']) ? substr((string)$c['id'], -4) : '', 'message' => texte($c['message'] ?? '', 200), 'maj' => (string)($c['maj'] ?? '')];
+    }
+    $a = lire_json($ALERTES, []);
+    $a = is_array($a) ? $a : [];
+    $confs = [];
+    foreach (array_slice(is_array($a['confirmations'] ?? null) ? $a['confirmations'] : [], 0, 5) as $c) {
+        if (is_array($c)) {
+            $lien = (string)($c['lien'] ?? '');
+            $confs[] = ['date' => (string)($c['date'] ?? ''), 'de' => texte($c['de'] ?? '', 120), 'sujet' => texte($c['sujet'] ?? '', 200),
+                'code' => preg_match('/^\d{6,12}$/', (string)($c['code'] ?? '')) ? (string)$c['code'] : '', 'lien' => preg_match('#^https://#', $lien) ? $lien : ''];
+        }
+    }
+    $plats = [];
+    foreach ((is_array($a['plateformes'] ?? null) ? $a['plateformes'] : []) as $id => $p) {
+        if (is_array($p) && preg_match('/^[a-z0-9]{2,20}$/', (string)$id)) {
+            $plats[$id] = ['nbEmails' => (int)($p['nbEmails'] ?? 0), 'dernierEmail' => (string)($p['dernierEmail'] ?? '')];
+        }
+    }
+    return ['api' => $api, 'confirmations' => $confs, 'plateformes' => $plats, 'stock' => count(is_array($a['offres'] ?? null) ? $a['offres'] : []), 'maj' => (string)($a['maj'] ?? '')];
+}
+
+/** Vérifie des clés auprès du service, avant de les garder. Renvoie [bool|null, message]. */
+function verifier_cles_veille(string $service, string $id, string $secret): array
+{
+    $ch = curl_init();
+    if ($service === 'francetravail') {
+        curl_setopt_array($ch, [CURLOPT_URL => 'https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire', CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => http_build_query(['grant_type' => 'client_credentials', 'client_id' => $id, 'client_secret' => $secret, 'scope' => 'api_offresdemploiv2 o2dsoffre']),
+            CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded']]);
+    } else {
+        curl_setopt_array($ch, [CURLOPT_URL => 'https://api.adzuna.com/v1/api/jobs/fr/search/1?' . http_build_query(['app_id' => $id, 'app_key' => $secret, 'results_per_page' => 1, 'what' => 'animation'])]);
+    }
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_USERAGENT => 'kami-planete/1']);
+    $corps = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    unset($ch);
+    if ($code === 200 && ($service !== 'francetravail' || str_contains((string)$corps, 'access_token'))) {
+        return [true, 'Clés vérifiées : les annonces arrivent à la prochaine relecture de la veille.'];
+    }
+    if (in_array($code, [400, 401, 403], true)) {
+        return [false, SERVICES_VEILLE[$service] . ' refuse ces clés (mal copiées, ou application sans accès à l’API des offres).'];
+    }
+    return [null, SERVICES_VEILLE[$service] . ' ne répond pas pour l’instant (HTTP ' . $code . ') : les clés sont gardées, la veille réessaiera.'];
+}
+
 // ─── Appels à l'API Anthropic ────────────────────────────────────────────────
 /** @return array{0:int,1:?array,2:string} code HTTP, réponse décodée, erreur réseau */
 function http_anthropic(string $methode, string $chemin, string $cle, ?array $corps, int $delai, string $espace = ''): array
@@ -1575,7 +1633,7 @@ if ($action === 'chambre') {
 }
 
 // Tout ce qui suit : seulement avec la clé de la chambre.
-if (!in_array($action, ['reglages', 'regler', 'memoire', 'oublier', 'github', 'github_regler', 'evoluer', 'evolutions', 'annuler_evolution', 'images', 'images_regler', 'image_creer'], true)) {
+if (!in_array($action, ['reglages', 'regler', 'memoire', 'oublier', 'github', 'github_regler', 'evoluer', 'evolutions', 'annuler_evolution', 'images', 'images_regler', 'image_creer', 'comptes', 'comptes_regler'], true)) {
     sortir(['ok' => false, 'err' => 'inconnu'], 404);
 }
 controler_origine();
@@ -1617,6 +1675,41 @@ if ($action === 'github_regler') {
         sortir(['ok' => false, 'err' => 'ecriture'], 500);
     }
     sortir(['ok' => true, 'github' => etat_github()]);
+}
+
+// Mes comptes emploi : l'état des alertes et des API officielles, poser ou retirer une clé.
+if ($action === 'comptes') {
+    sortir(['ok' => true, 'comptes' => etat_comptes()]);
+}
+if ($action === 'comptes_regler') {
+    $p = corps_json();
+    $service = (string)($p['service'] ?? '');
+    if (!array_key_exists($service, SERVICES_VEILLE)) {
+        sortir(['ok' => false, 'err' => 'service'], 400);
+    }
+    $cles = lire_json($CLES_VEILLE, []);
+    $cles = is_array($cles) ? $cles : [];
+    if (!empty($p['retirer'])) {
+        unset($cles[$service]);
+    } else {
+        $id = preg_replace('/\s+/', '', (string)($p['id'] ?? '')) ?? '';
+        $secret = preg_replace('/\s+/', '', (string)($p['secret'] ?? '')) ?? '';
+        if (!preg_match('/^[A-Za-z0-9_.\-]{4,200}$/', $id) || !preg_match('/^[A-Za-z0-9_.\-]{8,200}$/', $secret)) {
+            sortir(['ok' => false, 'err' => 'cles_format'], 400);
+        }
+        [$ok, $message] = verifier_cles_veille($service, $id, $secret);
+        if ($ok === false) {
+            sortir(['ok' => false, 'err' => 'cles_refusees', 'message' => $message], 400);
+        }
+        $cles[$service] = ['id' => $id, 'secret' => $secret, 'message' => $message, 'maj' => gmdate('c')];
+    }
+    if (!is_dir(dirname($CLES_VEILLE))) {
+        @mkdir(dirname($CLES_VEILLE), 0750, true);
+    }
+    if (!ecrire_json($CLES_VEILLE, $cles, 0600)) {
+        sortir(['ok' => false, 'err' => 'ecriture'], 500);
+    }
+    sortir(['ok' => true, 'comptes' => etat_comptes()]);
 }
 
 // Les images (Higgsfield) : la clé, en créer une, les suivre.

@@ -570,3 +570,20 @@ html[data-theme="light"] .feux-de-fee .fil { stroke: rgba(158, 109, 36, 0.5); }
 .images-kami { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .images-kami li { display: grid; gap: 8px; }
 .images-kami img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--glass-border); }
+
+/* ── Mes comptes emploi ───────────────────────────────────────────────────── */
+.comptes-etapes { padding-left: 20px; display: grid; gap: 10px; }
+.comptes-etapes .btn { min-height: 36px; padding: 4px 12px; margin-left: 4px; }
+.comptes-filtre { display: block; margin: 8px 0 4px; padding: 10px 12px; border-radius: 10px; background: rgba(var(--pal-cool-rgb), 0.08); border: 1px solid var(--line); font-size: 0.82rem; overflow-wrap: anywhere; color: var(--ink); }
+.comptes-codes { list-style: none; padding: 0; display: grid; gap: 10px; }
+.comptes-codes li { display: grid; gap: 6px; padding: 12px; border-radius: 12px; border: 1px solid var(--glass-border-strong); }
+.comptes-code strong { font: 700 1.4rem 'Space Grotesk', sans-serif; letter-spacing: 0.08em; color: var(--kraft); }
+.comptes-mots { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.comptes-mots span { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.85rem; }
+.comptes-sites { list-style: none; padding: 0; display: grid; gap: 8px; }
+.comptes-sites li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); }
+.comptes-sites li > div { display: grid; gap: 2px; min-width: 0; }
+.comptes-sites li.est-branche { border-color: rgba(var(--pal-cool-rgb), 0.5); }
+.comptes-sites small { color: var(--graphite); }
+.comptes-api { margin-top: 14px; }
+.comptes-api h4 { margin: 0 0 6px; font: 700 1.05rem 'Space Grotesk', sans-serif; }

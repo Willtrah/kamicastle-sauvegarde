@@ -1,0 +1,171 @@
+/**
+ * Mes comptes emploi : brancher les comptes de Joanna (Indeed, HelloWork, LinkedIn, France Travail…) sur la veille.
+ * Le site ne se connecte jamais à un compte avec un mot de passe (interdit par ces sites et par AGENTS.md) : il lit
+ * les alertes e-mail que ces comptes envoient, transférées vers alertes@kamicastle.art. France Travail et Adzuna
+ * ont en plus une API officielle et gratuite, avec des clés gardées sur le serveur.
+ */
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { lireComptes, reglerComptes, type EtatComptes } from './api';
+import { useStudio } from './Studio';
+
+const ADRESSE = 'alertes@kamicastle.art';
+
+/** Les sites dont la veille sait lire les alertes (même liste que PLATEFORMES_ALERTES dans veille.php). */
+const SITES: { id: string; nom: string; domaine: string; lien: string; note?: string }[] = [
+  { id: 'francetravail', nom: 'France Travail', domaine: 'francetravail.fr', lien: 'https://candidat.francetravail.fr/offres/recherche?motsCles=animation+2D' },
+  { id: 'hellowork', nom: 'HelloWork', domaine: 'hellowork.com', lien: 'https://www.hellowork.com/fr-fr/emploi/recherche.html?k=animateur+2D' },
+  { id: 'indeed', nom: 'Indeed', domaine: 'indeed.com', lien: 'https://fr.indeed.com/jobs?q=animateur+2D', note: 'Lue dans l’e-mail seulement : la veille ne visite jamais Indeed.' },
+  { id: 'linkedin', nom: 'LinkedIn', domaine: 'linkedin.com', lien: 'https://www.linkedin.com/jobs/search/?keywords=animateur%202D', note: 'Lue dans l’e-mail seulement : la veille ne visite jamais LinkedIn.' },
+  { id: 'wttj', nom: 'Welcome to the Jungle', domaine: 'welcometothejungle.com', lien: 'https://www.welcometothejungle.com/fr/jobs?query=animation%202D' },
+  { id: 'apec', nom: 'Apec', domaine: 'apec.fr', lien: 'https://www.apec.fr/' },
+  { id: 'cadremploi', nom: 'Cadremploi', domaine: 'cadremploi.fr', lien: 'https://www.cadremploi.fr/' },
+  { id: 'meteojob', nom: 'Meteojob', domaine: 'meteojob.com', lien: 'https://www.meteojob.com/' },
+  { id: 'jobteaser', nom: 'JobTeaser', domaine: 'jobteaser.com', lien: 'https://www.jobteaser.com/' },
+  { id: 'jooble', nom: 'Jooble', domaine: 'jooble.org', lien: 'https://fr.jooble.org/SearchResult?ukw=animateur%202D' },
+  { id: 'monster', nom: 'Monster', domaine: 'monster.fr', lien: 'https://www.monster.fr/' },
+  { id: 'profilculture', nom: 'Profilculture', domaine: 'profilculture.com', lien: 'https://www.profilculture.com/' },
+  { id: 'glassdoor', nom: 'Glassdoor', domaine: 'glassdoor.fr', lien: 'https://www.glassdoor.fr/', note: 'Lue dans l’e-mail seulement : la veille ne visite jamais Glassdoor.' },
+  { id: 'malt', nom: 'Malt', domaine: 'malt.fr', lien: 'https://www.malt.fr/' },
+];
+const DOMAINES_FILTRE = ['francetravail.fr', 'pole-emploi.fr', 'hellowork.com', 'regionsjob.com', 'indeed.com', 'indeed.fr', 'indeedemail.com', 'linkedin.com',
+  'welcometothejungle.com', 'apec.fr', 'cadremploi.fr', 'meteojob.com', 'jobteaser.com', 'jooble.org', 'monster.fr', 'profilculture.com', 'glassdoor.com', 'glassdoor.fr', 'malt.fr', 'artstation.com'];
+const FILTRE = `from:(${DOMAINES_FILTRE.join(' OR ')})`;
+const MOTS = ['animateur 2D', 'animation 2D cut-out', 'layout posing', 'storyboard', 'motion design', 'vidéo mapping', 'régisseur vidéo', 'Toon Boom Harmony'];
+
+const jour = (iso: string) => (iso ? new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+
+function Copier({ texte, nom }: { texte: string; nom: string }) {
+  const [fait, setFait] = useState(false);
+  return (
+    <button type="button" className="btn discret" onClick={() => { void navigator.clipboard?.writeText(texte).then(() => { setFait(true); window.setTimeout(() => setFait(false), 1800); }); }} aria-label={`Copier ${nom}`}>
+      {fait ? 'Copié' : 'Copier'}
+    </button>
+  );
+}
+
+export function TiroirComptes() {
+  const { avecCle } = useStudio();
+  const [etat, setEtat] = useState<EtatComptes | null>(null);
+  const [relecture, setRelecture] = useState('');
+  const charger = useCallback(async () => {
+    const r = await avecCle(c => lireComptes(c));
+    if (r.ok) setEtat(r.comptes);
+  }, [avecCle]);
+  useEffect(() => { void charger(); }, [charger]);
+
+  /** Fait relire la boîte tout de suite (la veille relit aussi chaque matin). */
+  const relire = async () => {
+    setRelecture('La veille relit la boîte…');
+    try {
+      const r = await fetch(new URL('./veille/veille.php?a=rafraichir&force=1', document.baseURI), { cache: 'no-store' });
+      const j: unknown = await r.json();
+      const demarre = typeof j === 'object' && j !== null && (j as { demarre?: boolean }).demarre;
+      setRelecture(demarre ? 'Relecture lancée : le code apparaît ici d’ici une minute.' : 'La boîte vient d’être relue : réessaie dans quelques minutes.');
+      window.setTimeout(() => void charger(), 45_000);
+      window.setTimeout(() => void charger(), 90_000);
+    } catch {
+      setRelecture('La veille ne répond pas pour l’instant.');
+    }
+  };
+
+  const nbAlertes = etat ? Object.values(etat.plateformes).reduce((n, p) => n + p.nbEmails, 0) : 0;
+  return (
+    <div className="tiroir-contenu comptes">
+      <p className="tiroir-intro">
+        Le site ne se connecte jamais à tes comptes avec ton mot de passe : ces sites l’interdisent. Il lit les <strong>alertes e-mail</strong> que
+        tes comptes t’envoient, transférées vers <strong>{ADRESSE}</strong>, et en fait des annonces notées comme les autres. France Travail et Adzuna
+        ajoutent en plus leur API officielle, gratuite.
+      </p>
+      {etat && (
+        <p className="message" role="status">
+          {nbAlertes > 0 ? `${nbAlertes} e-mail${nbAlertes > 1 ? 's' : ''} d’alertes lu${nbAlertes > 1 ? 's' : ''}, ${etat.stock} annonce${etat.stock > 1 ? 's' : ''} en réserve.` : 'Aucune alerte reçue pour l’instant : commence par le transfert Gmail.'}
+          {etat.maj ? ` Boîte relue le ${jour(etat.maj)}.` : ''}
+        </p>
+      )}
+
+      <h3 className="tiroir-sous">1. Le transfert depuis Gmail</h3>
+      <ol className="comptes-etapes">
+        <li>Sur Gmail (sur ordinateur, ou dans le navigateur du téléphone en « version ordinateur ») : Paramètres → Voir tous les paramètres → Transfert et POP/IMAP → Ajouter une adresse de transfert → <strong>{ADRESSE}</strong> <Copier texte={ADRESSE} nom="l’adresse" /></li>
+        <li>Gmail envoie un code de confirmation à cette adresse. Touche « Relire la boîte » : le code s’affiche ici, colle-le dans Gmail.</li>
+        <li>Toujours dans Gmail, colle ce filtre dans la barre de recherche, puis « Créer un filtre » → « Transférer à {ADRESSE} » :
+          <code className="comptes-filtre">{FILTRE}</code> <Copier texte={FILTRE} nom="le filtre Gmail" />
+        </li>
+      </ol>
+      <div className="evolution-actions">
+        <button type="button" className="btn" onClick={() => void relire()}>Relire la boîte</button>
+        <button type="button" className="btn discret" onClick={() => void charger()}>Actualiser</button>
+      </div>
+      {relecture && <p className="message" role="status">{relecture}</p>}
+      {etat && etat.confirmations.length > 0 && (
+        <ul className="comptes-codes">
+          {etat.confirmations.map((c, i) => (
+            <li key={i}>
+              <span className="muted">{jour(c.date)} — {c.sujet}</span>
+              {c.code && <span className="comptes-code"><strong>{c.code}</strong> <Copier texte={c.code} nom="le code" /></span>}
+              {c.lien && <a className="btn" href={c.lien} target="_blank" rel="noopener noreferrer">Ouvrir le lien de confirmation</a>}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3 className="tiroir-sous">2. Une alerte sur chaque site</h3>
+      <p className="tiroir-intro">Sur chaque site, cherche avec ces mots, puis touche « Créer une alerte » (ou « Recevoir les offres par e-mail »). Une alerte par mot, c’est le mieux.</p>
+      <p className="comptes-mots">{MOTS.map(m => <span key={m}>{m}</span>)} <Copier texte={MOTS.join(', ')} nom="les mots" /></p>
+      <ul className="comptes-sites">
+        {SITES.map(s => {
+          const p = etat?.plateformes[s.id];
+          return (
+            <li key={s.id} className={p?.nbEmails ? 'est-branche' : ''}>
+              <div>
+                <strong>{s.nom}</strong>
+                <span className="muted">{p?.nbEmails ? `${p.nbEmails} alerte${p.nbEmails > 1 ? 's' : ''} reçue${p.nbEmails > 1 ? 's' : ''}, la dernière le ${jour(p.dernierEmail)}` : 'Aucune alerte reçue'}</span>
+                {s.note && <small>{s.note}</small>}
+              </div>
+              <a className="btn" href={s.lien} target="_blank" rel="noopener noreferrer">Créer l’alerte</a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <h3 className="tiroir-sous">3. Les API officielles (gratuites)</h3>
+      <CleService service="francetravail" etat={etat} onEtat={setEtat}
+        aide={<ol><li>Sur <a href="https://francetravail.io" target="_blank" rel="noopener noreferrer">francetravail.io</a>, crée un compte, puis « Mes applications » → « Créer une application ».</li><li>Ajoute l’API « Offres d’emploi v2 » à l’application.</li><li>Copie l’identifiant client et la clé secrète, et colle-les ici.</li></ol>} />
+      <CleService service="adzuna" etat={etat} onEtat={setEtat}
+        aide={<ol><li>Sur <a href="https://developer.adzuna.com" target="_blank" rel="noopener noreferrer">developer.adzuna.com</a>, inscris-toi (gratuit).</li><li>Dans ton tableau de bord, copie l’Application ID et l’Application Key, et colle-les ici.</li></ol>} />
+    </div>
+  );
+}
+
+function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' | 'adzuna'; etat: EtatComptes | null; onEtat: (e: EtatComptes) => void; aide: React.ReactNode }) {
+  const { avecCle } = useStudio();
+  const [id, setId] = useState('');
+  const [secret, setSecret] = useState('');
+  const [occupe, setOccupe] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; texte: string } | null>(null);
+  const info = etat?.api[service];
+  const nom = service === 'francetravail' ? 'France Travail' : 'Adzuna';
+  const envoyer = async (corps: Parameters<typeof reglerComptes>[1]) => {
+    setOccupe(true); setMsg(null);
+    const r = await avecCle(c => reglerComptes(c, corps));
+    setOccupe(false);
+    if (r.ok) { onEtat(r.comptes); setId(''); setSecret(''); setMsg({ ok: true, texte: r.comptes.api[service].message || 'Fait.' }); }
+    else setMsg({ ok: false, texte: (r as { message?: string }).message ?? (r.err === 'cles_format' ? 'Ces clés n’ont pas la bonne forme : colle-les sans espace.' : 'Le serveur ne répond pas. Réessaie.') });
+  };
+  const poser = (e: FormEvent) => { e.preventDefault(); void envoyer({ service, id: id.trim(), secret: secret.trim() }); };
+  return (
+    <section className="comptes-api">
+      <h4>{nom}</h4>
+      <p className="message" role="status">{info?.actif ? `Actif : identifiant terminant par ${info.fin}. ${info.message}` : 'Inactif.'}</p>
+      <details className="evolution-aide"><summary>Obtenir les clés {nom}</summary>{aide}</details>
+      <form className="champs" onSubmit={poser}>
+        <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Identifiant client' : 'Application ID'}</span><input value={id} onChange={e => setId(e.target.value)} autoComplete="off" spellCheck={false} /></label>
+        <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Clé secrète' : 'Application Key'}</span><input type="password" value={secret} onChange={e => setSecret(e.target.value)} autoComplete="off" spellCheck={false} /></label>
+        <div className="evolution-actions">
+          <button type="submit" className="btn primary" disabled={!id.trim() || !secret.trim() || occupe}>{occupe ? 'Vérification…' : info?.actif ? 'Remplacer les clés' : `Brancher ${nom}`}</button>
+          {info?.actif && <button type="button" className="btn" disabled={occupe} onClick={() => void envoyer({ service, retirer: true })}>Retirer</button>}
+        </div>
+      </form>
+      {msg && <p className={`message ${msg.ok ? 'bon' : 'mauvais'}`} role="status">{msg.texte}</p>}
+    </section>
+  );
+}

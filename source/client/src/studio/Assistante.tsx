@@ -77,7 +77,7 @@ const enPatch = (p: PatchSite) => p as unknown as Patch;
 
 const OUVRIR: Record<TiroirCible, string> = {
   mur: 'Aller au mur', idees: 'Ouvrir la boîte à idées', mots: 'Ouvrir Mes mots', dessin: 'Ouvrir la table à dessin',
-  ambiance: 'Ouvrir L’ambiance', commissions: 'Ouvrir Commissions', carnet: 'Ouvrir le carnet', cle: 'Ouvrir La clé',
+  ambiance: 'Ouvrir L’ambiance', commissions: 'Ouvrir Commissions', carnet: 'Ouvrir le carnet', cle: 'Ouvrir La clé', comptes: 'Ouvrir Mes comptes emploi',
 };
 /** Champs dont Joanna peut retoucher le texte proposé avant de l'appliquer, avec leur longueur maximale. */
 const RETOUCHABLES: Partial<Record<Champ, number>> = {
