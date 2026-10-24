@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo, useState, type RefObject } from 'react';
 import { CATEGORIES, CONTENU_DEFAUT, lecteurDepuisLien, lienSur, type CatId } from './api';
 import { Ed, useStudio } from './Studio';
-import { FeuxDeFee, Polaroid, Sceau, Visionneuse } from './Decors';
+import { Polaroid, Sceau, Visionneuse } from './Decors';
 
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
 
@@ -135,7 +135,7 @@ export function Atelier({ sous, headingRef }: { sous: string; headingRef: RefObj
   return (
     <div className="atelier">
       <header className="atelier-hero">
-        <FeuxDeFee />
+        <img className="atelier-theatre" src="/images/theatre-papier.webp" width="1600" height="900" alt="" aria-hidden="true" decoding="async"/>
         <div className="atelier-id">
           <p className="atelier-kicker"><Ed k="atelier.kicker" def="L’atelier de" /></p>
           <h1 tabIndex={-1} ref={headingRef}><Ed k="site.nom" def={CONTENU_DEFAUT.site.nom} /></h1>

@@ -1,3 +1,4 @@
+import { SigneStudio } from './components/SigneStudio';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { CosmosCanvas } from './components/CosmosCanvas';
 import { profil } from '../../shared/profil-joanna';
@@ -237,23 +238,24 @@ export default function App() {
     </div>
     <a className="skip" href="#contenu" onClick={e=>{e.preventDefault();heading.current?.focus();}}>Aller au contenu</a>
     <nav className="tabs" aria-label="Navigation principale">
-      <a className="nav-brand" href="#today" aria-label="Kami, accueil" onClick={sceauKami}><KamiStatique poseCle={pertinentes>0}/><span>Veille emploi</span></a>
+      <a className="nav-brand" href="#today" aria-label="Kami, accueil" onClick={sceauKami}><SigneStudio type="etoile"/><span className="marque-nom">Kami<small>L’observatoire créatif</small></span></a>
       {navigation.map(([id,label])=><a key={id} aria-label={label} className={id==='ajouter'?'add':id==='contacts'?'nav-secondary':''} href={`#${id}`} aria-current={page===id||(id==='offres'&&page==='detail')||(id==='profil'&&page==='sources')?'page':undefined}><span className={id==='ajouter'?'plus':''}><Icon nom={id}/></span><span>{label}</span></a>)}
       <ul className="nav-note" aria-label="Spécialités suivies">{SPECIALITES.map(s=><li key={s}><i className={`dot ${s}`}/>{LIBELLE_SPECIALITE[s]}</li>)}</ul>
     </nav>
-    <main id="contenu" className={`shell${freezing?' is-shaking':''}${edition?' est-edition':''}`}>
+    <main id="contenu" data-page={page} className={`shell${freezing?' is-shaking':''}${edition?' est-edition':''}`}>
       <header className="topbar">
-        <span><strong><Ed k="site.nom" def="Kami"/></strong> · <Ed k="topbar.titre" def="Observatoire Studio"/> <strong>Joanna Albert</strong></span>
+        <span className="topbar-identite"><strong><Ed k="site.nom" def="Kami"/></strong><span><Ed k="topbar.titre" def="Observatoire Studio"/><small>Joanna Albert</small></span></span>
         <div className="topbar-actions">
-          <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio">{soundOn?'Son activé':'Son coupé'}</button>
-          <a className="chambre-entree" href="#chambre"><span aria-hidden="true">🗝</span> Ma chambre</a><a className="studio-mode-link" href="constellation.html">✦ Constellation</a>
-        </div>
-        <div className="modes-barre" role="group" aria-label="Modes du site">
+          <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio"><SigneStudio type="son"/><span className="sr-only">{soundOn?'Son activé':'Son coupé'}</span></button>
+          <a className="chambre-entree" href="#chambre"><SigneStudio type="cle"/> Ma chambre</a>
+          <details className="ambiance-menu"><summary><SigneStudio type="ambiance"/><span>Ambiance</span><span className="ambiance-chevron" aria-hidden="true">⌄</span></summary><div className="ambiance-contenu"><div className="modes-barre" role="group" aria-label="Modes du site">
           <span className="modes-etiquette">Modes<small>{[nexus,ice,!dark].filter(Boolean).length===0?'aucun mode actif':[nexus,ice,!dark].filter(Boolean).length===1?'1 mode actif':`${[nexus,ice,!dark].filter(Boolean).length} modes actifs`}</small></span>
           <InterrupteurMode titre="Mode Nexus" detail="Planète & pluie de lumière" variante="nexus" etat={nexus} onChange={()=>basculerNexus()} icone={<NexusIcon/>}/>
           <InterrupteurMode titre="Dimension de Glace" detail="Givre, cristaux & aurores" variante="glace" etat={ice} onChange={basculerGlace} icone={<IceIcon/>}/>
           <InterrupteurMode titre="Papier clair" detail="Atelier lumineux" variante="clair" etat={!dark} onChange={()=>choisirTheme(!dark)} icone={<Icon nom="theme"/>}/>
+        </div><a className="ambiance-studio" href="constellation.html"><SigneStudio type="etoile"/><span>Ouvrir Constellation<small>Les offres sur la table lumineuse</small></span></a></div></details>
         </div>
+
       </header>
       {dataError&&<p className="error" role="alert">{dataError}</p>}{storageError&&<p className="error" role="alert">{storageError}</p>}<div className="notice" role="status" aria-live="polite">{notice}</div>
       {accueil?<>
@@ -265,27 +267,11 @@ export default function App() {
             <p className="page-context">{ice?'Dimension de Glace · L’hiver en suspension':nexus?'Dimension Nexus · Un univers de possibles':<Ed k="hero.kicker" def="Animation 2D · Layout Posing · Vidéo Mapping"/>}</p>
             <h1 tabIndex={-1} ref={heading}><Ed k="hero.titre" def={titres.today??'Opportunités du jour'}/></h1>
             <p className="intro">{`${pluriel(toutes.length,'opportunité à explorer','opportunités à explorer')}, dont `}<strong>{pluriel(pertinentes,'belle correspondance','belles correspondances')}</strong>{nouvelles>0?` (${pluriel(nouvelles,'nouvelle','nouvelles')})`:''}. Un prochain chapitre à dessiner.</p>
-            <div className="hero-paths"><a className="btn primary" href="#offres">Explorer les offres <span aria-hidden="true">↗</span></a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier <span aria-hidden="true">✧</span></a></div>
-            <dl className="day-sheet">
-              <div><dt>Opportunités</dt><dd>{visibles.length}</dd></div>
-              <div><dt>Correspondances ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>
-              <div><dt>Meilleur score</dt><dd>{meilleur}<small>&nbsp;%</small></dd></div>
-              <div><dt>Dernière veille</dt><dd className="small">{collecteReelle??'À actualiser'}</dd></div>
-            </dl>
-            <VeilleLigne vue={veille} actualiser={actualiserVeille}/>
-            <div className="hero-search-hub" role="search" aria-label="Recherche rapide studio">
-              <div className="hub-input-wrap">
-                <span className="hub-icon" aria-hidden="true">{ice?'❄️':'✦'}</span>
-                <input type="search" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Rechercher un studio, poste, logiciel (Harmony, TVPaint, Wakfu…)" aria-label="Rechercher un studio, poste ou logiciel"/>
-              </div>
-              <div className="hub-location-wrap">
-                <input type="text" value={f.lieu} onChange={e=>filtre('lieu',e.target.value)} placeholder="Ville ou pays (Paris, Angoulême, Lille…)" aria-label="Filtrer par ville ou pays"/>
-              </div>
-              {(f.recherche||f.lieu||f.specialites.length>0||f.scoreMin>0||selection)&&<button type="button" className="hub-reset-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Tout afficher</button>}
-            </div>
-            <div className="villes-rapides" role="group" aria-label="Villes prioritaires"><span>Villes</span>{VILLES_PRIORITAIRES.filter(v=>v!=='Roubaix').map(v=><button key={v} type="button" aria-pressed={f.lieu===v} className={f.lieu===v?'is-active':''} onClick={()=>filtre('lieu',f.lieu===v?'':v)}>{v}</button>)}</div>
+            <div className="hero-paths"><a className="btn primary" href="#offres">Explorer les offres</a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier</a></div>
+
           </div>
           <div className={`stage${sceneMode!=='astrolabe'?' est-large':''}`}>
+            <img className="scene-papier" src="/images/theatre-papier.webp" width="1600" height="900" alt="" aria-hidden="true" decoding="async"/>
             <div className="stage-mode-switch" role="group" aria-label="Mode de visualisation 3D">
               <button type="button" className={sceneMode==='astrolabe'?'is-active':''} aria-pressed={sceneMode==='astrolabe'} onClick={()=>setSceneMode('astrolabe')}>✦ Astrolabe 3D</button>
               <button type="button" className={sceneMode==='planete'?'is-active':''} aria-pressed={sceneMode==='planete'} onClick={()=>setSceneMode('planete')}>◌ Planète orbitale</button>
@@ -300,40 +286,59 @@ export default function App() {
             <svg className="peg-bar" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect className="bar" x="0" y="10" width="600" height="16" rx="3"/><rect className="peg" x="186" y="4" width="54" height="12" rx="6"/><circle className="peg" cx="300" cy="10" r="9"/><rect className="peg" x="360" y="4" width="54" height="12" rx="6"/></svg>
           </div>
         </section>
+        <div className="hero-outils">            <dl className="day-sheet">
+              <div><dt>Opportunités</dt><dd>{visibles.length}</dd></div>
+              <div><dt>Correspondances ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>
+              <div><dt>Meilleur score</dt><dd>{meilleur}<small>&nbsp;%</small></dd></div>
+              <div><dt>Dernière veille</dt><dd className="small">{collecteReelle??'À actualiser'}</dd></div>
+            </dl>
+            <VeilleLigne vue={veille} actualiser={actualiserVeille}/>
+            <div className="hero-search-hub" role="search" aria-label="Recherche rapide studio">
+              <div className="hub-input-wrap">
+                <span className="hub-icon"><SigneStudio type="cadre"/></span>
+                <input type="search" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Studio, poste ou logiciel…" aria-label="Rechercher un studio, poste ou logiciel"/>
+              </div>
+              <div className="hub-location-wrap">
+                <input type="text" value={f.lieu} onChange={e=>filtre('lieu',e.target.value)} placeholder="Ville ou pays…" aria-label="Filtrer par ville ou pays"/>
+              </div>
+              {(f.recherche||f.lieu||f.specialites.length>0||f.scoreMin>0||selection)&&<button type="button" className="hub-reset-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Tout afficher</button>}
+            </div>
+            <div className="villes-rapides" role="group" aria-label="Villes prioritaires"><span>Villes</span>{VILLES_PRIORITAIRES.filter(v=>v!=='Roubaix').map(v=><button key={v} type="button" aria-pressed={f.lieu===v} className={f.lieu===v?'is-active':''} onClick={()=>filtre('lieu',f.lieu===v?'':v)}>{v}</button>)}</div>
+        </div>
         <section className="kami-stories-bar" aria-label="Filtrage par univers créatifs et centres d’intérêt">
           <div className="stories-header">
-            <span className="stories-kicker"><Ed k="stories.kicker" def="✦ UNIVERS CRÉATIFS, SPÉCIALITÉS & AFFINITÉS"/></span>
+            <span className="stories-kicker"><Ed k="stories.kicker" def="Les univers créatifs"/></span>
             <span className="stories-handle"><Ed k="stories.signature" def="Wakfu · Tyler Cross · Bestiale · La Quête d’Ewilan"/></span>
           </div>
           <div className="stories-grid">
-            <button type="button" className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='cut_out_2d'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='cut_out_2d'?[]:['cut_out_2d'])}>
-              <span className="story-ring sakura"><span className="story-core">🌸</span></span>
-              <strong className="story-title">Animation Cut-out 2D</strong>
-              <span className="story-sub">Wakfu · Acting &amp; Rythme 24f</span>
+            <button type="button" aria-pressed={f.specialites.length===1&&f.specialites[0]==='cut_out_2d'} className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='cut_out_2d'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='cut_out_2d'?[]:['cut_out_2d'])}>
+              <span className="story-ring sakura"><span className="story-core"><SigneStudio type="papier"/></span></span>
+              <strong className="story-title">Animation cut-out</strong>
+              <span className="story-sub">Wakfu · Le mouvement en pièces</span>
             </button>
-            <button type="button" className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='layout_posing'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='layout_posing'?[]:['layout_posing'])}>
-              <span className="story-ring medieval"><span className="story-core">⚔️</span></span>
-              <strong className="story-title">Layout &amp; Action Narrative</strong>
+            <button type="button" aria-pressed={f.specialites.length===1&&f.specialites[0]==='layout_posing'} className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='layout_posing'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='layout_posing'?[]:['layout_posing'])}>
+              <span className="story-ring medieval"><span className="story-core"><SigneStudio type="cadre"/></span></span>
+              <strong className="story-title">Layout &amp; posing</strong>
               <span className="story-sub">Bestiale · Tyler Cross</span>
             </button>
-            <button type="button" className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='video_mapping'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='video_mapping'?[]:['video_mapping'])}>
-              <span className="story-ring astral"><span className="story-core">⭐️</span></span>
-              <strong className="story-title">Vidéo Mapping &amp; Scène</strong>
+            <button type="button" aria-pressed={f.specialites.length===1&&f.specialites[0]==='video_mapping'} className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='video_mapping'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='video_mapping'?[]:['video_mapping'])}>
+              <span className="story-ring astral"><span className="story-core"><SigneStudio type="projection"/></span></span>
+              <strong className="story-title">Vidéo mapping</strong>
               <span className="story-sub">Tiny Cabaret · Krokis · Live</span>
             </button>
-            <button type="button" className={`story-medallion ${isFloreActive?'is-active':''}`} onClick={()=>filtre('specialites',isFloreActive?[]:['video_mapping','layout_posing'])}>
-              <span className="story-ring vegetal"><span className="story-core">🌿</span></span>
-              <strong className="story-title">Atmosphères &amp; Décors</strong>
-              <span className="story-sub">Flore Nocturne · Scénographie</span>
+            <button type="button" aria-pressed={isFloreActive} className={`story-medallion ${isFloreActive?'is-active':''}`} onClick={()=>filtre('specialites',isFloreActive?[]:['video_mapping','layout_posing'])}>
+              <span className="story-ring vegetal"><span className="story-core"><SigneStudio type="feuille"/></span></span>
+              <strong className="story-title">Atmosphères &amp; décors</strong>
+              <span className="story-sub">Scénographie &amp; mise en scène</span>
             </button>
-            <button type="button" className={`story-medallion ${f.recherche==='Harmony'?'is-active':''}`} onClick={()=>filtre('recherche',f.recherche==='Harmony'?'':'Harmony')}>
-              <span className="story-ring cobalt"><span className="story-core">🎭</span></span>
-              <strong className="story-title">Silhouettes &amp; Pantins 2D</strong>
-              <span className="story-sub">Chara-Design · Rigs Harmony</span>
+            <button type="button" aria-pressed={f.recherche==='Harmony'} className={`story-medallion ${f.recherche==='Harmony'?'is-active':''}`} onClick={()=>filtre('recherche',f.recherche==='Harmony'?'':'Harmony')}>
+              <span className="story-ring cobalt"><span className="story-core"><SigneStudio type="pantin"/></span></span>
+              <strong className="story-title">Pantins &amp; Harmony</strong>
+              <span className="story-sub">Personnages &amp; articulation</span>
             </button>
-            <button type="button" className={`story-medallion ${f.scoreMin===70?'is-active':''}`} onClick={()=>filtre('scoreMin',f.scoreMin===70?0:70)}>
-              <span className="story-ring arcane"><span className="story-core">🎯</span></span>
-              <strong className="story-title">Sélection Poses Clés</strong>
+            <button type="button" aria-pressed={f.scoreMin===70} className={`story-medallion ${f.scoreMin===70?'is-active':''}`} onClick={()=>filtre('scoreMin',f.scoreMin===70?0:70)}>
+              <span className="story-ring arcane"><span className="story-core"><SigneStudio type="etoile"/></span></span>
+              <strong className="story-title">Les poses clés</strong>
               <span className="story-sub">Concordance ≥ 70 %</span>
             </button>
           </div>

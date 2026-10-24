@@ -249,3 +249,10 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/studio/Chambre.tsx, api.ts, shared/assistant-chambre.ts, chambre/api.php, planete/api.php | « Le décor » dans L'ambiance ; Kami pose ou retire la prairie | testé |
 | docs/FICHE_TECHNIQUE.md | Fiche de réalisation du style (outils, emplacements, jetons, recettes) pour Kami et Claude Code | à jour |
 | shared/decors.ts, client/src/decors.tsx | Registre ouvert des décors (theme.fond) | testé |
+
+
+### JOA-016 — Atelier de papier
+- `client/src/atelier-finition.css` : composition commune, menu Ambiance, typographie, listes, atelier et adaptation mobile.
+- `client/src/components/SigneStudio.tsx` : signes SVG dessinés pour les spécialités et commandes.
+- `client/src/App.tsx`, `main.tsx`, `studio/Atelier.tsx`, `constellation/constellation.css` : intégration et proportions.
+- `client/public/images/theatre-papier.webp` : décor Higgsfield optimisé et servi localement, pas une œuvre du portfolio.

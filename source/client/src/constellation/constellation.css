@@ -356,3 +356,18 @@ html[data-nexus="true"] .entete { background: rgba(4, 6, 24, 0.94); }
   .kaguya-frost-overlay.is-freezing .frost-shockwave-ring { animation: none; }
   .frost-icicles-top { transition: none; }
 }
+
+/* JOA-016 — finition de la table lumineuse : espace, contours et lecture. */
+body { background:radial-gradient(ellipse at 10% 20%,rgba(141,180,240,.06),transparent 50%),var(--nuit); }
+.entete { padding:14px 24px; border-bottom-color:rgba(141,180,240,.14); }
+.salle { padding-top:38px; gap:42px; }
+.resume { line-height:1.7; }
+.feuille { box-shadow:0 12px 28px rgba(4,4,18,.16); }
+.table-legende { line-height:1.6; }
+@media(max-width:699px) {
+  .entete { padding:14px 16px; }
+  .salle { padding-top:26px; gap:32px; }
+  .entete-modes { gap:8px; }
+  .table h1 { font-size:2.6rem; }
+  .resume { font-size:1rem; }
+}

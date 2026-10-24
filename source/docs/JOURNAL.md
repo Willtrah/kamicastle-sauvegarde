@@ -273,3 +273,11 @@ Modèle :
 - `docs/FICHE_TECHNIQUE.md` : ce qui est réellement en place (pile et outils avec versions et emplacements, ordre des feuilles de style, polices et réglages, jetons de couleur et attributs de `<html>`, matières — panneau, bouton, rayons —, mouvement à 12 images/s, recettes pas à pas : décor, rubrique, animation dessinée, scène 3D, son, image du mur, couleurs ; contrôle avant publication ; limites et contournements). Claude Code la lit avant toute évolution (`.github/kami/consignes-evolution.md`) ; Kami sait l'invoquer et écrit ses consignes « comme à un illustrateur ».
 - Décors ouverts : `shared/decors.ts` (registre) et `client/src/decors.tsx` (composants). Ajouter un décor = un composant et deux lignes, sans toucher aux scripts du serveur (`chambre/api.php` accepte tout identifiant de la bonne forme) ; il apparaît dans L'ambiance et Kami le pose d'une phrase. Une description de décor qui n'existe pas encore (« un fond HD herbe et arbres ») n'est plus remplacée par un décor approchant : elle part au raisonnement avancé, qui la fait dessiner sur mesure par Claude Code.
 - Mémoire de conversation de Kami : 16 échanges dans la chambre, 10 sur la planète (au lieu de 4).
+
+
+## 24 octobre 2026 — Codex — JOA-016, atelier de papier (branche d’essai)
+- Demande : sublimer l’ensemble du site, avec contrôle mobile et bureau.
+- Première passe : menu Ambiance natif, signature typographique, six signes SVG originaux, proportions de l’accueil et outils séparés de la scène, lisibilité des offres et du profil, atelier illustré, onglets accessibles sur téléphone, finition de Constellation.
+- Décor : illustration générée avec Higgsfield (GPT Image 2.5), WebP auto-hébergé de 128 734 octets ; uniquement décorative, aucune œuvre de Joanna remplacée ou inventée.
+- Environnement : terminal local sans réseau ni navigateur utilisable. Vérifications confiées au workflow essai existant sur GitHub ; captures Chromium par le workflow captures sur la même branche. Aucun changement sur main ni mise en ligne.
+- État : première passe prête pour construction et recette, résultats à compléter après exécution.
