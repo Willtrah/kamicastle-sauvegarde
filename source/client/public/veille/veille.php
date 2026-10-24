@@ -59,6 +59,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -78,6 +79,7 @@ $SNAPSHOT   = $PRIVE . '/snapshot.json';
 $ETAT       = $PRIVE . '/etat.json';
 $VERROU     = $PRIVE . '/verrou.lock';
 $JETON      = $PRIVE . '/jeton.txt';
+$CLES_API   = $PRIVE . '/cles_api.json';                         // clés France Travail et Adzuna (posées dans la chambre, 600)
 $STATIQUE   = $DOC . '/data';
 $JOURNAL    = [];
 $MOTIFS     = null;
@@ -1589,6 +1591,162 @@ const HIMALAYAS_RECHERCHES = [
     'character designer' => 1, 'concept artist' => 1, 'spine animator' => 1, 'layout artist' => 1, 'cartoon' => 1, 'projection mapping' => 1,
 ];
 
+// ─── Sources : API officielles avec clé (France Travail, Adzuna), clés posées dans la chambre ─
+function cles_api(): array
+{
+    global $CLES_API;
+    $c = lire_json($CLES_API, []);
+    return is_array($c) ? $c : [];
+}
+
+/** GET avec en-têtes (Authorization) ; renvoie le même format que http_get. */
+function http_get_entetes(string $url, array $entetes, int $delai = 25): array
+{
+    if (!hote_autorise($url)) {
+        return ['code' => 0, 'url' => $url, 'corps' => '', 'erreur' => 'hôte non autorisé'];
+    }
+    $ch = curl_init();
+    $o = options_curl($url, $delai);
+    $o[CURLOPT_HTTPHEADER] = array_merge(['Accept: application/json'], $entetes);
+    curl_setopt_array($ch, $o);
+    $corps = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $err = curl_error($ch);
+    unset($ch);
+    return ['code' => $code, 'url' => $url, 'corps' => is_string($corps) ? $corps : '', 'erreur' => $err];
+}
+
+/** Jeton d'accès France Travail (client_credentials). Renvoie [jeton, erreur]. */
+function jeton_france_travail(string $id, string $secret): array
+{
+    $ch = curl_init('https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire');
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_USERAGENT => AGENT,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded', 'Accept: application/json'],
+        CURLOPT_POSTFIELDS => http_build_query(['grant_type' => 'client_credentials', 'client_id' => $id, 'client_secret' => $secret, 'scope' => 'api_offresdemploiv2 o2dsoffre'])]);
+    $corps = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    unset($ch);
+    $j = is_string($corps) ? json_decode($corps, true) : null;
+    $jeton = is_array($j) ? (string)($j['access_token'] ?? '') : '';
+    return $jeton !== '' ? [$jeton, ''] : ['', 'jeton refusé (HTTP ' . $code . ')'];
+}
+
+const FT_RECHERCHES = ['animateur 2D', 'animation 2D', 'animatrice', 'storyboard', 'layout animation', 'motion design', 'motion designer',
+    'mapping vidéo', 'régisseur vidéo', 'technicien vidéo', 'illustrateur', 'graphiste animation', 'décorateur animation', 'character design'];
+
+function source_france_travail(): array
+{
+    $id = 'france-travail';
+    $nom = 'France Travail — API officielle';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Toutes les offres publiées sur France Travail (API Offres d’emploi v2)');
+    $c = cles_api()['francetravail'] ?? [];
+    if (empty($c['id']) || empty($c['secret'])) {
+        $etat['statut'] = 'non_configuree';
+        $etat['message'] = 'Clés France Travail à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur francetravail.io.';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    [$jeton, $err] = jeton_france_travail((string)$c['id'], (string)$c['secret']);
+    if ($jeton === '') {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'connexion à l’API impossible : ' . $err)];
+    }
+    $brutes = [];
+    $lues = 0;
+    foreach (FT_RECHERCHES as $mots) {
+        $r = http_get_entetes('https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search?motsCles=' . rawurlencode($mots) . '&range=0-149&publieeDepuis=31', ['Authorization: Bearer ' . $jeton]);
+        if ($r['code'] === 204) {
+            $lues++;
+            continue;
+        }
+        $d = ($r['code'] === 200 || $r['code'] === 206) ? json_decode($r['corps'], true) : null;
+        if (!is_array($d)) {
+            continue;
+        }
+        $lues++;
+        foreach (($d['resultats'] ?? []) as $o) {
+            if (!is_array($o) || empty($o['id'])) {
+                continue;
+            }
+            $lien = (string)($o['origineOffre']['urlOrigine'] ?? '');
+            if (!preg_match('#^https://#', $lien)) {
+                $lien = 'https://candidat.francetravail.fr/offres/recherche/detail/' . rawurlencode((string)$o['id']);
+            }
+            $libelle = (string)($o['lieuTravail']['libelle'] ?? '');
+            $brutes[] = [
+                'titre' => (string)($o['intitule'] ?? ''), 'lien' => $lien,
+                'desc' => trim((string)($o['description'] ?? '') . "\n" . (string)($o['contact']['courriel'] ?? '')),
+                'entreprise' => (string)($o['entreprise']['nom'] ?? ''),
+                'ville' => trim((string)preg_replace('/^\d{2,3}\s*-\s*/', '', $libelle)), 'pays' => 'FR', 'texteLieu' => $libelle . ', France', 'distance' => false,
+                'pub' => date_souple($o['dateCreation'] ?? ''), 'fin' => null,
+                'type' => (string)($o['typeContratLibelle'] ?? $o['typeContrat'] ?? ''),
+            ];
+        }
+        usleep(150000);  // l'API limite le nombre d'appels par seconde
+    }
+    if ($lues === 0) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible')];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Contacts et candidature sur la page France Travail de l’offre.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
+}
+
+/** Adzuna : un moteur d'annonces européen ; pays et mots de recherche. */
+const ADZUNA_RECHERCHES = [
+    'fr' => ['animateur 2D', 'animation 2D', 'storyboard', 'motion design', 'mapping video', 'illustrateur'],
+    'be' => ['animation 2D', 'motion design'], 'gb' => ['2D animator', 'storyboard artist', 'motion designer'],
+    'de' => ['2D animator', 'motion designer'], 'es' => ['animador 2D', 'motion designer'], 'nl' => ['2D animator', 'motion designer'],
+    'it' => ['animatore 2D', 'motion designer'],
+];
+
+function source_adzuna(): array
+{
+    $id = 'adzuna';
+    $nom = 'Adzuna — moteur d’annonces';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces de nombreux sites d’emploi en France et en Europe');
+    $c = cles_api()['adzuna'] ?? [];
+    if (empty($c['id']) || empty($c['secret'])) {
+        $etat['statut'] = 'non_configuree';
+        $etat['message'] = 'Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur developer.adzuna.com.';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    $urls = [];
+    foreach (ADZUNA_RECHERCHES as $pays => $mots) {
+        foreach ($mots as $m) {
+            $urls[$pays . '|' . $m] = 'https://api.adzuna.com/v1/api/jobs/' . $pays . '/search/1?' . http_build_query(['app_id' => (string)$c['id'], 'app_key' => (string)$c['secret'], 'what' => $m, 'results_per_page' => 50, 'max_days_old' => 60, 'content-type' => 'application/json']);
+        }
+    }
+    $pages = http_multi(array_values($urls), 4, 20);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $cle => $u) {
+        $pays = explode('|', $cle)[0];
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (!is_array($d) || !is_array($d['results'] ?? null)) {
+            continue;
+        }
+        $lues++;
+        foreach ($d['results'] as $o) {
+            if (!is_array($o)) {
+                continue;
+            }
+            $brutes[] = [
+                'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['redirect_url'] ?? ''),
+                'desc' => html_vers_texte((string)($o['description'] ?? ''), 3000),
+                'entreprise' => (string)($o['company']['display_name'] ?? ''),
+                'ville' => (string)($o['location']['display_name'] ?? ''), 'pays' => strtoupper($pays === 'gb' ? 'GB' : $pays), 'texteLieu' => (string)($o['location']['display_name'] ?? ''), 'distance' => false,
+                'pub' => date_souple($o['created'] ?? ''), 'fin' => null,
+                'type' => (string)($o['contract_type'] ?? ''),
+            ];
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[array_values($urls)[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Description d’Adzuna parfois tronquée : l’annonce complète est sur le site d’origine.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
+}
+
 function source_himalayas(): array
 {
     $id = 'himalayas';
@@ -2701,7 +2859,9 @@ function relire(): array
     $adaptateurs[] = ['afjv', function () { return source_afjv(); }];
     $adaptateurs[] = ['jobvfx', function () { return source_jobvfx(); }];
     $adaptateurs[] = ['artstation', function () { return source_artstation(); }];
+    $adaptateurs[] = ['france-travail', function () { return source_france_travail(); }];
     $adaptateurs[] = ['eures', function () { return source_eures(); }];
+    $adaptateurs[] = ['adzuna', function () { return source_adzuna(); }];
     $adaptateurs[] = ['himalayas', function () { return source_himalayas(); }];
     $adaptateurs[] = ['jobicy', function () { return source_jobicy(); }];
     $adaptateurs[] = ['remoteok', function () { return source_remoteok(); }];

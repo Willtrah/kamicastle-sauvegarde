@@ -221,6 +221,17 @@ export const listerEvolutions = (cle: string) => appelerPlanete<{ github: EtatGi
 export const lancerEvolution = (cle: string, demande: string, titre: string) => appelerPlanete<{ evolution: Evolution }>('evoluer', cle, { demande, titre });
 export const annulerEvolution = (cle: string, ref: string) => appelerPlanete<{ evolution: Evolution }>('annuler_evolution', cle, { ref });
 
+/** Mes comptes emploi : alertes reçues sur alertes@kamicastle.art, clés des API officielles de la veille. */
+export interface EtatComptes {
+  api: Record<'francetravail' | 'adzuna', { nom: string; actif: boolean; fin: string; message: string; maj: string }>;
+  confirmations: { date: string; de: string; sujet: string; code: string; lien: string }[];
+  plateformes: Record<string, { nbEmails: number; dernierEmail: string }>;
+  stock: number; maj: string;
+}
+export const lireComptes = (cle: string) => appelerPlanete<{ comptes: EtatComptes }>('comptes', cle);
+export const reglerComptes = (cle: string, corps: { service: 'francetravail' | 'adzuna'; id: string; secret: string } | { service: 'francetravail' | 'adzuna'; retirer: true }) =>
+  appelerPlanete<{ comptes: EtatComptes }>('comptes_regler', cle, corps);
+
 /** Les images créées par Kami avec Higgsfield (Claude ne génère pas d'image). */
 export interface EtatHiggs { actif: boolean; fin: string; modele: string; message: string; maj: string }
 export interface ImageKami { ref: string; etat: 'en_cours' | 'prete' | 'echec'; description: string; format: string; fichier: string; erreur: string; date: string }
