@@ -202,3 +202,24 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/components/PlaneteKami.tsx, planete-kami.css | Réponses du mode avancé (raison sur la carte, étiquette « Raisonnement avancé »), idées Fantasy et Jeunesse | en ligne |
 | client/src/studio/Chambre.tsx, Studio.tsx, api.ts | Chambre, tiroir « La clé » : poser, vérifier ou retirer la clé Anthropic, effort de réflexion, coût du jour | en ligne |
 
+## Claude (claude.ai) — 24 octobre 2026 (nuit, suite)
+| Fichier | Intervention | État |
+|---|---|---|
+| client/src/constellation/Constellation.tsx, constellation.css | Kami Studio : table lumineuse, pile de feuilles, fiche « Feuille d'exposition » / « Préparer ma candidature », export tableur | testé |
+| client/src/nexus.ts | État partagé du Nexus (allumé, intensité), synchronisé entre pages et onglets | testé |
+| client/src/components/Hologramme999.tsx, planete.css | L'hologramme pilote le vrai Nexus : interrupteur, intensité, cubes des vraies offres, console « Aller vers » | testé |
+| client/src/components/NexusCanvas.tsx | Fond plein écran : les vrais studios en orbite | testé |
+| client/src/App.tsx | Nexus partagé ; boutons de scène sans émoji ; lien « Ouvrir Kami Studio » | testé |
+| client/src/components/PlaneteKami.tsx, planete-kami.css, planete-avancee.ts | Historique de session, « Nouvelle discussion », commentaires à chaque tour (local et Claude) | testé |
+| shared/commentaires-planete.ts | Commentaires de la planète sur l'annonce de devant, sans invention | testé |
+| shared/texte-fr.ts | Casse de phrase des titres, « à / en / au / aux », pourcentages, typographie française (`typo`) | testé |
+| shared/dialogue-planete.ts | `typo` repris de `texte-fr.ts` | testé |
+| collector/scoring/score.ts | Point fort « Spécialité cut-out 2D » (le 2D garde ses capitales) | testé |
+| shared/assistant-chambre.ts, assistant-chambre.test.ts | Assistante de la chambre : compréhension locale, avant / après, patch et annulation, vérification des opérations ; 11 tests | testé |
+| client/src/studio/Assistante.tsx, assistante.css | Tiroir « Assistante » : conversation, carte de changement, dictée, petite planète | testé |
+| client/src/studio/Chambre.tsx, Studio.tsx, api.ts | Tiroir « Assistante » ouvert en premier ; appel `planete/api.php?a=chambre` avec la clé de la chambre | testé |
+| client/public/planete/api.php | Actions `commenter` et `chambre` (consignes, schémas stricts, opérations vérifiées) | testé en local |
+| client/src/index.css | Chiffres du jour en casse de phrase | testé |
+| (dépôt) CLAUDE.md, .github/workflows/claude.yml, idees-kami.yml, verifier-pr.yml, .github/scripts/idees_vers_issues.py | Claude Code sur GitHub (« @claude »), idées de la chambre en issues, vérification des pull requests | à activer |
+| (dépôt) cpanel/commande.sh | Plus de lignes de masque recopiées dans la sortie du dépôt | actif |
+| docs/JOURNAL.md | Entrée du 24 octobre (nuit, suite) | à jour |
