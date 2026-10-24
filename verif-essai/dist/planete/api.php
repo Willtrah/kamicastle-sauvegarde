@@ -1049,7 +1049,9 @@ function demander(): never
         }
     }
     $reponse = texte($j['reponse'], 700);
-    $retenu = $joanna && is_string($j['memoriser'] ?? null) && trim($j['memoriser']) !== '' ? memoriser($j['memoriser']) : null;
+    // Sur la planète, les annonces viennent de sites d'emploi : un souvenir n'est gardé que si Joanna a demandé de retenir.
+    $veutRetenir = (bool)preg_match('/souviens|retiens|rappelle[- ]toi|n.oublie pas|note que|m[ée]morise|garde en t[eê]te/iu', $question);
+    $retenu = $joanna && $veutRetenir && is_string($j['memoriser'] ?? null) && trim($j['memoriser']) !== '' ? memoriser($j['memoriser']) : null;
     $sujet = in_array($j['sujet'] ?? '', ['autre', 'site'], true) ? $j['sujet'] : 'annonces';
     if ($sujet === 'site' && !$joanna) {
         $sujet = 'autre';
