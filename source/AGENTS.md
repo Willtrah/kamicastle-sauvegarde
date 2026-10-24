@@ -16,7 +16,8 @@ Spécification complète : `docs/MISSION.md`. Sources autorisées : `docs/SOURCE
 
 ## 2. Interdits absolus
 - Aucun envoi d’e-mail, de formulaire ou de candidature, même en « mode test ». Aucun bouton « Postuler » qui envoie quoi que ce soit.
-- Aucun scraping de LinkedIn ni de Facebook (leurs conditions l’interdisent). LinkedIn et Facebook passent par l’**import manuel** ou les **alertes e-mail**, voir `docs/SOURCES.md`.
+- Le serveur du site ne lit jamais LinkedIn, Facebook, Indeed ni Glassdoor lui-même (conditions de ces sites, adresses de serveur bloquées) : leurs annonces arrivent par les **alertes e-mail**, l’**import manuel** ou le robot local ci-dessous.
+- **Comptes personnels (décision de l’utilisateur, 24 octobre 2026)** : un robot sur l’ordinateur de l’utilisateur peut lire, depuis ses propres comptes déjà connectés à la main, les offres qu’il y verrait (HelloWork, Welcome to the Jungle, Indeed, LinkedIn…), en connaissant le risque de restriction de compte. Lecture seule, rythme humain, une passe par jour, arrêt au premier captcha ; aucun mot de passe tapé ni gardé, aucun cookie dans Git. Voir `docs/PASSATION_COMPTES_ASTRA.md`.
 - Ne jamais deviner une adresse e-mail ou un contact. Afficher seulement ce qui est publié dans l’annonce.
 - Ne jamais inventer de compétences pour Joanna. Le profil vient uniquement de `profil/joanna_profil.yaml`.
 - Aucune clé API, aucun mot de passe, aucun cookie dans le code ou dans Git. Secrets uniquement dans `.env` (ignoré par Git). Modèle : `.env.example`.
