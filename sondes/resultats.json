@@ -1,416 +1,963 @@
 [
  {
-  "slug": "larian",
-  "plateforme": "lever",
-  "url": "https://api.lever.co/v0/postings/larian?mode=json",
-  "nb": 77,
+  "slug": "scopely",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/scopely/jobs",
+  "nb": 181,
   "pertinents": [
-   "Animator – Open Application | Animateur - candidature libre",
-   "Associate Lead Cinematic Animator",
-   "Character Artist – Open Application | Artiste spécialiste des personnages - candidature libre",
-   "Concept and 2D Artist – Open Application | Artiste conceptuel et 2D - candidature libre",
-   "Technical Animator or Rigger – Open Application | Animateur technique ou de squelettage - candidature ouverte"
+   "2D Artist",
+   "  AI  Artist (2D Generalist ) - Bingo Bash",
+   "Animation Lead",
+   "Lead 2D Artist",
+   "Senior 2D Marketing Artist",
+   "Senior Animator – MONOPOLY GO!",
+   "Senior Motion Designer",
+   "Sr Motion Designer"
   ],
   "exemples": [
-   "Animator – Open Application | Animateur - candidature libre",
-   "Associate Lead Cinematic Animator",
-   "Associate Lead Cinematic Artist",
-   "Associate VO Producer",
-   "Character Artist – Open Application | Artiste spécialiste des personnages - candidature libre",
-   "Cinematic Artist – Open Application | Artiste cinématique - candidature libre"
+   "2D Artist",
+   "3D Artist - Monopoly GO!",
+   "  AI  Artist (2D Generalist ) - Bingo Bash",
+   "AI Data Specialist - Tokyo",
+   "Analyst - Market Strategy",
+   "Analytics Engineer"
   ]
  },
  {
-  "slug": "peakgames",
-  "plateforme": "lever",
-  "url": "https://api.lever.co/v0/postings/peakgames?mode=json",
+  "slug": "tripledotstudios",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/tripledotstudios/jobs",
+  "nb": 97,
+  "pertinents": [
+   "2D Artist",
+   "2D Marketing Artist",
+   "Animator",
+   "Motion Designer",
+   "Senior Unity UI Animator",
+   "Senior Unity UI Animator",
+   "Senior Unity UI Animator",
+   "VFX Artist / Animator"
+  ],
+  "exemples": [
+   "2D Artist",
+   "2D Marketing Artist",
+   "3D Artist",
+   "AI Playable Developer",
+   "Animator",
+   "Community Manager"
+  ]
+ },
+ {
+  "slug": "gameloft",
+  "plateforme": "smartrecruiters",
+  "url": "https://api.smartrecruiters.com/v1/companies/gameloft/postings",
+  "nb": 58,
+  "pertinents": [
+   "Video Editor & Motion Designer",
+   "2D Artist",
+   "Senior Concept Artist",
+   "[Dungeons & Dragons PC-Console] Artiste de concept intermédiaire - Intermediate Concept Artist",
+   "Senior Animation Programmer",
+   "Senior Concept Artist",
+   "Artiste en animation graphique (Marketing) Contrat Temporaire - Motion Designer (Marketing) Temporary Contract",
+   "[Dungeons & Dragons PC-Console] Artiste de concept - Concept Artist "
+  ],
+  "exemples": [
+   "3D Graphic Artist",
+   "Lead UI Artist",
+   "Customer Care Agent (English and French)",
+   "Live Ops Intern",
+   "Graphic Designer (Middle/Senior)",
+   "Lead Product Manager - Asphalt Legends"
+  ]
+ },
+ {
+  "slug": "Gameloft",
+  "plateforme": "smartrecruiters",
+  "url": "https://api.smartrecruiters.com/v1/companies/Gameloft/postings",
+  "nb": 58,
+  "pertinents": [
+   "Video Editor & Motion Designer",
+   "2D Artist",
+   "Senior Concept Artist",
+   "[Dungeons & Dragons PC-Console] Artiste de concept intermédiaire - Intermediate Concept Artist",
+   "Senior Animation Programmer",
+   "Senior Concept Artist",
+   "Artiste en animation graphique (Marketing) Contrat Temporaire - Motion Designer (Marketing) Temporary Contract",
+   "[Dungeons & Dragons PC-Console] Artiste de concept - Concept Artist "
+  ],
+  "exemples": [
+   "3D Graphic Artist",
+   "Lead UI Artist",
+   "Customer Care Agent (English and French)",
+   "Live Ops Intern",
+   "Graphic Designer (Middle/Senior)",
+   "Lead Product Manager - Asphalt Legends"
+  ]
+ },
+ {
+  "slug": "Ubisoft2",
+  "plateforme": "smartrecruiters",
+  "url": "https://api.smartrecruiters.com/v1/companies/Ubisoft2/postings",
+  "nb": 100,
+  "pertinents": [
+   "Senior Gameplay Animator - [Rainbow Six Siege]",
+   "Animateur-trice jouabilité sénior - [Rainbow Six Siege]",
+   "Senior Gameplay Animator [Tom Clancy's The Division 3]",
+   "Retainer Concept Artist",
+   "Technical Animator",
+   "Senior Technical Animator - [March of Giants]",
+   "Animateur·trice technique sénior - [March of Giants]"
+  ],
+  "exemples": [
+   "Conseiller·ère en acquisition de talents et mobilité interne",
+   "Conseiller·ère en acquisition de talents et mobilité interne",
+   "Web Developer",
+   "Développeuse, développeur Web",
+   "Web Developer",
+   "Développeuse, développeur Web"
+  ]
+ },
+ {
+  "slug": "cdprojektred",
+  "plateforme": "smartrecruiters",
+  "url": "https://api.smartrecruiters.com/v1/companies/cdprojektred/postings",
+  "nb": 47,
+  "pertinents": [
+   "Senior Technical Animator (contract)",
+   "Senior Environment Concept Artist",
+   "Senior 2D Motion Designer",
+   "Senior Cinematic Animator (contract)",
+   "Senior Cinematic Animator"
+  ],
+  "exemples": [
+   "Senior AI Engineer",
+   "Senior Quest Designer",
+   "Senior Gameplay Designer ",
+   "Senior Level Designer",
+   "Senior Systems Designer",
+   "Senior Technical Animator (contract)"
+  ]
+ },
+ {
+  "slug": "peoplecanfly",
+  "plateforme": "smartrecruiters",
+  "url": "https://api.smartrecruiters.com/v1/companies/peoplecanfly/postings",
+  "nb": 13,
+  "pertinents": [
+   "Senior Gameplay Animator",
+   "Animateur(-trice) de jouabilité sénior(e) / Senior Gameplay Animator - Remote",
+   "Principal Character Artist",
+   "Senior Technical Animator",
+   "Artiste de personnage principal(e) / Principal Character Artist"
+  ],
+  "exemples": [
+   "Senior AI Designer",
+   "Senior Gameplay Animator",
+   "Programmeur (-euse) senior en IA / Senior AI Programmer",
+   "Animateur(-trice) de jouabilité sénior(e) / Senior Gameplay Animator - Remote",
+   "Artiste technique / Technical Artist ",
+   "Concepteur (-trice) de jeu senior, caméra et 3C / Senior Game Designer, Camera and 3Cs - Remote"
+  ]
+ },
+ {
+  "slug": "embarkstudios",
+  "plateforme": "teamtailor",
+  "url": "https://embarkstudios.teamtailor.com/jobs.rss",
   "nb": 19,
   "pertinents": [
-   "Illustrator",
-   "Illustrator (New Grad)",
-   "Motion Designer, Performance Marketing",
-   "Motion Designer, Performance Marketing (New Grad)",
-   "Senior Illustrator"
-  ],
-  "exemples": [
-   "3D Artist",
-   "3D Artist, Performance Marketing",
-   "Game UI Artist",
-   "Illustrator",
-   "Illustrator (New Grad)",
-   "Marketing Specialist"
-  ]
- },
- {
-  "slug": "voodoo",
-  "plateforme": "ashby",
-  "url": "https://api.ashbyhq.com/posting-api/job-board/voodoo",
-  "nb": 116,
-  "pertinents": [
-   "Senior Game Developer (Game Feel, UI, Animations, VFX) - Paper.io2",
-   "Freelance Concept Artist - Paper.io 2",
-   "2D Generalist Artist - Midcore Games ",
-   "2D Artist - Midcore Games"
-  ],
-  "exemples": [
-   "Game Developer - Puzzle Games",
-   "Game Manager - Blitz",
-   "Publishing Manager - Vietnam",
-   "Publishing Manager - Türkiye",
-   "Performance Marketing Manager - BeReal",
-   "Lead Creative Manager - Gaming"
-  ]
- },
- {
-  "slug": "mobentertainment",
-  "plateforme": "greenhouse",
-  "url": "https://boards-api.greenhouse.io/v1/boards/mobentertainment/jobs",
-  "nb": 8,
-  "pertinents": [
-   "Concept Artist",
    "Senior Animator",
-   "Senior Character Artist"
+   "Character Artist"
   ],
   "exemples": [
-   "Concept Artist",
-   "Contract Senior Level Designer",
-   "Principal Environment Artist",
+   "UX Artist - ARC Raiders",
+   "Marketing Art Director",
+   "Senior Producer (Arc Raiders)",
+   "Head of Anti-Cheat",
    "Senior Animator",
-   "Senior Character Artist",
-   "Senior Producer (Gameplay)"
+   "3D Artist"
   ]
  },
  {
-  "slug": "skydance",
+  "slug": "sharkmob",
+  "plateforme": "teamtailor",
+  "url": "https://sharkmob.teamtailor.com/jobs.rss",
+  "nb": 7,
+  "pertinents": [
+   "Senior Character Concept Artist"
+  ],
+  "exemples": [
+   "Senior Character Concept Artist",
+   "Senior UI Technical Artist",
+   "Game Director - Multiplayer Shooter",
+   "Senior Core Systems Engineer",
+   "Release Manager",
+   "Principal User Researcher"
+  ]
+ },
+ {
+  "slug": "avalanchestudios",
   "plateforme": "lever",
-  "url": "https://api.lever.co/v0/postings/skydance?mode=json",
-  "nb": 7,
+  "url": "https://api.lever.co/v0/postings/avalanchestudios?mode=json",
+  "nb": 6,
   "pertinents": [
-   "Animator",
-   "Senior Layout Artist",
-   "Senior Rigging Artist"
+   "Lead Character Artist"
   ],
   "exemples": [
-   "Animator",
-   "Principal Engineer",
-   "Senior Layout Artist",
-   "Senior Linux Administrator",
-   "Senior Rigging Artist",
-   "Systems Administrator"
+   "Backend Programmer (Apex connect)",
+   "DevOps / Build Engineer",
+   "IT System Administrator",
+   "Lead Character Artist",
+   "Senior Analytics Engineer",
+   "Senior Data Engineer"
   ]
  },
  {
-  "slug": "amuseanimation",
-  "plateforme": "bamboohr",
-  "url": "https://amuseanimation.bamboohr.com/careers/list",
-  "nb": 7,
+  "slug": "fatshark",
+  "plateforme": "teamtailor",
+  "url": "https://fatshark.teamtailor.com/jobs.rss",
+  "nb": 2,
   "pertinents": [
-   "3D ANIMATOR (MIDS & SENIORS)",
-   "2D CONCEPT DESIGN ARTIST",
-   "STORYBOARD ARTIST"
+   "Character Artist"
   ],
   "exemples": [
-   "PRODUCTION COORDINATOR",
-   "Join Our Talent Pool – Send Your CV",
-   "PRODUCTION MANAGER",
-   "3D ANIMATOR (MIDS & SENIORS)",
-   "PRODUCTION TRAINEE",
-   "2D CONCEPT DESIGN ARTIST"
+   "Narrative Designer",
+   "Character Artist"
   ]
  },
  {
-  "slug": "supercell",
-  "plateforme": "ashby",
-  "url": "https://api.ashbyhq.com/posting-api/job-board/supercell",
-  "nb": 40,
-  "pertinents": [
-   "Marketing Illustrator, Creatives Studio"
-  ],
-  "exemples": [
-   "Product Lead, Game Engine",
-   "Creator Partnerships Manager, Korea",
-   "Product Marketing Manager, Brawl Stars",
-   "Unlisted TEST job - do not delete",
-   "Senior Client Programmer, Project R.I.S.E",
-   "Competitive Experience Manager, Clash Royale"
-  ]
- },
- {
-  "slug": "spyke-games",
-  "plateforme": "lever",
-  "url": "https://api.lever.co/v0/postings/spyke-games?mode=json",
-  "nb": 11,
-  "pertinents": [
-   "2D Animator"
-  ],
-  "exemples": [
-   "2D Animator",
-   "3D Marketing Artist",
-   "Data Analyst",
-   "Data Scientist",
-   "Game Developer",
-   "Level Designer"
-  ]
- },
- {
-  "slug": "sonypicturesanimation",
-  "plateforme": "greenhouse",
-  "url": "https://boards-api.greenhouse.io/v1/boards/sonypicturesanimation/jobs",
-  "nb": 7,
-  "pertinents": [
-   "Character Designer - Feature"
-  ],
-  "exemples": [
-   "Character Designer - Feature",
-   "Compositor - Series",
-   "Digital & Social Media Coordinator",
-   "Production Coordinator",
-   "Publicist",
-   " Service Operations Analyst- Intermediate"
-  ]
- },
- {
-  "slug": "gurustudio",
-  "plateforme": "bamboohr",
-  "url": "https://gurustudio.bamboohr.com/careers/list",
-  "nb": 4,
-  "pertinents": [
-   "Storyboard Revisionist: Paw Patrol"
-  ],
-  "exemples": [
-   "General Application",
-   "Sales and Business Development Manager",
-   "Storyboard Revisionist: Paw Patrol",
-   "Previz Lead: Paw Patrol"
-  ]
- },
- {
-  "slug": "cartoonnetwork",
-  "plateforme": "smartrecruiters",
-  "url": "https://api.smartrecruiters.com/v1/companies/cartoonnetwork/postings",
-  "nb": 100,
+  "slug": "homa",
+  "plateforme": "teamtailor",
+  "url": "https://homa.teamtailor.com/jobs.rss",
+  "nb": 43,
   "pertinents": [],
   "exemples": [
-   "some job internal fields",
-   "another coordinator test",
-   "coordinator test kk",
-   "test 42",
-   "test video",
-   "wdasd"
+   "Operador(a) de loja - Viana do Castelo (Part-time 25h - 20h às 01h (seg. a sex.)",
+   "Accounting Administrative (Temporário)",
+   "Operador(a) de loja - Monção (Part-time Fim-de-semana - 20h)",
+   "Operador(a) de loja - Braga (PT 20h FDS - Sáb, Dom e Seg) - Subst. Baixa Médica",
+   "Operador(a) de loja - Olivais (Full-time)",
+   "Junior Copywriter"
   ]
  },
  {
-  "slug": "method",
+  "slug": "amplitude",
   "plateforme": "ashby",
-  "url": "https://api.ashbyhq.com/posting-api/job-board/method",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/amplitude",
+  "nb": 39,
+  "pertinents": [],
+  "exemples": [
+   "Staff Software Engineer, Business Systems & Data",
+   "Social Media Manager",
+   "Senior Customer Success Architect",
+   "Engineering: Senior Customer Forward Deployed Engineer",
+   "Senior Software Engineer (Query Infrastructure) ",
+   "Senior Software Engineer; Analytics Compute Platform team"
+  ]
+ },
+ {
+  "slug": "lighthouse",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/lighthouse/jobs",
+  "nb": 35,
+  "pertinents": [],
+  "exemples": [
+   "Account Executive (Acquisition)",
+   "Account Executive (Acquisition)",
+   "Account Executive - Czech or Hungarian Speaker",
+   "Account Executive - Czech or Hungarian Speaker",
+   "Account Executive (Independent Hotel Sales)",
+   "Account Executive (Independent Hotel Sales)"
+  ]
+ },
+ {
+  "slug": "moonactive",
+  "plateforme": "ashby",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/moonactive",
+  "nb": 33,
+  "pertinents": [],
+  "exemples": [
+   "Full Stack Developer ",
+   "Full Stack Team Leader",
+   "Product Manager",
+   "Unity Developer",
+   "Technical Artist",
+   "Compliance Manager"
+  ]
+ },
+ {
+  "slug": "wildlifestudios",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/wildlifestudios/jobs",
+  "nb": 15,
+  "pertinents": [],
+  "exemples": [
+   "Associate Data Engineer",
+   "Audio Design Intern ",
+   "Business Analyst - Growth & User Acquisition",
+   "Corporate Counsel",
+   "Creative Producer ",
+   "Creative Strategy Intern "
+  ]
+ },
+ {
+  "slug": "remedy",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/remedy/jobs",
+  "nb": 12,
+  "pertinents": [],
+  "exemples": [
+   "Compounding Pharmacist ",
+   "Non-Sterile Compounding Technician",
+   "Pharmacy Technician",
+   "Production Manager, Compounding Operations",
+   "Senior Analytics Engineer",
+   "Senior Product Manager"
+  ]
+ },
+ {
+  "slug": "nordeus",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/nordeus/jobs",
+  "nb": 11,
+  "pertinents": [],
+  "exemples": [
+   "Data Engineer Intern",
+   "Data Scientist",
+   "Early Talent Program",
+   "Junior Community Specialist",
+   "Junior UI Artist",
+   "QA Software Engineer Intern"
+  ]
+ },
+ {
+  "slug": "outfit7",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/outfit7/jobs",
   "nb": 10,
   "pertinents": [],
   "exemples": [
-   "Former Founder ",
-   "Enterprise Account Executive, Commerce",
-   "Solutions Engineer",
-   "Software Engineer  ",
-   "Senior Software Engineer  ",
-   "Enterprise Account Executive"
+   "Accountant",
+   "Business Operations Adviser(Product Operations / 产品运营)",
+   "IT Expert",
+   "Legal Specialist (Compliance and Advertising)",
+   "Licensing Specialist",
+   "Senior Game Designer"
   ]
  },
  {
-  "slug": "passion",
-  "plateforme": "breezy",
-  "url": "https://passion.breezy.hr/json",
-  "nb": 9,
+  "slug": "tensquaregames",
+  "plateforme": "recruitee",
+  "url": "https://tensquaregames.recruitee.com/api/offers/",
+  "nb": 10,
   "pertinents": [],
   "exemples": [
-   "515 Experience Coordinator",
-   "Assistant to Pastor Louie Giglio",
-   "Executive Director of Operations",
-   "Lighting Designer",
-   "Project Coordinator, Office of Louie Giglio",
-   "Reception Administrator"
+   "Junior Data Scientist (f/m/d)",
+   "Junior Creative Generalist - social media content production (f/m/d)",
+   "Mid/ Senior UI/UX Designer (f/m/d)",
+   "Junior Product Specialist - Live Ops (f/m/d)",
+   "Tech Lead (f/m/d)",
+   "Senior Unity Developer (f/m/d)"
   ]
  },
  {
-  "slug": "swayboxstudios",
-  "plateforme": "greenhouse",
-  "url": "https://boards-api.greenhouse.io/v1/boards/swayboxstudios/jobs",
+  "slug": "huuuge",
+  "plateforme": "recruitee",
+  "url": "https://huuuge.recruitee.com/api/offers/",
+  "nb": 7,
+  "pertinents": [],
+  "exemples": [
+   "Senior Product Manager",
+   "Senior Data Scientist",
+   "Head of User Acquisition",
+   "Senior Data Analyst (Marketing)",
+   "Monetization Specialist",
+   "ASO Manager"
+  ]
+ },
+ {
+  "slug": "ioi",
+  "plateforme": "teamtailor",
+  "url": "https://ioi.teamtailor.com/jobs.rss",
+  "nb": 7,
+  "pertinents": [],
+  "exemples": [
+   "Data Engineer - Brighton",
+   "Release Manager",
+   "Core Engine Programmer",
+   "Graphics Programmer",
+   "Graphics Programmer",
+   "Social Media Intern"
+  ]
+ },
+ {
+  "slug": "paradox",
+  "plateforme": "smartrecruiters",
+  "url": "https://api.smartrecruiters.com/v1/companies/paradox/postings",
+  "nb": 6,
+  "pertinents": [],
+  "exemples": [
+   "Paradox - Altru Test",
+   "Paradox Sequential Test",
+   "Teacher",
+   "Paradox Job Test 1",
+   "QA Specialist",
+   "Software Engineer"
+  ]
+ },
+ {
+  "slug": "playground",
+  "plateforme": "ashby",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/playground",
+  "nb": 6,
+  "pertinents": [],
+  "exemples": [
+   "Senior Product Designer",
+   "Senior/Staff Full Stack Engineer",
+   "Staff Product Designer",
+   "Staff Software Engineer ",
+   "Staff/Senior Product Manager ",
+   "Product Quality Analyst"
+  ]
+ },
+ {
+  "slug": "kolibrigames",
+  "plateforme": "lever",
+  "url": "https://api.lever.co/v0/postings/kolibrigames?mode=json",
   "nb": 5,
   "pertinents": [],
   "exemples": [
-   "Compositing Supervisor",
-   "Lead 3D Tracking Artist",
-   "Lead Compositing Artist",
-   "Lead Render Wrangler",
-   "Unreal Generalist "
+   "(Sr.) Producer (f/m/d) - (18-Month Contract)",
+   "Game Data Analyst (f/m/d)",
+   "Game Economy Designer (f/m/d)",
+   "Open/Speculative Application (f/m/d)",
+   "Senior Unity Developer - Core Game Tech (f/m/d)"
   ]
  },
  {
-  "slug": "method",
+  "slug": "paradox",
+  "plateforme": "ashby",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/paradox",
+  "nb": 5,
+  "pertinents": [],
+  "exemples": [
+   "🇫🇷 Senior Social Media Manager - French Fluent",
+   "Join Our Talent Network",
+   "🇫🇷 Growth Manager - EdTech (French fluent)",
+   "Growth Hacker - AI Native (French fluent)",
+   "Marketing Manager - EdTech (French fluent 🇫🇷)"
+  ]
+ },
+ {
+  "slug": "housemarque",
   "plateforme": "greenhouse",
-  "url": "https://boards-api.greenhouse.io/v1/boards/method/jobs",
-  "nb": 3,
+  "url": "https://boards-api.greenhouse.io/v1/boards/housemarque/jobs",
+  "nb": 5,
   "pertinents": [],
   "exemples": [
-   "Experience Designer - Future Contract Opportunities ",
-   "Product Designer - Future Contract Opportunities ",
-   "Product Manager — Future Contract Opportunities"
+   "Associate Development Director",
+   "Head of Design",
+   "Lead Lighting Artist",
+   "Principal  Lighting Artist",
+   "Senior  Lighting Artist"
   ]
  },
  {
-  "slug": "jellyfish",
+  "slug": "sybo",
+  "plateforme": "teamtailor",
+  "url": "https://sybo.teamtailor.com/jobs.rss",
+  "nb": 4,
+  "pertinents": [],
+  "exemples": [
+   "UI Artist",
+   "Game Engineer (Tech Pod)",
+   "Game Engineer",
+   "UI/UX Designer (Mid/Senior)"
+  ]
+ },
+ {
+  "slug": "wooga",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/wooga/jobs",
+  "nb": 4,
+  "pertinents": [],
+  "exemples": [
+   "Marketing Data Analyst (18-month contract)",
+   "Senior Data Engineer",
+   "Senior UI/UX Designer - New Games (1-year contract)",
+   "Senior User Acquisition Manager"
+  ]
+ },
+ {
+  "slug": "onyx",
   "plateforme": "ashby",
-  "url": "https://api.ashbyhq.com/posting-api/job-board/jellyfish",
-  "nb": 3,
+  "url": "https://api.ashbyhq.com/posting-api/job-board/onyx",
+  "nb": 4,
   "pertinents": [],
   "exemples": [
-   "Strategic Account Executive - West Coast  ",
-   "Strategic Account Executive - East Coast  ",
-   "Staff Security Engineer"
+   "Machine Learning Engineer",
+   "Fullstack Engineer",
+   "Founding Account Executive",
+   "Technical Lead, Frontend"
   ]
  },
  {
-  "slug": "toonboom",
-  "plateforme": "bamboohr",
-  "url": "https://toonboom.bamboohr.com/careers/list",
-  "nb": 3,
-  "pertinents": [],
-  "exemples": [
-   "Faites partie du réseau de services professionnels de Toon Boom dès aujourd'hui !",
-   "Japan Country Manager",
-   "Représentant(e) en développement des ventes (SDR) / Sales Development Representative (SDR) "
-  ]
- },
- {
-  "slug": "wizz",
-  "plateforme": "ashby",
-  "url": "https://api.ashbyhq.com/posting-api/job-board/wizz",
-  "nb": 3,
-  "pertinents": [],
-  "exemples": [
-   "Senior Back-end Engineer Node.Js - Wizz",
-   "Product Manager - Wizz",
-   "Product Strategist - Wizz"
-  ]
- },
- {
-  "slug": "dontnod",
+  "slug": "cloudco",
   "plateforme": "smartrecruiters",
-  "url": "https://api.smartrecruiters.com/v1/companies/dontnod/postings",
+  "url": "https://api.smartrecruiters.com/v1/companies/cloudco/postings",
   "nb": 3,
   "pertinents": [],
   "exemples": [
-   "Spontaneous Application",
-   "Candidature spontanée",
-   "Candidature Spontanée F/H/X"
+   "Scrum Master",
+   "Collections Agent",
+   "Collections Agent"
   ]
  },
  {
-  "slug": "atomiccartoons",
-  "plateforme": "greenhouse",
-  "url": "https://boards-api.greenhouse.io/v1/boards/atomiccartoons/jobs",
+  "slug": "onyx",
+  "plateforme": "bamboohr",
+  "url": "https://onyx.bamboohr.com/careers/list",
   "nb": 3,
   "pertinents": [],
   "exemples": [
-   "Expression Of Interest - LA",
-   "Expression Of Interest - Vancouver",
-   "Production Coordinator, CG"
+   "Trader Analyst",
+   "Senior Trader, Copper",
+   "Operational Risk Analyst"
   ]
  },
  {
-  "slug": "manvsmachine",
+  "slug": "trailmix",
+  "plateforme": "breezy",
+  "url": "https://trailmix.breezy.hr/json",
+  "nb": 2,
+  "pertinents": [],
+  "exemples": [
+   "Data Scientist - 12 Month Fixed Term Contract (London)",
+   "Senior Game Artist - New Game (London)"
+  ]
+ },
+ {
+  "slug": "hutch",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/hutch",
+  "nb": 2,
+  "pertinents": [],
+  "exemples": [
+   "Marketing Artist",
+   "Senior Marketing Analyst"
+  ]
+ },
+ {
+  "slug": "nanobit",
+  "plateforme": "teamtailor",
+  "url": "https://nanobit.teamtailor.com/jobs.rss",
+  "nb": 2,
+  "pertinents": [],
+  "exemples": [
+   "Junior System Administrator",
+   "Growth Marketing Specialist (Web-to-App Funnels)"
+  ]
+ },
+ {
+  "slug": "mytona",
+  "plateforme": "bamboohr",
+  "url": "https://mytona.bamboohr.com/careers/list",
+  "nb": 2,
+  "pertinents": [],
+  "exemples": [
+   "VFX Artist",
+   "C++ (CF, Thai)"
+  ]
+ },
+ {
+  "slug": "picnic",
+  "plateforme": "teamtailor",
+  "url": "https://picnic.teamtailor.com/jobs.rss",
+  "nb": 2,
+  "pertinents": [],
+  "exemples": [
+   "Ravintolatyöntekijöitä Picniciin!",
+   "Vuoropäälliköksi Rovaniemen Picniciin!"
+  ]
+ },
+ {
+  "slug": "picnic",
+  "plateforme": "smartrecruiters",
+  "url": "https://api.smartrecruiters.com/v1/companies/picnic/postings",
+  "nb": 2,
+  "pertinents": [],
+  "exemples": [
+   "HR adviseur (junior)",
+   "HR People Partner"
+  ]
+ },
+ {
+  "slug": "nexus",
   "plateforme": "greenhouse",
-  "url": "https://boards-api.greenhouse.io/v1/boards/manvsmachine/jobs",
+  "url": "https://boards-api.greenhouse.io/v1/boards/nexus/jobs",
+  "nb": 2,
+  "pertinents": [],
+  "exemples": [
+   "Technical Support Representative Night shift",
+   "Technical Support Specialist – Photo Finishing Equipment"
+  ]
+ },
+ {
+  "slug": "goodgamestudios",
+  "plateforme": "teamtailor",
+  "url": "https://goodgamestudios.teamtailor.com/jobs.rss",
   "nb": 1,
   "pertinents": [],
   "exemples": [
-   "MvsM Template"
+   "Senior AI Data &amp; Analytics Engineer"
   ]
  },
  {
-  "slug": "mercuryfilmworks",
-  "plateforme": "bamboohr",
-  "url": "https://mercuryfilmworks.bamboohr.com/careers/list",
+  "slug": "starbreeze",
+  "plateforme": "teamtailor",
+  "url": "https://starbreeze.teamtailor.com/jobs.rss",
   "nb": 1,
   "pertinents": [],
   "exemples": [
-   "Expression of Interest "
+   "Senior Engine Programmer"
   ]
  },
  {
-  "slug": "dwarf",
+  "slug": "nomad",
+  "plateforme": "ashby",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/nomad",
+  "nb": 1,
+  "pertinents": [],
+  "exemples": [
+   "Sales Team Lead"
+  ]
+ },
+ {
+  "slug": "gigglebug",
+  "plateforme": "teamtailor",
+  "url": "https://gigglebug.teamtailor.com/jobs.rss",
+  "nb": 1,
+  "pertinents": [],
+  "exemples": [
+   "Open application!"
+  ]
+ },
+ {
+  "slug": "tripledot",
   "plateforme": "workable",
-  "url": "https://apply.workable.com/api/v1/widget/accounts/dwarf",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/tripledot",
   "nb": 0,
   "pertinents": [],
   "exemples": []
  },
  {
-  "slug": "method",
+  "slug": "tripledotstudios",
   "plateforme": "workable",
-  "url": "https://apply.workable.com/api/v1/widget/accounts/method",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/tripledotstudios",
   "nb": 0,
   "pertinents": [],
   "exemples": []
  },
  {
-  "slug": "frameless",
+  "slug": "kwalee",
   "plateforme": "bamboohr",
-  "url": "https://frameless.bamboohr.com/careers/list",
+  "url": "https://kwalee.bamboohr.com/careers/list",
   "nb": 0,
   "pertinents": [],
   "exemples": []
  },
  {
-  "slug": "psyop",
-  "plateforme": "bamboohr",
-  "url": "https://psyop.bamboohr.com/careers/list",
+  "slug": "hutchgames",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/hutchgames",
   "nb": 0,
   "pertinents": [],
   "exemples": []
  },
  {
-  "slug": "voodoo",
-  "plateforme": "bamboohr",
-  "url": "https://voodoo.bamboohr.com/careers/list",
+  "slug": "spaceapegames",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/spaceapegames",
   "nb": 0,
   "pertinents": [],
   "exemples": []
  },
  {
-  "slug": "peakgames",
-  "plateforme": "bamboohr",
-  "url": "https://peakgames.bamboohr.com/careers/list",
+  "slug": "sybo",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/sybo",
   "nb": 0,
   "pertinents": [],
   "exemples": []
  },
  {
-  "slug": "titmouse",
-  "plateforme": "bamboohr",
-  "url": "https://titmouse.bamboohr.com/careers/list",
+  "slug": "outfit7",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/outfit7",
   "nb": 0,
   "pertinents": [],
   "exemples": []
  },
  {
-  "slug": "skydance",
-  "plateforme": "bamboohr",
-  "url": "https://skydance.bamboohr.com/careers/list",
+  "slug": "playtika",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/playtika",
   "nb": 0,
   "pertinents": [],
   "exemples": []
  },
  {
-  "slug": "illumination",
-  "plateforme": "lever",
-  "url": "https://api.lever.co/v0/postings/illumination?mode=json",
+  "slug": "scopely",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/scopely",
   "nb": 0,
   "pertinents": [],
   "exemples": []
  },
  {
-  "slug": "digitaleclipse",
+  "slug": "socialpoint",
   "plateforme": "greenhouse",
-  "url": "https://boards-api.greenhouse.io/v1/boards/digitaleclipse/jobs",
+  "url": "https://boards-api.greenhouse.io/v1/boards/socialpoint/jobs",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "wooga",
+  "plateforme": "bamboohr",
+  "url": "https://wooga.bamboohr.com/careers/list",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "kolibri",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/kolibri",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "kolibrigames",
+  "plateforme": "bamboohr",
+  "url": "https://kolibrigames.bamboohr.com/careers/list",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "gameloft",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/gameloft",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "ubisoft",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/ubisoft",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "king",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/king",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "rovio",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/rovio",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "metacore",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/metacore/jobs",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "fusebox",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/fusebox",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "fuseboxgames",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/fuseboxgames",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "ustwo",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/ustwo",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "ustwogames",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/ustwogames",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "nordeus",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/nordeus",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "mojiworks",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/mojiworks",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "plarium",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/plarium",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "belka",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/belka",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "playgendary",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/playgendary",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "homagames",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/homagames",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "homa",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/homa",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "tinybuild",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/tinybuild",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "tinybuild",
+  "plateforme": "bamboohr",
+  "url": "https://tinybuild.bamboohr.com/careers/list",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "paradox",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/paradox",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "remedy",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/remedy",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "embark",
+  "plateforme": "workable",
+  "url": "https://apply.workable.com/api/v1/widget/accounts/embark",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "frontier",
+  "plateforme": "ashby",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/frontier",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "quanticdream",
+  "plateforme": "bamboohr",
+  "url": "https://quanticdream.bamboohr.com/careers/list",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "peoplecanfly",
+  "plateforme": "bamboohr",
+  "url": "https://peoplecanfly.bamboohr.com/careers/list",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "lighthouse",
+  "plateforme": "bamboohr",
+  "url": "https://lighthouse.bamboohr.com/careers/list",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "onyx",
+  "plateforme": "greenhouse",
+  "url": "https://boards-api.greenhouse.io/v1/boards/onyx/jobs",
+  "nb": 0,
+  "pertinents": [],
+  "exemples": []
+ },
+ {
+  "slug": "onyx",
+  "plateforme": "breezy",
+  "url": "https://onyx.breezy.hr/json",
   "nb": 0,
   "pertinents": [],
   "exemples": []
