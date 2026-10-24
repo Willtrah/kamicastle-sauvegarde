@@ -1,4 +1,9 @@
 cd cpanel/sortie
+# 0) Le site en ligne est-il bien la dernière construction ? (fichier JavaScript principal)
+{
+  echo "en ligne : $(curl -sS https://kamicastle.art/ | grep -o 'assets/index-[A-Za-z0-9_-]*\.js' | head -1)"
+  echo "construit : $(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' ../../verif/dist/index.html | head -1)"
+} > deploiement.txt 2>&1
 # 1) Relance la veille tout de suite (nouvelles sources) et note le résultat public (aucun secret).
 curl -sS "https://kamicastle.art/veille/veille.php?a=rafraichir&force=1" > veille_relance.txt 2>&1
 echo >> veille_relance.txt
