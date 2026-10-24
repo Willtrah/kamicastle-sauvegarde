@@ -1,0 +1,58 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/home/runner/work/kamicastle-site/kamicastle-site/source[39m
+
+ [31m❯[39m shared/assistant-chambre.test.ts [2m([22m[2m14 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 92[2mms[22m[39m
+   [32m✓[39m change la palette par son nom, ou par une couleur à côté de « palette »[32m 24[2mms[22m[39m
+   [32m✓[39m règle le mode, les commissions, les places et les formules[32m 15[2mms[22m[39m
+   [32m✓[39m pose un texte cité ou écrit après « : », « en », « par »[32m 10[2mms[22m[39m
+   [32m✓[39m n’invente pas : écrire ou réécrire demande le raisonnement avancé[32m 4[2mms[22m[39m
+   [32m✓[39m reconnaît les liens, les courriels et les retraits[32m 4[2mms[22m[39m
+   [32m✓[39m ne propose rien qui ne change rien[32m 2[2mms[22m[39m
+   [32m✓[39m aiguille vers les tiroirs, l’atelier, la boîte à idées[32m 5[2mms[22m[39m
+   [32m✓[39m applique, puis annule exactement ce qui a changé[32m 2[2mms[22m[39m
+   [32m✓[39m ne laisse passer du raisonnement avancé que des changements possibles[32m 3[2mms[22m[39m
+   [32m✓[39m envoie au raisonnement avancé le contenu public, sans les œuvres[32m 1[2mms[22m[39m
+   [32m✓[39m connaît exactement les textes réécrivables des pages (composant Ed)[32m 4[2mms[22m[39m
+   [32m✓[39m règle la teinte du Nexus et reconnaît une palette sur mesure[32m 2[2mms[22m[39m
+   [32m✓[39m pose et annule une palette sur mesure proposée par le raisonnement avancé[32m 1[2mms[22m[39m
+[31m   [31m×[31m pose le décor « prairie » et remet le ciel étoilé, sans toucher à la palette ni à l’affichage[39m[32m 11[2mms[22m[39m
+ [32m✓[39m shared/dialogue-planete.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m shared/lettres.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m collector/connectors/connectors.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m shared/offres.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m collector/scoring/score.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m shared/palette-perso.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m client/src/state.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m shared/assistant-chambre.test.ts[2m > [22mpose le décor « prairie » et remet le ciel étoilé, sans toucher à la palette ni à l’affichage
+[31m[1mAssertionError[22m: expected [] to deeply equal [ 'theme.fond=ciel' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "theme.fond=ciel",[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m shared/assistant-chambre.test.ts:[2m189:45[22m[39m
+    [90m187|[39m   expect(ops('Met un fond pur hd style herbe arbre et tout')).toEqual(…
+    [90m188|[39m   expect(ops('mets de l’herbe et des arbres derrière le site')).toEqua…
+    [90m189|[39m   expect(ops('remets le fond ciel étoilé')).toEqual(['theme.fond=ciel'…
+    [90m   |[39m                                             [31m^[39m
+    [90m190|[39m   expect(ops('passe en forêt elfique')).toEqual(['theme.palette=elfiqu…
+    [90m191|[39m   [34mexpect[39m([34mops[39m([32m'mets un fond noir'[39m))[33m.[39m[34mtoEqual[39m([[32m'theme.mode=dark'[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m92 passed[39m[22m[90m (93)[39m
+[2m   Start at [22m 14:56:01
+[2m   Duration [22m 2.69s[2m (transform 697ms, setup 0ms, import 1.33s, tests 350ms, environment 1ms)[22m
+
+
+::error file=/home/runner/work/kamicastle-site/kamicastle-site/source/shared/assistant-chambre.test.ts,title=shared/assistant-chambre.test.ts > pose le décor « prairie » et remet le ciel étoilé%2C sans toucher à la palette ni à l’affichage,line=189,column=45::AssertionError: expected [] to deeply equal [ 'theme.fond=ciel' ]%0A%0A- Expected%0A+ Received%0A%0A- [%0A-   "theme.fond=ciel",%0A- ]%0A+ []%0A%0A ❯ shared/assistant-chambre.test.ts:189:45%0A%0A
+TESTS_ECHEC
