@@ -3,7 +3,8 @@
  * La veille de Kami — relit toute seule les vraies annonces d'emploi.
  *
  * Ce que fait ce fichier :
- *  - lit des sources publiques (JobVFX, Ankama, Superprod, AFJV, Magelis) ;
+ *  - lit des sources publiques : flux des studios (Ankama, Superprod, Larian, Skydance…), JobVFX, AFJV, Magelis,
+ *    et les grands sites d'annonces qui publient leurs offres en accès libre (ArtStation, EURES, Himalayas, Jobicy, Remote OK) ;
  *  - ne garde que ce qui ressemble au métier de Joanna (animation 2D, layout, mapping…) ;
  *  - vérifie que chaque annonce est encore en ligne et pas expirée (lien qui répond, pas de « offre pourvue ») ;
  *  - écrit le résultat à côté du site (dossier kami_prive/veille), jamais dans les fichiers
@@ -17,17 +18,19 @@
  */
 
 // ─── Réglages ────────────────────────────────────────────────────────────────
-const VEILLE_VERSION     = '1.3';
+const VEILLE_VERSION     = '1.4';
 const INTERVALLE_FRAIS   = 21600;   // 6 h : en dessous, la veille est considérée comme fraîche
 const INTERVALLE_MANUEL  = 900;     // bouton « actualiser » : au plus toutes les 15 min
 const DUREE_MAX          = 110;     // secondes : durée maximale d'une relecture
 const AGE_MAX_AGREGATEUR = 75;      // jours : annonce sans date de fin
 const AGE_MAX_FLUX_ATS   = 300;     // jours : flux officiel d'un studio (ne liste que les offres ouvertes)
-const MAX_OFFRES         = 100;
+const MAX_OFFRES         = 200;
 const AGENT              = 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)';
 
 const TEAMTAILOR = [
     ['id' => 'ankama', 'nom' => 'Ankama Recrutement', 'flux' => 'https://recrutement.ankama.com/jobs.rss', 'entreprise' => 'Ankama'],
+    ['id' => 'embark', 'nom' => 'Embark Studios — recrutement', 'flux' => 'https://embarkstudios.teamtailor.com/jobs.rss', 'entreprise' => 'Embark Studios'],
+    ['id' => 'sharkmob', 'nom' => 'Sharkmob — recrutement', 'flux' => 'https://sharkmob.teamtailor.com/jobs.rss', 'entreprise' => 'Sharkmob'],
 ];
 const WERECRUIT = [
     ['id' => 'superprod', 'nom' => 'Superprod — recrutement', 'liste' => 'https://careers.werecruit.io/en/superprod', 'entreprise' => 'Superprod'],
@@ -37,11 +40,18 @@ const STUDIOS_ATS = [
     ['type' => 'ashby',           'slug' => 'voodoo',         'entreprise' => 'Voodoo'],
     ['type' => 'lever',           'slug' => 'larian',         'entreprise' => 'Larian Studios'],
     ['type' => 'lever',           'slug' => 'illumination',   'entreprise' => 'Illumination'],
+    ['type' => 'lever',           'slug' => 'skydance',       'entreprise' => 'Skydance Animation'],
     ['type' => 'bamboohr',        'slug' => 'amuseanimation', 'entreprise' => 'Amuse Animation', 'lieu' => 'Las Palmas, Espagne'],
     ['type' => 'ashby',           'slug' => 'supercell',      'entreprise' => 'Supercell'],
     ['type' => 'greenhouse',      'slug' => 'manvsmachine',   'entreprise' => 'ManvsMachine'],
     ['type' => 'smartrecruiters', 'slug' => 'dontnod',        'entreprise' => 'Don’t Nod'],
     ['type' => 'workable',        'slug' => 'dwarf',          'entreprise' => 'Dwarf Animation'],
+    ['type' => 'greenhouse',      'slug' => 'tripledotstudios', 'entreprise' => 'Tripledot Studios'],
+    ['type' => 'greenhouse',      'slug' => 'scopely',        'entreprise' => 'Scopely'],
+    ['type' => 'smartrecruiters', 'slug' => 'Gameloft',       'entreprise' => 'Gameloft'],
+    ['type' => 'smartrecruiters', 'slug' => 'cdprojektred',   'entreprise' => 'CD Projekt Red'],
+    // Beaucoup d'offres chez Ubisoft : on ne lit que les recherches utiles (la plateforme cherche dans les intitulés).
+    ['type' => 'smartrecruiters', 'slug' => 'Ubisoft2',       'entreprise' => 'Ubisoft', 'q' => ['2D', 'animateur', 'animator', 'storyboard', 'concept artist', 'motion', 'illustrat', 'layout']],
 ];
 /** Sites d'offres à distance : seules les offres ouvertes à l'Europe sont gardées. */
 const FLUX_DISTANCE = [
@@ -53,6 +63,7 @@ const HOTES_OK = [
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
     'dribbble.com', 'weworkremotely.com',
+    'www.artstation.com', 'himalayas.app', 'jobicy.com', 'remoteok.com', 'europa.eu',
 ];
 const EUROPE = ['FR', 'BE', 'LU', 'CH', 'ES', 'PT', 'DE', 'NL', 'DK', 'SE', 'NO', 'FI', 'IE', 'GB', 'IT', 'PL', 'CZ', 'HU', 'AT', 'CY', 'MT', 'GR', 'EE', 'LV', 'LT', 'RO', 'BG', 'SK', 'SI', 'HR', 'IS'];
 const FRANCOPHONE = ['FR', 'BE', 'LU', 'CH'];
@@ -521,6 +532,10 @@ function pertinence(string $titre, string $texte): array
             $s += 2;
         }
     }
+    // Métier sans rapport (dessin industriel, animation de loisirs, mise en page de circuits…) : jamais retenu.
+    if (compter('horsmetier', $t)) {
+        $s -= 10;
+    }
     $n = compter('desc2d', $d);
     $s += ($n >= 3) ? 2 : (($n >= 1) ? 1 : 0);
     if (compter('exclu', $t) && !compter('fort2d', $t)) {
@@ -837,7 +852,11 @@ function source_teamtailor(array $s): array
             continue;
         }
         $ville = html_vers_texte(balise($it, 'tt:city'), 80);
-        $code = code_pays(balise($it, 'tt:country'));
+        $paysBrut = html_vers_texte(balise($it, 'tt:country'), 80);
+        $code = $paysBrut !== '' ? code_pays($paysBrut) : null;
+        if ($paysBrut !== '' && $code === null) {
+            continue;                                        // poste hors d'Europe (le studio a aussi des bureaux ailleurs)
+        }
         $remote = strtolower(balise($it, 'remoteStatus'));
         $tele = $remote === 'hybrid' ? 'hybride' : (($remote === 'full' || $remote === 'fully' || $remote === 'remote') ? 'total' : ($remote === 'none' ? 'sur_site' : detecter_teletravail($desc)));
         $contrat = detecter_contrat($titre, $desc);
@@ -997,6 +1016,17 @@ function url_liste_ats(array $s): string
     return '';
 }
 
+/** Les adresses à lire pour un studio : une seule, ou une par recherche (SmartRecruiters, option « q »). */
+function urls_liste_ats(array $s): array
+{
+    if ($s['type'] === 'smartrecruiters' && !empty($s['q'])) {
+        $g = rawurlencode($s['slug']);
+        return array_map(fn($q) => 'https://api.smartrecruiters.com/v1/companies/' . $g . '/postings?limit=100&q=' . rawurlencode($q), $s['q']);
+    }
+    $u = url_liste_ats($s);
+    return $u === '' ? [] : [$u];
+}
+
 /** Les listes de tous les studios, lues en parallèle une seule fois par relecture. */
 function listes_ats(): array
 {
@@ -1004,7 +1034,9 @@ function listes_ats(): array
     if ($cache === null) {
         $urls = [];
         foreach (STUDIOS_ATS as $s) {
-            $urls[] = url_liste_ats($s);
+            foreach (urls_liste_ats($s) as $u) {
+                $urls[] = $u;
+            }
         }
         $cache = http_multi($urls, 6, 25);
     }
@@ -1124,14 +1156,29 @@ function source_ats(array $s): array
     $id = $s['type'] . '-' . $s['slug'];
     $nom = $s['entreprise'] . ' — recrutement';
     $etat = nouvel_etat_source($id, $nom, 'flux_ats', 'Annonces du studio ' . $s['entreprise']);
-    $url = url_liste_ats($s);
-    $r = listes_ats()[$url] ?? http_get($url, 25);
-    if ($r['code'] !== 200) {
-        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    $d = null;
+    $r = ['code' => 0, 'erreur' => 'aucune adresse'];
+    foreach (urls_liste_ats($s) as $url) {
+        $r = listes_ats()[$url] ?? http_get($url, 25);
+        $j = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
+        if (!is_array($j)) {
+            continue;
+        }
+        if ($d === null) {
+            $d = $j;
+        } elseif ($s['type'] === 'smartrecruiters') {
+            $d['content'] = array_merge($d['content'] ?? [], $j['content'] ?? []);   // plusieurs recherches : on additionne
+        }
     }
-    $d = json_decode($r['corps'], true);
-    if (!is_array($d)) {
-        return ['offres' => [], 'etat' => etat_erreur($etat, 'réponse illisible')];
+    if ($d === null) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, $r['code'] !== 200 ? 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'] : 'réponse illisible')];
+    }
+    if ($s['type'] === 'smartrecruiters') {
+        $uniques = [];
+        foreach (($d['content'] ?? []) as $o) {
+            $uniques[(string)($o['id'] ?? count($uniques))] = $o;
+        }
+        $d['content'] = array_values($uniques);
     }
     $g = rawurlencode($s['slug']);
     $brutes = [];      // chaque élément : titre, lien, desc, ville, pays, texteLieu, distance, pub, type, detail (url à lire pour le texte)
@@ -1336,6 +1383,370 @@ function source_flux_distance(array $f): array
         $retenues[] = offre_ats(['entreprise' => $entreprise], $f['id'], $f['nom'], $x);
     }
     return ['offres' => $retenues, 'etat' => etat_ok($etat, $examinees, count($retenues))];
+}
+
+// ─── Sources : grands sites d'annonces qui publient leurs offres en accès libre (API) ─
+// ArtStation (art du jeu vidéo, de l'animation et de l'illustration), Himalayas, Jobicy et Remote OK (offres à
+// distance), EURES (le portail européen de l'emploi, qui reprend les offres des services publics de l'emploi d'Europe).
+// Chaque site est cité comme source et chaque annonce renvoie vers sa page d'origine, comme ces sites le demandent.
+
+/** Plusieurs requêtes POST JSON vers la même adresse (au plus $simultanes à la fois). Retourne clé => réponse. */
+function http_multi_post_json(string $url, array $corpsParCle, int $simultanes = 4, int $delai = 20): array
+{
+    $resultats = [];
+    if (!hote_autorise($url)) {
+        foreach (array_keys($corpsParCle) as $k) {
+            $resultats[$k] = ['code' => 0, 'url' => $url, 'corps' => '', 'erreur' => 'hôte non autorisé'];
+        }
+        return $resultats;
+    }
+    $file = $corpsParCle;
+    $mh = curl_multi_init();
+    $enCours = [];
+    do {
+        while (count($file) > 0 && count($enCours) < $simultanes) {
+            $cle = array_key_first($file);
+            $corps = $file[$cle];
+            unset($file[$cle]);
+            $ch = curl_init();
+            $o = options_curl($url, $delai);
+            $o[CURLOPT_POST] = true;
+            $o[CURLOPT_POSTFIELDS] = json_encode($corps, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $o[CURLOPT_HTTPHEADER] = ['Accept: application/json', 'Content-Type: application/json', 'Accept-Language: fr,en;q=0.7'];
+            curl_setopt_array($ch, $o);
+            curl_multi_add_handle($mh, $ch);
+            $enCours[spl_object_id($ch)] = [$cle, $ch];
+        }
+        $actif = 0;
+        curl_multi_exec($mh, $actif);
+        while (($info = curl_multi_info_read($mh)) !== false) {
+            $ch = $info['handle'];
+            $id = spl_object_id($ch);
+            if (isset($enCours[$id])) {
+                $resultats[$enCours[$id][0]] = reponse_curl($ch, (int)$info['result'], curl_multi_getcontent($ch));
+                unset($enCours[$id]);
+            }
+            curl_multi_remove_handle($mh, $ch);
+        }
+        if (count($enCours) > 0 && curl_multi_select($mh, 1.0) === -1) {
+            usleep(30000);
+        }
+    } while (count($enCours) > 0 || count($file) > 0);
+    curl_multi_close($mh);
+    return $resultats;
+}
+
+/** Date venue d'un nombre (secondes ou millisecondes depuis 1970) ou d'un texte ; null si illisible. */
+function date_souple($v): ?string
+{
+    if (is_int($v) || is_float($v) || (is_string($v) && preg_match('/^\d{9,13}$/', $v))) {
+        $n = (float)$v;
+        if ($n > 1e11) {
+            $n /= 1000;                                  // millisecondes
+        }
+        return $n > 0 ? gmdate('Y-m-d', (int)$n) : null;
+    }
+    return is_string($v) ? date_vers_iso($v) : null;
+}
+
+/**
+ * Garde ce qui convient à Joanna parmi les annonces d'un site : son métier, l'Europe (ou le télétravail ouvert à
+ * l'Europe), une annonce encore valable (date de fin à venir, sinon publiée depuis moins de AGE_MAX_AGREGATEUR jours).
+ */
+function retenir_agregateur(array $brutes, string $sourceId, string $nomSource, string $note): array
+{
+    $retenues = [];
+    $vus = [];
+    foreach ($brutes as $x) {
+        $x['titre'] = trim((string)preg_replace('/\s+/u', ' ', $x['titre']));
+        if ($x['titre'] === '' || $x['lien'] === '' || !preg_match('#^https://#', $x['lien']) || isset($vus[$x['lien']])) {
+            continue;
+        }
+        $vus[$x['lien']] = true;
+        if (!pertinence($x['titre'], $x['desc'])['ok']) {
+            continue;
+        }
+        $fin = $x['fin'] ?? null;
+        if ($fin !== null && strtotime($fin) !== false) {
+            if (strtotime($fin) < time()) {
+                continue;
+            }
+        } else {
+            $age = jours_depuis($x['pub']);
+            if ($age === null || $age > AGE_MAX_AGREGATEUR) {
+                continue;
+            }
+        }
+        $x['lieu'] = lieu_europeen($x['ville'], $x['pays'], $x['texteLieu'], $x['distance']);
+        if (!$x['lieu']['ok']) {
+            continue;
+        }
+        $x['entreprise'] = couper(trim($x['entreprise']) !== '' ? trim($x['entreprise']) : 'Employeur non précisé', 120);
+        $o = offre_ats(['entreprise' => $x['entreprise']], $sourceId, $nomSource, $x);
+        $o['_fin'] = $fin;
+        $o['contactsNote'] = count($o['contacts']) === 0 ? $note : null;
+        $retenues[] = $o;
+    }
+    return $retenues;
+}
+
+/** Le texte d'une annonce à distance dit-il qu'elle est ouverte au monde entier ou à l'Europe ? */
+function ouverte_a_l_europe(string $texte): bool
+{
+    return (bool)preg_match('/\b(worldwide|anywhere|europe|european|emea|eu[- ]based|remote from anywhere|partout dans le monde|monde entier|teletravail depuis l europe)\b/u', norm($texte));
+}
+
+function source_artstation(): array
+{
+    $id = 'artstation';
+    $nom = 'ArtStation — offres';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Jeu vidéo, animation et illustration : studios d’Europe et télétravail ouvert à l’Europe');
+    $urls = [];
+    for ($p = 1; $p <= 3; $p++) {
+        $urls[] = 'https://www.artstation.com/api/v2/jobs/public/jobs.json?page=' . $p . '&per_page=100&sorting=recent';
+    }
+    $pages = http_multi($urls, 3, 25);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (!is_array($d) || !is_array($d['data'] ?? null)) {
+            continue;
+        }
+        $lues++;
+        foreach ($d['data'] as $o) {
+            if (!is_array($o) || ($o['job_state'] ?? 'approved') !== 'approved' || !empty($o['deleted_at'])) {
+                continue;
+            }
+            $hash = (string)($o['hash_id'] ?? '');
+            if (!preg_match('/^[A-Za-z0-9]{2,24}$/', $hash)) {
+                continue;
+            }
+            $desc = html_vers_texte((string)($o['description'] ?? '') . "\n" . (string)($o['how_to_apply'] ?? ''), 6000);
+            $distance = !empty($o['work_remotely']);
+            // Lieu : le premier lieu européen de l'annonce ; sinon le télétravail, s'il est ouvert à l'Europe.
+            $ville = '';
+            $pays = '';
+            $noms = [];
+            foreach ((array)($o['recruitment_localities'] ?? []) as $rl) {
+                $loc = is_array($rl['locality'] ?? null) ? $rl['locality'] : [];
+                $cc = strtoupper((string)($loc['country_code'] ?? ''));
+                $noms[] = (string)($loc['formatted_name'] ?? '');
+                if ($cc !== '' && ($pays === '' || (!in_array($pays, EUROPE, true) && in_array($cc, EUROPE, true)))) {
+                    $pays = $cc;
+                    $ville = (string)($loc['city_name'] ?? '');
+                }
+            }
+            if ($pays !== '' && !in_array($pays, EUROPE, true) && $distance && ouverte_a_l_europe($desc)) {
+                [$pays, $ville] = ['', ''];
+            }
+            $type = ['permanent' => 'permanent', 'contract' => 'fixed-term', 'freelance' => 'freelance', 'internship' => 'internship'][(string)($o['job_type'] ?? '')] ?? '';
+            $place = is_array($o['listing_placement'] ?? null) ? $o['listing_placement'] : [];
+            $brutes[] = [
+                'titre' => (string)($o['title'] ?? ''), 'lien' => 'https://www.artstation.com/jobs/' . $hash, 'desc' => $desc,
+                'entreprise' => (string)($o['company_name'] ?? ''),
+                'ville' => $ville, 'pays' => $pays, 'texteLieu' => implode(', ', $noms) . ($distance ? ', remote' : ''), 'distance' => $distance && $pays === '',
+                'pub' => date_souple($place['posted_at'] ?? $o['updated_at'] ?? $o['created_at'] ?? ''),
+                'fin' => date_souple($place['expired_at'] ?? ''),
+                'type' => $type,
+            ];
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature : voir « comment postuler » sur la page ArtStation de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues))];
+}
+
+/** Recherches faites chez Himalayas (offres à distance) : mots de recherche => nombre de pages de 20 annonces. */
+const HIMALAYAS_RECHERCHES = [
+    '2d animator' => 3, '2d artist' => 2, 'animator' => 3, 'storyboard' => 2, 'motion designer' => 2, 'illustrator' => 2,
+    'character designer' => 1, 'concept artist' => 1, 'spine animator' => 1, 'layout artist' => 1, 'cartoon' => 1, 'projection mapping' => 1,
+];
+
+function source_himalayas(): array
+{
+    $id = 'himalayas';
+    $nom = 'Himalayas — offres à distance';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Offres à distance ouvertes au monde entier ou à l’Europe');
+    $urls = [];
+    foreach (HIMALAYAS_RECHERCHES as $q => $n) {
+        for ($p = 1; $p <= $n; $p++) {
+            $urls[] = 'https://himalayas.app/jobs/api/search?q=' . rawurlencode($q) . ($p > 1 ? '&page=' . $p : '');
+        }
+    }
+    $pages = http_multi($urls, 6, 20);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (!is_array($d) || !is_array($d['jobs'] ?? null)) {
+            continue;
+        }
+        $lues++;
+        foreach ($d['jobs'] as $o) {
+            if (!is_array($o)) {
+                continue;
+            }
+            $lien = (string)($o['guid'] ?? '');
+            if (!preg_match('#^https://himalayas\.app/#', $lien)) {
+                $lien = (string)preg_replace('/[?&]utm_source=api$/', '', (string)($o['applicationLink'] ?? ''));
+            }
+            $pays = array_values(array_filter(array_map('strval', (array)($o['locationRestrictions'] ?? []))));
+            $brutes[] = [
+                'titre' => (string)($o['title'] ?? ''), 'lien' => $lien,
+                'desc' => html_vers_texte((string)($o['description'] ?? $o['excerpt'] ?? ''), 6000),
+                'entreprise' => (string)($o['companyName'] ?? ''),
+                'ville' => '', 'pays' => '', 'texteLieu' => count($pays) === 0 ? 'remote worldwide' : 'remote, ' . implode(', ', $pays), 'distance' => true,
+                'pub' => date_souple($o['pubDate'] ?? ''), 'fin' => date_souple($o['expiryDate'] ?? ''),
+                'type' => (string)($o['employmentType'] ?? ''),
+            ];
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Himalayas de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
+}
+
+function source_jobicy(): array
+{
+    $id = 'jobicy';
+    $nom = 'Jobicy — offres à distance';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Offres à distance en design et multimédia');
+    $urls = [
+        'https://jobicy.com/api/v2/remote-jobs?count=100&industry=design-multimedia',
+        'https://jobicy.com/api/v2/remote-jobs?count=50&tag=animation',
+        'https://jobicy.com/api/v2/remote-jobs?count=50&tag=illustration',
+    ];
+    $pages = http_multi($urls, 3, 20);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (!is_array($d) || !is_array($d['jobs'] ?? null)) {
+            continue;
+        }
+        $lues++;
+        foreach ($d['jobs'] as $o) {
+            if (!is_array($o)) {
+                continue;
+            }
+            $brutes[] = [
+                'titre' => html_entity_decode((string)($o['jobTitle'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'lien' => (string)($o['url'] ?? ''),
+                'desc' => html_vers_texte((string)($o['jobDescription'] ?? $o['jobExcerpt'] ?? ''), 6000),
+                'entreprise' => html_entity_decode((string)($o['companyName'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                'ville' => '', 'pays' => '', 'texteLieu' => 'remote, ' . (string)($o['jobGeo'] ?? ''), 'distance' => true,
+                'pub' => date_souple($o['pubDate'] ?? ''), 'fin' => null,
+                'type' => implode(' ', array_map('strval', (array)($o['jobType'] ?? []))),
+            ];
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Jobicy de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues))];
+}
+
+function source_remoteok(): array
+{
+    $id = 'remoteok';
+    $nom = 'Remote OK — offres à distance';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Offres à distance en animation et illustration');
+    $urls = ['https://remoteok.com/api?tag=animation', 'https://remoteok.com/api?tag=illustration', 'https://remoteok.com/api?tag=motion'];
+    $pages = http_multi($urls, 3, 20);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (!is_array($d)) {
+            continue;
+        }
+        $lues++;
+        foreach ($d as $o) {
+            if (!is_array($o) || empty($o['position'])) {
+                continue;                                    // le premier élément est la notice légale
+            }
+            $brutes[] = [
+                'titre' => html_entity_decode((string)$o['position'], ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'lien' => (string)($o['url'] ?? ''),
+                'desc' => html_vers_texte((string)($o['description'] ?? ''), 6000),
+                'entreprise' => html_entity_decode((string)($o['company'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                'ville' => '', 'pays' => '', 'texteLieu' => 'remote, ' . ((string)($o['location'] ?? '') !== '' ? (string)$o['location'] : 'worldwide'), 'distance' => true,
+                'pub' => date_souple($o['date'] ?? $o['epoch'] ?? ''), 'fin' => null, 'type' => '',
+            ];
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Remote OK de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues))];
+}
+
+/** EURES : recherches dans le métier « graphistes et designers multimédia » (ISCO 2166) et « artistes plasticiens » (ISCO 2651). */
+const EURES_RECHERCHES = [
+    ['C2166', 'animation'], ['C2166', 'animator'], ['C2166', 'animateur'], ['C2166', '2D'], ['C2166', 'motion'],
+    ['C2166', 'storyboard'], ['C2166', 'illustrator'], ['C2166', 'illustrateur'], ['C2166', 'mapping'], ['C2651', 'animation'],
+];
+
+function source_eures(): array
+{
+    $id = 'eures';
+    $nom = 'EURES — portail européen de l’emploi';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Offres des services publics de l’emploi d’Europe (France Travail compris)');
+    $corps = [];
+    foreach (EURES_RECHERCHES as $i => [$isco, $mot]) {
+        $corps[$i] = [
+            'resultsPerPage' => 50, 'page' => 1, 'sortSearch' => 'MOST_RECENT', 'publicationPeriod' => 'LAST_MONTH',
+            'keywords' => [['keyword' => $mot, 'specificSearchCode' => 'EVERYWHERE']],
+            'occupationUris' => ['http://data.europa.eu/esco/isco/' . $isco], 'skillUris' => [], 'requiredExperienceCodes' => [],
+            'positionScheduleCodes' => [], 'sectorCodes' => [], 'educationAndQualificationLevelCodes' => [], 'positionOfferingCodes' => [],
+            'locationCodes' => [], 'euresFlagCodes' => [], 'otherBenefitsCodes' => [], 'requiredLanguages' => [], 'minNumberPost' => null,
+            'sessionId' => 'kami-veille',
+        ];
+    }
+    $reponses = http_multi_post_json('https://europa.eu/eures/api/jv-searchengine/public/jv-search/search', $corps, 4, 25);
+    $brutes = [];
+    $lues = 0;
+    foreach ($reponses as $r) {
+        $d = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
+        if (!is_array($d) || !is_array($d['jvs'] ?? null)) {
+            continue;
+        }
+        $lues++;
+        foreach ($d['jvs'] as $o) {
+            $num = is_array($o) ? (string)($o['id'] ?? '') : '';
+            if (!preg_match('/^[A-Za-z0-9+\/=_-]{8,120}$/', $num)) {
+                continue;
+            }
+            $pays = array_keys(is_array($o['locationMap'] ?? null) ? $o['locationMap'] : []);
+            $brutes[] = [
+                'titre' => (string)($o['title'] ?? ''), 'lien' => 'https://europa.eu/eures/portal/jv-se/jv-details/' . rawurlencode($num) . '?lang=fr',
+                'desc' => html_vers_texte((string)($o['description'] ?? ''), 6000),
+                'entreprise' => (string)($o['employer']['name'] ?? ''),
+                'ville' => '', 'pays' => (string)($pays[0] ?? ''), 'texteLieu' => implode(', ', $pays), 'distance' => false,
+                'pub' => date_souple($o['creationDate'] ?? ''), 'fin' => null,
+                'type' => (string)($o['positionOfferingCode'] ?? ''),
+            ];
+        }
+    }
+    if ($lues === 0) {
+        $r = reset($reponses) ?: ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la fiche EURES de l’annonce (coordonnées de l’employeur sur la fiche).');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
 }
 
 // ─── Source : alertes e-mail (vos comptes Indeed, LinkedIn, HelloWork, Welcome to the Jungle…) ─
@@ -2267,6 +2678,11 @@ function relire(): array
     $adaptateurs[] = ['magelis', function () { return source_magelis(); }];
     $adaptateurs[] = ['afjv', function () { return source_afjv(); }];
     $adaptateurs[] = ['jobvfx', function () { return source_jobvfx(); }];
+    $adaptateurs[] = ['artstation', function () { return source_artstation(); }];
+    $adaptateurs[] = ['eures', function () { return source_eures(); }];
+    $adaptateurs[] = ['himalayas', function () { return source_himalayas(); }];
+    $adaptateurs[] = ['jobicy', function () { return source_jobicy(); }];
+    $adaptateurs[] = ['remoteok', function () { return source_remoteok(); }];
     foreach (FLUX_DISTANCE as $f) {
         $adaptateurs[] = [$f['id'], function () use ($f) { return source_flux_distance($f); }];
     }
