@@ -29,6 +29,8 @@ const AGENT              = 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://ka
 
 const TEAMTAILOR = [
     ['id' => 'ankama', 'nom' => 'Ankama Recrutement', 'flux' => 'https://recrutement.ankama.com/jobs.rss', 'entreprise' => 'Ankama'],
+    ['id' => 'embark', 'nom' => 'Embark Studios — recrutement', 'flux' => 'https://embarkstudios.teamtailor.com/jobs.rss', 'entreprise' => 'Embark Studios'],
+    ['id' => 'sharkmob', 'nom' => 'Sharkmob — recrutement', 'flux' => 'https://sharkmob.teamtailor.com/jobs.rss', 'entreprise' => 'Sharkmob'],
 ];
 const WERECRUIT = [
     ['id' => 'superprod', 'nom' => 'Superprod — recrutement', 'liste' => 'https://careers.werecruit.io/en/superprod', 'entreprise' => 'Superprod'],
@@ -44,6 +46,12 @@ const STUDIOS_ATS = [
     ['type' => 'greenhouse',      'slug' => 'manvsmachine',   'entreprise' => 'ManvsMachine'],
     ['type' => 'smartrecruiters', 'slug' => 'dontnod',        'entreprise' => 'Don’t Nod'],
     ['type' => 'workable',        'slug' => 'dwarf',          'entreprise' => 'Dwarf Animation'],
+    ['type' => 'greenhouse',      'slug' => 'tripledotstudios', 'entreprise' => 'Tripledot Studios'],
+    ['type' => 'greenhouse',      'slug' => 'scopely',        'entreprise' => 'Scopely'],
+    ['type' => 'smartrecruiters', 'slug' => 'Gameloft',       'entreprise' => 'Gameloft'],
+    ['type' => 'smartrecruiters', 'slug' => 'cdprojektred',   'entreprise' => 'CD Projekt Red'],
+    // Beaucoup d'offres chez Ubisoft : on ne lit que les recherches utiles (la plateforme cherche dans les intitulés).
+    ['type' => 'smartrecruiters', 'slug' => 'Ubisoft2',       'entreprise' => 'Ubisoft', 'q' => ['2D', 'animateur', 'animator', 'storyboard', 'concept artist', 'motion', 'illustrat', 'layout']],
 ];
 /** Sites d'offres à distance : seules les offres ouvertes à l'Europe sont gardées. */
 const FLUX_DISTANCE = [
@@ -844,7 +852,11 @@ function source_teamtailor(array $s): array
             continue;
         }
         $ville = html_vers_texte(balise($it, 'tt:city'), 80);
-        $code = code_pays(balise($it, 'tt:country'));
+        $paysBrut = html_vers_texte(balise($it, 'tt:country'), 80);
+        $code = $paysBrut !== '' ? code_pays($paysBrut) : null;
+        if ($paysBrut !== '' && $code === null) {
+            continue;                                        // poste hors d'Europe (le studio a aussi des bureaux ailleurs)
+        }
         $remote = strtolower(balise($it, 'remoteStatus'));
         $tele = $remote === 'hybrid' ? 'hybride' : (($remote === 'full' || $remote === 'fully' || $remote === 'remote') ? 'total' : ($remote === 'none' ? 'sur_site' : detecter_teletravail($desc)));
         $contrat = detecter_contrat($titre, $desc);
@@ -1004,6 +1016,17 @@ function url_liste_ats(array $s): string
     return '';
 }
 
+/** Les adresses à lire pour un studio : une seule, ou une par recherche (SmartRecruiters, option « q »). */
+function urls_liste_ats(array $s): array
+{
+    if ($s['type'] === 'smartrecruiters' && !empty($s['q'])) {
+        $g = rawurlencode($s['slug']);
+        return array_map(fn($q) => 'https://api.smartrecruiters.com/v1/companies/' . $g . '/postings?limit=100&q=' . rawurlencode($q), $s['q']);
+    }
+    $u = url_liste_ats($s);
+    return $u === '' ? [] : [$u];
+}
+
 /** Les listes de tous les studios, lues en parallèle une seule fois par relecture. */
 function listes_ats(): array
 {
@@ -1011,7 +1034,9 @@ function listes_ats(): array
     if ($cache === null) {
         $urls = [];
         foreach (STUDIOS_ATS as $s) {
-            $urls[] = url_liste_ats($s);
+            foreach (urls_liste_ats($s) as $u) {
+                $urls[] = $u;
+            }
         }
         $cache = http_multi($urls, 6, 25);
     }
@@ -1131,14 +1156,29 @@ function source_ats(array $s): array
     $id = $s['type'] . '-' . $s['slug'];
     $nom = $s['entreprise'] . ' — recrutement';
     $etat = nouvel_etat_source($id, $nom, 'flux_ats', 'Annonces du studio ' . $s['entreprise']);
-    $url = url_liste_ats($s);
-    $r = listes_ats()[$url] ?? http_get($url, 25);
-    if ($r['code'] !== 200) {
-        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    $d = null;
+    $r = ['code' => 0, 'erreur' => 'aucune adresse'];
+    foreach (urls_liste_ats($s) as $url) {
+        $r = listes_ats()[$url] ?? http_get($url, 25);
+        $j = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
+        if (!is_array($j)) {
+            continue;
+        }
+        if ($d === null) {
+            $d = $j;
+        } elseif ($s['type'] === 'smartrecruiters') {
+            $d['content'] = array_merge($d['content'] ?? [], $j['content'] ?? []);   // plusieurs recherches : on additionne
+        }
     }
-    $d = json_decode($r['corps'], true);
-    if (!is_array($d)) {
-        return ['offres' => [], 'etat' => etat_erreur($etat, 'réponse illisible')];
+    if ($d === null) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, $r['code'] !== 200 ? 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'] : 'réponse illisible')];
+    }
+    if ($s['type'] === 'smartrecruiters') {
+        $uniques = [];
+        foreach (($d['content'] ?? []) as $o) {
+            $uniques[(string)($o['id'] ?? count($uniques))] = $o;
+        }
+        $d['content'] = array_values($uniques);
     }
     $g = rawurlencode($s['slug']);
     $brutes = [];      // chaque élément : titre, lien, desc, ville, pays, texteLieu, distance, pub, type, detail (url à lire pour le texte)
