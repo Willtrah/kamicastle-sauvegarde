@@ -366,13 +366,23 @@ function dicteeDisponible(): ConstructeurDictee | null {
   const w = window as unknown as { SpeechRecognition?: ConstructeurDictee; webkitSpeechRecognition?: ConstructeurDictee };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
+/** La voix la plus « planète » disponible : française, féminine, de bonne qualité si possible. */
+const FEMININES = /am[ée]lie|audrey|aur[ée]lie|marie|julie|denise|hortense|virginie|lea|léa|chantal|celine|céline|eloise|éloïse|vivienne|female|femme|fr-fr-x-(fra|frc|vlf)/i;
+const MASCULINES = /thomas|henri|paul|nicolas|claude|daniel|remy|rémy|\bmale\b|homme|fr-fr-x-(frb|frd)/i;
+function voixPlanete(): SpeechSynthesisVoice | undefined {
+  const toutes = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('fr'));
+  const note = (v: SpeechSynthesisVoice) => (FEMININES.test(v.name) || FEMININES.test(v.voiceURI) ? 4 : 0) - (MASCULINES.test(v.name) || MASCULINES.test(v.voiceURI) ? 6 : 0)
+    + (/natural|neural|premium|enhanced|online/i.test(v.name) ? 2 : 0) + (v.lang === 'fr-FR' ? 1 : 0);
+  return toutes.sort((a, b) => note(b) - note(a))[0];
+}
 /** La planète lit sa réponse à voix haute : seulement si on lui a parlé, et si le son du site est activé. */
 function dire(texte: string) {
   try {
     if (!isStudioSoundEnabled() || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     const u = new SpeechSynthesisUtterance(texte.replace(/[«»]/g, ''));
-    u.lang = 'fr-FR'; u.pitch = 1.5; u.rate = 1.03;
-    const voix = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('fr'));
+    // Une petite planète kawaii : voix féminine française, plus aiguë et un peu vive.
+    u.lang = 'fr-FR'; u.pitch = 1.8; u.rate = 1.08;
+    const voix = voixPlanete();
     if (voix) u.voice = voix;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
