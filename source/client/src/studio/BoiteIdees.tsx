@@ -63,6 +63,7 @@ export function useDictee(onSegment: (texte: string) => void) {
   const [erreur, setErreur] = useState<ErreurDictee | null>(null);
   const reco = useRef<Reco | null>(null);
   const voulu = useRef(false);
+  const dernier = useRef('');
   const silence = useRef<number | undefined>(undefined);
   const rappel = useRef(onSegment);
   rappel.current = onSegment;
@@ -84,7 +85,9 @@ export function useDictee(onSegment: (texte: string) => void) {
     if (!Ctor) { setErreur('indisponible'); return; }
     setErreur(null);
     const r = new Ctor();
-    r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    // Sur Android, le mode continu renvoie plusieurs fois la même phrase : on dicte phrase par phrase (relance automatique).
+    const android = /Android/i.test(navigator.userAgent);
+    r.lang = 'fr-FR'; r.continuous = !android; r.interimResults = true; r.maxAlternatives = 1;
     r.onresult = e => {
       let fin = '', prov = '';
       for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -92,7 +95,9 @@ export function useDictee(onSegment: (texte: string) => void) {
         if (res.isFinal) fin += res[0].transcript; else prov += res[0].transcript;
       }
       battement();
-      if (fin) rappel.current(fin);
+      // Garde-fou : une même phrase finale reçue deux fois de suite n'est écrite qu'une fois.
+      const net = fin.trim().toLowerCase();
+      if (net && net !== dernier.current) { dernier.current = net; rappel.current(fin); }
       setProvisoire(prov);
     };
     r.onsoundstart = battement;
