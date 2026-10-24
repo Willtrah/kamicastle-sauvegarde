@@ -245,3 +245,5 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | (dépôt) .github/workflows/publier.yml | Construire sans secret, mettre en ligne depuis une machine neuve | actif |
 | (dépôt) CLAUDE.md, .gitignore | Règle des évolutions de Kami ; caches Python ignorés | à jour |
 | (dépôt) sondes/sonder_api.py, sondes/sonder_pertinence.php | Sondes des sources d'annonces et de la pertinence | outil |
+| client/src/components/FondPrairie.tsx, index.css, App.tsx | Décor « Prairie » en SVG (soir et jour), réglage `theme.fond` | testé |
+| client/src/studio/Chambre.tsx, api.ts, shared/assistant-chambre.ts, chambre/api.php, planete/api.php | « Le décor » dans L'ambiance ; Kami pose ou retire la prairie | testé |

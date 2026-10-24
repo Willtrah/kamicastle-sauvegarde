@@ -39,7 +39,7 @@ export interface MurItem {
 export interface Contenu {
   v: 1; maj: string | null;
   site: { nom: string; accroche: string; bio: string; dispo: string; liens: Liens };
-  theme: { palette: PaletteChoisie; mode: '' | 'dark' | 'light'; nexus: TeinteNexus; perso: PalettePerso | null };
+  theme: { palette: PaletteChoisie; mode: '' | 'dark' | 'light'; nexus: TeinteNexus; perso: PalettePerso | null; fond: 'ciel' | 'prairie' };
   textes: Record<string, string>;
   commissions: { ouvert: boolean; intro: string; tarifs: Tarif[]; conditions: string; places: string };
   mur: MurItem[];
@@ -54,7 +54,7 @@ export const CONTENU_DEFAUT: Contenu = {
     nom: 'Kami', accroche: 'Animatrice 2D cut-out · artiste · cosplayeuse', bio: '', dispo: '',
     liens: { instagram: 'https://www.instagram.com/kamikami_art_cos/', linkedin: '', email: '', reel: '', portfolio: '' },
   },
-  theme: { palette: 'nuit', mode: '', nexus: 'rouge', perso: null },
+  theme: { palette: 'nuit', mode: '', nexus: 'rouge', perso: null, fond: 'ciel' },
   textes: {},
   commissions: { ouvert: false, intro: '', tarifs: [], conditions: '', places: '' },
   mur: [],
@@ -72,6 +72,7 @@ export function normaliserContenu(brut: unknown): Contenu {
   const palette: PaletteChoisie = PALETTES.some(p => p.id === b.theme?.palette) ? (b.theme.palette as PaletteId) : b.theme?.palette === 'perso' && perso ? 'perso' : 'nuit';
   const mode = b.theme?.mode === 'dark' || b.theme?.mode === 'light' ? b.theme.mode : '';
   const nexus: TeinteNexus = estTeinte(b.theme?.nexus) ? b.theme.nexus : 'rouge';
+  const fond = b.theme?.fond === 'prairie' ? 'prairie' as const : 'ciel' as const;
   const textes: Record<string, string> = {};
   if (b.textes && typeof b.textes === 'object' && !Array.isArray(b.textes)) {
     for (const [k, v] of Object.entries(b.textes)) if (typeof v === 'string') textes[k] = v;
@@ -93,7 +94,7 @@ export function normaliserContenu(brut: unknown): Contenu {
         reel: chaine(l.reel), portfolio: chaine(l.portfolio),
       },
     },
-    theme: { palette, mode, nexus, perso },
+    theme: { palette, mode, nexus, perso, fond },
     textes,
     commissions: {
       ouvert: Boolean(c.ouvert), intro: chaine(c.intro), conditions: chaine(c.conditions), places: chaine(c.places),

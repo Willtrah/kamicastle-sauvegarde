@@ -20,6 +20,7 @@ import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSoun
 import { FrostCursorWake } from './components/FrostCursorWake';
 import { FrostDendrites } from './components/FrostDendrites';
 import { NexusCanvas } from './components/NexusCanvas';
+import { FondPrairie } from './components/FondPrairie';
 import { appliquerFusion, appliquerTeinte, ecouterNexus, lireFusion, lireNexus } from './nexus';
 import { appliquerPalettePerso } from './palette';
 import { InterrupteurMode } from './components/Modes';
@@ -157,6 +158,7 @@ export default function App() {
   useEffect(()=>{document.documentElement.dataset.palette=ice?'nuit':nexus?(contenu.theme.nexus==='bleu'?'nuit':'braise'):contenu.theme.palette;},[ice,nexus,contenu.theme.palette,contenu.theme.nexus]);
   useEffect(()=>{appliquerPalettePerso(!ice&&!nexus&&contenu.theme.palette==='perso'?contenu.theme.perso:null,!dark);},[ice,nexus,dark,contenu.theme.palette,contenu.theme.perso]);
   useEffect(()=>{appliquerTeinte(contenu.theme.nexus);},[contenu.theme.nexus]);
+  useEffect(()=>{document.documentElement.dataset.fond=contenu.theme.fond;},[contenu.theme.fond]);
   // Entrée discrète vers la chambre : cinq clics rapides sur le sceau du menu.
   const clicsSceau=useRef({n:0,t:0});
   const sceauKami=(e:React.MouseEvent)=>{const now=Date.now(),c=clicsSceau.current;c.n=now-c.t<1500?c.n+1:1;c.t=now;if(c.n>=5){c.n=0;e.preventDefault();location.hash='chambre';}};
@@ -219,7 +221,7 @@ export default function App() {
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
-    <CosmosCanvas dark={dark} ice={ice}/>
+    {contenu.theme.fond==='prairie'&&!ice&&!nexus?<FondPrairie dark={dark}/>:<CosmosCanvas dark={dark} ice={ice}/>}
     <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
     <FrostDendrites freezing={freezing}/>
     <FrostCursorWake active={ice}/>

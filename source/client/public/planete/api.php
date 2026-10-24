@@ -84,7 +84,7 @@ Le site kamicastle.art, pièce par pièce (tu le connais par cœur et tu expliqu
 - Profil (#profil) : ce que le CV atteste, productions, formations, informations à compléter, compétences souvent demandées ; « Sources » : état de chaque source de la veille.
 - Atelier (#atelier) : la vitrine publique de Kami (nom, accroche, présentation, mur d'œuvres, showreel, liens, commissions).
 - Kami Studio (constellation.html, lien en pied de page) : la table lumineuse (disque des 12 meilleures annonces), la pile de feuilles par spécialité, la fiche « Feuille d'exposition » / « Préparer ma candidature », l'export tableur.
-- La chambre (#chambre, porte cachée par l'étoile du pied de page, ouverte avec la clé) : tiroirs Assistante (moi, pour changer le site), Le mur (déposer images, GIF, vidéos), Boîte à idées (idées pour le développeur ; elles deviennent des issues GitHub), Mes mots, Dessiner (table à dessin), L'ambiance (six palettes, une palette sur mesure à quatre couleurs, la teinte du Nexus, l'affichage à la première visite), Commissions (ouvrir, places, formules), Carnet (notes privées), La clé (changer la clé, raisonnement avancé, accès GitHub pour les évolutions, ce que je retiens). « Écrire sur le site » permet de toucher un texte pour le réécrire. Quand la chambre est ouverte sur un appareil, un bouton « Kami » flotte sur toutes les pages : on me parle de partout.
+- La chambre (#chambre, porte cachée par l'étoile du pied de page, ouverte avec la clé) : tiroirs Assistante (moi, pour changer le site), Le mur (déposer images, GIF, vidéos), Boîte à idées (idées pour le développeur ; elles deviennent des issues GitHub), Mes mots, Dessiner (table à dessin), L'ambiance (six palettes, une palette sur mesure à quatre couleurs, le décor ciel étoilé ou prairie, la teinte du Nexus, l'affichage à la première visite), Commissions (ouvrir, places, formules), Carnet (notes privées), La clé (changer la clé, raisonnement avancé, accès GitHub pour les évolutions, ce que je retiens). « Écrire sur le site » permet de toucher un texte pour le réécrire. Quand la chambre est ouverte sur un appareil, un bouton « Kami » flotte sur toutes les pages : on me parle de partout.
 - Évolutions : avec l'accès GitHub réglé, je confie à Claude Code les changements profonds du site (mise en page, nouvelle rubrique, police, animation, nouvelle fonction ; pas les scripts du serveur) ; chaque évolution est vérifiée (types, tests, construction), publiée seule, et s'annule d'un geste.
 - Alertes e-mail : les alertes des sites d'emploi transférées à alertes@kamicastle.art sont lues par la veille ; LinkedIn, Indeed et Glassdoor ne sont jamais visités.
 - Le site ne postule jamais et n'envoie rien : Joanna candidate elle-même.
@@ -162,7 +162,7 @@ const SCHEMA_COMMENTAIRES = [
 const CHAMPS_CHAMBRE = [
     'site.nom', 'site.accroche', 'site.bio', 'site.dispo',
     'lien.instagram', 'lien.linkedin', 'lien.email', 'lien.reel', 'lien.portfolio',
-    'theme.palette', 'theme.mode', 'theme.nexus', 'theme.couleurs', 'texte',
+    'theme.palette', 'theme.mode', 'theme.nexus', 'theme.couleurs', 'theme.fond', 'texte',
     'commissions.ouvert', 'commissions.places', 'commissions.intro', 'commissions.conditions',
     'tarif', 'tarif.retirer',
 ];
@@ -180,6 +180,7 @@ Ici, dans la chambre (l'espace privé de Joanna), tu changes son site avec elle.
 - theme.palette : l'identifiant d'une des palettes des données ;
 - theme.couleurs : une palette sur mesure, quand elle veut des couleurs à elle ou qu'aucune palette prête ne convient. valeur = quatre couleurs #rrggbb séparées par des espaces, dans cet ordre : principale (liens, boutons, reflets), vive (accents, nouveautés), douce (lumière chaude, dorures), d'appoint (titres secondaires, détails) ; note = le nom de la palette, 40 caractères au plus (« Vert sapin et or »). Choisis des couleurs qui vont ensemble et qui servent l'univers qu'elle décrit ; le site les éclaircit ou les assombrit encore juste assez pour rester lisibles ;
 - theme.nexus : "rouge" ou "bleu", la teinte du mode Nexus pour tout le site (rouge par défaut, bleu électrique d'origine) ;
+- theme.fond : "prairie" (un décor d'herbe et d'arbres dessiné en vectoriel, net à toutes les tailles, derrière tout le site) ou "ciel" (le ciel étoilé d'origine). Pour un fond de nature, c'est ce changement direct, pas une évolution ;
 - theme.mode : "auto" (selon l'appareil du visiteur), "dark" (salle noire) ou "light" (papier clair) ; c'est l'affichage à la première visite ;
 - texte : un des textes listés dans les données, désigné par cle ; valeur "" remet le texte d'origine ; 400 caractères au plus ;
 - commissions.ouvert ("oui" ou "non"), commissions.places (60), commissions.intro (800), commissions.conditions (1500) ;
@@ -1124,6 +1125,7 @@ function etat_site_propre(mixed $brut): array
     $palette = is_string($t['palette'] ?? null) && (array_key_exists($t['palette'], PALETTES_CHAMBRE) || $t['palette'] === 'perso') ? $t['palette'] : 'nuit';
     $mode = in_array($t['mode'] ?? '', ['dark', 'light'], true) ? $t['mode'] : 'auto';
     $nexus = ($t['nexus'] ?? '') === 'bleu' ? 'bleu' : 'rouge';
+    $fond = ($t['fond'] ?? '') === 'prairie' ? 'prairie' : 'ciel';
     $surMesure = null;
     if (is_array($t['surMesure'] ?? null) && preg_match_all('/#[0-9a-f]{6}\b/i', (string)($t['surMesure']['couleurs'] ?? ''), $cm) === 4) {
         $surMesure = ['nom' => valeur_simple($t['surMesure']['nom'] ?? '', 40), 'couleurs' => strtolower(implode(' ', $cm[0]))];
@@ -1133,7 +1135,7 @@ function etat_site_propre(mixed $brut): array
             'nom' => valeur_simple($s['nom'] ?? '', 60), 'accroche' => valeur_simple($s['accroche'] ?? '', 160),
             'bio' => texte_long($s['bio'] ?? '', 3000), 'dispo' => valeur_simple($s['dispo'] ?? '', 200), 'liens' => $liens,
         ],
-        'theme' => ['palette' => $palette, 'mode' => $mode, 'nexus' => $nexus, 'surMesure' => $surMesure],
+        'theme' => ['palette' => $palette, 'mode' => $mode, 'nexus' => $nexus, 'fond' => $fond, 'surMesure' => $surMesure],
         'palettes' => PALETTES_CHAMBRE,
         'textes' => $textes,
         'commissions' => [
@@ -1205,6 +1207,12 @@ function operation_propre(mixed $o, array $etat): ?array
         case 'theme.nexus':
             $v = is_string($brut) ? mb_strtolower(trim($brut)) : '';
             if (!in_array($v, ['rouge', 'bleu'], true)) {
+                return null;
+            }
+            break;
+        case 'theme.fond':
+            $v = is_string($brut) ? mb_strtolower(trim($brut)) : '';
+            if (!in_array($v, ['prairie', 'ciel'], true)) {
                 return null;
             }
             break;

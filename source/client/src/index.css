@@ -3714,3 +3714,19 @@ html[data-nexus="true"][data-fusion-level="transcendance"] .offer-panel {
   25% { filter: brightness(1.15) hue-rotate(45deg) saturate(1.5); }
   75% { filter: brightness(0.9) hue-rotate(-30deg) saturate(0.8); }
 }
+
+/* ── Décor « Prairie » (theme.fond = prairie) ──────────────────────────────── */
+.fond-prairie { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+.fond-prairie .fp-vent { transform-box: fill-box; transform-origin: 50% 100%; animation: fp-vent 7s ease-in-out infinite alternate; }
+.fond-prairie .fp-v1 { animation-duration: 8.5s; animation-delay: -2s; }
+.fond-prairie .fp-v2 { animation-duration: 6s; animation-delay: -4s; }
+@keyframes fp-vent { from { transform: skewX(-2.5deg); } to { transform: skewX(2.5deg); } }
+.fond-prairie .fp-luciole { animation: fp-luciole 4.2s ease-in-out infinite; opacity: 0.15; filter: drop-shadow(0 0 6px #f8e7a0); }
+@keyframes fp-luciole { 50% { opacity: 0.95; } }
+@media (prefers-reduced-motion: reduce) {
+  .fond-prairie .fp-vent, .fond-prairie .fp-luciole { animation: none; }
+  .fond-prairie .fp-luciole { opacity: 0.6; }
+}
+/* Sur la prairie, les panneaux laissent voir le décor (flouté) sans perdre la lisibilité du texte. */
+html[data-fond="prairie"][data-theme="dark"]:not([data-nexus="true"]):not([data-ice="true"]) { --glass: rgba(6, 12, 16, 0.64); --glass-elevated: rgba(8, 14, 20, 0.78); }
+html[data-fond="prairie"][data-theme="light"]:not([data-nexus="true"]):not([data-ice="true"]) { --glass: rgba(255, 255, 255, 0.76); }
