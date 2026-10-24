@@ -238,3 +238,12 @@
 @media (prefers-reduced-motion:reduce) {
   .scene-papier,.atelier-theatre,.ambiance-chevron { animation:none; transition:none; }
 }
+
+/* Les sous-pages gardent leur signature tout en laissant la place à l'outil. */
+.atelier-secondaire .atelier-hero { min-height:170px; padding:28px 36px; }
+.atelier-secondaire .atelier-id h1 { font-size:3.5rem; margin:6px 0 0; }
+.atelier-secondaire .atelier-accroche,.atelier-secondaire .atelier-liens { display:none; }
+@media(max-width:699px) {
+  .atelier-secondaire .atelier-hero { min-height:130px; padding:22px 24px; }
+  .atelier-secondaire .atelier-id h1 { font-size:3.2rem; }
+}

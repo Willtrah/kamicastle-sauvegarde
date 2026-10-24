@@ -133,7 +133,7 @@ export function Atelier({ sous, headingRef }: { sous: string; headingRef: RefObj
   ].filter(Boolean) as { href: string; nom: string; signe: string }[];
   const actif = ONGLETS.some(([id]) => id === sous) ? sous : '';
   return (
-    <div className="atelier">
+    <div className={`atelier${actif ? ' atelier-secondaire' : ''}`}>
       <header className="atelier-hero">
         <img className="atelier-theatre" src="/images/theatre-papier.webp" width="1600" height="900" alt="" aria-hidden="true" decoding="async"/>
         <div className="atelier-id">

@@ -80,7 +80,7 @@ export const TEXTES_SITE: TexteSite[] = [
   { cle: 'hero.titre', nom: 'le grand titre de l’accueil', defaut: 'Opportunités du jour', page: 'accueil', mots: ['grand titre', 'titre accueil', 'titre page accueil', 'titre principal'] },
   { cle: 'hero.kicker', nom: 'la ligne au-dessus du grand titre', defaut: 'Animation 2D · Layout Posing · Vidéo Mapping', page: 'accueil', mots: ['ligne dessus titre', 'ligne dessus grand titre', 'surtitre', 'sur titre'] },
   { cle: 'topbar.titre', nom: 'le titre de la barre du haut', defaut: 'Observatoire Studio', page: 'accueil', mots: ['barre haut', 'titre en haut', 'titre haut', 'bandeau haut', 'titre barre'] },
-  { cle: 'stories.kicker', nom: 'le titre des univers créatifs', defaut: '✦ UNIVERS CRÉATIFS, SPÉCIALITÉS & AFFINITÉS', page: 'accueil', mots: ['titre univers', 'univers creatif'] },
+  { cle: 'stories.kicker', nom: 'le titre des univers créatifs', defaut: 'Les univers créatifs', page: 'accueil', mots: ['titre univers', 'univers creatif'] },
   { cle: 'stories.signature', nom: 'la ligne des productions, sous les univers', defaut: 'Wakfu · Tyler Cross · Bestiale · La Quête d’Ewilan', page: 'accueil', mots: ['ligne production', 'liste production', 'signature univers'] },
   { cle: 'footer.ligne1', nom: 'la première ligne du pied de page', defaut: 'Observatoire Animation 2D, Layout Posing & Vidéo Mapping — Joanna Albert', page: 'accueil', mots: ['pied page', 'premiere ligne pied page', 'bas page', 'footer'] },
   { cle: 'footer.ligne2', nom: 'la deuxième ligne du pied de page', defaut: 'Cadence 24 ips · France & Europe', page: 'accueil', mots: ['deuxieme ligne pied page', 'seconde ligne pied page', 'derniere ligne pied page'] },

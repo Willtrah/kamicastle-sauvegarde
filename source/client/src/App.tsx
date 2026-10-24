@@ -248,7 +248,7 @@ export default function App() {
         <div className="topbar-actions">
           <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio"><SigneStudio type="son"/><span className="sr-only">{soundOn?'Son activé':'Son coupé'}</span></button>
           <a className="chambre-entree" href="#chambre"><SigneStudio type="cle"/> Ma chambre</a>
-          <details className="ambiance-menu"><summary><SigneStudio type="ambiance"/><span>Ambiance</span><span className="ambiance-chevron" aria-hidden="true">⌄</span></summary><div className="ambiance-contenu"><div className="modes-barre" role="group" aria-label="Modes du site">
+          <details className="ambiance-menu" onKeyDown={e=>{if(e.key==='Escape'){e.currentTarget.open=false;e.currentTarget.querySelector('summary')?.focus();}}}><summary><SigneStudio type="ambiance"/><span>Ambiance</span><span className="ambiance-chevron" aria-hidden="true">⌄</span></summary><div className="ambiance-contenu"><div className="modes-barre" role="group" aria-label="Modes du site">
           <span className="modes-etiquette">Modes<small>{[nexus,ice,!dark].filter(Boolean).length===0?'aucun mode actif':[nexus,ice,!dark].filter(Boolean).length===1?'1 mode actif':`${[nexus,ice,!dark].filter(Boolean).length} modes actifs`}</small></span>
           <InterrupteurMode titre="Mode Nexus" detail="Planète & pluie de lumière" variante="nexus" etat={nexus} onChange={()=>basculerNexus()} icone={<NexusIcon/>}/>
           <InterrupteurMode titre="Dimension de Glace" detail="Givre, cristaux & aurores" variante="glace" etat={ice} onChange={basculerGlace} icone={<IceIcon/>}/>
