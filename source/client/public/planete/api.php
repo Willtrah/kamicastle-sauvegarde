@@ -842,7 +842,7 @@ function historique_propre(mixed $brut, array $ids): array
         return [];
     }
     $r = [];
-    foreach (array_slice(array_values($brut), -4) as $h) {
+    foreach (array_slice(array_values($brut), -10) as $h) {
         if (!is_array($h)) {
             continue;
         }
@@ -1263,14 +1263,14 @@ function operation_propre(mixed $o, array $etat): ?array
     return ['champ' => $champ, 'cle' => in_array($champ, ['texte', 'tarif', 'tarif.retirer'], true) ? $cle : '', 'valeur' => $v, 'note' => $note];
 }
 
-/** Les derniers échanges de la chambre (quatre au plus), pour que « et plus court ? » ait un sens. */
+/** Les derniers échanges de la chambre (seize au plus) : Kami se souvient de toute la discussion en cours. */
 function historique_chambre(mixed $brut): array
 {
     $r = [];
-    foreach (array_slice(is_array($brut) ? array_values($brut) : [], -4) as $h) {
-        $q = is_array($h) ? texte($h['demande'] ?? '', 600) : '';
+    foreach (array_slice(is_array($brut) ? array_values($brut) : [], -16) as $h) {
+        $q = is_array($h) ? texte($h['demande'] ?? '', 1500) : '';
         if ($q !== '') {
-            $r[] = ['demande' => $q, 'reponse' => texte($h['reponse'] ?? '', 300), 'changements' => texte($h['changements'] ?? '', 300)];
+            $r[] = ['demande' => $q, 'reponse' => texte($h['reponse'] ?? '', 900), 'changements' => texte($h['changements'] ?? '', 300)];
         }
     }
     return $r;

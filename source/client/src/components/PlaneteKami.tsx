@@ -423,7 +423,7 @@ function echangesDepuis(fil: Bulle[]): Echange[] {
     const q = fil[i - 1];
     if (b.de === 'kami' && q?.de === 'toi') r.push({ question: q.texte, reponse: b.texte, annonces: (b.annonces ?? []).map(a => a.id).slice(0, 8) });
   });
-  return r.slice(-4);
+  return r.slice(-10);
 }
 const heureCourte = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 
@@ -918,7 +918,7 @@ function Planete({ offres, depuisVisite }: Props) {
       api.current?.humeur(humeur);
       playPlaneteBulleSound();
       if (vocal) dire(dite);
-      histoire.current = [...histoire.current, { question: t, reponse: phrase, annonces: annonces.map(a => a.id).slice(0, 8) }].slice(-4);
+      histoire.current = [...histoire.current, { question: t, reponse: phrase, annonces: annonces.map(a => a.id).slice(0, 8) }].slice(-10);
       ajouterBulle({ de: 'kami', texte: phrase, annonces: annonces.slice(0, 12), ...extra });
     };
     const local = () => {

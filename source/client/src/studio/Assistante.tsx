@@ -365,7 +365,7 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
     else humer('contente');
   };
 
-  /** Les quatre derniers échanges, pour que « et plus court ? » ait un sens pour le raisonnement avancé. */
+  /** Les seize derniers échanges : Kami se souvient de toute la discussion en cours (« construis celle que je t’ai dite »). */
   const historique = () => {
     const f = filRef.current;
     const r: Array<{ demande: string; reponse: string; changements: string }> = [];
@@ -375,7 +375,7 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
       const etat = b.etat === 'applique' ? 'appliqué' : b.etat === 'annule' ? 'annulé' : b.etat === 'ecarte' ? 'écarté' : 'proposé';
       r.push({ demande: a.texte, reponse: b.texte, changements: b.ops?.length ? `${resumeOperations(b.ops)} (${etat})` : '' });
     }
-    return r.slice(-4);
+    return r.slice(-16);
   };
 
   const repondreLocal = (c: Comprehension, prefixe = '') => {
