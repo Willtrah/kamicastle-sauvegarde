@@ -18,13 +18,13 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[35mAssistante-BH9h7m4e.css                                      [39m[1m[2m 10.51 kB[22m[1m[22m[2m │ gzip:   2.79 kB[22m
 [2m../dist/[22m[2massets/[22m[35mPlaneteKami-oMS1NOew.css                                     [39m[1m[2m 12.77 kB[22m[1m[22m[2m │ gzip:   3.30 kB[22m
 [2m../dist/[22m[2massets/[22m[35mconstellation-Ne_tZh5p.css                                   [39m[1m[2m 19.54 kB[22m[1m[22m[2m │ gzip:   5.34 kB[22m
-[2m../dist/[22m[2massets/[22m[35mindex-DP2xN8bH.css                                           [39m[1m[2m171.61 kB[22m[1m[22m[2m │ gzip:  36.30 kB[22m
-[2m../dist/[22m[2massets/[22m[36mAssistante-D1KBE9Si.js                                       [39m[1m[2m 19.58 kB[22m[1m[22m[2m │ gzip:   7.13 kB[22m
-[2m../dist/[22m[2massets/[22m[36mTableLumineuse-D4Gg_NZw.js                                   [39m[1m[2m 20.79 kB[22m[1m[22m[2m │ gzip:   7.90 kB[22m
+[2m../dist/[22m[2massets/[22m[35mindex-B1EEuGcH.css                                           [39m[1m[2m171.71 kB[22m[1m[22m[2m │ gzip:  36.33 kB[22m
+[2m../dist/[22m[2massets/[22m[36mAssistante-BWHWpmKB.js                                       [39m[1m[2m 19.64 kB[22m[1m[22m[2m │ gzip:   7.16 kB[22m
+[2m../dist/[22m[2massets/[22m[36mTableLumineuse-DXp7-D2U.js                                   [39m[1m[2m 20.79 kB[22m[1m[22m[2m │ gzip:   7.90 kB[22m
 [2m../dist/[22m[2massets/[22m[36mconstellation-D7lkKZQl.js                                    [39m[1m[2m 21.20 kB[22m[1m[22m[2m │ gzip:   7.20 kB[22m
-[2m../dist/[22m[2massets/[22m[36mplanete-avancee-Dm9FzatJ.js                                  [39m[1m[2m 36.66 kB[22m[1m[22m[2m │ gzip:  13.69 kB[22m
-[2m../dist/[22m[2massets/[22m[36mPlaneteKami-CebItb_H.js                                      [39m[1m[2m 84.47 kB[22m[1m[22m[2m │ gzip:  31.61 kB[22m
-[2m../dist/[22m[2massets/[22m[36mindex-DzCiZVeO.js                                            [39m[1m[2m210.48 kB[22m[1m[22m[2m │ gzip:  68.57 kB[22m
+[2m../dist/[22m[2massets/[22m[36mplanete-avancee-Bh-hjZa6.js                                  [39m[1m[2m 36.66 kB[22m[1m[22m[2m │ gzip:  13.68 kB[22m
+[2m../dist/[22m[2massets/[22m[36mPlaneteKami-VFlhBXit.js                                      [39m[1m[2m 84.47 kB[22m[1m[22m[2m │ gzip:  31.61 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-BiirPcwx.js                                            [39m[1m[2m210.60 kB[22m[1m[22m[2m │ gzip:  68.61 kB[22m
 [2m../dist/[22m[2massets/[22m[36mErrorBoundary-DCPj2Fhw.js                                    [39m[1m[2m401.46 kB[22m[1m[22m[2m │ gzip: 125.43 kB[22m
 [2m../dist/[22m[2massets/[22m[36mIgloo-C6z8HsUE.js                                            [39m[1m[33m516.68 kB[39m[22m[2m │ gzip: 134.59 kB[22m
 [33m
@@ -32,4 +32,4 @@ computing gzip size...
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 4.20s[39m
+[32m✓ built in 6.18s[39m
