@@ -182,3 +182,19 @@ it('pose et annule une palette sur mesure proposée par le raisonnement avancé'
   expect(sansEffet(op!, pose)).toBe(true);
   expect(contexteAssistante(pose, { oeuvres: 0, publiques: 0 }).theme).toMatchObject({ nexus: 'rouge', surMesure: { nom: 'Vert sapin et or' } });
 });
+
+it('pose le décor « prairie » et remet le ciel étoilé, sans toucher à la palette ni à l’affichage', () => {
+  expect(ops('Met un fond pur hd style herbe arbre et tout')).toEqual(['theme.fond=prairie']);
+  expect(ops('mets de l’herbe et des arbres derrière le site')).toEqual(['theme.fond=prairie']);
+  expect(ops('remets le fond ciel étoilé')).toEqual(['theme.fond=ciel']);
+  expect(ops('passe en forêt elfique')).toEqual(['theme.palette=elfique']);
+  expect(ops('mets un fond noir')).toEqual(['theme.mode=dark']);
+  const r = comprendreChambre('Met un fond pur hd style herbe arbre et tout', etat(), 21);
+  const op = r.operations[0]!;
+  expect(estDirect([op])).toBe(true);
+  expect(versPatch([op], etat())).toEqual({ theme: { fond: 'prairie' } });
+  expect(inverse([op], etat())).toEqual({ theme: { fond: 'ciel' } });
+  expect(nettoyerOperations([{ champ: 'theme.fond', valeur: 'Prairie' }, { champ: 'theme.fond', valeur: 'jungle' }], etat())).toEqual([{ champ: 'theme.fond', cle: '', valeur: 'prairie', note: '' }]);
+  const pose = { ...etat(), theme: { ...etat().theme, fond: 'prairie' as const } };
+  expect(sansEffet(op, pose)).toBe(true);
+});

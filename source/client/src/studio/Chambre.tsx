@@ -272,6 +272,16 @@ function TiroirAmbiance() {
           <Champ nom="Son nom"><input value={perso.nom} maxLength={40} onChange={e => patcher({ theme: { perso: { ...perso, nom: e.target.value } } })} /></Champ>
         </fieldset>
       )}
+      <h3 className="tiroir-sous">Le décor</h3>
+      <div className="palettes palettes-nexus" role="radiogroup" aria-label="Décor derrière le site">
+        {([['ciel', 'Ciel étoilé', 'Le décor d’origine', ['#0e152d', '#7c8cff', '#f8f3ff']], ['prairie', 'Prairie', 'Herbe et arbres, en vectoriel net', ['#1f4d2b', '#6fae4a', '#f2c46b']]] as const).map(([id, nom, mot, puces]) => (
+          <button key={id} type="button" role="radio" aria-checked={contenu.theme.fond === id} className={`palette${contenu.theme.fond === id ? ' est-choisie' : ''}`}
+            onClick={() => patcher({ theme: { fond: id } }, true)}>
+            <span className="palette-puces">{puces.map(c => <i key={c} style={{ background: c }} />)}</span>
+            <strong>{nom}</strong><small>{mot}</small>
+          </button>
+        ))}
+      </div>
       <h3 className="tiroir-sous">Le Nexus</h3>
       <div className="palettes palettes-nexus" role="radiogroup" aria-label="Teinte du Nexus">
         {TEINTES_NEXUS.map(t => (

@@ -227,7 +227,7 @@ function contenu_defaut(): array
                 'linkedin' => '', 'email' => '', 'reel' => '', 'portfolio' => '',
             ],
         ],
-        'theme' => ['palette' => 'nuit', 'mode' => '', 'nexus' => 'rouge', 'perso' => null],
+        'theme' => ['palette' => 'nuit', 'mode' => '', 'nexus' => 'rouge', 'perso' => null, 'fond' => 'ciel'],
         'textes' => [],
         'commissions' => ['ouvert' => false, 'intro' => '', 'tarifs' => [], 'conditions' => '', 'places' => ''],
         'mur' => [],
@@ -315,6 +315,9 @@ function appliquer_site(array $c, array $p): array
         }
         if (isset($p['theme']['nexus']) && in_array($p['theme']['nexus'], ['rouge', 'bleu'], true)) {
             $c['theme']['nexus'] = $p['theme']['nexus'];
+        }
+        if (isset($p['theme']['fond']) && in_array($p['theme']['fond'], ['ciel', 'prairie'], true)) {
+            $c['theme']['fond'] = $p['theme']['fond'];
         }
     }
     if (isset($p['textes']) && is_array($p['textes'])) {
