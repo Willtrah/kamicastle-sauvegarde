@@ -12,6 +12,7 @@
  */
 
 import { CLES_PERSO, paletteDepuisTexte, paletteEnTexte, type PalettePerso } from './palette-perso';
+import { DECORS, estDecor, nomDecor } from './decors';
 
 // ─── Ce que l'assistante sait changer ────────────────────────────────────────
 
@@ -43,9 +44,9 @@ export interface EtatSite {
 }
 export type TeinteNexus = 'rouge' | 'bleu';
 /** Le décor derrière tout le site : le ciel étoilé d'origine, ou une prairie (herbe, arbres) dessinée en vectoriel. */
-export type FondSite = 'ciel' | 'prairie';
-export const NOMS_FOND: Record<FondSite, string> = { ciel: 'Ciel étoilé (d’origine)', prairie: 'Prairie (herbe et arbres)' };
-const fondDe = (etat: EtatSite): FondSite => (etat.theme.fond === 'prairie' ? 'prairie' : 'ciel');
+/** L'identifiant d'un décor de shared/decors.ts (« ciel » d'origine, « prairie »… et ceux qu'on ajoutera). */
+export type FondSite = string;
+const fondDe = (etat: EtatSite): FondSite => (estDecor(etat.theme.fond) ? etat.theme.fond : 'ciel');
 export const NOMS_NEXUS: Record<TeinteNexus, string> = { rouge: 'Nexus rouge', bleu: 'Nexus bleu (d’origine)' };
 const teinteDe = (etat: EtatSite): TeinteNexus => (etat.theme.nexus === 'bleu' ? 'bleu' : 'rouge');
 
@@ -444,13 +445,20 @@ export function comprendreChambre(message: string, etat: EtatSite, heure = new D
     }
   }
 
-  // 4 bis. Le décor derrière le site : « mets un fond herbe et arbres », « remets le ciel étoilé ».
+  // 4 bis. Le décor derrière le site. Un décor déjà prêt, nommé (« remets le ciel étoilé », « décor prairie ») : posé
+  //    tout de suite. Une description (« un fond HD avec de l'herbe et des arbres ») : un décor sur mesure, que le
+  //    raisonnement avancé fait fabriquer par Claude Code (évolution), au niveau du reste du site.
   const parleFond = /\b(fond\w*|decor\w*|arriere ?plan|paysage|scene)\b/.test(nr) && !/\bfond (sombre|noir|clair|blanc)\b/.test(nr);
-  const nature = /\b(prairie\w*|herbe\w*|arbres?|gazon|pelouse|verdure|campagne|nature|champetre|bucolique|foret\w*|bois|feuillage\w*|jardin\w*)\b/.test(nr);
-  const fondVeut: FondSite | null = parleFond && nature ? 'prairie'
-    : /\b(prairie|herbe\w*|arbres?|gazon|pelouse|verdure)\b/.test(nr) && /\b(mets?|mettre|fais|faire|veux|voudrais|ajoute\w*|dessine\w*)\b/.test(nr) ? 'prairie'
-      : parleFond && /\b(ciel|etoile\w*|cosmos|espace|nuit|origine|comme avant|par defaut|initial\w*)\b/.test(nr) ? 'ciel' : null;
+  const nomme = DECORS.find(d => d.id !== 'ciel' && new RegExp(`\\b${d.id}\\b`).test(nr));
+  const fondVeut: FondSite | null = parleFond && /\b(ciel|etoile\w*|cosmos|origine|comme avant|par defaut|initial\w*)\b/.test(nr) ? 'ciel'
+    : parleFond && nomme && !/\b(hd|photo\w*|realiste|sur mesure|nouveau|nouvelle|cree\w*|creer|invente\w*)\b/.test(nr) ? nomme.id : null;
   if (fondVeut) ajouter({ champ: 'theme.fond', cle: '', valeur: fondVeut });
+  else if (parleFond && !ops.length && !cible && !/\b(mode|sombre|clair)\b/.test(nr)) {
+    return {
+      ...vide, genre: 'composer', confiance: 'basse', tiroir: 'ambiance',
+      texte: `Un décor sur mesure se fabrique : avec le raisonnement avancé, je le fais dessiner par Claude Code, au même niveau que le reste du site. Décors déjà prêts : ${DECORS.map(d => d.nom).join(', ')} (tiroir L’ambiance).`,
+    };
+  }
 
   // 5. Mode d'affichage.
   const mode = /\b(mode (sombre|noir|nuit|dark|obscur)|salle noire|dark mode|theme (sombre|noir)|fond (sombre|noir))\b/.test(nr) ? 'dark'
@@ -546,7 +554,7 @@ export function comprendreChambre(message: string, etat: EtatSite, heure = new D
   if (/\b(que|quoi|qu est ce que) (tu )?(peux|sais|sait|peut)( tu)?( faire| changer| modifier)?\b|\btu (sais|peux) faire quoi\b|\baide\b|\bhelp\b|\bcomment (ca|tu) marche\b|\bcomment ca fonctionne\b/.test(nc)) {
     return {
       ...vide, genre: 'aide',
-      texte: 'Je change ta palette (ou je t’en compose une sur mesure), la teinte du Nexus, le décor (ciel étoilé ou prairie), l’affichage, ton nom, ton accroche, ta présentation, ta disponibilité, tes liens, les textes du site, tes commissions et tes formules. Tu vois chaque changement avant qu’il soit posé, et tu peux l’annuler.',
+      texte: 'Je change ta palette (ou je t’en compose une sur mesure), la teinte du Nexus, le décor, l’affichage, ton nom, ton accroche, ta présentation, ta disponibilité, tes liens, les textes du site, tes commissions et tes formules. Tu vois chaque changement avant qu’il soit posé, et tu peux l’annuler.',
       choix: suggestions(etat),
     };
   }
@@ -606,7 +614,7 @@ export function sansEffet(op: Operation, etat: EtatSite): boolean {
 function dejaFait(op: Operation, etat: EtatSite): string {
   if (op.champ === 'theme.palette') return `Tu es déjà en palette ${nomPalette(op.valeur, etat)}.`;
   if (op.champ === 'theme.nexus') return `Le Nexus est déjà ${op.valeur}.`;
-  if (op.champ === 'theme.fond') return `Le décor est déjà : ${NOMS_FOND[op.valeur === 'prairie' ? 'prairie' : 'ciel'].toLowerCase()}.`;
+  if (op.champ === 'theme.fond') return `Le décor est déjà : ${nomDecor(op.valeur)}.`;
   if (op.champ === 'theme.couleurs') return 'Ta palette sur mesure a déjà ces couleurs.';
   if (op.champ === 'theme.mode') return `C’est déjà le réglage : ${NOMS_MODES[etat.theme.mode].toLowerCase()}.`;
   if (op.champ === 'commissions.ouvert') return `Tes commissions sont déjà ${etat.commissions.ouvert ? 'ouvertes' : 'fermées'}.`;
@@ -633,7 +641,7 @@ export function nomOperation(op: Operation): string {
 export function confirmation(op: Operation): string {
   if (op.champ === 'theme.palette') return `Palette ${nomPalette(op.valeur)} posée : tout le site a changé de lumière.`;
   if (op.champ === 'theme.nexus') return `Nexus ${op.valeur} : allume le mode Nexus pour le voir, tout le site prend sa teinte.`;
-  if (op.champ === 'theme.fond') return op.valeur === 'prairie' ? 'Prairie posée : herbe et arbres derrière tout le site, nets à toutes les tailles d’écran.' : 'Ciel étoilé remis derrière tout le site.';
+  if (op.champ === 'theme.fond') return op.valeur === 'ciel' ? 'Ciel étoilé remis derrière tout le site.' : `Décor « ${nomDecor(op.valeur)} » posé derrière tout le site.`;
   if (op.champ === 'theme.couleurs') return `Palette « ${op.note || 'Sur mesure'} » posée : tout le site a pris tes couleurs, ajustées pour rester lisibles.`;
   if (op.champ === 'theme.mode') return `À la première visite, ton site s’ouvrira ${op.valeur === 'dark' ? 'en salle noire' : op.valeur === 'light' ? 'sur papier clair' : 'selon l’appareil du visiteur'}.`;
   if (op.champ === 'commissions.ouvert') return op.valeur === 'oui' ? 'Commissions ouvertes : le voyant s’allume sur ton atelier.' : 'Commissions fermées : le voyant s’éteint sur ton atelier.';
@@ -649,7 +657,7 @@ export function decrire(op: Operation, etat: EtatSite): Description {
   switch (op.champ) {
     case 'theme.palette': return d(nomPalette(etat.theme.palette, etat), nomPalette(op.valeur, etat));
     case 'theme.nexus': return d(NOMS_NEXUS[teinteDe(etat)], NOMS_NEXUS[op.valeur === 'bleu' ? 'bleu' : 'rouge']);
-    case 'theme.fond': return d(NOMS_FOND[fondDe(etat)], NOMS_FOND[op.valeur === 'prairie' ? 'prairie' : 'ciel']);
+    case 'theme.fond': return d(nomDecor(fondDe(etat)), nomDecor(op.valeur));
     case 'theme.couleurs': return d(nomPalette(etat.theme.palette, etat), `Sur mesure « ${op.note || 'Sur mesure'} »`);
     case 'theme.mode': return d(NOMS_MODES[etat.theme.mode], NOMS_MODES[(op.valeur === 'dark' || op.valeur === 'light' ? op.valeur : '')]);
     case 'commissions.ouvert': return d(etat.commissions.ouvert ? 'Ouvertes' : 'Fermées', op.valeur === 'oui' ? 'Ouvertes' : 'Fermées');
@@ -682,7 +690,7 @@ export function versPatch(ops: readonly Operation[], etat: EtatSite, id: () => s
     else if (c === 'theme.palette') (p.theme ??= {}).palette = op.valeur;
     else if (c === 'theme.mode') (p.theme ??= {}).mode = op.valeur === 'dark' || op.valeur === 'light' ? op.valeur : '';
     else if (c === 'theme.nexus') (p.theme ??= {}).nexus = op.valeur === 'bleu' ? 'bleu' : 'rouge';
-    else if (c === 'theme.fond') (p.theme ??= {}).fond = op.valeur === 'prairie' ? 'prairie' : 'ciel';
+    else if (c === 'theme.fond') (p.theme ??= {}).fond = estDecor(op.valeur) ? op.valeur : 'ciel';
     else if (c === 'theme.couleurs') {
       const perso = paletteDepuisTexte(op.valeur, op.note);
       if (perso) Object.assign((p.theme ??= {}), { perso, palette: 'perso' });
@@ -734,7 +742,7 @@ export function pageDuChangement(ops: readonly Operation[]): '#atelier' | '#toda
 
 /** Résumé d'une ligne pour le fil de la conversation (« palette Sakura, ta phrase d’accroche »). */
 export function resumeOperations(ops: readonly Operation[]): string {
-  return ops.map(o => (o.champ === 'theme.palette' ? `palette ${nomPalette(o.valeur)}` : o.champ === 'theme.nexus' ? `Nexus ${o.valeur}` : o.champ === 'theme.fond' ? `décor ${o.valeur === 'prairie' ? 'prairie' : 'ciel étoilé'}` : o.champ === 'theme.couleurs' ? `palette « ${o.note || 'Sur mesure'} »`
+  return ops.map(o => (o.champ === 'theme.palette' ? `palette ${nomPalette(o.valeur)}` : o.champ === 'theme.nexus' ? `Nexus ${o.valeur}` : o.champ === 'theme.fond' ? `décor ${nomDecor(o.valeur)}` : o.champ === 'theme.couleurs' ? `palette « ${o.note || 'Sur mesure'} »`
     : o.champ === 'commissions.ouvert' ? (o.valeur === 'oui' ? 'commissions ouvertes' : 'commissions fermées') : nomOperation(o))).join(', ');
 }
 
@@ -756,7 +764,7 @@ export function nettoyerOperations(brut: unknown, etat: EtatSite): Operation[] {
     let note = champ === 'tarif' ? net(chaine(o.note)).slice(0, 160) : '';
     if (champ === 'theme.palette') { if (!PALETTES_ASSISTANTE.some(p => p.id === valeur)) continue; }
     else if (champ === 'theme.nexus') { valeur = valeur.trim().toLowerCase(); if (valeur !== 'rouge' && valeur !== 'bleu') continue; }
-    else if (champ === 'theme.fond') { valeur = valeur.trim().toLowerCase(); if (valeur !== 'prairie' && valeur !== 'ciel') continue; }
+    else if (champ === 'theme.fond') { valeur = valeur.trim().toLowerCase(); if (!estDecor(valeur)) continue; }
     else if (champ === 'theme.couleurs') {
       const perso = paletteDepuisTexte(valeur, net(chaine(o.note)));
       if (!perso) continue;
@@ -789,6 +797,7 @@ export function contexteAssistante(etat: EtatSite, mur: { oeuvres: number; publi
     site: { nom: etat.site.nom, accroche: etat.site.accroche, bio: etat.site.bio, dispo: etat.site.dispo, liens: { ...etat.site.liens } },
     theme: {
       palette: etat.theme.palette, mode: etat.theme.mode || 'auto', nexus: teinteDe(etat), fond: fondDe(etat),
+      decors: DECORS.map(d => ({ id: d.id, nom: d.nom, mot: d.mot })),
       ...(etat.theme.perso ? { surMesure: { nom: etat.theme.perso.nom, couleurs: CLES_PERSO.map(k => etat.theme.perso![k]).join(' ') } } : {}),
     },
     textes: TEXTES_SITE.map(t => ({ cle: t.cle, ou: t.nom, origine: t.defaut, actuel: etat.textes[t.cle] ?? '' })),

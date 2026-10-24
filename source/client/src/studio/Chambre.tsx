@@ -3,6 +3,7 @@ import { CATEGORIES, PALETTES, apercuVideo, nomCategorie, preparerImage, urlMedi
 import { useStudio } from './Studio';
 import { CLES_PERSO, ROLES_PERSO, type PalettePerso } from '../../../shared/palette-perso';
 import { TEINTES_NEXUS } from '../nexus';
+import { DECORS } from '../../../shared/decors';
 import { FeuxDeFee, Sceau } from './Decors';
 import { TiroirIdees } from './BoiteIdees';
 import { MemoireKami, ReglageGithub } from './Pouvoirs';
@@ -274,7 +275,7 @@ function TiroirAmbiance() {
       )}
       <h3 className="tiroir-sous">Le décor</h3>
       <div className="palettes palettes-nexus" role="radiogroup" aria-label="Décor derrière le site">
-        {([['ciel', 'Ciel étoilé', 'Le décor d’origine', ['#0e152d', '#7c8cff', '#f8f3ff']], ['prairie', 'Prairie', 'Herbe et arbres, en vectoriel net', ['#1f4d2b', '#6fae4a', '#f2c46b']]] as const).map(([id, nom, mot, puces]) => (
+        {DECORS.map(({ id, nom, mot, puces }) => (
           <button key={id} type="button" role="radio" aria-checked={contenu.theme.fond === id} className={`palette${contenu.theme.fond === id ? ' est-choisie' : ''}`}
             onClick={() => patcher({ theme: { fond: id } }, true)}>
             <span className="palette-puces">{puces.map(c => <i key={c} style={{ background: c }} />)}</span>

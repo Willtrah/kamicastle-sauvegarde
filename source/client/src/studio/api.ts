@@ -3,6 +3,7 @@
  * Tout est gardé sur le serveur (chambre/api.php), à côté du site, et jamais écrasé
  * par une mise en ligne. Ce fichier ne contient que les types et les appels réseau.
  */
+import { estDecor } from '../../../shared/decors';
 import { palettePropre, type PalettePerso } from '../../../shared/palette-perso';
 import { estTeinte, type TeinteNexus } from '../nexus';
 
@@ -39,7 +40,7 @@ export interface MurItem {
 export interface Contenu {
   v: 1; maj: string | null;
   site: { nom: string; accroche: string; bio: string; dispo: string; liens: Liens };
-  theme: { palette: PaletteChoisie; mode: '' | 'dark' | 'light'; nexus: TeinteNexus; perso: PalettePerso | null; fond: 'ciel' | 'prairie' };
+  theme: { palette: PaletteChoisie; mode: '' | 'dark' | 'light'; nexus: TeinteNexus; perso: PalettePerso | null; fond: string };
   textes: Record<string, string>;
   commissions: { ouvert: boolean; intro: string; tarifs: Tarif[]; conditions: string; places: string };
   mur: MurItem[];
@@ -72,7 +73,7 @@ export function normaliserContenu(brut: unknown): Contenu {
   const palette: PaletteChoisie = PALETTES.some(p => p.id === b.theme?.palette) ? (b.theme.palette as PaletteId) : b.theme?.palette === 'perso' && perso ? 'perso' : 'nuit';
   const mode = b.theme?.mode === 'dark' || b.theme?.mode === 'light' ? b.theme.mode : '';
   const nexus: TeinteNexus = estTeinte(b.theme?.nexus) ? b.theme.nexus : 'rouge';
-  const fond = b.theme?.fond === 'prairie' ? 'prairie' as const : 'ciel' as const;
+  const fond = estDecor(b.theme?.fond) ? b.theme.fond : 'ciel';
   const textes: Record<string, string> = {};
   if (b.textes && typeof b.textes === 'object' && !Array.isArray(b.textes)) {
     for (const [k, v] of Object.entries(b.textes)) if (typeof v === 'string') textes[k] = v;
