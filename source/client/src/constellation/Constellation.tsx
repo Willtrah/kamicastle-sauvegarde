@@ -15,7 +15,7 @@ import {
   LIBELLE_CONTRAT, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_TELETRAVAIL, SPECIALITES,
   type OffreAnalysee, type Specialite, type Statut,
 } from '../../../shared/types';
-import { casseTitre } from '../../../shared/texte-fr';
+import { casseTitre, typo } from '../../../shared/texte-fr';
 import { SEUIL, chargerFluxOffres } from './donnees';
 import { avecStatut, ecrireEtat, etatVide, lireEtat, type EtatLocal } from '../state';
 import { playFreezeShockwaveSound, playNexusActivationSound } from '../utils/sound';
@@ -251,14 +251,16 @@ function Fiche({ offre: o, onglet, setOnglet, statut, onStatut, onFermer, copier
           </section>
         ) : (
           <section className="preparer" aria-label="Préparer ma candidature">
-            <p className="preparer-intro">Kami n’envoie rien : tu postules toi-même, depuis ta messagerie ou le formulaire du studio.</p>
+            <p className="preparer-intro">{typo('Kami n’envoie rien : tu postules toi-même, depuis ta messagerie ou le formulaire du studio.')}</p>
             <ol className="liste-preparer">
-              <li>Relire l’annonce d’origine{o.origine !== 'exemple' ? <> : <a href={o.urlOrigine} target="_blank" rel="noopener noreferrer">ouvrir l’annonce<span className="sr-only"> (nouvel onglet)</span></a></> : null}.</li>
-              {a.pointsForts.length ? <li>Mettre en avant ce que le CV atteste : {a.pointsForts.slice(0, 4).join(', ')}.</li> : null}
+              <li>Relire l’annonce d’origine{o.origine !== 'exemple' ? <>{'\u202f: '}<a href={o.urlOrigine} target="_blank" rel="noopener noreferrer">ouvrir l’annonce<span className="sr-only"> (nouvel onglet)</span></a></> : null}.</li>
+              {a.pointsForts.length ? <li>{typo(`Mettre en avant ce que le CV atteste : ${a.pointsForts.slice(0, 4).join(', ')}.`)}</li> : null}
               {a.manques.slice(0, 3).map((m, k) => (
-                <li key={k}>L’annonce demande « {m.terme} », absent du CV : n’en parle que si tu le pratiques vraiment.</li>
+                <li key={k}>{typo(m.categorie === 'competence' || m.categorie === 'logiciel'
+                  ? `L’annonce demande « ${m.terme} », absent du CV : n’en parle que si tu le pratiques vraiment.`
+                  : `À vérifier : ${m.message}`)}</li>
               ))}
-              {specialite ? <li>Bande démo : commencer par tes plans de {specialite}.</li> : null}
+              {specialite ? <li>{typo(`Bande démo : commencer par tes plans de ${specialite}.`)}</li> : null}
             </ol>
             <h3>Coordonnées publiées dans l’annonce</h3>
             {o.contacts.length ? (

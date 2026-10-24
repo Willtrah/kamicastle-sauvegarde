@@ -160,7 +160,7 @@ html[data-theme="light"] .holo-planete, html[data-theme="light"] .planete-legend
 .holo-lecture span { font-size: 0.76rem; color: #bdeffd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .holo-lecture b { font: 700 0.8rem 'Space Grotesk', sans-serif; color: #7ff7ea; }
 .holo-console-titre { margin: 2px 0 0; font: 700 0.74rem 'Space Grotesk', sans-serif; color: #9de9f7; }
-.holo-destinations { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.holo-destinations { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
 .holo-destinations a, .holo-destinations button {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 44px; padding: 6px 10px; border-radius: 10px;
   font: 700 0.74rem/1.2 'Space Grotesk', sans-serif; text-align: left; text-decoration: none; color: #e4fbff; cursor: pointer;
