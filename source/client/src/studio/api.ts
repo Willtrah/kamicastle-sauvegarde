@@ -3,6 +3,8 @@
  * Tout est gardé sur le serveur (chambre/api.php), à côté du site, et jamais écrasé
  * par une mise en ligne. Ce fichier ne contient que les types et les appels réseau.
  */
+import { palettePropre, type PalettePerso } from '../../../shared/palette-perso';
+import { estTeinte, type TeinteNexus } from '../nexus';
 
 export const PALETTES = [
   { id: 'nuit', nom: 'Nuit étoilée', mot: 'Le ciel d’origine', puces: ['#38bdf8', '#ff4d8d', '#f2d59b'] },
@@ -13,6 +15,8 @@ export const PALETTES = [
   { id: 'argent', nom: 'Lune d’argent', mot: 'Sobre & lunaire', puces: ['#b6c4e0', '#e2e8f0', '#f1f5f9'] },
 ] as const;
 export type PaletteId = (typeof PALETTES)[number]['id'];
+/** Une des six lumières, ou « perso » : la palette sur mesure (theme.perso). */
+export type PaletteChoisie = PaletteId | 'perso';
 
 export const CATEGORIES = [
   { id: 'dessin', nom: 'Dessins', signe: '✎' },
@@ -35,7 +39,7 @@ export interface MurItem {
 export interface Contenu {
   v: 1; maj: string | null;
   site: { nom: string; accroche: string; bio: string; dispo: string; liens: Liens };
-  theme: { palette: PaletteId; mode: '' | 'dark' | 'light' };
+  theme: { palette: PaletteChoisie; mode: '' | 'dark' | 'light'; nexus: TeinteNexus; perso: PalettePerso | null };
   textes: Record<string, string>;
   commissions: { ouvert: boolean; intro: string; tarifs: Tarif[]; conditions: string; places: string };
   mur: MurItem[];
@@ -50,7 +54,7 @@ export const CONTENU_DEFAUT: Contenu = {
     nom: 'Kami', accroche: 'Animatrice 2D cut-out · artiste · cosplayeuse', bio: '', dispo: '',
     liens: { instagram: 'https://www.instagram.com/kamikami_art_cos/', linkedin: '', email: '', reel: '', portfolio: '' },
   },
-  theme: { palette: 'nuit', mode: '' },
+  theme: { palette: 'nuit', mode: '', nexus: 'rouge', perso: null },
   textes: {},
   commissions: { ouvert: false, intro: '', tarifs: [], conditions: '', places: '' },
   mur: [],
@@ -64,8 +68,10 @@ export function normaliserContenu(brut: unknown): Contenu {
   const s = (b.site && typeof b.site === 'object' ? b.site : {}) as Record<string, any>;
   const l = (s.liens && typeof s.liens === 'object' ? s.liens : {}) as Record<string, any>;
   const d = CONTENU_DEFAUT;
-  const palette = PALETTES.some(p => p.id === b.theme?.palette) ? (b.theme.palette as PaletteId) : 'nuit';
+  const perso = palettePropre(b.theme?.perso);
+  const palette: PaletteChoisie = PALETTES.some(p => p.id === b.theme?.palette) ? (b.theme.palette as PaletteId) : b.theme?.palette === 'perso' && perso ? 'perso' : 'nuit';
   const mode = b.theme?.mode === 'dark' || b.theme?.mode === 'light' ? b.theme.mode : '';
+  const nexus: TeinteNexus = estTeinte(b.theme?.nexus) ? b.theme.nexus : 'rouge';
   const textes: Record<string, string> = {};
   if (b.textes && typeof b.textes === 'object' && !Array.isArray(b.textes)) {
     for (const [k, v] of Object.entries(b.textes)) if (typeof v === 'string') textes[k] = v;
@@ -87,7 +93,7 @@ export function normaliserContenu(brut: unknown): Contenu {
         reel: chaine(l.reel), portfolio: chaine(l.portfolio),
       },
     },
-    theme: { palette, mode },
+    theme: { palette, mode, nexus, perso },
     textes,
     commissions: {
       ouvert: Boolean(c.ouvert), intro: chaine(c.intro), conditions: chaine(c.conditions), places: chaine(c.places),
@@ -166,14 +172,49 @@ export async function reglagesPlanete(cle: string, corps?: { cle_api?: string; r
 
 // ─── Assistante de la chambre : raisonnement avancé (même clé Anthropic, côté serveur) ──
 export interface ReponseAssistante {
-  sujet: 'modification' | 'question' | 'idee' | 'tiroir' | 'autre';
+  sujet: 'modification' | 'evolution' | 'question' | 'idee' | 'tiroir' | 'autre';
   reponse: string;
   tiroir: string;
   idee: string;
+  /** Pour une évolution du code : la consigne complète pour Claude Code (Joanna la lance elle-même). */
+  evolution?: string;
+  /** Ce que Kami vient de retenir (vide sinon), et si elle vient d'oublier un souvenir. */
+  retenu?: string;
+  oublie?: boolean;
   /** Vérifiées par le serveur, puis de nouveau par nettoyerOperations() avant d'être montrées. */
   operations: unknown[];
   modele?: string;
 }
+
+/** Un appel à planete/api.php avec la clé de la chambre. */
+async function appelerPlanete<T extends object>(action: string, cle: string, corps: unknown = {}, signal?: AbortSignal): Promise<Succes<T> | Echec> {
+  const entetes: Record<string, string> = { 'Content-Type': 'application/json', 'X-Kami-Cle': normaliserCle(cle) };
+  if (import.meta.env.DEV) entetes['X-Kami-Bac'] = 'test';
+  try {
+    const r = await fetch(new URL(`planete/api.php?a=${action}`, document.baseURI).toString(), { method: 'POST', headers: entetes, body: JSON.stringify(corps), cache: 'no-store', ...(signal ? { signal } : {}) });
+    const texte = await r.text();
+    try { return JSON.parse(texte); } catch { return { ok: false, err: 'indisponible' }; }
+  } catch { return { ok: false, err: signal?.aborted ? 'delai' : 'reseau' }; }
+}
+
+// ─── La mémoire de Kami (privée, sur le serveur) ─────────────────────────────
+export interface Souvenir { id: string; texte: string; date: string }
+export const lireMemoire = (cle: string) => appelerPlanete<{ notes: Souvenir[] }>('memoire', cle);
+export const oublierSouvenir = (cle: string, quoi: { id: string } | { tout: true }) => appelerPlanete<{ notes: Souvenir[] }>('oublier', cle, quoi);
+
+// ─── Les évolutions du code (Claude Code sur GitHub) ─────────────────────────
+export interface EtatGithub { actif: boolean; fin: string; verifie: boolean | null; message: string; maj: string; depot: string }
+export type EtatEvolution = 'envoyee' | 'en_cours' | 'publiee' | 'echec' | 'sans_changement' | 'refusee' | 'annulation' | 'annulee' | 'perdue';
+export interface Evolution {
+  ref: string; titre: string; demande: string; etat: EtatEvolution; date: string; maj: string;
+  resume: string; fichiers: string[]; commit: string; cout: number | null; lien: string; erreur: string;
+}
+export const EVOLUTION_FINIE: readonly EtatEvolution[] = ['publiee', 'echec', 'sans_changement', 'refusee', 'annulee', 'perdue'];
+export const lireGithub = (cle: string) => appelerPlanete<{ github: EtatGithub }>('github', cle);
+export const reglerGithub = (cle: string, corps: { jeton: string } | { retirer: true }) => appelerPlanete<{ github: EtatGithub }>('github_regler', cle, corps);
+export const listerEvolutions = (cle: string) => appelerPlanete<{ github: EtatGithub; evolutions: Evolution[] }>('evolutions', cle);
+export const lancerEvolution = (cle: string, demande: string, titre: string) => appelerPlanete<{ evolution: Evolution }>('evoluer', cle, { demande, titre });
+export const annulerEvolution = (cle: string, ref: string) => appelerPlanete<{ evolution: Evolution }>('annuler_evolution', cle, { ref });
 /** Une demande de Joanna sur son site : le serveur répond avec des changements proposés (rien n'est écrit). */
 export async function demanderAssistante(cle: string, corps: unknown, signal?: AbortSignal): Promise<Succes<ReponseAssistante> | Echec> {
   const entetes: Record<string, string> = { 'Content-Type': 'application/json', 'X-Kami-Cle': normaliserCle(cle) };

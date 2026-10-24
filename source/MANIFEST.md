@@ -223,3 +223,25 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | (dépôt) CLAUDE.md, .github/workflows/claude.yml, idees-kami.yml, verifier-pr.yml, .github/scripts/idees_vers_issues.py | Claude Code sur GitHub (« @claude »), idées de la chambre en issues, vérification des pull requests | à activer |
 | (dépôt) cpanel/commande.sh | Plus de lignes de masque recopiées dans la sortie du dépôt | actif |
 | docs/JOURNAL.md | Entrée du 24 octobre (nuit, suite) | à jour |
+
+## Claude (claude.ai) — 24 octobre 2026 (journée)
+| Fichier | Intervention | État |
+|---|---|---|
+| client/public/planete/api.php | Opus 5.5 (îles sur Haiku 5.5), 60 questions par jour, espace de travail Anthropic, guide du site, recherche web, heure de Paris ; Kami : personnage unique, mémoire, jeton GitHub, évolutions (déclencher, suivre, annuler) ; souvenirs de la planète seulement sur demande | testé en local |
+| client/public/chambre/api.php | Palette sur mesure (`palette_perso`) et teinte du Nexus dans le contenu du site | testé en local |
+| shared/palette-perso.ts, palette-perso.test.ts | Palette sur mesure : couleurs valides, contraste garanti, variables CSS ; 3 tests | testé |
+| shared/assistant-chambre.ts, assistant-chambre.test.ts | Opérations « teinte du Nexus » et « palette sur mesure » ; 2 tests | testé |
+| client/src/nexus.ts, palette.ts | Teinte du Nexus (rouge par défaut, bleu d'origine) et encres des canvas ; palette sur mesure appliquée à la page | testé |
+| client/src/index.css, finition.css, components/modes.css, components/planete.css | Jetons `--nx-*` et `--holo-*` (rouge ou bleu), Glace inchangée | testé |
+| client/src/components/NexusCanvas.tsx, Hologramme999.tsx | Couleurs du fond et de l'hologramme tirées de la teinte du Nexus | testé |
+| client/src/components/PlaneteKami.tsx, planete-avancee.ts | Voix plus vive ; la planète confie les demandes sur le site à Kami (« Le faire avec Kami ») | testé |
+| client/src/studio/Pouvoirs.tsx | Évolutions (proposition, suivi, annulation), réglage du jeton GitHub, mémoire de Kami | testé |
+| client/src/studio/Chambre.tsx, Assistante.tsx, Studio.tsx, api.ts, studio.css, assistante.css | Bouton et panneau « Kami » sur toutes les pages, tiroir « Kami », éditeur de palette, teintes du Nexus, bandeau qui tient sur téléphone | testé |
+| client/src/App.tsx, constellation/Constellation.tsx | Teinte du Nexus et palette sur mesure appliquées partout | testé |
+| client/public/veille/veille.php, motifs.json | v1.4 : ArtStation, EURES, Himalayas, Jobicy, Remote OK, nouveaux studios, « horsmetier » ; logiciels 3D tolérés sous un intitulé 2D ou motion design ; lieux « XX - Ville, Pays » | testé |
+| docs/SOURCES.md | Sources de la veille du serveur | à jour |
+| docs/JOURNAL.md | Entrée du 24 octobre (journée) | à jour |
+| (dépôt) .github/workflows/kami-evolution.yml, .github/scripts/kami_evolution.py, .github/kami/consignes-evolution.md | Évolutions du code par Claude Code en deux machines (travail sans droits, contrôle et publication sans rien exécuter), annulation | à activer (jeton GitHub) |
+| (dépôt) .github/workflows/publier.yml | Construire sans secret, mettre en ligne depuis une machine neuve | actif |
+| (dépôt) CLAUDE.md, .gitignore | Règle des évolutions de Kami ; caches Python ignorés | à jour |
+| (dépôt) sondes/sonder_api.py, sondes/sonder_pertinence.php | Sondes des sources d'annonces et de la pertinence | outil |

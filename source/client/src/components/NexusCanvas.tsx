@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { encresNexus } from '../nexus';
 
 /**
  * NexusCanvas — Immersion Nexus plein écran. Version spectaculaire :
@@ -11,12 +12,14 @@ import { useEffect, useRef } from 'react';
  * - Grille perspective au sol
  * - Réagit au niveau de fusion via CSS var --nexus-fusion (pilotée par l'hologramme, gardée pour tout le site)
  * - En orbite : les noms des studios des dernières vraies annonces (sinon les signes du Nexus)
+ * - Teinte : rouge par défaut (le cœur chauffe vers l'or quand l'intensité monte), ou le bleu d'origine
  */
 
 const MATRIX_CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789ABCDEFabcdef∞⬡ΔΩ≡';
 
-interface NRay { angle: number; speed: number; rIn: number; rOut: number; twist: number; alpha: number; hue: number; w: number; }
-interface NCube { x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; rot: number; vRot: number; hue: number; }
+/** `base` : teinte principale (a) ou secondaire (b) de la teinte du Nexus ; `dh` : petit décalage autour d'elle. */
+interface NRay { angle: number; speed: number; rIn: number; rOut: number; twist: number; alpha: number; base: 'a' | 'b'; dh: number; w: number; }
+interface NCube { x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; rot: number; vRot: number; base: 'a' | 'b'; }
 interface NParticle { x: number; y: number; vx: number; vy: number; alpha: number; size: number; }
 interface MatrixCol { x: number; y: number; speed: number; chars: string[]; alpha: number; }
 
@@ -69,7 +72,9 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       rOut:  0.26  + Math.random() * 0.46,
       twist: (0.28 + Math.random() * 0.72) * (i % 3 === 0 ? -1 : 1),
       alpha: 0.20 + Math.random() * 0.62,
-      hue:   i % 6 === 0 ? 224 : i % 6 === 1 ? 185 : i % 6 === 2 ? 240 : i % 6 === 3 ? 195 : i % 6 === 4 ? 215 : 200,
+      // Bleu : 224, 185, 240, 195, 215, 200 ; rouge : 352, 18, 8, 28, 343, 328.
+      base:  i % 6 === 1 || i % 6 === 3 ? 'b' : 'a',
+      dh:    [0, 0, 16, 10, -9, -24][i % 6]!,
       w:     0.5 + Math.random() * 1.2,
     }));
 
@@ -85,7 +90,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       size: 3.5 + (i % 6) * 2.4,
       rot: Math.random() * Math.PI * 2,
       vRot: (Math.random() - 0.5) * 0.026,
-      hue: i % 3 === 0 ? 224 : 185,
+      base: i % 3 === 0 ? 'a' : 'b',
     }));
 
     // ── 140 particules ────────────────────────────────────────────────────
@@ -140,6 +145,8 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       const rawFusion = parseFloat(document.documentElement.style.getPropertyValue('--nexus-fusion') || '87');
       const fusion = isFinite(rawFusion) ? rawFusion : 87;
       const chaos = Math.min(1, Math.max(0, (fusion - 100) / 899));
+      const E = encresNexus();
+      const K = E.derive;
 
       ctx.clearRect(0, 0, W, H);
 
@@ -149,11 +156,10 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
 
       // ── Fond ─────────────────────────────────────────────────────────────
       const bgGrad = ctx.createRadialGradient(cx, cy, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
-      const bgR = Math.round(2 + chaos * 8);
-      const bgG = Math.round(6 + chaos * 4);
-      bgGrad.addColorStop(0,    `rgba(${bgR},${bgG},32,0.97)`);
-      bgGrad.addColorStop(0.42, 'rgba(1,4,16,0.99)');
-      bgGrad.addColorStop(1,    'rgba(0,1,8,1)');
+      const [f0, f1, f2] = E.fond(chaos);
+      bgGrad.addColorStop(0,    `rgba(${f0},0.97)`);
+      bgGrad.addColorStop(0.42, `rgba(${f1},0.99)`);
+      bgGrad.addColorStop(1,    `rgba(${f2},1)`);
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
@@ -173,12 +179,12 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
           const fadeRatio = ci / col.chars.length;
           const al = col.alpha * fadeRatio * (1 + chaos * 0.6);
           if (ci === col.chars.length - 1) {
-            ctx.fillStyle = `rgba(200,235,255,${Math.min(1, al * 3)})`;
+            ctx.fillStyle = `rgba(${E.tete},${Math.min(1, al * 3)})`;
           } else if (ci >= col.chars.length - 3) {
-            const chaosFlamHue = chaos > 0.3 ? Math.round(280 + chaos * 80) % 360 : 224;
+            const chaosFlamHue = chaos > 0.3 ? Math.round(E.a + (56 + chaos * 80) * K) % 360 : E.a;
             ctx.fillStyle = `hsla(${chaosFlamHue},100%,85%,${Math.min(1, al * 2)})`;
           } else {
-            ctx.fillStyle = `hsla(224,100%,62%,${al})`;
+            ctx.fillStyle = `hsla(${E.a},100%,62%,${al})`;
           }
           ctx.fillText(col.chars[ci]!, col.x, fy);
           if (Math.random() < 0.003 + chaos * 0.006) col.chars[ci] = MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)]!;
@@ -189,7 +195,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       const VP = { x: cx, y: H * 0.38 };
       ctx.save();
       ctx.globalAlpha = 0.08 + 0.04 * Math.sin(t * 0.38) + chaos * 0.06;
-      ctx.strokeStyle = '#4585ff';
+      ctx.strokeStyle = E.ligne;
       ctx.lineWidth = 0.7;
       for (let gx2 = -14; gx2 <= 14; gx2++) {
         const wx = W * 0.5 + gx2 * 76;
@@ -210,22 +216,22 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       const beamAlpha = 0.15 + chaos * 0.22;
       const beamGrad = ctx.createLinearGradient(0, scanY - 4, 0, scanY + 4);
       beamGrad.addColorStop(0, 'transparent');
-      beamGrad.addColorStop(0.5, `hsla(220,100%,72%,${beamAlpha})`);
+      beamGrad.addColorStop(0.5, `hsla(${E.a - 4},100%,72%,${beamAlpha})`);
       beamGrad.addColorStop(1, 'transparent');
       ctx.fillStyle = beamGrad;
       ctx.fillRect(0, scanY - 4, W, 8);
       ctx.globalAlpha = 0.04 + chaos * 0.06;
-      ctx.fillStyle = '#4585ff';
+      ctx.fillStyle = E.ligne;
       ctx.fillRect(0, scanY - 24, W, 48);
       ctx.restore();
 
       // ── Halo central ─────────────────────────────────────────────────────
       const coreR = minDim * 0.24;
-      const coreHue = chaos > 0.3 ? Math.round(260 + chaos * 100) % 360 : 224;
+      const coreHue = chaos > 0.3 ? Math.round(E.a + (36 + chaos * 100) * K) % 360 : E.a;
       const coreGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
-      coreGlow.addColorStop(0,    `rgba(180,210,255,${0.88 + chaos * 0.12})`);
+      coreGlow.addColorStop(0,    `rgba(${E.coeur},${0.88 + chaos * 0.12})`);
       coreGlow.addColorStop(0.14, `hsla(${coreHue},100%,65%,${0.55 + chaos * 0.38})`);
-      coreGlow.addColorStop(0.44, `rgba(0,255,220,${0.18 + chaos * 0.32})`);
+      coreGlow.addColorStop(0.44, `rgba(${E.secondaire},${0.18 + chaos * 0.32})`);
       coreGlow.addColorStop(1,    'transparent');
       ctx.fillStyle = coreGlow;
       ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
@@ -234,8 +240,8 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (const r of rays) {
-        const chaosShift = chaos * (Math.sin(t * 1.8 + r.angle) * 70 + 90);
-        const rayHue = Math.round(r.hue + chaosShift) % 360;
+        const chaosShift = chaos * (Math.sin(t * 1.8 + r.angle) * 70 + 90) * K;
+        const rayHue = Math.round((r.base === 'a' ? E.a : E.b) + r.dh + chaosShift + 360) % 360;
         const a0 = r.angle + t * r.speed * (1 + chaos * 2.4);
         const a1 = a0 + r.twist;
         const rIn  = r.rIn  * minDim * (0.70 + 0.30 * Math.sin(t * 1.55 + r.angle));
@@ -268,12 +274,12 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
           const s1x = hxBase + Math.cos(phase) * helixAmp;
           const s2x = hxBase - Math.cos(phase) * helixAmp;
           const al = (0.10 + 0.07 * Math.sin(phase)) * (1 + chaos * 0.5);
-          ctx.fillStyle = `hsla(224,100%,72%,${al})`;
+          ctx.fillStyle = `hsla(${E.a},100%,72%,${al})`;
           ctx.beginPath(); ctx.arc(s1x, hy, 1.4, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = `hsla(185,100%,72%,${al})`;
+          ctx.fillStyle = `hsla(${E.b},100%,72%,${al})`;
           ctx.beginPath(); ctx.arc(s2x, hy, 1.4, 0, Math.PI * 2); ctx.fill();
           if (hy % 24 < 5) {
-            ctx.strokeStyle = `hsla(${200 + Math.sin(phase) * 22 | 0},80%,72%,${al * 0.55})`;
+            ctx.strokeStyle = `hsla(${(E.milieu + Math.sin(phase) * 22 + 360) % 360 | 0},80%,72%,${al * 0.55})`;
             ctx.lineWidth = 0.65;
             ctx.beginPath(); ctx.moveTo(s1x, hy); ctx.lineTo(s2x, hy); ctx.stroke();
           }
@@ -287,7 +293,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
         const rr = (minDim * (0.055 + k * 0.058)) + Math.sin(t * 2.2 - k * 0.8) * minDim * 0.012;
         ctx.beginPath();
         ctx.ellipse(cx, cy, rr, rr * 0.84, t * 0.22 * (k % 2 === 0 ? 1 : -1), 0, Math.PI * 2);
-        const ringHue = chaos > 0.2 ? Math.round(224 + chaos * k * 22) % 360 : 224;
+        const ringHue = chaos > 0.2 ? Math.round(E.a + chaos * k * 22 * K) % 360 : E.a;
         ctx.strokeStyle = `hsla(${ringHue},100%,${70 + chaos * 22 | 0}%,${Math.min(1, (0.38 / k) + chaos * 0.12)})`;
         ctx.lineWidth = 1.0 + chaos * k * 0.35;
         ctx.setLineDash(k % 2 === 0 ? [5, 9] : []);
@@ -308,7 +314,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
         const ps = (c.size * fov * 0.012) / pz;
         if (px < -60 || px > W + 60 || py < -60 || py > H + 60) continue;
         const alpha = Math.min(0.88, 0.32 + (1.5 - pz) * 0.38);
-        const cubeHue = Math.round(c.hue + chaos * 85) % 360;
+        const cubeHue = Math.round((c.base === 'a' ? E.a : E.b) + chaos * 85 * K) % 360;
         drawCube(px, py, ps, c.rot, cubeHue, alpha);
       }
 
@@ -317,7 +323,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
         p.x += p.vx; p.y += p.vy;
         if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
         if (p.x < -10 || p.x > W + 10) p.x = Math.random() * W;
-        const pHue = chaos > 0.28 ? Math.round(224 + chaos * 90 * Math.sin(p.x * 0.01)) % 360 : 224;
+        const pHue = chaos > 0.28 ? Math.round(E.a + chaos * 90 * K * Math.sin(p.x * 0.01) + 360) % 360 : E.a;
         ctx.save();
         ctx.globalAlpha = p.alpha * (0.65 + 0.35 * Math.sin(t * 3.1 + p.x * 0.01));
         ctx.fillStyle = `hsl(${pHue},100%,72%)`;
@@ -332,7 +338,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
           if (Math.random() < 0.18 * chaos) {
             const barY = Math.random() * H;
             const barH2 = 1 + Math.random() * 14 * chaos;
-            ctx.fillStyle = `rgba(${Math.floor(chaos * 90)},${Math.floor(200 * (1 - chaos))},255,${0.07 + chaos * 0.14})`;
+            ctx.fillStyle = `rgba(${E.parasite(chaos)},${0.07 + chaos * 0.14})`;
             ctx.fillRect(0, barY, W, barH2);
           }
         }
@@ -359,7 +365,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
         const ly = cy + Math.sin(a) * labelR * 0.86;
         const al = 0.20 + 0.18 * Math.sin(t * 1.4 + i) + chaos * 0.28;
         ctx.globalAlpha = Math.min(1, al);
-        ctx.fillStyle = i % 3 === 0 ? '#4585ff' : i % 3 === 1 ? '#00ffe1' : `hsl(${Math.round(280 + chaos * 80) % 360},100%,72%)`;
+        ctx.fillStyle = i % 3 === 0 ? E.ligne : i % 3 === 1 ? `rgb(${E.secondaire})` : `hsl(${Math.round(E.a + (56 + chaos * 80) * K) % 360},100%,72%)`;
         ctx.fillText(lb, lx, ly);
       });
       ctx.restore();

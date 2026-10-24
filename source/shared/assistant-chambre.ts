@@ -2,8 +2,8 @@
  * L'assistante de la chambre.
  *
  * Joanna écrit (ou dicte) ce qu'elle veut changer sur son site ; ce module traduit la demande en
- * « opérations » que le site sait appliquer : palette, mode d'affichage, nom, accroche, présentation,
- * disponibilité, liens, textes du site, commissions et formules. Il ne touche à rien lui-même : la chambre
+ * « opérations » que le site sait appliquer : palette (prête à l'emploi ou sur mesure), teinte du Nexus,
+ * mode d'affichage, nom, accroche, présentation, disponibilité, liens, textes du site, commissions et formules. Il ne touche à rien lui-même : la chambre
  * montre le changement (avant, après), Joanna l'applique, et peut toujours l'annuler.
  *
  * Le moteur local, sans réseau, comprend les demandes nettes. Les autres partent vers le raisonnement
@@ -11,18 +11,23 @@
  * avant d'être montrées. Ni l'un ni l'autre n'invente de contenu sur Joanna.
  */
 
+import { CLES_PERSO, paletteDepuisTexte, paletteEnTexte, type PalettePerso } from './palette-perso';
+
 // ─── Ce que l'assistante sait changer ────────────────────────────────────────
 
 export const CHAMPS = [
   'site.nom', 'site.accroche', 'site.bio', 'site.dispo',
   'lien.instagram', 'lien.linkedin', 'lien.email', 'lien.reel', 'lien.portfolio',
-  'theme.palette', 'theme.mode', 'texte',
+  'theme.palette', 'theme.mode', 'theme.nexus', 'theme.couleurs', 'texte',
   'commissions.ouvert', 'commissions.places', 'commissions.intro', 'commissions.conditions',
   'tarif', 'tarif.retirer',
 ] as const;
 export type Champ = (typeof CHAMPS)[number];
 
-/** Un changement. `cle` désigne un texte du site ou une formule ; `note` est la précision d'une formule. */
+/**
+ * Un changement. `cle` désigne un texte du site ou une formule ; `note` est la précision d'une formule, ou le nom
+ * d'une palette sur mesure (theme.couleurs, dont la valeur est « #principale #vive #douce #appoint »).
+ */
 export interface Operation { champ: Champ; cle: string; valeur: string; note: string }
 
 export const CLES_LIENS = ['instagram', 'linkedin', 'email', 'reel', 'portfolio'] as const;
@@ -32,15 +37,18 @@ export interface Tarif { id: string; titre: string; prix: string; note: string }
 /** Ce que l'assistante lit du contenu (même forme que le contenu de la chambre). */
 export interface EtatSite {
   site: { nom: string; accroche: string; bio: string; dispo: string; liens: Record<CleLien, string> };
-  theme: { palette: string; mode: '' | 'dark' | 'light' };
+  theme: { palette: string; mode: '' | 'dark' | 'light'; nexus?: TeinteNexus; perso?: PalettePerso | null };
   textes: Record<string, string>;
   commissions: { ouvert: boolean; intro: string; conditions: string; places: string; tarifs: Tarif[] };
 }
+export type TeinteNexus = 'rouge' | 'bleu';
+export const NOMS_NEXUS: Record<TeinteNexus, string> = { rouge: 'Nexus rouge', bleu: 'Nexus bleu (d’origine)' };
+const teinteDe = (etat: EtatSite): TeinteNexus => (etat.theme.nexus === 'bleu' ? 'bleu' : 'rouge');
 
 /** Modifications au format de la chambre (Studio.tsx → patcher, chambre/api.php → appliquer_site). */
 export interface PatchSite {
   site?: { nom?: string; accroche?: string; bio?: string; dispo?: string; liens?: Partial<Record<CleLien, string>> };
-  theme?: { palette?: string; mode?: '' | 'dark' | 'light' };
+  theme?: { palette?: string; mode?: '' | 'dark' | 'light'; nexus?: TeinteNexus; perso?: PalettePerso | null };
   textes?: Record<string, string | null>;
   commissions?: { ouvert?: boolean; intro?: string; conditions?: string; places?: string; tarifs?: Tarif[] };
 }
@@ -57,7 +65,7 @@ export const PALETTES_ASSISTANTE = [
   { id: 'aurore', nom: 'Aurore', noms: ['aurore', 'aurore boreale'], mots: ['boreale', 'boreal', 'turquoise', 'magenta', 'violet', 'violette'] },
   { id: 'argent', nom: 'Lune d’argent', noms: ['lune argent'], mots: ['argent', 'argente', 'argentee', 'lune', 'lunaire', 'sobre', 'gris', 'grise', 'epure', 'minimal', 'minimaliste'] },
 ] as const;
-export const nomPalette = (id: string) => PALETTES_ASSISTANTE.find(p => p.id === id)?.nom ?? id;
+export const nomPalette = (id: string, etat?: EtatSite) => (id === 'perso' ? (etat?.theme.perso?.nom ? `sur mesure « ${etat.theme.perso.nom} »` : 'sur mesure') : PALETTES_ASSISTANTE.find(p => p.id === id)?.nom ?? id);
 
 export const NOMS_MODES: Record<'' | 'dark' | 'light', string> = { '': 'Selon l’appareil du visiteur', dark: 'Salle noire', light: 'Papier clair' };
 
@@ -80,14 +88,14 @@ export const TEXTES_SITE: TexteSite[] = [
 const TEXTE_PAR_CLE = new Map(TEXTES_SITE.map(t => [t.cle, t]));
 
 /** Longueurs maximales : les mêmes que chambre/api.php (appliquer_site). */
-const MAX: Record<Exclude<Champ, 'theme.palette' | 'theme.mode' | 'commissions.ouvert' | 'tarif.retirer'>, number> = {
+const MAX: Record<Exclude<Champ, 'theme.palette' | 'theme.mode' | 'theme.nexus' | 'theme.couleurs' | 'commissions.ouvert' | 'tarif.retirer'>, number> = {
   'site.nom': 60, 'site.accroche': 160, 'site.bio': 3000, 'site.dispo': 200,
   'lien.instagram': 300, 'lien.linkedin': 300, 'lien.email': 160, 'lien.reel': 300, 'lien.portfolio': 300,
   texte: 400, 'commissions.places': 60, 'commissions.intro': 800, 'commissions.conditions': 1500, tarif: 30,
 };
 const MULTILIGNE = new Set<Champ>(['site.bio', 'commissions.intro', 'commissions.conditions']);
 /** Changements sans risque, posés tout de suite (toujours annulables) ; les autres attendent « Appliquer ». */
-const DIRECTS = new Set<Champ>(['theme.palette', 'theme.mode', 'commissions.ouvert']);
+const DIRECTS = new Set<Champ>(['theme.palette', 'theme.mode', 'theme.nexus', 'theme.couleurs', 'commissions.ouvert']);
 export const estDirect = (ops: readonly Operation[]) => ops.length > 0 && ops.every(o => DIRECTS.has(o.champ));
 
 // ─── Lire une phrase française ───────────────────────────────────────────────
@@ -241,6 +249,9 @@ const RE_MODIFICATEUR = /^(en )?(anglais|francais|espagnol|allemand|italien|japo
 /** « mets mon nom en rose » : la couleur et la taille des textes ne se règlent pas (la palette décide). */
 const RE_STYLE = /^(en )?(gras|italique|souligne|couleur|rouge|bleu|vert|verte|rose|jaune|violet|violette|orange|noir|noire|blanc|blanche|dore|doree|gros|grosse|petit|petite|plus gros|plus grosse|plus petit|plus petite|plus grand|plus grande|clignotant|anime|animee)$/;
 const RE_ANNULER = /^(annule|annuler|annules|defais|defaire|undo|ctrl z|reviens en arriere|retour en arriere|non annule|oups annule)( (ca|ce changement|le changement|le dernier changement|la derniere modif|la derniere modification|ma derniere modif|ma derniere modification|tout|stp|s il te plait))*$|\b(remets?|remettre|reviens|revenir) comme (avant|c etait)\b|\b(reviens|retour) en arriere\b/;
+/** Les noms de couleurs (pour reconnaître une palette sur mesure : « vert sapin et or »). « or » seulement après « et », « d », « en », « l ». */
+const RE_COULEURS = /\b(rouge|bleu|vert|jaune|orange|violet|rose|noir|blanc|gris|dore|dorure|argent|turquoise|cyan|magenta|bordeaux|corail|peche|saumon|lavande|menthe|emeraude|sapin|ocre|sable|beige|marron|brun|chocolat|cuivre|bronze|indigo|marine|azur|lilas|prune|framboise|cerise|citron|olive|kaki|fuchsia|creme|ivoire|anthracite|carmin|ecarlate|vermillon|safran|moutarde|pistache|jade|celadon|ambre|miel|caramel|aubergine|mauve|pastel|fluo|neon)\w*|\b(?:et|d|en|l) (or)\b/g;
+const RE_SUR_MESURE = /\b(sur mesure|personnalise\w*|mes (propres )?couleurs|nouvelle palette|(cree|creer|compose|composer|invente|inventer|fabrique|fabriquer|fais|faire|fait)( moi)? (une |ma |la )?(palette|ambiance) (a moi|perso|unique|rien qu a moi|avec|en|de|du|qui))/;
 const RE_STRUCTURE = /\b(page|pages|rubrique|rubriques|section|sections|onglet|onglets|menu|police|polices|typographie|font|musique|sons|bruitage|animations?|bouton|boutons|deplace|deplacer|logo|favicon|boutique|shop|blog|newsletter|formulaire|compteur|widget|curseur|fond d ecran|image de fond|video de fond|galerie|carrousel|slider|mise en page|disposition|traduction|version anglaise|nouvelle fonction|fonctionnalite)\b/;
 
 function heureSalut(h: number) { return h >= 18 || h < 5 ? 'Bonsoir' : 'Bonjour'; }
@@ -413,24 +424,50 @@ export function comprendreChambre(message: string, etat: EtatSite, heure = new D
     }
   }
 
-  // 4. Mode d'affichage.
+  // 4. La teinte du Nexus : « mets le Nexus en rouge », « remets le Nexus bleu d’origine ».
+  const parleNexus = contient(js, ['nexus']);
+  if (parleNexus) {
+    const veut: TeinteNexus | null = /\b(rouge\w*|braise|carmin|ecarlate|vermillon|sang|incandescent\w*|lave|feu)\b/.test(nr) ? 'rouge'
+      : /\b(bleu\w*|cyan|electrique|origine|comme avant|ancien\w*|initial\w*)\b/.test(nr) ? 'bleu' : null;
+    if (veut) ajouter({ champ: 'theme.nexus', cle: '', valeur: veut });
+    else if (!ops.length && !cible) {
+      const actuelle = teinteDe(etat);
+      const autre = actuelle === 'rouge' ? 'Remets le Nexus bleu' : 'Passe le Nexus en rouge';
+      if (/\b(active\w*|allume\w*|ouvre|ouvrir|lance\w*|eteins|eteindre|ferme\w*|desactive\w*|coupe\w*|demarre\w*)\b/.test(nr)) {
+        return { ...vide, genre: 'question', texte: `Le mode Nexus s’allume et s’éteint avec l’interrupteur « Mode Nexus » en haut de l’accueil, ou depuis l’hologramme : c’est à chaque visiteur de le choisir. Moi, je règle sa teinte pour tout le site ; en ce moment, il est ${actuelle}.`, choix: [autre] };
+      }
+      return { ...vide, genre: 'choix', tiroir: 'ambiance', texte: `Le Nexus est ${actuelle} en ce moment. Je le passe en ${actuelle === 'rouge' ? 'bleu' : 'rouge'} ?`, choix: [autre] };
+    }
+  }
+
+  // 5. Mode d'affichage.
   const mode = /\b(mode (sombre|noir|nuit|dark|obscur)|salle noire|dark mode|theme (sombre|noir)|fond (sombre|noir))\b/.test(nr) ? 'dark'
     : /\b(mode (clair|blanc|jour|light|lumineux)|papier clair|light mode|theme clair|fond (clair|blanc))\b/.test(nr) ? 'light'
       : /\b(mode (auto|automatique|par defaut|systeme)|selon (l )?(appareil|visiteur|navigateur|telephone))\b/.test(nr) ? 'auto' : null;
   if (mode) ajouter({ champ: 'theme.mode', cle: '', valeur: mode === 'auto' ? '' : mode });
 
-  // 5. Palette : un nom suffit (« sakura ») ; une couleur seulement à côté de « palette », « couleurs », « ambiance »…
+  // 6. Palette : un nom suffit (« sakura ») ; une couleur seulement à côté de « palette », « couleurs », « ambiance »…
+  //    Plusieurs couleurs nommées, ou « sur mesure » : une palette à composer (raisonnement avancé, ou tiroir L’ambiance).
   const contexte = contient(js, ['palette', 'couleur', 'ambiance', 'theme', 'teinte', 'lumiere', 'look', 'style', 'deco']);
   // « mets du rose » : une phrase courte avec un verbe d'action vaut une demande de couleur.
   const ordreCourt = js.filter(j => !j.vide).length <= 4 && /\b(mets?|mettre|passe|passer|change|veux|voudrais|essaie|essayer|prends|choisis|fais)\b/.test(nr);
-  if (!mode && !style) {
+  if (!mode && !style && !parleNexus) {
     const candidates = PALETTES_ASSISTANTE.filter(p => contient(js, p.noms) || ((contexte || ordreCourt) && contient(js, p.mots)));
+    const couleurs = new Set([...nr.matchAll(RE_COULEURS)].map(m => (m[1] ?? m[2])!));
+    const nommee = PALETTES_ASSISTANTE.some(p => contient(js, p.noms));
+    if (!ops.length && !cible && !nommee && (RE_SUR_MESURE.test(nr) || ((contexte || ordreCourt) && couleurs.size >= 2))) {
+      return {
+        ...vide, genre: 'composer', confiance: 'basse', tiroir: 'ambiance',
+        texte: 'Une palette sur mesure se compose avec le raisonnement avancé (tiroir La clé). Tu peux aussi choisir tes quatre couleurs toi-même dans L’ambiance, ou prendre une lumière proche.',
+        ...(candidates.length ? { choix: candidates.slice(0, 3).map(p => `Passe en palette ${p.nom}`) } : {}),
+      };
+    }
     if (candidates.length === 1) ajouter({ champ: 'theme.palette', cle: '', valeur: candidates[0]!.id });
     else if (candidates.length > 1) question = { texte: 'Laquelle de ces lumières ?', choix: candidates.map(p => `Passe en palette ${p.nom}`) };
     else if (contexte && !ops.length && !cible) {
-      if (/\b(quel|quelle|laquelle|c est quoi)\b/.test(nr)) question = { texte: `Ta palette en ce moment : ${nomPalette(etat.theme.palette)}.`, sur: true };
+      if (/\b(quel|quelle|laquelle|c est quoi)\b/.test(nr)) question = { texte: `Ta palette en ce moment : ${nomPalette(etat.theme.palette, etat)}.`, sur: true };
       else return {
-        ...vide, genre: 'choix', tiroir: 'ambiance', texte: `Six lumières possibles ; tu es en ${nomPalette(etat.theme.palette)}. Laquelle veux-tu ?`,
+        ...vide, genre: 'choix', tiroir: 'ambiance', texte: `Six lumières possibles, ou une palette sur mesure ; tu es en ${nomPalette(etat.theme.palette, etat)}. Laquelle veux-tu ?`,
         choix: PALETTES_ASSISTANTE.filter(p => p.id !== etat.theme.palette).map(p => `Passe en palette ${p.nom}`),
       };
     }
@@ -463,7 +500,7 @@ export function comprendreChambre(message: string, etat: EtatSite, heure = new D
   const idee = brut.match(/^\s*(?:j['’]ai (?:une|un) (?:idée|idee|envie)|(?:une )?idée|idee|suggestion)\s*[:,—–-]?\s*([\s\S]{3,})$/i);
   if (idee) return { ...vide, genre: 'idee', idee: net(idee[1]!, true), texte: 'Je la mets dans la boîte à idées ?' };
 
-  // 6. Aller ailleurs : un tiroir de la chambre, l'atelier, l'écriture directe sur le site.
+  // 7. Aller ailleurs : un tiroir de la chambre, l'atelier, l'écriture directe sur le site.
   if (/\b(ajoute\w*|poste\w*|publie\w*|epingle\w*|mettre|mets|met|televerse\w*|upload\w*|importe\w*|charge\w*)\b.*\b(oeuvres?|dessins?|images?|photos?|videos?|gifs?|illustrations?|cosplays?|creations?|travaux|fanarts?)\b/.test(nr) || /\b(mon|le) mur\b/.test(nr)) {
     return { ...vide, genre: 'tiroir', tiroir: 'mur', texte: 'Tes œuvres s’épinglent dans Le mur : dépose les fichiers dans le cadre, ils apparaissent aussitôt sur ton atelier.' };
   }
@@ -481,7 +518,7 @@ export function comprendreChambre(message: string, etat: EtatSite, heure = new D
 
   if (questionChamp) return { ...vide, genre: 'question', confiance: questionSure ? 'haute' : 'basse', texte: questionChamp };
 
-  // 7. Ce que le site ne sait pas faire : une idée pour la boîte.
+  // 8. Ce que le site ne sait pas faire : une idée pour la boîte.
   if (/\btitre\b/.test(nr)) {
     return { ...vide, genre: 'question', confiance: 'basse', texte: 'Quel titre ?', choix: ['Le grand titre de l’accueil', 'Le titre de la barre du haut', 'Le titre « À propos »'].map(t => `Change ${t.charAt(0).toLowerCase()}${t.slice(1)}`) };
   }
@@ -492,12 +529,12 @@ export function comprendreChambre(message: string, etat: EtatSite, heure = new D
     };
   }
 
-  // 8. Les petites phrases.
+  // 9. Les petites phrases.
   const salut = /\b(bonjour|bonsoir|salut|coucou|hello|hey|hello)\b/.test(nc);
   if (/\b(que|quoi|qu est ce que) (tu )?(peux|sais|sait|peut)( tu)?( faire| changer| modifier)?\b|\btu (sais|peux) faire quoi\b|\baide\b|\bhelp\b|\bcomment (ca|tu) marche\b|\bcomment ca fonctionne\b/.test(nc)) {
     return {
       ...vide, genre: 'aide',
-      texte: 'Je change ta palette et l’affichage, ton nom, ton accroche, ta présentation, ta disponibilité, tes liens, les textes du site, tes commissions et tes formules. Tu vois chaque changement avant qu’il soit posé, et tu peux l’annuler.',
+      texte: 'Je change ta palette (ou je t’en compose une sur mesure), la teinte du Nexus, l’affichage, ton nom, ton accroche, ta présentation, ta disponibilité, tes liens, les textes du site, tes commissions et tes formules. Tu vois chaque changement avant qu’il soit posé, et tu peux l’annuler.',
       choix: suggestions(etat),
     };
   }
@@ -540,6 +577,11 @@ export function sansEffet(op: Operation, etat: EtatSite): boolean {
   switch (op.champ) {
     case 'theme.palette': return etat.theme.palette === op.valeur;
     case 'theme.mode': return etat.theme.mode === op.valeur;
+    case 'theme.nexus': return teinteDe(etat) === op.valeur;
+    case 'theme.couleurs': {
+      const p = etat.theme.perso;
+      return etat.theme.palette === 'perso' && Boolean(p) && paletteEnTexte(p!) === op.valeur && (!op.note || p!.nom === op.note);
+    }
     case 'commissions.ouvert': return etat.commissions.ouvert === (op.valeur === 'oui');
     case 'texte': return (etat.textes[op.cle] ?? '') === op.valeur;
     case 'tarif': { const t = etat.commissions.tarifs[indexTarif(etat.commissions.tarifs, op.cle)]; return Boolean(t) && t!.prix === op.valeur && (!op.note || t!.note === op.note); }
@@ -549,7 +591,9 @@ export function sansEffet(op: Operation, etat: EtatSite): boolean {
 }
 
 function dejaFait(op: Operation, etat: EtatSite): string {
-  if (op.champ === 'theme.palette') return `Tu es déjà en palette ${nomPalette(op.valeur)}.`;
+  if (op.champ === 'theme.palette') return `Tu es déjà en palette ${nomPalette(op.valeur, etat)}.`;
+  if (op.champ === 'theme.nexus') return `Le Nexus est déjà ${op.valeur}.`;
+  if (op.champ === 'theme.couleurs') return 'Ta palette sur mesure a déjà ces couleurs.';
   if (op.champ === 'theme.mode') return `C’est déjà le réglage : ${NOMS_MODES[etat.theme.mode].toLowerCase()}.`;
   if (op.champ === 'commissions.ouvert') return `Tes commissions sont déjà ${etat.commissions.ouvert ? 'ouvertes' : 'fermées'}.`;
   if (op.champ === 'tarif.retirer') return `La formule « ${op.cle} » n’existe pas.`;
@@ -566,7 +610,7 @@ export function nomOperation(op: Operation): string {
   if (op.champ === 'tarif' || op.champ === 'tarif.retirer') return `la formule « ${op.cle} »`;
   return ({
     'site.nom': 'ton nom d’artiste', 'site.accroche': 'ta phrase d’accroche', 'site.bio': 'ta présentation', 'site.dispo': 'ta disponibilité',
-    'theme.palette': 'la palette', 'theme.mode': 'l’affichage à la première visite', 'commissions.ouvert': 'tes commissions',
+    'theme.palette': 'la palette', 'theme.mode': 'l’affichage à la première visite', 'theme.nexus': 'la teinte du Nexus', 'theme.couleurs': 'ta palette sur mesure', 'commissions.ouvert': 'tes commissions',
     'commissions.places': 'tes places de commission', 'commissions.intro': 'le mot d’accueil des commissions', 'commissions.conditions': 'tes conditions de commande',
   } as Partial<Record<Champ, string>>)[op.champ] ?? 'ce réglage';
 }
@@ -574,6 +618,8 @@ export function nomOperation(op: Operation): string {
 /** Ce que dit l'assistante quand un changement sans risque vient d'être posé. */
 export function confirmation(op: Operation): string {
   if (op.champ === 'theme.palette') return `Palette ${nomPalette(op.valeur)} posée : tout le site a changé de lumière.`;
+  if (op.champ === 'theme.nexus') return `Nexus ${op.valeur} : allume le mode Nexus pour le voir, tout le site prend sa teinte.`;
+  if (op.champ === 'theme.couleurs') return `Palette « ${op.note || 'Sur mesure'} » posée : tout le site a pris tes couleurs, ajustées pour rester lisibles.`;
   if (op.champ === 'theme.mode') return `À la première visite, ton site s’ouvrira ${op.valeur === 'dark' ? 'en salle noire' : op.valeur === 'light' ? 'sur papier clair' : 'selon l’appareil du visiteur'}.`;
   if (op.champ === 'commissions.ouvert') return op.valeur === 'oui' ? 'Commissions ouvertes : le voyant s’allume sur ton atelier.' : 'Commissions fermées : le voyant s’éteint sur ton atelier.';
   return `${premiereMajuscule(nomOperation(op))} : c’est posé.`;
@@ -586,7 +632,9 @@ export function decrire(op: Operation, etat: EtatSite): Description {
   const libelle = premiereMajuscule(nomOperation(op));
   const d = (avant: string, apres: string, long = false): Description => ({ libelle, avant, apres, avantVide: !avant, apresVide: !apres, long });
   switch (op.champ) {
-    case 'theme.palette': return d(nomPalette(etat.theme.palette), nomPalette(op.valeur));
+    case 'theme.palette': return d(nomPalette(etat.theme.palette, etat), nomPalette(op.valeur, etat));
+    case 'theme.nexus': return d(NOMS_NEXUS[teinteDe(etat)], NOMS_NEXUS[op.valeur === 'bleu' ? 'bleu' : 'rouge']);
+    case 'theme.couleurs': return d(nomPalette(etat.theme.palette, etat), `Sur mesure « ${op.note || 'Sur mesure'} »`);
     case 'theme.mode': return d(NOMS_MODES[etat.theme.mode], NOMS_MODES[(op.valeur === 'dark' || op.valeur === 'light' ? op.valeur : '')]);
     case 'commissions.ouvert': return d(etat.commissions.ouvert ? 'Ouvertes' : 'Fermées', op.valeur === 'oui' ? 'Ouvertes' : 'Fermées');
     case 'texte': {
@@ -617,6 +665,11 @@ export function versPatch(ops: readonly Operation[], etat: EtatSite, id: () => s
     else if (c.startsWith('lien.')) { const s = (p.site ??= {}); const liens = { ...s.liens }; liens[c.slice(5) as CleLien] = op.valeur; s.liens = liens; }
     else if (c === 'theme.palette') (p.theme ??= {}).palette = op.valeur;
     else if (c === 'theme.mode') (p.theme ??= {}).mode = op.valeur === 'dark' || op.valeur === 'light' ? op.valeur : '';
+    else if (c === 'theme.nexus') (p.theme ??= {}).nexus = op.valeur === 'bleu' ? 'bleu' : 'rouge';
+    else if (c === 'theme.couleurs') {
+      const perso = paletteDepuisTexte(op.valeur, op.note);
+      if (perso) Object.assign((p.theme ??= {}), { perso, palette: 'perso' });
+    }
     else if (c === 'texte') (p.textes ??= {})[op.cle] = op.valeur === '' ? null : op.valeur;
     else if (c === 'commissions.ouvert') (p.commissions ??= {}).ouvert = op.valeur === 'oui';
     else if (c === 'commissions.places') (p.commissions ??= {}).places = op.valeur;
@@ -643,6 +696,8 @@ export function inverse(ops: readonly Operation[], etat: EtatSite): PatchSite {
     else if (c.startsWith('lien.')) { const k = c.slice(5) as CleLien; const s = (p.site ??= {}); const liens = { ...s.liens }; liens[k] = etat.site.liens[k]; s.liens = liens; }
     else if (c === 'theme.palette') (p.theme ??= {}).palette = etat.theme.palette;
     else if (c === 'theme.mode') (p.theme ??= {}).mode = etat.theme.mode;
+    else if (c === 'theme.nexus') (p.theme ??= {}).nexus = teinteDe(etat);
+    else if (c === 'theme.couleurs') Object.assign((p.theme ??= {}), { perso: etat.theme.perso ?? null, palette: etat.theme.palette });
     else if (c === 'texte') (p.textes ??= {})[op.cle] = etat.textes[op.cle] ?? null;
     else if (c === 'commissions.ouvert') (p.commissions ??= {}).ouvert = etat.commissions.ouvert;
     else if (c === 'commissions.places' || c === 'commissions.intro' || c === 'commissions.conditions') (p.commissions ??= {})[c.slice(12) as 'places'] = etat.commissions[c.slice(12) as 'places'];
@@ -661,7 +716,8 @@ export function pageDuChangement(ops: readonly Operation[]): '#atelier' | '#toda
 
 /** Résumé d'une ligne pour le fil de la conversation (« palette Sakura, ta phrase d’accroche »). */
 export function resumeOperations(ops: readonly Operation[]): string {
-  return ops.map(o => (o.champ === 'theme.palette' ? `palette ${nomPalette(o.valeur)}` : o.champ === 'commissions.ouvert' ? (o.valeur === 'oui' ? 'commissions ouvertes' : 'commissions fermées') : nomOperation(o))).join(', ');
+  return ops.map(o => (o.champ === 'theme.palette' ? `palette ${nomPalette(o.valeur)}` : o.champ === 'theme.nexus' ? `Nexus ${o.valeur}` : o.champ === 'theme.couleurs' ? `palette « ${o.note || 'Sur mesure'} »`
+    : o.champ === 'commissions.ouvert' ? (o.valeur === 'oui' ? 'commissions ouvertes' : 'commissions fermées') : nomOperation(o))).join(', ');
 }
 
 /**
@@ -679,8 +735,15 @@ export function nettoyerOperations(brut: unknown, etat: EtatSite): Operation[] {
     const chaine = (v: unknown) => (typeof v === 'string' ? v : '');
     let cle = net(chaine(o.cle)).slice(0, 80);
     let valeur = chaine(o.valeur);
-    const note = champ === 'tarif' ? net(chaine(o.note)).slice(0, 160) : '';
+    let note = champ === 'tarif' ? net(chaine(o.note)).slice(0, 160) : '';
     if (champ === 'theme.palette') { if (!PALETTES_ASSISTANTE.some(p => p.id === valeur)) continue; }
+    else if (champ === 'theme.nexus') { valeur = valeur.trim().toLowerCase(); if (valeur !== 'rouge' && valeur !== 'bleu') continue; }
+    else if (champ === 'theme.couleurs') {
+      const perso = paletteDepuisTexte(valeur, net(chaine(o.note)));
+      if (!perso) continue;
+      valeur = paletteEnTexte(perso);
+      note = perso.nom;
+    }
     else if (champ === 'theme.mode') {
       if (valeur !== 'dark' && valeur !== 'light' && valeur !== '' && valeur !== 'auto') continue;
       if (valeur === 'auto') valeur = '';
@@ -705,7 +768,10 @@ export function nettoyerOperations(brut: unknown, etat: EtatSite): Operation[] {
 export function contexteAssistante(etat: EtatSite, mur: { oeuvres: number; publiques: number }) {
   return {
     site: { nom: etat.site.nom, accroche: etat.site.accroche, bio: etat.site.bio, dispo: etat.site.dispo, liens: { ...etat.site.liens } },
-    theme: { palette: etat.theme.palette, mode: etat.theme.mode || 'auto' },
+    theme: {
+      palette: etat.theme.palette, mode: etat.theme.mode || 'auto', nexus: teinteDe(etat),
+      ...(etat.theme.perso ? { surMesure: { nom: etat.theme.perso.nom, couleurs: CLES_PERSO.map(k => etat.theme.perso![k]).join(' ') } } : {}),
+    },
     textes: TEXTES_SITE.map(t => ({ cle: t.cle, ou: t.nom, origine: t.defaut, actuel: etat.textes[t.cle] ?? '' })),
     commissions: {
       ouvert: etat.commissions.ouvert, places: etat.commissions.places, intro: etat.commissions.intro, conditions: etat.commissions.conditions,

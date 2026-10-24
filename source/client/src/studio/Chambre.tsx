@@ -1,8 +1,11 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type DragEvent, type FormEvent, type RefObject } from 'react';
 import { CATEGORIES, PALETTES, apercuVideo, nomCategorie, preparerImage, urlMedia, type CatId, type EtatPlanete, type MurItem, type Note } from './api';
 import { useStudio } from './Studio';
+import { CLES_PERSO, ROLES_PERSO, type PalettePerso } from '../../../shared/palette-perso';
+import { TEINTES_NEXUS } from '../nexus';
 import { FeuxDeFee, Sceau } from './Decors';
 import { TiroirIdees } from './BoiteIdees';
+import { MemoireKami, ReglageGithub } from './Pouvoirs';
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
 const TiroirAssistante = lazy(() => import('./Assistante'));
 import { playPorteChambreSound } from '../utils/sound';
@@ -230,8 +233,12 @@ function TiroirMots() {
 }
 
 // ─── Tiroir « L'ambiance » ───────────────────────────────────────────────────
+/** La palette sur mesure proposée la première fois : les couleurs de la Nuit étoilée, à retoucher. */
+const PERSO_DEPART: PalettePerso = { nom: 'Sur mesure', cool: '#38bdf8', hot: '#ff4d8d', warm: '#f2d59b', violet: '#a78bfa' };
+
 function TiroirAmbiance() {
   const { contenu, patcher } = useStudio();
+  const perso = contenu.theme.perso ?? PERSO_DEPART;
   return (
     <div className="tiroir">
       <h2>L’ambiance</h2>
@@ -244,6 +251,36 @@ function TiroirAmbiance() {
             <strong>{p.nom}</strong><small>{p.mot}</small>
           </button>
         ))}
+        <button type="button" role="radio" aria-checked={contenu.theme.palette === 'perso'} className={`palette${contenu.theme.palette === 'perso' ? ' est-choisie' : ''}`}
+          onClick={() => patcher({ theme: { perso: perso, palette: 'perso' } }, true)}>
+          <span className="palette-puces">{CLES_PERSO.map(k => <i key={k} style={{ background: perso[k] }} />)}</span>
+          <strong>{contenu.theme.perso ? perso.nom : 'Sur mesure'}</strong><small>{contenu.theme.perso ? 'Tes quatre couleurs' : 'Choisis tes quatre couleurs'}</small>
+        </button>
+      </div>
+      {contenu.theme.palette === 'perso' && (
+        <fieldset className="palette-perso">
+          <legend>Ta palette sur mesure</legend>
+          <p className="tiroir-note">Kami peut aussi la composer : dis-lui par exemple « fais-moi une palette vert sapin et or ». Chaque couleur est ajustée pour rester lisible.</p>
+          <div className="perso-couleurs">
+            {CLES_PERSO.map(k => (
+              <label key={k} className="perso-couleur">
+                <input type="color" value={perso[k]} onChange={e => patcher({ theme: { perso: { ...perso, [k]: e.target.value } } })} />
+                <span>{ROLES_PERSO[k]}</span>
+              </label>
+            ))}
+          </div>
+          <Champ nom="Son nom"><input value={perso.nom} maxLength={40} onChange={e => patcher({ theme: { perso: { ...perso, nom: e.target.value } } })} /></Champ>
+        </fieldset>
+      )}
+      <h3 className="tiroir-sous">Le Nexus</h3>
+      <div className="palettes palettes-nexus" role="radiogroup" aria-label="Teinte du Nexus">
+        {TEINTES_NEXUS.map(t => (
+          <button key={t.id} type="button" role="radio" aria-checked={contenu.theme.nexus === t.id} className={`palette${contenu.theme.nexus === t.id ? ' est-choisie' : ''}`}
+            onClick={() => patcher({ theme: { nexus: t.id } }, true)}>
+            <span className="palette-puces">{t.puces.map(c => <i key={c} style={{ background: c }} />)}</span>
+            <strong>{t.nom}</strong><small>{t.mot}</small>
+          </button>
+        ))}
       </div>
       <h3 className="tiroir-sous">À la première visite</h3>
       <div className="modes" role="radiogroup" aria-label="Mode d’affichage">
@@ -251,7 +288,7 @@ function TiroirAmbiance() {
           <button key={v} type="button" role="radio" aria-checked={contenu.theme.mode === v} className={contenu.theme.mode === v ? 'est-choisi' : ''} onClick={() => patcher({ theme: { mode: v } }, true)}>{nom}</button>
         ))}
       </div>
-      <p className="tiroir-note">Les modes Glace et Nexus gardent toujours leurs propres couleurs.</p>
+      <p className="tiroir-note">Le mode Glace garde toujours ses couleurs. Le mode Nexus prend la teinte choisie ici, pour tout le site.</p>
     </div>
   );
 }
@@ -353,6 +390,8 @@ function TiroirCle() {
         {msg && <p className={`message ${msg.ok ? 'bon' : 'mauvais'}`} role="status">{msg.texte}</p>}
       </form>
       <ReglagePlanete />
+      <ReglageGithub />
+      <MemoireKami />
       <h3 className="tiroir-sous">Quitter la chambre</h3>
       <p className="tiroir-intro">Referme la porte sur cet appareil. Il faudra la clé pour rentrer à nouveau.</p>
       <button type="button" className="btn" onClick={fermer}>Verrouiller la porte</button>
@@ -444,10 +483,17 @@ function EspaceTravail({ actuel, occupe, regler }: { actuel: string; occupe: boo
 
 // ─── La chambre ──────────────────────────────────────────────────────────────
 const TIROIRS = [
-  ['assistante', 'Assistante', ''], ['mur', 'Le mur', '❖'], ['idees', 'Boîte à idées', '☁'], ['mots', 'Mes mots', '✎'], ['dessin', 'Dessiner', '✐'], ['ambiance', 'L’ambiance', '☾'],
+  ['assistante', 'Kami', ''], ['mur', 'Le mur', '❖'], ['idees', 'Boîte à idées', '☁'], ['mots', 'Mes mots', '✎'], ['dessin', 'Dessiner', '✐'], ['ambiance', 'L’ambiance', '☾'],
   ['commissions', 'Commissions', '✦'], ['carnet', 'Carnet', '❡'], ['cle', 'La clé', '⚷'],
 ] as const;
 type TiroirId = (typeof TIROIRS)[number][0];
+
+/** Un tiroir demandé depuis une autre page (le panneau Kami) : la chambre s'ouvre dessus. */
+let tiroirDemande: TiroirId | null = null;
+export function ouvrirTiroirChambre(t: TiroirId) {
+  tiroirDemande = t;
+  location.hash = 'chambre';
+}
 
 /** La petite planète de l'assistante, à la taille des signes du menu. */
 function SignePlanete() {
@@ -462,7 +508,7 @@ function SignePlanete() {
 
 function Piece({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
   const { contenu, setEdition, idees } = useStudio();
-  const [tiroir, setTiroir] = useState<TiroirId>('assistante');
+  const [tiroir, setTiroir] = useState<TiroirId>(() => { const t = tiroirDemande ?? 'assistante'; tiroirDemande = null; return t; });
   useEffect(() => { playPorteChambreSound(); }, []);
   const nbPublic = contenu.mur.filter(m => m.public).length;
   return (
@@ -505,17 +551,55 @@ export function Chambre({ headingRef }: { headingRef: RefObject<HTMLHeadingEleme
   return admin ? <Piece headingRef={headingRef} /> : <Porte headingRef={headingRef} />;
 }
 
-/** Bandeau flottant quand Joanna est entrée : retour à la chambre, édition en direct, verrouillage. */
+/**
+ * Bandeau flottant quand Joanna est entrée : Kami (sur toutes les pages), retour à la chambre, édition en direct,
+ * verrouillage. La planète de l'accueil peut confier une demande à Kami (événement « kami:demande ») : le panneau
+ * s'ouvre et la lui envoie.
+ */
 export function Dock() {
   const { admin, edition, setEdition, fermer } = useStudio();
+  const [kami, setKami] = useState(false);
+  const [demande, setDemande] = useState<{ texte: string; n: number } | null>(null);
+  const bouton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const confier = (e: Event) => {
+      const t = (e as CustomEvent<unknown>).detail;
+      if (typeof t !== 'string' || !t.trim()) return;
+      setKami(true);
+      setDemande(d => ({ texte: t.trim(), n: (d?.n ?? 0) + 1 }));
+    };
+    window.addEventListener('kami:demande', confier);
+    return () => window.removeEventListener('kami:demande', confier);
+  }, []);
+  useEffect(() => {
+    if (!kami) return;
+    const echap = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape') { setKami(false); bouton.current?.focus(); } };
+    window.addEventListener('keydown', echap);
+    return () => window.removeEventListener('keydown', echap);
+  }, [kami]);
   if (!admin) return null;
   return (
-    <aside className={`dock${edition ? ' est-edition' : ''}`} aria-label="Outils de Kami">
-      <a href="#chambre" className="dock-bouton">✦ Ma chambre</a>
-      <button type="button" className="dock-bouton" aria-pressed={edition} onClick={() => setEdition(!edition)}>{edition ? '✓ Terminer' : '✎ Écrire sur le site'}</button>
-      <EtatSauvegarde compact />
-      <button type="button" className="dock-bouton discret" onClick={fermer} aria-label="Verrouiller la chambre">🔒</button>
-    </aside>
+    <>
+      {kami && (
+        <div className="kami-panneau" role="dialog" aria-modal="false" aria-label="Kami">
+          <button type="button" className="kami-panneau-fermer" onClick={() => { setKami(false); bouton.current?.focus(); }} aria-label="Fermer Kami">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          </button>
+          <Suspense fallback={<p className="muted">La planète arrive…</p>}>
+            <TiroirAssistante flottante demandeInitiale={demande} ouvrirTiroir={t => { setKami(false); ouvrirTiroirChambre(t); }} />
+          </Suspense>
+        </div>
+      )}
+      <aside className={`dock${edition ? ' est-edition' : ''}`} aria-label="Outils de Kami">
+        <button type="button" ref={bouton} className="dock-bouton dock-kami" aria-expanded={kami} onClick={() => setKami(!kami)}><SignePlanete />Kami</button>
+        <a href="#chambre" className="dock-bouton">Ma chambre</a>
+        <button type="button" className="dock-bouton" aria-pressed={edition} aria-label={edition ? undefined : 'Écrire sur le site'} onClick={() => setEdition(!edition)}>{edition ? 'Terminer' : <>Écrire<span className="dock-long"> sur le site</span></>}</button>
+        <EtatSauvegarde compact />
+        <button type="button" className="dock-bouton discret" onClick={fermer} aria-label="Verrouiller la chambre">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+        </button>
+      </aside>
+    </>
   );
 }
 

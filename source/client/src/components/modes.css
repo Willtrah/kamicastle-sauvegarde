@@ -48,10 +48,10 @@
 }
 .mode-switch:hover { border-color: rgba(var(--accent), 0.5); transform: translateY(-1px); }
 .mode-switch:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; }
-.mode-nexus { --accent: 0, 255, 225; }
+.mode-nexus { --accent: var(--nx-vif-rgb); }
 .mode-glace { --accent: 125, 211, 252; }
 .mode-clair { --accent: var(--pal-warm-rgb); }
-.mode-holo { --accent: 0, 255, 225; }
+.mode-holo { --accent: var(--holo-rgb); }
 
 .mode-switch-icone { display: grid; place-items: center; color: var(--graphite); transition: color 0.25s ease; }
 .mode-switch-icone svg { width: 18px; height: 18px; }
@@ -117,6 +117,7 @@ html[data-theme="light"] .mode-switch { background: rgba(255, 255, 255, 0.82); c
 html[data-theme="light"] .mode-switch-etat { background: rgba(20, 14, 60, 0.04); }
 html[data-theme="light"] .mode-clair { --accent: 158, 109, 36; }
 html[data-theme="light"] .mode-nexus { --accent: 0, 140, 130; }
+html[data-theme="light"]:not([data-nexus-teinte="bleu"]) .mode-nexus { --accent: 190, 18, 60; }
 html[data-theme="light"] .mode-glace { --accent: 2, 132, 199; }
 
 @media (max-width: 699px) {

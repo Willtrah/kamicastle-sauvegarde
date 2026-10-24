@@ -20,7 +20,8 @@ import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSoun
 import { FrostCursorWake } from './components/FrostCursorWake';
 import { FrostDendrites } from './components/FrostDendrites';
 import { NexusCanvas } from './components/NexusCanvas';
-import { appliquerFusion, ecouterNexus, lireFusion, lireNexus } from './nexus';
+import { appliquerFusion, appliquerTeinte, ecouterNexus, lireFusion, lireNexus } from './nexus';
+import { appliquerPalettePerso } from './palette';
 import { InterrupteurMode } from './components/Modes';
 import { Ed, useStudio } from './studio/Studio';
 import { Atelier } from './studio/Atelier';
@@ -151,8 +152,11 @@ export default function App() {
   // Le thème n'est mémorisé que si la personne l'a vraiment choisi ; sinon « Salle noire » (tous les modes sur OFF).
   const choisirTheme=(sombre:boolean)=>{setDark(sombre);try{localStorage.setItem('kami-cosmos-v5',sombre?'dark':'light');}catch{/* thème en mémoire */}};
   useEffect(()=>{let choisi=false;try{choisi=localStorage.getItem('kami-cosmos-v5')!==null;}catch{/* ignoré */}if(!choisi&&contenu.theme.mode)setDark(contenu.theme.mode==='dark');},[contenu.theme.mode]);
-  // L'ambiance choisie par Joanna s'applique partout, sauf dans les modes Glace et Nexus qui gardent leurs couleurs.
-  useEffect(()=>{document.documentElement.dataset.palette=(ice||nexus)?'nuit':contenu.theme.palette;},[ice,nexus,contenu.theme.palette]);
+  // L'ambiance choisie par Joanna s'applique partout, sauf dans les modes Glace et Nexus qui gardent leurs couleurs
+  // (le Nexus rouge prend la lumière Braise, le bleu d'origine la Nuit étoilée). La palette sur mesure pose ses propres jetons.
+  useEffect(()=>{document.documentElement.dataset.palette=ice?'nuit':nexus?(contenu.theme.nexus==='bleu'?'nuit':'braise'):contenu.theme.palette;},[ice,nexus,contenu.theme.palette,contenu.theme.nexus]);
+  useEffect(()=>{appliquerPalettePerso(!ice&&!nexus&&contenu.theme.palette==='perso'?contenu.theme.perso:null,!dark);},[ice,nexus,dark,contenu.theme.palette,contenu.theme.perso]);
+  useEffect(()=>{appliquerTeinte(contenu.theme.nexus);},[contenu.theme.nexus]);
   // Entrée discrète vers la chambre : cinq clics rapides sur le sceau du menu.
   const clicsSceau=useRef({n:0,t:0});
   const sceauKami=(e:React.MouseEvent)=>{const now=Date.now(),c=clicsSceau.current;c.n=now-c.t<1500?c.n+1:1;c.t=now;if(c.n>=5){c.n=0;e.preventDefault();location.hash='chambre';}};

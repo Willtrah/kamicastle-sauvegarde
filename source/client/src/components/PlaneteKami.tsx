@@ -4,6 +4,8 @@ import { chercher, comprendre, lexiqueOffres, reponse, typo, type Demande, type 
 import { profil } from '../../../shared/profil-joanna';
 import { isStudioSoundEnabled, playPlaneteBulleSound } from '../utils/sound';
 import { commentairesEnSession, commenterAvance, compacter, demanderAvance, modeAvanceDisponible, resumeProfil, type Echange } from './planete-avancee';
+import { comprendreChambre } from '../../../shared/assistant-chambre';
+import { useStudio } from '../studio/Studio';
 import { commenter } from '../../../shared/commentaires-planete';
 import { casseTitre } from '../../../shared/texte-fr';
 import './planete-kami.css';
@@ -464,6 +466,9 @@ function Planete({ offres, depuisVisite }: Props) {
   /** Mode avancé (Claude) : réglé sur le serveur ? La réponse affichée en vient-elle ? Ses raisons, offre par offre. */
   const [avance, setAvance] = useState(false);
   const [parAvance, setParAvance] = useState(false);
+  /** Chambre ouverte sur cet appareil : Kami a la main sur le site. Une demande de changement lui est confiée (panneau Kami). */
+  const { admin, avecCle, contenu } = useStudio();
+  const [aConfier, setAConfier] = useState<string | null>(null);
   const [raisons, setRaisons] = useState<Map<string, string> | null>(null);
   /** Moment du dernier geste qui a fait tourner le manège (glisser, flèche, toucher d'une île) : la planète commente alors l'île de devant. */
   const rotationUtilisateur = useRef(-Infinity);
@@ -905,6 +910,7 @@ function Planete({ offres, depuisVisite }: Props) {
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const offresDispo = tousRef.current.map(i => i.o);
     const d = comprendre(t, demandeRef.current, lexique);
+    setAConfier(null);
     ajouterBulle({ de: 'toi', texte: t });
     const finir = (phrase: string, dite: string, humeur: Humeur, annonces: Array<{ id: string; raison?: string }>, extra: { avance: boolean; exact: boolean }) => {
       setPense(false);
@@ -925,21 +931,38 @@ function Planete({ offres, depuisVisite }: Props) {
       finir(reponse(r), reponse(r, true), d.tout || trouve || Boolean(d.intention) ? 'contente' : 'desolee',
         [...r.complets, ...r.proches].map(x => ({ id: x.offre.id })), { avance: false, exact: r.complets.length > 0 });
     };
+    // Chambre ouverte : une demande nette de changement du site part tout de suite vers Kami ; sans raisonnement
+    // avancé, les demandes à composer (« une palette vert sapin ») et les idées de structure aussi.
+    if (admin && !d.tout) {
+      const c = comprendreChambre(t, contenu);
+      if ((c.genre === 'modification' && c.confiance === 'haute') || (!avance && (c.genre === 'composer' || (c.genre === 'idee' && c.idee)))) {
+        minuteur.current = window.setTimeout(() => {
+          setAConfier(t);
+          finir('C’est pour ton site : je m’en occupe avec toi, avant et après sous les yeux.', 'C’est pour ton site, je m’en occupe avec toi.', 'contente', [], { avance: false, exact: true });
+        }, reduit ? 120 : 500);
+        return;
+      }
+    }
     // Sans mode avancé, ou pour « montre-moi tout », le moteur local suffit.
     if (!avance || d.tout) { minuteur.current = window.setTimeout(local, reduit ? 120 : 700); return; }
     const ctrl = new AbortController();
     enCours.current = ctrl;
     const garde = window.setTimeout(() => ctrl.abort(), 95000);
     const debut = Date.now();
-    void demanderAvance({ question: t, historique: histoire.current, offres: compacter(offresDispo), profil: resumeProfil(profil) }, ctrl.signal).then(rep => {
+    const corps = { question: t, historique: histoire.current, offres: compacter(offresDispo), profil: resumeProfil(profil) };
+    const question = admin
+      ? avecCle(c => demanderAvance(corps, ctrl.signal, c)).then(x => (x && 'reponse' in x ? x : null))
+      : demanderAvance(corps, ctrl.signal);
+    void question.then(rep => {
       window.clearTimeout(garde);
       if (enCours.current !== ctrl) return; // une autre question est partie entre-temps
       enCours.current = null;
       minuteur.current = window.setTimeout(() => {
         if (!rep) { local(); return; }
         const parId = new Map(offresDispo.map(o => [o.id, o]));
-        const choisies = rep.annonces.filter(a => parId.has(a.id));
+        const choisies = rep.sujet === 'site' ? [] : rep.annonces.filter(a => parId.has(a.id));
         const phrase = typo(rep.reponse);
+        if (rep.sujet === 'site') setAConfier(t);
         if (choisies.length) {
           const resultats = choisies.map(a => ({ offre: parId.get(a.id)!, part: 1, trouves: [], manques: [] }));
           if (d.criteres.length) demandeRef.current = d;
@@ -953,7 +976,7 @@ function Planete({ offres, depuisVisite }: Props) {
         const premier = choisies[0] ? parId.get(choisies[0].id) : undefined;
         const ou = premier ? [premier.lieu.ville, premier.lieu.pays].filter(Boolean)[0] : null;
         finir(phrase, premier ? `${phrase} En tête : ${premier.entreprise}${ou ? `, ${ou}` : ''}.` : phrase,
-          choisies.length || rep.sujet === 'autre' ? 'contente' : 'desolee', choisies, { avance: true, exact: rep.exact });
+          choisies.length || rep.sujet !== 'annonces' ? 'contente' : 'desolee', choisies, { avance: true, exact: rep.exact });
       }, Math.max(0, (reduit ? 120 : 700) - (Date.now() - debut)));
     });
   };
@@ -1161,7 +1184,9 @@ function Planete({ offres, depuisVisite }: Props) {
             {pense ? <span className="kami-points" role="img" aria-label="La planète réfléchit"><i /><i /><i /></span> : parole}
             {parAvance && !pense ? <span className="kami-source" title="Réponse de Claude (Anthropic), à partir des annonces affichées">Raisonnement avancé</span> : null}
           </p>
-          {recherche && !pense ? <button type="button" className="kami-dit-tout" onClick={toutVoir}>Tout voir</button> : null}
+          {aConfier && !pense ? (
+            <button type="button" className="kami-dit-tout est-confier" onClick={() => { window.dispatchEvent(new CustomEvent('kami:demande', { detail: aConfier })); setAConfier(null); }}>Le faire avec Kami</button>
+          ) : recherche && !pense ? <button type="button" className="kami-dit-tout" onClick={toutVoir}>Tout voir</button> : null}
         </div>
         {I ? (
           <article className={`kami-carte${I.neuve ? ' est-neuve' : ''}`}>

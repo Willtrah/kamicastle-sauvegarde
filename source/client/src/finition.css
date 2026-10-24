@@ -234,3 +234,8 @@ html[data-theme="light"][data-ice="true"] .results-heading, html[data-theme="lig
 html[data-theme="light"][data-ice="true"] .studio-sound, html[data-theme="light"][data-nexus="true"] .studio-sound { background: rgba(7, 12, 30, 0.66); color: var(--ink); border-color: var(--line); }
 html[data-theme="light"][data-ice="true"] .nav-note li, html[data-theme="light"][data-nexus="true"] .nav-note li { color: var(--ink); }
 html[data-theme="light"][data-ice="true"] .nav-note, html[data-theme="light"][data-nexus="true"] .nav-note { padding: 10px 12px; }
+/* Nexus en papier clair : les panneaux prennent la teinte du Nexus (rouge par défaut) au lieu du bleu nuit de la glace. */
+html[data-theme="light"][data-nexus="true"] .mode-switch, html[data-theme="light"][data-nexus="true"] .layer,
+html[data-theme="light"][data-nexus="true"] .modes-barre, html[data-theme="light"][data-nexus="true"] .page-heading,
+html[data-theme="light"][data-nexus="true"] .results-heading, html[data-theme="light"][data-nexus="true"] .nav-note,
+html[data-theme="light"][data-nexus="true"] .studio-sound { background-color: rgba(var(--nx-panneau-rgb), 0.7); }

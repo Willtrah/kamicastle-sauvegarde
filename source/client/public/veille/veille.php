@@ -542,6 +542,11 @@ function pertinence(string $titre, string $texte): array
         $s -= 6;
     }
     $vfx = compter('descvfx', $d);
+    // Logiciels 3D (Maya, Blender, Cinema 4D…) : signe d'un poste 3D, sauf sous un intitulé nettement 2D ou motion
+    // design, où ils sont un « plus » (Joanna se sert de Blender et d'After Effects).
+    if (!compter('titre2dnet', $t) || compter('mixte23', $t)) {
+        $vfx += compter('desc3d', $d);
+    }
     if ($vfx >= 2 && !compter('outils2d', $d)) {
         $s -= 5;                                         // « 2D supervisor » en effets visuels (Nuke, Maya…)
     } elseif ($vfx > 0 && $n === 0) {
@@ -1062,6 +1067,8 @@ const VILLES_EUROPE = [
     'athens' => 'GR', 'geneva' => 'CH', 'geneve' => 'CH', 'zurich' => 'CH', 'lausanne' => 'CH', 'luxembourg' => 'LU',
     'limassol' => 'CY', 'valletta' => 'MT', 'ljubljana' => 'SI', 'zagreb' => 'HR', 'bratislava' => 'SK',
 ];
+/** Pays nommés en entier hors d'Europe : ils l'emportent sur un code à deux lettres trompeur (« CH - Shanghai, China »). */
+const HORS_EUROPE = '/\b(china|chine|india|inde|united states|usa|etats-unis|canada|brazil|brasil|bresil|mexico|mexique|japan|japon|korea|coree|vietnam|viet nam|singapore|singapour|australia|australie|indonesia|indonesie|philippines|malaysia|malaisie|thailand|thailande|turkey|turkiye|turquie|ukraine|belarus|bielorussie|russia|russie|israel|united arab emirates|emirats|egypt|egypte|south africa|afrique du sud|argentina|argentine|colombia|colombie|chile|chili|new zealand|nouvelle-zelande|serbia|serbie|morocco|maroc|tunisia|tunisie|algeria|algerie|taiwan|hong kong)\b/u';
 
 /**
  * Situe une annonce. Retourne ['ok' => bool, 'code' => ?string, 'ville' => ?string].
@@ -1088,10 +1095,13 @@ function lieu_europeen(string $ville, string $pays, string $texteLieu, bool $dis
         return ['ok' => false, 'code' => null, 'ville' => null];
     }
     if ($code === null) {
-        foreach (preg_split('/\s*[,;\/|•\-–()]\s*/u', $tout) as $morceau) {
-            $morceau = trim($morceau);
-            if ($morceau === '') {
-                continue;
+        // Les noms entiers d'abord (« Spain », « Barcelona »), les codes à deux lettres ensuite :
+        // « CH - Shanghai, China » est en Chine, pas en Suisse.
+        $morceaux = array_values(array_filter(array_map('trim', preg_split('/\s*[,;\/|•\-–()]\s*/u', $tout)), fn($m) => $m !== ''));
+        usort($morceaux, fn($a, $b) => (strlen($a) <= 2) <=> (strlen($b) <= 2));
+        foreach ($morceaux as $morceau) {
+            if (strlen($morceau) <= 2 && preg_match(HORS_EUROPE, $tout)) {
+                return ['ok' => false, 'code' => null, 'ville' => null];
             }
             $c = code_pays($morceau);
             if ($c === null && isset(VILLES_EUROPE[$morceau])) {
@@ -1122,6 +1132,17 @@ function lieu_europeen(string $ville, string $pays, string $texteLieu, bool $dis
         }
     }
     return ['ok' => false, 'code' => null, 'ville' => $villeNette];
+}
+
+/** Ville lisible à partir d'un lieu écrit « ES - Barcelona, Spain » : « Barcelona » (le pays s'affiche à part). */
+function ville_affichee(string $lieu): string
+{
+    $v = trim((string)preg_replace('/^[A-Z]{2}\s+-\s+/', '', trim($lieu)));
+    $bouts = array_map('trim', explode(',', $v));
+    if (count($bouts) > 1 && code_pays(end($bouts)) !== null) {
+        array_pop($bouts);
+    }
+    return implode(', ', $bouts);
 }
 
 /** Fabrique l'annonce dans le format du site (même forme que les autres sources). */
@@ -1203,10 +1224,11 @@ function source_ats(array $s): array
             break;
         case 'greenhouse':
             foreach (($d['jobs'] ?? []) as $o) {
+                $nomLieu = (string)($o['location']['name'] ?? '');
                 $brutes[] = [
                     'titre' => trim((string)($o['title'] ?? '')), 'lien' => (string)($o['absolute_url'] ?? ''),
                     'desc' => html_vers_texte((string)($o['content'] ?? ''), 6000),
-                    'ville' => (string)($o['location']['name'] ?? ''), 'pays' => '', 'texteLieu' => (string)($o['location']['name'] ?? ''),
+                    'ville' => ville_affichee($nomLieu), 'pays' => '', 'texteLieu' => $nomLieu,
                     'distance' => false,
                     'pub' => date_vers_iso((string)($o['first_published'] ?? $o['updated_at'] ?? '')),
                     'type' => '',
