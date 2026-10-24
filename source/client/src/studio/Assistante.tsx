@@ -219,7 +219,11 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
     if (!l) return;
     const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (l.scrollHeight > l.clientHeight + 4) l.scrollTo({ top: l.scrollHeight, behavior: monte.current && doux ? 'smooth' : 'auto' });
-    else if (monte.current) (l.lastElementChild as HTMLElement | null)?.scrollIntoView({ block: 'nearest', behavior: doux ? 'smooth' : 'auto' });
+    else if (monte.current) {
+      // Le bas de la nouvelle bulle (ses boutons) au-dessus de la saisie ; une très longue bulle se lit depuis son début.
+      const dernier = l.lastElementChild as HTMLElement | null;
+      if (dernier) dernier.scrollIntoView({ block: dernier.getBoundingClientRect().height > window.innerHeight - 300 ? 'start' : 'end', behavior: doux ? 'smooth' : 'auto' });
+    }
     monte.current = true;
   }, [fil.length, pense]);
   // En quittant le tiroir : la question en cours s'arrête et l'aperçu de palette rend la vraie palette.

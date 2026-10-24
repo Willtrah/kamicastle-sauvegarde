@@ -147,7 +147,7 @@ html[data-theme="light"] .retouche-champ { color: var(--kraft); }
 /* Tant que la barre d'onglets est en bas : la conversation défile avec la page, la saisie reste en vue. */
 @media (max-width: 1049px) {
   .assistante-fil { max-height: none; overflow: visible; }
-  .assistante-fil > li { scroll-margin-bottom: calc(200px + env(safe-area-inset-bottom)); }
+  .assistante-fil > li, .assistante-fil :is(button, a, textarea) { scroll-margin-top: 16px; scroll-margin-bottom: calc(200px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 699px) {
