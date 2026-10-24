@@ -212,9 +212,15 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
     void modeAvanceDisponible(ctrl.signal).then(ok => { if (!ctrl.signal.aborted) setAvance(ok); });
     return () => ctrl.abort();
   }, []);
+  // Nouvelle bulle : la conversation défile jusqu'à elle (dans sa propre zone sur grand écran, avec la page sur téléphone).
+  const monte = useRef(false);
   useEffect(() => {
     const l = liste.current;
-    if (l) l.scrollTo({ top: l.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (!l) return;
+    const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (l.scrollHeight > l.clientHeight + 4) l.scrollTo({ top: l.scrollHeight, behavior: monte.current && doux ? 'smooth' : 'auto' });
+    else if (monte.current) (l.lastElementChild as HTMLElement | null)?.scrollIntoView({ block: 'nearest', behavior: doux ? 'smooth' : 'auto' });
+    monte.current = true;
   }, [fil.length, pense]);
   // En quittant le tiroir : la question en cours s'arrête et l'aperçu de palette rend la vraie palette.
   useEffect(() => () => {
@@ -396,7 +402,7 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
   const dernierKami = [...fil].reverse().find(b => b.de === 'kami')?.id;
 
   return (
-    <div className="tiroir assistante">
+    <div className={`tiroir assistante${fil.length ? ' est-commencee' : ''}`}>
       <header className="assistante-tete">
         <Planete humeur={pense ? 'reflechit' : humeur} />
         <div className="assistante-titre">
