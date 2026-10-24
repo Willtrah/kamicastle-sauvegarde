@@ -538,10 +538,10 @@ html[data-theme="dark"] .hero h1 {
 
 .day-sheet dt {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
   color: var(--graphite);
 }
 

@@ -162,6 +162,27 @@ export async function reglagesPlanete(cle: string, corps?: { cle_api?: string; r
   } catch { return { ok: false, err: 'reseau' }; }
 }
 
+// ─── Assistante de la chambre : raisonnement avancé (même clé Anthropic, côté serveur) ──
+export interface ReponseAssistante {
+  sujet: 'modification' | 'question' | 'idee' | 'tiroir' | 'autre';
+  reponse: string;
+  tiroir: string;
+  idee: string;
+  /** Vérifiées par le serveur, puis de nouveau par nettoyerOperations() avant d'être montrées. */
+  operations: unknown[];
+  modele?: string;
+}
+/** Une demande de Joanna sur son site : le serveur répond avec des changements proposés (rien n'est écrit). */
+export async function demanderAssistante(cle: string, corps: unknown, signal?: AbortSignal): Promise<Succes<ReponseAssistante> | Echec> {
+  const entetes: Record<string, string> = { 'Content-Type': 'application/json', 'X-Kami-Cle': normaliserCle(cle) };
+  if (import.meta.env.DEV) entetes['X-Kami-Bac'] = 'test';
+  try {
+    const r = await fetch(new URL('planete/api.php?a=chambre', document.baseURI).toString(), { method: 'POST', headers: entetes, body: JSON.stringify(corps), cache: 'no-store', ...(signal ? { signal } : {}) });
+    const texte = await r.text();
+    try { return JSON.parse(texte); } catch { return { ok: false, err: 'indisponible' }; }
+  } catch { return { ok: false, err: signal?.aborted ? 'delai' : 'reseau' }; }
+}
+
 export function normaliserIdees(brut: unknown): Idee[] {
   return (Array.isArray(brut) ? brut : [])
     .filter((i: any) => i && typeof i.texte === 'string' && typeof i.id === 'string')

@@ -9,7 +9,8 @@ import { useEffect, useRef } from 'react';
  * - Balayage horizontal (scan beam)
  * - Flux de données binaires
  * - Grille perspective au sol
- * - Réagit au niveau de fusion via CSS var --nexus-fusion
+ * - Réagit au niveau de fusion via CSS var --nexus-fusion (pilotée par l'hologramme, gardée pour tout le site)
+ * - En orbite : les noms des studios des dernières vraies annonces (sinon les signes du Nexus)
  */
 
 const MATRIX_CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789ABCDEFabcdef∞⬡ΔΩ≡';
@@ -19,8 +20,10 @@ interface NCube { x: number; y: number; z: number; vx: number; vy: number; vz: n
 interface NParticle { x: number; y: number; vx: number; vy: number; alpha: number; size: number; }
 interface MatrixCol { x: number; y: number; speed: number; chars: string[]; alpha: number; }
 
-export function NexusCanvas({ active }: { active: boolean }) {
+export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquettes?: string[] }) {
   const cvRef = useRef<HTMLCanvasElement>(null);
+  const etiquettesRef = useRef<string[]>([]);
+  etiquettesRef.current = (etiquettes ?? []).filter(Boolean).slice(0, 8).map(e => (e.length > 20 ? `${e.slice(0, 19)}…` : e));
 
   useEffect(() => {
     if (!active) return;
@@ -345,7 +348,8 @@ export function NexusCanvas({ active }: { active: boolean }) {
 
       // ── Labels orbitaux ───────────────────────────────────────────────────
       const labelR = minDim * 0.32;
-      const labels = ['999Hz', 'NEXUS', '∞', '⬡', 'KAMI', 'Δ'];
+      const reels = etiquettesRef.current;
+      const labels = reels.length >= 3 ? reels : ['999Hz', 'NEXUS', '∞', '⬡', 'KAMI', 'Δ'];
       ctx.save();
       ctx.font = `${Math.max(9, minDim * 0.013)}px "Space Grotesk", monospace`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';

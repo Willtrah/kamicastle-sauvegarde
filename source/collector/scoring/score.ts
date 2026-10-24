@@ -179,7 +179,9 @@ export function analyserOffre(offre: OffreAScorer, profil: Profil): Analyse {
   if (principale && meilleure) {
     const sp = profil.specialites[principale];
     notesSpec.push(`Intitulé${DP} ${meilleure.explication} → ${pointsIntitule}/${MAX_INTITULE}.`);
-    pointsForts.push(`Spécialité ${LIBELLE_SPECIALITE[principale].toLowerCase()} (expériences ou formation citées au CV)`);
+    // « cut-out 2D » et non « cut-out 2d » : on ne baisse que la première lettre du libellé.
+    const libelle = LIBELLE_SPECIALITE[principale];
+    pointsForts.push(`Spécialité ${libelle.charAt(0).toLowerCase()}${libelle.slice(1)} (expériences ou formation citées au CV)`);
   } else {
     notesSpec.push(`Intitulé${DP} aucune des trois spécialités reconnue → 0/${MAX_INTITULE}.`);
   }

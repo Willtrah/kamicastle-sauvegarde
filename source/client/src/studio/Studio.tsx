@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ElementType, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import {
-  CONTENU_DEFAUT, ajouterIdee, changerCle, majIdee, normaliserIdees, cleMemorisee, majMur, memoriserCle, normaliserCarnet, normaliserContenu, oublierCle, ouvrirChambre, reglagesPlanete,
+  CONTENU_DEFAUT, ajouterIdee, changerCle, demanderAssistante, majIdee, normaliserIdees, cleMemorisee, majMur, memoriserCle, normaliserCarnet, normaliserContenu, oublierCle, ouvrirChambre, reglagesPlanete,
   lireContenuPublic, sauverCarnet, sauverSite, supprimerOeuvre, televerser,
   type Carnet, type Contenu, type Echec, type Idee, type MetaOeuvre, type MurItem, type Note,
 } from './api';
@@ -40,6 +40,8 @@ interface StudioCtx {
   nouvelleCle: (cle: string) => Promise<boolean>;
   /** Raisonnement avancé de la planète : lire l'état (sans argument) ou le régler. */
   planete: (corps?: Parameters<typeof reglagesPlanete>[1]) => ReturnType<typeof reglagesPlanete>;
+  /** L'assistante de la chambre (raisonnement avancé) : propose des changements, n'écrit rien. */
+  assistante: (corps: unknown, signal?: AbortSignal) => ReturnType<typeof demanderAssistante>;
 }
 
 const Ctx = createContext<StudioCtx | null>(null);
@@ -249,6 +251,11 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     return reglagesPlanete(cle.current, corps);
   }, []);
 
+  const assistante = useCallback<StudioCtx['assistante']>(async (corps, signal) => {
+    if (!cle.current) return { ok: false, err: 'cle' };
+    return demanderAssistante(cle.current, corps, signal);
+  }, []);
+
   const setEdition = useCallback((b: boolean) => { setEditionEtat(b); if (!b) void envoyer(); }, [envoyer]);
 
   // Avant de quitter la page, on termine l'enregistrement en cours.
@@ -261,8 +268,8 @@ export function StudioProvider({ children }: { children: ReactNode }) {
 
   const valeur = useMemo<StudioCtx>(() => ({
     contenu, charge, indisponible, admin, edition, setEdition, carnet, idees, etat, derniereSauvegarde,
-    ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete,
-  }), [contenu, charge, indisponible, admin, edition, setEdition, carnet, idees, etat, derniereSauvegarde, ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete]);
+    ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete, assistante,
+  }), [contenu, charge, indisponible, admin, edition, setEdition, carnet, idees, etat, derniereSauvegarde, ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete, assistante]);
 
   return <Ctx.Provider value={valeur}>{children}</Ctx.Provider>;
 }
