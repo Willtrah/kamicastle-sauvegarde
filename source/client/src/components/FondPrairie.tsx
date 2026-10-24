@@ -12,10 +12,10 @@ type Teintes = {
 };
 
 const SOIR: Teintes = {
-  ciel: ['#0b1a2e', '#1f3d4f', '#d9a95f'], astre: '#f6efd8', halo: 'rgba(246,239,216,0.18)',
-  loin: '#24483c', arbresLoin: '#1b382d', milieu: '#2a5a3b', pres: '#2f6b3c',
-  herbe: ['#2c6e38', '#3a8442', '#4f9c49'], pointe: '#8cc768', tronc: '#3a2a1f',
-  feuilles: ['#1f4d2b', '#2f6a35', '#4c8b43'], fleurs: ['#f2c46b', '#f4dce6'], voile: 'rgba(4,10,8,0.38)',
+  ciel: ['#0f2340', '#3d5f80', '#f0b070'], astre: '#fff3d1', halo: 'rgba(255,226,160,0.42)',
+  loin: '#2f5d4a', arbresLoin: '#24493a', milieu: '#356f45', pres: '#3b7f44',
+  herbe: ['#357f3d', '#47974a', '#5fae52'], pointe: '#9fd572', tronc: '#4a3324',
+  feuilles: ['#25592f', '#357a3b', '#57a049'], fleurs: ['#ffd27a', '#ffe3ef'], voile: 'rgba(4,10,12,0.28)',
 };
 const JOUR: Teintes = {
   ciel: ['#8fcbe8', '#cfeaf2', '#fbf1d3'], astre: '#fff6d6', halo: 'rgba(255,240,190,0.35)',
@@ -77,25 +77,26 @@ function Prairie({ dark }: { dark: boolean }) {
     <svg className="fond-prairie" viewBox={`0 0 ${L} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="fp-ciel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={c.ciel[0]} /><stop offset="0.55" stopColor={c.ciel[1]} /><stop offset="0.8" stopColor={c.ciel[2]} />
+          <stop offset="0" stopColor={c.ciel[0]} /><stop offset="0.38" stopColor={c.ciel[1]} /><stop offset="0.62" stopColor={c.ciel[2]} />
         </linearGradient>
         <radialGradient id="fp-halo"><stop offset="0" stopColor={c.halo} /><stop offset="1" stopColor="rgba(0,0,0,0)" /></radialGradient>
         <linearGradient id="fp-voile" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={c.voile} stopOpacity="0.55" /><stop offset="1" stopColor={c.voile} />
+          <stop offset="0" stopColor={c.voile} stopOpacity="0.35" /><stop offset="0.6" stopColor={c.voile} stopOpacity="0.15" /><stop offset="1" stopColor={c.voile} />
         </linearGradient>
       </defs>
       <rect width={L} height={H} fill="url(#fp-ciel)" />
-      <circle cx="1240" cy="210" r="190" fill="url(#fp-halo)" />
-      <circle cx="1240" cy="210" r="46" fill={c.astre} />
+      <circle cx="1240" cy="330" r="260" fill="url(#fp-halo)" />
+      <circle cx="1240" cy="330" r="54" fill={c.astre} />
       {/* Collines lointaines et leur rangée d'arbres */}
-      {loin.map((a, i) => <circle key={i} cx={a.x} cy={640 - (i % 3) * 6} r={a.r} fill={c.arbresLoin} />)}
-      <path d="M0 650 C240 600 420 610 640 640 C860 670 1060 600 1280 615 C1440 625 1540 640 1600 630 L1600 1000 L0 1000Z" fill={c.loin} />
-      <path d="M0 735 C260 690 520 700 760 735 C1000 770 1260 700 1600 720 L1600 1000 L0 1000Z" fill={c.milieu} />
-      <Arbre x={1080} y={760} k={0.42} c={c} />
-      <Arbre x={300} y={750} k={0.36} c={c} miroir />
-      <path d="M0 830 C300 790 600 800 900 830 C1180 858 1400 812 1600 820 L1600 1000 L0 1000Z" fill={c.pres} />
-      <Arbre x={140} y={930} k={1.05} c={c} />
-      <Arbre x={1470} y={940} k={0.95} c={c} miroir />
+      {loin.map((a, i) => <circle key={i} cx={a.x} cy={560 - (i % 3) * 6} r={a.r} fill={c.arbresLoin} />)}
+      <path d="M0 570 C240 520 420 530 640 560 C860 590 1060 520 1280 535 C1440 545 1540 560 1600 550 L1600 1000 L0 1000Z" fill={c.loin} />
+      <path d="M0 680 C260 635 520 645 760 680 C1000 715 1260 645 1600 665 L1600 1000 L0 1000Z" fill={c.milieu} />
+      <Arbre x={1080} y={705} k={0.5} c={c} />
+      <Arbre x={560} y={690} k={0.4} c={c} miroir />
+      <Arbre x={300} y={700} k={0.46} c={c} miroir />
+      <path d="M0 800 C300 760 600 770 900 800 C1180 828 1400 782 1600 790 L1600 1000 L0 1000Z" fill={c.pres} />
+      <Arbre x={120} y={940} k={1.45} c={c} />
+      <Arbre x={1500} y={950} k={1.35} c={c} miroir />
       {[0, 1, 2].map(t => <g key={t} className={`fp-vent fp-v${t}`}>{herbe[0]!.filter(b => b.t === t).map((b, i) => <path key={i} d={b.d} fill={c.herbe[t]} />)}</g>)}
       {fleurs.map((f, i) => <circle key={i} cx={f.x} cy={f.y} r={f.r} fill={c.fleurs[f.t]} />)}
       {[0, 1, 2].map(t => <g key={t} className={`fp-vent fp-v${t}`}>{herbe[1]!.filter(b => b.t === t).map((b, i) => <path key={i} d={b.d} fill={t === 2 ? c.pointe : c.herbe[t]} />)}</g>)}

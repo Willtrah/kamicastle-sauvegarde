@@ -158,6 +158,7 @@ export default function App() {
   useEffect(()=>{document.documentElement.dataset.palette=ice?'nuit':nexus?(contenu.theme.nexus==='bleu'?'nuit':'braise'):contenu.theme.palette;},[ice,nexus,contenu.theme.palette,contenu.theme.nexus]);
   useEffect(()=>{appliquerPalettePerso(!ice&&!nexus&&contenu.theme.palette==='perso'?contenu.theme.perso:null,!dark);},[ice,nexus,dark,contenu.theme.palette,contenu.theme.perso]);
   useEffect(()=>{appliquerTeinte(contenu.theme.nexus);},[contenu.theme.nexus]);
+  useEffect(()=>{document.documentElement.dataset.fond=contenu.theme.fond;},[contenu.theme.fond]);
   // Entrée discrète vers la chambre : cinq clics rapides sur le sceau du menu.
   const clicsSceau=useRef({n:0,t:0});
   const sceauKami=(e:React.MouseEvent)=>{const now=Date.now(),c=clicsSceau.current;c.n=now-c.t<1500?c.n+1:1;c.t=now;if(c.n>=5){c.n=0;e.preventDefault();location.hash='chambre';}};
