@@ -13,6 +13,9 @@ import { contient, contientUn, normaliser, retirer } from '../collector/scoring/
 import { COMPETENCES, FAUX_AMIS, LANGUES, LOGICIELS, MOTS_JUNIOR, MOTS_SENIOR, MOTS_SPECIALITE, PAYS, VILLES } from '../collector/scoring/vocabulaire';
 import { THEMES, THEME_PAR_CLE } from './themes-planete';
 import { LIBELLE_CONTRAT, type Contrat, type OffreAnalysee, type Specialite } from './types';
+import { typo } from './texte-fr';
+
+export { typo };
 
 export type TypeCritere =
   | 'specialite' | 'metier' | 'logiciel' | 'secteur' | 'theme' | 'lieu' | 'contrat' | 'distance' | 'niveau' | 'langue' | 'recence' | 'profil' | 'mot';
@@ -635,10 +638,6 @@ export function resume(d: Demande): string {
   return morceaux.join(', ');
 }
 
-/** Typographie française : espace insécable dans les guillemets, espace fine avant « : ? ! ; ». */
-export function typo(s: string): string {
-  return s.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([:?!;])/g, '\u202f$1').replace(/ %/g, '\u00a0%');
-}
 
 /** Réponse à une petite phrase : courte, puis retour aux annonces. */
 function petitePhrase(i: Intention, total: number): string {

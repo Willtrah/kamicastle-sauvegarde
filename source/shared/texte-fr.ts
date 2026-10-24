@@ -36,3 +36,8 @@ export function dansLieu(lieu: { ville?: string | null; pays?: string | null }, 
 
 /** « 75 % » avec espace insécable. */
 export const pourcent = (n: number) => `${Math.round(n)} %`;
+
+/** Typographie française : espace insécable dans les guillemets, espace fine avant « : ? ! ; », insécable avant %. */
+export function typo(s: string): string {
+  return s.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([:?!;])/g, '\u202f$1').replace(/ %/g, '\u00a0%');
+}

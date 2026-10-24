@@ -4,6 +4,7 @@ import { useStudio } from './Studio';
 import { FeuxDeFee, Sceau } from './Decors';
 import { TiroirIdees } from './BoiteIdees';
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
+const TiroirAssistante = lazy(() => import('./Assistante'));
 import { playPorteChambreSound } from '../utils/sound';
 
 const aleatoire = () => (Math.random().toString(36) + '00000000').slice(2, 10);
@@ -428,14 +429,25 @@ function ReglagePlanete() {
 
 // ─── La chambre ──────────────────────────────────────────────────────────────
 const TIROIRS = [
-  ['mur', 'Le mur', '❖'], ['idees', 'Boîte à idées', '☁'], ['mots', 'Mes mots', '✎'], ['dessin', 'Dessiner', '✐'], ['ambiance', 'L’ambiance', '☾'],
+  ['assistante', 'Assistante', ''], ['mur', 'Le mur', '❖'], ['idees', 'Boîte à idées', '☁'], ['mots', 'Mes mots', '✎'], ['dessin', 'Dessiner', '✐'], ['ambiance', 'L’ambiance', '☾'],
   ['commissions', 'Commissions', '✦'], ['carnet', 'Carnet', '❡'], ['cle', 'La clé', '⚷'],
 ] as const;
 type TiroirId = (typeof TIROIRS)[number][0];
 
+/** La petite planète de l'assistante, à la taille des signes du menu. */
+function SignePlanete() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style={{ verticalAlign: '-4px' }}>
+      <circle cx="12" cy="12" r="6.4" fill="currentColor" />
+      <path d="M2.6 13.2c1.6 2.2 18 0 18.8-3.1" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity=".75" transform="rotate(-8 12 12)" />
+      <circle cx="10" cy="11.6" r=".9" fill="#2b1236" /><circle cx="14" cy="11.6" r=".9" fill="#2b1236" />
+    </svg>
+  );
+}
+
 function Piece({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
   const { contenu, setEdition, idees } = useStudio();
-  const [tiroir, setTiroir] = useState<TiroirId>('mur');
+  const [tiroir, setTiroir] = useState<TiroirId>('assistante');
   useEffect(() => { playPorteChambreSound(); }, []);
   const nbPublic = contenu.mur.filter(m => m.public).length;
   return (
@@ -455,9 +467,10 @@ function Piece({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null
       </header>
       <div className="piece-corps">
         <nav className="tiroirs" aria-label="Tiroirs de la chambre">
-          {TIROIRS.map(([id, nom, signe]) => <button key={id} type="button" aria-current={tiroir === id ? 'true' : undefined} onClick={() => setTiroir(id)}><span aria-hidden="true">{signe}</span>{nom}{id === 'idees' && idees.some(i => !i.fait) && <b className="tiroir-pastille">{idees.filter(i => !i.fait).length}</b>}</button>)}
+          {TIROIRS.map(([id, nom, signe]) => <button key={id} type="button" aria-current={tiroir === id ? 'true' : undefined} onClick={() => setTiroir(id)}><span aria-hidden="true">{id === 'assistante' ? <SignePlanete /> : signe}</span>{nom}{id === 'idees' && idees.some(i => !i.fait) && <b className="tiroir-pastille">{idees.filter(i => !i.fait).length}</b>}</button>)}
         </nav>
         <div className="tiroir-zone">
+          {tiroir === 'assistante' && <Suspense fallback={<p className="muted">La planète arrive…</p>}><TiroirAssistante ouvrirTiroir={setTiroir} /></Suspense>}
           {tiroir === 'mur' && <TiroirMur />}
           {tiroir === 'idees' && <TiroirIdees />}
           {tiroir === 'mots' && <TiroirMots />}
