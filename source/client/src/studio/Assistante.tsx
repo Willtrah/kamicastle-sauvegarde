@@ -20,7 +20,7 @@ import { typo } from '../../../shared/texte-fr';
 import { modeAvanceDisponible, resumeProfil } from '../components/planete-avancee';
 import { IconeMicro, MESSAGES_DICTEE, ajouterSegment, useDictee } from './BoiteIdees';
 import { PALETTES, type Contenu, type ReponseAssistante } from './api';
-import { PropositionEvolution, SuiviEvolution, messageErreur, useEvolutions } from './Pouvoirs';
+import { CarteImage, type BulleImage, PropositionEvolution, SuiviEvolution, messageErreur, useEvolutions } from './Pouvoirs';
 import { paletteDepuisTexte } from '../../../shared/palette-perso';
 import { TEINTES_NEXUS } from '../nexus';
 import { appliquerPalettePerso } from '../palette';
@@ -52,6 +52,7 @@ interface Bulle {
   choix?: string[];
   /** Une évolution du code proposée (consigne pour Claude Code), puis lancée (ref) ou écartée. */
   evo?: { consigne: string; ref?: string; ecartee?: boolean; erreur?: string };
+  img?: BulleImage;
   /** Ce que Kami vient de retenir, ou d'oublier. */
   retenu?: string;
   oublie?: boolean;
@@ -402,6 +403,11 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
       ...(tiroir ? { tiroir } : {}), ...(r.sujet === 'idee' && r.idee ? { idee: r.idee } : {}),
       ...(r.retenu ? { retenu: r.retenu } : {}), ...(r.oublie ? { oublie: true } : {}),
     };
+    if (r.image && r.image.trim().length >= 8) {
+      ajouter({ ...base, img: { description: r.image.trim(), format: '16:9' } });
+      humer('surprise');
+      return;
+    }
     if (r.sujet === 'evolution' && r.evolution) {
       ajouter({ ...base, evo: { consigne: r.evolution } });
       humer('surprise');
@@ -536,6 +542,7 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
                 onEcarter={() => maj(b.id, { evo: { ...b.evo!, ecartee: true } })} onRegler={() => ouvrirTiroir('cle')}
               />
             ))}
+            {b.img && <CarteImage img={b.img} onChange={i => maj(b.id, { img: i })} onRegler={() => ouvrirTiroir('cle')} />}
             {(b.retenu || b.oublie) && <p className="bulle-note bulle-memoire">{b.retenu ? `Retenu : « ${b.retenu} »` : 'Souvenir effacé.'}</p>}
             {(b.tiroir || b.lien || b.ecrire || (b.idee && !b.evo)) && (
               <div className="bulle-actions">

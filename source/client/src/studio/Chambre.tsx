@@ -6,7 +6,7 @@ import { TEINTES_NEXUS } from '../nexus';
 import { DECORS } from '../../../shared/decors';
 import { FeuxDeFee, Sceau } from './Decors';
 import { TiroirIdees } from './BoiteIdees';
-import { MemoireKami, ReglageGithub } from './Pouvoirs';
+import { MemoireKami, ReglageGithub, ReglageHiggsfield } from './Pouvoirs';
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
 const TiroirAssistante = lazy(() => import('./Assistante'));
 import { playPorteChambreSound } from '../utils/sound';
@@ -402,6 +402,7 @@ function TiroirCle() {
       </form>
       <ReglagePlanete />
       <ReglageGithub />
+      <ReglageHiggsfield />
       <MemoireKami />
       <h3 className="tiroir-sous">Quitter la chambre</h3>
       <p className="tiroir-intro">Referme la porte sur cet appareil. Il faudra la clé pour rentrer à nouveau.</p>

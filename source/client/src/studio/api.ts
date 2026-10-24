@@ -40,7 +40,7 @@ export interface MurItem {
 export interface Contenu {
   v: 1; maj: string | null;
   site: { nom: string; accroche: string; bio: string; dispo: string; liens: Liens };
-  theme: { palette: PaletteChoisie; mode: '' | 'dark' | 'light'; nexus: TeinteNexus; perso: PalettePerso | null; fond: string };
+  theme: { palette: PaletteChoisie; mode: '' | 'dark' | 'light'; nexus: TeinteNexus; perso: PalettePerso | null; fond: string; photo: string };
   textes: Record<string, string>;
   commissions: { ouvert: boolean; intro: string; tarifs: Tarif[]; conditions: string; places: string };
   mur: MurItem[];
@@ -55,7 +55,7 @@ export const CONTENU_DEFAUT: Contenu = {
     nom: 'Kami', accroche: 'Animatrice 2D cut-out · artiste · cosplayeuse', bio: '', dispo: '',
     liens: { instagram: 'https://www.instagram.com/kamikami_art_cos/', linkedin: '', email: '', reel: '', portfolio: '' },
   },
-  theme: { palette: 'nuit', mode: '', nexus: 'rouge', perso: null, fond: 'ciel' },
+  theme: { palette: 'nuit', mode: '', nexus: 'rouge', perso: null, fond: 'ciel', photo: '' },
   textes: {},
   commissions: { ouvert: false, intro: '', tarifs: [], conditions: '', places: '' },
   mur: [],
@@ -74,6 +74,7 @@ export function normaliserContenu(brut: unknown): Contenu {
   const mode = b.theme?.mode === 'dark' || b.theme?.mode === 'light' ? b.theme.mode : '';
   const nexus: TeinteNexus = estTeinte(b.theme?.nexus) ? b.theme.nexus : 'rouge';
   const fond = estDecor(b.theme?.fond) ? b.theme.fond : 'ciel';
+  const photo = typeof b.theme?.photo === 'string' && /^medias[\w-]*\/[\w-]+\.(webp|jpe?g|png)$/.test(b.theme.photo) ? b.theme.photo : '';
   const textes: Record<string, string> = {};
   if (b.textes && typeof b.textes === 'object' && !Array.isArray(b.textes)) {
     for (const [k, v] of Object.entries(b.textes)) if (typeof v === 'string') textes[k] = v;
@@ -95,7 +96,7 @@ export function normaliserContenu(brut: unknown): Contenu {
         reel: chaine(l.reel), portfolio: chaine(l.portfolio),
       },
     },
-    theme: { palette, mode, nexus, perso, fond },
+    theme: { palette, mode, nexus, perso, fond, photo },
     textes,
     commissions: {
       ouvert: Boolean(c.ouvert), intro: chaine(c.intro), conditions: chaine(c.conditions), places: chaine(c.places),
@@ -183,6 +184,8 @@ export interface ReponseAssistante {
   /** Ce que Kami vient de retenir (vide sinon), et si elle vient d'oublier un souvenir. */
   retenu?: string;
   oublie?: boolean;
+  /** Une image à créer avec Higgsfield : la description (en anglais), que Joanna relit avant de lancer. */
+  image?: string;
   /** Vérifiées par le serveur, puis de nouveau par nettoyerOperations() avant d'être montrées. */
   operations: unknown[];
   modele?: string;
@@ -217,6 +220,14 @@ export const reglerGithub = (cle: string, corps: { jeton: string } | { retirer: 
 export const listerEvolutions = (cle: string) => appelerPlanete<{ github: EtatGithub; evolutions: Evolution[] }>('evolutions', cle);
 export const lancerEvolution = (cle: string, demande: string, titre: string) => appelerPlanete<{ evolution: Evolution }>('evoluer', cle, { demande, titre });
 export const annulerEvolution = (cle: string, ref: string) => appelerPlanete<{ evolution: Evolution }>('annuler_evolution', cle, { ref });
+
+/** Les images créées par Kami avec Higgsfield (Claude ne génère pas d'image). */
+export interface EtatHiggs { actif: boolean; fin: string; modele: string; message: string; maj: string }
+export interface ImageKami { ref: string; etat: 'en_cours' | 'prete' | 'echec'; description: string; format: string; fichier: string; erreur: string; date: string }
+export const FORMATS_IMAGE = ['16:9', '21:9', '4:3', '1:1', '3:4', '9:16'] as const;
+export const lireImages = (cle: string) => appelerPlanete<{ higgsfield: EtatHiggs; images: ImageKami[] }>('images', cle);
+export const reglerHiggs = (cle: string, corps: { id: string; secret: string; modele: string } | { retirer: true }) => appelerPlanete<{ higgsfield: EtatHiggs }>('images_regler', cle, corps);
+export const creerImage = (cle: string, description: string, format: string) => appelerPlanete<{ image: ImageKami }>('image_creer', cle, { description, format });
 /** Une demande de Joanna sur son site : le serveur répond avec des changements proposés (rien n'est écrit). */
 export async function demanderAssistante(cle: string, corps: unknown, signal?: AbortSignal): Promise<Succes<ReponseAssistante> | Echec> {
   const entetes: Record<string, string> = { 'Content-Type': 'application/json', 'X-Kami-Cle': normaliserCle(cle) };

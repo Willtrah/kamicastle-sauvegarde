@@ -565,3 +565,8 @@ html[data-theme="light"] .feux-de-fee .fil { stroke: rgba(158, 109, 36, 0.5); }
 .chambre-entree:hover, .chambre-entree:focus-visible { transform: translateY(-2px); box-shadow: 0 0 32px rgba(253, 231, 181, 0.6); }
 .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 @media (max-width: 560px) { .chambre-entree { padding: 8px 13px; font-size: 0.74rem; } }
+
+/* Les images de Kami dans le tiroir La clé */
+.images-kami { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.images-kami li { display: grid; gap: 8px; }
+.images-kami img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--glass-border); }
