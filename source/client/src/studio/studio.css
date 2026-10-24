@@ -52,11 +52,67 @@
 }
 .dock-bouton:hover { border-color: rgba(var(--pal-warm-rgb), 0.7); background: rgba(var(--pal-warm-rgb), 0.12); transform: translateY(-1px); }
 .dock-bouton[aria-pressed="true"] { background: rgba(var(--pal-warm-rgb), 0.22); border-color: var(--pal-warm); color: var(--pal-warm); }
-.dock-bouton.discret { padding: 7px 9px; }
+.dock-bouton.discret { padding: 7px 12px; }
+.dock-bouton { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.dock-kami { color: var(--pal-warm); border-color: rgba(var(--pal-warm-rgb), 0.55); }
+.dock-kami[aria-expanded="true"] { background: rgba(var(--pal-warm-rgb), 0.22); border-color: var(--pal-warm); }
 @media (max-width: 1049px) {
   .dock { left: 10px; right: 10px; bottom: 88px; justify-content: space-between; padding: 6px 8px; }
   .dock .etat-sauvegarde { display: none; }
 }
+
+/* ── Kami sur toutes les pages : le panneau du bouton « Kami » ─────────────── */
+.kami-panneau {
+  position: fixed; z-index: 61; right: 20px; bottom: 92px;
+  width: min(460px, calc(100vw - 40px)); max-height: calc(100dvh - 130px); overflow-y: auto; overscroll-behavior: contain;
+  border-radius: 26px; background: var(--glass-elevated); border: 1px solid rgba(var(--pal-warm-rgb), 0.45);
+  backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 34px rgba(var(--pal-warm-rgb), 0.16);
+  animation: kami-panneau-entree 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes kami-panneau-entree { from { transform: translateY(14px); opacity: 0; } }
+.kami-panneau .tiroir.assistante { padding: 18px 16px 14px; margin: 0; border: 0; background: transparent; box-shadow: none; }
+.kami-panneau .assistante-tete { padding-right: 48px; }
+.kami-panneau-fermer {
+  position: sticky; float: right; top: 10px; margin: 10px 10px -54px 0; z-index: 2;
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--glass); color: var(--ink); cursor: pointer;
+}
+.kami-panneau-fermer svg { width: 18px; height: 18px; }
+.kami-panneau-fermer:hover { border-color: rgba(var(--pal-warm-rgb), 0.7); }
+@media (max-width: 1049px) {
+  .kami-panneau { left: 8px; right: 8px; width: auto; bottom: 150px; max-height: calc(100dvh - 180px); }
+}
+@media (prefers-reduced-motion: reduce) { .kami-panneau { animation: none; } }
+
+/* ── Évolutions du code et mémoire de Kami ─────────────────────────────────── */
+.evolution { margin-top: 10px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); display: grid; gap: 10px; }
+.evolution.est-proposee { border-color: rgba(var(--pal-warm-rgb), 0.45); background: rgba(var(--pal-warm-rgb), 0.06); }
+.evolution.est-publiee { border-color: rgba(110, 231, 168, 0.5); }
+.evolution.est-echec, .evolution.est-perdue, .evolution.est-refusee { border-color: rgba(255, 107, 107, 0.45); }
+.evolution-consigne { margin: 0; padding: 10px 14px; border-left: 3px solid var(--pal-warm); border-radius: 4px 12px 12px 4px; background: rgba(0, 0, 0, 0.18); white-space: pre-wrap; font-size: 0.92rem; line-height: 1.5; }
+.evolution textarea { width: 100%; }
+.evolution-note { margin: 0; font-size: 0.82rem; color: var(--graphite); line-height: 1.45; }
+.evolution-etat { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.evolution-etat strong { font: 700 0.9rem 'Space Grotesk', sans-serif; }
+.evolution-etat span:last-child { font-size: 0.86rem; color: var(--graphite); }
+.evolution-resume { margin: 0; white-space: pre-wrap; line-height: 1.5; font-size: 0.92rem; }
+.evolution-erreur { margin: 0; font-size: 0.84rem; color: #ffb4b4; }
+.evolution-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--graphite); }
+.evolution-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.evolution-actions .btn, .evolution .retouche-actions .btn { min-height: 44px; }
+.evolution-aide { margin: 4px 0 14px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); }
+.evolution-aide summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.evolution-aide ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; line-height: 1.45; }
+.evolutions-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.evolution-titre { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.evolution-titre time { font-size: 0.8rem; color: var(--graphite); }
+.memoire-liste { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.memoire-liste li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+.memoire-liste .btn { min-height: 44px; flex: none; }
+.bulle-memoire { font-style: italic; }
+html[data-theme="light"] .evolution-consigne { background: rgba(20, 14, 60, 0.05); }
+html[data-theme="light"] .evolution-erreur { color: #b91c1c; }
 
 .etat-sauvegarde { display: inline-flex; align-items: center; gap: 8px; font: 500 0.76rem 'Space Grotesk', sans-serif; color: var(--graphite); }
 .etat-sauvegarde i { width: 8px; height: 8px; border-radius: 50%; background: rgba(var(--pal-cool-rgb), 0.5); }
@@ -305,7 +361,7 @@ div.polaroid-bouton { cursor: default; }
 .champ { display: grid; gap: 6px; }
 .champ-nom { font: 700 0.78rem 'Space Grotesk', sans-serif; letter-spacing: 0.04em; color: var(--ink); }
 .champ small { color: var(--graphite); font-size: 0.8rem; }
-.tiroir input:not([type="checkbox"]):not([type="file"]), .tiroir textarea, .tiroir select {
+.tiroir input:not([type="checkbox"]):not([type="file"]):not([type="color"]), .tiroir textarea, .tiroir select {
   width: 100%; border-radius: 12px; border: 1px solid var(--line); background: rgba(5, 5, 13, 0.55); color: var(--ink);
   font: 400 1rem/1.5 'Atkinson Next', sans-serif; padding: 11px 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -479,7 +535,7 @@ html[data-theme="light"] .porte { background: radial-gradient(ellipse 70% 55% at
 html[data-theme="light"] .porte-formulaire h1, html[data-theme="light"] .porte-champ input { color: #f6f5ff; }
 html[data-theme="light"] .porte-texte, html[data-theme="light"] .porte-souvenir, html[data-theme="light"] .porte-retour { color: #cfc9ee; }
 html[data-theme="light"] .tiroirs, html[data-theme="light"] .tiroir-zone { background: rgba(255, 255, 255, 0.88); }
-html[data-theme="light"] .tiroir input:not([type="checkbox"]), html[data-theme="light"] .tiroir textarea, html[data-theme="light"] .tiroir select { background: #fff; }
+html[data-theme="light"] .tiroir input:not([type="checkbox"]):not([type="color"]), html[data-theme="light"] .tiroir textarea, html[data-theme="light"] .tiroir select { background: #fff; }
 html[data-theme="light"] .tiroir .idee-zone { background: #fff !important; }
 html[data-theme="light"] .atelier-liens a, html[data-theme="light"] .showreel-bouton { color: var(--ink); }
 html[data-theme="light"] .feux-de-fee .fil { stroke: rgba(158, 109, 36, 0.5); }

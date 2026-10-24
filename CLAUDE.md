@@ -14,3 +14,4 @@ Les règles du projet font autorité :
 - Aucun secret dans le dépôt. La clé Anthropic du site vit sur le serveur (`kami_prive/planete.json`), hors de Git.
 - Interface en français, tutoiement. Le site ne postule jamais et n'envoie rien à la place de Joanna.
 - Les issues « idée de Kami » viennent de la boîte à idées de la chambre : fais ce que l'idée demande, rien de plus, et pose une question dans l'issue si elle est floue.
+- Les évolutions lancées par Kami depuis la chambre passent par `.github/workflows/kami-evolution.yml` : tu modifies seulement les fichiers ; le workflow vérifie (types, tests, construction), enregistre, publie et sait annuler. Consignes : `.github/kami/consignes-evolution.md`.

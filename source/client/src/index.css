@@ -1421,7 +1421,7 @@ label {
   color: var(--graphite);
 }
 
-input:not([type="checkbox"]), select, textarea {
+input:not([type="checkbox"]):not([type="color"]), select, textarea {
   width: 100%;
   min-height: 44px;
   padding: 9px 13px;
@@ -1433,10 +1433,10 @@ input:not([type="checkbox"]), select, textarea {
   font-weight: 400;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-html[data-theme="light"] :is(input:not([type="checkbox"]), select, textarea) {
+html[data-theme="light"] :is(input:not([type="checkbox"]):not([type="color"]), select, textarea) {
   background: rgba(255, 255, 255, 0.9);
 }
-:is(input:not([type="checkbox"]), select, textarea):focus {
+:is(input:not([type="checkbox"]):not([type="color"]), select, textarea):focus {
   border-color: var(--cobalt);
   box-shadow: 0 0 0 3px rgba(var(--pal-cool-rgb), 0.18);
   outline: none;

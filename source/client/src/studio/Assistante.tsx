@@ -1,10 +1,12 @@
 /**
- * Tiroir « Assistante » de la chambre : la Planète Kami aide Joanna à changer son site.
+ * Kami dans la chambre (tiroir « Kami », et le panneau flottant sur toutes les pages quand la chambre est ouverte) :
+ * la Planète Kami change le site avec Joanna.
  *
  * Elle écrit ou dicte ; le moteur local (shared/assistant-chambre.ts) comprend les demandes nettes, le
  * raisonnement avancé (planete/api.php?a=chambre) les autres quand une clé Anthropic est réglée. Chaque
- * changement s'affiche en avant / après : les changements sans risque (palette, affichage, commissions
- * ouvertes ou fermées) sont posés tout de suite, les textes attendent « Appliquer ». Tout s'annule.
+ * changement s'affiche en avant / après : les changements sans risque (palette, palette sur mesure, teinte du
+ * Nexus, affichage, commissions) sont posés tout de suite, les textes attendent « Appliquer ». Tout s'annule.
+ * Ce que les réglages ne couvrent pas devient une évolution du code, confiée à Claude Code (Pouvoirs.tsx).
  * La conversation est gardée le temps de la session de l'onglet ; « Nouvelle discussion » repart de zéro.
  */
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
@@ -18,6 +20,7 @@ import { typo } from '../../../shared/texte-fr';
 import { modeAvanceDisponible, resumeProfil } from '../components/planete-avancee';
 import { IconeMicro, MESSAGES_DICTEE, ajouterSegment, useDictee } from './BoiteIdees';
 import { PALETTES, type Contenu, type ReponseAssistante } from './api';
+import { PropositionEvolution, SuiviEvolution, messageErreur, useEvolutions } from './Pouvoirs';
 import { paletteDepuisTexte } from '../../../shared/palette-perso';
 import { TEINTES_NEXUS } from '../nexus';
 import { appliquerPalettePerso } from '../palette';
@@ -47,6 +50,11 @@ interface Bulle {
   idee?: string;
   ideeEnvoyee?: boolean;
   choix?: string[];
+  /** Une évolution du code proposée (consigne pour Claude Code), puis lancée (ref) ou écartée. */
+  evo?: { consigne: string; ref?: string; ecartee?: boolean; erreur?: string };
+  /** Ce que Kami vient de retenir, ou d'oublier. */
+  retenu?: string;
+  oublie?: boolean;
 }
 
 const FIL = 'kami-chambre-assistante-v1';
@@ -201,8 +209,19 @@ function Retouche({ b, contenu, apercu, onAppliquer, onAnnuler, onEcarter, onApe
 }
 
 // ─── Le tiroir ───────────────────────────────────────────────────────────────
-export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: TiroirCible) => void }) {
+/** Le titre d'une évolution : la première phrase de la consigne (90 caractères au plus). */
+const titreEvolution = (consigne: string) => { const p = consigne.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s/)[0] ?? ''; return p.length > 90 ? `${p.slice(0, 89)}…` : p; };
+
+export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flottante = false }: {
+  ouvrirTiroir: (t: TiroirCible) => void;
+  /** Une demande à envoyer tout de suite (venue de la planète de l'accueil, par exemple). */
+  demandeInitiale?: { texte: string; n: number } | null;
+  /** Dans le panneau flottant : plus compact, sans le grand en-tête. */
+  flottante?: boolean;
+}) {
   const { contenu, patcher, envoyerIdee, setEdition, assistante } = useStudio();
+  const evos = useEvolutions();
+  const [lancement, setLancement] = useState<string | null>(null);
   const [fil, setFil] = useState<Bulle[]>(lireFil);
   const [brouillon, setBrouillon] = useState('');
   const [pense, setPense] = useState(false);
@@ -321,10 +340,27 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
     humer('contente');
   };
 
-  const deposer = async (b: Bulle) => {
-    if (!b.idee) return;
-    if (await envoyerIdee(b.idee, 'clavier')) { maj(b.id, { ideeEnvoyee: true }); humer('contente'); }
+  const deposer = async (b: Bulle, texte = b.idee) => {
+    if (!texte) return;
+    if (await envoyerIdee(texte, 'clavier')) { maj(b.id, { ideeEnvoyee: true, ...(b.evo ? { evo: { ...b.evo, ecartee: true } } : {}) }); humer('contente'); }
     else ajouter({ de: 'kami', texte: 'L’idée n’est pas partie (connexion ?). Réessaie dans un instant.' });
+  };
+
+  // ─── Les évolutions du code ───
+  /** « Le faire en profondeur » : une demande que les réglages ne couvrent pas devient une évolution à relire. */
+  const enProfondeur = (b: Bulle) => { if (b.idee) maj(b.id, { evo: { consigne: b.idee } }); };
+  const lancerEvo = async (b: Bulle) => {
+    if (!b.evo || lancement) return;
+    setLancement(b.id);
+    const r = await evos.lancer(b.evo.consigne.trim(), titreEvolution(b.evo.consigne));
+    setLancement(null);
+    if (r.ok) { maj(b.id, { evo: { ...b.evo, ref: r.evolution.ref } }); humer('contente'); }
+    else maj(b.id, { evo: { ...b.evo, erreur: messageErreur(r as { err: string }) } });
+  };
+  const annulerEvo = async (ref: string) => {
+    const r = await evos.annuler(ref);
+    if (!r.ok) ajouter({ de: 'kami', texte: messageErreur(r as { err: string }) });
+    else humer('contente');
   };
 
   /** Les quatre derniers échanges, pour que « et plus court ? » ait un sens pour le raisonnement avancé. */
@@ -362,7 +398,13 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
     const base: Omit<Bulle, 'id' | 'heure'> = {
       de: 'kami', texte: typo(r.reponse), avance: true,
       ...(tiroir ? { tiroir } : {}), ...(r.sujet === 'idee' && r.idee ? { idee: r.idee } : {}),
+      ...(r.retenu ? { retenu: r.retenu } : {}), ...(r.oublie ? { oublie: true } : {}),
     };
+    if (r.sujet === 'evolution' && r.evolution) {
+      ajouter({ ...base, evo: { consigne: r.evolution } });
+      humer('surprise');
+      return;
+    }
     if (ops.length) {
       ajouter(estDirect(ops) ? { ...base, ...poser(ops) } : { ...base, ops, etat: 'propose' });
       humer('contente');
@@ -410,6 +452,13 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
     repondreLocal(local);
   };
 
+  const dejaDemande = useRef(-1);
+  useEffect(() => {
+    if (!demandeInitiale || demandeInitiale.n === dejaDemande.current || avance === null || pense) return;
+    dejaDemande.current = demandeInitiale.n;
+    void envoyer(demandeInitiale.texte);
+  }, [demandeInitiale, avance, pense]);
+
   const nouvelleDiscussion = () => {
     controleur.current?.abort();
     controleur.current = null;
@@ -432,15 +481,15 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
   const dernierKami = [...fil].reverse().find(b => b.de === 'kami')?.id;
 
   return (
-    <div className={`tiroir assistante${fil.length ? ' est-commencee' : ''}`}>
+    <div className={`tiroir assistante${fil.length ? ' est-commencee' : ''}${flottante ? ' est-flottante' : ''}`}>
       <header className="assistante-tete">
         <Planete humeur={pense ? 'reflechit' : humeur} />
         <div className="assistante-titre">
-          <h2>Ton assistante</h2>
-          <p className="assistante-intro">Dis-moi ce que tu veux changer sur ton site. Je te montre le changement avant de le poser, et tu peux toujours l’annuler.</p>
+          <h2>Kami</h2>
+          {!flottante && <p className="assistante-intro">Dis-moi ce que tu veux changer sur ton site : couleurs, mots, mise en page, nouvelles fonctions. Je te montre chaque changement avant de le poser, et tout s’annule.</p>}
           <p className={`assistante-moteur${avance ? ' est-avance' : ''}`}>
             {avance === null ? 'Je me prépare…' : avance
-              ? 'Raisonnement avancé actif : je comprends les demandes libres et j’écris pour toi.'
+              ? (evos.github?.actif ? 'Raisonnement avancé et accès au code : je change tout le site avec toi.' : 'Raisonnement avancé actif : je comprends les demandes libres et j’écris pour toi.')
               : <>Moteur local : je comprends les demandes nettes. <button type="button" className="lien-bouton" onClick={() => ouvrirTiroir('cle')}>Activer le raisonnement avancé</button></>}
           </p>
         </div>
@@ -472,12 +521,27 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
                 onValeur={(i, v) => maj(b.id, { ops: b.ops!.map((o, j) => (j === i ? { ...o, valeur: v } : o)) })}
               />
             )}
-            {(b.tiroir || b.lien || b.ecrire || b.idee) && (
+            {b.evo && (b.evo.ref ? (() => {
+              const e = evos.liste.find(x => x.ref === b.evo!.ref);
+              return e ? <SuiviEvolution e={e} onAnnuler={ref => void annulerEvo(ref)} /> : <p className="bulle-note">Évolution envoyée à GitHub…</p>;
+            })() : b.evo.ecartee ? (
+              <p className="bulle-note">{b.ideeEnvoyee ? 'C’est dans la boîte à idées.' : 'Écartée : rien n’a été lancé.'}</p>
+            ) : (
+              <PropositionEvolution
+                consigne={b.evo.consigne} github={evos.github} occupe={lancement === b.id} erreur={b.evo.erreur ?? ''}
+                onConsigne={v => maj(b.id, { evo: { ...b.evo!, consigne: v, erreur: '' } })}
+                onLancer={() => void lancerEvo(b)} onIdee={() => void deposer(b, b.evo!.consigne)}
+                onEcarter={() => maj(b.id, { evo: { ...b.evo!, ecartee: true } })} onRegler={() => ouvrirTiroir('cle')}
+              />
+            ))}
+            {(b.retenu || b.oublie) && <p className="bulle-note bulle-memoire">{b.retenu ? `Retenu : « ${b.retenu} »` : 'Souvenir effacé.'}</p>}
+            {(b.tiroir || b.lien || b.ecrire || (b.idee && !b.evo)) && (
               <div className="bulle-actions">
                 {b.tiroir && <button type="button" className="btn" onClick={() => ouvrirTiroir(b.tiroir!)}>{OUVRIR[b.tiroir]}</button>}
                 {b.lien && <a className="btn" href={b.lien}>{b.lien === '#atelier' ? 'Voir mon atelier' : 'Voir mon site'}</a>}
                 {b.ecrire && <button type="button" className="btn" onClick={() => { setEdition(true); location.hash = 'today'; }}>Écrire sur le site</button>}
-                {b.idee && (b.ideeEnvoyee
+                {b.idee && !b.evo && evos.github?.actif && !b.ideeEnvoyee && <button type="button" className="btn primary" onClick={() => enProfondeur(b)}>Le faire en profondeur</button>}
+                {b.idee && !b.evo && (b.ideeEnvoyee
                   ? <span className="bulle-note">C’est dans la boîte à idées.</span>
                   : <button type="button" className="btn" onClick={() => void deposer(b)}>Mettre dans la boîte à idées</button>)}
               </div>

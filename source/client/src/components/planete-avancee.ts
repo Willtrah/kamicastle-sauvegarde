@@ -6,9 +6,11 @@
  */
 import type { OffreAnalysee } from '../../../shared/types';
 import { estARemplir, type Profil } from '../../../shared/profil';
+import { normaliserCle } from '../studio/api';
 
 export interface ChoixAvance { id: string; raison: string }
-export interface ReponseAvancee { sujet: 'annonces' | 'autre'; reponse: string; exact: boolean; annonces: ChoixAvance[] }
+/** sujet « site » : Joanna (connectée) demande un changement du site ; la planète le confie à Kami (panneau de la chambre). */
+export interface ReponseAvancee { sujet: 'annonces' | 'autre' | 'site'; reponse: string; exact: boolean; annonces: ChoixAvance[]; retenu: string }
 export interface Echange { question: string; reponse: string; annonces: string[] }
 
 const url = (action: string) => new URL(`planete/api.php?a=${action}`, document.baseURI).toString();
@@ -67,21 +69,24 @@ export function resumeProfil(p: Profil): string {
   ].filter(Boolean).join('. '), 1500);
 }
 
+/** `cle` : la clé de la chambre quand Joanna l'a ouverte sur cet appareil (la planète la reconnaît alors). */
 export async function demanderAvance(
   corps: { question: string; historique: Echange[]; offres: ReturnType<typeof compacter>; profil: string },
   signal: AbortSignal,
+  cle?: string,
 ): Promise<ReponseAvancee | null> {
   try {
     const r = await fetch(url('demander'), {
       method: 'POST', cache: 'no-store', signal,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(cle ? { 'X-Kami-Cle': normaliserCle(cle) } : {}) },
       body: JSON.stringify(corps),
     });
     const j = (await r.json()) as Partial<ReponseAvancee> & { ok?: boolean };
     if (!r.ok || j.ok !== true || typeof j.reponse !== 'string' || !Array.isArray(j.annonces)) return null;
     return {
-      sujet: j.sujet === 'autre' ? 'autre' : 'annonces',
+      sujet: j.sujet === 'autre' || j.sujet === 'site' ? j.sujet : 'annonces',
       reponse: j.reponse,
+      retenu: typeof j.retenu === 'string' ? j.retenu : '',
       exact: j.exact !== false,
       annonces: j.annonces.filter((a): a is ChoixAvance => Boolean(a) && typeof a.id === 'string' && typeof a.raison === 'string'),
     };

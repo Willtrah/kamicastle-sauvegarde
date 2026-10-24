@@ -42,6 +42,8 @@ interface StudioCtx {
   planete: (corps?: Parameters<typeof reglagesPlanete>[1]) => ReturnType<typeof reglagesPlanete>;
   /** L'assistante de la chambre (raisonnement avancé) : propose des changements, n'écrit rien. */
   assistante: (corps: unknown, signal?: AbortSignal) => ReturnType<typeof demanderAssistante>;
+  /** Un appel qui demande la clé de la chambre (mémoire de Kami, accès GitHub, évolutions). Sans clé : { ok: false, err: 'cle' }. */
+  avecCle: <T>(f: (cle: string) => Promise<T>) => Promise<T | Echec>;
 }
 
 const Ctx = createContext<StudioCtx | null>(null);
@@ -251,6 +253,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     return reglagesPlanete(cle.current, corps);
   }, []);
 
+  const avecCle = useCallback(<T,>(f: (c: string) => Promise<T>): Promise<T | Echec> => (cle.current ? f(cle.current) : Promise.resolve({ ok: false, err: 'cle' } as Echec)), []);
   const assistante = useCallback<StudioCtx['assistante']>(async (corps, signal) => {
     if (!cle.current) return { ok: false, err: 'cle' };
     return demanderAssistante(cle.current, corps, signal);
@@ -268,8 +271,8 @@ export function StudioProvider({ children }: { children: ReactNode }) {
 
   const valeur = useMemo<StudioCtx>(() => ({
     contenu, charge, indisponible, admin, edition, setEdition, carnet, idees, etat, derniereSauvegarde,
-    ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete, assistante,
-  }), [contenu, charge, indisponible, admin, edition, setEdition, carnet, idees, etat, derniereSauvegarde, ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete, assistante]);
+    ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete, assistante, avecCle,
+  }), [contenu, charge, indisponible, admin, edition, setEdition, carnet, idees, etat, derniereSauvegarde, ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete, assistante, avecCle]);
 
   return <Ctx.Provider value={valeur}>{children}</Ctx.Provider>;
 }
