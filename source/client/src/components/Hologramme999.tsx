@@ -49,7 +49,7 @@ export function Hologramme999({
   // ── Intensité du Nexus : la même partout (fond plein écran, hologramme, effets CSS) ──
   const fusionRef = useRef(lireFusion());
   const [fusion, setFusion] = useState(fusionRef.current);
-  const holdRef = useRef<{ dir: 1 | -1; rafId: number } | null>(null);
+  const holdRef = useRef<{ dir: 1 | -1; rafId: number; debut: number; depart: number } | null>(null);
   const lastSyncRef = useRef(0);
   const [holding, setHolding] = useState<1 | -1 | 0>(0);
   useEffect(() => { appliquerFusion(fusionRef.current); }, []);
@@ -70,11 +70,16 @@ export function Hologramme999({
       const h = holdRef.current;
       if (h) h.rafId = requestAnimationFrame(tick);
     };
-    holdRef.current = { dir, rafId: requestAnimationFrame(tick) };
+    holdRef.current = { dir, rafId: requestAnimationFrame(tick), debut: startMs, depart: fusionRef.current };
     playHologramPulseSound(fusionRef.current);
   }, []);
   const stopHold = useCallback(() => {
-    if (holdRef.current) { cancelAnimationFrame(holdRef.current.rafId); holdRef.current = null; }
+    const h = holdRef.current;
+    if (!h) return;
+    cancelAnimationFrame(h.rafId);
+    holdRef.current = null;
+    // Un simple appui (tap, clic) avance d'un pas de 10 % ; un appui long accélère.
+    if (performance.now() - h.debut < 300) fusionRef.current = Math.max(0, Math.min(99_999, h.depart + 10 * h.dir));
     setHolding(0);
     setFusion(fusionRef.current);
     ecrireFusion(fusionRef.current); // gardée pour tout le site

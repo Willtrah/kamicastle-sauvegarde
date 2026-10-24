@@ -456,7 +456,7 @@ function Planete({ offres, depuisVisite }: Props) {
   const [parAvance, setParAvance] = useState(false);
   const [raisons, setRaisons] = useState<Map<string, string> | null>(null);
   /** Moment du dernier geste qui a fait tourner le manège (glisser, flèche, toucher d'une île) : la planète commente alors l'île de devant. */
-  const rotationUtilisateur = useRef(0);
+  const rotationUtilisateur = useRef(-Infinity);
   const minuteurCommentaire = useRef<number | undefined>(undefined);
   const nbCommentaires = useRef(0);
   const penseRef = useRef(false);
@@ -614,7 +614,7 @@ function Planete({ offres, depuisVisite }: Props) {
     api.current = {
       aller, ouvrir,
       // Nouvelle liste (réponse de la planète) : la meilleure offre devant, avec un petit rebond.
-      recentrer: () => { pos = 0; vel = 0; cible = 0; iCourant = -1; rebond = 0.6; dernierGeste = horloge(); rotationUtilisateur.current = 0; },
+      recentrer: () => { pos = 0; vel = 0; cible = 0; iCourant = -1; rebond = 0.6; dernierGeste = horloge(); rotationUtilisateur.current = -Infinity; },
       humeur: h => {
         pense = h === 'pense';
         if (h === 'contente') { joie = 1.6; souci = 0; rebond = Math.max(rebond, 0.5); }
@@ -1142,7 +1142,7 @@ function Planete({ offres, depuisVisite }: Props) {
           </button>
         </div>
       )}
-      {iles.length > 1 && <p className={`kami-astuce${astuce ? '' : ' est-cachee'}`} aria-hidden="true">{tactileRendu ? '← Glisse pour visiter les studios →' : 'Glisse ou clique une île pour visiter les studios ✨'}</p>}
+      {iles.length > 1 && <p className={`kami-astuce${astuce ? '' : ' est-cachee'}`} aria-hidden="true">{tactileRendu ? '← Glisse pour visiter les studios →' : 'Glisse ou clique une île pour visiter les studios'}</p>}
       <div className="kami-bas" ref={bas}>
         <div className={`kami-dit${pense ? ' est-pensif' : ''}`}>
           <span className="kami-portrait"><Portrait /></span>
