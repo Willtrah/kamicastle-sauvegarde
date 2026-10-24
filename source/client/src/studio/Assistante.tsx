@@ -18,6 +18,9 @@ import { typo } from '../../../shared/texte-fr';
 import { modeAvanceDisponible, resumeProfil } from '../components/planete-avancee';
 import { IconeMicro, MESSAGES_DICTEE, ajouterSegment, useDictee } from './BoiteIdees';
 import { PALETTES, type Contenu, type ReponseAssistante } from './api';
+import { paletteDepuisTexte } from '../../../shared/palette-perso';
+import { TEINTES_NEXUS } from '../nexus';
+import { appliquerPalettePerso } from '../palette';
 import { useStudio, type Patch } from './Studio';
 import './assistante.css';
 
@@ -115,10 +118,20 @@ function Planete({ humeur }: { humeur: Humeur }) {
   );
 }
 
-function Puces({ id }: { id: string }) {
-  const p = PALETTES.find(x => x.id === id);
-  return <span className="retouche-puces" aria-hidden="true">{p?.puces.map(c => <i key={c} style={{ background: c }} />)}</span>;
+function Puces({ couleurs }: { couleurs: readonly string[] }) {
+  return <span className="retouche-puces" aria-hidden="true">{couleurs.map((c, i) => <i key={`${c}-${i}`} style={{ background: c }} />)}</span>;
 }
+/** Les pastilles d'une palette : une des six lumières, ou la palette sur mesure du contenu. */
+const pucesPalette = (id: string, c: Contenu): readonly string[] =>
+  id === 'perso' && c.theme.perso ? [c.theme.perso.cool, c.theme.perso.hot, c.theme.perso.warm, c.theme.perso.violet] : PALETTES.find(x => x.id === id)?.puces ?? [];
+/** Avant / après en pastilles, pour les changements de couleur (palette, palette sur mesure, teinte du Nexus). */
+function pucesChangement(o: Operation, idAvant: string, nexusAvant: string, c: Contenu): [readonly string[], readonly string[]] | null {
+  if (o.champ === 'theme.palette') return [pucesPalette(idAvant, c), pucesPalette(o.valeur, c)];
+  if (o.champ === 'theme.couleurs') { const p = paletteDepuisTexte(o.valeur, o.note); return p ? [pucesPalette(idAvant, c), [p.cool, p.hot, p.warm, p.violet]] : null; }
+  if (o.champ === 'theme.nexus') return [TEINTES_NEXUS.find(t => t.id === nexusAvant)?.puces ?? [], TEINTES_NEXUS.find(t => t.id === o.valeur)?.puces ?? []];
+  return null;
+}
+const CHAMPS_APERCU: readonly Champ[] = ['theme.palette', 'theme.couleurs'];
 
 // ─── La carte de changement : un calque posé sur le texte d'origine ─────────
 function Retouche({ b, contenu, apercu, onAppliquer, onAnnuler, onEcarter, onApercu, onEdition, onValeur }: {
@@ -128,8 +141,9 @@ function Retouche({ b, contenu, apercu, onAppliquer, onAnnuler, onEcarter, onApe
   const ops = b.ops ?? [];
   const vues = b.etat !== 'propose' && b.vues?.length === ops.length ? b.vues : ops.map(o => decrire(o, contenu));
   const retouchable = ops.some(o => RETOUCHABLES[o.champ] !== undefined);
-  const palette = ops.some(o => o.champ === 'theme.palette');
+  const palette = ops.some(o => CHAMPS_APERCU.includes(o.champ));
   const idAvant = b.etat === 'propose' ? contenu.theme.palette : (b.avant?.theme?.palette ?? contenu.theme.palette);
+  const nexusAvant = b.etat === 'propose' ? contenu.theme.nexus : (b.avant?.theme?.nexus ?? contenu.theme.nexus);
   const invalide = ops.some(o => o.champ === 'site.nom' && !o.valeur.trim());
   return (
     <div className={`retouche est-${b.etat}`}>
@@ -137,14 +151,15 @@ function Retouche({ b, contenu, apercu, onAppliquer, onAnnuler, onEcarter, onApe
         {ops.map((o, i) => {
           const v = vues[i]!;
           const max = RETOUCHABLES[o.champ];
+          const puces = pucesChangement(o, idAvant, nexusAvant, contenu);
           return (
             <li key={`${o.champ}-${o.cle}`} className="retouche-ligne">
               <span className="retouche-champ">{v.libelle}</span>
-              {o.champ === 'theme.palette' ? (
+              {puces ? (
                 <span className="retouche-palette">
-                  <span><Puces id={idAvant} /><del><span className="sr-only">Avant : </span>{v.avant}</del></span>
+                  <span><Puces couleurs={puces[0]} /><del><span className="sr-only">Avant : </span>{v.avant}</del></span>
                   <span className="retouche-fleche" aria-hidden="true">→</span>
-                  <span><Puces id={o.valeur} /><ins><span className="sr-only">Après : </span>{v.apres}</ins></span>
+                  <span><Puces couleurs={puces[1]} /><ins><span className="sr-only">Après : </span>{v.apres}</ins></span>
                 </span>
               ) : (
                 <span className={`retouche-calque${v.long ? ' est-long' : ''}`}>
@@ -232,7 +247,7 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
     controleur.current?.abort();
     controleur.current = null;
     window.clearTimeout(minuteurHumeur.current);
-    if (paletteAvant.current !== null) document.documentElement.dataset.palette = paletteAvant.current;
+    if (paletteAvant.current !== null) rendrePalette();
   }, []);
   useEffect(() => {
     const t = champ.current;
@@ -249,17 +264,25 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
   const ajouter = (b: Omit<Bulle, 'id' | 'heure'>) => setFil(f => [...f, { ...b, id: nouvelId(), heure: heureCourte() }].slice(-MAX_BULLES));
   const maj = (id: string, p: Partial<Bulle>) => setFil(f => f.map(b => (b.id === id ? { ...b, ...p } : b)));
 
-  const arreterApercu = () => {
+  /** Rend la vraie palette après un aperçu (lumière prête à l'emploi, ou couleurs sur mesure). */
+  function rendrePalette() {
+    const c = contenuRef.current;
     if (paletteAvant.current !== null) document.documentElement.dataset.palette = paletteAvant.current;
+    appliquerPalettePerso(paletteAvant.current === 'perso' && c.theme.perso ? c.theme.perso : null, document.documentElement.dataset.theme === 'light');
+  }
+  const arreterApercu = () => {
+    if (paletteAvant.current !== null) rendrePalette();
     paletteAvant.current = null;
     setApercu(null);
   };
   const basculerApercu = (b: Bulle) => {
-    const op = b.ops?.find(o => o.champ === 'theme.palette');
+    const op = b.ops?.find(o => CHAMPS_APERCU.includes(o.champ));
     if (!op) return;
     if (apercu === b.id) { arreterApercu(); return; }
     if (paletteAvant.current === null) paletteAvant.current = document.documentElement.dataset.palette ?? contenuRef.current.theme.palette;
-    document.documentElement.dataset.palette = op.valeur;
+    const perso = op.champ === 'theme.couleurs' ? paletteDepuisTexte(op.valeur, op.note) : null;
+    document.documentElement.dataset.palette = perso ? 'perso' : op.valeur;
+    appliquerPalettePerso(perso, document.documentElement.dataset.theme === 'light');
     setApercu(b.id);
   };
 
@@ -271,7 +294,7 @@ export default function TiroirAssistante({ ouvrirTiroir }: { ouvrirTiroir: (t: T
     const vues = propres.map(o => decrire(o, c));
     const avant = inverse(utiles, c);
     if (utiles.length) patcher(enPatch(versPatch(utiles, c)), true);
-    if (paletteAvant.current !== null && utiles.some(o => o.champ === 'theme.palette')) { paletteAvant.current = null; setApercu(null); }
+    if (paletteAvant.current !== null && utiles.some(o => CHAMPS_APERCU.includes(o.champ))) { paletteAvant.current = null; setApercu(null); }
     return { ops: propres, etat: 'applique' as const, avant, vues, quand: heureCourte(), edition: false };
   };
 

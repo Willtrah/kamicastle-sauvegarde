@@ -150,3 +150,35 @@ it('connaît exactement les textes réécrivables des pages (composant Ed)', () 
     if (!def.includes('?')) expect(def, t.cle).toBe(t.defaut);
   }
 });
+
+it('règle la teinte du Nexus et reconnaît une palette sur mesure', () => {
+  const bleu = etat();
+  bleu.theme.nexus = 'bleu';
+  expect(ops('mets le nexus en rouge', bleu)).toEqual(['theme.nexus=rouge']);
+  expect(ops('remets le Nexus bleu d’origine')).toEqual(['theme.nexus=bleu']);
+  expect(comprendreChambre('passe le nexus en rouge', etat()).texte).toContain('déjà rouge');
+  const allume = comprendreChambre('active le mode nexus', etat());
+  expect(allume.operations).toEqual([]);
+  expect(allume.texte).toContain('interrupteur');
+  // « bleu » à côté de « Nexus » ne change pas la palette du site.
+  expect(ops('nexus bleu stp')).toEqual(['theme.nexus=bleu']);
+  for (const m of ['fais-moi une palette vert sapin et or', 'je veux une palette sur mesure', 'mets du bordeaux et du doré partout']) {
+    const r = comprendreChambre(m, etat());
+    expect(r.genre, m).toBe('composer');
+    expect(r.tiroir, m).toBe('ambiance');
+  }
+});
+
+it('pose et annule une palette sur mesure proposée par le raisonnement avancé', () => {
+  const e = etat();
+  const [op] = nettoyerOperations([{ champ: 'theme.couleurs', valeur: 'principale #1F5F45, vive #d4a017, douce #f3e5ab, appoint #2b4a3a', note: 'Vert sapin et or' }], e);
+  expect(op).toEqual({ champ: 'theme.couleurs', cle: '', valeur: '#1f5f45 #d4a017 #f3e5ab #2b4a3a', note: 'Vert sapin et or' });
+  expect(nettoyerOperations([{ champ: 'theme.couleurs', valeur: '#1f5f45 #d4a017' }, { champ: 'theme.nexus', valeur: 'vert' }], e)).toEqual([]);
+  expect(versPatch([op!], e)).toEqual({ theme: { perso: { nom: 'Vert sapin et or', cool: '#1f5f45', hot: '#d4a017', warm: '#f3e5ab', violet: '#2b4a3a' }, palette: 'perso' } });
+  expect(inverse([op!], e)).toEqual({ theme: { perso: null, palette: 'nuit' } });
+  expect(estDirect([op!])).toBe(true);
+  expect(decrire(op!, e)).toMatchObject({ avant: 'Nuit étoilée', apres: 'Sur mesure « Vert sapin et or »' });
+  const pose = { ...e, theme: { ...e.theme, palette: 'perso', perso: { nom: 'Vert sapin et or', cool: '#1f5f45', hot: '#d4a017', warm: '#f3e5ab', violet: '#2b4a3a' } } };
+  expect(sansEffet(op!, pose)).toBe(true);
+  expect(contexteAssistante(pose, { oeuvres: 0, publiques: 0 }).theme).toMatchObject({ nexus: 'rouge', surMesure: { nom: 'Vert sapin et or' } });
+});

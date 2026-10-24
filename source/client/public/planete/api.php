@@ -138,7 +138,7 @@ const SCHEMA_COMMENTAIRES = [
 const CHAMPS_CHAMBRE = [
     'site.nom', 'site.accroche', 'site.bio', 'site.dispo',
     'lien.instagram', 'lien.linkedin', 'lien.email', 'lien.reel', 'lien.portfolio',
-    'theme.palette', 'theme.mode', 'texte',
+    'theme.palette', 'theme.mode', 'theme.nexus', 'theme.couleurs', 'texte',
     'commissions.ouvert', 'commissions.places', 'commissions.intro', 'commissions.conditions',
     'tarif', 'tarif.retirer',
 ];
@@ -153,6 +153,8 @@ Ce que tu peux changer, une opération par changement :
 - site.nom (60 caractères au plus), site.accroche (160), site.bio (3000 ; paragraphes séparés par une ligne vide), site.dispo (200) ;
 - lien.instagram, lien.linkedin, lien.reel (YouTube ou Vimeo), lien.portfolio : une adresse https complète, ou "" pour retirer le lien ; lien.email : une adresse e-mail, ou "" ;
 - theme.palette : l'identifiant d'une des palettes des données ;
+- theme.couleurs : une palette sur mesure, quand elle veut des couleurs à elle ou qu'aucune palette prête ne convient. valeur = quatre couleurs #rrggbb séparées par des espaces, dans cet ordre : principale (liens, boutons, reflets), vive (accents, nouveautés), douce (lumière chaude, dorures), d'appoint (titres secondaires, détails) ; note = le nom de la palette, 40 caractères au plus (« Vert sapin et or »). Choisis des couleurs qui vont ensemble et qui servent l'univers qu'elle décrit ; le site les éclaircit ou les assombrit encore juste assez pour rester lisibles ;
+- theme.nexus : "rouge" ou "bleu", la teinte du mode Nexus pour tout le site (rouge par défaut, bleu électrique d'origine) ;
 - theme.mode : "auto" (selon l'appareil du visiteur), "dark" (salle noire) ou "light" (papier clair) ; c'est l'affichage à la première visite ;
 - texte : un des textes listés dans les données, désigné par cle ; valeur "" remet le texte d'origine ; 400 caractères au plus ;
 - commissions.ouvert ("oui" ou "non"), commissions.places (60), commissions.intro (800), commissions.conditions (1500) ;
@@ -163,7 +165,7 @@ Règles :
 - Fais ce qu'elle demande, rien de plus. Si la demande est floue, pose une question courte (sujet = "question") sans opération.
 - Quand tu écris un texte pour elle (présentation, accroche, mot d'accueil…), garde sa voix (première personne si son texte actuel l'est) et n'utilise que des faits présents dans sa demande, dans le contenu actuel du site ou dans le profil du CV. N'invente aucune compétence, production, client, date, prix, lieu ni contact.
 - Pas de dédicace, pas de signature, pas de ton romantique ou affectif, pas d'émoji sauf si elle en demande.
-- Ce que le site ne sait pas changer (mise en page, nouvelles pages ou rubriques, polices, couleur d'un texte précis, animations, sons, nouvelles fonctions) : aucune opération ; sujet = "idee", et dans idee, reformule sa demande en une ou deux phrases claires pour la personne qui développe le site.
+- Ce que le site ne sait pas changer d'ici (mise en page, nouvelles pages ou rubriques, polices, couleur d'un texte précis, animations, sons, nouvelles fonctions) : aucune opération ; sujet = "idee", et dans idee, reformule sa demande en une ou deux phrases claires pour la personne qui développe le site.
 - Pour ajouter des œuvres, dessiner, prendre des notes ou changer la clé de la chambre : sujet = "tiroir" et tiroir = mur, dessin, carnet ou cle.
 - Tu peux aussi simplement discuter, conseiller (candidature, portfolio, présentation) et expliquer comment se servir du site d'après le guide (sujet = "question" ou "autre", sans opération).
 - reponse : en français, tutoiement, une ou deux phrases pour un changement ; jusqu'à 700 caractères pour une explication ou un conseil ; factuelle, sans point d'exclamation. Ne recopie pas le texte proposé : la chambre l'affiche avec un avant et un après, et Joanna l'applique elle-même.
@@ -790,14 +792,19 @@ function etat_site_propre(mixed $brut): array
     foreach (['instagram', 'linkedin', 'email', 'reel', 'portfolio'] as $k) {
         $liens[$k] = valeur_simple($l[$k] ?? '', 300);
     }
-    $palette = is_string($t['palette'] ?? null) && array_key_exists($t['palette'], PALETTES_CHAMBRE) ? $t['palette'] : 'nuit';
+    $palette = is_string($t['palette'] ?? null) && (array_key_exists($t['palette'], PALETTES_CHAMBRE) || $t['palette'] === 'perso') ? $t['palette'] : 'nuit';
     $mode = in_array($t['mode'] ?? '', ['dark', 'light'], true) ? $t['mode'] : 'auto';
+    $nexus = ($t['nexus'] ?? '') === 'bleu' ? 'bleu' : 'rouge';
+    $surMesure = null;
+    if (is_array($t['surMesure'] ?? null) && preg_match_all('/#[0-9a-f]{6}\b/i', (string)($t['surMesure']['couleurs'] ?? ''), $cm) === 4) {
+        $surMesure = ['nom' => valeur_simple($t['surMesure']['nom'] ?? '', 40), 'couleurs' => strtolower(implode(' ', $cm[0]))];
+    }
     return [
         'site' => [
             'nom' => valeur_simple($s['nom'] ?? '', 60), 'accroche' => valeur_simple($s['accroche'] ?? '', 160),
             'bio' => texte_long($s['bio'] ?? '', 3000), 'dispo' => valeur_simple($s['dispo'] ?? '', 200), 'liens' => $liens,
         ],
-        'theme' => ['palette' => $palette, 'mode' => $mode],
+        'theme' => ['palette' => $palette, 'mode' => $mode, 'nexus' => $nexus, 'surMesure' => $surMesure],
         'palettes' => PALETTES_CHAMBRE,
         'textes' => $textes,
         'commissions' => [
@@ -864,6 +871,22 @@ function operation_propre(mixed $o, array $etat): ?array
             $v = $brut === 'auto' ? '' : $brut;
             if (!in_array($v, ['', 'dark', 'light'], true)) {
                 return null;
+            }
+            break;
+        case 'theme.nexus':
+            $v = is_string($brut) ? mb_strtolower(trim($brut)) : '';
+            if (!in_array($v, ['rouge', 'bleu'], true)) {
+                return null;
+            }
+            break;
+        case 'theme.couleurs':
+            if (!is_string($brut) || preg_match_all('/#[0-9a-f]{6}\b/i', $brut, $cm) !== 4) {
+                return null;
+            }
+            $v = strtolower(implode(' ', $cm[0]));
+            $note = valeur_simple($o['note'] ?? '', 40);
+            if ($note === '') {
+                $note = 'Sur mesure';
             }
             break;
         case 'texte':
