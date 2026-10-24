@@ -260,3 +260,5 @@ Modèle :
 - Test du miroir : Kami ne se salue plus elle-même (« Bonjour Kami ») ; l'idée de départ « Propose-moi une accroche plus courte » laisse la place à « Invente-moi une palette rien qu'à moi », qui montre ce qu'elle sait faire.
 - Limites : aucune évolution réelle lancée sur GitHub d'ici (pas de jeton) : le circuit est testé avec un faux GitHub, le coût réel sera connu à la première évolution (plafond 4 $). Le transfert Gmail vers alertes@kamicastle.art n'est toujours pas confirmé.
 - À faire par l'utilisateur : créer un jeton GitHub « fine-grained » limité au dépôt `kamicastle-site` (Actions : lecture et écriture ; Contents : lecture seule) et le coller dans la chambre, tiroir La clé ; en option, le secret `CLAUDE_CODE_OAUTH_TOKEN` pour passer les évolutions sur l'abonnement Claude.
+
+## 24 octobre 2026 — Claude Code, à la demande de Kami — Essai du circuit des évolutions de Kami (publication puis annulation)
