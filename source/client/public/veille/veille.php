@@ -1134,6 +1134,17 @@ function lieu_europeen(string $ville, string $pays, string $texteLieu, bool $dis
     return ['ok' => false, 'code' => null, 'ville' => $villeNette];
 }
 
+/** Ville lisible à partir d'un lieu écrit « ES - Barcelona, Spain » : « Barcelona » (le pays s'affiche à part). */
+function ville_affichee(string $lieu): string
+{
+    $v = trim((string)preg_replace('/^[A-Z]{2}\s+-\s+/', '', trim($lieu)));
+    $bouts = array_map('trim', explode(',', $v));
+    if (count($bouts) > 1 && code_pays(end($bouts)) !== null) {
+        array_pop($bouts);
+    }
+    return implode(', ', $bouts);
+}
+
 /** Fabrique l'annonce dans le format du site (même forme que les autres sources). */
 function offre_ats(array $s, string $sourceId, string $nomSource, array $x): array
 {
@@ -1213,10 +1224,11 @@ function source_ats(array $s): array
             break;
         case 'greenhouse':
             foreach (($d['jobs'] ?? []) as $o) {
+                $nomLieu = (string)($o['location']['name'] ?? '');
                 $brutes[] = [
                     'titre' => trim((string)($o['title'] ?? '')), 'lien' => (string)($o['absolute_url'] ?? ''),
                     'desc' => html_vers_texte((string)($o['content'] ?? ''), 6000),
-                    'ville' => (string)($o['location']['name'] ?? ''), 'pays' => '', 'texteLieu' => (string)($o['location']['name'] ?? ''),
+                    'ville' => ville_affichee($nomLieu), 'pays' => '', 'texteLieu' => $nomLieu,
                     'distance' => false,
                     'pub' => date_vers_iso((string)($o['first_published'] ?? $o['updated_at'] ?? '')),
                     'type' => '',
