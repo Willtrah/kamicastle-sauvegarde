@@ -1104,9 +1104,10 @@ function Planete({ offres, depuisVisite }: Props) {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H10l-4.5 3.5V15.5H5z" /></svg>
             Historique <b>{nbEchanges}</b>
           </button>
-          <button type="button" className="kami-nouvelle" onClick={nouvelleDiscussion}>
+          <button type="button" className="kami-nouvelle" onClick={nouvelleDiscussion} aria-label="Nouvelle discussion">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" /></svg>
-            Nouvelle discussion
+            <span className="kami-libelle-long">Nouvelle discussion</span>
+            <span className="kami-libelle-court">Recommencer</span>
           </button>
         </div>
       )}

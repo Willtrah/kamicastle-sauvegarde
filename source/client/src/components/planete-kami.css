@@ -249,4 +249,13 @@
   font: 700 0.72rem 'Space Grotesk', sans-serif; color: #2b1d52; background: #ffc2de; border: 0;
 }
 .kami-nouvelle.est-large { align-self: center; }
+/* Sur téléphone, la légende laisse la place aux deux boutons : libellé court, titre un peu plus petit. */
+.kami-libelle-court { display: none; }
+@media (max-width: 699px) {
+  .kami-fil-actions .kami-libelle-long { display: none; }
+  .kami-fil-actions .kami-libelle-court { display: inline; }
+  .kami-planete:has(.kami-fil-actions) .kami-legende { max-width: calc(100% - 172px); }
+  .kami-planete:has(.kami-fil-actions) .kami-legende strong { font-size: 1.3rem; }
+  .kami-planete:has(.kami-fil-actions) .kami-legende i { display: none; }
+}
 .kami-planete.est-plongee .kami-fil-actions, .kami-planete.est-plongee .kami-fil { opacity: 0; pointer-events: none; }
