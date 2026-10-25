@@ -118,7 +118,7 @@ html[data-theme="light"] .shell :is(button,a,input,select,textarea,summary):focu
   .topbar-actions .studio-mode-link { margin-left:auto; padding-inline:4px; font-size:.68rem; }
   .topbar-actions .chambre-entree { font-size:.73rem; padding-inline:12px; }
   .studio-sound { font-size:.68rem; padding-inline:10px; }
-  .modes-barre { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:7px; gap:5px; border-radius:16px; }
+  .modes-barre { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:7px; gap:6px; border-radius:16px; }
   .modes-etiquette { display:none; }
   .modes-barre .mode-switch { flex-direction:column; gap:7px; padding:10px 4px; border-radius:12px; min-width:0; }
   .modes-barre .mode-switch-icone,.modes-barre .mode-switch-texte small { display:none; }

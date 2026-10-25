@@ -793,7 +793,7 @@ export function CosmosCanvas({
     });
 
     // Ice Crystals (Snowflakes + Hexagonal H2O Molecules + Diamond Shards + 999Hz Quantum Cubes)
-    const ICE_COUNT = 112;
+    const ICE_COUNT = 176;
     const iceCrystals: IceCrystal[] = Array.from({ length: ICE_COUNT }, (_, i) => {
       const z = i < 18 ? 0.95 + Math.random() * 0.45 : 0.35 + Math.random() * 0.75;
       const type: IceCrystal['type'] =
@@ -861,6 +861,51 @@ export function CosmosCanvas({
     const frostGusts: FrostGust[] = [];
     const sparks: Spark[] = [];
 
+    interface IceFractureBurst {
+      x: number;
+      y: number;
+      life: number;
+      maxLife: number;
+      arms: Array<Array<{ x: number; y: number }>>;
+    }
+    const iceFractures: IceFractureBurst[] = [];
+
+    const spawnIceFracture = (cx: number, cy: number) => {
+      const arms: Array<Array<{ x: number; y: number }>> = [];
+      const count = 9 + Math.floor(Math.random() * 5);
+      for (let i = 0; i < count; i++) {
+        let a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+        let px = cx;
+        let py = cy;
+        const pts: Array<{ x: number; y: number }> = [{ x: px, y: py }];
+        const segs = 4 + Math.floor(Math.random() * 4);
+        for (let s = 0; s < segs; s++) {
+          const step = 18 + Math.random() * 34;
+          a += (Math.random() - 0.5) * 0.52;
+          px += Math.cos(a) * step;
+          py += Math.sin(a) * step;
+          pts.push({ x: px, y: py });
+          if (s === 1 && Math.random() > 0.35) {
+            const subA = a + (Math.random() > 0.5 ? 0.65 : -0.65);
+            arms.push([
+              { x: px, y: py },
+              { x: px + Math.cos(subA) * 26, y: py + Math.sin(subA) * 26 },
+              { x: px + Math.cos(subA + 0.25) * 48, y: py + Math.sin(subA + 0.25) * 48 },
+            ]);
+          }
+        }
+        arms.push(pts);
+      }
+      iceFractures.push({
+        x: cx,
+        y: cy,
+        life: 0,
+        maxLife: 135,
+        arms,
+      });
+      if (iceFractures.length > 8) iceFractures.shift();
+    };
+
     const spawnMeteor = (customX?: number, customY?: number) => {
       const startX = customX ?? Math.random() * W * 0.68;
       const startY = customY ?? Math.random() * H * 0.42;
@@ -924,6 +969,8 @@ export function CosmosCanvas({
       spawnFrostGust(W * 0.08, H * 0.22);
       spawnFrostGust(W * 0.35, H * 0.52);
       spawnFrostGust(W * 0.62, H * 0.34);
+      spawnIceFracture(W * 0.18, H * 0.28);
+      spawnIceFracture(W * 0.82, H * 0.34);
     }
 
     const onPointerMove = (e: PointerEvent) => {
@@ -936,18 +983,19 @@ export function CosmosCanvas({
 
     const onPointerDown = (e: PointerEvent) => {
       if (ice) {
-        for (let k = 0; k < 18; k++) {
-          const a = (k / 18) * Math.PI * 2;
-          const sp = 2.8 + Math.random() * 6.2;
+        spawnIceFracture(e.clientX, e.clientY);
+        for (let k = 0; k < 24; k++) {
+          const a = (k / 24) * Math.PI * 2;
+          const sp = 2.8 + Math.random() * 7.2;
           sparks.push({
             x: e.clientX,
             y: e.clientY,
             vx: Math.cos(a) * sp,
             vy: Math.sin(a) * sp,
             life: 0,
-            maxLife: 34 + Math.random() * 22,
-            size: 1.8 + Math.random() * 2.5,
-            hue: 190,
+            maxLife: 38 + Math.random() * 24,
+            size: 2.0 + Math.random() * 2.8,
+            hue: 188,
             isStar: true,
           });
         }
@@ -1015,20 +1063,21 @@ export function CosmosCanvas({
         }
       }
 
-      // 3. Silk Light Ribbons / Boreal Ice Ribbons
-      const ribbons = videoOverlay
-        ? []
-        : ice
-          ? [
-              { yBase: 0.14, amp: 38, freq: 1.9, speed: -0.48, hue: 186, sat: 98, light: 76, alpha: 0.22 },
-              { yBase: 0.31, amp: 44, freq: 1.5, speed: -0.34, hue: 198, sat: 94, light: 70, alpha: 0.18 },
-              { yBase: 0.52, amp: 30, freq: 2.3, speed: -0.4, hue: 176, sat: 96, light: 80, alpha: 0.15 },
-            ]
-          : [
-              { yBase: 0.16, amp: 28, freq: 1.8, speed: -0.38, hue: 206, sat: 92, light: dark ? 60 : 52, alpha: dark ? 0.11 : 0.045 },
-              { yBase: 0.36, amp: 36, freq: 1.6, speed: -0.26, hue: 268, sat: 86, light: dark ? 58 : 50, alpha: dark ? 0.095 : 0.04 },
-              { yBase: 0.66, amp: 24, freq: 2.2, speed: -0.32, hue: 38, sat: 90, light: dark ? 66 : 52, alpha: dark ? 0.065 : 0.03 },
-            ];
+      // 3. Silk Light Ribbons / Boreal Ice Ribbons (actifs même au-dessus de la vidéo en mode Glace !)
+      const ribbons =
+        videoOverlay && !ice
+          ? []
+          : ice
+            ? [
+                { yBase: 0.12, amp: 42, freq: 1.9, speed: -0.52, hue: 184, sat: 100, light: 76, alpha: 0.28 },
+                { yBase: 0.28, amp: 48, freq: 1.5, speed: -0.38, hue: 196, sat: 96, light: 72, alpha: 0.24 },
+                { yBase: 0.46, amp: 34, freq: 2.3, speed: -0.44, hue: 168, sat: 98, light: 80, alpha: 0.2 },
+              ]
+            : [
+                { yBase: 0.16, amp: 28, freq: 1.8, speed: -0.38, hue: 206, sat: 92, light: dark ? 60 : 52, alpha: dark ? 0.11 : 0.045 },
+                { yBase: 0.36, amp: 36, freq: 1.6, speed: -0.26, hue: 268, sat: 86, light: dark ? 58 : 50, alpha: dark ? 0.095 : 0.04 },
+                { yBase: 0.66, amp: 24, freq: 2.2, speed: -0.32, hue: 38, sat: 90, light: dark ? 66 : 52, alpha: dark ? 0.065 : 0.03 },
+              ];
 
       for (const rb of ribbons) {
         const cy = H * rb.yBase + (mouse.y - 0.5) * -32;
@@ -1108,19 +1157,62 @@ export function CosmosCanvas({
 
       // 5. KAGUYA ICE DIMENSION: Colonnes Boréales, Montagnes de Glace Géantes, Lac Fracturé, Cristaux 3D & Molécules
       if (ice) {
-        if (!videoOverlay) {
-          // 5a. Colonnes lumineuses boréales verticales derrière les montagnes (WA0088 & WA0081)
-          drawAuroraPillars(parallaxX, t);
+        ctx.save();
+        if (videoOverlay) ctx.globalAlpha = 0.68;
+        // 5a. Colonnes lumineuses boréales verticales derrière les montagnes (WA0088 & WA0081)
+        drawAuroraPillars(parallaxX, t);
 
-          // 5b. Hautes Chaînes de Montagnes de Glace 3D en Parallaxe
-          drawIceMountains(parallaxX, parallaxY, t);
+        // 5b. Hautes Chaînes de Montagnes de Glace 3D en Parallaxe
+        drawIceMountains(parallaxX, parallaxY, t);
 
-          // 5c. Lac de Glace Fracturé Bioluminescent au bas de l'écran (WA0086)
-          drawFrozenLakeFloor(parallaxX, t);
-        }
+        // 5c. Lac de Glace Fracturé Bioluminescent au bas de l'écran (WA0086)
+        drawFrozenLakeFloor(parallaxX, t);
+        ctx.restore();
 
         // 5d. Cristaux de Quartz 3D Géants au Premier Plan Gauche & Droite (WA0081 & WA0088)
         drawForegroundCrystalClusters(parallaxX, parallaxY, t);
+
+        // 5d-bis. Éclats & Fractures de Glace Interactives (Ice Shatter Spiderwebs)
+        if (Math.random() < 0.014 && iceFractures.length < 4) {
+          spawnIceFracture(W * (0.1 + Math.random() * 0.8), H * (0.15 + Math.random() * 0.7));
+        }
+        for (let i = iceFractures.length - 1; i >= 0; i--) {
+          const fr = iceFractures[i]!;
+          fr.life++;
+          const prog = Math.min(1, fr.life / 12);
+          const fade = fr.life < 25 ? 1 : Math.max(0, 1 - (fr.life - 25) / (fr.maxLife - 25));
+          ctx.save();
+          // Halo cyan bioluminescent de la fracture
+          ctx.strokeStyle = `rgba(0, 255, 225, ${fade * 0.55})`;
+          ctx.lineWidth = 3.6;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'bevel';
+          for (const arm of fr.arms) {
+            const maxIdx = Math.max(1, Math.ceil(arm.length * prog));
+            ctx.beginPath();
+            for (let k = 0; k < maxIdx; k++) {
+              const pt = arm[k]!;
+              if (k === 0) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+          }
+          // Cœur blanc diamant de la fissure
+          ctx.strokeStyle = `rgba(240, 253, 255, ${fade * 0.95})`;
+          ctx.lineWidth = 1.25;
+          for (const arm of fr.arms) {
+            const maxIdx = Math.max(1, Math.ceil(arm.length * prog));
+            ctx.beginPath();
+            for (let k = 0; k < maxIdx; k++) {
+              const pt = arm[k]!;
+              if (k === 0) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+          if (fr.life >= fr.maxLife) iceFractures.splice(i, 1);
+        }
 
         // 5e. Rafales de blizzard & sillons de givre
         if (t > nextGust) {

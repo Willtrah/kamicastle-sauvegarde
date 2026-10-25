@@ -135,6 +135,235 @@ html[data-ice="true"] .frost-corner { opacity:.74; }
 .kaguya-frost-overlay { z-index:2; pointer-events:none; }
 .kaguya-frost-overlay.is-frozen { opacity:1; transition:opacity 450ms ease; }
 .kaguya-frost-overlay.is-freezing { opacity:1; z-index:38; }
+
+/* ── SUPERCHARGED ICE MODE ("Ice Ice Ice" : blocs de cristal, stalactites & réfraction) ── */
+html[data-ice="true"] .frost-crystal-cluster {
+  opacity: 0.9 !important;
+  filter: drop-shadow(0 0 22px rgba(0, 255, 225, 0.52)) drop-shadow(0 0 44px rgba(56, 189, 248, 0.35));
+}
+html[data-ice="true"] .offers .offer-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(6, 26, 54, 0.72), rgba(4, 15, 34, 0.62));
+  border: 1px solid rgba(103, 232, 249, 0.48);
+  box-shadow:
+    0 18px 46px rgba(2, 10, 24, 0.65),
+    inset 0 1px 0 rgba(240, 253, 255, 0.55),
+    inset 0 0 26px rgba(0, 255, 225, 0.12),
+    0 0 28px rgba(56, 189, 248, 0.16);
+}
+html[data-ice="true"] .offers .offer-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(224, 242, 254, 0.65) 0 3px,
+      transparent 3px 16px,
+      rgba(103, 232, 249, 0.45) 16px 18px,
+      transparent 18px 34px
+    ),
+    linear-gradient(180deg, rgba(224, 242, 254, 0.48), transparent);
+  opacity: 0.85;
+}
+html[data-ice="true"] .offers .offer-panel:hover {
+  border-color: rgba(0, 255, 225, 0.82);
+  box-shadow:
+    0 22px 54px rgba(2, 12, 28, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 38px rgba(0, 255, 225, 0.22),
+    0 0 38px rgba(0, 255, 225, 0.32);
+}
+
+/* ── 4e DIMENSION : « SANCTUAIRE SAKURA · ÉDEN DE KAMI » (html[data-eden="true"]) ── */
+html[data-eden="true"] {
+  --pal-cool: #f472b6;
+  --pal-cool-rgb: 244, 114, 182;
+  --pal-cool-lt: #fbcfe8;
+  --pal-cool-lt-rgb: 251, 207, 232;
+  --pal-warm: #fbbf24;
+  --pal-warm-rgb: 251, 191, 36;
+  --pal-violet: #34d399;
+  --pal-violet-rgb: 52, 211, 153;
+}
+html[data-eden="true"] .astral-deck-unified {
+  background: linear-gradient(135deg, rgba(16, 44, 41, 0.68), rgba(62, 30, 48, 0.56));
+  border-color: rgba(251, 207, 232, 0.36);
+  box-shadow:
+    0 24px 68px rgba(8, 24, 22, 0.48),
+    inset 0 1px 0 rgba(254, 243, 199, 0.38),
+    0 0 44px rgba(244, 114, 182, 0.16);
+}
+html[data-eden="true"] .stage {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(251, 191, 36, 0.18), transparent 70%),
+    linear-gradient(160deg, rgba(14, 40, 38, 0.64), rgba(48, 24, 40, 0.58));
+  border-color: rgba(251, 207, 232, 0.34);
+}
+html[data-eden="true"] .offers .offer-panel {
+  background: linear-gradient(145deg, rgba(16, 44, 41, 0.74), rgba(44, 24, 38, 0.66));
+  border-color: rgba(251, 207, 232, 0.32);
+  box-shadow:
+    0 16px 42px rgba(8, 24, 22, 0.44),
+    inset 0 1px 0 rgba(254, 243, 199, 0.28);
+}
+html[data-eden="true"] .offers .offer-panel.featured {
+  border-color: rgba(251, 191, 36, 0.52);
+  box-shadow:
+    0 18px 48px rgba(8, 24, 22, 0.52),
+    inset 0 1px 0 rgba(254, 243, 199, 0.45),
+    0 0 32px rgba(244, 114, 182, 0.18);
+}
+html[data-eden="true"] .offer-panel .card-botanical-watermark {
+  opacity: 0.24;
+  color: #fbcfe8;
+}
+
+/* ── Scène Sanctuaire Kami (Arbre de Kami & Lanternes de Vœux) ── */
+.sanctuaire-kami .sanctuaire-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.sanctuaire-kami .sanctuaire-filtres button {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 207, 232, 0.35);
+  background: rgba(15, 42, 38, 0.76);
+  color: #fef3c7;
+  font: 600 0.72rem 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.sanctuaire-kami .sanctuaire-filtres button:hover,
+.sanctuaire-kami .sanctuaire-filtres button.is-active {
+  background: linear-gradient(120deg, rgba(244, 114, 182, 0.42), rgba(16, 185, 129, 0.38));
+  border-color: #fde047;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.sanctuaire-hanami-btn {
+  background: linear-gradient(120deg, rgba(244, 63, 94, 0.38), rgba(251, 191, 36, 0.32)) !important;
+  border-color: rgba(253, 224, 71, 0.55) !important;
+  color: #fffbeb !important;
+}
+.kami-voix-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(120deg, rgba(244, 114, 182, 0.28), rgba(168, 85, 247, 0.28)) !important;
+  border: 1px solid rgba(251, 207, 232, 0.45) !important;
+  color: #fff0f8 !important;
+}
+
+/* ── Jeu interactif « Pantin 24 » (#atelier/pantin) ── */
+.pantin24-studio {
+  padding: clamp(20px, 3vw, 34px);
+  border-radius: 26px;
+}
+.pantin24-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.pantin24-fps-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+  font: 700 0.78rem 'Space Grotesk', sans-serif;
+}
+.pantin24-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: start;
+}
+.pantin24-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pantin24-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(244, 114, 182, 0.32);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  touch-action: none;
+}
+.pantin24-canvas:active {
+  cursor: grabbing;
+}
+.pantin24-toolbar,
+.pantin24-joints-bar,
+.pantin24-nudge-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pantin24-controls h3 {
+  font: 600 0.9rem 'Space Grotesk', sans-serif;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.pantin24-poses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.pantin24-pose-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.pantin24-pose-btn small {
+  display: block;
+  color: var(--graphite);
+  font-size: 0.72rem;
+}
+.pantin24-pose-btn.is-active {
+  border-color: var(--pal-cool);
+  background: rgba(var(--pal-cool-rgb), 0.14);
+}
+.pantin24-pose-btn.is-valid span {
+  color: #34d399;
+  font-weight: 700;
+}
+.pantin24-bravo {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #d1fae5;
+}
+@media (max-width: 899px) {
+  .pantin24-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
 @media(min-width:1050px) {
   .topbar { flex-wrap:wrap; }
   .hero { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }

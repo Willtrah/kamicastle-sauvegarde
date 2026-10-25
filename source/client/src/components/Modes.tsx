@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import './modes.css';
 
-export type VarianteMode = 'nexus' | 'glace' | 'clair' | 'holo' | 'neutre';
+export type VarianteMode = 'nexus' | 'glace' | 'eden' | 'clair' | 'holo' | 'neutre';
 
 /**
  * Interrupteur de mode : toujours un titre et un état lisible « OFF » / « ON ».
