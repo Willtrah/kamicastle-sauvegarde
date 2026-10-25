@@ -80,7 +80,7 @@ export const TEXTES_SITE: TexteSite[] = [
   { cle: 'hero.titre', nom: 'le grand titre de l’accueil', defaut: 'Opportunités du jour', page: 'accueil', mots: ['grand titre', 'titre accueil', 'titre page accueil', 'titre principal'] },
   { cle: 'hero.kicker', nom: 'la ligne au-dessus du grand titre', defaut: 'Animation 2D · Layout Posing · Vidéo Mapping', page: 'accueil', mots: ['ligne dessus titre', 'ligne dessus grand titre', 'surtitre', 'sur titre'] },
   { cle: 'topbar.titre', nom: 'le titre de la barre du haut', defaut: 'Observatoire Studio', page: 'accueil', mots: ['barre haut', 'titre en haut', 'titre haut', 'bandeau haut', 'titre barre'] },
-  { cle: 'stories.kicker', nom: 'le titre des univers créatifs', defaut: '✦ UNIVERS CRÉATIFS, SPÉCIALITÉS & AFFINITÉS', page: 'accueil', mots: ['titre univers', 'univers creatif'] },
+  { cle: 'stories.kicker', nom: 'le titre des univers créatifs', defaut: 'Les univers de l’atelier', page: 'accueil', mots: ['titre univers', 'univers creatif'] },
   { cle: 'stories.signature', nom: 'la ligne des productions, sous les univers', defaut: 'Wakfu · Tyler Cross · Bestiale · La Quête d’Ewilan', page: 'accueil', mots: ['ligne production', 'liste production', 'signature univers'] },
   { cle: 'footer.ligne1', nom: 'la première ligne du pied de page', defaut: 'Observatoire Animation 2D, Layout Posing & Vidéo Mapping — Joanna Albert', page: 'accueil', mots: ['pied page', 'premiere ligne pied page', 'bas page', 'footer'] },
   { cle: 'footer.ligne2', nom: 'la deuxième ligne du pied de page', defaut: 'Cadence 24 ips · France & Europe', page: 'accueil', mots: ['deuxieme ligne pied page', 'seconde ligne pied page', 'derniere ligne pied page'] },
@@ -450,8 +450,8 @@ export function comprendreChambre(message: string, etat: EtatSite, heure = new D
   //    raisonnement avancé fait fabriquer par Claude Code (évolution), au niveau du reste du site.
   const parleFond = /\b(fond\w*|decor\w*|arriere ?plan|paysage|scene)\b/.test(nr) && !/\bfond (sombre|noir|clair|blanc)\b/.test(nr);
   const nomme = DECORS.find(d => d.id !== 'ciel' && new RegExp(`\\b${d.id}\\b`).test(nr));
-  const fondVeut: FondSite | null = parleFond && /\b(ciel|etoile\w*|cosmos|origine|comme avant|par defaut|initial\w*)\b/.test(nr) ? 'ciel'
-    : parleFond && nomme && !/\b(hd|photo\w*|realiste|sur mesure|nouveau|nouvelle|cree\w*|creer|invente\w*)\b/.test(nr) ? nomme.id : null;
+  const fondVeut: FondSite | null = parleFond && nomme && !/\b(hd|photo\w*|realiste|sur mesure|nouveau|nouvelle|cree\w*|creer|invente\w*)\b/.test(nr) ? nomme.id
+    : parleFond && /\b(ciel|etoile\w*|origine|comme avant|par defaut|initial\w*)\b/.test(nr) ? 'ciel' : null;
   if (fondVeut) ajouter({ champ: 'theme.fond', cle: '', valeur: fondVeut });
   else if (parleFond && !ops.length && !cible && !/\b(mode|sombre|clair)\b/.test(nr)) {
     return {
@@ -641,7 +641,7 @@ export function nomOperation(op: Operation): string {
 export function confirmation(op: Operation): string {
   if (op.champ === 'theme.palette') return `Palette ${nomPalette(op.valeur)} posée : tout le site a changé de lumière.`;
   if (op.champ === 'theme.nexus') return `Nexus ${op.valeur} : allume le mode Nexus pour le voir, tout le site prend sa teinte.`;
-  if (op.champ === 'theme.fond') return op.valeur === 'ciel' ? 'Ciel étoilé remis derrière tout le site.' : `Décor « ${nomDecor(op.valeur)} » posé derrière tout le site.`;
+  if (op.champ === 'theme.fond') return `Décor « ${nomDecor(op.valeur)} » posé derrière tout le site.`;
   if (op.champ === 'theme.couleurs') return `Palette « ${op.note || 'Sur mesure'} » posée : tout le site a pris tes couleurs, ajustées pour rester lisibles.`;
   if (op.champ === 'theme.mode') return `À la première visite, ton site s’ouvrira ${op.valeur === 'dark' ? 'en salle noire' : op.valeur === 'light' ? 'sur papier clair' : 'selon l’appareil du visiteur'}.`;
   if (op.champ === 'commissions.ouvert') return op.valeur === 'oui' ? 'Commissions ouvertes : le voyant s’allume sur ton atelier.' : 'Commissions fermées : le voyant s’éteint sur ton atelier.';

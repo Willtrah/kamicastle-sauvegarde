@@ -1,5 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { CosmosCanvas } from './components/CosmosCanvas';
+import { SignatureKami } from './components/SignatureKami';
+import { GlypheAtelier } from './components/GlypheAtelier';
+import { FondCinema, ambianceEnPause, reglerPauseAmbiance, EVENEMENT_AMBIANCE } from './components/FondCinema';
 import { profil } from '../../shared/profil-joanna';
 import { champsARemplir } from '../../shared/profil';
 import { analyserOffre } from '../../collector/scoring/score';
@@ -132,6 +135,13 @@ export default function App() {
   const [ice,setIce]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')==='true';}catch{return false;}});
   const [nexus,setNexus]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')!=='true'&&localStorage.getItem('kami-nexus-v1')==='true';}catch{return false;}});
   const [soundOn,setSoundOn]=useState(isStudioSoundEnabled);
+  const [decorPause,setDecorPause]=useState(ambianceEnPause);
+  useEffect(()=>{
+    const local=(e:Event)=>setDecorPause((e as CustomEvent<boolean>).detail);
+    const externe=()=>setDecorPause(ambianceEnPause());
+    window.addEventListener(EVENEMENT_AMBIANCE,local);window.addEventListener('storage',externe);
+    return()=>{window.removeEventListener(EVENEMENT_AMBIANCE,local);window.removeEventListener('storage',externe);};
+  },[]);
   useEffect(()=>{
     void prepareIceSound();
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -151,7 +161,7 @@ export default function App() {
   useEffect(()=>{const onHash=()=>{setRoute(location.hash.slice(1)||'today');window.scrollTo(0,0);};addEventListener('hashchange',onHash);return()=>removeEventListener('hashchange',onHash);},[]);
   useEffect(()=>{if(routePrecedente.current!==route)heading.current?.focus();routePrecedente.current=route;},[route]);
   useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';},[dark]);
-  const {contenu,edition}=useStudio();
+  const {contenu,edition,admin}=useStudio();
   // Le thème n'est mémorisé que si la personne l'a vraiment choisi ; sinon « Salle noire » (tous les modes sur OFF).
   const choisirTheme=(sombre:boolean)=>{setDark(sombre);try{localStorage.setItem('kami-cosmos-v5',sombre?'dark':'light');}catch{/* thème en mémoire */}};
   useEffect(()=>{let choisi=false;try{choisi=localStorage.getItem('kami-cosmos-v5')!==null;}catch{/* ignoré */}if(!choisi&&contenu.theme.mode)setDark(contenu.theme.mode==='dark');},[contenu.theme.mode]);
@@ -227,7 +237,7 @@ export default function App() {
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
-    {(()=>{if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;return Decor?<Decor dark={dark}/>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
+    {(()=>{if(ice)return <FondCinema key="glace" dimension="glace" dark/>;if(nexus)return null;if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;return Decor?<Decor dark={dark}/>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
     <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
     <FrostDendrites freezing={freezing}/>
     <FrostCursorWake active={ice}/>
@@ -243,17 +253,19 @@ export default function App() {
     </div>
     <a className="skip" href="#contenu" onClick={e=>{e.preventDefault();heading.current?.focus();}}>Aller au contenu</a>
     <nav className="tabs" aria-label="Navigation principale">
-      <a className="nav-brand" href="#today" aria-label="Kami, accueil" onClick={sceauKami}><KamiStatique poseCle={pertinentes>0}/><span>Veille emploi</span></a>
+      <a className="nav-brand" href="#today" aria-label="Kami, accueil" onClick={sceauKami}><SignatureKami poseCle={pertinentes>0} animation={false}/><span>Veille emploi</span></a>
       {navigation.map(([id,label])=><a key={id} aria-label={label} className={id==='ajouter'?'add':id==='contacts'?'nav-secondary':''} href={`#${id}`} aria-current={page===id||(id==='offres'&&page==='detail')||(id==='profil'&&page==='sources')?'page':undefined}><span className={id==='ajouter'?'plus':''}><Icon nom={id}/></span><span>{label}</span></a>)}
       <ul className="nav-note" aria-label="Spécialités suivies">{SPECIALITES.map(s=><li key={s}><i className={`dot ${s}`}/>{LIBELLE_SPECIALITE[s]}</li>)}</ul>
     </nav>
-    <main id="contenu" className={`shell${freezing?' is-shaking':''}${edition?' est-edition':''}`}>
+    <main id="contenu" data-page={page} data-dock={admin ? 'true' : 'false'} className={`shell${freezing?' is-shaking':''}${edition?' est-edition':''}`}>
+      <div key={route} className="changement-plan" aria-hidden="true"/>
       <header className="topbar">
-        <span><strong><Ed k="site.nom" def="Kami"/></strong> · <Ed k="topbar.titre" def="Observatoire Studio"/> <strong>Joanna Albert</strong></span>
+        <span className="topbar-identite"><SignatureKami poseCle={pertinentes>0}/><span><strong className={`nom-site-texte${contenu.site.nom.trim().toLowerCase()==='kami'?' est-nom-defaut':''}`}><Ed k="site.nom" def="Kami"/></strong><Ed k="topbar.titre" def="Observatoire Studio"/> · <strong>Joanna Albert</strong></span></span>
         <div className="topbar-actions">
-          <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio">{soundOn?'Son activé':'Son coupé'}</button>
           <BoutonTeinte teinte={teinte} onTeinte={ecrireTeinteVisiteur} variante="barre"/>
-          <a className="chambre-entree" href="#chambre"><span aria-hidden="true">🗝</span> Ma chambre</a><a className="studio-mode-link" href="constellation.html">✦ Constellation</a>
+          {!nexus&&(ice||['ciel','cinema'].includes(contenu.theme.fond))&&<button type="button" className="studio-sound decor-pause" aria-pressed={decorPause} onClick={()=>reglerPauseAmbiance(!decorPause)} title={decorPause?'Reprendre le décor vidéo':'Mettre le décor vidéo en pause'}>{decorPause?'Reprendre le décor':'Pause du décor'}</button>}
+          <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio">{soundOn?'Son activé':'Son coupé'}</button>
+          <a className="chambre-entree" href="#chambre"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-5-5 3-3m0 6 3-3"/></svg></span> Ma chambre</a><a className="studio-mode-link" href="constellation.html">Constellation</a>
         </div>
         <div className="modes-barre" role="group" aria-label="Modes du site">
           <span className="modes-etiquette">Modes<small>{[nexus,ice,!dark].filter(Boolean).length===0?'aucun mode actif':[nexus,ice,!dark].filter(Boolean).length===1?'1 mode actif':`${[nexus,ice,!dark].filter(Boolean).length} modes actifs`}</small></span>
@@ -282,7 +294,7 @@ export default function App() {
             <VeilleLigne vue={veille} actualiser={actualiserVeille}/>
             <div className="hero-search-hub" role="search" aria-label="Recherche rapide studio">
               <div className="hub-input-wrap">
-                <span className="hub-icon" aria-hidden="true">{ice?'❄️':'✦'}</span>
+                <span className="hub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></span>
                 <input type="search" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Rechercher un studio, poste, logiciel (Harmony, TVPaint, Wakfu…)" aria-label="Rechercher un studio, poste ou logiciel"/>
               </div>
               <div className="hub-location-wrap">
@@ -309,38 +321,38 @@ export default function App() {
         </section>
         <section className="kami-stories-bar" aria-label="Filtrage par univers créatifs et centres d’intérêt">
           <div className="stories-header">
-            <span className="stories-kicker"><Ed k="stories.kicker" def="✦ UNIVERS CRÉATIFS, SPÉCIALITÉS & AFFINITÉS"/></span>
+            <span className="stories-kicker"><Ed k="stories.kicker" def="Les univers de l’atelier"/></span>
             <span className="stories-handle"><Ed k="stories.signature" def="Wakfu · Tyler Cross · Bestiale · La Quête d’Ewilan"/></span>
           </div>
           <div className="stories-grid">
             <button type="button" className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='cut_out_2d'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='cut_out_2d'?[]:['cut_out_2d'])}>
-              <span className="story-ring sakura"><span className="story-core">🌸</span></span>
-              <strong className="story-title">Animation Cut-out 2D</strong>
+              <span className="story-ring sakura"><span className="story-core"><GlypheAtelier type="cutout"/></span></span>
+              <strong className="story-title">Animation cut-out 2D</strong>
               <span className="story-sub">Wakfu · Acting &amp; Rythme 24f</span>
             </button>
             <button type="button" className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='layout_posing'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='layout_posing'?[]:['layout_posing'])}>
-              <span className="story-ring medieval"><span className="story-core">⚔️</span></span>
-              <strong className="story-title">Layout &amp; Action Narrative</strong>
+              <span className="story-ring medieval"><span className="story-core"><GlypheAtelier type="layout"/></span></span>
+              <strong className="story-title">Layout &amp; action narrative</strong>
               <span className="story-sub">Bestiale · Tyler Cross</span>
             </button>
             <button type="button" className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='video_mapping'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='video_mapping'?[]:['video_mapping'])}>
-              <span className="story-ring astral"><span className="story-core">⭐️</span></span>
-              <strong className="story-title">Vidéo Mapping &amp; Scène</strong>
+              <span className="story-ring astral"><span className="story-core"><GlypheAtelier type="mapping"/></span></span>
+              <strong className="story-title">Vidéo mapping &amp; scène</strong>
               <span className="story-sub">Tiny Cabaret · Krokis · Live</span>
             </button>
             <button type="button" className={`story-medallion ${isFloreActive?'is-active':''}`} onClick={()=>filtre('specialites',isFloreActive?[]:['video_mapping','layout_posing'])}>
-              <span className="story-ring vegetal"><span className="story-core">🌿</span></span>
-              <strong className="story-title">Atmosphères &amp; Décors</strong>
+              <span className="story-ring vegetal"><span className="story-core"><GlypheAtelier type="flore"/></span></span>
+              <strong className="story-title">Atmosphères &amp; décors</strong>
               <span className="story-sub">Flore Nocturne · Scénographie</span>
             </button>
             <button type="button" className={`story-medallion ${f.recherche==='Harmony'?'is-active':''}`} onClick={()=>filtre('recherche',f.recherche==='Harmony'?'':'Harmony')}>
-              <span className="story-ring cobalt"><span className="story-core">🎭</span></span>
-              <strong className="story-title">Silhouettes &amp; Pantins 2D</strong>
+              <span className="story-ring cobalt"><span className="story-core"><GlypheAtelier type="pantin"/></span></span>
+              <strong className="story-title">Silhouettes &amp; pantins 2D</strong>
               <span className="story-sub">Chara-Design · Rigs Harmony</span>
             </button>
             <button type="button" className={`story-medallion ${f.scoreMin===70?'is-active':''}`} onClick={()=>filtre('scoreMin',f.scoreMin===70?0:70)}>
-              <span className="story-ring arcane"><span className="story-core">🎯</span></span>
-              <strong className="story-title">Sélection Poses Clés</strong>
+              <span className="story-ring arcane"><span className="story-core"><GlypheAtelier type="pose"/></span></span>
+              <strong className="story-title">Sélection poses clés</strong>
               <span className="story-sub">Concordance ≥ 70 %</span>
             </button>
           </div>

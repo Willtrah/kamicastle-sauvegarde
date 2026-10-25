@@ -300,3 +300,10 @@ Modèle :
 - Le choix visiteur existant est réutilisé tel quel (`ecrireTeinteVisiteur`, `kami-nexus-teinte-v1`, `theme.nexus` de la chambre en repli, non modifié). Nouveau `components/BoutonTeinte.tsx` (+ `bouton-teinte.css`) : un point de la teinte active et « Nexus rouge » / « Nexus bleu », `aria-label` « Teinte du Nexus : rouge|bleu », `aria-pressed` (vrai en bleu), 44 px ; sous 560 px, le point seul et le nom en infobulle (survol, toucher, clavier). Mouvement réduit respecté.
 - Emplacements : barre du haut du site, à côté du bouton de son et dans son habit (toutes les pages) ; en-tête de Kami Studio après « Nexus » ; hologramme, à la place des deux boutons « Rouge braise / Bleu d’origine » (même réglage, une seule forme de bouton). Le bouton reste visible Nexus éteint ; un appui change la teinte tout de suite partout (pluie, Planète Kami, hologramme, accents), sans recharger. `nexus.ts` : `teinteSuivante()`, testée dans `nexus.test.ts`.
 - Pas de navigateur pendant l’évolution : types, tests et construction vérifiés par le workflow.
+
+## 25 octobre 2026 — Codex — Immersion papier et lumière — TERMINÉ LOCALEMENT
+- Base Claude 48f79fb, évolutions distantes jusqu'à 805fd8b intégrées sans écrasement (Nexus public et contraste). Snapshot dans Playground/kami-immersion-20261025/source ; ancien dépôt intact.
+- Jardin et glace en vidéo locale muette, signature SVG, outils dessinés, cartes à reflet fini, respiration et navigation mobile. Champ de Planète Kami lisible, nom personnalisé préservé, choix Cosmos corrigé.
+- Contrôles finaux : TypeScript 0 erreur, Vitest 107/107, build 8,97 s sans avertissement. Recette 390×844 / 1440×900 ; preuves dans SITE_JOANNA/06_CONTROLES/KAMI_IMMERSION_20261025.
+- Fiche complète : docs/IMMERSION_LIVRAISON_20261025.md (médias, coûts, rôles des agents, alternatives, limites, chemins). Publication via branche/PR après lecture des logs CI, pas de push main.
+- Aucun PHP, compte, profil, moteur de score ou donnée modifié. Aucune candidature envoyée. Mouvement réduit testé en jsdom ; pas de certification globale ni garantie de FPS.

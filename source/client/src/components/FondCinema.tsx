@@ -1,0 +1,125 @@
+import { useEffect, useRef, useState } from 'react';
+import './fond-cinema.css';
+
+export type DimensionCinema = 'papier' | 'glace';
+const MEDIA = {
+  papier: 'kami-jardin',
+  glace: 'kami-glace',
+} as const;
+export const EVENEMENT_AMBIANCE = 'kami-ambiance-change';
+const CLE_PAUSE = 'kami-ambiance-pause-v1';
+
+export function ambianceEnPause(): boolean {
+  try { return localStorage.getItem(CLE_PAUSE) === 'true'; } catch { return false; }
+}
+export function reglerPauseAmbiance(pause: boolean): void {
+  try { localStorage.setItem(CLE_PAUSE, String(pause)); } catch { /* préférence de session */ }
+  window.dispatchEvent(new CustomEvent<boolean>(EVENEMENT_AMBIANCE, { detail: pause }));
+}
+
+/**
+ * Une seule vidéo de décor, jamais un moteur Canvas ajouté par-dessus.
+ * Le poster reste présent pendant le chargement, en économie de données, en
+ * mouvement réduit et après erreur. Aucun état React n'est mis à jour par frame.
+ * Les fichiers sont locaux : aucune requête Higgsfield au runtime.
+ */
+export function FondCinema({ dark, dimension = 'papier' }: { dark: boolean; dimension?: DimensionCinema }) {
+  // Une nouvelle ambiance repart de son poster, même après une erreur média.
+  return <SceneCinema key={dimension} dark={dark} dimension={dimension}/>;
+}
+
+function SceneCinema({ dark, dimension }: { dark: boolean; dimension: DimensionCinema }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [autorise, setAutorise] = useState(false);
+  const [pret, setPret] = useState(false);
+  const [echec, setEchec] = useState(false);
+  const nom = MEDIA[dimension];
+  const url = `${import.meta.env.BASE_URL}media/${nom}`;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const mouvement = matchMedia('(prefers-reduced-motion: reduce)');
+    const connexion = (navigator as Navigator & {
+      connection?: EventTarget & { saveData?: boolean };
+    }).connection;
+    let pause = ambianceEnPause();
+    let annule = false;
+    let delai = 0;
+    let attache = false;
+
+    const synchroniser = () => {
+      window.clearTimeout(delai);
+      if (mouvement.matches || connexion?.saveData) {
+        video.pause();
+        setAutorise(false);
+        setPret(false);
+        attache = false;
+        return;
+      }
+      if (document.hidden || pause || echec) { video.pause(); return; }
+      if (!attache) {
+        // Priorité au contenu et aux polices, pas au téléchargement du décor.
+        delai = window.setTimeout(() => {
+          if (annule || document.hidden || mouvement.matches || connexion?.saveData || pause) return;
+          attache = true;
+          setAutorise(true);
+        }, 1400);
+      } else {
+        void video.play().catch(() => { /* autoplay refusé : le poster suffit */ });
+      }
+    };
+    const lire = () => {
+      if (!annule && !document.hidden && !mouvement.matches && !connexion?.saveData && !pause && !echec) {
+        void video.play().catch(() => { /* Safari/économie d'énergie */ });
+      }
+    };
+    const lecture = () => {
+      // Un play() en attente peut aboutir après un passage en arrière-plan.
+      if (annule || document.hidden || mouvement.matches || connexion?.saveData || pause || echec) video.pause();
+      else setPret(true);
+    };
+    const preference = (event: Event) => {
+      pause = (event as CustomEvent<boolean>).detail;
+      synchroniser();
+    };
+    const stockage = (event: StorageEvent) => {
+      if (event.key === CLE_PAUSE) { pause = ambianceEnPause(); synchroniser(); }
+    };
+    video.addEventListener('canplay', lire);
+    video.addEventListener('playing', lecture);
+    document.addEventListener('visibilitychange', synchroniser);
+    mouvement.addEventListener('change', synchroniser);
+    connexion?.addEventListener('change', synchroniser);
+    window.addEventListener(EVENEMENT_AMBIANCE, preference);
+    window.addEventListener('storage', stockage);
+    synchroniser();
+    return () => {
+      annule = true;
+      window.clearTimeout(delai);
+      video.pause();
+      video.removeEventListener('canplay', lire);
+      video.removeEventListener('playing', lecture);
+      document.removeEventListener('visibilitychange', synchroniser);
+      mouvement.removeEventListener('change', synchroniser);
+      connexion?.removeEventListener('change', synchroniser);
+      window.removeEventListener(EVENEMENT_AMBIANCE, preference);
+      window.removeEventListener('storage', stockage);
+    };
+  }, [dimension, echec]);
+
+  // load() sans src annule le téléchargement si saveData/reduced devient actif.
+  useEffect(() => { videoRef.current?.load(); }, [autorise, echec, dimension]);
+
+  return (
+    <div className={`fond-cinema fond-cinema--${dimension} ${dark || dimension === 'glace' ? 'est-sombre' : 'est-clair'}`} aria-hidden="true">
+      <div className="fond-cinema-poster" style={{ backgroundImage: `url("${url}.webp")` }} />
+      <video ref={videoRef} className={pret ? 'est-pret' : ''} muted loop playsInline
+        preload="metadata" poster={`${url}.webp`} tabIndex={-1}
+        src={autorise && !echec ? `${url}.mp4` : undefined}
+        onError={() => { if (autorise) { setEchec(true); setPret(false); } }}/>
+      <div className="fond-cinema-voile" />
+      <div className="fond-cinema-grain" />
+    </div>
+  );
+}

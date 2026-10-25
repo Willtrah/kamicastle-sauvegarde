@@ -163,11 +163,13 @@
   box-shadow: 0 0 0 3px rgba(185, 164, 255, 0.5), 0 12px 26px -12px rgba(8, 2, 36, 0.95);
 }
 .kami-parler:focus-within { box-shadow: 0 0 0 3px var(--kami-focus), 0 12px 26px -12px rgba(8, 2, 36, 0.95); }
-.kami-parler input {
+.kami-planete .kami-parler input {
   flex: 1; min-width: 0; height: 44px; padding: 0 8px; border: 0; background: transparent; outline: none;
-  font: 500 16px 'Space Grotesk', sans-serif; color: var(--kami-encre);
+  /* Plus spécifique que les champs globaux : ce papier reste clair dans les deux thèmes. */
+  font: 500 16px 'Space Grotesk', sans-serif; color: #241343;
+  -webkit-text-fill-color: #241343; caret-color: #241343; opacity: 1;
 }
-.kami-parler input::placeholder { color: #6e6396; }
+.kami-planete .kami-parler input::placeholder { color: #6e6396; -webkit-text-fill-color: #6e6396; opacity: 1; }
 /* Le contour bleu du champ entier suffit : pas de second contour autour du texte. */
 .kami-parler input:focus, .kami-parler input:focus-visible { outline: none; box-shadow: none; }
 .kami-micro, .kami-envoyer {

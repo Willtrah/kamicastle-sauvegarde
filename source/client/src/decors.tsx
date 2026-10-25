@@ -1,8 +1,11 @@
 import type { ComponentType } from 'react';
+import { FondCinema } from './components/FondCinema';
+import { CosmosCanvas } from './components/CosmosCanvas';
 import { FondPrairie } from './components/FondPrairie';
 
 /**
- * Le composant de chaque décor (sauf « ciel », le ciel étoilé d'origine dessiné par CosmosCanvas).
+ * Le composant de chaque décor. « ciel » devient le jardin filmé ; « cosmos »
+ * conserve le ciel Canvas d'origine, disponible depuis L'ambiance.
  * Un décor reçoit `dark` (salle noire ou papier clair) et se dessine en position fixe derrière le site :
  * voir docs/FICHE_TECHNIQUE.md, recette « Un nouveau décor ».
  */
@@ -16,5 +19,8 @@ export function FondPhoto({ src, dark }: { src: string; dark: boolean }) {
 }
 
 export const SCENES_DECOR: Record<string, ComponentType<{ dark: boolean }>> = {
+  ciel: FondCinema,
+  cinema: FondCinema,
+  cosmos: CosmosCanvas,
   prairie: FondPrairie,
 };

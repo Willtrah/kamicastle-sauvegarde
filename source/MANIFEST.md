@@ -252,3 +252,16 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/studio/Chambre.tsx, api.ts, shared/assistant-chambre.ts, chambre/api.php, planete/api.php | « Le décor » dans L'ambiance ; Kami pose ou retire la prairie | testé |
 | docs/FICHE_TECHNIQUE.md | Fiche de réalisation du style (outils, emplacements, jetons, recettes) pour Kami et Claude Code | à jour |
 | shared/decors.ts, client/src/decors.tsx | Registre ouvert des décors (theme.fond) | testé |
+
+## Immersion — 25 octobre 2026
+| Fichiers | Usage | État |
+|---|---|---|
+| client/src/components/FondCinema.tsx, fond-cinema.css, client/public/media/kami-* | Deux scènes vidéo originales et repli statique | testé |
+| client/src/components/SignatureKami.tsx, signature-kami.css, GlypheAtelier.tsx | Signature et univers dessinés en SVG | testé |
+| client/src/components/useMatiereCarte.ts, Offre.tsx, Kami.tsx | Mouvement fini et clavier, arrêt réduit/masqué | testé |
+| client/src/immersion.css, App.tsx, main.tsx | Composition et safe areas du dock mobile | testé |
+| client/src/components/planete-kami.css | Encre explicite du champ public, cascade corrigée | testé |
+| client/src/decors.tsx, shared/decors.ts, assistant-chambre.ts | Jardin, ancien cosmos, priorité des noms | testé |
+| client/src/components/immersion.test.tsx, shared/assistant-chambre.test.ts | Régressions vidéo/mouvement/décors | 107 tests verts au total |
+| vite.config.ts | Chunk Three de l'igloo différé | build sans avertissement |
+| docs/IMMERSION_LIVRAISON_20261025.md, docs/JOURNAL.md, docs/FICHE_TECHNIQUE.md | Passation et validation | à jour |

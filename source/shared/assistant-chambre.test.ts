@@ -15,6 +15,11 @@ const etat = (): EtatSite => ({
 });
 const ops = (m: string, e = etat()) => comprendreChambre(m, e, 21).operations.map(o => `${o.champ}${o.cle ? `[${o.cle}]` : ''}=${o.valeur}`);
 
+it('distingue le cosmos Canvas du jardin vidéo et du décor cinéma', () => {
+  expect(ops('mets le décor cosmos')).toEqual(['theme.fond=cosmos']);
+  expect(ops('mets le décor cinema')).toEqual(['theme.fond=cinema']);
+});
+
 it('change la palette par son nom, ou par une couleur à côté de « palette »', () => {
   expect(ops('passe en sakura')).toEqual(['theme.palette=sakura']);
   expect(ops('mets la palette foret elfique')).toEqual(['theme.palette=elfique']);
@@ -201,5 +206,5 @@ it('décors : un décor prêt se pose tout de suite, une description part au rai
   // Seuls les décors enregistrés dans shared/decors.ts passent.
   expect(nettoyerOperations([{ champ: 'theme.fond', valeur: 'Prairie' }, { champ: 'theme.fond', valeur: 'jungle' }], etat())).toEqual([{ champ: 'theme.fond', cle: '', valeur: 'prairie', note: '' }]);
   expect(sansEffet(op, enPrairie)).toBe(true);
-  expect(contexteAssistante(etat(), { oeuvres: 0, publiques: 0 }).theme.decors.map(d => d.id)).toEqual(['ciel', 'prairie', 'photo']);
+  expect(contexteAssistante(etat(), { oeuvres: 0, publiques: 0 }).theme.decors.map(d => d.id)).toEqual(['ciel', 'cinema', 'cosmos', 'prairie', 'photo']);
 });
