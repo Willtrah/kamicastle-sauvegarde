@@ -1,0 +1,36 @@
+name: Tester la veille (sans toucher au site)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['source/client/public/veille/**', '.github/workflows/tester-veille.yml']
+permissions:
+  contents: write
+jobs:
+  tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relecture complete dans un dossier de test
+        run: |
+          php -m | grep -E "^(curl|mbstring|json)$" || sudo apt-get install -y -qq php-curl php-mbstring
+          mkdir -p /tmp/t/public_html/veille /tmp/t/public_html/data /tmp/t/kami_prive/veille
+          cp source/client/public/veille/* /tmp/t/public_html/veille/
+          cd /tmp/t/public_html/veille && (time php veille.php) > /tmp/sortie.txt 2>&1 || true
+      - name: Resume
+        run: |
+          mkdir -p verif
+          python3 - <<'PY' > verif/veille_test.txt
+          import json, collections
+          print(open('/tmp/sortie.txt').read()[-600:])
+          s = json.load(open('/tmp/t/kami_prive/veille/snapshot.json'))
+          print('duree', s.get('duree'), 's ; offres', len(s['offres']))
+          for e in s.get('sources', []):
+              print(f"{e.get('statut'):8} {e.get('nbOffres'):>3}  {e.get('id')}: {e.get('message','')[:110]}")
+          print()
+          for o in s['offres']:
+              print(o['sources'][0]['sourceId'], '|', o['titre'], '|', o['entreprise'], '|', o['lieu'].get('ville'), o['lieu'].get('codePays'), '|', o['datePublication'], '|', o['urlOrigine'])
+          print('\nJOURNAL'); print('\n'.join(s.get('journal', [])[-40:]))
+          PY
+          git config user.name claude-bot; git config user.email noreply@anthropic.com
+          git add verif/veille_test.txt && git commit -m "test de la veille" || true
+          git pull --rebase && git push

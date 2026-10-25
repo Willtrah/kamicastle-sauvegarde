@@ -1,0 +1,6 @@
+# Ne renseigner qu'un flux rattaché à la page carrières OFFICIELLE du studio,
+# après vérification manuelle de l'entreprise, du pays et du slug ATS.
+# Champs : nom, ats (lever|greenhouse), slug, region (global|eu),
+# urlCarriereOfficielle, verificationManuelleLe (YYYY-MM-DD), codePays.
+# Aucun studio réel inventé ni connecté pendant la reprise.
+studios: []

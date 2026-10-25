@@ -1,0 +1,106 @@
+# Profil de Joanna — pré-rempli par Manus à partir de 00_sources/CV_2026-10-06_Joanna_Albert.pdf
+# Règle : uniquement ce que dit le CV. Les "A_REMPLIR" sont des questions pour Joanna, à ne pas deviner.
+# Ce fichier pilote le score : plus il est précis, plus les pourcentages sont justes.
+
+identite:
+  prenom_nom: "Joanna Albert"
+  surnom_site: "Kami"
+  titre_cv: "2D Animator – Cut-Out"
+  ville: "A_REMPLIR"                # absente du CV ; expériences à Roubaix, Lille, Nantes, Angoulême
+  email_contact: "A_REMPLIR"        # absent du CV
+  linkedin: "Joanna_Albert"         # identifiant indiqué sur le CV
+  portfolio: "A_REMPLIR"            # demo reel ou portfolio, absent du CV
+  disponibilite: "Disponible immédiatement (selon le CV), mais contrat Ankama / Madlab jusqu'en nov. 2026 : à confirmer"
+  modalites: "Télétravail ou présentiel sur site"
+
+specialites:
+  cut_out_2d:
+    libelle: "Animatrice 2D cut-out"
+    niveau: "A_REMPLIR"            # le CV ne donne pas de séniorité
+    mois_experience_estimes: null  # pas de cumul estimé, ni de mois futurs comptés
+    competences:
+      - animation 2D cut-out
+      - acting
+      - lip-sync
+      - body mechanics
+      - key posing
+      - animation d'action
+      - animation de props et éléments secondaires
+      - utilisation et adaptation de rigs personnages et props
+      - rigging 2D et clean puppet
+      - deformers (curve, envelope)
+      - création de puppets de foule
+      - respect du modèle en production série
+      - animation tradigitale
+      - rough animation
+      - clean et colorisation
+    logiciels: ["Toon Boom Harmony", "Blender", "TVPaint"]
+    productions:
+      - { titre: "Wakfu", studio: "Ankama / Madlab Animations", ville: "Roubaix", periode: "sept.-nov. 2026" }
+      - { titre: "Putain de Chat", studio: "L'Incroyable Studio", ville: "Nantes", periode: "jan.-mars 2026" }
+      - { titre: "La Quête d'Ewilan", studio: "Andarta / L'Incroyable Studio", ville: "Nantes", periode: "avr.-oct. 2025" }
+      - { titre: "Krokis and the Blank Page", studio: "Loom Prod / Rencontres Audiovisuelles", ville: "Lille", periode: "juin-juil. 2024" }
+  layout_posing:
+    libelle: "Chara Layout / Posing artist"
+    niveau: "A_REMPLIR"
+    mois_experience_estimes: null
+    competences:
+      - layout posing
+      - mise en scène
+      - key posing de scènes d'action et d'acting réalistes
+      - gros plans détaillés
+      - dessin d'armes à feu
+      - design de créatures
+      - dessin et utilisation des puppets
+    logiciels: ["Toon Boom Harmony"]
+    productions:
+      - { titre: "Tyler Cross", studio: "Sun Creature Studio", ville: "Angoulême", periode: "juin-août 2026" }
+      - { titre: "Bestiale", studio: "Ankama / Madlab Animations", ville: "Roubaix", periode: "mars-juin 2024" }
+  video_mapping:
+    libelle: "Technicienne vidéo mapping"
+    niveau: "A_REMPLIR"
+    mois_experience_estimes: null  # animation pour mapping, pas durée de régie attestée
+    competences:
+      - animation 2D pour vidéo mapping
+      - animation cut-out
+      - motion design
+      - beat-sync
+      - développement visuel
+      - character design
+      - concept art
+    formation: "MNI - Technicienne Vidéo Mapping, Rencontres Audiovisuelles Lille (oct.-nov. 2024)"
+    logiciels: ["After Effects"]    # le CV ne cite aucun logiciel de mapping (MadMapper, Resolume…)
+    productions:
+      - { titre: "The Tiny Cabaret", studio: "Loom Prod / Rencontres Audiovisuelles", ville: "Lille", periode: "juin-sept. 2023" }
+      - { titre: "Krokis and the Blank Page", studio: "Loom Prod / Rencontres Audiovisuelles", ville: "Lille", periode: "juin-juil. 2024" }
+
+logiciels_generaux: ["Photoshop", "Illustrator", "After Effects", "Kitsu (planning de production)"]
+
+formations:
+  - "Formation Canopea - Rigging & Clean Puppet (Toon Boom Harmony), depuis fév. 2025"
+  - "Formation Canopea - Animation Cut-Out (Toon Boom Harmony), fév. 2025"
+  - "MNI - Technicienne Vidéo Mapping, Rencontres Audiovisuelles Lille, oct.-nov. 2024"
+  - "FCIL Formation Professionnalisante, E.S.A.A.T Lille / Roubaix, 2022-2023"
+  - "DN MADE cinéma d'animation 2D (équivalent licence 3), E.S.A.A.T Roubaix, 2019-2022"
+
+langues:
+  - { langue: "français", niveau: "A_REMPLIR" }
+  - { langue: "anglais", niveau: "A_REMPLIR" }   # le CV indique « Anglais » sans niveau
+
+preferences:
+  pays: []                         # France + Europe = périmètre de recherche, pas mobilité attestée
+  villes_prioritaires: []           # A_REMPLIR
+  mobilite: "A_REMPLIR"             # ville, région, France ou Europe
+  teletravail: "indifferent"        # le CV dit : télétravail ou présentiel sur site
+  contrats: []                     # préférences absentes du CV
+  exclure_mots: []
+
+score:
+  poids:
+    specialite: 40
+    logiciels: 25
+    lieu: 15
+    contrat_niveau: 10
+    langues: 10
+  seuil_pose_cle: 70                # à partir de ce %, l'offre devient une « pose clé »
+  age_max_offre_jours: 45

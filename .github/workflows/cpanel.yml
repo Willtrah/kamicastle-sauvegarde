@@ -1,0 +1,27 @@
+name: cPanel
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/cpanel.yml', 'cpanel/commande.sh']
+permissions:
+  contents: write
+jobs:
+  cpanel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Executer cpanel/commande.sh
+        env:
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          mkdir -p cpanel/sortie
+          export CP_USER=jaunbxbm CP_HOST=https://server702.web-hosting.com:2083
+          api() { curl -sS --max-time 120 -H "Authorization: cpanel $CP_USER:$CPANEL_TOKEN" "$CP_HOST/execute/$1" "${@:2}"; }
+          export -f api
+          if [ -z "$CPANEL_TOKEN" ]; then echo "SECRET CPANEL_TOKEN ABSENT" > cpanel/sortie/ERREUR.txt; else bash cpanel/commande.sh > cpanel/sortie/journal.txt 2>&1 || true; fi
+          sed -i "s/$CPANEL_TOKEN/***/g" cpanel/sortie/* 2>/dev/null || true
+      - run: |
+          git config user.name "claude-bot"; git config user.email "noreply@anthropic.com"
+          git add cpanel/sortie && git commit -m "sortie cpanel" || echo rien
+          git pull --rebase && git push

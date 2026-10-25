@@ -1,0 +1,11 @@
+# Jamais dans Git : la cle Anthropic de la Planete Kami et ses compteurs (copies du serveur).
+serveur/kami_prive/planete*
+
+# Caches Python (scripts des workflows).
+__pycache__/
+*.pyc
+
+# Robot local des comptes : profil du navigateur (cookies) et jeton, jamais dans Git.
+robot/profil*/
+robot/.env
+robot/journal.log

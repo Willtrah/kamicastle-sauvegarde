@@ -1,0 +1,31 @@
+name: Recuperer le site en ligne
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/recuperer-site.yml', '.declencheur-recuperation']
+permissions:
+  contents: write
+concurrency: serveur
+jobs:
+  recuperer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Copier les fichiers du serveur (lecture seule)
+        env:
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+        run: |
+          set -u
+          mkdir -p serveur
+          # La cle Anthropic de la planete (kami_prive/planete*.json) ne doit jamais arriver dans Git.
+          # mot de passe FTP temporaire du compte dedie Claude, regenere a chaque passage via cPanel
+          P="K$(openssl rand -hex 16)!a"
+          echo "::add-mask::$P"
+          curl -sS -H "Authorization: cpanel jaunbxbm:$CPANEL_TOKEN" --get "https://server702.web-hosting.com:2083/execute/Ftp/passwd" --data-urlencode "user=Claude" --data-urlencode "domain=kamicastle.art" --data-urlencode "pass=$P" | sed "s/$P/***/g" > serveur/FTP_PASSWD.txt
+          O="set ftp:ssl-allow yes; set ssl:verify-certificate no; set net:max-retries 2"
+          lftp -u "Claude@kamicastle.art,$P" server702.web-hosting.com -e "$O; mirror --exclude-glob .well-known/ --exclude-glob *.zip --exclude-glob lscache/ /public_html serveur/public_html; mirror --exclude-glob *.zip --exclude-glob planete* /kami_prive serveur/kami_prive; bye" > serveur/JOURNAL.txt 2>&1 || echo "ECHEC mirror" >> serveur/JOURNAL.txt
+      - run: |
+          git config user.name "claude-bot"; git config user.email "noreply@anthropic.com"
+          git add serveur && git commit -m "copie du site en ligne" || echo rien
+          git pull --rebase && git push

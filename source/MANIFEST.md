@@ -1,0 +1,251 @@
+# MANIFEST — projet Kami (veille emploi de Joanna Albert)
+
+Chaque agent ajoute ou met à jour une ligne pour tout fichier qu’il crée ou modifie de façon importante.
+
+## JOA-012 — RELAIS 1 — 17 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/src/constellation/Constellation.tsx | Compteurs 24 i/s, indices frames, sémantique/focus du dialogue | validé, cf9b776 |
+| client/src/constellation/constellation.css | Réglette séquentielle, ouverture feuille/voile et mouvement réduit | validé, cf9b776 |
+| scripts/recette-motion-studio.mjs | 4 scénarios, compteurs, frames, focus, absence de boucle et 8 captures | réussi |
+| docs/JOURNAL.md | Résultats et transmission Astra | à jour |
+
+| Chemin | Rôle | Auteur | Statut |
+|---|---|---|---|
+| AGENTS.md | Règles communes ; priorité à la recherche d’emploi, aucune dédicace | Manus | corrigé (7 oct.) |
+| PLAN_DE_MISSION.md | Ordre des étapes, modèles et réglages ; nom de travail, sans signature personnelle | Manus | corrigé (7 oct.) |
+| MANIFEST.md | Inventaire des fichiers | Manus | à jour |
+| docs/MISSION.md | Spécification fonctionnelle (demande de Joanna, menus, barème) | Manus | validé |
+| docs/SOURCES.md | Sources d’offres autorisées et mode d’accès | Manus | validé |
+| docs/DIRECTION_ARTISTIQUE.md | Identité visuelle « Kami » au service des offres, sans tonalité personnelle ; barre de qualité | Manus | corrigé (7 oct.), nom modifiable |
+| docs/PASSATION_CODEX_ANTIGRAVITY.md | Chemins, modes conseillés et messages exacts pour les étapes 01, 02b, 02 | Manus | prêt (7 oct.) |
+| docs/SKILLS_EXTERNES.md | Registre et règles de sécurité des compétences externes | Manus | à jour |
+| docs/NOTES_RECHERCHE.md | Faits vérifiés : emplacements des skills, permissions, domaine | Manus | à jour |
+| docs/JOURNAL.md | Journal de passation entre agents | tous | vivant |
+| profil/joanna_profil.yaml | Profil de Joanna, pré-rempli depuis le CV, avec des « A_REMPLIR » | Manus | à vérifier par Codex (étape 01) |
+| 00_sources/CV_2026-10-06_Joanna_Albert.pdf | CV d’origine, 2 pages | Joanna | ne pas modifier |
+| design/planche-kami.html | Planche interactive (signature à 12 i/s, accès direct aux offres, démo fictive, Salle noire) | Manus | corrigé (7 oct.) |
+| design/captures/planche/*.png | Captures de la planche, mobile et ordinateur, deux thèmes | Manus | actualisées (7 oct.) |
+| design/versions/LISEZ-MOI.md | Distinction V1 historique / V2 active | Manus | prêt (7 oct.) |
+| design/versions/v1-originale/planche-kami.html et captures/ | Première maquette conservée intacte pour inspiration graphique | Manus | archivé en lecture seule |
+| design/versions/v2-emploi/planche-kami.html et captures/ | Copie figée de la V2 emploi, référence active | Manus | prêt (7 oct.) |
+| archives/v1-kit-original-2026-10-07.zip | Kit complet initial, historique, ne pas décompresser sur le travail actif | Manus | archivé en lecture seule |
+| .agents/skills/kami-direction-artistique/SKILL.md | Compétence de projet, prioritaire | Manus | active |
+| .agents/skills/frontend-design/ | Compétence officielle Anthropic (Apache-2.0) | Anthropic | active |
+| PROMPTS/00b_REFERENCE_SOFIENE_JOB_CHEMINS.txt | Carte des emplacements Sofiene Job : source Manus, vitrine publique, copie Windows et moteur local privé | Manus | contexte complémentaire en lecture seule (7 oct.) |
+| PROMPTS/00_CLAUDE_OPUS_ANTIGRAVITY_SITE_COMPLET.txt | Parcours autonome Claude seul : fondations, interface, tests et préparation de la collecte | Manus | parcours actif demandé (7 oct.) |
+| PROMPTS/01_CODEX_fondations.txt | Étape 01 | Manus | prêt |
+| PROMPTS/02_ANTIGRAVITY_interface.txt | Étape 02 : interface prioritairement orientée offres, sans signature personnelle | Manus | corrigé (7 oct.) |
+| PROMPTS/02b_ANTIGRAVITY_skills_instagram.txt | Examen des compétences vues sur Instagram (facultatif) | Manus | prêt |
+| PROMPTS/03_CODEX_collecteur.txt | Étape 03 | Manus | prêt |
+| PROMPTS/04_ANTIGRAVITY_recette.txt | Étape 04 | Manus | prêt |
+| PROMPTS/05_CODEX_audit_automatisation.txt | Étape 05 | Manus | prêt |
+| reference/sofiene-job/ | Copie en lecture seule du site Sofiene Job | Manus | ne pas modifier |
+| .env.example, .gitignore | Modèle de secrets, exclusions Git | Manus | prêt |
+
+## Reprise Codex — phase 1 — 7 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| docs/AUDIT_REPRISE.md | Audit des fichiers reçus, provenance CV, limites et sauvegarde locale | terminé |
+| docs/JOURNAL.md | Conservation phase 0, passation explicite et phase 1 vérifiée | à jour |
+| .gitignore | Exclusion tmp/ pour sauvegarde et rendus intermédiaires | terminé |
+| package.json, package-lock.json | Pile Claude conservée, installation existante vérifiée | repris |
+| tsconfig.json, vite.config.ts, vitest.config.ts, yaml-plugin.ts | Configurations strictes et plugin YAML conservés | repris |
+| shared/types.ts, shared/profil.ts, shared/profil-joanna.ts, shared/yaml.d.ts | Types de Claude, validation HTTP(S), durée non attestée nullable | vérifié |
+| profil/joanna_profil.yaml | Retrait des préférences, séniorités et durées inventées ; CV inchangé | vérifié sur 2 pages |
+| collector/scoring/{score,extraire,normaliser,vocabulaire,index}.ts | Moteur Claude conservé ; langues, contrat, télétravail et inconnues corrigés | testé |
+| collector/scoring/score.test.ts, shared/offres.test.ts | 24 tests de calcul, provenance, sécurité et doublons | réussi |
+| shared/exemples.ts | 12 fixtures fixes marquées EXEMPLE, sans contacts réels | terminé |
+| shared/offres.ts | Identité, fusion multi-source et filtres purs | testé |
+| client/index.html, client/src/{main,App}.tsx, client/src/index.css | Point d'entrée React et rendu provisoire fonctionnel | phase 1 |
+| client/src/assets/fonts/* | Deux WOFF2 et licences de Claude, hébergés localement | conservé |
+
+## Reprise Codex — phase 2 — 7 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| docs/DESIGN_PLAN.md | Parcours V2, écarts justifiés, système graphique et test du miroir | terminé |
+| docs/RECETTE.md | Mesures, contrastes, limites et commandes reproductibles | vérifié |
+| client/src/App.tsx | Navigation, filtres, détails, contacts, profil, ajout manuel, sources et états d'erreur | fonctionnel |
+| client/src/index.css | Papier/Salle noire, responsive, calques, panneaux, score et accessibilité | recette réussie |
+| client/src/main.tsx | Écran d'erreur visible en cas de données incompatibles | terminé |
+| client/src/components/Kami.tsx | Signature SVG légère à 12 i/s, journalière, interrompable et reduced-motion | testé |
+| client/src/components/Offre.tsx | Panneaux, provenance EXEMPLE, score cerclé et barre 24 cases | vérifié visuellement |
+| client/src/state.ts, client/src/state.test.ts | Stockage validé ; erreurs/quota sans confirmation fictive | 3 tests réussis |
+| shared/import-manuel.ts | Analyse du texte collé sans requête au lien ni contact inventé | testé |
+| shared/types.ts, shared/offres.test.ts | Dates ISO calendaires et lien contact HTTP(S) | testé |
+| collector/scoring/score.ts | Inconnues contrat et mobilité rendues explicitement | corrigé |
+| client/public/data/{offres,sources_status}.json | Données réelles vides, états explicites ; aucun exemple déguisé | préparé |
+| tests/parcours.spec.ts, playwright.config.ts | 5 scénarios × ordinateur/mobile, un seul worker | 10/10 |
+| scripts/recette-visuelle.mjs | Captures, Axe, débordements, cibles et réseau externe | réussi |
+| scripts/lighthouse.mjs | Audit du build avec profils Chrome locaux isolés | 4 audits réussis |
+| design/captures/application/*.png, mesures.json | 32 captures et 28 contrôles DOM/Axe | généré et inspecté |
+| design/captures/application/lighthouse/* | 4 rapports HTML/JSON et résumé mesuré | généré |
+| package.json, package-lock.json, vitest.config.ts | Outils locaux QA ; Vitest corrigé ; aucune installation globale | audit 0 vulnérabilité |
+| .gitignore | Exclusion des traces temporaires Playwright | terminé |
+| docs/JOURNAL.md | Phase 2 et barre de qualité réelle | à jour |
+
+## Reprise Codex — phase 3 — 7 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| collector/connectors/types.ts | Interface commune des sources et contexte de lecture | terminé |
+| collector/connectors/http.ts | Lecture API avec hôtes fermés, délai, timeout, redirection refusée ; seul POST OAuth FT | testé sans réseau |
+| collector/connectors/normaliser-offre.ts | HTML public vers texte, provenance et contacts effectivement présents | testé |
+| collector/connectors/api.ts | FT v2 et Adzuna France, clés exclusivement en mémoire lors d'une future connexion | préparé, pas connecté |
+| collector/connectors/studios.ts | GET publics Lever global/EU et Greenhouse, aucune méthode de candidature | préparé sur fixtures |
+| collector/connectors/connectors.test.ts | 10 tests : absence de clés, normalisation, protocole, erreurs et conservation | réussi |
+| collector/studios.yaml | Liste de flux officiels vérifiés, vide par défaut | à configurer |
+| collector/sources.ts | États honnêtes des 8 sources, aucun succès fictif | terminé |
+| collector/collecter.ts | Qualification, fraîcheur connue, déduplication, date initiale stable et conservation en échec | testé |
+| collector/run.ts | Diagnostic local sans réseau, écriture optionnelle avec verrou et sauvegarde | dry-run et write-status testés |
+| client/public/data/sources_status.json | État préparé en mode hors ligne, dates de vérification nulles | 0 source réelle connectée |
+| README.md | Démarrage local et vérifications | livré |
+| docs/COLLECTE.md | Limites, références officielles, commandes exactes et critères d'arrêt | livré |
+| docs/JOURNAL.md | Clôture, preuves, tests et prérequis restants | à jour |
+| MANIFEST.md | Inventaire de toutes les interventions importantes | à jour |
+
+CV, références, archives et maquettes conservés. Sauvegardes de reprise et états sous tmp/reprise-claude/ et collector/.cache/backups/ (ignorées par Git). Aucun fichier de secret créé ou modifié.
+
+## Publication privée — 7 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| .openai/hosting.json | Identité du site Sites et répertoire statique `dist` | configuré, accès privé |
+| docs/JOURNAL.md | Traçabilité de la publication distante demandée | à jour |
+
+## Interface V3 « Immersion » — 14 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/src/App.tsx | Banc-titre, tableau du jour, calques Harmony, offre vedette, feuille d’exposition, notes de marge, générique | recette réussie |
+| client/src/main.tsx | Thème appliqué avant le premier rendu | mesuré |
+| client/src/index.css | Système graphique V3 : grain papier, plans d’ombre, panneaux, calques, Salle noire, mouvement réduit | recette réussie |
+| client/src/components/Kami.tsx | Signature en pièces découpées, attaches, réglette 24 images, pose liée aux données, version statique | 10/10 E2E |
+| client/src/components/Offre.tsx | Panneau de layout, onglet de calque, score cerclé, variante vedette | vérifié visuellement |
+| design/captures/application/*.png, mesures.json | 32 captures et 28 contrôles DOM/Axe, Chrome Windows | régénéré et inspecté |
+| design/captures/application/lighthouse/* | 4 rapports HTML/JSON et résumé | régénéré |
+| docs/RECETTE.md | Mesures V3, coût de rendu V2 → V3, contrastes, historique V2 | à jour |
+| docs/DESIGN_PLAN.md | Parcours, système graphique, mouvement, arbitrages et test du miroir V3 | à jour |
+| docs/JOURNAL.md | Phase 4 | à jour |
+
+Sauvegarde des fichiers V2 remplacés : `tmp/sauvegarde-v2-avant-v3-20261014/` (ignorée par Git). CV, références, archives et maquettes non modifiés.
+
+## Seconde entrée « Constellation » — 16 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/constellation.html | Seconde entrée Vite autonome, noindex, racine React séparée | construit |
+| client/src/constellation/Constellation.tsx | Expérience astrale de Manus, isolée de Kami V3 | intégré comme maquette |
+| client/src/constellation/Ciel.ts | Ciel WebGL 1 natif léger, mouvement réduit, repli et nettoyage | TypeScript réussi |
+| client/src/constellation/donnees.ts | 12 exemples passés dans le moteur de score et regroupés par spécialité | build réussi |
+| client/src/constellation/constellation.css | Direction astrale, 3D CSS, responsive et mouvement réduit | à recetter visuellement |
+| client/src/constellation/assets/*.webp | Nébuleuses paysage et portrait issues du snapshot Manus | local, privé |
+| client/src/assets/fonts/instrument-serif* et licence | Deux fontes locales et licence conservée | intégré |
+| vite.config.ts | Deux entrées Rollup : Kami V3 et Constellation | build réussi |
+| docs/HERITAGE_CONSTELLATION_MANUS_20261016.md | Note de pause et limites héritées, conservée pour reprise | documenté |
+| docs/JOURNAL.md | JOA-008, preuves, limites et provenance | à jour |
+
+Sources Kami V3 inchangées. Aucun contenu, slogan, produit ou asset de JAUNE importé.
+
+## Recette Constellation — JOA-009 — 16 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| scripts/recette-constellation.mjs | Recette Chrome reproductible : deux formats, Axe, cibles, mouvement réduit, clavier et absence de WebGL | 5 scénarios réussis |
+| docs/JOURNAL.md | Résultats, mesures, limites et emplacement des preuves | à jour |
+
+Les captures et `mesures.json` sont conservés dans l’espace partagé `SITE_JOANNA/06_CONTROLES/JOA_009_CONSTELLATION/`. Aucun fichier de l’entrée Kami V3 modifié.
+
+## JOA-012 — RELAIS 2 — 17 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/src/constellation/Constellation.tsx | Contrôleur passif de lumière, deux calques décoratifs, rôle du compteur | 7a42f20 / 1707c07 |
+| client/src/constellation/constellation.css | Halo composite, reflet de contour, arrêt/reduced/coarse, will-change borné | validé |
+| vite.config.ts | Nettoyage de deux citations de commentaires Zod, build sans warning | validé |
+| scripts/recette-eclairage-studio.mjs | Mesures/captures, cache, arrêt, préférences, axe comparé et benchmark | 4 scénarios réussis |
+| docs/JOURNAL.md | Résultats mesurés, limites et reprise Opus | transmis |
+
+Preuves partagées : `SITE_JOANNA/06_CONTROLES/JOA_012_RELAIS_2/`. Les sources V3, le score, les données et les dépendances n’ont pas changé.
+
+## JOA-014 — Glace sur verre — 18 octobre 2026
+| Fichier | Intervention |
+|---|---|
+| client/src/components/FrostDendrites.tsx | Croissance à six générations ; atlas prismatique, nœuds, dépôt et flash ; réduit/visibilité |
+| client/src/components/FrostCursorWake.tsx | Cristaux convexes facettés, brume à trois lobes, pool et arrêt au repos |
+| client/src/utils/sound.ts | Échos, chorus, survol discret, exports historiques préservés |
+| client/src/App.tsx | Hover délégué ; son hors state updater, timer de 1900 ms annulable |
+| client/src/index.css | Trois contextes preserve-3d aplatis pour backdrop-filter |
+| client/src/components/CosmosCanvas.tsx | Correction NaN des particules et arrêt réduit/visibilité ; scène conservée |
+| scripts/recette-glace.mjs | Recette instrumentée de croissance, dépôt, éclats, audio et mode réduit |
+| docs/RECETTE_GLACE_JOA014.md | Résultats, choix techniques, limites, références et reprise |
+| docs/JOURNAL.md | Passation et état des contrôles |
+
+Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépendances, au scoring ou au collecteur dans JOA-014. Preuves partagées : SITE_JOANNA/06_CONTROLES/JOA_014_GLACE.
+
+## Claude (claude.ai) — 23 octobre 2026
+| Fichier | Intervention | État |
+|---|---|---|
+| client/public/veille/veille.php | Veille v1.3 : studios en direct, flux à distance, priorité France/outre-mer/Belgique, lecteur d'alertes e-mail ; LinkedIn, Indeed, Glassdoor jamais visités | en ligne |
+| shared/offres.ts, shared/offres.test.ts | Villes prioritaires (+ Avignon, Valence, Rennes) ; rang des lieux (outre-mer = France) | testé |
+| client/src/App.tsx | Plus d'exemples ; tri « Plus récentes » ; pellicule ; bouton « Igloo des offres » | en ligne |
+| client/src/constellation/donnees.ts, Constellation.tsx | Plus d'exemples de repli | en ligne |
+| client/src/components/Pellicule.tsx, pellicule.css | Pellicule « Les dernières trouvailles » | en ligne |
+| client/src/components/Igloo.tsx, igloo.css | L'igloo des offres : cartes d'offres prises dans la glace, lévitation en manège, filet de sécurité | en ligne |
+| package.json, package-lock.json | three 0.170.0, @types/three 0.170.0 | installé par la CI |
+| (dépôt) .github/workflows/publier.yml, essai.yml | Publication automatique ; essai sans publication | actifs |
+| docs/JOURNAL.md | Entrée du 23 octobre | à jour |
+| client/src/components/PlaneteKami.tsx, planete-kami.css | Planète Kami : scène kawaii du mode Nexus, manège d'îles portant les vraies offres | en ligne |
+| client/src/utils/sound.ts | Son « bulle » de la Planète Kami | en ligne |
+| client/src/App.tsx | Le mode Nexus ouvre la Planète Kami ; en sortir ramène la planète orbitale | en ligne |
+| (dépôt) .github/workflows/essai.yml | Essai aussi sur les branches `essai-*` | actif |
+| shared/dialogue-planete.ts, shared/dialogue-planete.test.ts | Parler à la planète : compréhension d'une demande et classement des vraies offres, 17 tests | testé |
+| client/src/components/PlaneteKami.tsx, planete-kami.css | Conversation avec la planète : champ, idées, bulle, micro, voix, résultats sur le manège, critères ✓/✗ | en ligne |
+| shared/themes-planete.ts | Thèmes de la planète : mots qu'on peut taper et indices pondérés lus dans les annonces (18 thèmes) | testé |
+| shared/dialogue-planete.ts, shared/dialogue-planete.test.ts | Raisonnement local : fautes et pluriels, thèmes, petites phrases, offres à distance dites franchement ; 25 tests | testé |
+| client/public/planete/api.php | Raisonnement avancé : Claude côté serveur, clé Anthropic hors du site, quotas, repli sur le moteur local | en ligne |
+| client/src/components/planete-avancee.ts | Envoi de la question, du fil, des annonces résumées et du profil sans coordonnées | en ligne |
+| client/src/components/PlaneteKami.tsx, planete-kami.css | Réponses du mode avancé (raison sur la carte, étiquette « Raisonnement avancé »), idées Fantasy et Jeunesse | en ligne |
+| client/src/studio/Chambre.tsx, Studio.tsx, api.ts | Chambre, tiroir « La clé » : poser, vérifier ou retirer la clé Anthropic, effort de réflexion, coût du jour | en ligne |
+
+## Claude (claude.ai) — 24 octobre 2026 (nuit, suite)
+| Fichier | Intervention | État |
+|---|---|---|
+| client/src/constellation/Constellation.tsx, constellation.css | Kami Studio : table lumineuse, pile de feuilles, fiche « Feuille d'exposition » / « Préparer ma candidature », export tableur | testé |
+| client/src/nexus.ts | État partagé du Nexus (allumé, intensité), synchronisé entre pages et onglets | testé |
+| client/src/components/Hologramme999.tsx, planete.css | L'hologramme pilote le vrai Nexus : interrupteur, intensité, cubes des vraies offres, console « Aller vers » | testé |
+| client/src/components/NexusCanvas.tsx | Fond plein écran : les vrais studios en orbite | testé |
+| client/src/App.tsx | Nexus partagé ; boutons de scène sans émoji ; lien « Ouvrir Kami Studio » | testé |
+| client/src/components/PlaneteKami.tsx, planete-kami.css, planete-avancee.ts | Historique de session, « Nouvelle discussion », commentaires à chaque tour (local et Claude) | testé |
+| shared/commentaires-planete.ts | Commentaires de la planète sur l'annonce de devant, sans invention | testé |
+| shared/texte-fr.ts | Casse de phrase des titres, « à / en / au / aux », pourcentages, typographie française (`typo`) | testé |
+| shared/dialogue-planete.ts | `typo` repris de `texte-fr.ts` | testé |
+| collector/scoring/score.ts | Point fort « Spécialité cut-out 2D » (le 2D garde ses capitales) | testé |
+| shared/assistant-chambre.ts, assistant-chambre.test.ts | Assistante de la chambre : compréhension locale, avant / après, patch et annulation, vérification des opérations ; 11 tests | testé |
+| client/src/studio/Assistante.tsx, assistante.css | Tiroir « Assistante » : conversation, carte de changement, dictée, petite planète | testé |
+| client/src/studio/Chambre.tsx, Studio.tsx, api.ts | Tiroir « Assistante » ouvert en premier ; appel `planete/api.php?a=chambre` avec la clé de la chambre | testé |
+| client/public/planete/api.php | Actions `commenter` et `chambre` (consignes, schémas stricts, opérations vérifiées) | testé en local |
+| client/src/index.css | Chiffres du jour en casse de phrase | testé |
+| (dépôt) CLAUDE.md, .github/workflows/claude.yml, idees-kami.yml, verifier-pr.yml, .github/scripts/idees_vers_issues.py | Claude Code sur GitHub (« @claude »), idées de la chambre en issues, vérification des pull requests | à activer |
+| (dépôt) cpanel/commande.sh | Plus de lignes de masque recopiées dans la sortie du dépôt | actif |
+| docs/JOURNAL.md | Entrée du 24 octobre (nuit, suite) | à jour |
+
+## Claude (claude.ai) — 24 octobre 2026 (journée)
+| Fichier | Intervention | État |
+|---|---|---|
+| client/public/planete/api.php | Opus 5.5 (îles sur Haiku 5.5), 60 questions par jour, espace de travail Anthropic, guide du site, recherche web, heure de Paris ; Kami : personnage unique, mémoire, jeton GitHub, évolutions (déclencher, suivre, annuler) ; souvenirs de la planète seulement sur demande | testé en local |
+| client/public/chambre/api.php | Palette sur mesure (`palette_perso`) et teinte du Nexus dans le contenu du site | testé en local |
+| shared/palette-perso.ts, palette-perso.test.ts | Palette sur mesure : couleurs valides, contraste garanti, variables CSS ; 3 tests | testé |
+| shared/assistant-chambre.ts, assistant-chambre.test.ts | Opérations « teinte du Nexus » et « palette sur mesure » ; 2 tests | testé |
+| client/src/nexus.ts, palette.ts | Teinte du Nexus (rouge par défaut, bleu d'origine) et encres des canvas ; palette sur mesure appliquée à la page | testé |
+| client/src/index.css, finition.css, components/modes.css, components/planete.css | Jetons `--nx-*` et `--holo-*` (rouge ou bleu), Glace inchangée | testé |
+| client/src/components/NexusCanvas.tsx, Hologramme999.tsx | Couleurs du fond et de l'hologramme tirées de la teinte du Nexus | testé |
+| client/src/components/PlaneteKami.tsx, planete-avancee.ts | Voix plus vive ; la planète confie les demandes sur le site à Kami (« Le faire avec Kami ») | testé |
+| client/src/studio/Pouvoirs.tsx | Évolutions (proposition, suivi, annulation), réglage du jeton GitHub, mémoire de Kami | testé |
+| client/src/studio/Chambre.tsx, Assistante.tsx, Studio.tsx, api.ts, studio.css, assistante.css | Bouton et panneau « Kami » sur toutes les pages, tiroir « Kami », éditeur de palette, teintes du Nexus, bandeau qui tient sur téléphone | testé |
+| client/src/App.tsx, constellation/Constellation.tsx | Teinte du Nexus et palette sur mesure appliquées partout | testé |
+| client/public/veille/veille.php, motifs.json | v1.4 : ArtStation, EURES, Himalayas, Jobicy, Remote OK, nouveaux studios, « horsmetier » ; logiciels 3D tolérés sous un intitulé 2D ou motion design ; lieux « XX - Ville, Pays » | testé |
+| docs/SOURCES.md | Sources de la veille du serveur | à jour |
+| docs/JOURNAL.md | Entrée du 24 octobre (journée) | à jour |
+| (dépôt) .github/workflows/kami-evolution.yml, .github/scripts/kami_evolution.py, .github/kami/consignes-evolution.md | Évolutions du code par Claude Code en deux machines (travail sans droits, contrôle et publication sans rien exécuter), annulation | à activer (jeton GitHub) |
+| (dépôt) .github/workflows/publier.yml | Construire sans secret, mettre en ligne depuis une machine neuve | actif |
+| (dépôt) CLAUDE.md, .gitignore | Règle des évolutions de Kami ; caches Python ignorés | à jour |
+| (dépôt) sondes/sonder_api.py, sondes/sonder_pertinence.php | Sondes des sources d'annonces et de la pertinence | outil |
+| client/src/components/FondPrairie.tsx, index.css, App.tsx | Décor « Prairie » en SVG (soir et jour), réglage `theme.fond` | testé |
+| client/src/studio/Chambre.tsx, api.ts, shared/assistant-chambre.ts, chambre/api.php, planete/api.php | « Le décor » dans L'ambiance ; Kami pose ou retire la prairie | testé |
+| docs/FICHE_TECHNIQUE.md | Fiche de réalisation du style (outils, emplacements, jetons, recettes) pour Kami et Claude Code | à jour |
+| shared/decors.ts, client/src/decors.tsx | Registre ouvert des décors (theme.fond) | testé |
