@@ -1,0 +1,32 @@
+
+> kami-veille-emploi@0.1.0 build
+> vite build
+
+[36mvite v7.3.7 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 211 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../dist/[22m[32mindex.html                                                          [39m[1m[2m  0.93 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+[2m../dist/[22m[32mconstellation.html                                                  [39m[1m[2m  0.98 kB[22m[1m[22m[2m │ gzip:   0.55 kB[22m
+[2m../dist/[22m[2massets/[22m[32minstrument-serif-latin-400-italic-DKMiL14s.woff2             [39m[1m[2m 22.13 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[32mspace-grotesk-latin-normal-BhU9QXUp.woff2                    [39m[1m[2m 22.29 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[32matkinson-hyperlegible-next-latin-wght-normal-BcXVPD7q.woff2  [39m[1m[2m 34.00 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[32mbricolage-grotesque-latin-wdth-normal-Dtb2a5nO.woff2         [39m[1m[2m 78.16 kB[22m[1m[22m
+[2m../dist/[22m[2massets/[22m[35mErrorBoundary-CyDDfd6k.css                                   [39m[1m[2m  2.04 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+[2m../dist/[22m[2massets/[22m[35mIgloo-BKsVQLHU.css                                           [39m[1m[2m  4.04 kB[22m[1m[22m[2m │ gzip:   1.49 kB[22m
+[2m../dist/[22m[2massets/[22m[35mTableLumineuse-BqnzjM8j.css                                  [39m[1m[2m  8.06 kB[22m[1m[22m[2m │ gzip:   2.32 kB[22m
+[2m../dist/[22m[2massets/[22m[35mAssistante-NtYjAVan.css                                      [39m[1m[2m 11.01 kB[22m[1m[22m[2m │ gzip:   2.89 kB[22m
+[2m../dist/[22m[2massets/[22m[35mPlaneteKami-DzcceFgv.css                                     [39m[1m[2m 13.29 kB[22m[1m[22m[2m │ gzip:   3.42 kB[22m
+[2m../dist/[22m[2massets/[22m[35mconstellation-Ne_tZh5p.css                                   [39m[1m[2m 19.54 kB[22m[1m[22m[2m │ gzip:   5.34 kB[22m
+[2m../dist/[22m[2massets/[22m[35mindex-CyUQQ_re.css                                           [39m[1m[2m191.40 kB[22m[1m[22m[2m │ gzip:  40.24 kB[22m
+[2m../dist/[22m[2massets/[22m[36mAssistante-cvs-cD4P.js                                       [39m[1m[2m 19.88 kB[22m[1m[22m[2m │ gzip:   7.25 kB[22m
+[2m../dist/[22m[2massets/[22m[36mTableLumineuse-CJ_T_zxf.js                                   [39m[1m[2m 20.79 kB[22m[1m[22m[2m │ gzip:   7.90 kB[22m
+[2m../dist/[22m[2massets/[22m[36mconstellation-EFsO0sbT.js                                    [39m[1m[2m 21.36 kB[22m[1m[22m[2m │ gzip:   7.28 kB[22m
+[2m../dist/[22m[2massets/[22m[36mIgloo-BRNnb8s4.js                                            [39m[1m[2m 22.65 kB[22m[1m[22m[2m │ gzip:   9.85 kB[22m
+[2m../dist/[22m[2massets/[22m[36mplanete-avancee-DyIerR79.js                                  [39m[1m[2m 38.12 kB[22m[1m[22m[2m │ gzip:  14.11 kB[22m
+[2m../dist/[22m[2massets/[22m[36mPlaneteKami-Dc3Tk3I5.js                                      [39m[1m[2m 84.50 kB[22m[1m[22m[2m │ gzip:  31.63 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-BPfddI6X.js                                            [39m[1m[2m244.60 kB[22m[1m[22m[2m │ gzip:  78.39 kB[22m
+[2m../dist/[22m[2massets/[22m[36mErrorBoundary-DoCHb6BM.js                                    [39m[1m[2m402.62 kB[22m[1m[22m[2m │ gzip: 125.82 kB[22m
+[2m../dist/[22m[2massets/[22m[36mthree-igloo-DSiS3q4F.js                                      [39m[1m[2m493.72 kB[22m[1m[22m[2m │ gzip: 124.77 kB[22m
+[32m✓ built in 6.17s[39m
