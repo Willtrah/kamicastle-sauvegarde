@@ -132,7 +132,7 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
       previous=cur;
       if(active){
         const elapsed=now-started;
-        const targetAlpha = freezingRef.current ? 1 : (iceRef.current ? 0.56 : 0);
+        const targetAlpha = freezingRef.current ? 1 : (iceRef.current ? 0.77 + 0.09 * Math.sin(now * 0.0024) : 0);
         const alpha=fade<0?targetAlpha:Math.max(0,targetAlpha-(now-fade)/650);
         if(alpha===0){clear();active=false;el.dataset.phase='idle';}
         else if(now-lastDraw>=1000/24){drawAll(elapsed,alpha);lastDraw=lastDraw<0?now:now-(now-lastDraw)%(1000/24);el.dataset.phase=fade>=0?'fading':elapsed<COMPLETE?'growing':'sealed';}

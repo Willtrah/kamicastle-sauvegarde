@@ -17,12 +17,15 @@ import { OffreCarte, Score, dateLisible } from './components/Offre';
 import { Pellicule, ordreRecent } from './components/Pellicule';
 // L'igloo (three.js) ne se charge que dans la Dimension de Glace.
 const Igloo = lazy(() => import('./components/Igloo'));
-// La Planète Kami (dessin 2D) ne se charge que dans le mode Nexus.
+// La Planète Kami (dessin 2D) et le Sanctuaire Sakura.
 const PlaneteKami = lazy(() => import('./components/PlaneteKami'));
+const SanctuaireKami = lazy(() => import('./components/SanctuaireKami'));
 import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSound, playNexusActivationSound, prepareIceSound, stopIceSound, isStudioSoundEnabled, setStudioSoundEnabled } from './utils/sound';
+import { jouerCarillonKawaii, parlerVoixKami } from './utils/voix-kami';
 import { FrostCursorWake } from './components/FrostCursorWake';
 import { FrostDendrites } from './components/FrostDendrites';
 import { NexusCanvas } from './components/NexusCanvas';
+import { EdenSakuraCanvas } from './components/EdenSakuraCanvas';
 import { SCENES_DECOR, FondPhoto } from './decors';
 import { urlMedia } from './studio/api';
 import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireTeinteVisiteur, lireFusion, lireNexus, lireTeinteVisiteur, reinitialiserFusionZero, teinteAffichee } from './nexus';
@@ -59,6 +62,19 @@ function IceIcon() {
       <path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7"/>
       <path d="m10 4 2 2 2-2M10 20l2-2 2 2M4.6 9.8l2.7-.5-.7-2.7M19.4 14.2l-2.7.5.7 2.7M4.6 14.2l2.7.5-.7 2.7M19.4 9.8l-2.7-.5.7-2.7"/>
       <polygon points="12 9 14.6 10.5 14.6 13.5 12 15 9.4 13.5 9.4 10.5" fill="currentColor" fillOpacity="0.22"/>
+    </svg>
+  );
+}
+/** Icône Fleur de Cerisier Sakura (4e Dimension : Sanctuaire Sakura · Éden de Kami) */
+function SakuraIcon() {
+  return (
+    <svg className="sakura-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="2.4" fill="currentColor" fillOpacity="0.35"/>
+      <path d="M12 2.5c2 2.2 2.4 5 0 7-2.4-2-2-4.8 0-7Z"/>
+      <path d="M21 9c-1.5 2.5-4 3.7-6.6 2.1 1.2-2.8 3.8-3.3 6.6-2.1Z"/>
+      <path d="M17.6 19.8c-2.8-.6-4.7-2.7-4-5.6 3 .3 4.3 2.6 4 5.6Z"/>
+      <path d="M6.4 19.8c-.3-3 1-5.3 4-5.6.7 2.9-1.2 5-4 5.6Z"/>
+      <path d="M3 9c2.8-1.2 5.4-.7 6.6 2.1C7 12.7 4.5 11.5 3 9Z"/>
     </svg>
   );
 }
@@ -131,10 +147,11 @@ export default function App() {
   const [f,setF]=useState<Filtres>(filtresInitiaux), [notice,setNotice]=useState('');
   const [selection,setSelection]=useState(false);
   const [filtersOpen,setFiltersOpen]=useState(false);
-  const [sceneMode,setSceneMode]=useState<'astrolabe'|'planete'|'hologramme'|'igloo'|'kami'>(()=>{try{return localStorage.getItem('kami-ice-v1')==='true'?'igloo':localStorage.getItem('kami-nexus-v1')==='true'?'kami':'astrolabe';}catch{return 'astrolabe';}});
+  const [sceneMode,setSceneMode]=useState<'astrolabe'|'planete'|'hologramme'|'igloo'|'kami'|'sanctuaire'>(()=>{try{return localStorage.getItem('kami-eden-v1')==='true'?'sanctuaire':localStorage.getItem('kami-ice-v1')==='true'?'igloo':localStorage.getItem('kami-nexus-v1')==='true'?'kami':'astrolabe';}catch{return 'astrolabe';}});
   const [dark,setDark]=useState(()=>{try{const t=localStorage.getItem('kami-cosmos-v5');return t?t==='dark':true;}catch{return true;}});
   const [ice,setIce]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')==='true';}catch{return false;}});
   const [nexus,setNexus]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')!=='true'&&localStorage.getItem('kami-nexus-v1')==='true';}catch{return false;}});
+  const [eden,setEden]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')!=='true'&&localStorage.getItem('kami-nexus-v1')!=='true'&&localStorage.getItem('kami-eden-v1')==='true';}catch{return false;}});
   const [soundOn,setSoundOn]=useState(isStudioSoundEnabled);
   const [decorPause,setDecorPause]=useState(ambianceEnPause);
   useEffect(()=>{
@@ -172,8 +189,8 @@ export default function App() {
   const [teinteVisiteur,setTeinteVisiteur]=useState(lireTeinteVisiteur);
   useEffect(()=>ecouterTeinteVisiteur(setTeinteVisiteur),[]);
   const teinte=teinteAffichee(teinteVisiteur,contenu.theme.nexus);
-  useEffect(()=>{document.documentElement.dataset.palette=ice?'nuit':nexus?(teinte==='bleu'?'nuit':'braise'):contenu.theme.palette;},[ice,nexus,contenu.theme.palette,teinte]);
-  useEffect(()=>{appliquerPalettePerso(!ice&&!nexus&&contenu.theme.palette==='perso'?contenu.theme.perso:null,!dark);},[ice,nexus,dark,contenu.theme.palette,contenu.theme.perso]);
+  useEffect(()=>{document.documentElement.dataset.palette=eden?'sakura':ice?'nuit':nexus?(teinte==='bleu'?'nuit':'braise'):contenu.theme.palette;},[eden,ice,nexus,contenu.theme.palette,teinte]);
+  useEffect(()=>{appliquerPalettePerso(!eden&&!ice&&!nexus&&contenu.theme.palette==='perso'?contenu.theme.perso:null,!dark);},[eden,ice,nexus,dark,contenu.theme.palette,contenu.theme.perso]);
   useEffect(()=>{appliquerTeinte(teinte);},[teinte]);
   useEffect(()=>{document.documentElement.dataset.fond=contenu.theme.fond;},[contenu.theme.fond]);
   // Entrée discrète vers la chambre : cinq clics rapides sur le sceau du menu.
@@ -181,15 +198,16 @@ export default function App() {
   const sceauKami=(e:React.MouseEvent)=>{const now=Date.now(),c=clicsSceau.current;c.n=now-c.t<1500?c.n+1:1;c.t=now;if(c.n>=5){c.n=0;e.preventDefault();location.hash='chambre';}};
   useEffect(()=>{document.documentElement.dataset.ice=ice?'true':'false';try{localStorage.setItem('kami-ice-v1',ice?'true':'false');}catch{/* mode glace en mémoire */}},[ice]);
   useEffect(()=>{document.documentElement.dataset.nexus=nexus?'true':'false';try{localStorage.setItem('kami-nexus-v1',nexus?'true':'false');}catch{/* nexus en mémoire */}},[nexus]);
+  useEffect(()=>{document.documentElement.dataset.eden=eden?'true':'false';try{localStorage.setItem('kami-eden-v1',eden?'true':'false');}catch{/* eden en mémoire */}},[eden]);
   // Le Nexus est partagé par tout le site : un changement fait ailleurs (studio, autre onglet) s'applique ici.
   const [fusionGlobal,setFusionGlobal]=useState(lireFusion);
-  useEffect(()=>{const f0=lireFusion();appliquerFusion(f0);setFusionGlobal(f0);return ecouterNexus(()=>{const n=lireNexus(),fCur=lireFusion();appliquerFusion(fCur);setFusionGlobal(fCur);setNexus(n);if(n){setIce(false);setSceneMode(m=>m==='igloo'?'kami':m);}else setSceneMode(m=>m==='kami'?'planete':m);});},[]);
+  useEffect(()=>{const f0=lireFusion();appliquerFusion(f0);setFusionGlobal(f0);return ecouterNexus(()=>{const n=lireNexus(),fCur=lireFusion();appliquerFusion(fCur);setFusionGlobal(fCur);setNexus(n);if(n){setIce(false);setEden(false);setSceneMode(m=>m==='igloo'||m==='sanctuaire'?'kami':m);}else setSceneMode(m=>m==='kami'?'planete':m);});},[]);
   /** `garderScene` : depuis l'hologramme, on ouvre le vrai Nexus sans quitter la console. */
   const basculerNexus=(garderScene=false)=>{
     const next=!nexus;window.clearTimeout(nexusTimer.current);
     // Une seule dimension à la fois : préserver le calme et éviter deux scènes lourdes.
     // Nexus ouvre la Planète Kami ; en sortant, on revient à la planète orbitale.
-    if(next){window.clearTimeout(freezeTimer.current);setIce(false);setFreezing(false);stopIceSound();if(!garderScene)setSceneMode('kami');}
+    if(next){window.clearTimeout(freezeTimer.current);setIce(false);setEden(false);setFreezing(false);stopIceSound();if(!garderScene)setSceneMode('kami');}
     else setSceneMode(m=>m==='kami'?'planete':m);
     setNexus(next);playNexusActivationSound(next);
     if(next){setNexusActivating(true);nexusTimer.current=window.setTimeout(()=>setNexusActivating(false),1600);}
@@ -199,11 +217,29 @@ export default function App() {
     // Effets hors du state updater : StrictMode ne doit pas doubler le son.
     // Annuler l'ancien délai évite qu'un clic rapide coupe le gel suivant.
     const next=!ice;window.clearTimeout(freezeTimer.current);
-    if(next){window.clearTimeout(nexusTimer.current);setNexus(false);setNexusActivating(false);}
+    if(next){window.clearTimeout(nexusTimer.current);setNexus(false);setEden(false);setNexusActivating(false);}
     setIce(next);playFreezeShockwaveSound(next);setFreezing(next);
     // La glace ouvre l'igloo des offres ; en sortant, on revient à la planète.
     setSceneMode(m=>next?'igloo':(m==='igloo'?'planete':m));
     if(next)freezeTimer.current=window.setTimeout(()=>setFreezing(false),1900);
+  };
+  const basculerEden=()=>{
+    const next=!eden;
+    if(next){
+      window.clearTimeout(freezeTimer.current);
+      window.clearTimeout(nexusTimer.current);
+      setIce(false);
+      setNexus(false);
+      setFreezing(false);
+      setNexusActivating(false);
+      stopIceSound();
+      setSceneMode('sanctuaire');
+      jouerCarillonKawaii(6);
+      parlerVoixKami('eden-bienvenue');
+    } else {
+      setSceneMode(m=>m==='sanctuaire'?'planete':m);
+    }
+    setEden(next);
   };
   const [offresVeille,setOffresVeille]=useState<Offre[]>([]);
   useEffect(()=>{
@@ -239,7 +275,7 @@ export default function App() {
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
-    {(()=>{if(ice)return <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice={ice} videoOverlay/></>;if(nexus)return null;if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;const isVideoDecor=['ciel','cinema'].includes(contenu.theme.fond);return Decor?<><Decor dark={dark}/><CosmosCanvas dark={dark} ice={false} videoOverlay={isVideoDecor}/></>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
+    {(()=>{if(eden)return <EdenSakuraCanvas active={eden} dark={dark}/>;if(ice)return <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice={ice} videoOverlay/></>;if(nexus)return null;if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;const isVideoDecor=['ciel','cinema'].includes(contenu.theme.fond);return Decor?<><Decor dark={dark}/><CosmosCanvas dark={dark} ice={false} videoOverlay={isVideoDecor}/></>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
     <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
     <FrostDendrites freezing={freezing} ice={ice}/>
     <FrostCursorWake active={ice}/>
@@ -271,9 +307,10 @@ export default function App() {
           <a className="chambre-entree" href="#chambre"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-5-5 3-3m0 6 3-3"/></svg></span> Ma chambre</a><a className="studio-mode-link" href="constellation.html">Constellation</a>
         </div>
         <div className="modes-barre" role="group" aria-label="Modes du site">
-          <span className="modes-etiquette">Modes<small>{[nexus,ice,!dark].filter(Boolean).length===0?'aucun mode actif':[nexus,ice,!dark].filter(Boolean).length===1?'1 mode actif':`${[nexus,ice,!dark].filter(Boolean).length} modes actifs`}</small></span>
+          <span className="modes-etiquette">Modes<small>{[nexus,ice,eden,!dark].filter(Boolean).length===0?'aucun mode actif':[nexus,ice,eden,!dark].filter(Boolean).length===1?'1 mode actif':`${[nexus,ice,eden,!dark].filter(Boolean).length} modes actifs`}</small></span>
           <InterrupteurMode titre="Mode Nexus" detail="Planète & pluie de lumière" variante="nexus" etat={nexus} onChange={()=>basculerNexus()} icone={<NexusIcon/>}/>
-          <InterrupteurMode titre="Dimension de Glace" detail="Givre, cristaux & aurores" variante="glace" etat={ice} onChange={basculerGlace} icone={<IceIcon/>}/>
+          <InterrupteurMode titre="Dimension de Glace" detail="Blizzard, cristaux & aurores" variante="glace" etat={ice} onChange={basculerGlace} icone={<IceIcon/>}/>
+          <InterrupteurMode titre="Sanctuaire Sakura" detail="Cerisiers, carpes koï & lucioles" variante="eden" etat={eden} onChange={basculerEden} icone={<SakuraIcon/>}/>
           <InterrupteurMode titre="Papier clair" detail="Atelier lumineux" variante="clair" etat={!dark} onChange={()=>choisirTheme(!dark)} icone={<Icon nom="theme"/>}/>
         </div>
       </header>
@@ -284,10 +321,10 @@ export default function App() {
         <span className="deck-blue-signature-right" aria-hidden="true"/>
         <section className={`hero${sceneMode!=='astrolabe'?' hero-large':''}`}>
           <div className="hero-text">
-            <p className="page-context">{ice?'Dimension de Glace · L’hiver en suspension':nexus?'Dimension Nexus · Un univers de possibles':<Ed k="hero.kicker" def="Animation 2D · Layout Posing · Vidéo Mapping"/>}</p>
+            <p className="page-context">{eden?'Sanctuaire Sakura · Éden de Kami & Carpes Koï':ice?'Dimension de Glace · Blizzard, Quartz & Aurores':nexus?'Dimension Nexus · Un univers de possibles':<Ed k="hero.kicker" def="Animation 2D · Layout Posing · Vidéo Mapping"/>}</p>
             <h1 tabIndex={-1} ref={heading}><Ed k="hero.titre" def={titres.today??'Opportunités du jour'}/></h1>
             <p className="intro">{`${pluriel(toutes.length,'opportunité à explorer','opportunités à explorer')}, dont `}<strong>{pluriel(pertinentes,'belle correspondance','belles correspondances')}</strong>{nouvelles>0?` (${pluriel(nouvelles,'nouvelle','nouvelles')})`:''}. Un prochain chapitre à dessiner.</p>
-            <div className="hero-paths"><a className="btn primary" href="#offres">Explorer les offres <span aria-hidden="true">↗</span></a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier <span aria-hidden="true">✧</span></a><a className="hero-atelier" href="#atelier/table">Table lumineuse 24 ips <span aria-hidden="true">✎</span></a></div>
+            <div className="hero-paths"><a className="btn primary" href="#offres">Explorer les offres <span aria-hidden="true">↗</span></a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier <span aria-hidden="true">✧</span></a><a className="hero-atelier" href="#atelier/table">Table lumineuse 24 ips <span aria-hidden="true">✎</span></a><a className="hero-atelier" href="#atelier/pantin">Jeu Pantin 24 <span aria-hidden="true">🎭</span></a></div>
             <dl className="day-sheet">
               <div><dt>Opportunités</dt><dd>{visibles.length}</dd></div>
               <div><dt>Correspondances ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>
@@ -312,12 +349,13 @@ export default function App() {
               <button type="button" className={sceneMode==='astrolabe'?'is-active':''} aria-pressed={sceneMode==='astrolabe'} onClick={()=>setSceneMode('astrolabe')}>✦ Astrolabe 3D</button>
               <button type="button" className={sceneMode==='planete'?'is-active':''} aria-pressed={sceneMode==='planete'} onClick={()=>setSceneMode('planete')}>◌ Planète orbitale</button>
               <button type="button" className={sceneMode==='hologramme'?'is-active':''} aria-pressed={sceneMode==='hologramme'} onClick={()=>setSceneMode('hologramme')}>⬡ Hologramme du Nexus</button>
+              <button type="button" className={sceneMode==='kami'?'is-active':''} aria-pressed={sceneMode==='kami'} onClick={()=>setSceneMode('kami')}>✿ Planète Kami</button>
+              <button type="button" className={sceneMode==='sanctuaire'?'is-active':''} aria-pressed={sceneMode==='sanctuaire'} onClick={()=>{if(!eden)basculerEden();else setSceneMode('sanctuaire');}}>🌸 Arbre de Kami</button>
               {ice&&<button type="button" className={sceneMode==='igloo'?'is-active':''} aria-pressed={sceneMode==='igloo'} onClick={()=>setSceneMode('igloo')}>❅ Igloo des offres</button>}
-              {nexus&&<button type="button" className={sceneMode==='kami'?'is-active':''} aria-pressed={sceneMode==='kami'} onClick={()=>setSceneMode('kami')}>✿ Planète Kami</button>}
             </div>
             <svg className="field-guide" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:6},(_,i)=><rect key={i} x={24+i*26} y={18+i*15} width={552-i*52} height={268-i*30}/>)}<path d="M300 137v34M283 154h34"/></svg>
-            <div className={`plane${sceneMode==='igloo'?' plane-igloo':sceneMode==='kami'&&nexus?' plane-kami':''}`}>
-              {sceneMode==='igloo'&&ice?<Suspense fallback={<div className="igloo igloo-repli"><p><strong>L’igloo des offres</strong>Le froid s’installe…</p></div>}><Igloo offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='kami'&&nexus?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Planète Kami</strong>La planète se réveille…</p></div>}><PlaneteKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='astrolabe'||sceneMode==='igloo'?<Kami poseCle={pertinentes>0} offres={visibles}/>:sceneMode==='planete'||sceneMode==='kami'?<Planete offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>:<Hologramme999 offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])} nexus={nexus} onNexus={ouvert=>{if(ouvert!==nexus)basculerNexus(true);}} onPlaneteKami={()=>{if(nexus)setSceneMode('kami');else basculerNexus();}} onPosesCles={()=>filtre('scoreMin',seuil)} teinte={teinte} onTeinte={ecrireTeinteVisiteur}/>}
+            <div className={`plane${sceneMode==='igloo'?' plane-igloo':sceneMode==='kami'||sceneMode==='sanctuaire'?' plane-kami':''}`}>
+              {sceneMode==='igloo'&&ice?<Suspense fallback={<div className="igloo igloo-repli"><p><strong>L’igloo des offres</strong>Le froid s’installe…</p></div>}><Igloo offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='sanctuaire'?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Sanctuaire Sakura</strong>Les cerisiers fleurissent…</p></div>}><SanctuaireKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='kami'?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Planète Kami</strong>La planète se réveille…</p></div>}><PlaneteKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='astrolabe'||sceneMode==='igloo'?<Kami poseCle={pertinentes>0} offres={visibles}/>:sceneMode==='planete'?<Planete offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>:<Hologramme999 offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])} nexus={nexus} onNexus={ouvert=>{if(ouvert!==nexus)basculerNexus(true);}} onPlaneteKami={()=>setSceneMode('kami')} onPosesCles={()=>filtre('scoreMin',seuil)} teinte={teinte} onTeinte={ecrireTeinteVisiteur}/>}
             </div>
             <svg className="peg-bar" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect className="bar" x="0" y="10" width="600" height="16" rx="3"/><rect className="peg" x="186" y="4" width="54" height="12" rx="6"/><circle className="peg" cx="300" cy="10" r="9"/><rect className="peg" x="360" y="4" width="54" height="12" rx="6"/></svg>
           </div>

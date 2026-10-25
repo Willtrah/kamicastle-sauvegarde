@@ -4,12 +4,14 @@ import { Ed, useStudio } from './Studio';
 import { FeuxDeFee, Polaroid, Sceau, Visionneuse } from './Decors';
 
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
+const Pantin24 = lazy(() => import('./Pantin24'));
 
 // La table lumineuse apparaît dès qu'elle est prête (mettre TABLE_PRETE à true).
 const TABLE_PRETE = true;
 const ONGLETS = ([
   ['', 'Le mur'],
   ['table', 'Table lumineuse'],
+  ['pantin', 'Pantin 24 (Jeu)'],
   ['commissions', 'Commissions'],
   ['apropos', 'À propos'],
 ] as const).filter(([id]) => id !== 'table' || TABLE_PRETE);
@@ -161,6 +163,11 @@ export function Atelier({ sous, headingRef }: { sous: string; headingRef: RefObj
       {actif === 'table' && (
         <Suspense fallback={<p className="muted atelier-chargement">Allumage de la table lumineuse…</p>}>
           <TableLumineuse />
+        </Suspense>
+      )}
+      {actif === 'pantin' && (
+        <Suspense fallback={<p className="muted atelier-chargement">Assemblage du pantin 24 ips…</p>}>
+          <Pantin24 />
         </Suspense>
       )}
       {actif === 'commissions' && <Commissions />}

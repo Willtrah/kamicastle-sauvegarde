@@ -3,6 +3,7 @@ import { LIBELLE_CONTRAT, type OffreAnalysee, type Specialite } from '../../../s
 import { chercher, comprendre, lexiqueOffres, reponse, typo, type Demande, type Recherche } from '../../../shared/dialogue-planete';
 import { profil } from '../../../shared/profil-joanna';
 import { isStudioSoundEnabled, playPlaneteBulleSound } from '../utils/sound';
+import { arreterVoixKami, choisirCleVoixKami, parlerVoixKami } from '../utils/voix-kami';
 import { commentairesEnSession, commenterAvance, compacter, demanderAvance, modeAvanceDisponible, resumeProfil, type Echange } from './planete-avancee';
 import { comprendreChambre } from '../../../shared/assistant-chambre';
 import { useStudio } from '../studio/Studio';
@@ -373,27 +374,10 @@ function dicteeDisponible(): ConstructeurDictee | null {
   const w = window as unknown as { SpeechRecognition?: ConstructeurDictee; webkitSpeechRecognition?: ConstructeurDictee };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
-/** La voix la plus « planète » disponible : française, féminine, de bonne qualité si possible. */
-const FEMININES = /am[ée]lie|audrey|aur[ée]lie|marie|julie|denise|hortense|virginie|lea|léa|chantal|celine|céline|eloise|éloïse|vivienne|female|femme|fr-fr-x-(fra|frc|vlf)/i;
-const MASCULINES = /thomas|henri|paul|nicolas|claude|daniel|remy|rémy|\bmale\b|homme|fr-fr-x-(frb|frd)/i;
-function voixPlanete(): SpeechSynthesisVoice | undefined {
-  const toutes = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('fr'));
-  const note = (v: SpeechSynthesisVoice) => (FEMININES.test(v.name) || FEMININES.test(v.voiceURI) ? 4 : 0) - (MASCULINES.test(v.name) || MASCULINES.test(v.voiceURI) ? 6 : 0)
-    + (/natural|neural|premium|enhanced|online/i.test(v.name) ? 2 : 0) + (v.lang === 'fr-FR' ? 1 : 0);
-  return toutes.sort((a, b) => note(b) - note(a))[0];
-}
-/** La planète lit sa réponse à voix haute : seulement si on lui a parlé, et si le son du site est activé. */
-function dire(texte: string) {
-  try {
-    if (!isStudioSoundEnabled() || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    const u = new SpeechSynthesisUtterance(texte.replace(/[«»]/g, ''));
-    // Une petite planète kawaii : voix féminine française, plus aiguë et un peu vive.
-    u.lang = 'fr-FR'; u.pitch = 1.8; u.rate = 1.08;
-    const voix = voixPlanete();
-    if (voix) u.voice = voix;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  } catch { /* silencieux */ }
+/** La planète parle avec la vraie voix neurale kawaii (fr-FR-EloiseNeural +24Hz +10%), identique à la petite Kami baladeuse. */
+function dire(texte: string, contexteQuestion = '', forcer = false) {
+  const cle = choisirCleVoixKami(`${contexteQuestion} ${texte}`, 'planete-trouve-exact');
+  parlerVoixKami(cle, { forcer });
 }
 const IDEES_DEPART = ['Cut-out', 'Layout', 'Vidéo mapping', 'Storyboard', 'Fantasy', 'Jeunesse', 'En France', 'Télétravail', 'Les plus récentes', 'Pour mon profil'];
 const IDEES_SUITE = ['En France', 'En CDI', 'En télétravail', 'Avec Harmony', 'Sans 3D', 'Pour mon profil', 'Tout voir'];
@@ -655,7 +639,7 @@ function Planete({ offres, depuisVisite }: Props) {
           return;
         }
       }
-      if (Math.hypot(x - cx, y - cy) < R) { joie = 1.4; rebond = 1; playPlaneteBulleSound(true); dernierGeste = horloge(); }
+      if (Math.hypot(x - cx, y - cy) < R) { joie = 1.4; rebond = 1; playPlaneteBulleSound(true); parlerVoixKami('planete-chatouille'); dernierGeste = horloge(); }
     };
     const local = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     const dansScene = (e: Event) => e.target instanceof Node && el.contains(e.target) && !(e.target instanceof Element && e.target.closest('a, button, input, form, .kami-bas, .kami-fil, .kami-fil-actions'));
@@ -895,7 +879,7 @@ function Planete({ offres, depuisVisite }: Props) {
     dicteeRef.current?.abort();
     enCours.current?.abort();
     window.clearTimeout(minuteur.current);
-    try { window.speechSynthesis?.cancel(); } catch { /* rien */ }
+    arreterVoixKami();
   }, []);
 
   /**
@@ -922,7 +906,7 @@ function Planete({ offres, depuisVisite }: Props) {
       setParole(phrase);
       api.current?.humeur(humeur);
       playPlaneteBulleSound();
-      if (vocal) dire(dite);
+      dire(dite, t, vocal);
       histoire.current = [...histoire.current, { question: t, reponse: phrase, annonces: annonces.map(a => a.id).slice(0, 8) }].slice(-10);
       ajouterBulle({ de: 'kami', texte: phrase, annonces: annonces.slice(0, 12), ...extra });
     };
@@ -1032,7 +1016,7 @@ function Planete({ offres, depuisVisite }: Props) {
     window.clearTimeout(minuteur.current);
     enCours.current?.abort();
     enCours.current = null;
-    try { window.speechSynthesis?.cancel(); } catch { /* rien */ }
+    arreterVoixKami();
     setFil([]);
     histoire.current = [];
     demandeRef.current = null;
@@ -1044,6 +1028,7 @@ function Planete({ offres, depuisVisite }: Props) {
     setFilOuvert(false);
     api.current?.humeur('contente');
     playPlaneteBulleSound();
+    parlerVoixKami('planete-bonjour');
     champ.current?.focus({ preventScroll: true });
   };
   /** Revoir les annonces d'une ancienne réponse, telles qu'elles avaient été proposées. */
@@ -1075,8 +1060,7 @@ function Planete({ offres, depuisVisite }: Props) {
   const basculerDictee = () => {
     if (ecoute) { dicteeRef.current?.stop(); return; }
     if (!Micro) return;
-    // iPhone : la voix de la planète ne peut parler plus tard que si on l'a « réveillée » pendant ce toucher.
-    try { if (isStudioSoundEnabled() && 'speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch { /* rien */ }
+    arreterVoixKami();
     try {
       const r = new Micro();
       r.lang = 'fr-FR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
@@ -1189,6 +1173,17 @@ function Planete({ offres, depuisVisite }: Props) {
             {pense ? <span className="kami-points" role="img" aria-label="La planète réfléchit"><i /><i /><i /></span> : parole}
             {parAvance && !pense ? <span className="kami-source" title="Réponse de Claude (Anthropic), à partir des annonces affichées">Raisonnement avancé</span> : null}
           </p>
+          {!pense && (
+            <button
+              type="button"
+              className="kami-dit-tout kami-voix-btn"
+              onClick={() => dire(parole, '', true)}
+              title="Écouter la vraie voix kawaii de Kami"
+              aria-label="Écouter la voix kawaii de Kami"
+            >
+              🔊 Voix
+            </button>
+          )}
           {aConfier && !pense ? (
             <button type="button" className="kami-dit-tout est-confier" onClick={() => { window.dispatchEvent(new CustomEvent('kami:demande', { detail: aConfier })); setAConfier(null); }}>Le faire avec Kami</button>
           ) : recherche && !pense ? <button type="button" className="kami-dit-tout" onClick={toutVoir}>Tout voir</button> : null}

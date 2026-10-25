@@ -50,6 +50,7 @@
 .mode-switch:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; }
 .mode-nexus { --accent: var(--nx-vif-rgb); }
 .mode-glace { --accent: 125, 211, 252; }
+.mode-eden { --accent: 244, 114, 182; }
 .mode-clair { --accent: var(--pal-warm-rgb); }
 .mode-holo { --accent: var(--holo-rgb); }
 
@@ -124,7 +125,7 @@ html[data-theme="light"][data-nexus="true"]:not([data-nexus-teinte="bleu"]) .mod
 html[data-theme="light"] .mode-glace { --accent: 2, 132, 199; }
 
 @media (max-width: 699px) {
-  .modes-barre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+  .modes-barre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
   .modes-etiquette { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 8px; margin: 0 0 0 2px; }
   .mode-switch { flex-direction: column; justify-content: center; gap: 7px; padding: 10px 6px 8px; border-radius: 18px; text-align: center; }
   .mode-switch-texte { align-items: center; }
