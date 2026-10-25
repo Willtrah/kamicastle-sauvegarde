@@ -2,13 +2,71 @@ import { useEffect, useRef, useState } from 'react';
 import type { OffreAnalysee } from '../../../shared/types';
 
 const ETOILES_ORBITALES = [
-  { x: 16, y: 18, z: 28, angle: -38 },
-  { x: 84, y: 18, z: 32, angle: 38 },
-  { x: 15, y: 80, z: 24, angle: -142 },
-  { x: 85, y: 80, z: 30, angle: 142 },
+  { x: 16, y: 14, z: 28, angle: -38 },
+  { x: 84, y: 14, z: 32, angle: 38 },
+  { x: 16, y: 84, z: 24, angle: -142 },
+  { x: 84, y: 84, z: 30, angle: 142 },
 ];
 
-function AstrolabeSculpteSvg({
+interface Vec3 {
+  x: number;
+  y: number;
+  z: number;
+}
+
+function rotate3D(p: Vec3, rx: number, ry: number, rz: number): Vec3 {
+  // Rotate X
+  const cosX = Math.cos(rx);
+  const sinX = Math.sin(rx);
+  const y1 = p.y * cosX - p.z * sinX;
+  const z1 = p.y * sinX + p.z * cosX;
+  // Rotate Y
+  const cosY = Math.cos(ry);
+  const sinY = Math.sin(ry);
+  const x2 = p.x * cosY + z1 * sinY;
+  const z2 = -p.x * sinY + z1 * cosY;
+  // Rotate Z
+  const cosZ = Math.cos(rz);
+  const sinZ = Math.sin(rz);
+  const x3 = x2 * cosZ - y1 * sinZ;
+  const y3 = x2 * sinZ + y1 * cosZ;
+  return { x: x3, y: y3, z: z2 };
+}
+
+function project3D(p: Vec3, cx: number, cy: number, fov = 420) {
+  const scale = fov / Math.max(120, fov - p.z);
+  return {
+    x: cx + p.x * scale,
+    y: cy + p.y * scale,
+    z: p.z,
+    scale,
+  };
+}
+
+const ANNEAUX_ARMILLAIRES = [
+  { radius: 104, rx0: 0.58, ry0: -0.32, rz0: 0.12, vx: 0.22, vy: 0.38, vz: -0.15, color: '#F7DFA8', glow: 'rgba(247,223,168,0.55)', width: 2.2, ticks: 36, dashed: false },
+  { radius: 91,  rx0: -0.72, ry0: 0.48, rz0: -0.25, vx: -0.31, vy: 0.26, vz: 0.42, color: '#38BDF8', glow: 'rgba(56,189,248,0.55)', width: 1.8, ticks: 24, dashed: false },
+  { radius: 78,  rx0: 1.05, ry0: 0.22, rz0: 0.65, vx: 0.45, vy: -0.34, vz: 0.28, color: '#FF4D8D', glow: 'rgba(255,77,141,0.55)', width: 1.65, ticks: 18, dashed: true },
+  { radius: 64,  rx0: -0.35, ry0: -0.88, rz0: 0.4, vx: -0.52, vy: -0.41, vz: -0.33, color: '#C084FC', glow: 'rgba(192,132,252,0.5)', width: 1.45, ticks: 12, dashed: false },
+  { radius: 48,  rx0: 0.85, ry0: 0.65, rz0: -0.55, vx: 0.68, vy: 0.58, vz: 0.48, color: '#FDE047', glow: 'rgba(253,224,71,0.5)', width: 1.25, ticks: 8, dashed: true },
+];
+
+const LUNES_DISCIPLINES = [
+  { nom: 'CUT-OUT 2D', radius: 98, speed: 0.82, phase: 0.2, rx: 0.48, ry: -0.28, size: 6.2, core: '#FFFDF9', halo: '#FF4D8D', trail: 'rgba(255,77,141,0.45)' },
+  { nom: 'LAYOUT 3D', radius: 82, speed: -1.08, phase: 2.3, rx: -0.64, ry: 0.42, size: 5.4, core: '#E0F2FE', halo: '#38BDF8', trail: 'rgba(56,189,248,0.45)' },
+  { nom: 'V-MAPPING', radius: 66, speed: 1.36, phase: 4.2, rx: 0.86, ry: 0.35, size: 5.0, core: '#FAF5FF', halo: '#C084FC', trail: 'rgba(192,132,252,0.45)' },
+];
+
+const POUSSIERES_ORBITALES = Array.from({ length: 46 }, (_, i) => ({
+  radius: 38 + ((i * 19) % 88),
+  theta: (i * 137.5 * Math.PI) / 180,
+  phi: ((i * 53) % 180) * (Math.PI / 180) - Math.PI / 2,
+  speed: (i % 2 === 0 ? 1 : -1) * (0.18 + (i % 7) * 0.06),
+  size: 0.9 + (i % 4) * 0.55,
+  hue: i % 3 === 0 ? '#F7DFA8' : i % 3 === 1 ? '#38BDF8' : '#FF4D8D',
+}));
+
+function AstrolabeCeleste3D({
   poseCle,
   step = 24,
   gx = 50,
@@ -25,235 +83,581 @@ function AstrolabeSculpteSvg({
   activeIdx?: number;
   pulse?: boolean;
 }) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const stateRef = useRef({ poseCle, step, gx, gy, cursorAngle, activeIdx, pulse });
+  stateRef.current = { poseCle, step, gx, gy, cursorAngle, activeIdx, pulse };
+
+  useEffect(() => {
+    const cvs = canvasRef.current;
+    if (!cvs) return;
+    let ctx: CanvasRenderingContext2D | null = null;
+    try {
+      ctx = cvs.getContext('2d');
+    } catch {
+      ctx = null;
+    }
+    if (!ctx) return;
+
+    let raf = 0;
+    const t0 = performance.now();
+
+    const dessiner = (now: number) => {
+      const {
+        poseCle: isKey,
+        step: st,
+        gx: mx,
+        gy: my,
+        activeIdx: aIdx,
+        pulse: isPulse,
+      } = stateRef.current;
+
+      const W = cvs.width;
+      const H = cvs.height;
+      const cx = W * 0.5;
+      const cy = H * 0.5;
+      const scaleDpi = W / 540;
+
+      const t = (now - t0) * 0.001;
+      const progress = Math.min(1, Math.max(0, st / 24));
+      const boost = st < 24 ? 2.6 * (1 - progress * 0.65) : isPulse ? 1.85 : 1;
+      const tiltX = ((my - 50) / 50) * 0.36;
+      const tiltY = ((mx - 50) / 50) * 0.44;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      ctx.scale(scaleDpi, scaleDpi);
+
+      const OX = 270;
+      const OY = 124;
+
+      // 1. Fond Nébuleuse Volumétrique & Halo Royal
+      const bgGrad = ctx.createRadialGradient(
+        OX + (mx - 50) * 0.45,
+        OY + (my - 50) * 0.35,
+        8,
+        OX,
+        OY,
+        245,
+      );
+      if (isKey) {
+        bgGrad.addColorStop(0, 'rgba(72, 18, 68, 0.92)');
+        bgGrad.addColorStop(0.36, 'rgba(18, 14, 48, 0.94)');
+        bgGrad.addColorStop(0.75, 'rgba(5, 8, 24, 0.97)');
+        bgGrad.addColorStop(1, 'rgba(2, 4, 12, 0.99)');
+      } else {
+        bgGrad.addColorStop(0, 'rgba(14, 38, 78, 0.92)');
+        bgGrad.addColorStop(0.36, 'rgba(8, 18, 46, 0.94)');
+        bgGrad.addColorStop(0.75, 'rgba(4, 9, 24, 0.97)');
+        bgGrad.addColorStop(1, 'rgba(2, 4, 12, 0.99)');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      ctx.roundRect(4, 4, 532, 240, 18);
+      ctx.fill();
+
+      // Nébuleuse aurorale tournante en arrière-plan
+      for (let i = 0; i < 3; i++) {
+        const ang = t * (0.28 + i * 0.11) + i * 2.1;
+        const nx = OX + Math.cos(ang) * 42;
+        const ny = OY + Math.sin(ang * 1.3) * 22;
+        const neb = ctx.createRadialGradient(nx, ny, 2, nx, ny, 118 - i * 16);
+        const col =
+          i === 0
+            ? isKey
+              ? 'rgba(255, 77, 141, 0.24)'
+              : 'rgba(56, 189, 248, 0.24)'
+            : i === 1
+              ? 'rgba(247, 223, 168, 0.18)'
+              : 'rgba(192, 132, 252, 0.20)';
+        neb.addColorStop(0, col);
+        neb.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = neb;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 118, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Grille équatoriale céleste subtile en perspective
+      ctx.save();
+      ctx.strokeStyle = isKey ? 'rgba(255, 77, 141, 0.11)' : 'rgba(56, 189, 248, 0.11)';
+      ctx.lineWidth = 0.7;
+      for (let r = 34; r <= 112; r += 26) {
+        ctx.beginPath();
+        ctx.ellipse(OX, OY, r * 1.32, r * 0.42, tiltY * 0.25, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Collecte de toutes les primitives 3D pour tri en profondeur (Painter's Algorithm)
+      type DrawCmd = { z: number; draw: () => void };
+      const cmds: DrawCmd[] = [];
+
+      // 2. Poussières d'étoiles orbitales 3D
+      for (const d of POUSSIERES_ORBITALES) {
+        const th = d.theta + t * d.speed * boost;
+        const p3: Vec3 = {
+          x: d.radius * Math.cos(d.phi) * Math.cos(th),
+          y: d.radius * Math.sin(d.phi),
+          z: d.radius * Math.cos(d.phi) * Math.sin(th),
+        };
+        const r3 = rotate3D(p3, tiltX, tiltY, 0);
+        const pr = project3D(r3, OX, OY);
+        cmds.push({
+          z: pr.z,
+          draw: () => {
+            if (!ctx) return;
+            const alpha = Math.max(0.15, Math.min(0.95, (pr.z + 120) / 220));
+            ctx.fillStyle = d.hue;
+            ctx.globalAlpha = alpha * 0.85;
+            ctx.beginPath();
+            ctx.arc(pr.x, pr.y, d.size * pr.scale, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          },
+        });
+      }
+
+      // 3. Les 5 Anneaux Armillaires 3D (découpés en 48 segments triés en Z + graduations)
+      const SEGMENTS = 48;
+      ANNEAUX_ARMILLAIRES.forEach((ring, rIdx) => {
+        const rx = ring.rx0 + t * ring.vx * boost + tiltX;
+        const ry = ring.ry0 + t * ring.vy * boost + tiltY;
+        const rz = ring.rz0 + t * ring.vz * boost;
+
+        const pts: ReturnType<typeof project3D>[] = [];
+        for (let i = 0; i <= SEGMENTS; i++) {
+          const a = (i / SEGMENTS) * Math.PI * 2;
+          const local: Vec3 = {
+            x: Math.cos(a) * ring.radius,
+            y: Math.sin(a) * ring.radius,
+            z: 0,
+          };
+          const rot = rotate3D(local, rx, ry, rz);
+          pts.push(project3D(rot, OX, OY));
+        }
+
+        for (let i = 0; i < SEGMENTS; i++) {
+          if (ring.dashed && i % 3 === 1) continue;
+          const p1 = pts[i]!;
+          const p2 = pts[i + 1]!;
+          const zMid = (p1.z + p2.z) * 0.5;
+          const depthFactor = Math.max(0.22, Math.min(1, (zMid + 115) / 210));
+
+          cmds.push({
+            z: zMid,
+            draw: () => {
+              if (!ctx) return;
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = ring.color;
+              ctx.globalAlpha = depthFactor * (zMid >= 0 ? 0.94 : 0.42);
+              ctx.lineWidth = ring.width * ((p1.scale + p2.scale) * 0.5);
+              if (zMid > 18) {
+                ctx.shadowColor = ring.glow;
+                ctx.shadowBlur = 8;
+              }
+              ctx.stroke();
+              ctx.restore();
+            },
+          });
+        }
+
+        // Graduations (ticks) & Joyaux cardinaux sur chaque anneau
+        for (let k = 0; k < ring.ticks; k++) {
+          const a = (k / ring.ticks) * Math.PI * 2;
+          const isCardinal = k % (ring.ticks / 4) === 0;
+          const innerR = ring.radius - (isCardinal ? 5.5 : 3);
+          const outerR = ring.radius + (isCardinal ? 5.5 : 3);
+          const pIn = project3D(
+            rotate3D({ x: Math.cos(a) * innerR, y: Math.sin(a) * innerR, z: 0 }, rx, ry, rz),
+            OX,
+            OY,
+          );
+          const pOut = project3D(
+            rotate3D({ x: Math.cos(a) * outerR, y: Math.sin(a) * outerR, z: 0 }, rx, ry, rz),
+            OX,
+            OY,
+          );
+          cmds.push({
+            z: pOut.z,
+            draw: () => {
+              if (!ctx) return;
+              const alpha = Math.max(0.2, Math.min(1, (pOut.z + 110) / 210));
+              ctx.save();
+              ctx.globalAlpha = alpha * (isCardinal ? 0.95 : 0.65);
+              ctx.strokeStyle = isCardinal ? '#FFFDF9' : ring.color;
+              ctx.lineWidth = isCardinal ? 1.5 : 0.85;
+              ctx.beginPath();
+              ctx.moveTo(pIn.x, pIn.y);
+              ctx.lineTo(pOut.x, pOut.y);
+              ctx.stroke();
+              if (isCardinal && rIdx < 3) {
+                ctx.fillStyle = '#FFFDF9';
+                ctx.beginPath();
+                ctx.arc(pOut.x, pOut.y, 1.9 * pOut.scale, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            },
+          });
+        }
+      });
+
+      // 4. Lunes des 3 Disciplines (Cut-out 2D, Layout 3D, Video Mapping) + Traînées Cométaires
+      LUNES_DISCIPLINES.forEach((lune, lIdx) => {
+        const rx = lune.rx + tiltX * 0.9;
+        const ry = lune.ry + tiltY * 0.9;
+        const headAngle = lune.phase + t * lune.speed * boost;
+
+        // Traînée cométaire en 14 segments
+        for (let s = 1; s <= 14; s++) {
+          const a1 = headAngle - (s - 1) * 0.09 * Math.sign(lune.speed);
+          const a2 = headAngle - s * 0.09 * Math.sign(lune.speed);
+          const p1 = project3D(
+            rotate3D({ x: Math.cos(a1) * lune.radius, y: Math.sin(a1) * lune.radius, z: 0 }, rx, ry, 0),
+            OX,
+            OY,
+          );
+          const p2 = project3D(
+            rotate3D({ x: Math.cos(a2) * lune.radius, y: Math.sin(a2) * lune.radius, z: 0 }, rx, ry, 0),
+            OX,
+            OY,
+          );
+          cmds.push({
+            z: (p1.z + p2.z) * 0.5,
+            draw: () => {
+              if (!ctx) return;
+              ctx.save();
+              ctx.strokeStyle = lune.halo;
+              ctx.globalAlpha = (1 - s / 15) * 0.72;
+              ctx.lineWidth = (1 - s / 16) * 3.4 * p1.scale;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+              ctx.restore();
+            },
+          });
+        }
+
+        // Sphère de la lune + étiquette orbitale
+        const pos3 = rotate3D(
+          { x: Math.cos(headAngle) * lune.radius, y: Math.sin(headAngle) * lune.radius, z: 0 },
+          rx,
+          ry,
+          0,
+        );
+        const pr = project3D(pos3, OX, OY);
+        const isHighlighted = aIdx % 3 === lIdx;
+
+        cmds.push({
+          z: pr.z + 2,
+          draw: () => {
+            if (!ctx) return;
+            ctx.save();
+            const r = lune.size * pr.scale * (isHighlighted ? 1.22 : 1);
+            const haloGrad = ctx.createRadialGradient(pr.x, pr.y, r * 0.2, pr.x, pr.y, r * 3.1);
+            haloGrad.addColorStop(0, lune.core);
+            haloGrad.addColorStop(0.38, lune.halo);
+            haloGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = haloGrad;
+            ctx.beginPath();
+            ctx.arc(pr.x, pr.y, r * 3.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = lune.core;
+            ctx.beginPath();
+            ctx.arc(pr.x, pr.y, r * 0.78, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (pr.z > -35) {
+              ctx.font = `700 ${Math.round(7.5 * pr.scale)}px 'Space Grotesk', monospace`;
+              ctx.fillStyle = isHighlighted ? '#FFFDF9' : lune.halo;
+              ctx.globalAlpha = Math.min(0.95, (pr.z + 80) / 140);
+              ctx.fillText(lune.nom, pr.x + r + 4, pr.y + 3);
+            }
+            ctx.restore();
+          },
+        });
+      });
+
+      // 5. Octaèdre Sacré 3D & Cœur Solaire au centre (Z = 0..±26)
+      const coreR = 26 * (0.94 + 0.08 * Math.sin(t * 3.2)) * (isPulse ? 1.14 : 1);
+      const octRx = t * 0.75 * boost + tiltX;
+      const octRy = -t * 0.95 * boost + tiltY;
+      const octRz = t * 0.45;
+
+      const octVerts: Vec3[] = [
+        { x: 0, y: -coreR * 1.18, z: 0 },
+        { x: 0, y: coreR * 1.18, z: 0 },
+        { x: coreR, y: 0, z: 0 },
+        { x: -coreR, y: 0, z: 0 },
+        { x: 0, y: 0, z: coreR },
+        { x: 0, y: 0, z: -coreR },
+      ].map((v) => rotate3D(v, octRx, octRy, octRz));
+
+      const octFaces: [number, number, number][] = [
+        [0, 2, 4],
+        [0, 4, 3],
+        [0, 3, 5],
+        [0, 5, 2],
+        [1, 4, 2],
+        [1, 3, 4],
+        [1, 5, 3],
+        [1, 2, 5],
+      ];
+
+      for (const [i0, i1, i2] of octFaces) {
+        const v0 = project3D(octVerts[i0]!, OX, OY);
+        const v1 = project3D(octVerts[i1]!, OX, OY);
+        const v2 = project3D(octVerts[i2]!, OX, OY);
+        const zFace = (v0.z + v1.z + v2.z) / 3;
+
+        cmds.push({
+          z: zFace,
+          draw: () => {
+            if (!ctx) return;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(v0.x, v0.y);
+            ctx.lineTo(v1.x, v1.y);
+            ctx.lineTo(v2.x, v2.y);
+            ctx.closePath();
+            ctx.fillStyle = isKey
+              ? zFace > 0
+                ? 'rgba(255, 77, 141, 0.24)'
+                : 'rgba(192, 132, 252, 0.12)'
+              : zFace > 0
+                ? 'rgba(56, 189, 248, 0.24)'
+                : 'rgba(247, 223, 168, 0.12)';
+            ctx.fill();
+            ctx.strokeStyle = zFace > 0 ? '#FFFDF9' : isKey ? '#FF4D8D' : '#38BDF8';
+            ctx.globalAlpha = zFace > 0 ? 0.85 : 0.4;
+            ctx.lineWidth = zFace > 0 ? 1.25 : 0.75;
+            ctx.stroke();
+            ctx.restore();
+          },
+        });
+      }
+
+      // Noyau stellaire central (Z = 0)
+      cmds.push({
+        z: 0,
+        draw: () => {
+          if (!ctx) return;
+          ctx.save();
+          const pulseR = 34 + Math.sin(t * 4.5) * 4;
+          const sunGrad = ctx.createRadialGradient(OX, OY, 1, OX, OY, pulseR);
+          sunGrad.addColorStop(0, '#FFFFFF');
+          sunGrad.addColorStop(0.22, '#FFFDF9');
+          sunGrad.addColorStop(0.48, isKey ? '#FF4D8D' : '#F7DFA8');
+          sunGrad.addColorStop(0.78, isKey ? 'rgba(192,132,252,0.45)' : 'rgba(56,189,248,0.45)');
+          sunGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = sunGrad;
+          ctx.beginPath();
+          ctx.arc(OX, OY, pulseR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Étoile Polaire 8 branches au cœur
+          ctx.translate(OX, OY);
+          ctx.rotate(t * 0.4);
+          ctx.fillStyle = '#FFFDF9';
+          for (let b = 0; b < 2; b++) {
+            ctx.rotate(Math.PI / 4);
+            const len = b === 0 ? 15 : 10;
+            const wid = b === 0 ? 3.2 : 2.1;
+            ctx.beginPath();
+            ctx.moveTo(0, -len);
+            ctx.quadraticCurveTo(wid, -wid, len, 0);
+            ctx.quadraticCurveTo(wid, wid, 0, len);
+            ctx.quadraticCurveTo(-wid, wid, -len, 0);
+            ctx.quadraticCurveTo(-wid, -wid, 0, -len);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        },
+      });
+
+      // Tri du plus lointain au plus proche
+      cmds.sort((a, b) => a.z - b.z);
+      for (const cmd of cmds) cmd.draw();
+
+      // 6. Onde de choc 24 ips lors du déclenchement d'un cycle
+      if (st < 24 || isPulse) {
+        const waveR = 18 + (1 - progress) * 145;
+        ctx.save();
+        ctx.strokeStyle = isKey ? '#FF4D8D' : '#F7DFA8';
+        ctx.globalAlpha = Math.max(0.08, progress * 0.75);
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(OX, OY, waveR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.restore();
+      raf = requestAnimationFrame(dessiner);
+    };
+
+    raf = requestAnimationFrame(dessiner);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   const progress = Math.min(1, Math.max(0, step / 24));
   const bearing = Math.round(((cursorAngle % 360) + 360) % 360);
   const bearingStr = String(bearing).padStart(3, '0');
-  const scaleCore = (pulse ? 1.04 : 1) * (0.92 + 0.08 * progress);
-  // Rotation lente de la couronne extérieure
-  const outerRot = -bearing * 0.5 + (1 - progress) * 55 + (gx - 50) * 0.22;
-  const midRot   = bearing * 0.3  + (gy - 50) * 0.18;
+  const accentColor = poseCle ? '#FF4D8D' : '#38BDF8';
+  const goldColor = '#F7DFA8';
 
-  // Couleurs selon poseCle
-  const accentColor  = poseCle ? '#FF4D8D' : '#38BDF8';
-  const accentColor2 = poseCle ? '#A855F7' : '#818CF8';
-
-  // 4 quadrants de la boussole (N E S W)
-  const cardinals = [
-    { label: 'N', angle: -90, color: accentColor },
-    { label: 'E', angle:   0, color: '#38BDF8' },
-    { label: 'S', angle:  90, color: accentColor2 },
-    { label: 'W', angle: 180, color: '#38BDF8' },
-  ];
-
-  // Centre de la boussole dans le viewBox 540x248
-  const OX = 270, OY = 124, R = 100;
-
-  // Tick marks every 10° — major every 30°
-  const ticks = Array.from({ length: 36 }, (_, i) => {
-    const deg = i * 10;
-    const rad = ((deg - 90) * Math.PI) / 180;
-    const isMajor = deg % 30 === 0;
-    const r1 = R - (isMajor ? 14 : 7);
-    const r2 = R;
-    return {
-      x1: OX + Math.cos(rad) * r1,
-      y1: OY + Math.sin(rad) * r1,
-      x2: OX + Math.cos(rad) * r2,
-      y2: OY + Math.sin(rad) * r2,
-      isMajor,
-      deg,
-    };
-  });
+  const starAngles = [-42, 42, -138, 138];
+  const sa = ((starAngles[activeIdx % 4] ?? -42) * Math.PI) / 180;
+  const OX = 270;
+  const OY = 124;
+  const sx = OX + Math.cos(sa) * 124;
+  const sy = OY + Math.sin(sa) * 76;
 
   return (
-    <svg className="kami" viewBox="0 0 540 248" aria-hidden="true">
-      <defs>
-        <radialGradient id="hud-bg" cx="50%" cy="50%" r="55%">
-          <stop offset="0%"   stopColor="#060E28" stopOpacity="0.96" />
-          <stop offset="60%"  stopColor="#020810" stopOpacity="0.98" />
-          <stop offset="100%" stopColor="#010408" stopOpacity="1" />
-        </radialGradient>
-        <radialGradient id="hud-core" cx={`${40 + (gx - 50) * 0.25}%`} cy={`${42 + (gy - 50) * 0.22}%`} r="65%">
-          <stop offset="0%"   stopColor={accentColor}  stopOpacity="0.42" />
-          <stop offset="38%"  stopColor={accentColor2} stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#030816"       stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="hud-needle-n" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%"   stopColor={accentColor}  stopOpacity="1" />
-          <stop offset="100%" stopColor={accentColor}  stopOpacity="0.1" />
-        </linearGradient>
-        <linearGradient id="hud-needle-s" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%"   stopColor="rgba(100,130,180,0.2)" />
-          <stop offset="100%" stopColor="rgba(100,130,180,0.6)" />
-        </linearGradient>
-        <radialGradient id="hud-center-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%"   stopColor={accentColor} stopOpacity="0.9" />
-          <stop offset="50%"  stopColor={accentColor} stopOpacity="0.3" />
-          <stop offset="100%" stopColor="transparent" />
-        </radialGradient>
-        <filter id="hud-glow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="3.2" result="blur" />
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <filter id="hud-glow-soft" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="1.8" result="b" />
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-
-      {/* Fond & halo */}
-      <ellipse cx={OX} cy={OY} rx="252" ry="116" fill="url(#hud-bg)" />
-      <circle  cx={OX} cy={OY} r="108" fill="url(#hud-core)" />
-
-      {/* ── Panneaux latéraux HUD (gauche & droite) ── */}
-      {/* Gauche : données de cadrage */}
-      <g opacity="0.72" fontFamily="'Space Grotesk', monospace" fill="#38BDF8" fontSize="8.5">
-        <text x="30"  y="68"  opacity="0.55">TRACK</text>
-        <text x="30"  y="80"  fill={accentColor} fontWeight="bold" fontSize="10">
-          {['CUT-2D', 'LAYOUT', 'V·MAP'][activeIdx % 3]}
-        </text>
-        <text x="30"  y="96"  opacity="0.5">FRAME</text>
-        <text x="30"  y="107" fontWeight="bold">{String(Math.round(step)).padStart(2,'0')}/24</text>
-        <text x="30"  y="124" opacity="0.4">SCORE</text>
-        <text x="30"  y="135" fill={poseCle ? accentColor : '#38BDF8'} fontWeight="bold">{poseCle ? '★ KEY' : '— —'}</text>
-        {/* Ligne horizontale HUD */}
-        <line x1="22" y1="88" x2="152" y2="88" stroke="#38BDF8" strokeOpacity="0.22" strokeWidth="0.7" />
-        <line x1="22" y1="118" x2="152" y2="118" stroke="#38BDF8" strokeOpacity="0.18" strokeWidth="0.5" strokeDasharray="3 4" />
-        {/* Bracket coin haut-gauche */}
-        <path d="M18 48 L18 34 L34 34" fill="none" stroke={accentColor} strokeWidth="1.4" strokeOpacity="0.8"/>
-        {/* Bracket coin bas-gauche */}
-        <path d="M18 200 L18 214 L34 214" fill="none" stroke="#38BDF8" strokeWidth="1.2" strokeOpacity="0.6"/>
-      </g>
-
-      {/* Droite : bearing & données */}
-      <g opacity="0.72" fontFamily="'Space Grotesk', monospace" fill="#38BDF8" fontSize="8.5">
-        <text x="390" y="68"  opacity="0.55">BEARING</text>
-        <text x="390" y="82"  fill={accentColor} fontWeight="bold" fontSize="14" letterSpacing="2">{bearingStr}°</text>
-        <text x="390" y="100" opacity="0.5">STATUS</text>
-        <text x="390" y="111" fill={poseCle ? '#FF4D8D' : '#38BDF8'} fontWeight="bold">{poseCle ? 'POSE CLÉ' : 'VEILLE'}</text>
-        <text x="390" y="128" opacity="0.4">CADENCE</text>
-        <text x="390" y="139" fontWeight="bold">24 ips</text>
-        <line x1="388" y1="90" x2="516" y2="90" stroke="#38BDF8" strokeOpacity="0.22" strokeWidth="0.7" />
-        <line x1="388" y1="120" x2="516" y2="120" stroke="#38BDF8" strokeOpacity="0.18" strokeWidth="0.5" strokeDasharray="3 4" />
-        {/* Bracket coin haut-droit */}
-        <path d="M522 48 L522 34 L506 34" fill="none" stroke={accentColor} strokeWidth="1.4" strokeOpacity="0.8"/>
-        {/* Bracket coin bas-droit */}
-        <path d="M522 200 L522 214 L506 214" fill="none" stroke="#38BDF8" strokeWidth="1.2" strokeOpacity="0.6"/>
-      </g>
-
-      {/* ── Couronne extérieure tournante (tick marks) ── */}
-      <g transform={`translate(${OX},${OY}) rotate(${outerRot.toFixed(2)})`}>
-        {/* Ring extérieur */}
-        <circle r={R + 2} fill="none" stroke="rgba(56,189,248,0.18)" strokeWidth="0.6"/>
-        <circle r={R - 0.5} fill="none" stroke="rgba(56,189,248,0.12)" strokeWidth="0.5"/>
-        {ticks.map(({ x1, y1, x2, y2, isMajor, deg }) => (
-          <line
-            key={deg}
-            x1={x1 - OX} y1={y1 - OY}
-            x2={x2 - OX} y2={y2 - OY}
-            stroke={isMajor ? 'rgba(56,189,248,0.55)' : 'rgba(56,189,248,0.22)'}
-            strokeWidth={isMajor ? 1.1 : 0.6}
-          />
-        ))}
-      </g>
-
-      {/* ── Anneau intérieur & quadrillage ── */}
-      <g transform={`translate(${OX},${OY}) rotate(${midRot.toFixed(2)})`}>
-        <circle r={R * 0.72} fill="none" stroke="rgba(168,85,247,0.22)" strokeWidth="0.8" strokeDasharray="4 7"/>
-        <circle r={R * 0.52} fill="none" stroke="rgba(56,189,248,0.16)" strokeWidth="0.6" strokeDasharray="2 5"/>
-        {/* Croix intérieure */}
-        <line x1={-R * 0.66} y1="0" x2={R * 0.66} y2="0" stroke="rgba(56,189,248,0.14)" strokeWidth="0.6"/>
-        <line x1="0" y1={-R * 0.66} x2="0" y2={R * 0.66} stroke="rgba(56,189,248,0.14)" strokeWidth="0.6"/>
-      </g>
-
-      {/* ── Points cardinaux N E S W ── */}
-      {cardinals.map(({ label, angle, color }) => {
-        const rad = (angle * Math.PI) / 180;
-        const tx = OX + Math.cos(rad) * (R - 22);
-        const ty = OY + Math.sin(rad) * (R - 22);
-        return (
-          <text
-            key={label}
-            x={tx} y={ty}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontFamily="'Space Grotesk', monospace"
-            fontWeight="bold"
-            fontSize={label === 'N' ? '12' : '10'}
-            fill={color}
-            filter="url(#hud-glow-soft)"
-            opacity={label === 'N' ? 1 : 0.75}
-          >
-            {label}
-          </text>
-        );
-      })}
-
-      {/* ── Aiguille Nord (principale) ── */}
-      <g transform={`translate(${OX},${OY}) scale(${scaleCore})`} filter="url(#hud-glow)">
-        {/* Aiguille nord : pointe vers le haut */}
-        <polygon points="0,-74 6,-8 0,0 -6,-8" fill="url(#hud-needle-n)" opacity="0.92"/>
-        {/* Aiguille sud : pointe vers le bas */}
-        <polygon points="0,74 5,10 0,0 -5,10" fill="url(#hud-needle-s)" opacity="0.68"/>
-        {/* Cercle central */}
-        <circle r="7"  fill="url(#hud-center-glow)" />
-        <circle r="3.8" fill={accentColor} opacity="0.95"/>
-        <circle r="1.6" fill="#ffffff" opacity="0.9"/>
-      </g>
-
-      {/* ── Verrouillage cible : brackets sur l'étoile active ── */}
-      {(() => {
-        const starAngles = [-55, 55, -125, 125];
-        const sa = ((starAngles[activeIdx % 4] ?? -55) * Math.PI) / 180;
-        const sx = OX + Math.cos(sa) * (R + 18);
-        const sy = OY + Math.sin(sa) * (R + 18) * 0.62;
-        const bSize = 8;
-        return (
-          <g opacity="0.82" filter="url(#hud-glow-soft)">
-            <line x1={sx - bSize} y1={sy - bSize} x2={sx - bSize} y2={sy - bSize / 2} stroke={accentColor} strokeWidth="1.4"/>
-            <line x1={sx - bSize} y1={sy - bSize} x2={sx - bSize / 2} y2={sy - bSize} stroke={accentColor} strokeWidth="1.4"/>
-            <line x1={sx + bSize} y1={sy - bSize} x2={sx + bSize} y2={sy - bSize / 2} stroke={accentColor} strokeWidth="1.4"/>
-            <line x1={sx + bSize} y1={sy - bSize} x2={sx + bSize / 2} y2={sy - bSize} stroke={accentColor} strokeWidth="1.4"/>
-            <line x1={sx - bSize} y1={sy + bSize} x2={sx - bSize} y2={sy + bSize / 2} stroke={accentColor} strokeWidth="1.4"/>
-            <line x1={sx - bSize} y1={sy + bSize} x2={sx - bSize / 2} y2={sy + bSize} stroke={accentColor} strokeWidth="1.4"/>
-            <line x1={sx + bSize} y1={sy + bSize} x2={sx + bSize} y2={sy + bSize / 2} stroke={accentColor} strokeWidth="1.4"/>
-            <line x1={sx + bSize} y1={sy + bSize} x2={sx + bSize / 2} y2={sy + bSize} stroke={accentColor} strokeWidth="1.4"/>
-            <circle cx={sx} cy={sy} r="2" fill={accentColor} opacity="0.85"/>
-          </g>
-        );
-      })()}
-
-      {/* ── Ligne de visée de l'aiguille vers la cible ── */}
-      {(() => {
-        const starAngles = [-55, 55, -125, 125];
-        const sa = ((starAngles[activeIdx % 4] ?? -55) * Math.PI) / 180;
-        const sx = OX + Math.cos(sa) * (R + 18);
-        const sy = OY + Math.sin(sa) * (R + 18) * 0.62;
-        return (
-          <line
-            x1={OX} y1={OY}
-            x2={sx}  y2={sy}
-            stroke={`url(#hud-needle-n)`}
-            strokeWidth="1.0"
-            strokeDasharray="4 3"
-            opacity="0.45"
-          />
-        );
-      })()}
-
-      {/* ── Texte KAMI signature en bas ── */}
-      <text
-        x={OX} y="235"
-        textAnchor="middle"
-        fontFamily="'Space Grotesk', monospace"
-        fontSize="8"
-        letterSpacing="3"
-        fill={accentColor}
-        opacity="0.45"
+    <div style={{ position: 'relative', width: '100%', aspectRatio: '540 / 248' }}>
+      <canvas
+        ref={canvasRef}
+        width={1080}
+        height={496}
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          borderRadius: '18px',
+          pointerEvents: 'none',
+        }}
+      />
+      <svg
+        className="kami"
+        viewBox="0 0 540 248"
+        aria-hidden="true"
+        style={{ position: 'relative', zIndex: 1, background: 'transparent' }}
       >
-        KAMI · OBSERVATOIRE
-      </text>
-    </svg>
+        <defs>
+          <linearGradient id="astrolabe-gold-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFFDF9" stopOpacity="0.85" />
+            <stop offset="50%" stopColor="#F7DFA8" stopOpacity="0.65" />
+            <stop offset="100%" stopColor={accentColor} stopOpacity="0.85" />
+          </linearGradient>
+          <linearGradient id="astrolabe-beam" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F7DFA8" stopOpacity="0.85" />
+            <stop offset="100%" stopColor={accentColor} stopOpacity="0.2" />
+          </linearGradient>
+        </defs>
+
+        {/* Cadre de haute horlogerie céleste */}
+        <rect
+          x="5"
+          y="5"
+          width="530"
+          height="238"
+          rx="17"
+          fill="none"
+          stroke="url(#astrolabe-gold-frame)"
+          strokeWidth="1.1"
+          strokeOpacity="0.55"
+        />
+
+        {/* Anneaux SVG subtils de secours et de résonance harmonique */}
+        <g transform={`translate(${OX},${OY})`} opacity="0.34">
+          <ellipse
+            rx="116"
+            ry="44"
+            fill="none"
+            stroke={goldColor}
+            strokeWidth="0.75"
+            strokeDasharray="3 5"
+            transform={`rotate(${(-18 + (1 - progress) * 45).toFixed(1)})`}
+          />
+          <ellipse
+            rx="116"
+            ry="44"
+            fill="none"
+            stroke={accentColor}
+            strokeWidth="0.75"
+            strokeDasharray="2 6"
+            transform={`rotate(${(24 - (1 - progress) * 45).toFixed(1)})`}
+          />
+        </g>
+
+        {/* Télémétrie HUD Gauche (centrée entre les étoiles haut et bas) */}
+        <g fontFamily="'Space Grotesk', monospace" fontSize="8.5" fill="#E2E8F0">
+          <path d="M16 40 L16 18 L38 18" fill="none" stroke={goldColor} strokeWidth="1.5" strokeOpacity="0.85" />
+          <path d="M16 208 L16 230 L38 230" fill="none" stroke={accentColor} strokeWidth="1.3" strokeOpacity="0.7" />
+          <text x="22" y="102" fill={goldColor} fontSize="7" letterSpacing="1.8" opacity="0.85">
+            ORRERY 3D
+          </text>
+          <text x="22" y="116" fill={accentColor} fontWeight="bold" fontSize="10" letterSpacing="0.8">
+            {['CUT-OUT 2D', 'LAYOUT & BG', 'V-MAPPING'][activeIdx % 3]}
+          </text>
+          <line x1="22" y1="123" x2="112" y2="123" stroke={goldColor} strokeOpacity="0.3" strokeWidth="0.7" />
+          <text x="22" y="136" fill="#FFFDF9" fontWeight="bold" fontSize="9.5">
+            {String(Math.round(step)).padStart(2, '0')} / 24 IPS
+          </text>
+          <text x="22" y="150" fill={poseCle ? '#FF4D8D' : goldColor} fontWeight="bold" fontSize="8.5">
+            {poseCle ? '★ POSE CLÉ' : '✦ ORBITE 3D'}
+          </text>
+        </g>
+
+        {/* Télémétrie HUD Droite (centrée entre les étoiles haut et bas) */}
+        <g fontFamily="'Space Grotesk', monospace" fontSize="8.5" fill="#E2E8F0" textAnchor="end">
+          <path d="M524 40 L524 18 L502 18" fill="none" stroke={goldColor} strokeWidth="1.5" strokeOpacity="0.85" />
+          <path d="M524 208 L524 230 L502 230" fill="none" stroke={accentColor} strokeWidth="1.3" strokeOpacity="0.7" />
+          <text x="518" y="102" fill={goldColor} fontSize="7" letterSpacing="1.8" opacity="0.85">
+            AZIMUT CÉLESTE
+          </text>
+          <text x="518" y="118" fill="#FFFDF9" fontWeight="bold" fontSize="13.5" letterSpacing="1.8">
+            {bearingStr}°
+          </text>
+          <line x1="428" y1="124" x2="518" y2="124" stroke={accentColor} strokeOpacity="0.3" strokeWidth="0.7" />
+          <text x="518" y="137" fill={accentColor} fontWeight="bold" fontSize="9">
+            {Math.round(gx)}% · {Math.round(gy)}%
+          </text>
+          <text x="518" y="150" fill={goldColor} fontWeight="bold" fontSize="8.5">
+            {pulse || step < 24 ? '⚡ IMPULSION' : '◎ ÉQUILIBRE'}
+          </text>
+        </g>
+
+        {/* Rayon de visée vers l'étoile d'opportunité verrouillée */}
+        <line
+          x1={OX}
+          y1={OY}
+          x2={sx}
+          y2={sy}
+          stroke="url(#astrolabe-beam)"
+          strokeWidth="1.15"
+          strokeDasharray="4 3"
+        />
+        <g transform={`translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`}>
+          <circle r="9" fill="none" stroke={goldColor} strokeWidth="1.1" strokeDasharray="3 3" />
+          <circle r="2.4" fill="#FFFDF9" />
+        </g>
+
+        {/* Titre gravé en bas de l'astrolabe */}
+        <text
+          x={OX}
+          y="236"
+          textAnchor="middle"
+          fontFamily="'Space Grotesk', monospace"
+          fontSize="7.8"
+          fontWeight="600"
+          letterSpacing="3.4"
+          fill={goldColor}
+          opacity="0.78"
+        >
+          ✦ KAMI · ASTROLABE ARMILLAIRE 3D · 24 IPS ✦
+        </text>
+      </svg>
+    </div>
   );
 }
 
@@ -280,6 +684,8 @@ export function KamiStatique({
       </defs>
       <g transform="translate(28, 30)">
         <circle r="21" fill="rgba(14, 11, 38, 0.94)" stroke="url(#kami-brand-gold)" strokeWidth="1.4" />
+        <ellipse rx="19" ry="7" fill="none" stroke="#38BDF8" strokeWidth="0.9" transform="rotate(-28)" opacity="0.8" />
+        <ellipse rx="19" ry="7" fill="none" stroke={poseCle ? '#FF4D8D' : '#C084FC'} strokeWidth="0.9" transform="rotate(28)" opacity="0.8" />
         <polygon
           points="0,-16 4,-4 16,0 4,4 0,16 -4,4 -16,0 -4,-4"
           fill="none"
@@ -348,7 +754,7 @@ export function Kami({
     if (timer.current) clearInterval(timer.current);
     setPulse(true);
     if (pulseTimer.current) clearTimeout(pulseTimer.current);
-    pulseTimer.current = setTimeout(() => setPulse(false), 360);
+    pulseTimer.current = setTimeout(() => setPulse(false), 420);
     setStep(0);
     let frame = 0;
     timer.current = setInterval(() => {
@@ -397,7 +803,12 @@ export function Kami({
   }, []);
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (
+      e.pointerType === 'touch' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !matchMedia('(hover: hover) and (pointer: fine)').matches
+    )
+      return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
     const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
@@ -418,8 +829,8 @@ export function Kami({
   const etoiles = offres.slice(0, 4);
   const activeOffre = etoiles[activeIdx] ?? etoiles[0] ?? null;
 
-  const svg = (
-    <AstrolabeSculpteSvg
+  const astrolabeVisuel = (
+    <AstrolabeCeleste3D
       poseCle={poseCle}
       step={step}
       gx={tilt.gx}
@@ -453,7 +864,7 @@ export function Kami({
             aria-label="Arrêter l’animation Kami"
             onClick={stop}
           >
-            {svg}
+            {astrolabeVisuel}
           </button>
         ) : (
           <button
@@ -464,7 +875,7 @@ export function Kami({
             style={{ cursor: 'pointer' }}
             title="Cliquer pour lancer une impulsion 24 images/seconde"
           >
-            {svg}
+            {astrolabeVisuel}
           </button>
         )}
 

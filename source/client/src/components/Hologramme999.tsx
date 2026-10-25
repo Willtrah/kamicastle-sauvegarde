@@ -1,16 +1,27 @@
 /**
- * L'hologramme : le poste de pilotage du Nexus du site.
+ * L'hologramme : le poste de pilotage du Nexus du site (Édition Sans Limite ∞ + Remise à 0 Hz en 1 clic).
  *
- * Ce n'est pas une imitation : l'interrupteur ouvre le vrai Nexus (le fond plein écran, le portail, les couleurs
- * de nuit sur tout le site, studio compris), et l'intensité réglée ici pilote ce fond partout, gardée d'une visite
- * à l'autre. Les cubes en orbite sont les vraies annonces (couleur = spécialité, taille = score, rose = nouvelle) :
- * on en survole un pour le lire, on le touche pour ouvrir sa fiche. La console mène aux vraies pièces du site.
+ * L'interrupteur ouvre le vrai Nexus (le fond plein écran, le portail, les couleurs de nuit sur tout le site,
+ * studio compris), et l'intensité réglée ici pilote ce fond partout sans aucun plafond (au-delà de 99 999 %
+ * jusqu'à l'infini). Un bouton d'urgence bien mis en évidence permet de remettre instantanément le compteur
+ * de Hz et la fusion à 0 en un clic.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
 import { casseTitre } from '../../../shared/texte-fr';
 import { playHologramPulseSound } from '../utils/sound';
-import { ENCRES, TEINTE_DEFAUT, appliquerFusion, ecrireFusion, encresNexus, lireFusion, nomFusion, type TeinteNexus } from '../nexus';
+import {
+  ENCRES,
+  TEINTE_DEFAUT,
+  appliquerFusion,
+  ecouterNexus,
+  ecrireFusion,
+  encresNexus,
+  lireFusion,
+  nomFusion,
+  reinitialiserFusionZero,
+  type TeinteNexus,
+} from '../nexus';
 import { InterrupteurMode } from './Modes';
 import { BoutonTeinte } from './BoutonTeinte';
 
@@ -18,14 +29,11 @@ interface CubeOffre {
   x: number; y: number; z: number; vx: number; vy: number; vz: number;
   rot: number; vRot: number; hue: number; taille: number; neuve: boolean;
   offre: OffreAnalysee | null;
-  /** Dernière position à l'écran, pour le survol et le toucher. */
   sx: number; sy: number; ss: number;
 }
-/** `n` : numéro du rayon, qui choisit sa teinte (glace, ou teinte du Nexus). */
 interface VortexRay { angle: number; speed: number; radiusInner: number; radiusOuter: number; twist: number; alpha: number; n: number; width: number }
 
 const TEINTE: Record<Specialite | 'hors', number> = { cut_out_2d: 32, layout_posing: 215, video_mapping: 258, hors: 186 };
-/** En mode glace, l'hologramme garde ses couleurs d'origine (cyan et bleu de glace), quelle que soit la teinte du Nexus. */
 const ENCRES_GLACE = ENCRES.bleu;
 const NOM_SPE: Record<Specialite, string> = { cut_out_2d: 'Cut-out 2D', layout_posing: 'Layout et posing', video_mapping: 'Vidéo mapping' };
 const propre = (s: string) => s.replace(/^\[EXEMPLE\]\s*/i, '').replace(/\s*\(fictif\)/gi, '').trim();
@@ -38,29 +46,31 @@ export function Hologramme999({
   ice?: boolean;
   selected?: Specialite;
   onSelect: (s: Specialite) => void;
-  /** Le vrai Nexus du site est-il ouvert ? */
   nexus?: boolean;
-  /** Ouvrir ou fermer le vrai Nexus (sans quitter l'hologramme). */
   onNexus?: (ouvert: boolean) => void;
-  /** Aller à la Planète Kami (scène du Nexus). */
   onPlaneteKami?: () => void;
-  /** Afficher seulement les poses clés dans les offres. */
   onPosesCles?: () => void;
-  /** Teinte affichée du Nexus (choix du visiteur, sinon réglage de la chambre). */
   teinte?: TeinteNexus;
-  /** Le visiteur choisit sa teinte : elle s'applique tout de suite à tout le site et reste dans son navigateur. */
   onTeinte?: (t: TeinteNexus) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const actif = nexus;
 
-  // ── Intensité du Nexus : la même partout (fond plein écran, hologramme, effets CSS) ──
+  // ── Intensité du Nexus SANS PLAFOND (0 % → ∞ %) ──
   const fusionRef = useRef(lireFusion());
   const [fusion, setFusion] = useState(fusionRef.current);
   const holdRef = useRef<{ dir: 1 | -1; rafId: number; debut: number; depart: number } | null>(null);
   const lastSyncRef = useRef(0);
   const [holding, setHolding] = useState<1 | -1 | 0>(0);
-  useEffect(() => { appliquerFusion(fusionRef.current); }, []);
+
+  useEffect(() => {
+    appliquerFusion(fusionRef.current);
+    return ecouterNexus(() => {
+      const f = lireFusion();
+      fusionRef.current = f;
+      setFusion(f);
+    });
+  }, []);
 
   const startHold = useCallback((dir: 1 | -1) => {
     if (holdRef.current) cancelAnimationFrame(holdRef.current.rafId);
@@ -71,31 +81,51 @@ export function Hologramme999({
       const elapsed = (now - startMs) / 1000;
       const dt = Math.min(0.05, (now - lastMs) / 1000);
       lastMs = now;
-      // 30 %/s dès le départ, puis de plus en plus vite (×e toutes les 1,8 s), sans plafond ; jamais sous 0.
-      fusionRef.current = Math.max(0, Math.min(99_999, fusionRef.current + 30 * Math.exp(0.55 * elapsed) * dt * dir));
+      // Accélération exponentielle SANS AUCUNE LIMITE SUPÉRIEURE (peut dépasser 99 999 %, millions, milliards, ∞)
+      const delta = 38 * Math.exp(0.76 * elapsed) * dt * dir;
+      fusionRef.current = Math.max(0, fusionRef.current + delta);
       ecrireFusion(fusionRef.current, false);
-      if (now - lastSyncRef.current > 80) { setFusion(fusionRef.current); lastSyncRef.current = now; }
+      if (now - lastSyncRef.current > 65) {
+        setFusion(fusionRef.current);
+        lastSyncRef.current = now;
+      }
       const h = holdRef.current;
       if (h) h.rafId = requestAnimationFrame(tick);
     };
     holdRef.current = { dir, rafId: requestAnimationFrame(tick), debut: startMs, depart: fusionRef.current };
-    playHologramPulseSound(fusionRef.current);
+    playHologramPulseSound(Math.min(12000, fusionRef.current));
   }, []);
+
   const stopHold = useCallback(() => {
     const h = holdRef.current;
     if (!h) return;
     cancelAnimationFrame(h.rafId);
     holdRef.current = null;
-    // Un simple appui (tap, clic) avance d'un pas de 10 % ; un appui long accélère.
-    if (performance.now() - h.debut < 300) fusionRef.current = Math.max(0, Math.min(99_999, h.depart + 10 * h.dir));
+    if (performance.now() - h.debut < 300) {
+      fusionRef.current = Math.max(0, h.depart + 15 * h.dir);
+    }
     setHolding(0);
     setFusion(fusionRef.current);
-    ecrireFusion(fusionRef.current); // gardée pour tout le site
+    ecrireFusion(fusionRef.current);
   }, []);
+
+  const remettreAZero = useCallback(() => {
+    if (holdRef.current) {
+      cancelAnimationFrame(holdRef.current.rafId);
+      holdRef.current = null;
+    }
+    setHolding(0);
+    fusionRef.current = 0;
+    setFusion(0);
+    reinitialiserFusionZero();
+    playHologramPulseSound(0);
+  }, []);
+
   useEffect(() => () => { if (holdRef.current) cancelAnimationFrame(holdRef.current.rafId); }, []);
 
-  const freqHz = actif ? Math.round(fusion * 9.99) : 432;
-  const freqLabel = freqHz >= 99_900 ? '∞ Hz' : `${freqHz.toLocaleString('fr-FR')} Hz`;
+  const freqHz = fusion <= 0 ? 0 : actif ? Math.round(fusion * 9.99) : Math.round(fusion * 4.96);
+  const freqLabel = !Number.isFinite(freqHz) ? '∞ Hz' : `${freqHz.toLocaleString('fr-FR')}\u00a0Hz`;
+  const fusionPctLabel = !Number.isFinite(fusion) ? '∞' : Math.round(fusion).toLocaleString('fr-FR');
 
   // ── Ce que l'hologramme lit vraiment ──
   const [survol, setSurvol] = useState<OffreAnalysee | null>(null);
@@ -108,7 +138,7 @@ export function Hologramme999({
   const nbNeuves = offres.filter(o => Date.now() - Date.parse(o.dateCollecte) < DEUX_JOURS).length;
 
   const basculerNexus = () => {
-    playHologramPulseSound(actif ? 50 : fusionRef.current);
+    playHologramPulseSound(actif ? 50 : Math.min(12000, fusionRef.current));
     onNexus?.(!actif);
   };
 
@@ -142,7 +172,6 @@ export function Hologramme999({
       n: i,
       width: 0.7 + Math.random() * 1.4,
     }));
-    // Un cube par vraie annonce (36 au plus), complété de cubes anonymes pour garder la nuée.
     const reelles = offresRef.current.slice(0, 36);
     const cubes: CubeOffre[] = Array.from({ length: Math.max(18, reelles.length) }, (_, i) => {
       const o = reelles[i] ?? null;
@@ -176,24 +205,22 @@ export function Hologramme999({
       if (c !== survolCube) { survolCube = c; setSurvol(c?.offre ?? null); cv.style.cursor = c ? 'pointer' : 'crosshair'; }
     };
     const onLeave = () => { pointer.tx = 0; pointer.ty = 0; pointer.px = -1; survolCube = null; setSurvol(null); };
-    // Toucher un cube ouvre sa fiche ; ailleurs, une impulsion qui pousse l'intensité du Nexus.
     const onClick = (e: MouseEvent) => {
       const r = cv.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
       const c = cubeSous(x, y);
       if (c?.offre) {
-        // À la souris, le survol a déjà montré l'annonce : on l'ouvre. Au doigt : un premier toucher la lit, le second l'ouvre.
         const tactile = (e as PointerEvent).pointerType === 'touch' || (e as PointerEvent).pointerType === 'pen';
         if (!tactile || survolCube === c) { location.hash = `offre/${c.offre.id}`; return; }
         survolCube = c; setSurvol(c.offre); return;
       }
       const dist = Math.hypot(x / r.width - 0.5, y / r.height - 0.5);
-      const boost = Math.max(1, Math.round(20 * (1 - dist * 1.5)));
+      const boost = Math.max(5, Math.round(25 * (1 - dist * 1.4) * Math.max(1, fusionRef.current * 0.04)));
       fusionRef.current = Math.max(0, fusionRef.current + boost);
       ecrireFusion(fusionRef.current);
       setFusion(fusionRef.current);
       clickPulses.push({ x, y, born: t });
-      playHologramPulseSound(fusionRef.current);
+      playHologramPulseSound(Math.min(12000, fusionRef.current));
     };
     cv.addEventListener('pointermove', onMove, { passive: true });
     cv.addEventListener('pointerleave', onLeave, { passive: true });
@@ -202,74 +229,82 @@ export function Hologramme999({
     let t = 0;
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const render = () => {
-      const fusion = fusionRef.current;
-      const chaos = Math.min(1, Math.max(0, (fusion - 100) / 899));
+      const curFusion = fusionRef.current;
+      const chaos = Math.min(1, Math.max(0, (curFusion - 100) / 899));
+      const overdrive = curFusion > 1000 ? Math.log10(curFusion / 1000) : 0;
       const E = encresNexus();
       const K = ice ? 1 : E.derive;
-      const rawSpeed = (actif ? 1.15 : 0.45) * (0.7 + (fusion / 100) * 0.9);
-      const speedFactor = fusion <= 100 ? rawSpeed : Math.min(18, rawSpeed);
+      const rawSpeed = curFusion <= 0 ? 0.02 : (actif ? 1.15 : 0.45) * (0.7 + (curFusion / 100) * 0.9);
+      // Sans limite : plus la fusion grimpe vers des millions/milliards, plus le vortex s'emballe !
+      const speedFactor = curFusion <= 100 ? rawSpeed : 12 + overdrive * 18;
       t += (reduceMotion ? 0 : 0.018) * speedFactor;
       pointer.x += (pointer.tx - pointer.x) * 0.08;
       pointer.y += (pointer.ty - pointer.y) * 0.08;
       ctx.clearRect(0, 0, W, H);
-      // Nexus ouvert : le fond de l'hologramme s'efface pour laisser voir le vrai Nexus derrière.
+
+      const shakeX = overdrive > 0.2 && !reduceMotion ? (Math.random() - 0.5) * overdrive * 10 : 0;
+      const shakeY = overdrive > 0.2 && !reduceMotion ? (Math.random() - 0.5) * overdrive * 10 : 0;
+
       const bg = ctx.createRadialGradient(W * 0.5 + pointer.x * 18, H * 0.48 + pointer.y * 14, 4, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
       const a = actif ? 0.55 : 0.97;
       if (ice) { bg.addColorStop(0, `rgba(8, 52, 86, ${a})`); bg.addColorStop(0.45, `rgba(4, 22, 44, ${a})`); bg.addColorStop(1, `rgba(2, 8, 18, ${a})`); }
       else { bg.addColorStop(0, `rgba(${E.holoFond[0]}, ${a * 0.95})`); bg.addColorStop(0.45, `rgba(${E.holoFond[1]}, ${a})`); bg.addColorStop(1, `rgba(${E.holoFond[2]}, ${a})`); }
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-      const cx = W * 0.5 + pointer.x * 22, cy = H * 0.48 + pointer.y * 16;
-      const fusionScale = Math.min(2.8, 0.82 + (Math.min(fusion, 280) / 100) * 0.42);
+      const cx = W * 0.5 + pointer.x * 22 + shakeX;
+      const cy = H * 0.48 + pointer.y * 16 + shakeY;
+      const fusionScale = curFusion <= 0 ? 0.45 : Math.min(4.5, 0.82 + (Math.min(curFusion, 450) / 100) * 0.42 + overdrive * 0.55);
       // 1. Halo
       const coreGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 135 * fusionScale);
       const encre = ice ? '0,255,225' : E.holo;
-      coreGlow.addColorStop(0, `rgba(${(ice ? ENCRES_GLACE : E).holoCoeur(chaos)},${actif ? 0.92 : 0.45})`);
-      coreGlow.addColorStop(0.18, chaos > 0.5 ? `rgba(${(ice ? ENCRES_GLACE : E).holoChaud(chaos)},${actif ? 0.8 : 0.28})` : `rgba(${encre},${actif ? 0.65 : 0.28})`);
-      coreGlow.addColorStop(0.52, `rgba(${ice ? '14,165,233' : E.holoLueur}, ${actif ? 0.26 + chaos * 0.4 : 0.1})`);
+      coreGlow.addColorStop(0, `rgba(${(ice ? ENCRES_GLACE : E).holoCoeur(chaos)},${curFusion <= 0 ? 0.2 : actif ? 0.94 : 0.45})`);
+      coreGlow.addColorStop(0.18, chaos > 0.5 ? `rgba(${(ice ? ENCRES_GLACE : E).holoChaud(chaos)},${actif ? 0.85 : 0.28})` : `rgba(${encre},${actif ? 0.65 : 0.28})`);
+      coreGlow.addColorStop(0.52, `rgba(${ice ? '14,165,233' : E.holoLueur}, ${actif ? 0.26 + chaos * 0.45 : 0.1})`);
       coreGlow.addColorStop(1, 'transparent');
       ctx.fillStyle = coreGlow; ctx.beginPath(); ctx.arc(cx, cy, 135 * fusionScale, 0, Math.PI * 2); ctx.fill();
+
       // 2. Faisceaux
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (const r of rays) {
-        const a0 = r.angle + t * r.speed, a1 = a0 + r.twist * (actif ? 1.15 : 0.55);
+        const a0 = r.angle + t * r.speed, a1 = a0 + r.twist * (actif ? 1.15 + overdrive * 0.6 : 0.55);
         const rIn = r.radiusInner * (0.7 + 0.3 * Math.sin(t * 1.8 + r.angle)), rOut = r.radiusOuter * fusionScale;
         const x0 = cx + Math.cos(a0) * rIn, y0 = cy + Math.sin(a0) * rIn * 0.86;
         const x1 = cx + Math.cos(a1) * rOut, y1 = cy + Math.sin(a1) * rOut * 0.86;
         const aMid = (a0 + a1) * 0.5 + 0.28, rMid = (rIn + rOut) * 0.48;
         const base = ice ? (r.n % 3 === 0 ? 192 : 182) : E.holoRayons[r.n % 4 === 0 ? 0 : 1];
-        const hue = Math.round(base + chaos * (Math.sin(t * 1.8 + r.angle * 2) * 60 + 80) * K) % 360;
-        const al = Math.min(1, r.alpha * (actif ? 0.88 : 0.38) * (1 + chaos));
+        const hue = Math.round(base + (chaos + overdrive * 0.5) * (Math.sin(t * 1.8 + r.angle * 2) * 60 + 80) * K) % 360;
+        const al = curFusion <= 0 ? 0.08 : Math.min(1, r.alpha * (actif ? 0.88 : 0.38) * (1 + chaos + overdrive * 0.4));
         const g = ctx.createLinearGradient(x0, y0, x1, y1);
         g.addColorStop(0, `hsla(${hue}, 100%, ${Math.round(92 + chaos * 8)}%, ${al})`);
         g.addColorStop(0.45, `hsla(${hue}, 100%, ${Math.round(62 + chaos * 30)}%, ${al * 0.78})`);
         g.addColorStop(1, 'transparent');
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx + Math.cos(aMid) * rMid, cy + Math.sin(aMid) * rMid * 0.86, x1, y1);
-        ctx.strokeStyle = g; ctx.lineWidth = r.width * (fusion >= 96 ? 1.25 : 1) * (1 + chaos * 1.5); ctx.stroke();
+        ctx.strokeStyle = g; ctx.lineWidth = r.width * (curFusion >= 96 ? 1.25 : 1) * (1 + chaos * 1.5 + overdrive * 0.8); ctx.stroke();
       }
       if (chaos > 0.05 && !reduceMotion) {
-        for (let gb = 0; gb < Math.floor(chaos * 6); gb++) {
-          if (Math.random() < 0.22 * chaos) {
-            ctx.fillStyle = `rgba(${(ice ? ENCRES_GLACE : E).holoParasite(chaos)},${0.08 + chaos * 0.18})`;
-            ctx.fillRect(0, Math.random() * H, W, 1 + Math.random() * Math.max(1, 12 * chaos));
+        const glitchBars = Math.floor(chaos * 6 + overdrive * 8);
+        for (let gb = 0; gb < glitchBars; gb++) {
+          if (Math.random() < 0.22 * chaos + overdrive * 0.1) {
+            ctx.fillStyle = `rgba(${(ice ? ENCRES_GLACE : E).holoParasite(chaos)},${Math.min(0.65, 0.08 + chaos * 0.18 + overdrive * 0.08)})`;
+            ctx.fillRect(0, Math.random() * H, W, 1 + Math.random() * Math.max(1, 12 * (chaos + overdrive * 0.5)));
           }
         }
       }
       // 3. Anneaux de résonance
-      const ringCount = fusion >= 1999 ? 16 : fusion >= 999 ? 12 : fusion >= 500 ? 9 : fusion >= 200 ? 7 : fusion >= 96 ? 5 : 3;
+      const ringCount = curFusion <= 0 ? 1 : Math.min(32, (curFusion >= 1999 ? 16 : curFusion >= 999 ? 12 : curFusion >= 500 ? 9 : curFusion >= 200 ? 7 : curFusion >= 96 ? 5 : 3) + Math.floor(overdrive * 4));
       for (let k = 1; k <= ringCount; k++) {
-        const rr = (26 + k * 28) * fusionScale + Math.sin(t * 2.4 - k) * 4;
+        const rr = (26 + k * 24) * fusionScale + Math.sin(t * 2.4 - k) * 4;
         ctx.beginPath(); ctx.ellipse(cx, cy, rr, rr * 0.84, t * 0.25 * (k % 2 === 0 ? 1 : -1), 0, Math.PI * 2);
         const anneau = ice ? 182 : E.holoAnneau;
-        const ringHue = chaos > 0.2 ? Math.round(anneau + chaos * k * 18 * K) % 360 : anneau;
-        ctx.strokeStyle = `hsla(${ringHue}, 100%, ${Math.round(72 + chaos * 28)}%, ${Math.min(1, (0.36 / k) * (actif ? 1 + chaos : 0.4))})`;
+        const ringHue = chaos > 0.2 ? Math.round(anneau + (chaos + overdrive) * k * 18 * K) % 360 : anneau;
+        ctx.strokeStyle = `hsla(${ringHue}, 100%, ${Math.round(72 + chaos * 28)}%, ${Math.min(1, (0.36 / k) * (actif ? 1 + chaos + overdrive * 0.5 : 0.4))})`;
         ctx.lineWidth = 1.1 + chaos * k * 0.4; ctx.setLineDash(k % 2 === 0 ? [6, 10] : []); ctx.stroke();
       }
       ctx.setLineDash([]);
       // 4. Les annonces en orbite
       for (const c of cubes) {
-        if (!reduceMotion) { c.x += c.vx * speedFactor; c.y += c.vy * speedFactor; c.z += c.vz * speedFactor; c.rot += c.vRot * speedFactor; }
+        if (!reduceMotion && curFusion > 0) { c.x += c.vx * speedFactor; c.y += c.vy * speedFactor; c.z += c.vz * speedFactor; c.rot += c.vRot * speedFactor; }
         if (c.z <= 0.18) { c.z = 1.95; c.x = (Math.random() - 0.5) * 2.1; c.y = (Math.random() - 0.5) * 1.4; }
         const scale = 1 / c.z;
         const sx = cx + c.x * W * 0.36 * scale, sy = cy + c.y * H * 0.36 * scale;
@@ -326,7 +361,7 @@ export function Hologramme999({
           <canvas ref={canvasRef} aria-hidden="true" />
           <div className="holo-telemetry" aria-live="polite">
             <div><span>Nexus du site</span> <strong>{actif ? 'ouvert' : 'en veille'}</strong></div>
-            <div><span>Intensité</span> <strong className={fusionClass}>{nomFusion(fusion)}, {Math.round(fusion)}{' '}%</strong></div>
+            <div><span>Intensité</span> <strong className={fusionClass}>{nomFusion(fusion)}, {fusionPctLabel}{'\u00a0'}%</strong></div>
             <div><span>Fréquence</span> <strong>{freqLabel}</strong></div>
             <div><span>En orbite</span> <strong>{offres.length} annonce{offres.length > 1 ? 's' : ''}</strong></div>
           </div>
@@ -334,7 +369,7 @@ export function Hologramme999({
             <a className="holo-lecture" href={`#offre/${survol.id}`}>
               <strong>{propre(survol.entreprise)}</strong>
               <span>{casseTitre(propre(survol.titre))}</span>
-              <b>{survol.analyse.score}{' '}%{survol.analyse.poseCle ? ', pose clé' : ''}</b>
+              <b>{survol.analyse.score}{'\u00a0'}%{survol.analyse.poseCle ? ', pose clé' : ''}</b>
             </a>
           ) : null}
           {!actif && (
@@ -351,13 +386,22 @@ export function Hologramme999({
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fusionRef.current = Math.max(0, fusionRef.current - 10); ecrireFusion(fusionRef.current); setFusion(fusionRef.current); } }}
                 aria-label="Baisser l’intensité du Nexus">− Intensité</button>
               <span className={`holo-fusion-badge ${fusionClass}`}>
-                {Math.round(fusion)}{' '}%
+                {fusionPctLabel}{'\u00a0'}%
                 {holding !== 0 && <span className="holo-fusion-arrow" aria-hidden="true">{holding === 1 ? ' ▲' : ' ▼'}</span>}
               </span>
               <button type="button" className={`holo-action-btn holo-hold-plus ${holding === 1 ? 'is-holding' : ''}`}
                 onPointerDown={() => startHold(1)} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold}
-                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fusionRef.current += 10; ecrireFusion(fusionRef.current); setFusion(fusionRef.current); } }}
-                aria-label="Monter l’intensité du Nexus">Intensité +</button>
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fusionRef.current += 25; ecrireFusion(fusionRef.current); setFusion(fusionRef.current); } }}
+                aria-label="Monter l’intensité du Nexus sans limite">Intensité + ∞</button>
+              <button
+                type="button"
+                className="holo-action-btn holo-reset-zero"
+                onClick={remettreAZero}
+                aria-label="Remettre le compteur de Hz et l’intensité à 0 en un clic"
+                title="Coupe immédiatement la surcharge et remet le compteur à 0 Hz"
+              >
+                ⟲ Remettre à 0 Hz
+              </button>
             </div>
             {onTeinte ? (
               <div className="holo-teinte">

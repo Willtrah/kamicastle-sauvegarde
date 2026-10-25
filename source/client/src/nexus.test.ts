@@ -1,5 +1,13 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { CLE_TEINTE_VISITEUR, lireTeinteVisiteur, teinteAffichee, teinteSuivante } from './nexus';
+import {
+  CLE_FUSION,
+  CLE_TEINTE_VISITEUR,
+  lireFusion,
+  lireTeinteVisiteur,
+  nomFusion,
+  teinteAffichee,
+  teinteSuivante,
+} from './nexus';
 
 afterEach(() => { vi.unstubAllGlobals(); });
 
@@ -31,4 +39,13 @@ it('teinte du visiteur : lue dans son navigateur, ignorée si absente, invalide 
   expect(lireTeinteVisiteur()).toBeNull();
   vi.stubGlobal('localStorage', { getItem: () => { throw new Error('bloqué'); } });
   expect(lireTeinteVisiteur()).toBeNull();
+});
+
+it('fusion sans limite : accepte des intensités au-delà de 99 999 % et le retour à 0 Hz', () => {
+  const stock = new Map<string, string>();
+  vi.stubGlobal('localStorage', { getItem: (k: string) => stock.get(k) ?? null });
+  stock.set(CLE_FUSION, '2500000');
+  expect(lireFusion()).toBe(2500000);
+  expect(nomFusion(2500000)).toBe('Supernova infinie');
+  expect(nomFusion(0)).toBe('Zéro absolu (0 Hz)');
 });

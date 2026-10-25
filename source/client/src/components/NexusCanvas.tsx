@@ -141,12 +141,16 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       pointer.x += (pointer.tx - pointer.x) * 0.06;
       pointer.y += (pointer.ty - pointer.y) * 0.06;
 
-      // Lire le niveau de fusion depuis la variable CSS (mise à jour par Hologramme999)
+      // Lire le niveau de fusion depuis la variable CSS (mise à jour par Hologramme999, sans plafond)
       const rawFusion = parseFloat(document.documentElement.style.getPropertyValue('--nexus-fusion') || '87');
       const fusion = isFinite(rawFusion) ? rawFusion : 87;
       const chaos = Math.min(1, Math.max(0, (fusion - 100) / 899));
+      const overdrive = fusion > 1000 ? Math.log10(fusion / 1000) : 0;
       const E = encresNexus();
       const K = E.derive;
+
+      t += 0.016 * (fusion <= 0 ? 0.05 : 1 + overdrive * 2.2);
+      scanY = (scanY + 1.2 * (1 + overdrive * 1.8)) % (H + 80);
 
       ctx.clearRect(0, 0, W, H);
 

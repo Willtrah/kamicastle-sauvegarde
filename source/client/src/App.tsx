@@ -25,7 +25,8 @@ import { FrostDendrites } from './components/FrostDendrites';
 import { NexusCanvas } from './components/NexusCanvas';
 import { SCENES_DECOR, FondPhoto } from './decors';
 import { urlMedia } from './studio/api';
-import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireTeinteVisiteur, lireFusion, lireNexus, lireTeinteVisiteur, teinteAffichee } from './nexus';
+import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireTeinteVisiteur, lireFusion, lireNexus, lireTeinteVisiteur, reinitialiserFusionZero, teinteAffichee } from './nexus';
+import { KamiBaladeuse } from './components/KamiBaladeuse';
 import { appliquerPalettePerso } from './palette';
 import { InterrupteurMode } from './components/Modes';
 import { BoutonTeinte } from './components/BoutonTeinte';
@@ -181,7 +182,8 @@ export default function App() {
   useEffect(()=>{document.documentElement.dataset.ice=ice?'true':'false';try{localStorage.setItem('kami-ice-v1',ice?'true':'false');}catch{/* mode glace en mémoire */}},[ice]);
   useEffect(()=>{document.documentElement.dataset.nexus=nexus?'true':'false';try{localStorage.setItem('kami-nexus-v1',nexus?'true':'false');}catch{/* nexus en mémoire */}},[nexus]);
   // Le Nexus est partagé par tout le site : un changement fait ailleurs (studio, autre onglet) s'applique ici.
-  useEffect(()=>{appliquerFusion(lireFusion());return ecouterNexus(()=>{const n=lireNexus();appliquerFusion(lireFusion());setNexus(n);if(n){setIce(false);setSceneMode(m=>m==='igloo'?'kami':m);}else setSceneMode(m=>m==='kami'?'planete':m);});},[]);
+  const [fusionGlobal,setFusionGlobal]=useState(lireFusion);
+  useEffect(()=>{const f0=lireFusion();appliquerFusion(f0);setFusionGlobal(f0);return ecouterNexus(()=>{const n=lireNexus(),fCur=lireFusion();appliquerFusion(fCur);setFusionGlobal(fCur);setNexus(n);if(n){setIce(false);setSceneMode(m=>m==='igloo'?'kami':m);}else setSceneMode(m=>m==='kami'?'planete':m);});},[]);
   /** `garderScene` : depuis l'hologramme, on ouvre le vrai Nexus sans quitter la console. */
   const basculerNexus=(garderScene=false)=>{
     const next=!nexus;window.clearTimeout(nexusTimer.current);
@@ -203,22 +205,22 @@ export default function App() {
     setSceneMode(m=>next?'igloo':(m==='igloo'?'planete':m));
     if(next)freezeTimer.current=window.setTimeout(()=>setFreezing(false),1900);
   };
-  const veilleActive=useRef(false);
+  const [offresVeille,setOffresVeille]=useState<Offre[]>([]);
   useEffect(()=>{
     if(!lecture.erreur){try{const e={...lecture.etat,derniereVisite:new Date().toISOString()};ecrireEtat(localStorage,e);setLocal(e);}catch{setStorageError('Stockage indisponible : changements non conservés.');}}
     const c=new AbortController();
     void Promise.allSettled([
       fetch(`${import.meta.env.BASE_URL}data/offres.json`,{signal:c.signal,cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('offres');return offresFichierSchema.parse(await r.json());}),
       fetch(`${import.meta.env.BASE_URL}data/sources_status.json`,{signal:c.signal,cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('sources');return sourcesFichierSchema.parse(await r.json());}),
-    ]).then(([a,b])=>{if(c.signal.aborted||veilleActive.current)return;if(a.status==='fulfilled'){setDonnees(a.value);setDemo(a.value.origine==='exemple');}else setDataError('Fichier des offres absent ou invalide. Seuls les exemples et imports locaux restent consultables.');if(b.status==='fulfilled')setSources(b.value);else setDataError(s=>`${s} État des sources indisponible.`.trim());});
+    ]).then(([a,b])=>{if(c.signal.aborted)return;if(a.status==='fulfilled'){setDonnees(a.value);setDemo(a.value.origine==='exemple');}else if(!offresVeille.length)setDataError('Fichier des offres absent ou invalide. Seuls les exemples et imports locaux restent consultables.');if(b.status==='fulfilled')setSources(b.value);else setDataError(s=>`${s} État des sources indisponible.`.trim());});
     return()=>c.abort();
   },[lecture]);
-  // La veille automatique remplace les annonces enregistrées à la mise en ligne dès qu'elle répond.
-  const {vue:veille,actualiser:actualiserVeille}=useVeille(e=>{veilleActive.current=true;setDonnees(e.offres);setDemo(false);setDataError('');if(e.sources)setSources(e.sources);});
+  // La veille automatique fusionne ses nouvelles annonces avec la base vérifiée sans jamais réduire le volume.
+  const {vue:veille,actualiser:actualiserVeille}=useVeille(e=>{setOffresVeille(e.offres.offres);setDonnees(prev=>prev??e.offres);setDemo(false);setDataError('');if(e.sources)setSources(e.sources);});
   const enregistrer=(e:typeof local):boolean=>{if(storageError){setNotice('Enregistrement bloqué pour préserver les données locales.');return false;}try{ecrireEtat(localStorage,e);setLocal(e);return true;}catch{setNotice('Enregistrement impossible : stockage bloqué ou plein. Rien n’a été confirmé.');return false;}};
   const statut=(id:string,s:Statut)=>{if(ice)playIceCrackClickSound();if(enregistrer(avecStatut(local,id,s)))setNotice('Statut enregistré dans ce navigateur. Aucune candidature envoyée.');};
   const copier=async(s:string)=>{try{await navigator.clipboard.writeText(s);setNotice('Coordonnée copiée.');}catch{setNotice('Copie indisponible : sélectionnez le texte pour le copier.');}};
-  const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...reelles.filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyserOffre(o,profil)}));},[donnees,local.imports,demo]);
+  const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...offresVeille.filter(o=>o.origine==='reelle'),...reelles.filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyserOffre(o,profil)}));},[donnees,offresVeille,local.imports,demo]);
   const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordreRecent):l;},[toutes,f,local.statuts,selection,tri]);
   const nouvelles=toutes.filter(o=>o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)).length, pertinentes=toutes.filter(o=>o.analyse.poseCle).length, sauvees=toutes.filter(o=>local.statuts[o.id]==='a_regarder').length;
   const filtre=<K extends keyof Filtres>(k:K,v:Filtres[K])=>setF(current=>({...current,[k]:v}));
@@ -237,11 +239,12 @@ export default function App() {
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
-    {(()=>{if(ice)return <FondCinema key="glace" dimension="glace" dark/>;if(nexus)return null;if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;return Decor?<Decor dark={dark}/>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
+    {(()=>{if(ice)return <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice={ice}/></>;if(nexus)return null;if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;return Decor?<><Decor dark={dark}/><CosmosCanvas dark={dark} ice={false}/></>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
     <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
     <FrostDendrites freezing={freezing}/>
     <FrostCursorWake active={ice}/>
     <div className={`nexus-portal-overlay ${nexus?'is-open':''} ${nexusActivating?'is-activating':''}`} aria-hidden="true"/>
+    {fusionGlobal>150&&<button type="button" className="nexus-reset-zero-banner" onClick={()=>reinitialiserFusionZero()} aria-label="Remettre immédiatement le compteur de Hz et la fusion à zéro">⚡ {Math.round(fusionGlobal*9.99).toLocaleString('fr-FR')} Hz · ⟲ REMETTRE À 0 Hz</button>}
     <div className={`kaguya-frost-overlay ${ice?'is-frozen':''} ${freezing?'is-freezing':''}`} aria-hidden="true">
       <div className="frost-shockwave-ring"/>
       <div className="frost-icicles-top"/>
@@ -422,5 +425,6 @@ export default function App() {
       <footer><p><strong><Ed k="site.nom" def="Kami"/></strong> · <Ed k="footer.ligne1" def="Observatoire Animation 2D, Layout Posing & Vidéo Mapping — Joanna Albert"/></p><p><Ed k="footer.ligne2" def="Cadence 24 ips · France & Europe"/></p><a href="constellation.html">✦ Ouvrir Kami Studio</a><a className="etoile-secrete" href="#chambre" aria-label="Entrée privée" title="✦">✦</a></footer>
     </main>
     {page!=='chambre'&&<Dock/>}
+    {page!=='chambre'&&<KamiBaladeuse nexus={nexus} ice={ice} dark={dark} teinte={teinte} offres={toutes} onToggleNexus={a=>{if(a!==nexus)basculerNexus(true);}} onToggleIce={a=>{if(a!==ice)basculerGlace();}} onToggleDark={choisirTheme} onChangeTeinte={ecrireTeinteVisiteur} onSelectSpecialite={s=>filtre('specialites',s?[s]:[])} onFilterMot={q=>filtre('lieu',q)}/>}
   </>;
 }

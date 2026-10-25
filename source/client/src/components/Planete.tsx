@@ -8,8 +8,8 @@ import './planete.css';
 const LIBELLES = ['Cut-out 2D', 'Layout & Posing', 'Vidéo Mapping'] as const;
 const COULEURS = ['#f2d49c', '#38bdf9', '#f55c94'] as const;
 const COULEUR_AUTRE = '#c9c5ea';
-const MAX_SATELLITES = 10;
-const MAX_LIGNES = 7;
+const MAX_SATELLITES = 16;
+const MAX_LIGNES = 9;
 
 interface Sat { o: OffreAnalysee; secteur: number; phase: number; graine: number }
 
