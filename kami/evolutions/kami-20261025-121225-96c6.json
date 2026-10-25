@@ -1,0 +1,14 @@
+{
+ "ref": "kami-20261025-121225-96c6",
+ "titre": "Ne me sors pas tes réponses automatiques et écoute-moi",
+ "demande": "Ne me sors pas tes réponses automatiques et écoute-moi",
+ "resume": "Credit balance is too low",
+ "fichiers": [],
+ "commit": "",
+ "cout": 0.0,
+ "tours": 1,
+ "duree": 31,
+ "date": "2026-10-25T12:13:07Z",
+ "erreur": "Claude Code s’est arrêté sans finir (success) : rien n’a été publié.",
+ "etat": "echec"
+}
