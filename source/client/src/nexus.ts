@@ -80,6 +80,11 @@ export function teinteAffichee(visiteur: unknown, reglage: TeinteNexus): TeinteN
   return estTeinte(visiteur) ? visiteur : reglage;
 }
 
+/** L'autre teinte : ce que fait un appui sur le bouton-pastille (rouge ⇄ bleu). */
+export function teinteSuivante(t: TeinteNexus): TeinteNexus {
+  return t === 'rouge' ? 'bleu' : 'rouge';
+}
+
 export function lireTeinteVisiteur(): TeinteNexus | null {
   try {
     const t = localStorage.getItem(CLE_TEINTE_VISITEUR);

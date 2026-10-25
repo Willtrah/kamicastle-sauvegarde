@@ -19,7 +19,8 @@ import { casseTitre, typo } from '../../../shared/texte-fr';
 import { SEUIL, chargerFluxOffres } from './donnees';
 import { avecStatut, ecrireEtat, etatVide, lireEtat, type EtatLocal } from '../state';
 import { playFreezeShockwaveSound, playNexusActivationSound } from '../utils/sound';
-import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireNexus, lireFusion, lireNexus, lireTeinteVisiteur, teinteMemorisee } from '../nexus';
+import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireNexus, ecrireTeinteVisiteur, lireFusion, lireNexus, lireTeinteVisiteur, teinteMemorisee, type TeinteNexus } from '../nexus';
+import { BoutonTeinte } from '../components/BoutonTeinte';
 
 type Calque = Specialite | 'hors';
 const CALQUES: Calque[] = [...SPECIALITES, 'hors'];
@@ -341,11 +342,10 @@ export default function Constellation() {
     return ecouterNexus(() => { setNexus(lireNexus()); appliquerFusion(lireFusion()); });
   }, []);
   useEffect(() => { document.documentElement.dataset.nexus = nexus ? 'true' : 'false'; }, [nexus]);
-  // La teinte du Nexus est un réglage du site : celle connue sur cet appareil (rouge par défaut).
-  useEffect(() => {
-    appliquerTeinte(lireTeinteVisiteur() ?? teinteMemorisee());
-    return ecouterTeinteVisiteur(t => appliquerTeinte(t ?? teinteMemorisee()));
-  }, []);
+  // La teinte du Nexus : le choix du visiteur (bouton-pastille), sinon le réglage du site connu sur cet appareil (rouge par défaut).
+  const [teinte, setTeinte] = useState<TeinteNexus>(() => lireTeinteVisiteur() ?? teinteMemorisee());
+  useEffect(() => { appliquerTeinte(teinte); }, [teinte]);
+  useEffect(() => ecouterTeinteVisiteur(t => setTeinte(t ?? teinteMemorisee())), []);
   useEffect(() => { if (!annonce) return; const t = window.setTimeout(() => setAnnonce(''), 5000); return () => window.clearTimeout(t); }, [annonce]);
 
   const basculerGlace = () => {
@@ -411,6 +411,7 @@ export default function Constellation() {
           <button type="button" className="mode est-nexus" aria-pressed={nexus} onClick={basculerNexus}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.2 7.2v9.6L12 21.5l-8.2-4.7V7.2Z" /><circle cx="12" cy="12" r="2.6" /></svg>Nexus
           </button>
+          <BoutonTeinte teinte={teinte} onTeinte={ecrireTeinteVisiteur} variante="studio" />
           <a className="mode est-retour" href="./">Retour au site</a>
         </div>
       </header>

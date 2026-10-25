@@ -25,6 +25,7 @@ import { urlMedia } from './studio/api';
 import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireTeinteVisiteur, lireFusion, lireNexus, lireTeinteVisiteur, teinteAffichee } from './nexus';
 import { appliquerPalettePerso } from './palette';
 import { InterrupteurMode } from './components/Modes';
+import { BoutonTeinte } from './components/BoutonTeinte';
 import { Ed, useStudio } from './studio/Studio';
 import { Atelier } from './studio/Atelier';
 import { Chambre, Dock } from './studio/Chambre';
@@ -156,7 +157,7 @@ export default function App() {
   useEffect(()=>{let choisi=false;try{choisi=localStorage.getItem('kami-cosmos-v5')!==null;}catch{/* ignoré */}if(!choisi&&contenu.theme.mode)setDark(contenu.theme.mode==='dark');},[contenu.theme.mode]);
   // L'ambiance choisie par Joanna s'applique partout, sauf dans les modes Glace et Nexus qui gardent leurs couleurs
   // (le Nexus rouge prend la lumière Braise, le bleu d'origine la Nuit étoilée). La palette sur mesure pose ses propres jetons.
-  // Teinte du Nexus : le choix du visiteur (hologramme, gardé dans son navigateur), sinon le réglage de la chambre.
+  // Teinte du Nexus : le choix du visiteur (bouton-pastille de la barre du haut ou de l'hologramme, gardé dans son navigateur), sinon le réglage de la chambre.
   const [teinteVisiteur,setTeinteVisiteur]=useState(lireTeinteVisiteur);
   useEffect(()=>ecouterTeinteVisiteur(setTeinteVisiteur),[]);
   const teinte=teinteAffichee(teinteVisiteur,contenu.theme.nexus);
@@ -251,6 +252,7 @@ export default function App() {
         <span><strong><Ed k="site.nom" def="Kami"/></strong> · <Ed k="topbar.titre" def="Observatoire Studio"/> <strong>Joanna Albert</strong></span>
         <div className="topbar-actions">
           <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio">{soundOn?'Son activé':'Son coupé'}</button>
+          <BoutonTeinte teinte={teinte} onTeinte={ecrireTeinteVisiteur} variante="barre"/>
           <a className="chambre-entree" href="#chambre"><span aria-hidden="true">🗝</span> Ma chambre</a><a className="studio-mode-link" href="constellation.html">✦ Constellation</a>
         </div>
         <div className="modes-barre" role="group" aria-label="Modes du site">

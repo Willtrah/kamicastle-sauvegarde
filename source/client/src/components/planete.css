@@ -183,7 +183,7 @@ html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-action-btn:not
 html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-fusion-badge,
 html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-fusion-value { color: var(--holo-texte-vif); }
 
-/* Teinte du Nexus au choix du visiteur : deux boutons dans l'habit des boutons d'intensité. */
+/* Teinte du Nexus au choix du visiteur : le bouton-pastille (BoutonTeinte) dans l'habit des boutons d'intensité. */
 .holo-teinte {
   display: inline-flex; flex-wrap: wrap; justify-content: center; max-width: 100%; gap: 3px; padding: 3px; border-radius: 8px;
   background: rgba(var(--holo-fond-rgb), 0.94); border: 1px solid rgba(var(--holo-rgb), 0.4);
@@ -194,12 +194,7 @@ html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-fusion-value {
   color: var(--holo-texte); background: transparent; border: 1px solid transparent;
   transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.holo-teinte-choix i { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55); }
-.holo-teinte-choix:hover { color: var(--holo-texte-vif); border-color: rgba(var(--holo-rgb), 0.45); }
-.holo-teinte-choix.est-choisi {
-  color: var(--holo-texte-vif); background: rgba(var(--holo-fond-vif-rgb), 1); border-color: var(--holo);
-  box-shadow: 0 0 14px rgba(var(--holo-rgb), 0.35), inset 0 0 8px rgba(var(--holo-rgb), 0.16);
-}
+.holo-teinte-choix:hover { color: var(--holo-texte-vif); border-color: rgba(var(--holo-rgb), 0.45); background: rgba(var(--holo-fond-vif-rgb), 1); }
 .holo-teinte-choix:active { transform: translateY(1px) scale(0.98); }
 .holo-teinte-choix:focus-visible { outline: 2px solid var(--holo-texte-vif); outline-offset: 2px; }
 @media (max-width: 359px) {

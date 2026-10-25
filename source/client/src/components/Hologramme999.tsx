@@ -10,8 +10,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
 import { casseTitre } from '../../../shared/texte-fr';
 import { playHologramPulseSound } from '../utils/sound';
-import { ENCRES, TEINTE_DEFAUT, TEINTES_NEXUS, appliquerFusion, ecrireFusion, encresNexus, lireFusion, nomFusion, type TeinteNexus } from '../nexus';
+import { ENCRES, TEINTE_DEFAUT, appliquerFusion, ecrireFusion, encresNexus, lireFusion, nomFusion, type TeinteNexus } from '../nexus';
 import { InterrupteurMode } from './Modes';
+import { BoutonTeinte } from './BoutonTeinte';
 
 interface CubeOffre {
   x: number; y: number; z: number; vx: number; vy: number; vz: number;
@@ -29,9 +30,6 @@ const ENCRES_GLACE = ENCRES.bleu;
 const NOM_SPE: Record<Specialite, string> = { cut_out_2d: 'Cut-out 2D', layout_posing: 'Layout et posing', video_mapping: 'Vidéo mapping' };
 const propre = (s: string) => s.replace(/^\[EXEMPLE\]\s*/i, '').replace(/\s*\(fictif\)/gi, '').trim();
 const DEUX_JOURS = 2 * 24 * 3600 * 1000;
-/** Les deux teintes proposées aux visiteurs, avec la pastille de leur couleur principale. */
-const NOMS_CHOIX: Record<TeinteNexus, string> = { rouge: 'Rouge braise', bleu: 'Bleu d’origine' };
-const CHOIX_TEINTE = TEINTES_NEXUS.map(t => ({ id: t.id, nom: NOMS_CHOIX[t.id], puce: t.puces[0] ?? '' }));
 
 export function Hologramme999({
   offres, ice = false, selected, onSelect, nexus = false, onNexus, onPlaneteKami, onPosesCles, teinte = TEINTE_DEFAUT, onTeinte,
@@ -362,13 +360,8 @@ export function Hologramme999({
                 aria-label="Monter l’intensité du Nexus">Intensité +</button>
             </div>
             {onTeinte ? (
-              <div className="holo-teinte" role="group" aria-label="Teinte du Nexus, gardée dans ce navigateur">
-                {CHOIX_TEINTE.map(c => (
-                  <button key={c.id} type="button" className={`holo-teinte-choix${teinte === c.id ? ' est-choisi' : ''}`} aria-pressed={teinte === c.id}
-                    onClick={() => { if (teinte !== c.id) onTeinte(c.id); }}>
-                    <i aria-hidden="true" style={{ background: c.puce }} />{c.nom}
-                  </button>
-                ))}
+              <div className="holo-teinte">
+                <BoutonTeinte teinte={teinte} onTeinte={onTeinte} variante="holo" />
               </div>
             ) : null}
           </div>

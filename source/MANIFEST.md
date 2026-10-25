@@ -235,6 +235,7 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/index.css, finition.css, components/modes.css, components/planete.css | Jetons `--nx-*` et `--holo-*` (rouge ou bleu), Glace inchangée | testé |
 | client/src/components/NexusCanvas.tsx, Hologramme999.tsx | Couleurs du fond et de l'hologramme tirées de la teinte du Nexus | testé |
 | client/src/nexus.ts, nexus.test.ts, components/Hologramme999.tsx | Teinte du Nexus au choix du visiteur (« Rouge braise » / « Bleu d’origine », gardée dans le navigateur ; sinon réglage de la chambre) | testé |
+| client/src/components/BoutonTeinte.tsx, bouton-teinte.css | Bouton-pastille « Nexus rouge » / « Nexus bleu » (barre du haut, en-tête de Kami Studio, hologramme), même enregistrement que ci-dessus | testé (`teinteSuivante`) |
 | client/src/components/planete-kami.css, PlaneteKami.tsx, planete.css, modes.css, studio/studio.css | Lisibilité en Nexus rouge : étiquettes du manège nettes, bulles et légende sur fonds presque pleins, textes de l'hologramme à 4,5:1 | relu |
 | client/src/components/PlaneteKami.tsx, planete-avancee.ts | Voix plus vive ; la planète confie les demandes sur le site à Kami (« Le faire avec Kami ») | testé |
 | client/src/studio/Pouvoirs.tsx | Évolutions (proposition, suivi, annulation), réglage du jeton GitHub, mémoire de Kami | testé |

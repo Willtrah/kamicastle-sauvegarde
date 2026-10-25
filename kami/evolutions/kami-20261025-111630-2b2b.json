@@ -1,0 +1,26 @@
+{
+ "ref": "kami-20261025-111630-2b2b",
+ "titre": "un bouton-pastille pour la teinte du Nexus, partout",
+ "demande": "Objectif : ajouter un bouton visible et simple qui fait passer la teinte du mode Nexus du rouge braise au bleu électrique, et inversement. Ce bouton doit être utilisable par tous les visiteurs, sans ouvrir la chambre. Une évolution publiée aujourd'hui (« Nexus rouge plus lisible, teinte au choix des visiteurs ») a peut-être déjà mis en place un choix de teinte pour les visiteurs. Commence par le chercher dans le code. S'il existe, réutilise sa logique et son enregistrement, et rends-le visible comme décrit ci-dessous plutôt que d'en créer un deuxième. Où : dans la barre du haut, sur toutes les pages publiques (accueil #today, #offres, fiches #offre/…, #ajouter, #contacts, #profil, #atelier) et sur constellation.html (Kami Studio), à côté des réglages thème sombre/clair et son, avec le même style. Ajoute aussi le même réglage dans l'hologramme du Nexus, près de l'interrupteur et des boutons « Intensité + / − ». Apparence : un petit bouton-pastille à deux états qui montre la teinte active (un point rouge braise ou bleu électrique) et une courte étiquette « Nexus rouge » ou « Nexus bleu ». Pour les lecteurs d'écran : aria-label « Teinte du Nexus : rouge » ou « bleu », et aria-pressed. Le bouton doit être utilisable au clavier, rester lisible en salle noire comme en papier clair, et tenir sur mobile (sur petit écran, garder seulement le point coloré avec l'étiquette en infobulle). Comportement : un appui bascule la teinte tout de suite sur toute la page : pluie de lumière, Planète Kami, hologramme, cubes et accents Nexus, sans recharger la page. Le choix du visiteur est gardé dans son navigateur (localStorage) et s'applique sur toutes les pages et aux visites suivantes. Sans choix du visiteur, c'est la teinte réglée par Joanna dans la chambre (theme.nexus, rouge par défaut) qui s'applique. Le bouton reste visible même quand le mode Nexus est éteint, pour qu'on puisse choisir sa teinte à l'avance. Ne pas toucher : le réglage theme.nexus de la chambre et du tiroir L'ambia",
+ "resume": "Tous les visiteurs ont maintenant un petit bouton avec un point rouge braise ou bleu électrique et l'étiquette « Nexus rouge » ou « Nexus bleu ». Un appui change la teinte tout de suite sur toute la page, sans recharger : pluie de lumière, Planète Kami, hologramme, cubes et accents. Le choix des visiteurs que tu avais déjà ajouté aujourd'hui existait bien, alors je l'ai réutilisé tel quel. Leur choix reste donc gardé dans leur navigateur, et sans choix de leur part, c'est toujours ta teinte de la chambre qui s'applique (je n'ai touché ni à ce réglage ni au tiroir L'ambiance).\n\nTu le vois dans la barre du haut de toutes les pages, juste à côté du bouton « Son activé ». Il est aussi dans l'en-tête de Kami Studio après « Nexus », et dans l'hologramme sous les boutons d'intensité, même quand le Nexus est éteint. Dans l'hologramme, il remplace les deux anciens boutons « Rouge braise / Bleu d'origine » pour qu'il n'y ait qu'une seule forme de réglage. Sur téléphone, on ne voit que le point coloré, et le nom apparaît en infobulle quand on le touche.\n\nUne précision : sur Kami Studio, il n'y a pas de réglages de thème clair et de son, donc je l'ai mis à côté des boutons « Glace » et « Nexus ». Ta demande s'arrêtait au milieu d'une phrase (« le tiroir L'ambia… ») : j'ai compris qu'il ne fallait pas y toucher. Je n'ai pas pu voir le résultat dans un navigateur : la vérification automatique contrôle le code avant la mise en ligne, mais regarde-le une fois sur ton téléphone, en salle noi…",
+ "fichiers": [
+  "source/MANIFEST.md",
+  "source/client/src/App.tsx",
+  "source/client/src/components/BoutonTeinte.tsx",
+  "source/client/src/components/Hologramme999.tsx",
+  "source/client/src/components/bouton-teinte.css",
+  "source/client/src/components/planete.css",
+  "source/client/src/constellation/Constellation.tsx",
+  "source/client/src/nexus.test.ts",
+  "source/client/src/nexus.ts",
+  "source/docs/FICHE_TECHNIQUE.md",
+  "source/docs/JOURNAL.md"
+ ],
+ "commit": "",
+ "cout": 1.3,
+ "tours": 46,
+ "duree": 249,
+ "date": "2026-10-25T11:20:47Z",
+ "erreur": "",
+ "etat": "publiee"
+}

@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Le bouton-pastille de la teinte du Nexus : un point de couleur et son nom.
+   Il prend l'habit de ses voisins (bouton de son dans la barre du haut, boutons
+   de mode de Kami Studio, plaque de l'hologramme) ; seul le point change de couleur.
+   ========================================================================== */
+.teinte-pastille { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.teinte-point {
+  flex: none; width: 11px; height: 11px; border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 10px -1px rgba(255, 46, 77, 0.75);
+  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.teinte-pastille[aria-pressed="true"] .teinte-point { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 10px -1px rgba(69, 133, 255, 0.8); }
+/* Papier clair : un liseré d'encre au lieu du liseré blanc, le point garde 3:1 sur le papier. */
+html[data-theme="light"]:not([data-nexus="true"]):not([data-ice="true"]) .teinte-point { box-shadow: 0 0 0 1.5px rgba(20, 16, 54, 0.22); }
+.teinte-pastille:active { transform: translateY(1px) scale(0.98); }
+
+/* Barre du haut : le bouton de son, sans son petit voyant (le point de couleur en tient lieu). */
+.teinte-pastille.studio-sound[aria-pressed]::before { content: none; }
+.teinte-pastille.teinte-barre { padding-inline: 13px 14px; }
+
+/* Kami Studio : appuyé ou non, le bouton reste dans l'habit d'un mode éteint (c'est un choix, pas un mode). */
+.entete-modes .mode.teinte-pastille,
+.entete-modes .mode.teinte-pastille[aria-pressed="true"] { color: var(--craie); background: transparent; border-color: rgba(237, 239, 247, 0.32); }
+.entete-modes .mode.teinte-pastille:hover { border-color: rgba(237, 239, 247, 0.6); }
+
+/* Hologramme : une plaque, comme les boutons d'intensité. */
+.holo-teinte .teinte-holo { color: var(--holo-texte-vif); }
+
+/* Petit écran : seulement le point, dans une cible de 44 px ; le nom passe en infobulle (survol, toucher, clavier). */
+@media (max-width: 560px) {
+  .teinte-pastille.teinte-barre,
+  .entete-modes .teinte-pastille.teinte-studio { width: 44px; min-width: 44px; padding: 0; }
+  .teinte-barre .teinte-etiquette,
+  .teinte-studio .teinte-etiquette {
+    position: absolute; z-index: 30; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+    padding: 5px 10px; border-radius: 8px; pointer-events: none;
+    font: 600 0.74rem 'Space Grotesk', system-ui, sans-serif; letter-spacing: 0;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.16s;
+  }
+  .teinte-barre .teinte-etiquette { color: var(--ink); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--plane-1); }
+  .teinte-studio .teinte-etiquette { color: var(--craie); background: var(--nuit); border: 1px solid rgba(237, 239, 247, 0.32); }
+  .teinte-pastille:is(:hover, :focus-visible) .teinte-etiquette { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teinte-point, .teinte-pastille .teinte-etiquette { transition: none !important; }
+  .teinte-pastille:active { transform: none; }
+}
