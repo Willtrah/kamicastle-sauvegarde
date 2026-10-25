@@ -109,7 +109,15 @@ interface AuroraPillar {
   phase: number;
 }
 
-export function CosmosCanvas({ dark = true, ice = false }: { dark?: boolean; ice?: boolean }) {
+export function CosmosCanvas({
+  dark = true,
+  ice = false,
+  videoOverlay = false,
+}: {
+  dark?: boolean;
+  ice?: boolean;
+  videoOverlay?: boolean;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const prevIceRef = useRef(ice);
 
@@ -968,7 +976,7 @@ export function CosmosCanvas({ dark = true, ice = false }: { dark?: boolean; ice
       ctx.clearRect(0, 0, W, H);
 
       // 1. Plunging Specular Reflections on the Living Black / Glacial Abyss
-      if (dark || ice) {
+      if ((dark || ice) && !videoOverlay) {
         const plungeX = W * (0.28 + mouse.x * 0.44);
         const plungeGrad = ctx.createLinearGradient(plungeX, 0, plungeX + W * 0.18, H * 0.92);
         if (ice) {
@@ -987,36 +995,40 @@ export function CosmosCanvas({ dark = true, ice = false }: { dark?: boolean; ice
       }
 
       // 2. Deep Volumetric Nebulae / Glacial Aurora Clouds
-      for (const orb of orbs) {
-        orb.x += orb.vx;
-        orb.y += orb.vy;
-        if (orb.x < 0.05 || orb.x > 0.95) orb.vx *= -1;
-        if (orb.y < 0.05 || orb.y > 0.95) orb.vy *= -1;
+      if (!videoOverlay) {
+        for (const orb of orbs) {
+          orb.x += orb.vx;
+          orb.y += orb.vy;
+          if (orb.x < 0.05 || orb.x > 0.95) orb.vx *= -1;
+          if (orb.y < 0.05 || orb.y > 0.95) orb.vy *= -1;
 
-        const ox = (orb.x + (mouse.x - 0.5) * -0.04) * W;
-        const oy = (orb.y + (mouse.y - 0.5) * -0.04) * H;
-        const rad = orb.r * Math.max(W, H);
-        const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, rad);
-        const a = dark || ice ? orb.alpha : orb.alpha * 0.38;
-        g.addColorStop(0, `hsla(${orb.hue}, 94%, ${ice ? 70 : dark ? 52 : 64}%, ${a})`);
-        g.addColorStop(0.5, `hsla(${orb.hue + 8}, 86%, ${ice ? 52 : dark ? 36 : 56}%, ${a * 0.48})`);
-        g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, W, H);
+          const ox = (orb.x + (mouse.x - 0.5) * -0.04) * W;
+          const oy = (orb.y + (mouse.y - 0.5) * -0.04) * H;
+          const rad = orb.r * Math.max(W, H);
+          const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, rad);
+          const a = dark || ice ? orb.alpha : orb.alpha * 0.38;
+          g.addColorStop(0, `hsla(${orb.hue}, 94%, ${ice ? 70 : dark ? 52 : 64}%, ${a})`);
+          g.addColorStop(0.5, `hsla(${orb.hue + 8}, 86%, ${ice ? 52 : dark ? 36 : 56}%, ${a * 0.48})`);
+          g.addColorStop(1, 'transparent');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+        }
       }
 
       // 3. Silk Light Ribbons / Boreal Ice Ribbons
-      const ribbons = ice
-        ? [
-            { yBase: 0.14, amp: 38, freq: 1.9, speed: -0.48, hue: 186, sat: 98, light: 76, alpha: 0.22 },
-            { yBase: 0.31, amp: 44, freq: 1.5, speed: -0.34, hue: 198, sat: 94, light: 70, alpha: 0.18 },
-            { yBase: 0.52, amp: 30, freq: 2.3, speed: -0.4, hue: 176, sat: 96, light: 80, alpha: 0.15 },
-          ]
-        : [
-            { yBase: 0.16, amp: 28, freq: 1.8, speed: -0.38, hue: 206, sat: 92, light: dark ? 60 : 52, alpha: dark ? 0.11 : 0.045 },
-            { yBase: 0.36, amp: 36, freq: 1.6, speed: -0.26, hue: 268, sat: 86, light: dark ? 58 : 50, alpha: dark ? 0.095 : 0.04 },
-            { yBase: 0.66, amp: 24, freq: 2.2, speed: -0.32, hue: 38, sat: 90, light: dark ? 66 : 52, alpha: dark ? 0.065 : 0.03 },
-          ];
+      const ribbons = videoOverlay
+        ? []
+        : ice
+          ? [
+              { yBase: 0.14, amp: 38, freq: 1.9, speed: -0.48, hue: 186, sat: 98, light: 76, alpha: 0.22 },
+              { yBase: 0.31, amp: 44, freq: 1.5, speed: -0.34, hue: 198, sat: 94, light: 70, alpha: 0.18 },
+              { yBase: 0.52, amp: 30, freq: 2.3, speed: -0.4, hue: 176, sat: 96, light: 80, alpha: 0.15 },
+            ]
+          : [
+              { yBase: 0.16, amp: 28, freq: 1.8, speed: -0.38, hue: 206, sat: 92, light: dark ? 60 : 52, alpha: dark ? 0.11 : 0.045 },
+              { yBase: 0.36, amp: 36, freq: 1.6, speed: -0.26, hue: 268, sat: 86, light: dark ? 58 : 50, alpha: dark ? 0.095 : 0.04 },
+              { yBase: 0.66, amp: 24, freq: 2.2, speed: -0.32, hue: 38, sat: 90, light: dark ? 66 : 52, alpha: dark ? 0.065 : 0.03 },
+            ];
 
       for (const rb of ribbons) {
         const cy = H * rb.yBase + (mouse.y - 0.5) * -32;
@@ -1096,14 +1108,16 @@ export function CosmosCanvas({ dark = true, ice = false }: { dark?: boolean; ice
 
       // 5. KAGUYA ICE DIMENSION: Colonnes Boréales, Montagnes de Glace Géantes, Lac Fracturé, Cristaux 3D & Molécules
       if (ice) {
-        // 5a. Colonnes lumineuses boréales verticales derrière les montagnes (WA0088 & WA0081)
-        drawAuroraPillars(parallaxX, t);
+        if (!videoOverlay) {
+          // 5a. Colonnes lumineuses boréales verticales derrière les montagnes (WA0088 & WA0081)
+          drawAuroraPillars(parallaxX, t);
 
-        // 5b. Hautes Chaînes de Montagnes de Glace 3D en Parallaxe
-        drawIceMountains(parallaxX, parallaxY, t);
+          // 5b. Hautes Chaînes de Montagnes de Glace 3D en Parallaxe
+          drawIceMountains(parallaxX, parallaxY, t);
 
-        // 5c. Lac de Glace Fracturé Bioluminescent au bas de l'écran (WA0086)
-        drawFrozenLakeFloor(parallaxX, t);
+          // 5c. Lac de Glace Fracturé Bioluminescent au bas de l'écran (WA0086)
+          drawFrozenLakeFloor(parallaxX, t);
+        }
 
         // 5d. Cristaux de Quartz 3D Géants au Premier Plan Gauche & Droite (WA0081 & WA0088)
         drawForegroundCrystalClusters(parallaxX, parallaxY, t);
@@ -1481,7 +1495,7 @@ export function CosmosCanvas({ dark = true, ice = false }: { dark?: boolean; ice
       reduced.removeEventListener('change', activity);
       document.removeEventListener('visibilitychange', activity);
     };
-  }, [dark, ice]);
+  }, [dark, ice, videoOverlay]);
 
   return (
     <canvas

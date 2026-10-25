@@ -101,9 +101,10 @@ function buildDendrites(w:number,h:number,ctx:CanvasRenderingContext2D):Frost {
   return {branches,atlas,veil,widths,rows,flash};
 }
 
-export function FrostDendrites({freezing}:{freezing:boolean}){
-  const canvas=useRef<HTMLCanvasElement>(null),freezingRef=useRef(freezing);
+export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:boolean}){
+  const canvas=useRef<HTMLCanvasElement>(null),freezingRef=useRef(freezing),iceRef=useRef(ice);
   freezingRef.current=freezing;
+  iceRef.current=ice;
   useEffect(()=>{
     const el=canvas.current,ctx=el?.getContext('2d');if(!el||!ctx)return;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -124,12 +125,15 @@ export function FrostDendrites({freezing}:{freezing:boolean}){
     };
     const tick=(now:number)=>{
       raf=0;if(document.hidden)return;
-      const cur=freezingRef.current;
+      const cur=freezingRef.current || iceRef.current;
       if(reduced.matches){if(el.dataset.phase!=='reduced'){clear();active=false;el.dataset.phase='reduced';}previous=cur;raf=requestAnimationFrame(tick);return;}
       if(cur&&!previous){started=now;fade=-1;lastDraw=-1;active=true;}
       if(!cur&&previous&&active)fade=now;
       previous=cur;
-      if(active){const elapsed=now-started,alpha=fade<0?1:Math.max(0,1-(now-fade)/650);
+      if(active){
+        const elapsed=now-started;
+        const targetAlpha = freezingRef.current ? 1 : (iceRef.current ? 0.56 : 0);
+        const alpha=fade<0?targetAlpha:Math.max(0,targetAlpha-(now-fade)/650);
         if(alpha===0){clear();active=false;el.dataset.phase='idle';}
         else if(now-lastDraw>=1000/24){drawAll(elapsed,alpha);lastDraw=lastDraw<0?now:now-(now-lastDraw)%(1000/24);el.dataset.phase=fade>=0?'fading':elapsed<COMPLETE?'growing':'sealed';}
       }

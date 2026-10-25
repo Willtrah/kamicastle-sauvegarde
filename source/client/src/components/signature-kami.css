@@ -21,8 +21,18 @@
 .signature-kami__a { transform-origin: 137px 50px; }
 .signature-kami__m { transform-origin: 171px 50px; }
 .signature-kami__i, .signature-kami__i-pose { transform-origin: 277px 50px; }
-.signature-kami--cle .signature-kami__bras-pose { transform: rotate(-9deg); }
-.signature-kami--attente .signature-kami__i-pose { transform: rotate(5deg); }
+.signature-kami--cle .signature-kami__bras-pose { transform: rotate(-9deg); animation: signature-kami-idle-bras 3.6s steps(12, end) infinite alternate; }
+.signature-kami--attente .signature-kami__i-pose { transform: rotate(5deg); animation: signature-kami-idle-i 4.2s steps(12, end) infinite alternate; }
+@keyframes signature-kami-idle-bras {
+  0%   { transform: rotate(-11deg); }
+  50%  { transform: rotate(8deg); }
+  100% { transform: rotate(-6deg); }
+}
+@keyframes signature-kami-idle-i {
+  0%   { transform: rotate(5deg) translateY(0); }
+  50%  { transform: rotate(-6deg) translateY(-3px); }
+  100% { transform: rotate(4deg) translateY(1px); }
+}
 
 /* 24 poses sur deux secondes = 12 images/s. Les sous-pièces arrivent sans délai
    cumulé : chaque mouvement termine à 2 s et expose ensuite sa pose liée aux offres. */
@@ -32,24 +42,29 @@
 .signature-kami--joue .signature-kami__i { animation: signature-kami-i 2s steps(24, end); }
 .signature-kami--joue .signature-kami__bras { animation: signature-kami-bras 2s steps(24, end); }
 @keyframes signature-kami-k {
-  from { transform: translateY(-7px) rotate(-10deg); opacity: .45; }
-  to { transform: none; opacity: 1; }
+  0%   { transform: translateY(-9px) rotate(-14deg); opacity: .55; }
+  45%  { transform: translateY(3px) rotate(6deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
 }
 @keyframes signature-kami-a {
-  from { transform: translateY(5px) rotate(12deg); opacity: .45; }
-  to { transform: none; opacity: 1; }
+  0%   { transform: translateY(7px) rotate(16deg); opacity: .55; }
+  50%  { transform: translateY(-4px) rotate(-8deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
 }
 @keyframes signature-kami-m {
-  from { transform: translateY(-4px) rotate(-7deg); opacity: .45; }
-  to { transform: none; opacity: 1; }
+  0%   { transform: translateY(-6px) rotate(-11deg); opacity: .55; }
+  55%  { transform: translateY(3px) rotate(5deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
 }
 @keyframes signature-kami-i {
-  from { transform: translateY(6px) rotate(17deg); opacity: .45; }
-  to { transform: none; opacity: 1; }
+  0%   { transform: translateY(8px) rotate(22deg); opacity: .55; }
+  60%  { transform: translateY(-5px) rotate(-10deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
 }
 @keyframes signature-kami-bras {
-  from { transform: rotate(23deg); }
-  to { transform: none; }
+  0%   { transform: rotate(28deg); }
+  45%  { transform: rotate(-16deg); }
+  100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .signature-kami .signature-kami__lettre,

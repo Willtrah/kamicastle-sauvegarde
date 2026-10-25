@@ -13,13 +13,14 @@ interface MessageKami {
   id: string;
   auteur: 'kami' | 'user';
   texte: string;
+  audioKey: string;
   codePatch?: string;
 }
 
 const BULLES_BALADE = [
-  'Kyaa~ ✨ Je me balade dans le Nexus ! Touche-moi sur ton téléphone pour me parler au micro 💖',
+  'Kyaa~ ✨ Je me balade sur ton écran ! Touche-moi sur ton téléphone pour me parler au micro 💖',
   'Pssst 🌸 J’ai accès au code du site ! Demande-moi de changer les couleurs, le texte ou les modes ✨',
-  'Coucou 🪐 Je suis Kami, ta planète rose ! Parle-moi, je te réponds avec ma voix kawaii 🎶',
+  'Coucou 🪐 Je suis Kami, ta planète rose ! Touche-moi pour entendre ma vraie voix kawaii 🎶',
   'Si le Nexus dépasse 1 000 000 Hz, dis-moi « remets à zéro » ou clique sur ⟲ 0 Hz ! ⚡',
 ];
 
@@ -232,7 +233,7 @@ export function KamiBaladeuse({
   const { contenu, patcher, ecrireTexte } = useStudio();
 
   const [ouvert, setOuvert] = useState(false);
-  const [baladeForcee, setBaladeForcee] = useState(false);
+  const [baladeActive, setBaladeActive] = useState(true);
   const [voixActive, setVoixActive] = useState(true);
   const [parle, setParle] = useState(false);
   const [ecoute, setEcoute] = useState(false);
@@ -241,57 +242,56 @@ export function KamiBaladeuse({
   const [afficherBulle, setAfficherBulle] = useState(true);
   const [saisie, setSaisie] = useState('');
   const [regard, setRegard] = useState({ x: 0, y: 0 });
-  const [pos, setPos] = useState({ x: 82, y: 74 }); // en % de l'écran
+  const [pos, setPos] = useState({ x: 74, y: 28 }); // en % de l'écran (visible dès l'ouverture sur mobile et PC)
 
   const [messages, setMessages] = useState<MessageKami[]>([
     {
       id: 'bvn-1',
       auteur: 'kami',
+      audioKey: 'bienvenue',
       texte:
-        'Coucou ✨ Je suis Kami, ta petite planète rose vivante ! Quand le Nexus est activé, je me balade partout sur le site 🪐 Tu peux me parler directement au micro sur ton téléphone (ou m’écrire) : j’ai accès au code source et aux réglages du site, dis-moi ce que tu veux que je change pour toi ! 💖',
+        'Kyaa~ Coucou ! Je suis Kami, ta petite planète rose vivante ! Je me balade partout sur le site, sur ton téléphone comme sur ton ordinateur 🪐 Tu peux me parler au micro ou m’écrire : j’ai accès au code source du site et je peux changer les couleurs, la glace ou les offres en direct pour toi ! 💖',
       codePatch: `// Accès direct de Kami au code & à l'état du site :\n• studio.patcher({ theme, hero, profil })\n• nexus.ecrireFusion(0..∞) | modeGlace | teinte`,
     },
   ]);
 
   const msgEndRef = useRef<HTMLDivElement | null>(null);
   const recoRef = useRef<{ stop: () => void } | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const enBalade = (nexus || baladeForcee) && !ouvert;
+  const enBalade = baladeActive && !ouvert;
 
-  // Synthèse vocale Kawaii (Web Speech API + Carillon WebAudio)
+  // Vraie voix neurale Kawaii (MP3 pré-générés par réseau neuronal EloiseNeural +24Hz +10%)
   const parlerKawaii = useCallback(
-    (texte: string, forcer = false) => {
+    (texte: string, audioKey = 'bienvenue', forcer = false) => {
       if (!voixActive && !forcer) return;
-      jouerMelodieKawaii(Math.min(7, Math.max(3, Math.round(texte.length / 22))));
+      jouerMelodieKawaii(3);
       setParle(true);
       try {
+        if (audioRef.current) {
+          audioRef.current.pause();
+          audioRef.current.currentTime = 0;
+        }
         if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
           window.speechSynthesis.cancel();
-          // Nettoyage des emojis pour une diction douce et naturelle
-          const propre = texte
-            .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
-            .replace(/Kyaa~/gi, 'Kyaaa !')
-            .trim();
-          const u = new SpeechSynthesisUtterance(propre);
-          u.lang = 'fr-FR';
-          u.pitch = 1.44; // Voix aiguë kawaii
-          u.rate = 1.07;
-          const voices = window.speechSynthesis.getVoices();
-          const frVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('fr'));
-          const kawaiiVoice =
-            frVoices.find((v) => /hortense|julie|amélie|amelie|marie|léa|lea|audrey|siri|google|natural|female/i.test(v.name)) ??
-            frVoices[0];
-          if (kawaiiVoice) u.voice = kawaiiVoice;
-          u.onend = () => setParle(false);
-          u.onerror = () => setParle(false);
-          window.speechSynthesis.speak(u);
-          setTimeout(() => setParle(false), Math.min(9000, propre.length * 75 + 900));
-          return;
         }
+        const src = `${import.meta.env.BASE_URL}audio/kami-voix/${audioKey}.mp3`;
+        const audio = new Audio(src);
+        audio.preload = 'auto';
+        audioRef.current = audio;
+        audio.onended = () => setParle(false);
+        audio.onerror = () => setParle(false);
+        const p = audio.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            setParle(false);
+          });
+        }
+        setTimeout(() => setParle(false), Math.min(11000, Math.max(2500, texte.length * 65)));
+        return;
       } catch {
-        /* Fallback WebAudio seul */
+        setTimeout(() => setParle(false), 1800);
       }
-      setTimeout(() => setParle(false), 1400);
     },
     [voixActive],
   );
@@ -327,23 +327,23 @@ export function KamiBaladeuse({
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
-  // Trajectoire orbitale fluide (Lissajous / Huit cosmique) quand le Nexus est actif !
+  // Trajectoire orbitale fluide (Lissajous / Huit cosmique) active en permanence sur Téléphone & PC !
   useEffect(() => {
     if (!enBalade) {
-      setPos({ x: 84, y: 78 });
-      return;
-    }
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      setPos({ x: 80, y: 72 });
+      setPos({ x: 82, y: 74 });
       return;
     }
     let raf = 0;
     const t0 = performance.now();
     const animer = (now: number) => {
-      const t = (now - t0) * 0.00045;
-      // Courbe de Lissajous douce qui parcourt tout le site en gardant des marges sûres
-      const x = 50 + Math.sin(t * 1.3) * 30;
-      const y = 50 + Math.sin(t * 2.1 + 0.8) * 26;
+      const t = (now - t0) * 0.00058;
+      const isMobile = window.innerWidth < 640;
+      // Sur téléphone, Kami parcourt tout l'écran (gauche-droite-haut-centre) sans passer sous la barre du bas
+      const ampX = isMobile ? 29 : 34;
+      const ampY = isMobile ? 22 : 28;
+      const centerY = isMobile ? 42 : 48;
+      const x = 50 + Math.sin(t * 1.35) * ampX;
+      const y = centerY + Math.sin(t * 2.15 + 0.8) * ampY;
       setPos({ x, y });
       raf = requestAnimationFrame(animer);
     };
@@ -366,15 +366,18 @@ export function KamiBaladeuse({
       const msgUser: MessageKami = {
         id: `u-${Date.now()}`,
         auteur: 'user',
+        audioKey: 'bienvenue',
         texte: q,
       };
 
       let reponse = '';
+      let audioKey = 'rappel_code';
       let codePatch: string | undefined;
 
       // 1. Remise à 0 Hz / Stopper la surcharge du Nexus
       if (/(\b0\s*hz|\bz[eé]ro\b|reset|calme|arr[eê]te|stop|trop vite|cauchemar)/i.test(qMin)) {
         reinitialiserFusionZero();
+        audioKey = 'zero_hz';
         reponse =
           'Ouf~ ✨ J’ai immédiatement coupé la surcharge dans le code et remis le compteur du Nexus à 0 Hz (0 %) ! Tout est redevenu calme et doux 🌸';
         codePatch = `// Exécuté en direct par Kami :\nreinitialiserFusionZero(); // --nexus-fusion: 0 · 0 Hz`;
@@ -383,6 +386,7 @@ export function KamiBaladeuse({
       else if (/(infini|sans limite|million|milliard|fond|explose|max|surcharge|boost|100000)/i.test(qMin)) {
         onToggleNexus(true);
         ecrireFusion(1_250_000, true);
+        audioKey = 'boost_infini';
         reponse =
           'Kyaaa~ ⚡🚀 J’ai ouvert le Nexus et injecté 1 250 000 % (12 487 500 Hz) sans aucune limite dans le moteur ! Si ça devient trop fou, touche vite « ⟲ Remettre à 0 Hz » 💖';
         codePatch = `// Exécuté en direct par Kami :\necrireNexus(true);\necrireFusion(1_250_000); // Plafond 99 999 % supprimé -> ∞`;
@@ -391,8 +395,9 @@ export function KamiBaladeuse({
       else if (/(glace|kaguya|froid|neige|geler|gele|ice|hiver)/i.test(qMin)) {
         const nouvelEtat = !/d[eé]sactive|enl[eè]ve|stop|sans/i.test(qMin);
         onToggleIce(nouvelEtat);
+        audioKey = nouvelEtat ? 'mode_glace' : 'mode_sombre';
         reponse = nouvelEtat
-          ? 'Brrr~ ❄️✨ J’ai activé la dimension de Glace de Kaguya dans le code ! Les cristaux 3D, les flocons et les montagnes gelées enveloppent tout le site 💎'
+          ? 'Brrr~ ❄️✨ J’ai activé la dimension de Glace de Kaguya dans le code ! Les cristaux 3D, la vidéo glacée et les dendrites enveloppent tout le site 💎'
           : 'Hop 🌸 J’ai fait fondre la glace et ramené la chaleur cosmique sur le site ✨';
         codePatch = `// Exécuté en direct par Kami :\ndocument.documentElement.dataset.ice = "${nouvelEtat}";`;
       }
@@ -400,12 +405,14 @@ export function KamiBaladeuse({
       else if (/(nexus\s*bleu|en\s*bleu|couleur\s*bleue|mode\s*bleu)/i.test(qMin)) {
         onToggleNexus(true);
         onChangeTeinte('bleu');
+        audioKey = 'nexus_bleu';
         reponse =
           'Et voilà 💙✨ J’ai reprogrammé le Nexus en Bleu Électrique Men-in-Black ! Les faisceaux et l’hologramme brillent en cyan stellaire 🪐';
         codePatch = `// Exécuté en direct par Kami :\necrireTeinteVisiteur('bleu'); // html[data-nexus-teinte="bleu"]`;
       } else if (/(nexus\s*rouge|en\s*rouge|braise|mode\s*rouge)/i.test(qMin)) {
         onToggleNexus(true);
         onChangeTeinte('rouge');
+        audioKey = 'nexus_rouge';
         reponse =
           'Kyaa~ ❤️‍🔥 J’ai basculé le Nexus en Rouge Braise Impérial ! Le cœur chauffe vers l’or incandescent ✨';
         codePatch = `// Exécuté en direct par Kami :\necrireTeinteVisiteur('rouge'); // html[data-nexus-teinte="rouge"]`;
@@ -424,16 +431,19 @@ export function KamiBaladeuse({
         }
         patcher({ theme: { palette: cible.id } }, true);
         document.documentElement.dataset.palette = cible.id;
+        audioKey = `palette_${cible.id}`;
         reponse = `Yay~ 🎨💖 J’ai modifié le thème dans le code du site et appliqué la palette « ${cible.nom} » (${cible.puces.join(' · ')}) ! Regarde comme tout le site vient de changer de couleur ✨`;
         codePatch = `// Patch CSS/JSON appliqué en direct par Kami :\nstudio.patcher({ theme: { palette: "${cible.id}" } }, true);`;
       }
       // 6. Mode Clair / Sombre
       else if (/(mode\s*clair|jour|lumineux|papier|soleil)/i.test(qMin)) {
         onToggleDark(false);
+        audioKey = 'mode_clair';
         reponse = 'Hop ☀️🌸 J’ai passé le site en mode Papier Clair d’atelier !';
         codePatch = `document.documentElement.dataset.theme = "light";`;
       } else if (/(mode\s*sombre|nuit|noir|dark)/i.test(qMin)) {
         onToggleDark(true);
+        audioKey = 'mode_sombre';
         reponse = 'Et voilà 🌙✨ J’ai activé le mode Nuit Étoilée Men-in-Black !';
         codePatch = `document.documentElement.dataset.theme = "dark";`;
       }
@@ -442,24 +452,28 @@ export function KamiBaladeuse({
         const m = q.match(/change\s+le\s+titre\s+(?:en|par)\s+(.+)/i);
         const nouveauTitre = m?.[1]?.trim() || 'Kami · Studio Céleste';
         ecrireTexte('hero.titre', nouveauTitre, 'Opportunités du jour');
+        audioKey = 'titre_modifie';
         reponse = `C’est fait dans le code ! ✨ J’ai changé le grand titre du site en « ${nouveauTitre} » 💖`;
         codePatch = `studio.ecrireTexte("hero.titre", ${JSON.stringify(nouveauTitre)}, "Opportunités du jour");`;
       }
       // 8. Filtrer les offres (Cut-out 2D, Layout, Mapping, Poses clés, Villes)
-      else if (/(offre|annonce|stage|alternance|emploi|cut-out|layout|mapping|paris|lyon|angoul[eê]me|annecy)/i.test(qMin)) {
+      else if (/(offre|annonce|stage|alternance|emploi|cut-out|layout|mapping|paris|lyon|angoul[eê]me|annecy|lille)/i.test(qMin)) {
         if (/cut-?out/i.test(qMin)) {
           onSelectSpecialite('cut_out_2d');
           location.hash = 'offres';
+          audioKey = 'filtre_cutout';
           reponse = `J’ai filtré les ${offres.length} annonces sur « Cut-out 2D » et je t’emmène directement aux offres ! 🎬✨`;
           codePatch = `setSelected('cut_out_2d'); location.hash = '#offres';`;
         } else if (/layout|posing/i.test(qMin)) {
           onSelectSpecialite('layout_posing');
           location.hash = 'offres';
+          audioKey = 'filtre_layout';
           reponse = `J’ai activé le filtre « Layout & Posing » sur les ${offres.length} annonces du site ! 📐✨`;
           codePatch = `setSelected('layout_posing'); location.hash = '#offres';`;
         } else if (/mapping/i.test(qMin)) {
           onSelectSpecialite('video_mapping');
           location.hash = 'offres';
+          audioKey = 'filtre_mapping';
           reponse = `Hop ! J’ai sélectionné les annonces de « Vidéo Mapping » parmi nos ${offres.length} offres vérifiées ! 🌟`;
           codePatch = `setSelected('video_mapping'); location.hash = '#offres';`;
         } else {
@@ -467,6 +481,9 @@ export function KamiBaladeuse({
           if (onFilterMot && /(paris|lyon|angoul[eê]me|annecy|bordeaux|lille|nantes|montpellier)/i.test(qMin)) {
             const ville = qMin.match(/(paris|lyon|angoul[eê]me|annecy|bordeaux|lille|nantes|montpellier)/i)?.[1] ?? '';
             onFilterMot(ville);
+            audioKey = 'filtre_lille';
+          } else {
+            audioKey = 'filtre_tout';
           }
           location.hash = 'offres';
           reponse = `Nous avons maintenant ${offres.length} offres réelles en orbite (dont ${offres.filter((o) => o.analyse.poseCle).length} poses clés ★) ! Je t’ouvre le tableau des offres tout de suite 💖`;
@@ -475,12 +492,14 @@ export function KamiBaladeuse({
       }
       // 9. Question sur son accès au code ou ses pouvoirs
       else if (/(code|modifier|changer|pouvoir|capable|faire quoi|aide|qui es-tu)/i.test(qMin)) {
+        audioKey = 'aide';
         reponse =
           'Hehe~ 🌸 Je suis Kami, la gardienne vivante du site ! J’ai un accès direct au code et aux réglages (`useStudio`, `nexus.ts`, `immersion.css`, filtres d’offres). Tu peux me demander à la voix ou par écrit :\n• « Mets la palette Sakura / Forêt / Aurore »\n• « Active le mode Glace » ou « Mets le Nexus en bleu »\n• « Pousse le Nexus à l’infini » ou « Remets à 0 Hz »\n• « Change le titre en ... »\n• « Montre-moi les offres Cut-out 2D » ✨';
         codePatch = `// Modules connectés à Kami :\n• client/src/studio/useStudio.tsx (patcher & sauver)\n• client/src/nexus.ts (fusion ∞ & 0 Hz)\n• client/src/App.tsx (Glace, Thème, ${offres.length} Offres)`;
       }
       // 10. Réponse kawaii conversationnelle par défaut (avec rappel qu'elle a accès au code)
       else {
+        audioKey = 'rappel_code';
         reponse = `Kyaa~ j’adore papoter avec toi ! 💖 (Tu as dit : « ${q} »). N’oublie pas que j’ai accès au code du site en direct : si tu veux que je change les couleurs, que j’active la Glace de Kaguya, que je règle les Hz du Nexus ou que je filtre les ${offres.length} offres, dis-le-moi au micro ou touche un bouton ci-dessous ! ✨🌸`;
         codePatch = `// Kami écoute tes instructions pour modifier le site en temps réel ✨`;
       }
@@ -488,12 +507,13 @@ export function KamiBaladeuse({
       const msgKami: MessageKami = {
         id: `k-${Date.now() + 1}`,
         auteur: 'kami',
+        audioKey,
         texte: reponse,
         codePatch,
       };
 
       setMessages((prev) => [...prev, msgUser, msgKami]);
-      parlerKawaii(reponse);
+      parlerKawaii(reponse, audioKey);
     },
     [
       contenu.theme.palette,
@@ -526,11 +546,12 @@ export function KamiBaladeuse({
       const msg: MessageKami = {
         id: `k-mic-${Date.now()}`,
         auteur: 'kami',
+        audioKey: 'rappel_code',
         texte:
-          'Oups~ 🎙 Ton navigateur bloque la dictée vocale directe, mais tu peux utiliser le micro du clavier de ton téléphone dans la barre de texte juste en bas, et je te répondrai avec ma voix kawaii ! 💖',
+          'Oups~ 🎙 Ton navigateur bloque la dictée vocale directe, mais tu peux utiliser le micro du clavier de ton téléphone dans la barre de texte juste en bas, et je te répondrai avec ma vraie voix kawaii ! 💖',
       };
       setMessages((p) => [...p, msg]);
-      parlerKawaii(msg.texte);
+      parlerKawaii(msg.texte, 'rappel_code');
       return;
     }
 
@@ -571,12 +592,13 @@ export function KamiBaladeuse({
     setAfficherBulle(false);
     parlerKawaii(
       'Coucou ! Je suis là ! Dis-moi au micro ou par écrit si tu veux que je change quelque chose dans le code du site !',
+      'bienvenue',
     );
   };
 
   return (
     <div className="kami-baladeuse-layer" aria-live="polite">
-      {/* La Planète Rose Kami qui se balade à travers le site */}
+      {/* La Planète Rose Kami qui se balade à travers le site (Mobile + PC) */}
       {!ouvert && (
         <div
           className={`kami-roaming-actor ${enBalade ? 'is-roaming' : 'is-docked'}`}
@@ -588,7 +610,7 @@ export function KamiBaladeuse({
             <div
               className="kami-speech-toast"
               style={{
-                transform: pos.x > 72 ? 'translateX(-64px)' : pos.x < 28 ? 'translateX(64px)' : undefined,
+                transform: pos.x > 66 ? 'translateX(-58px)' : pos.x < 34 ? 'translateX(58px)' : undefined,
               }}
               onClick={ouvrirConversation}
               role="button"
@@ -608,8 +630,9 @@ export function KamiBaladeuse({
             className={`kami-roaming-btn ${parle ? 'is-speaking' : ''}`}
             onClick={ouvrirConversation}
             aria-label="Parler à Kami, la planète rose kawaii qui a accès au code du site"
-            title="Cliquer pour parler à Kami (voix kawaii + micro + modification du site en direct)"
+            title="Cliquer pour parler à Kami (vraie voix neurale kawaii + micro + modification du site en direct)"
           >
+            <span className="kami-comet-halo" aria-hidden="true" />
             <KamiRoseSvg eyeX={regard.x} eyeY={regard.y} parle={parle} cligne={cligne} />
           </button>
 
@@ -631,10 +654,10 @@ export function KamiBaladeuse({
                 <strong>Kami · Planète Rose ✨</strong>
                 <small>
                   {parle
-                    ? '🎶 Te répond avec sa voix kawaii…'
+                    ? '🎶 Te parle avec sa vraie voix kawaii…'
                     : ecoute
                       ? '🎙 Je t’écoute sur ton micro…'
-                      : 'Connectée au code & aux réglages du site'}
+                      : 'Voix neurale Kawaii · Connectée au code'}
                 </small>
               </div>
             </div>
@@ -645,19 +668,18 @@ export function KamiBaladeuse({
                 className={`kami-icon-btn ${voixActive ? 'is-on' : ''}`}
                 onClick={() => setVoixActive((v) => !v)}
                 aria-label={voixActive ? 'Couper la voix kawaii de Kami' : 'Activer la voix kawaii de Kami'}
-                title="Activer ou couper la voix synthétique kawaii"
+                title="Activer ou couper la vraie voix neurale kawaii"
               >
                 {voixActive ? '🔊 Voix' : '🔇 Muet'}
               </button>
               <button
                 type="button"
-                className={`kami-icon-btn ${baladeForcee || nexus ? 'is-on' : ''}`}
+                className={`kami-icon-btn ${baladeActive ? 'is-on' : ''}`}
                 onClick={() => {
-                  setBaladeForcee(true);
-                  if (!nexus) onToggleNexus(true);
+                  setBaladeActive(true);
                   setOuvert(false);
                 }}
-                title="Laisser Kami se balader partout sur le site"
+                title="Laisser Kami se balader partout sur ton écran"
               >
                 🪐 Balade
               </button>
@@ -676,7 +698,7 @@ export function KamiBaladeuse({
             <span>
               <i className="kami-code-dot" /> Accès direct au code actif (`useStudio` · `nexus` · `{offres.length}` offres)
             </span>
-            <span>24 ips</span>
+            <span>Voix Neurale 24 ips</span>
           </div>
 
           <div className="kami-chat-messages">
@@ -691,9 +713,9 @@ export function KamiBaladeuse({
                   <button
                     type="button"
                     className="kami-msg-replay"
-                    onClick={() => parlerKawaii(m.texte, true)}
+                    onClick={() => parlerKawaii(m.texte, m.audioKey, true)}
                   >
-                    🔊 Réécouter sa voix kawaii
+                    🔊 Écouter sa vraie voix kawaii
                   </button>
                 )}
               </div>

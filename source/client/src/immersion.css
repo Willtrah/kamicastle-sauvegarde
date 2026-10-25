@@ -72,8 +72,19 @@
 .stories-kicker { font:500 .85rem 'Space Grotesk',sans-serif; color:var(--ink); }
 .stories-handle { color:var(--graphite); }
 .stories-grid { gap:10px; }
-.story-medallion { background:color-mix(in srgb,var(--sheet) 54%,transparent); border:1px solid var(--line-soft); border-radius:12px; }
-.story-core svg { width:24px; height:24px; color:var(--ink); }
+.story-medallion { background:color-mix(in srgb,var(--sheet) 54%,transparent); border:1px solid var(--line-soft); border-radius:12px; transition:transform 220ms cubic-bezier(.22,1,.36,1),border-color 220ms ease,box-shadow 220ms ease; }
+.story-medallion:hover { transform:translateY(-3px); }
+.story-core svg { width:24px; height:24px; color:var(--ink); overflow:visible; }
+.glyphe-atelier .glyphe-piece-a { transform-origin:16px 16px; animation:glyphe-studio-a 3.2s steps(12,end) infinite alternate; }
+.glyphe-atelier .glyphe-piece-b { transform-origin:16px 16px; animation:glyphe-studio-b 2.6s steps(12,end) infinite alternate; }
+@keyframes glyphe-studio-a {
+  0% { transform:rotate(-7deg) scale(.97); }
+  100% { transform:rotate(8deg) scale(1.04); }
+}
+@keyframes glyphe-studio-b {
+  0% { transform:translateY(-1.5px) rotate(6deg); }
+  100% { transform:translateY(1.5px) rotate(-8deg); }
+}
 .story-title { font-size:.78rem; text-transform:none; letter-spacing:0; }
 .story-sub { font-size:.7rem; }
 .offers .offer-panel { background:var(--studio-surface); border:1px solid var(--line); border-radius:8px 22px 8px 22px; padding:26px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }

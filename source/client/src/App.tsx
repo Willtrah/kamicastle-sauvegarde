@@ -239,9 +239,9 @@ export default function App() {
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
-    {(()=>{if(ice)return <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice={ice}/></>;if(nexus)return null;if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;return Decor?<><Decor dark={dark}/><CosmosCanvas dark={dark} ice={false}/></>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
+    {(()=>{if(ice)return <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice={ice} videoOverlay/></>;if(nexus)return null;if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;const isVideoDecor=['ciel','cinema'].includes(contenu.theme.fond);return Decor?<><Decor dark={dark}/><CosmosCanvas dark={dark} ice={false} videoOverlay={isVideoDecor}/></>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
     <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
-    <FrostDendrites freezing={freezing}/>
+    <FrostDendrites freezing={freezing} ice={ice}/>
     <FrostCursorWake active={ice}/>
     <div className={`nexus-portal-overlay ${nexus?'is-open':''} ${nexusActivating?'is-activating':''}`} aria-hidden="true"/>
     {fusionGlobal>150&&<button type="button" className="nexus-reset-zero-banner" onClick={()=>reinitialiserFusionZero()} aria-label="Remettre immédiatement le compteur de Hz et la fusion à zéro">⚡ {Math.round(fusionGlobal*9.99).toLocaleString('fr-FR')} Hz · ⟲ REMETTRE À 0 Hz</button>}
@@ -287,7 +287,7 @@ export default function App() {
             <p className="page-context">{ice?'Dimension de Glace · L’hiver en suspension':nexus?'Dimension Nexus · Un univers de possibles':<Ed k="hero.kicker" def="Animation 2D · Layout Posing · Vidéo Mapping"/>}</p>
             <h1 tabIndex={-1} ref={heading}><Ed k="hero.titre" def={titres.today??'Opportunités du jour'}/></h1>
             <p className="intro">{`${pluriel(toutes.length,'opportunité à explorer','opportunités à explorer')}, dont `}<strong>{pluriel(pertinentes,'belle correspondance','belles correspondances')}</strong>{nouvelles>0?` (${pluriel(nouvelles,'nouvelle','nouvelles')})`:''}. Un prochain chapitre à dessiner.</p>
-            <div className="hero-paths"><a className="btn primary" href="#offres">Explorer les offres <span aria-hidden="true">↗</span></a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier <span aria-hidden="true">✧</span></a></div>
+            <div className="hero-paths"><a className="btn primary" href="#offres">Explorer les offres <span aria-hidden="true">↗</span></a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier <span aria-hidden="true">✧</span></a><a className="hero-atelier" href="#atelier/table">Table lumineuse 24 ips <span aria-hidden="true">✎</span></a></div>
             <dl className="day-sheet">
               <div><dt>Opportunités</dt><dd>{visibles.length}</dd></div>
               <div><dt>Correspondances ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>

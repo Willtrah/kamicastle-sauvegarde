@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import './signature-kami.css';
 
 export interface SignatureKamiProps {
@@ -7,7 +7,6 @@ export interface SignatureKamiProps {
   className?: string;
 }
 
-const CLE_JOUR = 'kami-signature-papier-v1';
 const DUREE = 2000;
 
 /**
@@ -17,9 +16,7 @@ const DUREE = 2000;
  * Le ref de réservation survit au double montage des effets de React StrictMode.
  */
 export function SignatureKami({ poseCle, animation = true, className = '' }: SignatureKamiProps) {
-  const [joue, setJoue] = useState(false);
-  const reserve = useRef(false);
-  const termine = useRef(false);
+  const [joue, setJoue] = useState(animation);
 
   useEffect(() => {
     if (!animation) {
@@ -27,45 +24,39 @@ export function SignatureKami({ poseCle, animation = true, className = '' }: Sig
       return;
     }
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (media.matches || document.hidden || termine.current) return;
-
-    if (!reserve.current) {
-      const d = new Date();
-      const jour = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-      try {
-        if (localStorage.getItem(CLE_JOUR) === jour) return;
-        localStorage.setItem(CLE_JOUR, jour);
-      } catch {
-        // Stockage bloqué : un seul passage dans cette instance, aucun accès requis.
-      }
-      reserve.current = true;
+    if (media.matches || document.hidden) {
+      setJoue(false);
+      return;
     }
 
     setJoue(true);
-    let minuterie = 0;
-    const arreter = () => {
-      termine.current = true;
-      setJoue(false);
-      window.clearTimeout(minuterie);
-    };
-    const preference = () => { if (media.matches) arreter(); };
-    const visibilite = () => { if (document.hidden) arreter(); };
-    minuterie = window.setTimeout(arreter, DUREE);
-    window.addEventListener('pointerdown', arreter, { passive: true, once: true });
-    window.addEventListener('keydown', arreter, { once: true });
+    let minuterie = window.setTimeout(() => setJoue(false), DUREE);
+    // Rejoue périodiquement la marionnette en papier découpé 24 poses pour qu'elle reste vivante
+    const boucle = window.setInterval(() => {
+      if (!document.hidden && !media.matches) {
+        setJoue(true);
+        window.clearTimeout(minuterie);
+        minuterie = window.setTimeout(() => setJoue(false), DUREE);
+      }
+    }, 6800);
+
+    const preference = () => { if (media.matches) setJoue(false); };
+    const visibilite = () => { if (document.hidden) setJoue(false); };
     document.addEventListener('visibilitychange', visibilite);
     media.addEventListener('change', preference);
     return () => {
       window.clearTimeout(minuterie);
-      window.removeEventListener('pointerdown', arreter);
-      window.removeEventListener('keydown', arreter);
+      window.clearInterval(boucle);
       document.removeEventListener('visibilitychange', visibilite);
       media.removeEventListener('change', preference);
     };
   }, [animation]);
 
   return (
-    <span className={`signature-kami ${poseCle ? 'signature-kami--cle' : 'signature-kami--attente'}${joue ? ' signature-kami--joue' : ''} ${className}`}>
+    <span
+      className={`signature-kami ${poseCle ? 'signature-kami--cle' : 'signature-kami--attente'}${joue ? ' signature-kami--joue' : ''} ${className}`}
+      onPointerEnter={() => { if (animation) setJoue(true); }}
+    >
       <svg viewBox="0 0 304 112" role="img" aria-label="Kami" focusable="false">
         {/* Les articulations sont en coordonnées de viewBox : pièces échangeables. */}
         <g className="signature-kami__lettre signature-kami__k">

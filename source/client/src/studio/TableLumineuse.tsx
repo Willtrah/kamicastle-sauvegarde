@@ -18,10 +18,38 @@ function Vignette({ image }: { image: ImageTable }) {
   return <canvas ref={ref} width={96} height={60} aria-hidden="true" />;
 }
 
+/** Crée un petit flipbook 6 poses 24 ips pré-dessiné pour montrer immédiatement la pelure d'oignon et l'animation. */
+function creerFilmDemo(): ImageTable[] {
+  return Array.from({ length: 6 }, (_, f) => {
+    const phase = (f / 6) * Math.PI * 2;
+    const cx = LARGEUR * (0.28 + (f / 5) * 0.44);
+    const cy = HAUTEUR * 0.52 - Math.abs(Math.sin(phase)) * 110;
+    const r = 34 + Math.sin(phase) * 6;
+    const etoile: Point[] = [];
+    for (let i = 0; i <= 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + f * 0.28;
+      const rad = i % 2 === 0 ? r : r * 0.42;
+      etoile.push({ x: borner(cx + Math.cos(a) * rad, 20, LARGEUR - 20), y: borner(cy + Math.sin(a) * rad, 20, HAUTEUR - 20), p: 0.78 });
+    }
+    const ruban: Point[] = Array.from({ length: 14 }, (__, k) => {
+      const t = k / 13;
+      return {
+        x: borner(LARGEUR * (0.16 + t * 0.68), 20, LARGEUR - 20),
+        y: borner(HAUTEUR * 0.72 + Math.sin(t * Math.PI * 2 + phase) * 28, 20, HAUTEUR - 20),
+        p: 0.65,
+      };
+    });
+    return creerImage([
+      { outil: 'stylo', couleur: '#da678e', taille: 5, points: etoile },
+      { outil: 'stylo', couleur: '#a66cd7', taille: 4, points: ruban },
+    ]);
+  });
+}
+
 /** Atelier autonome : aucun envoi ni enregistrement serveur avant le clic « Épingler ». */
 export default function TableLumineuse() {
   const { admin, ajouterOeuvre } = useStudio();
-  const [images, setImages] = useState<ImageTable[]>(() => [creerImage()]);
+  const [images, setImages] = useState<ImageTable[]>(() => creerFilmDemo());
   const [index, setIndex] = useState(0);
   const [titre, setTitre] = useState('Mon petit film');
   const [outil, setOutil] = useState<Trait['outil']>('stylo');

@@ -18,7 +18,7 @@ export function reglerPauseAmbiance(pause: boolean): void {
 }
 
 /**
- * Une seule vidéo de décor, jamais un moteur Canvas ajouté par-dessus.
+ * Décor vidéo cinématographique (Higgsfield Seedance 2.5 : kami-jardin.mp4 & kami-glace.mp4).
  * Le poster reste présent pendant le chargement, en économie de données, en
  * mouvement réduit et après erreur. Aucun état React n'est mis à jour par frame.
  * Les fichiers sont locaux : aucune requête Higgsfield au runtime.
@@ -59,12 +59,11 @@ function SceneCinema({ dark, dimension }: { dark: boolean; dimension: DimensionC
       }
       if (document.hidden || pause || echec) { video.pause(); return; }
       if (!attache) {
-        // Priorité au contenu et aux polices, pas au téléchargement du décor.
         delai = window.setTimeout(() => {
           if (annule || document.hidden || mouvement.matches || connexion?.saveData || pause) return;
           attache = true;
           setAutorise(true);
-        }, 1400);
+        }, 120);
       } else {
         void video.play().catch(() => { /* autoplay refusé : le poster suffit */ });
       }
@@ -79,6 +78,11 @@ function SceneCinema({ dark, dimension }: { dark: boolean; dimension: DimensionC
       if (annule || document.hidden || mouvement.matches || connexion?.saveData || pause || echec) video.pause();
       else setPret(true);
     };
+    const relanceTactile = () => {
+      if (attache && video.paused && !annule && !document.hidden && !mouvement.matches && !connexion?.saveData && !pause && !echec) {
+        void video.play().then(() => setPret(true)).catch(() => {});
+      }
+    };
     const preference = (event: Event) => {
       pause = (event as CustomEvent<boolean>).detail;
       synchroniser();
@@ -87,24 +91,28 @@ function SceneCinema({ dark, dimension }: { dark: boolean; dimension: DimensionC
       if (event.key === CLE_PAUSE) { pause = ambianceEnPause(); synchroniser(); }
     };
     video.addEventListener('canplay', lire);
+    video.addEventListener('loadeddata', lire);
     video.addEventListener('playing', lecture);
     document.addEventListener('visibilitychange', synchroniser);
     mouvement.addEventListener('change', synchroniser);
     connexion?.addEventListener('change', synchroniser);
     window.addEventListener(EVENEMENT_AMBIANCE, preference);
     window.addEventListener('storage', stockage);
+    window.addEventListener('pointerdown', relanceTactile, { passive: true });
     synchroniser();
     return () => {
       annule = true;
       window.clearTimeout(delai);
       video.pause();
       video.removeEventListener('canplay', lire);
+      video.removeEventListener('loadeddata', lire);
       video.removeEventListener('playing', lecture);
       document.removeEventListener('visibilitychange', synchroniser);
       mouvement.removeEventListener('change', synchroniser);
       connexion?.removeEventListener('change', synchroniser);
       window.removeEventListener(EVENEMENT_AMBIANCE, preference);
       window.removeEventListener('storage', stockage);
+      window.removeEventListener('pointerdown', relanceTactile);
     };
   }, [dimension, echec]);
 
@@ -115,7 +123,7 @@ function SceneCinema({ dark, dimension }: { dark: boolean; dimension: DimensionC
     <div className={`fond-cinema fond-cinema--${dimension} ${dark || dimension === 'glace' ? 'est-sombre' : 'est-clair'}`} aria-hidden="true">
       <div className="fond-cinema-poster" style={{ backgroundImage: `url("${url}.webp")` }} />
       <video ref={videoRef} className={pret ? 'est-pret' : ''} muted loop playsInline
-        preload="metadata" poster={`${url}.webp`} tabIndex={-1}
+        preload="auto" poster={`${url}.webp`} tabIndex={-1}
         src={autorise && !echec ? `${url}.mp4` : undefined}
         onError={() => { if (autorise) { setEchec(true); setPret(false); } }}/>
       <div className="fond-cinema-voile" />
