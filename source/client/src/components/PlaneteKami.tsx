@@ -187,7 +187,11 @@ function dessinerIle(g: CanvasRenderingContext2D, x: number, y: number, s: numbe
   g.restore();
 }
 
-/** L'étiquette du studio, sous le nuage (taille de texte en pixels, jamais sous 9 px). */
+/**
+ * L'étiquette du studio, sous le nuage (taille de texte en pixels, jamais sous 9 px).
+ * Elle est nette ou absente, jamais à moitié transparente : un nom pâli sur la pluie de lumière ne se lit plus.
+ */
+const opaciteNom =(visibilite: number): number => (visibilite >= 0.5 ? 1 : 0);
 function mesurerNom(g: CanvasRenderingContext2D, s: number, I: Ile, largeurMax: number, cache: Map<string, string>) {
   const taille = Math.max(9, Math.min(13, s * 0.15));
   g.font = `700 ${taille}px "Space Grotesk", system-ui, sans-serif`;
@@ -204,13 +208,14 @@ function mesurerNom(g: CanvasRenderingContext2D, s: number, I: Ile, largeurMax: 
   }
   return { texte, taille, w: g.measureText(texte).width + taille, h: taille * 1.55 };
 }
-function dessinerNom(g: CanvasRenderingContext2D, x: number, y: number, s: number, I: Ile, alpha: number, largeurMax: number, cache: Map<string, string>) {
+function dessinerNom(g: CanvasRenderingContext2D, x: number, y: number, s: number, I: Ile, visibilite: number, largeurMax: number, cache: Map<string, string>) {
+  if (!opaciteNom(visibilite)) return;
   g.save();
-  g.globalAlpha = alpha;
+  g.globalAlpha = 1;
   const { texte, w, h } = mesurerNom(g, s, I, largeurMax, cache);
   const yy = y + s * 0.27;
   rect(g, x - w / 2, yy, w, h, h / 2);
-  g.fillStyle = 'rgba(255,255,255,0.93)'; g.fill();
+  g.fillStyle = '#ffffff'; g.fill();
   g.lineWidth = 1.5; g.strokeStyle = I.neuve ? 'rgba(255,95,162,0.9)' : 'rgba(185,164,255,0.8)'; g.stroke();
   g.fillStyle = ENCRE; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(texte, x, yy + h / 2 + 0.5);

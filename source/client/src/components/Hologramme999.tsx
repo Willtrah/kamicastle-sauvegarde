@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
 import { casseTitre } from '../../../shared/texte-fr';
 import { playHologramPulseSound } from '../utils/sound';
-import { ENCRES, appliquerFusion, ecrireFusion, encresNexus, lireFusion, nomFusion } from '../nexus';
+import { ENCRES, TEINTE_DEFAUT, TEINTES_NEXUS, appliquerFusion, ecrireFusion, encresNexus, lireFusion, nomFusion, type TeinteNexus } from '../nexus';
 import { InterrupteurMode } from './Modes';
 
 interface CubeOffre {
@@ -29,9 +29,12 @@ const ENCRES_GLACE = ENCRES.bleu;
 const NOM_SPE: Record<Specialite, string> = { cut_out_2d: 'Cut-out 2D', layout_posing: 'Layout et posing', video_mapping: 'Vidéo mapping' };
 const propre = (s: string) => s.replace(/^\[EXEMPLE\]\s*/i, '').replace(/\s*\(fictif\)/gi, '').trim();
 const DEUX_JOURS = 2 * 24 * 3600 * 1000;
+/** Les deux teintes proposées aux visiteurs, avec la pastille de leur couleur principale. */
+const NOMS_CHOIX: Record<TeinteNexus, string> = { rouge: 'Rouge braise', bleu: 'Bleu d’origine' };
+const CHOIX_TEINTE = TEINTES_NEXUS.map(t => ({ id: t.id, nom: NOMS_CHOIX[t.id], puce: t.puces[0] ?? '' }));
 
 export function Hologramme999({
-  offres, ice = false, selected, onSelect, nexus = false, onNexus, onPlaneteKami, onPosesCles,
+  offres, ice = false, selected, onSelect, nexus = false, onNexus, onPlaneteKami, onPosesCles, teinte = TEINTE_DEFAUT, onTeinte,
 }: {
   offres: OffreAnalysee[];
   ice?: boolean;
@@ -45,6 +48,10 @@ export function Hologramme999({
   onPlaneteKami?: () => void;
   /** Afficher seulement les poses clés dans les offres. */
   onPosesCles?: () => void;
+  /** Teinte affichée du Nexus (choix du visiteur, sinon réglage de la chambre). */
+  teinte?: TeinteNexus;
+  /** Le visiteur choisit sa teinte : elle s'applique tout de suite à tout le site et reste dans son navigateur. */
+  onTeinte?: (t: TeinteNexus) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const actif = nexus;
@@ -354,6 +361,16 @@ export function Hologramme999({
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fusionRef.current += 10; ecrireFusion(fusionRef.current); setFusion(fusionRef.current); } }}
                 aria-label="Monter l’intensité du Nexus">Intensité +</button>
             </div>
+            {onTeinte ? (
+              <div className="holo-teinte" role="group" aria-label="Teinte du Nexus, gardée dans ce navigateur">
+                {CHOIX_TEINTE.map(c => (
+                  <button key={c.id} type="button" className={`holo-teinte-choix${teinte === c.id ? ' est-choisi' : ''}`} aria-pressed={teinte === c.id}
+                    onClick={() => { if (teinte !== c.id) onTeinte(c.id); }}>
+                    <i aria-hidden="true" style={{ background: c.puce }} />{c.nom}
+                  </button>
+                ))}
+              </div>
+            ) : null}
           </div>
         </div>
 

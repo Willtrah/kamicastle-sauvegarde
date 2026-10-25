@@ -28,8 +28,12 @@
 .kami-grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; background-size: 96px 96px; mix-blend-mode: soft-light; opacity: 0.6; }
 
 .kami-legende {
-  position: absolute; left: 16px; top: 13px; z-index: 2; max-width: 74%; pointer-events: none;
+  position: absolute; left: 12px; top: 12px; z-index: 2; max-width: 74%; pointer-events: none;
+  padding: 6px 11px 7px; border-radius: 14px;
   font: 600 0.78rem/1.35 'Space Grotesk', sans-serif; color: #f1e9ff;
+  /* Une plaque sombre derrière le titre : il reste net quand la pluie de lumière passe dessous. */
+  background: rgba(16, 10, 50, 0.86); border: 1px solid rgba(255, 190, 225, 0.28);
+  box-shadow: 0 8px 20px -12px rgba(8, 2, 36, 0.95);
   text-shadow: 0 1px 10px rgba(10, 6, 40, 0.85);
 }
 .kami-legende strong { display: block; margin-bottom: 2px; font: 400 1.55rem/1.05 'Instrument Serif', Georgia, serif; color: #fff; }
@@ -39,7 +43,7 @@
 .kami-astuce {
   position: absolute; left: 50%; top: 70px; z-index: 2; margin: 0; pointer-events: none; white-space: nowrap;
   padding: 6px 13px; border-radius: 999px; font: 700 0.72rem 'Space Grotesk', sans-serif; color: #fff;
-  background: rgba(24, 16, 70, 0.82); border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(24, 16, 70, 0.95); border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 6px 18px -8px rgba(8, 2, 36, 0.9);
   transform: translateX(-50%); opacity: 1; transition: opacity 0.7s ease;
   animation: kami-astuce-entree 0.7s ease 0.6s backwards;
@@ -57,7 +61,7 @@
 .kami-dit {
   position: relative; display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: min(100%, 440px);
   padding: 7px 8px 7px 7px; border-radius: 16px;
-  background: rgba(26, 17, 74, 0.9); border: 1px solid rgba(255, 190, 225, 0.5);
+  background: rgba(26, 17, 74, 0.97); border: 1px solid rgba(255, 190, 225, 0.5);
   box-shadow: 0 10px 24px -12px rgba(8, 2, 36, 0.95);
 }
 .kami-dit::before {
@@ -70,7 +74,7 @@
 .kami-dit p { flex: 1; min-width: 0; margin: 0; font: 600 0.82rem/1.35 'Space Grotesk', sans-serif; color: #fff; }
 .kami-dit-tout {
   flex: none; min-height: 44px; padding: 0 12px; border-radius: 999px; cursor: pointer;
-  font: 700 0.74rem 'Space Grotesk', sans-serif; color: #fff; background: rgba(255, 255, 255, 0.08);
+  font: 700 0.74rem 'Space Grotesk', sans-serif; color: #fff; background: #31256f;
   border: 1px solid rgba(255, 255, 255, 0.55);
 }
 .kami-dit-tout:focus-visible { outline: 3px solid var(--kami-focus); outline-offset: 2px; }
@@ -207,7 +211,7 @@
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
   font: 700 0.76rem 'Space Grotesk', sans-serif; white-space: nowrap;
 }
-.kami-fil-bouton { color: #fff; background: rgba(26, 17, 74, 0.88); border: 1px solid rgba(255, 190, 225, 0.6); }
+.kami-fil-bouton { color: #fff; background: rgba(26, 17, 74, 0.97); border: 1px solid rgba(255, 190, 225, 0.6); }
 .kami-fil-bouton b { min-width: 20px; padding: 1px 6px; border-radius: 999px; font-size: 0.7rem; text-align: center; color: #2b1d52; background: #ffc2de; }
 .kami-nouvelle { color: #2b1d52; background: #fffaff; border: 1px solid #cfc3fb; box-shadow: 0 8px 16px -10px rgba(8, 2, 36, 0.95); }
 .kami-fil-bouton svg, .kami-nouvelle svg, .kami-fil-fermer svg {
@@ -219,7 +223,7 @@
 .kami-fil {
   position: absolute; inset: 10px; z-index: 6; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box;
   padding: 12px; border-radius: 22px;
-  background: rgba(20, 13, 62, 0.97); border: 1px solid rgba(255, 190, 225, 0.45);
+  background: rgb(20, 13, 62); border: 1px solid rgba(255, 190, 225, 0.45);
   box-shadow: 0 20px 40px -18px rgba(8, 2, 36, 0.95);
   cursor: default; user-select: text; -webkit-user-select: text;
 }
@@ -238,7 +242,7 @@
 .kami-fil-liste li.de-toi { align-self: flex-end; }
 .kami-fil-liste li > div { min-width: 0; padding: 7px 10px; border-radius: 14px; }
 .kami-fil-liste li.de-toi > div { color: #2b1d52; background: #efe8ff; border-bottom-right-radius: 4px; }
-.kami-fil-liste li.de-kami > div { color: #fff; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 190, 225, 0.32); border-bottom-left-radius: 4px; }
+.kami-fil-liste li.de-kami > div { color: #fff; background: #241a5e; border: 1px solid rgba(255, 190, 225, 0.32); border-bottom-left-radius: 4px; }
 .kami-fil-liste p { margin: 0; font: 600 0.8rem/1.38 'Space Grotesk', sans-serif; overflow-wrap: anywhere; }
 .kami-fil-liste small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; font: 600 0.7rem 'Space Grotesk', sans-serif; }
 .kami-fil-liste li.de-toi small { color: #4f4482; }
@@ -259,3 +263,9 @@
   .kami-planete:has(.kami-fil-actions) .kami-legende i { display: none; }
 }
 .kami-planete.est-plongee .kami-fil-actions, .kami-planete.est-plongee .kami-fil { opacity: 0; pointer-events: none; }
+
+/* La scène garde ses propres encres, opaques, quelle que soit la teinte du Nexus (rouge ou bleu) et le thème :
+   aucun effet du Nexus (filtre, fondu, mélange) ne doit pâlir la conversation. */
+html[data-nexus="true"] .kami-planete { opacity: 1; filter: none; mix-blend-mode: normal; color: #fff; }
+html[data-nexus="true"] .kami-legende, html[data-nexus="true"] .kami-bas,
+html[data-nexus="true"] .kami-fil, html[data-nexus="true"] .kami-fil-actions { filter: none; mix-blend-mode: normal; }

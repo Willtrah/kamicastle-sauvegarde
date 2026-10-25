@@ -88,7 +88,7 @@ Pour un ajout : un fichier CSS **à côté du composant**, importé par lui. Ne 
 | `data-palette` | `nuit`, `sakura`, `elfique`, `braise`, `aurore`, `argent`, `perso` | `App.tsx` (choix de Joanna ; « nuit » en Glace, « braise » en Nexus rouge) |
 | `data-ice` | `true` / `false` | Dimension de Glace |
 | `data-nexus` | `true` / `false` | Mode Nexus |
-| `data-nexus-teinte` | `rouge` (défaut), `bleu` | `nexus.ts`, `appliquerTeinte()` |
+| `data-nexus-teinte` | `rouge` (défaut), `bleu` | `nexus.ts`, `appliquerTeinte()` : choix du visiteur (sélecteur de l'hologramme, `localStorage` `kami-nexus-teinte-v1`), sinon `theme.nexus` de la chambre (`teinteAffichee()`) |
 | `data-fond` | identifiant de décor (`ciel`, `prairie`…) | `App.tsx` (voir § 8.1) |
 
 ### Les jetons de palette (changent avec la palette)

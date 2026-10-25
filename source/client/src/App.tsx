@@ -22,7 +22,7 @@ import { FrostDendrites } from './components/FrostDendrites';
 import { NexusCanvas } from './components/NexusCanvas';
 import { SCENES_DECOR, FondPhoto } from './decors';
 import { urlMedia } from './studio/api';
-import { appliquerFusion, appliquerTeinte, ecouterNexus, lireFusion, lireNexus } from './nexus';
+import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireTeinteVisiteur, lireFusion, lireNexus, lireTeinteVisiteur, teinteAffichee } from './nexus';
 import { appliquerPalettePerso } from './palette';
 import { InterrupteurMode } from './components/Modes';
 import { Ed, useStudio } from './studio/Studio';
@@ -156,9 +156,13 @@ export default function App() {
   useEffect(()=>{let choisi=false;try{choisi=localStorage.getItem('kami-cosmos-v5')!==null;}catch{/* ignoré */}if(!choisi&&contenu.theme.mode)setDark(contenu.theme.mode==='dark');},[contenu.theme.mode]);
   // L'ambiance choisie par Joanna s'applique partout, sauf dans les modes Glace et Nexus qui gardent leurs couleurs
   // (le Nexus rouge prend la lumière Braise, le bleu d'origine la Nuit étoilée). La palette sur mesure pose ses propres jetons.
-  useEffect(()=>{document.documentElement.dataset.palette=ice?'nuit':nexus?(contenu.theme.nexus==='bleu'?'nuit':'braise'):contenu.theme.palette;},[ice,nexus,contenu.theme.palette,contenu.theme.nexus]);
+  // Teinte du Nexus : le choix du visiteur (hologramme, gardé dans son navigateur), sinon le réglage de la chambre.
+  const [teinteVisiteur,setTeinteVisiteur]=useState(lireTeinteVisiteur);
+  useEffect(()=>ecouterTeinteVisiteur(setTeinteVisiteur),[]);
+  const teinte=teinteAffichee(teinteVisiteur,contenu.theme.nexus);
+  useEffect(()=>{document.documentElement.dataset.palette=ice?'nuit':nexus?(teinte==='bleu'?'nuit':'braise'):contenu.theme.palette;},[ice,nexus,contenu.theme.palette,teinte]);
   useEffect(()=>{appliquerPalettePerso(!ice&&!nexus&&contenu.theme.palette==='perso'?contenu.theme.perso:null,!dark);},[ice,nexus,dark,contenu.theme.palette,contenu.theme.perso]);
-  useEffect(()=>{appliquerTeinte(contenu.theme.nexus);},[contenu.theme.nexus]);
+  useEffect(()=>{appliquerTeinte(teinte);},[teinte]);
   useEffect(()=>{document.documentElement.dataset.fond=contenu.theme.fond;},[contenu.theme.fond]);
   // Entrée discrète vers la chambre : cinq clics rapides sur le sceau du menu.
   const clicsSceau=useRef({n:0,t:0});
@@ -296,7 +300,7 @@ export default function App() {
             </div>
             <svg className="field-guide" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:6},(_,i)=><rect key={i} x={24+i*26} y={18+i*15} width={552-i*52} height={268-i*30}/>)}<path d="M300 137v34M283 154h34"/></svg>
             <div className={`plane${sceneMode==='igloo'?' plane-igloo':sceneMode==='kami'&&nexus?' plane-kami':''}`}>
-              {sceneMode==='igloo'&&ice?<Suspense fallback={<div className="igloo igloo-repli"><p><strong>L’igloo des offres</strong>Le froid s’installe…</p></div>}><Igloo offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='kami'&&nexus?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Planète Kami</strong>La planète se réveille…</p></div>}><PlaneteKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='astrolabe'||sceneMode==='igloo'?<Kami poseCle={pertinentes>0} offres={visibles}/>:sceneMode==='planete'||sceneMode==='kami'?<Planete offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>:<Hologramme999 offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])} nexus={nexus} onNexus={ouvert=>{if(ouvert!==nexus)basculerNexus(true);}} onPlaneteKami={()=>{if(nexus)setSceneMode('kami');else basculerNexus();}} onPosesCles={()=>filtre('scoreMin',seuil)}/>}
+              {sceneMode==='igloo'&&ice?<Suspense fallback={<div className="igloo igloo-repli"><p><strong>L’igloo des offres</strong>Le froid s’installe…</p></div>}><Igloo offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='kami'&&nexus?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Planète Kami</strong>La planète se réveille…</p></div>}><PlaneteKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='astrolabe'||sceneMode==='igloo'?<Kami poseCle={pertinentes>0} offres={visibles}/>:sceneMode==='planete'||sceneMode==='kami'?<Planete offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>:<Hologramme999 offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])} nexus={nexus} onNexus={ouvert=>{if(ouvert!==nexus)basculerNexus(true);}} onPlaneteKami={()=>{if(nexus)setSceneMode('kami');else basculerNexus();}} onPosesCles={()=>filtre('scoreMin',seuil)} teinte={teinte} onTeinte={ecrireTeinteVisiteur}/>}
             </div>
             <svg className="peg-bar" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect className="bar" x="0" y="10" width="600" height="16" rx="3"/><rect className="peg" x="186" y="4" width="54" height="12" rx="6"/><circle className="peg" cx="300" cy="10" r="9"/><rect className="peg" x="360" y="4" width="54" height="12" rx="6"/></svg>
           </div>

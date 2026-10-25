@@ -2,7 +2,8 @@
  * Le Nexus du site : un seul état partagé par toutes les pages (le site, le studio) et tous les onglets ouverts.
  * Il est allumé ou éteint, avec une intensité (la « fusion ») que l'hologramme pilote. Allumer le Nexus depuis
  * l'hologramme allume le vrai : le fond plein écran, le portail, les couleurs de nuit, partout.
- * Sa teinte (rouge par défaut, ou le bleu d'origine) est un réglage du site, choisi dans la chambre.
+ * Sa teinte (rouge par défaut, ou le bleu d'origine) est un réglage du site, choisi dans la chambre ;
+ * chaque visiteur peut la changer pour lui depuis l'hologramme (gardée dans son navigateur).
  */
 export const CLE_NEXUS = 'kami-nexus-v1';
 export const CLE_FUSION = 'kami-nexus-fusion-v1';
@@ -67,6 +68,38 @@ export const estTeinte = (v: unknown): v is TeinteNexus => v === 'rouge' || v ==
 
 export function appliquerTeinte(t: TeinteNexus): void {
   document.documentElement.dataset.nexusTeinte = t;
+}
+
+// Le visiteur peut choisir sa teinte (sélecteur de l'hologramme), gardée dans son navigateur.
+// Sans choix de sa part, c'est la teinte réglée par Joanna dans la chambre (theme.nexus) qui s'applique.
+export const CLE_TEINTE_VISITEUR = 'kami-nexus-teinte-v1';
+const EVENEMENT_TEINTE = 'kami-nexus-teinte';
+
+/** La teinte affichée : le choix du visiteur s'il est valide, sinon le réglage du site. */
+export function teinteAffichee(visiteur: unknown, reglage: TeinteNexus): TeinteNexus {
+  return estTeinte(visiteur) ? visiteur : reglage;
+}
+
+export function lireTeinteVisiteur(): TeinteNexus | null {
+  try {
+    const t = localStorage.getItem(CLE_TEINTE_VISITEUR);
+    return estTeinte(t) ? t : null;
+  } catch { return null; }
+}
+
+export function ecrireTeinteVisiteur(t: TeinteNexus): void {
+  try { localStorage.setItem(CLE_TEINTE_VISITEUR, t); } catch { /* choix en mémoire pour cette page */ }
+  appliquerTeinte(t);
+  window.dispatchEvent(new CustomEvent<TeinteNexus>(EVENEMENT_TEINTE, { detail: t }));
+}
+
+/** Suit le choix du visiteur fait ailleurs (autre onglet, hologramme). Le rappel reçoit le choix, ou null s'il n'y en a pas. */
+export function ecouterTeinteVisiteur(rappel: (t: TeinteNexus | null) => void): () => void {
+  const stockage = (e: StorageEvent) => { if (e.key === CLE_TEINTE_VISITEUR || e.key === null) rappel(lireTeinteVisiteur()); };
+  const local = (e: Event) => { const t = (e as CustomEvent<unknown>).detail; rappel(estTeinte(t) ? t : lireTeinteVisiteur()); };
+  window.addEventListener('storage', stockage);
+  window.addEventListener(EVENEMENT_TEINTE, local);
+  return () => { window.removeEventListener('storage', stockage); window.removeEventListener(EVENEMENT_TEINTE, local); };
 }
 
 /** La teinte connue sur cet appareil (contenu du site gardé en cache), pour les pages qui ne le rechargent pas. */

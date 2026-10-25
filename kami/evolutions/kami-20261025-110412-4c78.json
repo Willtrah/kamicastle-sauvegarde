@@ -1,0 +1,28 @@
+{
+ "ref": "kami-20261025-110412-4c78",
+ "titre": "Nexus rouge plus lisible, teinte au choix des visiteurs",
+ "demande": "Deux changements liés au mode Nexus. Suis la fiche technique source/docs/FICHE_TECHNIQUE.md.\n\n1. Correction de lisibilité (bug signalé par Joanna) : quand le mode Nexus est en teinte rouge (réglage theme.nexus = \"rouge\", valeur par défaut), le texte de la scène Planète Kami est trop transparent et se lit mal. Cela concerne la conversation avec Kami : le champ « Je cherche… », les réponses de Kami, les messages, l'historique et les libellés du manège de résultats. Cherche d'où vient le problème : opacité, mélange de couleurs, couleur de texte calculée à partir de la teinte rouge, contraste trop faible sur la pluie de lumière rouge. Corrige-le pour que tout ce texte soit net et opaque, avec un contraste d'au moins 4,5:1 (WCAG AA). Si besoin, ajoute un fond semi-opaque derrière les bulles et le champ de saisie. Vérifie aussi le bouton flottant « Kami » et les autres textes posés sur un fond Nexus rouge (hologramme, console « Aller vers »). Teste en salle noire et en papier clair, en rouge et en bleu électrique. Le rendu bleu d'origine ne doit pas régresser.\n\n2. Choix libre de la teinte pour les visiteurs : ajoute un petit sélecteur à deux options, « Rouge braise » et « Bleu d'origine ». Place-le sur le panneau de l'hologramme du Nexus, à côté de l'interrupteur et des boutons « Intensité + / − », dans le même style. Il doit être utilisable au clavier et avoir un libellé accessible. Le choix du visiteur s'applique tout de suite à tout le site : pluie de lumière, Planète Kami, hologramme, cubes. Il est gardé dans son navigateur (localStorage). Sans choix du visiteur, on utilise la teinte réglée par Joanna dans la chambre (theme.nexus). Ce réglage de la chambre reste la valeur par défaut et doit continuer à fonctionner sans changement.\n\nNe touche pas : aux scripts PHP du serveur, aux dépendances, aux palettes, aux décors, au mode Glace, ni aux autres scènes de la vitrine. Ne change pas le comportement de l'intensité ni de l'interrupteur du Nexus.",
+ "resume": "Ton choix dans la chambre (theme.nexus) reste la teinte par défaut : un visiteur qui n'a rien choisi voit toujours celle que tu as réglée. Sur le panneau de l'hologramme du Nexus, sous les boutons d'intensité, il y a maintenant deux boutons « Rouge braise » et « Bleu d'origine ». Ils se touchent au doigt ou au clavier, et le choix change tout de suite la pluie de lumière, la Planète Kami, l'hologramme, les cubes et Kami Studio, puis reste dans le navigateur du visiteur.\n\nJe n'ai pas trouvé une cause unique au texte trop transparent, alors j'ai corrigé tout ce qui pâlissait. Sur la Planète Kami, les noms des studios sous les îles n'apparaissent plus à moitié effacés : ils sont nets ou absents. Les bulles de Kami, l'historique et ses boutons sont sur des fonds presque pleins, et le titre « Planète Kami » a maintenant une plaque sombre derrière lui. En rouge, les petits textes de l'hologramme, l'interrupteur « Mode Nexus » en papier clair et le bandeau flottant « Kami » atteignent maintenant au moins 4,5:1 de contraste. Le bleu d'origine n'a pas changé.\n\nJe n'ai pas de navigateur ici : je n'ai donc pas pu regarder le résultat à l'écran, ni en salle noire ni en papier clair. Les contrastes sont calculés à la main en relisant le code, et la vérification automatique doit encore confirmer que tout se construit. Il vaut le coup que tu jettes un œil à la Planète Kami en rouge et à l'hologramme sur ton téléphone.",
+ "fichiers": [
+  "source/MANIFEST.md",
+  "source/client/src/App.tsx",
+  "source/client/src/components/Hologramme999.tsx",
+  "source/client/src/components/PlaneteKami.tsx",
+  "source/client/src/components/modes.css",
+  "source/client/src/components/planete-kami.css",
+  "source/client/src/components/planete.css",
+  "source/client/src/constellation/Constellation.tsx",
+  "source/client/src/nexus.test.ts",
+  "source/client/src/nexus.ts",
+  "source/client/src/studio/studio.css",
+  "source/docs/FICHE_TECHNIQUE.md",
+  "source/docs/JOURNAL.md"
+ ],
+ "commit": "",
+ "cout": 3.07,
+ "tours": 88,
+ "duree": 430,
+ "date": "2026-10-25T11:11:30Z",
+ "erreur": "",
+ "etat": "publiee"
+}
