@@ -1,0 +1,14 @@
+{
+ "ref": "kami-20261025-112423-9d22",
+ "titre": "Objectif : permettre à Joanna de joindre une ou plusieurs images (captures d'écran surtou…",
+ "demande": "Objectif : permettre à Joanna de joindre une ou plusieurs images (captures d'écran surtout) dans la conversation avec l'assistante Kami, pour lui montrer un problème sur le site.\n\nOù : partout où l'on parle à Kami dans la chambre, c'est-à-dire le tiroir Assistante de la chambre (#chambre) et le panneau ouvert par le bouton flottant « Kami » présent sur toutes les pages quand la chambre est ouverte. Ne pas toucher au champ « Je cherche… » public de la Planète Kami.\n\nCe qu'on doit voir et pouvoir faire :\n1. Un bouton image (une icône en ligne, dans le style des autres boutons de la chambre), placé juste à côté du champ de saisie. Il ouvre le sélecteur de fichiers, et sur téléphone il propose aussi l'appareil photo et la galerie.\n2. Coller une capture avec Ctrl+V ou Cmd+V directement dans le champ.\n3. Glisser-déposer une image sur la zone de conversation, avec un contour lumineux discret pendant le survol.\n4. Avant l'envoi, une rangée de miniatures au-dessus du champ, chacune avec une petite croix pour la retirer. Au plus 3 images par message.\n5. Formats acceptés : PNG, JPEG, WebP, GIF (pour un GIF, on garde la première image). Côté navigateur, réduire chaque image à 1600 px au plus sur son grand côté, puis la recompresser en JPEG ou WebP pour viser moins de 1,5 Mo. Si le fichier n'est pas une image, afficher un court message clair, sans point d'exclamation.\n6. Envoyer les images avec le message dans la même requête que celle utilisée aujourd'hui, dans un champ dédié « images » : un tableau d'objets { type, data }, où data est l'image en base64 sans préfixe et type son type MIME. Un message peut ne contenir qu'une image, sans texte.\n7. Dans l'historique de la conversation, afficher les miniatures dans la bulle de Joanna. Un appui ouvre l'image en grand, et Échap ou un appui à côté la referme.\n\nRepli : si le serveur ne prend pas encore en compte le champ « images », le texte du message doit partir et recevoir sa réponse normalement. Ne rien casser.\n\nApparence : soigner",
+ "resume": "Credit balance is too low",
+ "fichiers": [],
+ "commit": "",
+ "cout": 0.34,
+ "tours": 15,
+ "duree": 68,
+ "date": "2026-10-25T11:25:39Z",
+ "erreur": "Claude Code s’est arrêté sans finir (success) : rien n’a été publié.",
+ "etat": "echec"
+}
