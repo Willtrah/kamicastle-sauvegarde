@@ -333,17 +333,22 @@ export function Kami({
   const [activeIdx, setActiveIdx] = useState(0);
   const [pulse, setPulse] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pulseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lancementJour = useRef<string | null>(null);
 
   const stop = () => {
     if (timer.current) clearInterval(timer.current);
+    if (pulseTimer.current) clearTimeout(pulseTimer.current);
+    setPulse(false);
     setStep(24);
   };
 
   const rejouerCycle24f = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return;
     if (timer.current) clearInterval(timer.current);
     setPulse(true);
-    setTimeout(() => setPulse(false), 360);
+    if (pulseTimer.current) clearTimeout(pulseTimer.current);
+    pulseTimer.current = setTimeout(() => setPulse(false), 360);
     setStep(0);
     let frame = 0;
     timer.current = setInterval(() => {
@@ -376,16 +381,23 @@ export function Kami({
       /* La signature ne bloque jamais la lecture. */
     }
     const changed = () => {
-      if (media.matches) stop();
+      if (media.matches || document.hidden) {
+        stop();
+        setTilt({ x: 0, y: 0, gx: 50, gy: 50, angle: 0 });
+      }
     };
     media.addEventListener('change', changed);
+    document.addEventListener('visibilitychange', changed);
     return () => {
       if (timer.current) clearInterval(timer.current);
+      if (pulseTimer.current) clearTimeout(pulseTimer.current);
       media.removeEventListener('change', changed);
+      document.removeEventListener('visibilitychange', changed);
     };
   }, []);
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
     const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
@@ -434,7 +446,7 @@ export function Kami({
             : 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
-      <div style={{ position: 'relative', width: '100%', transformStyle: 'preserve-3d' }}>
+      <div style={{ position: 'relative', width: '100%' }}>
         {step < 24 ? (
           <button
             className="signature"
@@ -444,16 +456,16 @@ export function Kami({
             {svg}
           </button>
         ) : (
-          <div
+          <button
+            type="button"
             className="signature"
-            role="img"
-            aria-label="Kami"
+            aria-label="Animer l’astrolabe Kami"
             onClick={rejouerCycle24f}
             style={{ cursor: 'pointer' }}
             title="Cliquer pour lancer une impulsion 24 images/seconde"
           >
             {svg}
-          </div>
+          </button>
         )}
 
         {/* Nœuds d'étoiles interactifs 3D reliés aux offres */}
@@ -475,8 +487,10 @@ export function Kami({
                   }}
                   onMouseEnter={() => {
                     setActiveIdx(idx);
+                    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                     setPulse(true);
-                    setTimeout(() => setPulse(false), 240);
+                    if (pulseTimer.current) clearTimeout(pulseTimer.current);
+                    pulseTimer.current = setTimeout(() => setPulse(false), 240);
                   }}
                   onFocus={() => setActiveIdx(idx)}
                   aria-label={`${cleanStudio} — ${o.analyse.score}%`}

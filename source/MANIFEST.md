@@ -234,6 +234,9 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/nexus.ts, palette.ts | Teinte du Nexus (rouge par défaut, bleu d'origine) et encres des canvas ; palette sur mesure appliquée à la page | testé |
 | client/src/index.css, finition.css, components/modes.css, components/planete.css | Jetons `--nx-*` et `--holo-*` (rouge ou bleu), Glace inchangée | testé |
 | client/src/components/NexusCanvas.tsx, Hologramme999.tsx | Couleurs du fond et de l'hologramme tirées de la teinte du Nexus | testé |
+| client/src/nexus.ts, nexus.test.ts, components/Hologramme999.tsx | Teinte du Nexus au choix du visiteur (« Rouge braise » / « Bleu d’origine », gardée dans le navigateur ; sinon réglage de la chambre) | testé |
+| client/src/components/BoutonTeinte.tsx, bouton-teinte.css | Bouton-pastille « Nexus rouge » / « Nexus bleu » (barre du haut, en-tête de Kami Studio, hologramme), même enregistrement que ci-dessus | testé (`teinteSuivante`) |
+| client/src/components/planete-kami.css, PlaneteKami.tsx, planete.css, modes.css, studio/studio.css | Lisibilité en Nexus rouge : étiquettes du manège nettes, bulles et légende sur fonds presque pleins, textes de l'hologramme à 4,5:1 | relu |
 | client/src/components/PlaneteKami.tsx, planete-avancee.ts | Voix plus vive ; la planète confie les demandes sur le site à Kami (« Le faire avec Kami ») | testé |
 | client/src/studio/Pouvoirs.tsx | Évolutions (proposition, suivi, annulation), réglage du jeton GitHub, mémoire de Kami | testé |
 | client/src/studio/Chambre.tsx, Assistante.tsx, Studio.tsx, api.ts, studio.css, assistante.css | Bouton et panneau « Kami » sur toutes les pages, tiroir « Kami », éditeur de palette, teintes du Nexus, bandeau qui tient sur téléphone | testé |
@@ -249,3 +252,16 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/studio/Chambre.tsx, api.ts, shared/assistant-chambre.ts, chambre/api.php, planete/api.php | « Le décor » dans L'ambiance ; Kami pose ou retire la prairie | testé |
 | docs/FICHE_TECHNIQUE.md | Fiche de réalisation du style (outils, emplacements, jetons, recettes) pour Kami et Claude Code | à jour |
 | shared/decors.ts, client/src/decors.tsx | Registre ouvert des décors (theme.fond) | testé |
+
+## Immersion — 25 octobre 2026
+| Fichiers | Usage | État |
+|---|---|---|
+| client/src/components/FondCinema.tsx, fond-cinema.css, client/public/media/kami-* | Deux scènes vidéo originales et repli statique | testé |
+| client/src/components/SignatureKami.tsx, signature-kami.css, GlypheAtelier.tsx | Signature et univers dessinés en SVG | testé |
+| client/src/components/useMatiereCarte.ts, Offre.tsx, Kami.tsx | Mouvement fini et clavier, arrêt réduit/masqué | testé |
+| client/src/immersion.css, App.tsx, main.tsx | Composition et safe areas du dock mobile | testé |
+| client/src/components/planete-kami.css | Encre explicite du champ public, cascade corrigée | testé |
+| client/src/decors.tsx, shared/decors.ts, assistant-chambre.ts | Jardin, ancien cosmos, priorité des noms | testé |
+| client/src/components/immersion.test.tsx, shared/assistant-chambre.test.ts | Régressions vidéo/mouvement/décors | 107 tests verts au total |
+| vite.config.ts | Chunk Three de l'igloo différé | build sans avertissement |
+| docs/IMMERSION_LIVRAISON_20261025.md, docs/JOURNAL.md, docs/FICHE_TECHNIQUE.md | Passation et validation | à jour |

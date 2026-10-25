@@ -118,6 +118,9 @@ html[data-theme="light"] .mode-switch-etat { background: rgba(20, 14, 60, 0.04);
 html[data-theme="light"] .mode-clair { --accent: 158, 109, 36; }
 html[data-theme="light"] .mode-nexus { --accent: 0, 140, 130; }
 html[data-theme="light"]:not([data-nexus-teinte="bleu"]) .mode-nexus { --accent: 190, 18, 60; }
+/* Nexus rouge allumé en papier clair : la barre passe sur un panneau braise sombre, le rouge foncé n'y faisait
+   que 3:1 ; on reprend le rouge vif du Nexus (plus de 6:1). */
+html[data-theme="light"][data-nexus="true"]:not([data-nexus-teinte="bleu"]) .mode-nexus { --accent: var(--nx-vif-rgb); }
 html[data-theme="light"] .mode-glace { --accent: 2, 132, 199; }
 
 @media (max-width: 699px) {

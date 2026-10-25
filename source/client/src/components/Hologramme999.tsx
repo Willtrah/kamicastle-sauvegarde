@@ -10,8 +10,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
 import { casseTitre } from '../../../shared/texte-fr';
 import { playHologramPulseSound } from '../utils/sound';
-import { ENCRES, appliquerFusion, ecrireFusion, encresNexus, lireFusion, nomFusion } from '../nexus';
+import { ENCRES, TEINTE_DEFAUT, appliquerFusion, ecrireFusion, encresNexus, lireFusion, nomFusion, type TeinteNexus } from '../nexus';
 import { InterrupteurMode } from './Modes';
+import { BoutonTeinte } from './BoutonTeinte';
 
 interface CubeOffre {
   x: number; y: number; z: number; vx: number; vy: number; vz: number;
@@ -31,7 +32,7 @@ const propre = (s: string) => s.replace(/^\[EXEMPLE\]\s*/i, '').replace(/\s*\(fi
 const DEUX_JOURS = 2 * 24 * 3600 * 1000;
 
 export function Hologramme999({
-  offres, ice = false, selected, onSelect, nexus = false, onNexus, onPlaneteKami, onPosesCles,
+  offres, ice = false, selected, onSelect, nexus = false, onNexus, onPlaneteKami, onPosesCles, teinte = TEINTE_DEFAUT, onTeinte,
 }: {
   offres: OffreAnalysee[];
   ice?: boolean;
@@ -45,6 +46,10 @@ export function Hologramme999({
   onPlaneteKami?: () => void;
   /** Afficher seulement les poses clés dans les offres. */
   onPosesCles?: () => void;
+  /** Teinte affichée du Nexus (choix du visiteur, sinon réglage de la chambre). */
+  teinte?: TeinteNexus;
+  /** Le visiteur choisit sa teinte : elle s'applique tout de suite à tout le site et reste dans son navigateur. */
+  onTeinte?: (t: TeinteNexus) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const actif = nexus;
@@ -354,6 +359,11 @@ export function Hologramme999({
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fusionRef.current += 10; ecrireFusion(fusionRef.current); setFusion(fusionRef.current); } }}
                 aria-label="Monter l’intensité du Nexus">Intensité +</button>
             </div>
+            {onTeinte ? (
+              <div className="holo-teinte">
+                <BoutonTeinte teinte={teinte} onTeinte={onTeinte} variante="holo" />
+              </div>
+            ) : null}
           </div>
         </div>
 

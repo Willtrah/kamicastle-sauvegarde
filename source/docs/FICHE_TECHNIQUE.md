@@ -88,7 +88,7 @@ Pour un ajout : un fichier CSS **à côté du composant**, importé par lui. Ne 
 | `data-palette` | `nuit`, `sakura`, `elfique`, `braise`, `aurore`, `argent`, `perso` | `App.tsx` (choix de Joanna ; « nuit » en Glace, « braise » en Nexus rouge) |
 | `data-ice` | `true` / `false` | Dimension de Glace |
 | `data-nexus` | `true` / `false` | Mode Nexus |
-| `data-nexus-teinte` | `rouge` (défaut), `bleu` | `nexus.ts`, `appliquerTeinte()` |
+| `data-nexus-teinte` | `rouge` (défaut), `bleu` | `nexus.ts`, `appliquerTeinte()` : choix du visiteur (bouton-pastille `components/BoutonTeinte.tsx` dans la barre du haut, l'en-tête de Kami Studio et l'hologramme ; `localStorage` `kami-nexus-teinte-v1`), sinon `theme.nexus` de la chambre (`teinteAffichee()`) |
 | `data-fond` | identifiant de décor (`ciel`, `prairie`…) | `App.tsx` (voir § 8.1) |
 
 ### Les jetons de palette (changent avec la palette)
@@ -244,3 +244,6 @@ Le workflow vérifie seul : types (`npm run check`), tests (`npx vitest run`), c
 | Scripts du serveur (`*.php`), `package.json`, configuration de construction | Ils gardent les clés et tournent avec des droits ; une évolution ne peut pas les toucher | Les décors, textes et rubriques n'en ont pas besoin ; sinon, la boîte à idées |
 | Pas de nouvelle dépendance npm | Pas de `npm install` pendant une évolution | Faire avec React, three.js, Canvas, SVG et CSS |
 | Pas de navigateur pendant l'évolution | Claude Code n'a ni commande ni réseau | Relire soigneusement ; le workflow vérifie types, tests et construction |
+
+## 25 octobre — Couche immersion
+Lire `IMMERSION_LIVRAISON_20261025.md` avant toute retouche : `immersion.css` est la dernière couche de styles, `FondCinema` gère les scènes locales et leurs préférences, `useMatiereCarte` remplace le mouvement des annonces. `ciel` désigne le jardin vidéo ; `cosmos` conserve le Canvas historique. Le contrôle Nexus de Claude est conservé. Le champ public de la planète reste sur papier clair dans les deux modes et emploie une encre propre explicitement opaque pour éviter la cascade globale. Aucun nouveau paquet. Médias servis localement ; poster et pause obligatoires.

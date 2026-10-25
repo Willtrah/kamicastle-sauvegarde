@@ -39,6 +39,9 @@ export default defineConfig({
     // Constellation reste une seconde entrée autonome : l’entrée historique
     // `index.html` et son parcours Kami V3 ne sont ni remplacés ni redirigés.
     rollupOptions: {
+      // Three reste chargé uniquement avec l'igloo. Séparer son moteur évite
+      // un gros bloc mêlant le moteur et la scène, sans relever le seuil d'alerte.
+      output: { manualChunks(id) { if (id.replaceAll('\\', '/').includes('/node_modules/three/')) return 'three-igloo'; } },
       input: {
         index: path.resolve(root, "client", "index.html"),
         constellation: path.resolve(root, "client", "constellation.html"),

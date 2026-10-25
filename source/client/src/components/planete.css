@@ -170,3 +170,37 @@ html[data-theme="light"] .holo-planete, html[data-theme="light"] .planete-legend
 .holo-destinations a:hover, .holo-destinations button:hover { border-color: rgba(var(--holo-rgb), 0.7); background: rgba(var(--holo-rgb), 0.12); }
 .holo-destinations a:focus-visible, .holo-destinations button:focus-visible, .holo-lecture:focus-visible { outline: 3px solid var(--holo-texte); outline-offset: 2px; }
 .holo-cadre .holo-disciplines > li > button { min-height: 44px; font-size: 0.76rem; }
+
+/* Nexus rouge : le rouge pâli (couleur de la teinte à 45–60 %) tombait sous 4,5:1 sur le fond braise.
+   Les petits textes prennent l'encre claire pleine, les plaques posées sur les rayons deviennent presque opaques.
+   Le bleu d'origine garde ses réglages (déjà lisibles). */
+html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-fusion-pct,
+html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .offer-co,
+html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .offer-more { color: var(--holo-texte-doux); }
+html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-telemetry { background: rgba(var(--holo-fond-rgb), 0.92); }
+html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-telemetry strong { color: var(--holo-texte-vif); }
+html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-action-btn:not(:hover):not(.is-engaged) { background: rgba(var(--holo-fond-vif-rgb), 0.95); color: var(--holo-texte-vif); }
+html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-fusion-badge,
+html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-fusion-value { color: var(--holo-texte-vif); }
+
+/* Teinte du Nexus au choix du visiteur : le bouton-pastille (BoutonTeinte) dans l'habit des boutons d'intensité. */
+.holo-teinte {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; max-width: 100%; gap: 3px; padding: 3px; border-radius: 8px;
+  background: rgba(var(--holo-fond-rgb), 0.94); border: 1px solid rgba(var(--holo-rgb), 0.4);
+}
+.holo-teinte-choix {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border-radius: 6px; cursor: pointer;
+  font: 700 0.78rem 'Space Grotesk', sans-serif; letter-spacing: 0.01em; white-space: nowrap;
+  color: var(--holo-texte); background: transparent; border: 1px solid transparent;
+  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.holo-teinte-choix:hover { color: var(--holo-texte-vif); border-color: rgba(var(--holo-rgb), 0.45); background: rgba(var(--holo-fond-vif-rgb), 1); }
+.holo-teinte-choix:active { transform: translateY(1px) scale(0.98); }
+.holo-teinte-choix:focus-visible { outline: 2px solid var(--holo-texte-vif); outline-offset: 2px; }
+@media (max-width: 359px) {
+  .holo-teinte-choix { padding: 0 9px; font-size: 0.74rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-teinte-choix { transition: none; }
+  .holo-teinte-choix:active { transform: none; }
+}

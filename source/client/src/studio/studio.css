@@ -56,6 +56,8 @@
 .dock-bouton { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
 .dock-kami { color: var(--pal-warm); border-color: rgba(var(--pal-warm-rgb), 0.55); }
 .dock-kami[aria-expanded="true"] { background: rgba(var(--pal-warm-rgb), 0.22); border-color: var(--pal-warm); }
+/* Nexus rouge : le bandeau (et le bouton « Kami ») flotte sur la pluie de lumière ; un fond presque plein le garde net. */
+html[data-nexus="true"]:not([data-nexus-teinte="bleu"]) .dock { background: rgba(var(--nx-panneau-rgb), 0.96); }
 @media (max-width: 1049px) {
   .dock { left: 10px; right: 10px; bottom: 88px; justify-content: space-between; padding: 6px 8px; }
   .dock .etat-sauvegarde { display: none; }
