@@ -271,3 +271,6 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 |---|---|---|
 | client/src/utils/voix-kami.ts, sound.ts, components/KamiBaladeuse.tsx | Canal vocal unique, interruption et silence immédiat | lot 1, testé |
 | client/src/utils/voix-kami.test.ts | Six régressions audio et inventaire réel MP3 | 114 tests au total |
+- client/src/components/PresentationSite.tsx : préférence persistante des trois présentations, lecture par défaut.
+- client/src/lecture.css : styles sobres des présentations Essentiel et Studio.
+- client/src/ordre-publication.ts : tri publication prioritaire, découverte en repli ; test adjacent.

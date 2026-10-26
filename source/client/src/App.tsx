@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { PresentationSite, lirePresentation, type Presentation } from './components/PresentationSite';
 import { CosmosCanvas } from './components/CosmosCanvas';
 import { SignatureKami } from './components/SignatureKami';
 import { GlypheAtelier } from './components/GlypheAtelier';
@@ -14,7 +15,8 @@ import { Kami, KamiStatique } from './components/Kami';
 import { Planete } from './components/Planete';
 import { Hologramme999 } from './components/Hologramme999';
 import { OffreCarte, Score, dateLisible } from './components/Offre';
-import { Pellicule, ordreRecent } from './components/Pellicule';
+import { Pellicule } from './components/Pellicule';
+import { ordrePublication } from './ordre-publication';
 // L'igloo (three.js) ne se charge que dans la Dimension de Glace.
 const Igloo = lazy(() => import('./components/Igloo'));
 // La Planète Kami (dessin 2D) et le Sanctuaire Sakura.
@@ -138,12 +140,15 @@ function Oeil({ouvert}:{ouvert:boolean}){return <svg className="eye" viewBox="0 
 function Perforations(){return <span className="perfs" aria-hidden="true"><i/><b/><i/></span>;}
 
 export default function App() {
+  const [presentation,setPresentation]=useState<Presentation>(lirePresentation);
+  const immersif=presentation==='immersif';
+  useEffect(()=>{document.documentElement.dataset.presentation=presentation;try{localStorage.setItem('kami-presentation-v1',presentation);}catch{/* mémoire seule */}},[presentation]);
   const [route,setRoute]=useState(()=>location.hash.slice(1)||'today');
   const [lecture]=useState(()=>{try{return lireEtat(localStorage);}catch{return {etat:etatVide(),erreur:'Stockage inaccessible.'};}});
   const [local,setLocal]=useState(lecture.etat), [storageError,setStorageError]=useState(lecture.erreur);
   const visitePrecedente=useRef(lecture.etat.derniereVisite);
   const [donnees,setDonnees]=useState<OffresFichier|null>(null), [sources,setSources]=useState<SourcesFichier|null>(null);
-  const [dataError,setDataError]=useState(''), [demo,setDemo]=useState(false), [tri,setTri]=useState<'score'|'recent'>('score');
+  const [dataError,setDataError]=useState(''), [demo,setDemo]=useState(false), [tri,setTri]=useState<'score'|'recent'>('recent');
   const [f,setF]=useState<Filtres>(filtresInitiaux), [notice,setNotice]=useState('');
   const [selection,setSelection]=useState(false);
   const [filtersOpen,setFiltersOpen]=useState(false);
@@ -152,6 +157,7 @@ export default function App() {
   const [ice,setIce]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')==='true';}catch{return false;}});
   const [nexus,setNexus]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')!=='true'&&localStorage.getItem('kami-nexus-v1')==='true';}catch{return false;}});
   const [eden,setEden]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')!=='true'&&localStorage.getItem('kami-nexus-v1')!=='true'&&localStorage.getItem('kami-eden-v1')==='true';}catch{return false;}});
+  useEffect(()=>{if(!immersif){setNexus(false);setIce(false);setEden(false);stopIceSound();}},[immersif]);
   const [soundOn,setSoundOn]=useState(isStudioSoundEnabled);
   const [decorPause,setDecorPause]=useState(ambianceEnPause);
   useEffect(()=>{
@@ -257,7 +263,7 @@ export default function App() {
   const statut=(id:string,s:Statut)=>{if(ice)playIceCrackClickSound();if(enregistrer(avecStatut(local,id,s)))setNotice('Statut enregistré dans ce navigateur. Aucune candidature envoyée.');};
   const copier=async(s:string)=>{try{await navigator.clipboard.writeText(s);setNotice('Coordonnée copiée.');}catch{setNotice('Copie indisponible : sélectionnez le texte pour le copier.');}};
   const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...offresVeille.filter(o=>o.origine==='reelle'),...reelles.filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyserOffre(o,profil)}));},[donnees,offresVeille,local.imports,demo]);
-  const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordreRecent):l;},[toutes,f,local.statuts,selection,tri]);
+  const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordrePublication):l;},[toutes,f,local.statuts,selection,tri]);
   const nouvelles=toutes.filter(o=>o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)).length, pertinentes=toutes.filter(o=>o.analyse.poseCle).length, sauvees=toutes.filter(o=>local.statuts[o.id]==='a_regarder').length;
   const filtre=<K extends keyof Filtres>(k:K,v:Filtres[K])=>setF(current=>({...current,[k]:v}));
   const detailId=route.startsWith('offre/')?route.slice(6):null, detail=detailId?toutes.find(o=>o.id===detailId):null;
@@ -275,7 +281,19 @@ export default function App() {
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
-    {(()=>{if(eden)return <EdenSakuraCanvas active={eden} dark={dark}/>;if(ice)return <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice={ice} videoOverlay/></>;if(nexus)return null;if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;const isVideoDecor=['ciel','cinema'].includes(contenu.theme.fond);return Decor?<><Decor dark={dark}/><CosmosCanvas dark={dark} ice={false} videoOverlay={isVideoDecor}/></>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
+    {immersif&&<>
+    {(()=>{
+      if(eden)return <EdenSakuraCanvas active={eden} dark={dark}/>;
+      if(ice)return <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice videoOverlay/></>;
+      if(nexus)return null;
+      if(contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;
+      const Decor=SCENES_DECOR[contenu.theme.fond];
+      if(!Decor)return <CosmosCanvas dark={dark}/>;
+      // Le ciel transparent complète les vidéos. Sur les autres décors il
+      // masquait la Prairie et lançait deux fois Cosmos et sa boucle de rendu.
+      const video=['ciel','cinema'].includes(contenu.theme.fond);
+      return <><Decor dark={dark}/>{video&&<CosmosCanvas dark={dark} videoOverlay/>}</>;
+    })()}
     <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
     <FrostDendrites freezing={freezing} ice={ice}/>
     <FrostCursorWake active={ice}/>
@@ -290,6 +308,7 @@ export default function App() {
       <div className="frost-corner frost-br"/>
       <FrostCrystalClusters/>
     </div>
+    </>}
     <a className="skip" href="#contenu" onClick={e=>{e.preventDefault();heading.current?.focus();}}>Aller au contenu</a>
     <nav className="tabs" aria-label="Navigation principale">
       <a className="nav-brand" href="#today" aria-label="Kami, accueil" onClick={sceauKami}><SignatureKami poseCle={pertinentes>0} animation={false}/><span>Veille emploi</span></a>
@@ -299,20 +318,21 @@ export default function App() {
     <main id="contenu" data-page={page} data-dock={admin ? 'true' : 'false'} className={`shell${freezing?' is-shaking':''}${edition?' est-edition':''}`}>
       <div key={route} className="changement-plan" aria-hidden="true"/>
       <header className="topbar">
-        <span className="topbar-identite"><SignatureKami poseCle={pertinentes>0}/><span><strong className={`nom-site-texte${contenu.site.nom.trim().toLowerCase()==='kami'?' est-nom-defaut':''}`}><Ed k="site.nom" def="Kami"/></strong><Ed k="topbar.titre" def="Observatoire Studio"/> · <strong>Joanna Albert</strong></span></span>
+        <span className="topbar-identite"><SignatureKami poseCle={pertinentes>0} animation={immersif}/><span><strong className={`nom-site-texte${contenu.site.nom.trim().toLowerCase()==='kami'?' est-nom-defaut':''}`}><Ed k="site.nom" def="Kami"/></strong><Ed k="topbar.titre" def="Observatoire Studio"/> · <strong>Joanna Albert</strong></span></span>
         <div className="topbar-actions">
-          <BoutonTeinte teinte={teinte} onTeinte={ecrireTeinteVisiteur} variante="barre"/>
-          {!nexus&&(ice||['ciel','cinema'].includes(contenu.theme.fond))&&<button type="button" className="studio-sound decor-pause" aria-pressed={decorPause} onClick={()=>reglerPauseAmbiance(!decorPause)} title={decorPause?'Reprendre le décor vidéo':'Mettre le décor vidéo en pause'}>{decorPause?'Reprendre le décor':'Pause du décor'}</button>}
+          <PresentationSite value={presentation} onChange={setPresentation}/>
+          {immersif&&<BoutonTeinte teinte={teinte} onTeinte={ecrireTeinteVisiteur} variante="barre"/>}
+          {immersif&&!nexus&&(ice||['ciel','cinema'].includes(contenu.theme.fond))&&<button type="button" className="studio-sound decor-pause" aria-pressed={decorPause} onClick={()=>reglerPauseAmbiance(!decorPause)} title={decorPause?'Reprendre le décor vidéo':'Mettre le décor vidéo en pause'}>{decorPause?'Reprendre le décor':'Pause du décor'}</button>}
           <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio">{soundOn?'Son activé':'Son coupé'}</button>
           <a className="chambre-entree" href="#chambre"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-5-5 3-3m0 6 3-3"/></svg></span> Ma chambre</a><a className="studio-mode-link" href="constellation.html">Constellation</a>
         </div>
-        <div className="modes-barre" role="group" aria-label="Modes du site">
+        {immersif&&<div className="modes-barre" role="group" aria-label="Modes du site">
           <span className="modes-etiquette">Modes<small>{[nexus,ice,eden,!dark].filter(Boolean).length===0?'aucun mode actif':[nexus,ice,eden,!dark].filter(Boolean).length===1?'1 mode actif':`${[nexus,ice,eden,!dark].filter(Boolean).length} modes actifs`}</small></span>
           <InterrupteurMode titre="Mode Nexus" detail="Planète & pluie de lumière" variante="nexus" etat={nexus} onChange={()=>basculerNexus()} icone={<NexusIcon/>}/>
           <InterrupteurMode titre="Dimension de Glace" detail="Blizzard, cristaux & aurores" variante="glace" etat={ice} onChange={basculerGlace} icone={<IceIcon/>}/>
           <InterrupteurMode titre="Sanctuaire Sakura" detail="Cerisiers, carpes koï & lucioles" variante="eden" etat={eden} onChange={basculerEden} icone={<SakuraIcon/>}/>
           <InterrupteurMode titre="Papier clair" detail="Atelier lumineux" variante="clair" etat={!dark} onChange={()=>choisirTheme(!dark)} icone={<Icon nom="theme"/>}/>
-        </div>
+        </div>}
       </header>
       {dataError&&<p className="error" role="alert">{dataError}</p>}{storageError&&<p className="error" role="alert">{storageError}</p>}<div className="notice" role="status" aria-live="polite">{notice}</div>
       {accueil?<>
@@ -344,7 +364,7 @@ export default function App() {
             </div>
             <div className="villes-rapides" role="group" aria-label="Villes prioritaires"><span>Villes</span>{VILLES_PRIORITAIRES.filter(v=>v!=='Roubaix').map(v=><button key={v} type="button" aria-pressed={f.lieu===v} className={f.lieu===v?'is-active':''} onClick={()=>filtre('lieu',f.lieu===v?'':v)}>{v}</button>)}</div>
           </div>
-          <div className={`stage${sceneMode!=='astrolabe'?' est-large':''}`}>
+          {immersif&&<div className={`stage${sceneMode!=='astrolabe'?' est-large':''}`}>
             <div className="stage-mode-switch" role="group" aria-label="Mode de visualisation 3D">
               <button type="button" className={sceneMode==='astrolabe'?'is-active':''} aria-pressed={sceneMode==='astrolabe'} onClick={()=>setSceneMode('astrolabe')}>✦ Astrolabe 3D</button>
               <button type="button" className={sceneMode==='planete'?'is-active':''} aria-pressed={sceneMode==='planete'} onClick={()=>setSceneMode('planete')}>◌ Planète orbitale</button>
@@ -358,7 +378,7 @@ export default function App() {
               {sceneMode==='igloo'&&ice?<Suspense fallback={<div className="igloo igloo-repli"><p><strong>L’igloo des offres</strong>Le froid s’installe…</p></div>}><Igloo offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='sanctuaire'?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Sanctuaire Sakura</strong>Les cerisiers fleurissent…</p></div>}><SanctuaireKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='kami'?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Planète Kami</strong>La planète se réveille…</p></div>}><PlaneteKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='astrolabe'||sceneMode==='igloo'?<Kami poseCle={pertinentes>0} offres={visibles}/>:sceneMode==='planete'?<Planete offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>:<Hologramme999 offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])} nexus={nexus} onNexus={ouvert=>{if(ouvert!==nexus)basculerNexus(true);}} onPlaneteKami={()=>setSceneMode('kami')} onPosesCles={()=>filtre('scoreMin',seuil)} teinte={teinte} onTeinte={ecrireTeinteVisiteur}/>}
             </div>
             <svg className="peg-bar" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect className="bar" x="0" y="10" width="600" height="16" rx="3"/><rect className="peg" x="186" y="4" width="54" height="12" rx="6"/><circle className="peg" cx="300" cy="10" r="9"/><rect className="peg" x="360" y="4" width="54" height="12" rx="6"/></svg>
-          </div>
+          </div>}
         </section>
         <section className="kami-stories-bar" aria-label="Filtrage par univers créatifs et centres d’intérêt">
           <div className="stories-header">
@@ -399,7 +419,7 @@ export default function App() {
           </div>
         </section>
       </div>
-      <Pellicule offres={toutes} depuisVisite={visitePrecedente.current??null} onToutVoir={()=>{setTri('recent');setF(filtresInitiaux);setSelection(false);location.hash='#offres';}}/>
+      {presentation!=='lecture'&&<Pellicule offres={toutes} depuisVisite={visitePrecedente.current??null} onToutVoir={()=>{setTri('recent');setF(filtresInitiaux);setSelection(false);location.hash='#offres';}}/>}
       </>:(page==='atelier'||page==='chambre')?null:<section className="page-heading"><p className="page-context">{page==='offres'?`${visibles.length} résultat(s) dans la sélection`:page==='detail'?'Feuille d’exposition 24 ips':'Atelier Studio'}</p><h1 tabIndex={-1} ref={heading}>{titres[page]}</h1>{page==='offres'&&<VeilleLigne vue={veille} actualiser={actualiserVeille}/>}</section>}
       {page==='atelier'&&<Atelier sous={sousRoute} headingRef={heading}/>}
       {page==='chambre'&&<Chambre headingRef={heading}/>}
@@ -416,7 +436,7 @@ export default function App() {
         <div className="results">
           <div className="results-heading">
             <h2>{selection?'Ma sélection':accueil?'À l’affiche':'Les résultats'} <span>{visibles.length}</span></h2>
-            <p>{tri==='recent'?(accueil&&visibles.length>5?`Les 5 plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):(accueil&&visibles.length>5?`Les 5 meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
+            <p>{tri==='recent'?(accueil&&immersif&&visibles.length>5?`Les 5 plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):(accueil&&immersif&&visibles.length>5?`Les 5 meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
             <div className="results-heading-actions">
               <div className="tri-bascule" role="group" aria-label="Ordre des annonces">
                 <button type="button" aria-pressed={tri==='score'} onClick={()=>setTri('score')}>Meilleur score</button>
@@ -428,7 +448,7 @@ export default function App() {
               {accueil&&<a className="text-link" href="#offres">Toutes les offres</a>}
             </div>
           </div>
-          {!visibles.length?<section className="empty panel"><KamiStatique poseCle={false} className="empty-kami"/><h2>{toutes.length===0?'Aucune annonce vérifiée pour le moment':'Aucune offre dans cette sélection'}</h2><p>{toutes.length===0?'La veille relit les sources toutes les six heures et n’affiche que des annonces dont le lien répond encore. Revenez bientôt, ou ajoutez une annonce à la main.':'Ajustez vos filtres ou élargissez la recherche pour explorer toutes les opportunités.'}</p><button className="btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Effacer les filtres</button><a className="btn primary" href="#ajouter">Ajouter une annonce</a></section>:<div className="offers" onPointerOver={event=>{if(!ice||event.pointerType!=='mouse')return;const card=event.target instanceof Element?event.target.closest('.offer-panel'):null;const from=event.relatedTarget instanceof Node?event.relatedTarget:null;if(card&&event.currentTarget.contains(card)&&(!from||!card.contains(from)))playIceCrackHoverSound();}}>{(accueil?visibles.slice(0,5):visibles).map((o,i)=><OffreCarte key={o.id} offre={o} vedette={accueil&&i===0} statut={local.statuts[o.id]??'nouvelle'} nouveau={o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)} onStatut={s=>statut(o.id,s)}/>)}</div>}
+          {!visibles.length?<section className="empty panel"><KamiStatique poseCle={false} className="empty-kami"/><h2>{toutes.length===0?'Aucune annonce vérifiée pour le moment':'Aucune offre dans cette sélection'}</h2><p>{toutes.length===0?'La veille relit les sources toutes les six heures et n’affiche que des annonces dont le lien répond encore. Revenez bientôt, ou ajoutez une annonce à la main.':'Ajustez vos filtres ou élargissez la recherche pour explorer toutes les opportunités.'}</p><button className="btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Effacer les filtres</button><a className="btn primary" href="#ajouter">Ajouter une annonce</a></section>:<div className="offers" onPointerOver={event=>{if(!ice||event.pointerType!=='mouse')return;const card=event.target instanceof Element?event.target.closest('.offer-panel'):null;const from=event.relatedTarget instanceof Node?event.relatedTarget:null;if(card&&event.currentTarget.contains(card)&&(!from||!card.contains(from)))playIceCrackHoverSound();}}>{(accueil&&immersif?visibles.slice(0,5):visibles).map((o,i)=><OffreCarte key={o.id} offre={o} vedette={accueil&&i===0} statut={local.statuts[o.id]??'nouvelle'} nouveau={o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)} onStatut={s=>statut(o.id,s)}/>)}</div>}
         </div>
       </div>}
       {page==='detail'&&(detail?<>
@@ -463,6 +483,6 @@ export default function App() {
       <footer><p><strong><Ed k="site.nom" def="Kami"/></strong> · <Ed k="footer.ligne1" def="Observatoire Animation 2D, Layout Posing & Vidéo Mapping — Joanna Albert"/></p><p><Ed k="footer.ligne2" def="Cadence 24 ips · France & Europe"/></p><a href="constellation.html">✦ Ouvrir Kami Studio</a><a className="etoile-secrete" href="#chambre" aria-label="Entrée privée" title="✦">✦</a></footer>
     </main>
     {page!=='chambre'&&<Dock/>}
-    {page!=='chambre'&&<KamiBaladeuse nexus={nexus} ice={ice} dark={dark} teinte={teinte} offres={toutes} onToggleNexus={a=>{if(a!==nexus)basculerNexus(true);}} onToggleIce={a=>{if(a!==ice)basculerGlace();}} onToggleDark={choisirTheme} onChangeTeinte={ecrireTeinteVisiteur} onSelectSpecialite={s=>filtre('specialites',s?[s]:[])} onFilterMot={q=>filtre('lieu',q)}/>}
+    {immersif&&nexus&&page!=='chambre'&&<KamiBaladeuse nexus={nexus} ice={ice} dark={dark} teinte={teinte} offres={toutes} onToggleNexus={a=>{if(a!==nexus)basculerNexus(true);}} onToggleIce={a=>{if(a!==ice)basculerGlace();}} onToggleDark={choisirTheme} onChangeTeinte={ecrireTeinteVisiteur} onSelectSpecialite={s=>filtre('specialites',s?[s]:[])} onFilterMot={q=>filtre('lieu',q)}/>}
   </>;
 }
