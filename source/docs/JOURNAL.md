@@ -307,3 +307,12 @@ Modèle :
 - Contrôles finaux : TypeScript 0 erreur, Vitest 107/107, build 8,97 s sans avertissement. Recette 390×844 / 1440×900 ; preuves dans SITE_JOANNA/06_CONTROLES/KAMI_IMMERSION_20261025.
 - Fiche complète : docs/IMMERSION_LIVRAISON_20261025.md (médias, coûts, rôles des agents, alternatives, limites, chemins). Publication via branche/PR après lecture des logs CI, pas de push main.
 - Aucun PHP, compte, profil, moteur de score ou donnée modifié. Aucune candidature envoyée. Mouvement réduit testé en jsdom ; pas de certification globale ni garantie de FPS.
+
+## 26 octobre 2026 — Codex — Lot progressif 1 : une seule voix Kami
+- Demande : publier des lots indépendants dès validation, sans attendre la refonte finale.
+- Les deux planètes passent par utils/voix-kami.ts. Une nouvelle réplique arrête la précédente ; un ancien callback ou démontage ne coupe pas le nouveau locuteur. Aucun repli vers la voix système.
+- Son coupé arrête immédiatement le MP3 ; une page masquée arrête aussi la parole. Les anciens noms de répliques pointent vers les 40 fichiers existants. Une clé inconnue reste silencieuse.
+- Fichiers : client/src/utils/{voix-kami.ts,sound.ts,voix-kami.test.ts}, client/src/components/KamiBaladeuse.tsx.
+- Contrôles locaux : TypeScript 0 erreur, 114/114 tests, build 5,72 s sans avertissement. Six tests audio couvrent le chevauchement, les promesses tardives, le silence, la page masquée, autoplay et l'inventaire des MP3.
+- Publication : PR dédiée sur la branche codex/voix-kami-20261026 à partir du main courant 6c2db570 ; vérifier le workflow et le bundle public après fusion.
+- Suite séparée : planète orbitale nacrée ; Sakura en mouvement réduit et correction des décors superposés. EdenSakuraCanvas.tsx reste hors de ce premier commit. Catalogue : audit de provenance avant ajout, les 166 lignes existantes ne sont pas toutes des annonces détaillées vérifiées.

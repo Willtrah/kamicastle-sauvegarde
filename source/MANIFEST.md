@@ -265,3 +265,9 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/components/immersion.test.tsx, shared/assistant-chambre.test.ts | Régressions vidéo/mouvement/décors | 107 tests verts au total |
 | vite.config.ts | Chunk Three de l'igloo différé | build sans avertissement |
 | docs/IMMERSION_LIVRAISON_20261025.md, docs/JOURNAL.md, docs/FICHE_TECHNIQUE.md | Passation et validation | à jour |
+
+## Livraison progressive — 26 octobre 2026
+| Fichiers | Usage | État |
+|---|---|---|
+| client/src/utils/voix-kami.ts, sound.ts, components/KamiBaladeuse.tsx | Canal vocal unique, interruption et silence immédiat | lot 1, testé |
+| client/src/utils/voix-kami.test.ts | Six régressions audio et inventaire réel MP3 | 114 tests au total |
