@@ -9,6 +9,7 @@ try { soundEnabled = localStorage.getItem('kami-sound-v1') !== 'off'; } catch { 
 export function isStudioSoundEnabled(): boolean { return soundEnabled; }
 export function setStudioSoundEnabled(enabled: boolean): void {
   soundEnabled = enabled;
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('kami-studio-sound-change'));
   try { localStorage.setItem('kami-sound-v1', enabled ? 'on' : 'off'); } catch { /* mémoire seule */ }
   if (!enabled) { stopIceSound(); void sharedCtx?.suspend().catch(() => {}); }
 }
