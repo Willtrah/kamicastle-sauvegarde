@@ -201,13 +201,13 @@ export function KamiBaladeuse({
   const { contenu, patcher, ecrireTexte } = useStudio();
 
   const [ouvert, setOuvert] = useState(false);
-  const [baladeActive, setBaladeActive] = useState(true);
+  const [baladeActive, setBaladeActive] = useState(false);
   const [voixActive, setVoixActive] = useState(true);
   const [parle, setParle] = useState(false);
   const [ecoute, setEcoute] = useState(false);
   const [cligne, setCligne] = useState(false);
   const [bulleIdx, setBulleIdx] = useState(0);
-  const [afficherBulle, setAfficherBulle] = useState(true);
+  const [afficherBulle, setAfficherBulle] = useState(false);
   const [saisie, setSaisie] = useState('');
   const [regard, setRegard] = useState({ x: 0, y: 0 });
   const [pos, setPos] = useState({ x: 74, y: 28 }); // en % de l'écran (visible dès l'ouverture sur mobile et PC)
@@ -237,7 +237,7 @@ export function KamiBaladeuse({
   }, []);
   useEffect(() => { if (!voixActive) arreterMaVoix.current?.(); }, [voixActive]);
 
-  const enBalade = baladeActive && !ouvert;
+  const enBalade = nexus && baladeActive && !ouvert;
 
   // Vraie voix neurale Kawaii (MP3 pré-générés par réseau neuronal EloiseNeural +24Hz +10%)
   const parlerKawaii = useCallback(
@@ -283,28 +283,29 @@ export function KamiBaladeuse({
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
-  // Trajectoire orbitale fluide (Lissajous / Huit cosmique) active en permanence sur Téléphone & PC !
+  // Une balade volontaire, lente et périphérique. Jamais de traversée des annonces.
   useEffect(() => {
-    if (!enBalade) {
-      setPos({ x: 82, y: 74 });
-      return;
-    }
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let raf = 0;
     const t0 = performance.now();
     const animer = (now: number) => {
-      const t = (now - t0) * 0.00058;
-      const isMobile = window.innerWidth < 640;
-      // Sur téléphone, Kami parcourt tout l'écran (gauche-droite-haut-centre) sans passer sous la barre du bas
-      const ampX = isMobile ? 29 : 34;
-      const ampY = isMobile ? 22 : 28;
-      const centerY = isMobile ? 42 : 48;
-      const x = 50 + Math.sin(t * 1.35) * ampX;
-      const y = centerY + Math.sin(t * 2.15 + 0.8) * ampY;
-      setPos({ x, y });
+      const t = (now - t0) * 0.00012;
+      setPos({ x: 86 + Math.sin(t) * 2, y: 76 + Math.sin(t * 0.8) * 2 });
       raf = requestAnimationFrame(animer);
     };
-    raf = requestAnimationFrame(animer);
-    return () => cancelAnimationFrame(raf);
+    const actualiser = () => {
+      cancelAnimationFrame(raf);
+      setPos({ x: 86, y: 76 });
+      if (enBalade && !motion.matches && !document.hidden) raf = requestAnimationFrame(animer);
+    };
+    actualiser();
+    motion.addEventListener('change', actualiser);
+    document.addEventListener('visibilitychange', actualiser);
+    return () => {
+      cancelAnimationFrame(raf);
+      motion.removeEventListener('change', actualiser);
+      document.removeEventListener('visibilitychange', actualiser);
+    };
   }, [enBalade]);
 
   // Défilement automatique des messages
