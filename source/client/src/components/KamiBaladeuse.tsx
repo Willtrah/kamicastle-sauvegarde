@@ -7,6 +7,7 @@ import {
 } from '../nexus';
 import { PALETTES } from '../studio/api';
 import { useStudio } from '../studio/Studio';
+import { arreterVoixKami, parlerVoixKami } from '../utils/voix-kami';
 import './kami-baladeuse.css';
 
 interface MessageKami {
@@ -23,39 +24,6 @@ const BULLES_BALADE = [
   'Coucou 🪐 Je suis Kami, ta planète rose ! Touche-moi pour entendre ma vraie voix kawaii 🎶',
   'Si le Nexus dépasse 1 000 000 Hz, dis-moi « remets à zéro » ou clique sur ⟲ 0 Hz ! ⚡',
 ];
-
-/** Synthétiseur WebAudio Kawaii (carillon cristallin d'anime quand Kami parle) */
-function jouerMelodieKawaii(longueur = 5) {
-  try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    // Gamme pentatonique aiguë kawaii (Do6, Ré6, Mi6, Sol6, La6, Do7)
-    const notes = [1046.5, 1174.66, 1318.51, 1567.98, 1760.0, 2093.0];
-    const nb = Math.min(8, Math.max(3, longueur));
-    for (let i = 0; i < nb; i++) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-      const freq = notes[(i * 2 + Math.floor(Math.random() * 2)) % notes.length]!;
-      const start = ctx.currentTime + i * 0.065;
-      osc.frequency.setValueAtTime(freq, start);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.06, start + 0.055);
-      gain.gain.setValueAtTime(0.001, start);
-      gain.gain.exponentialRampToValueAtTime(0.055, start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.11);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + 0.12);
-    }
-    setTimeout(() => {
-      ctx.close().catch(() => {});
-    }, nb * 90 + 250);
-  } catch {
-    /* Audio bloqué ou indisponible */
-  }
-}
 
 /** Avatar SVG 3D de la Planète Rose Kawaii Kami (anneau tournant, ruban rose, yeux brillants qui suivent le doigt) */
 function KamiRoseSvg({
@@ -257,7 +225,17 @@ export function KamiBaladeuse({
 
   const msgEndRef = useRef<HTMLDivElement | null>(null);
   const recoRef = useRef<{ stop: () => void } | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const arreterMaVoix = useRef<(() => void) | null>(null);
+  const montee = useRef(false);
+  useEffect(() => {
+    montee.current = true;
+    return () => {
+      montee.current = false;
+      arreterMaVoix.current?.();
+      recoRef.current?.stop();
+    };
+  }, []);
+  useEffect(() => { if (!voixActive) arreterMaVoix.current?.(); }, [voixActive]);
 
   const enBalade = baladeActive && !ouvert;
 
@@ -265,33 +243,11 @@ export function KamiBaladeuse({
   const parlerKawaii = useCallback(
     (texte: string, audioKey = 'bienvenue', forcer = false) => {
       if (!voixActive && !forcer) return;
-      jouerMelodieKawaii(3);
-      setParle(true);
-      try {
-        if (audioRef.current) {
-          audioRef.current.pause();
-          audioRef.current.currentTime = 0;
-        }
-        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
-        const src = `${import.meta.env.BASE_URL}audio/kami-voix/${audioKey}.mp3`;
-        const audio = new Audio(src);
-        audio.preload = 'auto';
-        audioRef.current = audio;
-        audio.onended = () => setParle(false);
-        audio.onerror = () => setParle(false);
-        const p = audio.play();
-        if (p !== undefined) {
-          p.catch(() => {
-            setParle(false);
-          });
-        }
-        setTimeout(() => setParle(false), Math.min(11000, Math.max(2500, texte.length * 65)));
-        return;
-      } catch {
-        setTimeout(() => setParle(false), 1800);
-      }
+      // Même canal que la grande planète : nouvelle réplique = ancienne voix arrêtée.
+      arreterMaVoix.current = parlerVoixKami(audioKey || texte, {
+        onDebut: () => { if (montee.current) setParle(true); },
+        onFin: () => { if (montee.current) setParle(false); },
+      });
     },
     [voixActive],
   );
@@ -556,6 +512,7 @@ export function KamiBaladeuse({
     }
 
     try {
+      arreterVoixKami();
       const recognition = new SpeechRec() as {
         lang: string;
         interimResults: boolean;
@@ -580,7 +537,6 @@ export function KamiBaladeuse({
       recognition.onend = () => setEcoute(false);
       recoRef.current = recognition;
       setEcoute(true);
-      jouerMelodieKawaii(3);
       recognition.start();
     } catch {
       setEcoute(false);

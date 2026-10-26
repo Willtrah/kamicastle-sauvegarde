@@ -1,11 +1,15 @@
 import { isStudioSoundEnabled } from './sound';
 
-let audioCourant: HTMLAudioElement | null = null;
+// Un seul canal de parole pour les deux planètes, Sakura et Pantin 24.
+// Chaque appel reçoit son propre arrêt : démonter l'ancien locuteur ne coupe pas le suivant.
+let arretCourant: (() => void) | null = null;
+let arretCarillon: (() => void) | null = null;
 
 /** Carillon cristallin pentatonique kawaii quand Kami prend la parole */
 export function jouerCarillonKawaii(longueur = 3) {
   try {
-    if (!isStudioSoundEnabled()) return;
+    arretCarillon?.();
+    if (!isStudioSoundEnabled() || document.hidden || arretCourant) return;
     const AudioCtx =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -29,9 +33,22 @@ export function jouerCarillonKawaii(longueur = 3) {
       osc.start(start);
       osc.stop(start + 0.115);
     }
-    setTimeout(() => {
-      ctx.close().catch(() => {});
-    }, nb * 85 + 220);
+    let ferme = false;
+    const fermer = () => {
+      if (ferme) return;
+      ferme = true;
+      clearTimeout(timer);
+      window.removeEventListener('kami-studio-sound-change', surSon);
+      document.removeEventListener('visibilitychange', surVisibilite);
+      if (arretCarillon === fermer) arretCarillon = null;
+      void ctx.close().catch(() => {});
+    };
+    const surSon = () => { if (!isStudioSoundEnabled()) fermer(); };
+    const surVisibilite = () => { if (document.hidden) fermer(); };
+    const timer = setTimeout(fermer, nb * 85 + 220);
+    arretCarillon = fermer;
+    window.addEventListener('kami-studio-sound-change', surSon);
+    document.addEventListener('visibilitychange', surVisibilite);
   } catch {
     /* Audio bloqué ou indisponible */
   }
@@ -131,12 +148,9 @@ export function choisirCleVoixKami(texte: string, defaut: CleVoixKami = 'planete
 
 /** Arrête toute voix en cours (neurale ou synthèse navigateur) */
 export function arreterVoixKami() {
+  arretCourant?.();
+  arretCarillon?.();
   try {
-    if (audioCourant) {
-      audioCourant.pause();
-      audioCourant.currentTime = 0;
-      audioCourant = null;
-    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -157,86 +171,89 @@ export function parlerVoixKami(
     onDebut?: () => void;
     onFin?: () => void;
   },
-) {
-  const forcer = options?.forcer ?? false;
-  if (!forcer && !isStudioSoundEnabled()) {
+) : () => void {
+  // « Relire » peut outrepasser le silence propre au personnage, jamais le bouton Son coupé.
+  if (!isStudioSoundEnabled() || document.hidden) {
+    arreterVoixKami();
     options?.onFin?.();
-    return;
+    return () => {};
   }
 
-  const cle: CleVoixKami =
-    cleOuTexte in CLES_CONNUES
-      ? (cleOuTexte as CleVoixKami)
-      : choisirCleVoixKami(cleOuTexte, 'planete-trouve-exact');
+  const fichier = fichierVoixKami(cleOuTexte);
+  if (!fichier) { options?.onFin?.(); return () => {}; }
 
   arreterVoixKami();
-  if (options?.carillon !== false) {
+  if (options?.carillon === true) {
     jouerCarillonKawaii(3);
   }
-  options?.onDebut?.();
-
+  let termine = false;
+  let commence = false;
+  let audio: HTMLAudioElement | null = null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const surSon = () => { if (!isStudioSoundEnabled()) finir(); };
+  const surVisibilite = () => { if (document.hidden) finir(); };
+  const finir = () => {
+    if (termine) return;
+    termine = true;
+    clearTimeout(timer);
+    window.removeEventListener('kami-studio-sound-change', surSon);
+    document.removeEventListener('visibilitychange', surVisibilite);
+    if (audio) {
+      audio.onended = null;
+      audio.onerror = null;
+      audio.onplaying = null;
+      audio.pause();
+      try { audio.currentTime = 0; } catch { /* média pas encore chargé */ }
+    }
+    if (arretCourant === finir) { arretCourant = null; arretCarillon?.(); }
+    options?.onFin?.();
+  };
+  const debut = () => {
+    // Une promesse play() de l'ancien locuteur peut se résoudre après son remplacement.
+    if (termine || arretCourant !== finir) { audio?.pause(); return; }
+    if (!isStudioSoundEnabled() || document.hidden) { finir(); return; }
+    if (!commence) { commence = true; options?.onDebut?.(); }
+  };
+  arretCourant = finir;
+  window.addEventListener('kami-studio-sound-change', surSon);
+  document.addEventListener('visibilitychange', surVisibilite);
   try {
-    const src = `${import.meta.env.BASE_URL}audio/kami-voix/${cle}.mp3`;
-    const audio = new Audio(src);
+    const src = `${import.meta.env.BASE_URL}audio/kami-voix/${fichier}.mp3`;
+    audio = new Audio(src);
     audio.preload = 'auto';
-    audioCourant = audio;
-    let termine = false;
-    const finir = () => {
-      if (termine) return;
-      termine = true;
-      options?.onFin?.();
-    };
     audio.onended = finir;
     audio.onerror = finir;
+    audio.onplaying = debut;
+    timer = setTimeout(finir, 30000);
     const p = audio.play();
-    if (p !== undefined) {
-      p.catch(() => finir());
-    }
-    setTimeout(finir, 11500);
+    if (p !== undefined) void p.then(debut, finir);
   } catch {
-    options?.onFin?.();
+    finir();
   }
+  return finir;
 }
 
-const CLES_CONNUES: Record<CleVoixKami, true> = {
-  bienvenue: true,
-  'balade-1': true,
-  'balade-2': true,
-  'balade-3': true,
-  'balade-4': true,
-  'zero-hz': true,
-  'max-hz': true,
-  glace: true,
-  nexus: true,
-  clair: true,
-  sombre: true,
-  bleu: true,
-  rouge: true,
-  'palette-sakura': true,
-  'palette-emeraude': true,
-  'palette-amethyste': true,
-  'palette-ambre': true,
-  cutout: true,
-  layout: true,
-  mapping: true,
-  titre: true,
-  aide: true,
-  'planete-bonjour': true,
-  'planete-trouve-exact': true,
-  'planete-trouve-proche': true,
-  'planete-cutout': true,
-  'planete-layout': true,
-  'planete-mapping': true,
-  'planete-profil': true,
-  'planete-france': true,
-  'planete-teletravail': true,
-  'planete-recentes': true,
-  'planete-tout': true,
-  'planete-aucun': true,
-  'planete-site': true,
-  'planete-ile-posecle': true,
-  'planete-ile-visite': true,
-  'planete-chatouille': true,
-  'eden-bienvenue': true,
-  'pantin-bravo': true,
+/** Inventaire réel : pas de 404 ni de confirmation vocale inventée pour une clé inconnue. */
+export const FICHIERS_VOIX_KAMI = [
+  'aide', 'bienvenue', 'boost_infini', 'eden-bienvenue', 'filtre_cutout', 'filtre_layout',
+  'filtre_lille', 'filtre_mapping', 'filtre_tout', 'mode_clair', 'mode_glace', 'mode_sombre',
+  'nexus_bleu', 'nexus_rouge', 'palette_argent', 'palette_aurore', 'palette_braise',
+  'palette_elfique', 'palette_nuit', 'palette_sakura', 'pantin-bravo', 'planete-aucun',
+  'planete-bonjour', 'planete-chatouille', 'planete-cutout', 'planete-france',
+  'planete-ile-posecle', 'planete-ile-visite', 'planete-layout', 'planete-mapping',
+  'planete-profil', 'planete-recentes', 'planete-site', 'planete-teletravail', 'planete-tout',
+  'planete-trouve-exact', 'planete-trouve-proche', 'rappel_code', 'titre_modifie', 'zero_hz',
+] as const;
+const fichiers = new Set<string>(FICHIERS_VOIX_KAMI);
+const alias: Readonly<Record<string, string>> = {
+  'zero-hz': 'zero_hz', 'max-hz': 'boost_infini', glace: 'mode_glace', clair: 'mode_clair',
+  sombre: 'mode_sombre', bleu: 'nexus_bleu', rouge: 'nexus_rouge',
+  'palette-sakura': 'palette_sakura', cutout: 'filtre_cutout', layout: 'filtre_layout',
+  mapping: 'filtre_mapping', titre: 'titre_modifie',
 };
+export function fichierVoixKami(cleOuTexte: string): string | null {
+  if (fichiers.has(cleOuTexte)) return cleOuTexte;
+  if (Object.hasOwn(alias, cleOuTexte)) return alias[cleOuTexte]!;
+  if (/^[a-z0-9_-]+$/i.test(cleOuTexte)) return null;
+  return choisirCleVoixKami(cleOuTexte);
+}
