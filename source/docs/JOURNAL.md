@@ -316,3 +316,10 @@ Modèle :
 - Contrôles locaux : TypeScript 0 erreur, 114/114 tests, build 5,72 s sans avertissement. Six tests audio couvrent le chevauchement, les promesses tardives, le silence, la page masquée, autoplay et l'inventaire des MP3.
 - Publication : PR dédiée sur la branche codex/voix-kami-20261026 à partir du main courant 6c2db570 ; vérifier le workflow et le bundle public après fusion.
 - Suite séparée : planète orbitale nacrée ; Sakura en mouvement réduit et correction des décors superposés. EdenSakuraCanvas.tsx reste hors de ce premier commit. Catalogue : audit de provenance avant ajout, les 166 lignes existantes ne sont pas toutes des annonces détaillées vérifiées.
+## 2026-10-26 — Codex — Lot lecture, demande directe de Joanna
+
+Priorité : simplicité, lisibilité et publication décroissante plutôt que score. Trois présentations du même moteur : Essentiel (défaut), Studio, Immersion. Ce ne sont pas des restaurations exactes des anciens builds. Les fonctionnalités et annonces sont communes. Essentiel affiche toute la liste dès l’accueil, sans canvas. Les dimensions restent accessibles dans Immersion. Kami flottante n’est montée que sous Nexus ; stationnaire par défaut, balade volontaire périphérique lente, arrêt en mouvement réduit et page masquée. Les voix partagent toujours le canal unique du lot précédent.
+
+Contrôles : TypeScript sans erreur ; 118 tests réussis ; build sans warning. Recette mobile 390x844 : zéro canvas, zéro planète flottante, pas de débordement horizontal, 156 cartes du jeu local de 166 entrées. Ce jeu local ne prouve pas la validité des annonces. Production : 75 offres issues du snapshot serveur au contrôle précédent. Conservation historique à traiter au lot suivant ; ne pas réinjecter les annonces manuelles non confirmées comme ouvertes.
+
+Fichiers du lot : App.tsx, main.tsx, PresentationSite.tsx, lecture.css, ordre-publication.ts et test, KamiBaladeuse.tsx et CSS. Retouches de planète/Sakura laissées séparées en travail local.

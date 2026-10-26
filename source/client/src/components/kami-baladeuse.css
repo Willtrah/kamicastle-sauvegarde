@@ -71,8 +71,8 @@
 }
 
 @keyframes kami-kawaii-bounce {
-  from { transform: translateY(0) scale(1.02) rotate(-3deg); }
-  to   { transform: translateY(-7px) scale(1.1) rotate(4deg); }
+  from { transform: translateY(0); }
+  to   { transform: translateY(-2px); }
 }
 
 .kami-roaming-svg {
@@ -429,3 +429,5 @@
     font-size: 0.69rem;
   }
 }
+
+@media (prefers-reduced-motion: reduce) { .kami-roaming-actor *, .kami-roaming-btn { animation: none !important; transition: none !important; } }
