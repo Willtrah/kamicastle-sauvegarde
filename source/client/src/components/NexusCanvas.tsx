@@ -1,3 +1,4 @@
+import { cadenceToile } from '../utils/cadence-toile';
 import { useEffect, useRef } from 'react';
 import { encresNexus } from '../nexus';
 
@@ -39,9 +40,11 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
     let W = 0, H = 0, raf = 0;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
+    // 1,25 pixel par point, et pas de réallocation quand la barre d'adresse du téléphone bouge.
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth; H = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      if (W && window.innerWidth === W && window.innerHeight <= H && cv.width) return;
+      H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight; W = window.innerWidth;
       cv.width = W * dpr; cv.height = H * dpr;
       cv.style.width = `${W}px`; cv.style.height = `${H}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -135,9 +138,19 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       }
     };
 
-    const render = () => {
-      t += 0.016;
-      scanY = (scanY + 1.2) % (H + 80);
+    // 30 images par seconde au plus, pause onglet caché ; k garde la vitesse d'origine (pensée pour 60 i/s).
+    let precedent = 0, k = 1;
+    const reveil = () => { if (!raf) raf = requestAnimationFrame(render); };
+    const cadence = cadenceToile(cv, 30, reveil);
+    const render = (now: number = performance.now()) => {
+      raf = 0;
+      const etape = cadence.passe(now);
+      if (etape === 'dormir') { precedent = 0; return; }
+      if (etape === 'attendre') { raf = requestAnimationFrame(render); return; }
+      k = precedent ? Math.min(3, (now - precedent) / 16.7) : 1;
+      precedent = now;
+      t += 0.016 * k;
+      scanY = (scanY + 1.2 * k) % (H + 80);
       pointer.x += (pointer.tx - pointer.x) * 0.06;
       pointer.y += (pointer.ty - pointer.y) * 0.06;
 
@@ -149,7 +162,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       const E = encresNexus();
       const K = E.derive;
 
-      t += 0.016 * (fusion <= 0 ? 0.05 : 1 + overdrive * 2.2);
+      t += 0.016 * k * (fusion <= 0 ? 0.05 : 1 + overdrive * 2.2);
       scanY = (scanY + 1.2 * (1 + overdrive * 1.8)) % (H + 80);
 
       ctx.clearRect(0, 0, W, H);
@@ -171,7 +184,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
       const matFontSize = 14;
       ctx.font = `${matFontSize}px monospace`;
       for (const col of matrixCols) {
-        col.y += col.speed * (1 + chaos * 1.5);
+        col.y += col.speed * k * (1 + chaos * 1.5);
         if (col.y > H + col.chars.length * matFontSize * 1.2) {
           col.y = -col.chars.length * matFontSize - Math.random() * 600;
           col.x = Math.random() * W;
@@ -307,7 +320,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
 
       // ── Cubes quantiques 3D ───────────────────────────────────────────────
       for (const c of cubes) {
-        c.x += c.vx; c.y += c.vy; c.z += c.vz; c.rot += c.vRot;
+        c.x += c.vx * k; c.y += c.vy * k; c.z += c.vz * k; c.rot += c.vRot * k;
         if (c.z <= 0.05 || Math.abs(c.x) > 2.5 || Math.abs(c.y) > 2.5) {
           c.x = (Math.random() - 0.5) * 2.2; c.y = (Math.random() - 0.5) * 1.8; c.z = 1.8 + Math.random() * 0.4;
         }
@@ -324,7 +337,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
 
       // ── Particules digitales ──────────────────────────────────────────────
       for (const p of particles) {
-        p.x += p.vx; p.y += p.vy;
+        p.x += p.vx * k; p.y += p.vy * k;
         if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
         if (p.x < -10 || p.x > W + 10) p.x = Math.random() * W;
         const pHue = chaos > 0.28 ? Math.round(E.a + chaos * 90 * K * Math.sin(p.x * 0.01) + 360) % 360 : E.a;
@@ -381,6 +394,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
 
     return () => {
       cancelAnimationFrame(raf);
+      cadence.arreter();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
       matrixCols = [];

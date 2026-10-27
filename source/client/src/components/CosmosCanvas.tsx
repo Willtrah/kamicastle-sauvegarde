@@ -797,7 +797,8 @@ export function CosmosCanvas({
     });
 
     // Ice Crystals (Snowflakes + Hexagonal H2O Molecules + Diamond Shards + 999Hz Quantum Cubes)
-    const ICE_COUNT = 176;
+    // Sur téléphone, moins de cristaux (chacun a son halo dégradé à chaque image) : l'écran est aussi plus petit.
+    const ICE_COUNT = W < 700 ? 64 : 176;
     const iceCrystals: IceCrystal[] = Array.from({ length: ICE_COUNT }, (_, i) => {
       const z = i < 18 ? 0.95 + Math.random() * 0.45 : 0.35 + Math.random() * 0.75;
       const type: IceCrystal['type'] =
@@ -1024,7 +1025,9 @@ export function CosmosCanvas({
       if (reduced.matches || document.hidden) return;
       // 30 images par seconde au plus ; le temps suit l'horloge, pas le nombre d'images.
       if (precedent && now - precedent < 31) { raf = requestAnimationFrame(draw); return; }
-      t += precedent ? Math.min(0.05, (now - precedent) / 1000) : 0.016;
+      // k : vitesse d'origine (pensée pour 60 i/s) quelle que soit la cadence.
+      const k = precedent ? Math.min(3, (now - precedent) / 16.7) : 1;
+      t += 0.016 * k;
       precedent = now;
       mouse.x += (mouse.tx - mouse.x) * 0.06;
       mouse.y += (mouse.ty - mouse.y) * 0.06;
@@ -1053,8 +1056,8 @@ export function CosmosCanvas({
       // 2. Deep Volumetric Nebulae / Glacial Aurora Clouds
       if (!videoOverlay) {
         for (const orb of orbs) {
-          orb.x += orb.vx;
-          orb.y += orb.vy;
+          orb.x += (orb.vx) * k;
+          orb.y += (orb.vy) * k;
           if (orb.x < 0.05 || orb.x > 0.95) orb.vx *= -1;
           if (orb.y < 0.05 || orb.y > 0.95) orb.vy *= -1;
 
@@ -1186,7 +1189,7 @@ export function CosmosCanvas({
         }
         for (let i = iceFractures.length - 1; i >= 0; i--) {
           const fr = iceFractures[i]!;
-          fr.life++;
+          fr.life += k;
           const prog = Math.min(1, fr.life / 12);
           const fade = fr.life < 25 ? 1 : Math.max(0, 1 - (fr.life - 25) / (fr.maxLife - 25));
           ctx.save();
@@ -1230,9 +1233,9 @@ export function CosmosCanvas({
         for (let i = frostGusts.length - 1; i >= 0; i--) {
           const fg = frostGusts[i];
           if (!fg) continue;
-          fg.x += fg.vx;
-          fg.y += fg.vy;
-          fg.life++;
+          fg.x += (fg.vx) * k;
+          fg.y += (fg.vy) * k;
+          fg.life += k;
           const p = fg.life / fg.maxLife;
           const fade = p < 0.2 ? p / 0.2 : Math.pow(Math.max(0, 1 - p), 1.3);
           const speedMag = Math.hypot(fg.vx, fg.vy) || 1;
@@ -1261,9 +1264,9 @@ export function CosmosCanvas({
         // 5f. Flocons dendritiques, Molécules H2O, Éclats de cristal & Cubes Quantiques 999Hz
         const moleculePositions: { x: number; y: number; alpha: number }[] = [];
         for (const ic of iceCrystals) {
-          ic.x += ic.vx + Math.sin(t * 1.1 + ic.shimmerPhase) * 0.35;
-          ic.y += ic.vy + Math.cos(t * 0.9 + ic.shimmerPhase) * 0.2;
-          ic.angle += ic.spin;
+          ic.x += (ic.vx + Math.sin(t * 1.1 + ic.shimmerPhase) * 0.35) * k;
+          ic.y += (ic.vy + Math.cos(t * 0.9 + ic.shimmerPhase) * 0.2) * k;
+          ic.angle += (ic.spin) * k;
 
           if (ic.x > W + 35) ic.x = -35;
           if (ic.x < -35) ic.x = W + 35;
@@ -1308,9 +1311,9 @@ export function CosmosCanvas({
       } else {
         // Mode Astral Classique : Spores lumineuses
         for (const sp of spores) {
-          sp.x += sp.vx + Math.sin(t * 0.8 + sp.angle) * 0.16;
-          sp.y += sp.vy;
-          sp.angle += sp.spin;
+          sp.x += (sp.vx + Math.sin(t * 0.8 + sp.angle) * 0.16) * k;
+          sp.y += (sp.vy) * k;
+          sp.angle += (sp.spin) * k;
           if (sp.y < -20) {
             sp.y = H + 20;
             sp.x = Math.random() * W;
@@ -1373,9 +1376,9 @@ export function CosmosCanvas({
       for (let i = blueStreaks.length - 1; i >= 0; i--) {
         const bs = blueStreaks[i];
         if (!bs) continue;
-        bs.x += bs.vx;
-        bs.y += bs.vy;
-        bs.life++;
+        bs.x += (bs.vx) * k;
+        bs.y += (bs.vy) * k;
+        bs.life += k;
 
         const p = bs.life / bs.maxLife;
         const fade = p < 0.2 ? p / 0.2 : Math.pow(Math.max(0, 1 - p), 1.4);
@@ -1431,9 +1434,9 @@ export function CosmosCanvas({
       for (let i = meteors.length - 1; i >= 0; i--) {
         const m = meteors[i];
         if (!m) continue;
-        m.x += m.vx;
-        m.y += m.vy;
-        m.life++;
+        m.x += (m.vx) * k;
+        m.y += (m.vy) * k;
+        m.life += k;
 
         const p = m.life / m.maxLife;
         // maxLife est fractionnaire : la dernière frame peut dépasser 1.
@@ -1515,9 +1518,9 @@ export function CosmosCanvas({
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
         if (!sp) continue;
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.life++;
+        sp.x += (sp.vx) * k;
+        sp.y += (sp.vy) * k;
+        sp.life += k;
         const spAlpha = (1 - sp.life / sp.maxLife) * (dark || ice ? 0.9 : 0.48);
         if (sp.isStar) {
           drawFourPointStar(
