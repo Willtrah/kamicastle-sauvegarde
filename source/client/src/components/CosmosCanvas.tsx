@@ -161,8 +161,8 @@ export function CosmosCanvas({
     // Sur téléphone, la barre d'adresse qui se replie au défilement déclenche « resize » : on ne
     // réalloue la toile que si la largeur change ou si la hauteur grandit (elle garde la plus grande).
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      if (W && window.innerWidth === W && window.innerHeight <= H && cv.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, leger ? 1 : 1.25);
+      if (W && window.innerWidth === W && window.innerHeight <= H && cv.width && cv.width === Math.floor(W * dpr)) return;
       H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight;
       W = window.innerWidth;
       cv.width = W * dpr;
@@ -1037,11 +1037,11 @@ export function CosmosCanvas({
       raf = 0;
       if (reduced.matches || document.hidden) return;
       // 30 images par seconde au plus ; le temps suit l'horloge, pas le nombre d'images.
-      if (precedent && now - precedent < 31) { raf = requestAnimationFrame(draw); return; }
+      if (precedent && now - precedent < (leger ? 40 : 31)) { raf = requestAnimationFrame(draw); return; }
       // k : vitesse d'origine (pensée pour 60 i/s) quelle que soit la cadence.
       const k = precedent ? Math.min(3, (now - precedent) / 16.7) : 1;
       // Plus de la moitié des images à plus de 50 ms sur les 3 premières secondes : on passe en mode léger.
-      if (!leger && precedent && mesures < 90) { mesures++; if (now - precedent > 50) lent++; if (mesures === 90 && lent > 45) { leger = true; document.documentElement.dataset.leger = 'true'; } }
+      if (!leger && precedent && mesures < 90) { mesures++; if (now - precedent > 50) lent++; if (mesures === 90 && lent > 45) { leger = true; document.documentElement.dataset.leger = 'true'; resize(); } }
       t += 0.016 * k;
       precedent = now;
       mouse.x += (mouse.tx - mouse.x) * 0.06;
