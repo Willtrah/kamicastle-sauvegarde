@@ -1,0 +1,72 @@
+/**
+ * La veille automatique : le serveur relit les sources d'annonces (veille/veille.php),
+ * vérifie les liens, et le site affiche le dernier résultat. Si le serveur ne répond pas,
+ * le site garde les annonces vérifiées enregistrées lors de la dernière mise en ligne.
+ */
+import { offreSchema, offresFichierSchema, sourcesFichierSchema, type Offre, type OffresFichier, type SourcesFichier } from '@shared/types';
+
+export interface EtatVeille {
+  offres: OffresFichier;
+  sources: SourcesFichier | null;
+  /** Date de la dernière lecture réussie (ISO). */
+  maj: string;
+  ageSec: number;
+  /** Au-delà de cet âge (en secondes), la veille relit les sources. */
+  intervalle: number;
+  enCours: boolean;
+}
+
+const adresse = (action: string) => `${import.meta.env.BASE_URL}veille/veille.php?a=${action}`;
+
+/** Accepte un fichier dont quelques annonces seulement sont invalides : on garde les autres. */
+function lireOffres(brut: unknown, maj: string): OffresFichier | null {
+  const complet = offresFichierSchema.safeParse(brut);
+  if (complet.success) return complet.data;
+  const liste = (brut as { offres?: unknown } | null)?.offres;
+  if (!Array.isArray(liste)) return null;
+  const vues = new Set<string>();
+  const valides: Offre[] = [];
+  for (const o of liste) {
+    const r = offreSchema.safeParse(o);
+    if (r.success && !vues.has(r.data.id) && r.data.origine === 'reelle') { vues.add(r.data.id); valides.push(r.data); }
+  }
+  return { version: 1, origine: 'reelle', genereLe: maj, offres: valides };
+}
+
+/** Dernier état connu de la veille ; null si le serveur ne répond pas ou n'a encore rien lu. */
+export async function chargerVeille(signal?: AbortSignal): Promise<EtatVeille | null> {
+  try {
+    const r = await fetch(adresse('etat'), { signal, cache: 'no-store' });
+    if (!r.ok) return null;
+    const j = (await r.json()) as Record<string, unknown>;
+    if (!j || j.ok !== true || j.vide || typeof j.maj !== 'string') return null;
+    const offres = lireOffres(j.offres, j.maj);
+    if (!offres) return null;
+    const sources = sourcesFichierSchema.safeParse(j.sources);
+    return {
+      offres,
+      sources: sources.success ? sources.data : null,
+      maj: j.maj,
+      ageSec: typeof j.ageSec === 'number' ? j.ageSec : 0,
+      intervalle: typeof j.intervalle === 'number' ? j.intervalle : 21600,
+      enCours: j.enCours === true,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export type ReponseRafraichir = 'demarre' | 'frais' | 'en_cours' | 'indisponible';
+
+/** Demande au serveur de relire les sources (il refuse poliment si la veille est déjà fraîche). */
+export async function demanderRafraichissement(force = false, signal?: AbortSignal): Promise<ReponseRafraichir> {
+  try {
+    const r = await fetch(adresse('rafraichir') + (force ? '&force=1' : ''), { signal, cache: 'no-store' });
+    if (!r.ok) return 'indisponible';
+    const j = (await r.json()) as { ok?: boolean; demarre?: boolean; raison?: string };
+    if (j.demarre) return 'demarre';
+    return j.raison === 'en_cours' ? 'en_cours' : 'frais';
+  } catch {
+    return 'indisponible';
+  }
+}
