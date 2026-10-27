@@ -44,6 +44,8 @@ export default defineConfig({
       output: { manualChunks(id) { if (id.replaceAll('\\', '/').includes('/node_modules/three/')) return 'three-igloo'; } },
       input: {
         index: path.resolve(root, "client", "index.html"),
+        historique18: path.resolve(root, "client", "historique-20261018.html"),
+        historique25: path.resolve(root, "client", "historique-20261025.html"),
         constellation: path.resolve(root, "client", "constellation.html"),
       },
     },
