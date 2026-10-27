@@ -1,4 +1,3 @@
-import { appareilModeste } from '../utils/appareil';
 import { useEffect, useRef } from 'react';
 
 interface Star {
@@ -130,10 +129,6 @@ export function CosmosCanvas({
     if (!ctx0) return;
     // `ctx` peut viser un calque hors écran le temps de peindre le paysage de glace (voir 5).
     let ctx: CanvasRenderingContext2D = ctx0;
-    // Mode léger : téléphone modeste, ou images trop lentes mesurées en cours de route.
-    let leger = appareilModeste() || document.documentElement.dataset.leger === 'true';
-    if (leger) document.documentElement.dataset.leger = 'true';
-    let lent = 0, mesures = 0;
 
     let raf = 0;
     let W = 0;
@@ -157,11 +152,11 @@ export function CosmosCanvas({
       active: false,
     };
 
-    // Fond : 1,25 pixel par point suffit (2 coûtait 2,5 fois plus à chaque image sur téléphone).
+    // Netteté d'origine (jusqu'à 2 pixels par point).
     // Sur téléphone, la barre d'adresse qui se replie au défilement déclenche « resize » : on ne
     // réalloue la toile que si la largeur change ou si la hauteur grandit (elle garde la plus grande).
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, leger ? 1 : 1.25);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       if (W && window.innerWidth === W && window.innerHeight <= H && cv.width && cv.width === Math.floor(W * dpr)) return;
       H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight;
       W = window.innerWidth;
@@ -805,7 +800,7 @@ export function CosmosCanvas({
 
     // Ice Crystals (Snowflakes + Hexagonal H2O Molecules + Diamond Shards + 999Hz Quantum Cubes)
     // Sur téléphone, moins de cristaux (chacun a son halo dégradé à chaque image) : l'écran est aussi plus petit.
-    const ICE_COUNT = W < 700 ? 64 : 176;
+    const ICE_COUNT = 176;
     const iceCrystals: IceCrystal[] = Array.from({ length: ICE_COUNT }, (_, i) => {
       const z = i < 18 ? 0.95 + Math.random() * 0.45 : 0.35 + Math.random() * 0.75;
       const type: IceCrystal['type'] =
@@ -1037,11 +1032,9 @@ export function CosmosCanvas({
       raf = 0;
       if (reduced.matches || document.hidden) return;
       // 30 images par seconde au plus ; le temps suit l'horloge, pas le nombre d'images.
-      if (precedent && now - precedent < (leger ? 40 : 31)) { raf = requestAnimationFrame(draw); return; }
+      if (precedent && now - precedent < 31) { raf = requestAnimationFrame(draw); return; }
       // k : vitesse d'origine (pensée pour 60 i/s) quelle que soit la cadence.
       const k = precedent ? Math.min(3, (now - precedent) / 16.7) : 1;
-      // Plus de la moitié des images à plus de 50 ms sur les 3 premières secondes : on passe en mode léger.
-      if (!leger && precedent && mesures < 90) { mesures++; if (now - precedent > 50) lent++; if (mesures === 90 && lent > 45) { leger = true; document.documentElement.dataset.leger = 'true'; resize(); } }
       t += 0.016 * k;
       precedent = now;
       mouse.x += (mouse.tx - mouse.x) * 0.06;
@@ -1156,7 +1149,7 @@ export function CosmosCanvas({
       const nearCursorStars: { sx: number; sy: number; hue: number; dist: number }[] = [];
 
       // Mode léger : une étoile sur deux.
-      for (let si = 0; si < stars.length; si += leger ? 2 : 1) {
+      for (let si = 0; si < stars.length; si++) {
         const s = stars[si]!;
         const sx = ((s.x * W - parallaxX * s.z) % W + W) % W;
         const sy = ((s.y * H - parallaxY * s.z) % H + H) % H;
@@ -1202,9 +1195,9 @@ export function CosmosCanvas({
       // 5. KAGUYA ICE DIMENSION: Colonnes Boréales, Montagnes de Glace Géantes, Lac Fracturé, Cristaux 3D & Molécules
       if (ice) {
         // 5a–5d. Le paysage (aurores, montagnes, lac, grands cristaux) bouge lentement : il est peint sur
-        // son propre calque, 8 fois par seconde (5 en mode léger) et en résolution réduite, puis recopié.
-        const echelle = leger ? 0.5 : 0.75;
-        if (paysageCtx && (now - paysageMaj > (leger ? 200 : 125) || paysageW !== W || paysageH !== H || paysageE !== echelle)) {
+        // son propre calque, 15 fois par seconde, à la définition de l'écran (aussi net qu'avant), puis recopié.
+        const echelle = Math.min(window.devicePixelRatio || 1, 2);
+        if (paysageCtx && (now - paysageMaj > 66 || paysageW !== W || paysageH !== H || paysageE !== echelle)) {
           paysageMaj = now;
           if (paysageW !== W || paysageH !== H || paysageE !== echelle) {
             paysageW = W; paysageH = H; paysageE = echelle;
@@ -1310,7 +1303,7 @@ export function CosmosCanvas({
 
         // 5f. Flocons dendritiques, Molécules H2O, Éclats de cristal & Cubes Quantiques 999Hz
         const moleculePositions: { x: number; y: number; alpha: number }[] = [];
-        const nbCristaux = leger ? Math.min(28, iceCrystals.length) : iceCrystals.length;
+        const nbCristaux = iceCrystals.length;
         for (let ci = 0; ci < nbCristaux; ci++) {
           const ic = iceCrystals[ci]!;
           ic.x += (ic.vx + Math.sin(t * 1.1 + ic.shimmerPhase) * 0.35) * k;
