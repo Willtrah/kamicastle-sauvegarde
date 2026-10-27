@@ -142,7 +142,7 @@ function Perforations(){return <span className="perfs" aria-hidden="true"><i/><b
 export default function App() {
   const [presentation,setPresentation]=useState<Presentation>(lirePresentation);
   const immersif=presentation==='immersif';
-  useEffect(()=>{document.documentElement.dataset.presentation=presentation;try{localStorage.setItem('kami-presentation-v1',presentation);}catch{/* mémoire seule */}},[presentation]);
+  useEffect(()=>{document.documentElement.dataset.presentation=presentation;try{localStorage.setItem('kami-presentation-v2',presentation);}catch{/* mémoire seule */}},[presentation]);
   const [route,setRoute]=useState(()=>location.hash.slice(1)||'today');
   const [lecture]=useState(()=>{try{return lireEtat(localStorage);}catch{return {etat:etatVide(),erreur:'Stockage inaccessible.'};}});
   const [local,setLocal]=useState(lecture.etat), [storageError,setStorageError]=useState(lecture.erreur);
@@ -247,26 +247,36 @@ export default function App() {
     }
     setEden(next);
   };
-  const [offresVeille,setOffresVeille]=useState<Offre[]>([]);
+  const [offresVeille,setOffresVeille]=useState<Offre[]|null>(null);
+  const [historique,setHistorique]=useState<Offre[]>([]);
+  useEffect(()=>{
+    const c=new AbortController();
+    void fetch(`${import.meta.env.BASE_URL}data/historique_initial.json`,{signal:c.signal}).then(r=>{if(!r.ok)throw Error('archive');return r.json();}).then(j=>{
+      const r=offresFichierSchema.safeParse(j);
+      if(r.success&&!c.signal.aborted)setHistorique(prev=>dedoublonner([...prev,...r.data.offres]));
+    }).catch(()=>{/* Le serveur fournit aussi son historique, indépendamment de cette archive initiale. */});
+    return()=>c.abort();
+  },[]);
   useEffect(()=>{
     if(!lecture.erreur){try{const e={...lecture.etat,derniereVisite:new Date().toISOString()};ecrireEtat(localStorage,e);setLocal(e);}catch{setStorageError('Stockage indisponible : changements non conservés.');}}
     const c=new AbortController();
     void Promise.allSettled([
       fetch(`${import.meta.env.BASE_URL}data/offres.json`,{signal:c.signal,cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('offres');return offresFichierSchema.parse(await r.json());}),
       fetch(`${import.meta.env.BASE_URL}data/sources_status.json`,{signal:c.signal,cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('sources');return sourcesFichierSchema.parse(await r.json());}),
-    ]).then(([a,b])=>{if(c.signal.aborted)return;if(a.status==='fulfilled'){setDonnees(a.value);setDemo(a.value.origine==='exemple');}else if(!offresVeille.length)setDataError('Fichier des offres absent ou invalide. Seuls les exemples et imports locaux restent consultables.');if(b.status==='fulfilled')setSources(b.value);else setDataError(s=>`${s} État des sources indisponible.`.trim());});
+    ]).then(([a,b])=>{if(c.signal.aborted)return;if(a.status==='fulfilled'){setDonnees(a.value);setDemo(a.value.origine==='exemple');}else if(!offresVeille?.length)setDataError('Fichier des offres absent ou invalide. Seuls les exemples et imports locaux restent consultables.');if(b.status==='fulfilled')setSources(b.value);else setDataError(s=>`${s} État des sources indisponible.`.trim());});
     return()=>c.abort();
   },[lecture]);
-  // La veille automatique fusionne ses nouvelles annonces avec la base vérifiée sans jamais réduire le volume.
-  const {vue:veille,actualiser:actualiserVeille}=useVeille(e=>{setOffresVeille(e.offres.offres);setDonnees(prev=>prev??e.offres);setDemo(false);setDataError('');if(e.sources)setSources(e.sources);});
+  // La collecte fait autorité pour les offres actuelles ; les absentes restent dans un historique distinct.
+  const {vue:veille,actualiser:actualiserVeille}=useVeille(e=>{setOffresVeille(e.offres.offres);if(e.historique)setHistorique(prev=>dedoublonner([...e.historique!.offres,...prev]));setDonnees(prev=>prev??e.offres);setDemo(false);setDataError('');if(e.sources)setSources(e.sources);});
   const enregistrer=(e:typeof local):boolean=>{if(storageError){setNotice('Enregistrement bloqué pour préserver les données locales.');return false;}try{ecrireEtat(localStorage,e);setLocal(e);return true;}catch{setNotice('Enregistrement impossible : stockage bloqué ou plein. Rien n’a été confirmé.');return false;}};
   const statut=(id:string,s:Statut)=>{if(ice)playIceCrackClickSound();if(enregistrer(avecStatut(local,id,s)))setNotice('Statut enregistré dans ce navigateur. Aucune candidature envoyée.');};
   const copier=async(s:string)=>{try{await navigator.clipboard.writeText(s);setNotice('Coordonnée copiée.');}catch{setNotice('Copie indisponible : sélectionnez le texte pour le copier.');}};
-  const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...offresVeille.filter(o=>o.origine==='reelle'),...reelles.filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyserOffre(o,profil)}));},[donnees,offresVeille,local.imports,demo]);
+  const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...(offresVeille??reelles).filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyserOffre(o,profil)}));},[donnees,offresVeille,local.imports,demo]);
+  const archives=useMemo(()=>dedoublonner(historique).filter(o=>!toutes.some(a=>memeOffre(a,o))).map(o=>({...o,analyse:analyserOffre(o,profil)})).sort(ordrePublication),[historique,toutes]);
   const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordrePublication):l;},[toutes,f,local.statuts,selection,tri]);
   const nouvelles=toutes.filter(o=>o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)).length, pertinentes=toutes.filter(o=>o.analyse.poseCle).length, sauvees=toutes.filter(o=>local.statuts[o.id]==='a_regarder').length;
   const filtre=<K extends keyof Filtres>(k:K,v:Filtres[K])=>setF(current=>({...current,[k]:v}));
-  const detailId=route.startsWith('offre/')?route.slice(6):null, detail=detailId?toutes.find(o=>o.id===detailId):null;
+  const detailId=route.startsWith('offre/')?route.slice(6):null, detail=detailId?[...toutes,...archives].find(o=>o.id===detailId):null;
   const [routeBase='',sousRoute='']=route.split('/');
   const page=detailId?'detail':routeBase==='atelier'||routeBase==='chambre'?routeBase:navigation.some(([id])=>id===route)||route==='sources'?route:'inconnue';
   const titres:Record<string,string>={atelier:'L’atelier de Kami',chambre:'La chambre de Kami',today:'Opportunités du jour',offres:'Toutes les offres',contacts:'Les contacts publiés',profil:'Le profil & le CV',ajouter:'Ajouter une annonce',sources:'État des sources',detail:detail?.titre.replace(/^\[EXEMPLE\] /,'')??'Offre introuvable',inconnue:'Page introuvable'};
@@ -434,6 +444,11 @@ export default function App() {
           </div>
         </section>
         <div className="results">
+          <details className="historique-offres panel">
+            <summary>Historique · {archives.length} fiches à revérifier</summary>
+            <p>Ces fiches ne figurent pas dans la collecte actuelle. Elles restent accessibles, mais leur disponibilité et leurs informations ne sont pas confirmées. Certaines anciennes entrées renvoient à une page de studio.</p>
+            {archives.length===0?<p>Aucune fiche absente enregistrée pour le moment.</p>:<ul>{archives.map(o=><li key={o.id}><a href={'#offre/'+o.id}>{o.titre} — {o.entreprise}</a><small>{dateLisible(o.datePublication??o.dateCollecte)} · Non reconfirmée</small></li>)}</ul>}
+          </details>
           <div className="results-heading">
             <h2>{selection?'Ma sélection':accueil?'À l’affiche':'Les résultats'} <span>{visibles.length}</span></h2>
             <p>{tri==='recent'?(accueil&&immersif&&visibles.length>5?`Les 5 plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):(accueil&&immersif&&visibles.length>5?`Les 5 meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
@@ -448,10 +463,11 @@ export default function App() {
               {accueil&&<a className="text-link" href="#offres">Toutes les offres</a>}
             </div>
           </div>
-          {!visibles.length?<section className="empty panel"><KamiStatique poseCle={false} className="empty-kami"/><h2>{toutes.length===0?'Aucune annonce vérifiée pour le moment':'Aucune offre dans cette sélection'}</h2><p>{toutes.length===0?'La veille relit les sources toutes les six heures et n’affiche que des annonces dont le lien répond encore. Revenez bientôt, ou ajoutez une annonce à la main.':'Ajustez vos filtres ou élargissez la recherche pour explorer toutes les opportunités.'}</p><button className="btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Effacer les filtres</button><a className="btn primary" href="#ajouter">Ajouter une annonce</a></section>:<div className="offers" onPointerOver={event=>{if(!ice||event.pointerType!=='mouse')return;const card=event.target instanceof Element?event.target.closest('.offer-panel'):null;const from=event.relatedTarget instanceof Node?event.relatedTarget:null;if(card&&event.currentTarget.contains(card)&&(!from||!card.contains(from)))playIceCrackHoverSound();}}>{(accueil&&immersif?visibles.slice(0,5):visibles).map((o,i)=><OffreCarte key={o.id} offre={o} vedette={accueil&&i===0} statut={local.statuts[o.id]??'nouvelle'} nouveau={o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)} onStatut={s=>statut(o.id,s)}/>)}</div>}
+          {!visibles.length?<section className="empty panel"><KamiStatique poseCle={false} className="empty-kami"/><h2>{toutes.length===0?'Aucune annonce vérifiée pour le moment':'Aucune offre dans cette sélection'}</h2><p>{toutes.length===0?'La veille relit les sources toutes les six heures et n’affiche que des annonces dont le lien répond encore. Revenez bientôt, ou ajoutez une annonce à la main.':'Ajustez vos filtres ou élargissez la recherche pour explorer toutes les opportunités.'}</p><button className="btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Effacer les filtres</button><a className="btn primary" href="#ajouter">Ajouter une annonce</a></section>:<div className="offers" onPointerOver={event=>{if(!ice||event.pointerType!=='mouse')return;const card=event.target instanceof Element?event.target.closest('.offer-panel'):null;const from=event.relatedTarget instanceof Node?event.relatedTarget:null;if(card&&event.currentTarget.contains(card)&&(!from||!card.contains(from)))playIceCrackHoverSound();}}>{(accueil&&immersif?visibles.slice(0,5):visibles).map((o,i)=><OffreCarte key={o.id} offre={o} afficherScore={tri==='score'} vedette={accueil&&i===0} statut={local.statuts[o.id]??'nouvelle'} nouveau={o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)} onStatut={s=>statut(o.id,s)}/>)}</div>}
         </div>
       </div>}
       {page==='detail'&&(detail?<>
+        {archives.some(o=>o.id===detail.id)&&<p className="archive-avertissement panel" role="status"><strong>Archive — disponibilité non confirmée.</strong> Cette fiche est conservée pour votre suivi. Vérifiez l’existence du poste et ses conditions sur la source avant de préparer une candidature.</p>}
         <a className="text-link back" href="#offres">Retour aux offres</a>
         <div className="detail-grid">
           <div className="detail-main">

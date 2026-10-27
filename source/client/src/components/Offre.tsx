@@ -82,12 +82,14 @@ export function OffreCarte({
   statut,
   nouveau,
   vedette = false,
+  afficherScore = true,
   onStatut,
 }: {
   offre: OffreAnalysee;
   statut: Statut;
   nouveau: boolean;
   vedette?: boolean;
+  afficherScore?: boolean;
   onStatut?: (s: Statut) => void;
 }) {
   const spec = o.analyse.specialitePrincipale;
@@ -100,7 +102,7 @@ export function OffreCarte({
   return (
     <article
       ref={elRef as React.RefObject<HTMLElement>}
-      className={`panel offer-panel ${spec ?? 'hors'} ${o.analyse.poseCle ? 'key' : ''} ${vedette ? 'featured' : ''}`}
+      className={`panel offer-panel ${spec ?? 'hors'} ${afficherScore && o.analyse.poseCle ? 'key' : ''} ${vedette ? 'featured' : ''}`}
     >
       {/* Sillon lumineux bleu qui signe vers la droite en haut de la carte */}
       <span className="blue-signature-streak" aria-hidden="true" />
@@ -117,7 +119,7 @@ export function OffreCarte({
           {spec ? LIBELLE_SPECIALITE[spec] : 'Studio & Pipeline'}
         </span>
         <span className="badge">
-          {o.analyse.poseCle
+          {afficherScore && o.analyse.poseCle
             ? 'Pose clé'
             : o.origine === 'import_manuel'
               ? 'Ajout Studio'
@@ -142,7 +144,7 @@ export function OffreCarte({
             </span>
           </div>
         </div>
-        <Score offre={o} />
+        {afficherScore ? <Score offre={o} /> : <p className="muted">{o.datePublication ? 'Publiée le ' : 'Repérée le '}{dateLisible(o.datePublication ?? o.dateCollecte)}</p>}
       </div>
       <dl className="fit">
         <div>
