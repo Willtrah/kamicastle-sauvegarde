@@ -1,10 +1,10 @@
-CONFIRMÉES 11 / 166
+CONFIRMÉES 16 / 166
 
 67  lien vers l’accueil du site, pas vers une annonce
-49  page injoignable 
-18  la page ne parle pas de ce poste 
-15  titre trop vague pour être confirmé
-11  page confirmée 
+48  page injoignable 
+21  la page ne parle pas de ce poste 
+16  page confirmée 
+8   titre trop vague pour être confirmé
 3   redirigée vers une page d’accueil ou de liste
 3   LinkedIn : non lisible par le serveur
 
@@ -54,7 +54,7 @@ non | La Station Animation | Animateur·rice 2D Cut-Out & After Effects — Jeu 
 non | Zéphyr Animation | Animateur·rice 2D Cut-Out — Toon Boom Harmony | https://www.afca.asso.fr/ | lien vers l’accueil du site, pas vers une annonce | 
 non | Tant Mieux Prod | Animateur·rice 2D Cut-Out & After Effects — En Sortant de l’École | https://tantmieuxprod.net/ | lien vers l’accueil du site, pas vers une annonce | 
 non | Ikki Films | Layout 2D & Posing Artist — Série d’Animation | https://www.ikkifilms.com/ | lien vers l’accueil du site, pas vers une annonce | 
-non | Cartoon Saloon | 2D Cut-Out & Cel Harmony Animator — Feature & Series | https://www.cartoonsaloon.ie/careers/ | page injoignable (HTTP 301 Timeout was reached) | 
+non | Cartoon Saloon | 2D Cut-Out & Cel Harmony Animator — Feature & Series | https://www.cartoonsaloon.ie/careers/ | la page ne parle pas de ce poste (2/3 mots du titre) | 
 non | Lighthouse Studios | 2D Harmony Cut-Out Animator & Layout Poser | https://lighthousestudios.ie/careers/ | redirigée vers une page d’accueil ou de liste | 
 non | Boulder Media | 2D Cut-Out Animator — Toon Boom Harmony | https://www.bouldermedia.tv/ | lien vers l’accueil du site, pas vers une annonce | 
 non | Brown Bag Films | 2D Layout & Posing Artist — Toon Boom Harmony | https://www.brownbagfilms.com/labs/page/jobs | page injoignable (HTTP 404 ) | 
@@ -100,7 +100,7 @@ non | Caribara Animation | Animator, 2D | https://jobvfx.com/jobs/animator-2d-pa
 non | Voucherify | Brand Designer & Illustrator | https://himalayas.app/companies/voucherify/jobs/brand-designer-illustrator-9710987204 | page injoignable (HTTP 403 ) | 
 non | Benrey | Motion Designer | https://himalayas.app/companies/benrey/jobs/motion-designer-1817884003 | page injoignable (HTTP 403 ) | 
 non | Pearmill | Motion Graphic Designer (Contract) | https://himalayas.app/companies/pearmill/jobs/motion-graphic-designer-contract | page injoignable (HTTP 403 ) | 
-non | Element Animation | Storyboard Artist | https://animatedjobs.com/job/2582274-freelance-story-artist-remote-element-animation | titre trop vague pour être confirmé | 
+OUI | Element Animation | Storyboard Artist | https://animatedjobs.com/job/2582274-freelance-story-artist-remote-element-animation | page confirmée (2/2 mots du titre) | Facebook Share this job Tweet Share Share Share Share Related jobs • Storyboard Artist Amuse Animation • Artista de Storyboard Freelance Zincotools Studio • Sto
 non | Comédie-Française | Chef décorateur / Cheffe décoratrice spectacle (H/F) | https://europa.eu/eures/portal/jv-se/jv-details/ODE3NTMxOSA5?lang=fr | la page ne parle pas de ce poste (0/5 mots du titre) | 
 OUI | Superside | Creative (Motion Design) | https://jobicy.com/jobs/153812-creative-motion-design | page confirmée (3/3 mots du titre) | • • • • • • • • • • • • • Remote Creative (Motion Design) at Superside - Jobicy • • Jobicy Job title, company or skill Remote Jobs Talent Companies AI Tools Sal
 non | We Are Social | Motion Designer | https://www.linkedin.com/jobs/view/4475817309/ | LinkedIn : non lisible par le serveur | 
@@ -108,7 +108,7 @@ non | Les Astronautes | Animator, 2D | https://www.lesastronautes.fr/recrutement
 OUI | CD Projekt Red | Senior 2D Motion Designer | https://jobs.smartrecruiters.com/CDPROJEKTRED/744000156742869-senior-2d-motion-designer | page confirmée (2/2 mots du titre) | • CD PROJEKT RED Senior 2D Motion Designer | SmartRecruiters • • • • • • Google Chrome • Microsoft Edge • Apple Safari • Mozilla Firefox Senior 2D Motion Design
 non | Employeur non précisé | Stagiair Illustrator / Designer | https://europa.eu/eures/portal/jv-se/jv-details/NWU1MWY4ODktNGY3OS1jZjk3LWUwNjMtNjg5M2IyMGExZTZmIDQy?lang=fr | la page ne parle pas de ce poste (0/3 mots du titre) | 
 non | CipSoft GmbH | 2D Grafiker (m/w/d) (Gestalter/in - Grafikdesign) | https://europa.eu/eures/portal/jv-se/jv-details/MjA5NDMtcjIyODc5LVMgMQ?lang=fr | la page ne parle pas de ce poste (0/3 mots du titre) | 
-non | Moonbug Entertainment | Animator, 2D/3D | https://apply.workable.com/moonbug-entertainment/j/5ADDB3368A/ | titre trop vague pour être confirmé | 
+non | Moonbug Entertainment | Animator, 2D/3D | https://apply.workable.com/moonbug-entertainment/j/5ADDB3368A/ | la page ne parle pas de ce poste (0/3 mots du titre) | 
 non | FLAN CARAMEL | Art-Director // Illustrator | https://europa.eu/eures/portal/jv-se/jv-details/YjYwMTYwNWEtODUzZS00NDgxLTgzOGYtNGZiMjYwYTY1MTdiIDM?lang=fr | la page ne parle pas de ce poste (0/2 mots du titre) | 
 non | Non renseigné | Graphiste / Motion Designer (H/F) | https://europa.eu/eures/portal/jv-se/jv-details/MjE1TERQRiA5?lang=fr | la page ne parle pas de ce poste (0/3 mots du titre) | 
 non | Miaplaza | Senior Product Designer (Illustration & Motion, EdTech) | https://himalayas.app/companies/miaplaza/jobs/senior-product-designer-illustration-motion-edtech | page injoignable (HTTP 403 ) | 
@@ -129,7 +129,7 @@ non | Surfing Giant Studios | Rigging Artist, 2D | https://jobvfx.com/jobs/riggi
 non | Arch Channel Group | Storyboard Artist | https://www.youtube.com/@HeyHistorically | titre trop vague pour être confirmé | 
 non | Multiplayer Studio | Senior Illustrator | https://himalayas.app/companies/multiplayer-studio/jobs/senior-illustrator | page injoignable (HTTP 403 ) | 
 non | Hraymo | 2D Artist | https://himalayas.app/companies/hraymo/jobs/2d-artist | page injoignable (HTTP 403 ) | 
-non | WINAMAX | Graphiste 2D 3D | https://jobs.lever.co/winamax/2e0c7cab-6a05-47c2-bed1-aeaa8cc0cbfa | titre trop vague pour être confirmé | 
+OUI | WINAMAX | Graphiste 2D 3D | https://jobs.lever.co/winamax/2e0c7cab-6a05-47c2-bed1-aeaa8cc0cbfa | page confirmée (3/3 mots du titre) | WINAMAX - Graphiste 2D/3D (H/F) Graphiste 2D/3D (H/F) Paris Communication – Graphic Studio / Permanent contract / On-site Apply for this job Basés en plein cœur
 non | CRIT | Opérateur Storyboard - Visual Maintenance Training (H-F) (H/F) | https://europa.eu/eures/portal/jv-se/jv-details/MjE0VldORiA5?lang=fr | la page ne parle pas de ce poste (0/5 mots du titre) | 
 non | Hraymo | Senior 2D Animator (Hraymo) | https://himalayas.app/companies/hraymo/jobs/senior-2d-animator-hraymo | page injoignable (HTTP 403 ) | 
 non | Hraymo | Senior 2D Designer (Slots / In-Game) | https://himalayas.app/companies/hraymo/jobs/senior-2d-designer-slots-in-game | page injoignable (HTTP 403 ) | 
@@ -137,13 +137,13 @@ non | Snowprint Studios AB | Concept Artist | https://europa.eu/eures/portal/jv-
 non | SD Solutions | Gaming Client #1 | Senior UI / 2D Artist (EU) | https://himalayas.app/companies/sd-solutions/jobs/gaming-client-1-senior-ui-2d-artist-eu-6727567289 | page injoignable (HTTP 403 ) | 
 non | DNBC Services | Senior 2D Animator | https://jobvfx.com/jobs/senior-2d-animator-wales-united-kingdom-uk-2026-10-02-dnbc-services | page injoignable (HTTP 403 ) | 
 non | TransPerfect | 2D Animator | https://himalayas.app/companies/transperfect/jobs/2d-animator | page injoignable (HTTP 403 ) | 
-non | Zynga Inc. | Animator, 2D | https://job-boards.greenhouse.io/zyngacareers/jobs/6206512004 | titre trop vague pour être confirmé | 
+OUI | Zynga Inc. | Animator, 2D | https://job-boards.greenhouse.io/zyngacareers/jobs/6206512004 | page confirmée (2/2 mots du titre) | gthen our current and future game development teams, we are looking for a Spine Animator Intern. You should have a solid understanding of animation fundamentals
 non | Warpfrog | Concept Artist – Environments (Freelance) | https://himalayas.app/companies/warpfrog/jobs/concept-artist-environments-freelance | page injoignable (HTTP 403 ) | 
 non | Omnisend | Mid-Senior Graphic Designer / Illustrator (Freelance) | https://himalayas.app/companies/omnisend/jobs/mid-senior-graphic-designer-illustrator-freelance | page injoignable (HTTP 403 ) | 
 non | FEMME FATALE STUDIO | Directeur / Directrice artistique - Motion designer (H/F) | https://europa.eu/eures/portal/jv-se/jv-details/MjE0UVpDUCA5?lang=fr | la page ne parle pas de ce poste (0/5 mots du titre) | 
 non | iLogos | 2D Artist Props and Customization | https://weworkremotely.com/remote-jobs/ilogos-2d-artist-props-and-customization | page injoignable (HTTP 403 ) | 
 non | Amuse Animation | STORYBOARD ARTIST | https://amuseanimation.bamboohr.com/careers/183 | titre trop vague pour être confirmé | 
-OUI | Clever Trickster | Stage Chara Design pour Blood Bar Tycoon | https://emploi.afjv.com/emploi-jeux-video/SINF2196-29121 | page confirmée (4/4 mots du titre) | • Offre de stage Chara Design pour Blood Bar Tycoon - Télétravail (00) - Clever Trickster (Septembre 2026) • • • • • • Menu 3,113 lecteursAccueil00 - IndéfiniCl
+OUI | Clever Trickster | Stage Chara Design pour Blood Bar Tycoon | https://emploi.afjv.com/emploi-jeux-video/SINF2196-29121 | page confirmée (4/4 mots du titre) | • Offre de stage Chara Design pour Blood Bar Tycoon - Télétravail (00) - Clever Trickster (Septembre 2026) • • • • • • Menu 3,115 lecteursAccueil00 - IndéfiniCl
 non | Partyhat | Digital Illustrator | https://himalayas.app/companies/partyhat/jobs/digital-illustrator | page injoignable (HTTP 403 ) | 
 non | Electrify Video Partners | Short-Form Video Editor & 3D/2D Motion Designer (Freelance), fern & Simpli | https://himalayas.app/companies/electrify-video-partners/jobs/short-form-video-editor-3d-2d-motion-designer-freelance-fern-simpli | page injoignable (HTTP 403 ) | 
 non | Paintgun | Motion Designer | https://himalayas.app/companies/paintgun/jobs/motion-designer | page injoignable (HTTP 403 ) | 
@@ -155,7 +155,7 @@ non | RecruitPro | 2D Animator Slot Games Talent Pool | https://himalayas.app/co
 non | RecruitPro | 2D Artist Talent Pool | https://himalayas.app/companies/recruitpro/jobs/2d-artist-talent-pool | page injoignable (HTTP 403 ) | 
 non | RecruitPro | Middle+/Senior 2D Artist for AAA-slots Studio | https://himalayas.app/companies/recruitpro/jobs/middle-senior-2d-artist-for-aaa-slots-studio | page injoignable (HTTP 403 ) | 
 non | Aristocrat | UI Animator | https://www.artstation.com/jobs/6yOX | page injoignable (HTTP 403 ) | 
-non | Scopely | 2D Artist | https://job-boards.greenhouse.io/scopely/jobs/5409498008?gh_jid=5409498008 | titre trop vague pour être confirmé | 
+OUI | Scopely | 2D Artist | https://job-boards.greenhouse.io/scopely/jobs/5409498008?gh_jid=5409498008 | page confirmée (2/2 mots du titre) | • • Job Application for 2D Artist at Scopely• • Back to jobs 2D Artist ES - Barcelona, Spain APPLY Scopely is looking for a 2D Artist to join the Monopoly GO! t
 non | Kavaleer Productions | Animator, 2D | https://jobvfx.com/jobs/animator-2d-dublin-ireland-september-8-2026-kavaleer | page injoignable (HTTP 403 ) | 
 non | Athletic Greens | Senior Manager, Motion Designer (EU) | https://himalayas.app/companies/athletic-greens/jobs/senior-manager-motion-designer-eu | page injoignable (HTTP 403 ) | 
 OUI | Superprod | Production Designer, Adult Animated Series | https://careers.werecruit.io/en/superprod/offers/production-designer-adult-animated-series-899bac | page confirmée (5/5 mots du titre) | Production Designer, Adult Animated Series F/M - Temporary contract 3 months in Paris | Superprod • • • • • • • • • • • • • Menu • Back to main site Plus • See 
@@ -168,9 +168,9 @@ OUI | eternal.ag | Digital & Motion Designer | https://dribbble.com/jobs/309614-
 non | Employeur non précisé | Motion Graphics Designer | https://europa.eu/eures/portal/jv-se/jv-details/NTlkNzUzOTItYzE5Zi02ZTJjLWUwNjMtNjg5M2IyMGE1ODIzIDQy?lang=fr | la page ne parle pas de ce poste (0/3 mots du titre) | 
 OUI | Scopely | Sr Motion Designer | https://job-boards.greenhouse.io/scopely/jobs/5393059008?gh_jid=5393059008 | page confirmée (2/2 mots du titre) | • • Job Application for Sr Motion Designer at Scopely• • Back to jobs Sr Motion Designer ES - Barcelona, Spain APPLY Scopely is looking for a Sr Motion Designer
 non | BUCK | Animator, 2D | https://buck.homerun.co/2d-animation-apprentice-2 | titre trop vague pour être confirmé | 
-non | Scopely | Animator, 2D | https://job-boards.greenhouse.io/scopely/jobs/5396208008 | titre trop vague pour être confirmé | 
+non | Scopely | Animator, 2D | https://job-boards.greenhouse.io/scopely/jobs/5396208008 | la page ne parle pas de ce poste (1/2 mots du titre) | 
 non | Ink and Light | Animator, 2D | https://animationireland.com/job/ink-and-light-hiring-2d-animators/ | titre trop vague pour être confirmé | 
-non | Easybrain | Animator, 2D | https://jobs.lever.co/easybrain/4bcf5107-5f98-4df7-8462-e0154e1ddf95 | titre trop vague pour être confirmé | 
+OUI | Easybrain | Animator, 2D | https://jobs.lever.co/easybrain/4bcf5107-5f98-4df7-8462-e0154e1ddf95 | page confirmée (2/2 mots du titre) | Easybrain - Senior 2D Unity Animator Senior 2D Unity Animator Limassol Design – Animation / Design / Hybrid Apply for this job Easybrain is looking for a Senior
 non | Hand Rock Studio | Animator, 2D | https://docs.google.com/forms/d/e/1FAIpQLSf4yluqwgJ0_-i42CoV_fxy3nMsi5KHTQBxD3-zzihZX4BI5Q/viewform | titre trop vague pour être confirmé | 
 OUI | Ankama | Directeur Artistique (F/H) | https://recrutement.ankama.com/jobs/8130323-directeur-artistique-f-h | page confirmée (2/2 mots du titre) | • Directeur Artistique (F/H) - Ankama • • • • Passer au contenu principal Ce site Web utilise des cookies pour vous garantir la meilleure expérience. Ankama et 
 OUI | Ankama | Lead Animateur.trice 2D | https://recrutement.ankama.com/jobs/7446962-lead-animateur-trice-2d | page confirmée (2/2 mots du titre) | • Lead Animateur.trice 2D - Ankama • • • • Passer au contenu principal Ce site Web utilise des cookies pour vous garantir la meilleure expérience. Ankama et nos
