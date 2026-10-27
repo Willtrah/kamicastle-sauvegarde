@@ -1022,6 +1022,31 @@ export function CosmosCanvas({
     let nextGust = 0.4;
 
     let precedent = 0;
+    const sprites = new Map<string, { cv: HTMLCanvasElement; demi: number } | null>();
+    const dprSprite = Math.min(window.devicePixelRatio || 1, 2);
+    const spriteDe = (type: string, rayon: number) => {
+      const r = Math.round(rayon * 2) / 2;
+      const cle = `${type}:${r}`;
+      if (sprites.has(cle)) return sprites.get(cle)!;
+      const demi = Math.ceil(r * 2.1 + 8);
+      const cv2 = document.createElement('canvas');
+      cv2.width = cv2.height = Math.ceil(demi * 2 * dprSprite);
+      const c2 = cv2.getContext('2d');
+      let res: { cv: HTMLCanvasElement; demi: number } | null = null;
+      if (c2) {
+        const principal = ctx;
+        ctx = c2;
+        ctx.setTransform(dprSprite, 0, 0, dprSprite, 0, 0);
+        if (type === 'snowflake') drawSnowflake(demi, demi, r, 0, 1);
+        else if (type === 'molecule') drawIceMolecule(demi, demi, r, 0, 1);
+        else if (type === 'quantum') drawQuantumCube(demi, demi, r, 0, 1);
+        else drawIceShard(demi, demi, r, 0, 1);
+        ctx = principal;
+        res = { cv: cv2, demi };
+      }
+      sprites.set(cle, res);
+      return res;
+    };
     const paysage = document.createElement('canvas');
     const paysageCtx = paysage.getContext('2d');
     let paysageMaj = -Infinity, paysageW = 0, paysageH = 0, paysageE = 0;
@@ -1320,14 +1345,23 @@ export function CosmosCanvas({
           const shimmer = 0.68 + 0.32 * Math.sin(t * 2.2 + ic.shimmerPhase);
           const a = ic.alpha * shimmer;
 
-          if (ic.type === 'snowflake') {
+          if (ic.type === 'molecule' || ic.type === 'quantum') moleculePositions.push({ x: ic.x, y: ic.y, alpha: a });
+          // Même dessin qu'avant, tracé une fois dans une petite image à la définition de l'écran,
+          // puis simplement tourné et posé (au lieu de retracer ~40 traits et un dégradé par cristal et par image).
+          const sp = spriteDe(ic.type, ic.radius);
+          if (sp) {
+            ctx.save();
+            ctx.globalAlpha = a;
+            ctx.translate(ic.x, ic.y);
+            ctx.rotate(ic.angle);
+            ctx.drawImage(sp.cv, -sp.demi, -sp.demi, sp.demi * 2, sp.demi * 2);
+            ctx.restore();
+          } else if (ic.type === 'snowflake') {
             drawSnowflake(ic.x, ic.y, ic.radius, ic.angle, a);
           } else if (ic.type === 'molecule') {
             drawIceMolecule(ic.x, ic.y, ic.radius, ic.angle, a);
-            moleculePositions.push({ x: ic.x, y: ic.y, alpha: a });
           } else if (ic.type === 'quantum') {
             drawQuantumCube(ic.x, ic.y, ic.radius, ic.angle, a);
-            moleculePositions.push({ x: ic.x, y: ic.y, alpha: a });
           } else {
             drawIceShard(ic.x, ic.y, ic.radius, ic.angle, a);
           }
