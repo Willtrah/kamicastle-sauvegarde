@@ -43,3 +43,11 @@ html[data-presentation="lecture"] .offers { grid-template-columns:1fr; }
   html:not([data-presentation="immersif"]) .topbar-actions { width:100%; }
   html:not([data-presentation="immersif"]) .astral-deck-unified { padding:18px; }
 }
+
+.historique-offres { margin-bottom:18px; padding:16px; }
+.historique-offres summary { cursor:pointer; min-height:32px; font-weight:600; }
+.historique-offres ul { padding-left:20px; max-height:420px; overflow:auto; }
+.historique-offres li { padding:10px 0; }
+.historique-offres li a { color:var(--ink); text-decoration:underline; }
+.historique-offres small { display:block; color:var(--graphite); margin-top:4px; }
+.archive-avertissement { padding:18px; border:2px solid #b88c37; }
