@@ -39,7 +39,7 @@ export function useVeille(onEtat: (e: EtatVeille) => void): { vue: VeilleVue; ac
       const nouvelles = [...ids].filter(id => !avant.ids.has(id)).length;
       const retirees = [...avant.ids].filter(id => !ids.has(id)).length;
       const nouv = nouvelles ? accord(nouvelles, 'nouvelle annonce', 'nouvelles annonces') : 'aucune nouvelle annonce';
-      const ret = retirees ? `, ${accord(retirees, 'annonce retirée', 'annonces retirées')} (terminée ou lien mort)` : '';
+      const ret = retirees ? `, ${accord(retirees, 'annonce retirée', 'annonces retirées')} (non retrouvées dans cette collecte ; voir l’historique)` : '';
       texte = nouvelles || retirees ? `Veille actualisée : ${nouv}${ret}.` : 'Veille actualisée : tout est à jour, rien ne change.';
     }
     derniere.current = { maj: e.maj, ids };

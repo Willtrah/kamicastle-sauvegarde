@@ -19,3 +19,10 @@ jobs:
           npm run check
           npx vitest run
           npm run build
+
+      - name: Historique PHP — syntaxe et conservation
+        working-directory: source
+        run: |
+          php -l client/public/veille/veille.php
+          php -l client/public/veille/historique.php
+          php tests/historique.php

@@ -274,3 +274,7 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/src/components/PresentationSite.tsx : préférence persistante des trois présentations, lecture par défaut.
 - client/src/lecture.css : styles sobres des présentations Essentiel et Studio.
 - client/src/ordre-publication.ts : tri publication prioritaire, découverte en repli ; test adjacent.
+- client/public/veille/historique.php : fusion persistante sans purge et séparation des archives.
+- client/public/data/historique_initial.json : récupération des anciennes fiches, explicitement non reconfirmées, sans anciennes coordonnées.
+- tests/historique.php : conservation, collecte vide, réapparition, dédoublonnage ; exécuté par CI.
+- client/src/veille.test.ts : séparation entre historique et catalogue courant, compatibilité API antérieure.

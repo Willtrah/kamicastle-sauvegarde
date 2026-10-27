@@ -8,6 +8,7 @@ import { offreSchema, offresFichierSchema, sourcesFichierSchema, type Offre, typ
 export interface EtatVeille {
   offres: OffresFichier;
   sources: SourcesFichier | null;
+  historique?: OffresFichier;
   /** Date de la dernière lecture réussie (ISO). */
   maj: string;
   ageSec: number;
@@ -45,6 +46,7 @@ export async function chargerVeille(signal?: AbortSignal): Promise<EtatVeille | 
     const sources = sourcesFichierSchema.safeParse(j.sources);
     return {
       offres,
+      historique: lireOffres(j.historique, j.maj) ?? undefined,
       sources: sources.success ? sources.data : null,
       maj: j.maj,
       ageSec: typeof j.ageSec === 'number' ? j.ageSec : 0,
