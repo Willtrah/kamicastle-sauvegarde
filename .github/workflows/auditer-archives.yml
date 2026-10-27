@@ -1,0 +1,23 @@
+name: Auditer les anciennes fiches (sans toucher au site)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['source/client/public/veille/reprise.php', 'source/tests/audit_reprise.php', '.github/workflows/auditer-archives.yml']
+permissions:
+  contents: write
+jobs:
+  auditer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier chaque ancienne fiche sur sa page
+        run: |
+          php -m | grep -E "^(curl|mbstring|json)$" || sudo apt-get install -y -qq php-curl php-mbstring
+          mkdir -p /tmp/t/public_html/veille /tmp/t/public_html/data /tmp/t/kami_prive/veille
+          cp source/client/public/veille/* /tmp/t/public_html/veille/
+          cp source/client/public/data/* /tmp/t/public_html/data/
+          mkdir -p verif
+          php source/tests/audit_reprise.php /tmp/t/public_html > verif/audit_archives.txt 2>&1 || true
+          git config user.name claude-bot; git config user.email noreply@anthropic.com
+          git add verif/audit_archives.txt && git commit -m "audit des anciennes fiches" || true
+          git pull --rebase && git push

@@ -19,6 +19,7 @@
 
 // ─── Réglages ────────────────────────────────────────────────────────────────
 require_once __DIR__ . '/historique.php';
+require_once __DIR__ . '/reprise.php';
 const VEILLE_VERSION     = '1.4';
 const INTERVALLE_FRAIS   = 21600;   // 6 h : en dessous, la veille est considérée comme fraîche
 const INTERVALLE_MANUEL  = 900;     // bouton « actualiser » : au plus toutes les 15 min
@@ -2979,6 +2980,7 @@ function relire(): array
     }
     $adaptateurs[] = ['alertes-email', function () { return source_alertes_email(); }];
     $adaptateurs[] = ['comptes', function () { return source_comptes(); }];
+    $adaptateurs[] = ['reprise', function () { return source_reprise(); }];
     $adaptateurs[] = ['magelis', function () { return source_magelis(); }];
     $adaptateurs[] = ['afjv', function () { return source_afjv(); }];
     $adaptateurs[] = ['jobvfx', function () { return source_jobvfx(); }];
@@ -3163,7 +3165,7 @@ function reponse_puis_travail(array $reponse, callable $travail): void
 }
 
 // ─── Entrée ──────────────────────────────────────────────────────────────────
-if (PHP_SAPI === 'cli') {
+if (PHP_SAPI === 'cli' && !defined('KAMI_SANS_RUN')) {
     $r = relire_si_libre();
     echo $r === null ? "déjà en cours\n" : ($r['nbOffres'] . " annonce(s), " . $r['duree'] . " s\n");
     exit(0);
