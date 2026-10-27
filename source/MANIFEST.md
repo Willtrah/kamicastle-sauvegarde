@@ -283,3 +283,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/src/studio/Comptes.tsx : section « Le robot de ton ordinateur » (jeton montré une fois, envois par site, 27 oct. 2026).
 - client/src/components/FrostDendrites.tsx : fenêtre de lecture une fois la glace posée, givre sur les bords seulement (27 oct. 2026).
 - client/src/utils/cadence-toile.ts : cadence commune des toiles (30 i/s, pause hors écran ou onglet caché), 27 oct. 2026.
+- client/src/utils/appareil.ts : détection d'un téléphone modeste pour le mode léger (27 oct. 2026).

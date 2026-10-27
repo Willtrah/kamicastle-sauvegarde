@@ -1,3 +1,4 @@
+import { appareilModeste } from '../utils/appareil';
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -217,7 +218,8 @@ function Igloo({ offres, depuisVisite }: Props) {
       setRepli(true);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, petit ? 1.5 : 1.75));
+    // Mode léger (téléphone modeste) : un pixel par point suffit à l'igloo.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, appareilModeste() || document.documentElement.dataset.leger === 'true' ? 1 : petit ? 1.5 : 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;
