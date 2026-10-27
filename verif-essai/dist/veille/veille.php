@@ -3171,6 +3171,9 @@ if (PHP_SAPI === 'cli' && !defined('KAMI_SANS_RUN')) {
     exit(0);
 }
 
+if (defined('KAMI_SANS_RUN')) {
+    return; // audit : seulement les fonctions
+}
 $a = (string)($_GET['a'] ?? 'etat');
 
 if ($a === 'ping') {
