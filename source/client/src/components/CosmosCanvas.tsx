@@ -150,10 +150,14 @@ export function CosmosCanvas({
       active: false,
     };
 
+    // Fond : 1,25 pixel par point suffit (2 coûtait 2,5 fois plus à chaque image sur téléphone).
+    // Sur téléphone, la barre d'adresse qui se replie au défilement déclenche « resize » : on ne
+    // réalloue la toile que si la largeur change ou si la hauteur grandit (elle garde la plus grande).
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      if (W && window.innerWidth === W && window.innerHeight <= H && cv.width) return;
+      H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight;
       W = window.innerWidth;
-      H = window.innerHeight;
       cv.width = W * dpr;
       cv.height = H * dpr;
       cv.style.width = `${W}px`;
@@ -1014,10 +1018,14 @@ export function CosmosCanvas({
     let nextBlueStreak = 0.6;
     let nextGust = 0.4;
 
-    const draw = () => {
+    let precedent = 0;
+    const draw = (now: number) => {
       raf = 0;
       if (reduced.matches || document.hidden) return;
-      t += 0.016;
+      // 30 images par seconde au plus ; le temps suit l'horloge, pas le nombre d'images.
+      if (precedent && now - precedent < 31) { raf = requestAnimationFrame(draw); return; }
+      t += precedent ? Math.min(0.05, (now - precedent) / 1000) : 0.016;
+      precedent = now;
       mouse.x += (mouse.tx - mouse.x) * 0.06;
       mouse.y += (mouse.ty - mouse.y) * 0.06;
 
