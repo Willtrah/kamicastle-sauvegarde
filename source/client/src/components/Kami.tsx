@@ -104,7 +104,7 @@ function AstrolabeCeleste3D({
     const reveil = () => { if (!raf) raf = requestAnimationFrame(dessiner); };
     const cadence = cadenceToile(cvs, 30, reveil);
 
-    function dessiner(now: number) {
+    const dessiner = (now: number) => {
       raf = 0;
       const etape = cadence.passe(now);
       if (etape === 'dormir') return;
@@ -508,7 +508,7 @@ function AstrolabeCeleste3D({
 
       ctx.restore();
       raf = requestAnimationFrame(dessiner);
-    }
+    };
 
     raf = requestAnimationFrame(dessiner);
     return () => { cancelAnimationFrame(raf); cadence.arreter(); };
