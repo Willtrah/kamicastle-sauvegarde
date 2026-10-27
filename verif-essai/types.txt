@@ -2,35 +2,3 @@
 > kami-veille-emploi@0.1.0 check
 > tsc --noEmit
 
-client/src/components/Kami.tsx(121,17): error TS18047: 'cvs' is possibly 'null'.
-client/src/components/Kami.tsx(122,17): error TS18047: 'cvs' is possibly 'null'.
-client/src/components/Kami.tsx(133,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(134,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(135,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(141,22): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(160,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(161,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(162,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(163,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(170,21): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(181,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(182,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(183,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(184,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(188,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(189,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(190,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(192,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(193,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(194,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(196,7): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(499,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(500,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(501,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(502,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(503,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(504,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(505,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(506,9): error TS18047: 'ctx' is possibly 'null'.
-client/src/components/Kami.tsx(509,7): error TS18047: 'ctx' is possibly 'null'.
-TYPES_ECHEC
