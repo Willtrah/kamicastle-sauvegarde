@@ -74,7 +74,17 @@ function reprise_verifier(array $o): array
     // Le poste : au moins 70 % des mots utiles du titre (2 au moins) doivent se retrouver dans la page.
     $mots = reprise_mots((string)$o['titre']);
     if (count($mots) < 2) {
-        return [false, 'titre trop vague pour être confirmé', ''];
+        // Titre court (« Animator, 2D ») : accepté seulement si le lien porte un identifiant d'annonce
+        // (Greenhouse, Lever, Workable…) ; on compte alors tous les mots du titre.
+        $chemin2 = (string)parse_url($url, PHP_URL_PATH) . '?' . (string)parse_url($url, PHP_URL_QUERY);
+        $idAnnonce = (bool)preg_match('#(\d{6,}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|gh_jid=|/j/[A-Za-z0-9]{6,})#i', $chemin2);
+        if (!$idAnnonce) {
+            return [false, 'titre trop vague pour être confirmé', ''];
+        }
+        $mots = array_values(array_filter(preg_split('/[^a-z0-9]+/', norm((string)$o['titre'])) ?: [], fn($m) => strlen($m) >= 2 && !in_array($m, ['de', 'du', 'la', 'le', 'et', 'en', 'des', 'les'], true)));
+        if (count($mots) < 2) {
+            return [false, 'titre trop vague pour être confirmé', ''];
+        }
     }
     $trouves = 0;
     foreach ($mots as $m) {
