@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
  */
 const STEPS=24, PAD=32, TILE_H=84, SPEED=520, COMPLETE=1100, TAU=Math.PI*2;
 interface Branch {x:number;y:number;cos:number;sin:number;stretch:number;gen:number;birth:number;duration:number;}
-interface Frost {branches:Branch[];atlas:HTMLCanvasElement;veil:HTMLCanvasElement;widths:number[];rows:number[];flash:CanvasGradient;}
+interface Frost {branches:Branch[];atlas:HTMLCanvasElement;veil:HTMLCanvasElement;window:HTMLCanvasElement;widths:number[];rows:number[];flash:CanvasGradient;}
 
 function buildDendrites(w:number,h:number,ctx:CanvasRenderingContext2D):Frost {
   const lengths=[.52,.29,.16,.092,.053,.031].map(v=>Math.max(9,Math.min(w,h,820)*v));
@@ -98,7 +98,18 @@ function buildDendrites(w:number,h:number,ctx:CanvasRenderingContext2D):Frost {
   for(let i=0;i<7000;i++){glass.fillStyle=i%2?'rgba(255,255,255,.24)':'rgba(14,116,144,.10)';glass.fillRect(random()*veil.width,random()*veil.height,.4+random()*.8,.4+random()*.8);}
   const flash=ctx.createRadialGradient(w*.5,h*.48,0,w*.5,h*.48,Math.hypot(w,h)*.6);
   flash.addColorStop(0,'rgba(255,255,255,.35)');flash.addColorStop(.45,'rgba(186,250,255,.12)');flash.addColorStop(1,'rgba(103,232,249,0)');
-  return {branches,atlas,veil,widths,rows,flash};
+  // Fenêtre de lecture : une fois la glace posée, le givre se retire vers les bords de l'écran
+  // (comme sur une vitre) pour que les offres restent lisibles. Alpha = bande horizontale × bande verticale.
+  const pane=document.createElement('canvas');pane.width=Math.max(2,Math.ceil(w*.5));pane.height=Math.max(2,Math.ceil(h*.5));
+  const cut=pane.getContext('2d')!;
+  const bx=Math.min(.18,Math.max(18,Math.min(w*.06,110))/w),by=Math.min(.18,Math.max(40,Math.min(h*.08,110))/h);
+  const across=cut.createLinearGradient(0,0,pane.width,0);
+  across.addColorStop(0,'rgba(0,0,0,0)');across.addColorStop(bx,'#000');across.addColorStop(1-bx,'#000');across.addColorStop(1,'rgba(0,0,0,0)');
+  cut.fillStyle=across;cut.fillRect(0,0,pane.width,pane.height);
+  const down=cut.createLinearGradient(0,0,0,pane.height);
+  down.addColorStop(0,'rgba(0,0,0,0)');down.addColorStop(by,'#000');down.addColorStop(1-by*.5,'#000');down.addColorStop(1,'rgba(0,0,0,.4)');
+  cut.globalCompositeOperation='destination-in';cut.fillStyle=down;cut.fillRect(0,0,pane.width,pane.height);
+  return {branches,atlas,veil,window:pane,widths,rows,flash};
 }
 
 export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:boolean}){
@@ -108,10 +119,10 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
   useEffect(()=>{
     const el=canvas.current,ctx=el?.getContext('2d');if(!el||!ctx)return;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    let w=0,h=0,dpr=1,raf=0,frost:Frost|null=null,started=0,fade=-1,lastDraw=-1,previous=false,active=false;
+    let w=0,h=0,dpr=1,raf=0,frost:Frost|null=null,started=0,fade=-1,lastDraw=-1,previous=false,active=false,openedAt=-1;
     const clear=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,el.width,el.height);};
     const resize=()=>{w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=`${w}px`;el.style.height=`${h}px`;frost=reduced.matches?null:buildDendrites(w,h,ctx);el.dataset.branches=String(frost?.branches.length??0);lastDraw=-1;};
-    const drawAll=(elapsed:number,alpha:number)=>{
+    const drawAll=(elapsed:number,alpha:number,open:number)=>{
       if(!frost)return;clear();ctx.setTransform(dpr,0,0,dpr,0,0);
       ctx.globalAlpha=alpha*Math.pow(Math.min(1,elapsed/COMPLETE),1.8);ctx.drawImage(frost.veil,0,0,w,h);ctx.globalAlpha=alpha;
       for(let i=0;i<frost.branches.length;i++){
@@ -121,21 +132,27 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
         ctx.drawImage(frost.atlas,(frame%6)*width,frost.rows[b.gen]!+Math.floor(frame/6)*TILE_H,width,TILE_H,-PAD,-TILE_H/2,width,TILE_H);
       }
       const seal=(elapsed-COMPLETE)/280;
-      if(seal>0&&seal<1){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=alpha*Math.sin(seal*Math.PI);ctx.fillStyle=frost.flash;ctx.fillRect(0,0,w,h);}ctx.globalAlpha=1;
+      if(seal>0&&seal<1){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=alpha*Math.sin(seal*Math.PI);ctx.fillStyle=frost.flash;ctx.fillRect(0,0,w,h);}
+      if(open>0){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=open;ctx.drawImage(frost.window,0,0,w,h);ctx.globalCompositeOperation='source-over';}
+      ctx.globalAlpha=1;
     };
     const tick=(now:number)=>{
       raf=0;if(document.hidden)return;
       const cur=freezingRef.current || iceRef.current;
       if(reduced.matches){if(el.dataset.phase!=='reduced'){clear();active=false;el.dataset.phase='reduced';}previous=cur;raf=requestAnimationFrame(tick);return;}
-      if(cur&&!previous){started=now;fade=-1;lastDraw=-1;active=true;}
+      if(cur&&!previous){started=now;fade=-1;lastDraw=-1;active=true;openedAt=-1;}
       if(!cur&&previous&&active)fade=now;
       previous=cur;
       if(active){
         const elapsed=now-started;
         const targetAlpha = freezingRef.current ? 1 : (iceRef.current ? 0.77 + 0.09 * Math.sin(now * 0.0024) : 0);
         const alpha=fade<0?targetAlpha:Math.max(0,targetAlpha-(now-fade)/650);
-        if(alpha===0){clear();active=false;el.dataset.phase='idle';}
-        else if(now-lastDraw>=1000/24){drawAll(elapsed,alpha);lastDraw=lastDraw<0?now:now-(now-lastDraw)%(1000/24);el.dataset.phase=fade>=0?'fading':elapsed<COMPLETE?'growing':'sealed';}
+        // Glace installée (gel fini) : on ouvre la fenêtre de lecture en 0,9 s et la toile passe sous le contenu.
+        if(!freezingRef.current&&iceRef.current&&elapsed>=COMPLETE+280&&openedAt<0)openedAt=now;
+        const open=openedAt<0?0:Math.min(1,(now-openedAt)/900);
+        const z=open>0?'2':'88';if(el.style.zIndex!==z)el.style.zIndex=z;
+        if(alpha===0){clear();active=false;openedAt=-1;el.style.zIndex='88';el.dataset.phase='idle';}
+        else if(now-lastDraw>=1000/24){drawAll(elapsed,alpha,open);lastDraw=lastDraw<0?now:now-(now-lastDraw)%(1000/24);el.dataset.phase=fade>=0?'fading':elapsed<COMPLETE?'growing':'sealed';}
       }
       // Toujours monté. Au repos : zéro appel de dessin ou allocation de géométrie.
       raf=requestAnimationFrame(tick);
@@ -144,7 +161,7 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
     const visibility=()=>{cancelAnimationFrame(raf);raf=0;if(document.hidden){clear();active=false;previous=freezingRef.current;}else raf=requestAnimationFrame(tick);};
     resize();el.dataset.phase=reduced.matches?'reduced':'idle';raf=requestAnimationFrame(tick);
     window.addEventListener('resize',resize);document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',preference);
-    return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference);clear();if(frost){frost.atlas.width=0;frost.atlas.height=0;frost.veil.width=0;frost.veil.height=0;}frost=null;};
+    return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference);clear();if(frost){frost.atlas.width=0;frost.atlas.height=0;frost.veil.width=0;frost.veil.height=0;frost.window.width=0;frost.window.height=0;}frost=null;};
   },[]);
   return <canvas ref={canvas} data-frost="dendrites" aria-hidden="true" style={{position:'fixed',inset:0,zIndex:88,pointerEvents:'none',display:'block'}}/>;
 }

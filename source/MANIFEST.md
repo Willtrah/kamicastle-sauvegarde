@@ -281,3 +281,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/public/veille/veille.php : réception du robot des comptes (`?a=importer`, 27 oct. 2026) et source `source_comptes()`.
 - client/public/planete/api.php : action `robot_jeton` et état du robot dans `etat_comptes()` (27 oct. 2026).
 - client/src/studio/Comptes.tsx : section « Le robot de ton ordinateur » (jeton montré une fois, envois par site, 27 oct. 2026).
+- client/src/components/FrostDendrites.tsx : fenêtre de lecture une fois la glace posée, givre sur les bords seulement (27 oct. 2026).
