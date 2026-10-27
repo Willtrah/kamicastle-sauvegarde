@@ -131,8 +131,8 @@ html[data-ice="true"] .stage {
 }
 html[data-ice="true"] .frost-icicles-top { opacity:.86; }
 html[data-ice="true"] .frost-corner { opacity:.74; }
-/* Les cristaux de glace 3D et stalactites restent visibles en mode Glace, sous la navigation. */
-.kaguya-frost-overlay { z-index:2; pointer-events:none; }
+/* Les cristaux de glace 3D et stalactites restent visibles en mode Glace, sous le contenu (main.shell est à 1) : ils ne couvrent jamais un texte. */
+.kaguya-frost-overlay { z-index:0; pointer-events:none; }
 .kaguya-frost-overlay.is-frozen { opacity:1; transition:opacity 450ms ease; }
 .kaguya-frost-overlay.is-freezing { opacity:1; z-index:38; }
 
