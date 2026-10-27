@@ -97,7 +97,7 @@ export function FrostCursorWake({active}:{active:boolean}){
       if(burst){const fogCount=3+Math.floor(Math.random()*2);for(let i=0;i<fogCount;i++)particle(x,y,true,40+Math.random()*30,true,true);for(let i=0;i<2;i++)particle(x,y,false,14+Math.random()*6,true,true);}
       if(!raf)raf=requestAnimationFrame(tick);
     };
-    const move=(e:PointerEvent)=>{if(document.documentElement.dataset.leger==='true')return;/* mode léger : pas de traînée */if(!fine.matches&&!activeRef.current)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;const minDist=e.pointerType==='touch'?100:64;if(dx*dx+dy*dy<minDist||e.timeStamp-lastSpawn<18)return;lastSpawn=e.timeStamp;lastX=e.clientX;lastY=e.clientY;spawn(lastX,lastY,false);};
+    const move=(e:PointerEvent)=>{if(!fine.matches&&!activeRef.current)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;const minDist=e.pointerType==='touch'?100:64;if(dx*dx+dy*dy<minDist||e.timeStamp-lastSpawn<18)return;lastSpawn=e.timeStamp;lastX=e.clientX;lastY=e.clientY;spawn(lastX,lastY,false);};
     const down=(e:PointerEvent)=>{if(e.isPrimary)spawn(e.clientX,e.clientY,true);};
     const visibility=()=>{if(document.hidden)stop();};
     resize();window.addEventListener('resize',resize);window.addEventListener('pointermove',move,{passive:true});window.addEventListener('pointerdown',down,{passive:true});document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',stop);

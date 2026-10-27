@@ -40,9 +40,9 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
     let W = 0, H = 0, raf = 0;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
-    // 1,25 pixel par point, et pas de réallocation quand la barre d'adresse du téléphone bouge.
+    // Netteté d'origine ; pas de réallocation quand la barre d'adresse du téléphone bouge.
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       if (W && window.innerWidth === W && window.innerHeight <= H && cv.width) return;
       H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight; W = window.innerWidth;
       cv.width = W * dpr; cv.height = H * dpr;
