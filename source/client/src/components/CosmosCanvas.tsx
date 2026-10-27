@@ -1,3 +1,4 @@
+import { appareilModeste } from '../utils/appareil';
 import { useEffect, useRef } from 'react';
 
 interface Star {
@@ -125,8 +126,14 @@ export function CosmosCanvas({
     const cv = ref.current;
     if (!cv) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const ctx = cv.getContext('2d');
-    if (!ctx) return;
+    const ctx0 = cv.getContext('2d');
+    if (!ctx0) return;
+    // `ctx` peut viser un calque hors écran le temps de peindre le paysage de glace (voir 5).
+    let ctx: CanvasRenderingContext2D = ctx0;
+    // Mode léger : téléphone modeste, ou images trop lentes mesurées en cours de route.
+    let leger = appareilModeste() || document.documentElement.dataset.leger === 'true';
+    if (leger) document.documentElement.dataset.leger = 'true';
+    let lent = 0, mesures = 0;
 
     let raf = 0;
     let W = 0;
@@ -1020,6 +1027,9 @@ export function CosmosCanvas({
     let nextGust = 0.4;
 
     let precedent = 0;
+    const paysage = document.createElement('canvas');
+    const paysageCtx = paysage.getContext('2d');
+    let paysageMaj = -Infinity, paysageW = 0, paysageH = 0, paysageE = 0;
     const fond = document.createElement('canvas');
     const fondCtx = fond.getContext('2d');
     let fondMaj = -Infinity, fondW = 0, fondH = 0, fondPrecedent = performance.now();
@@ -1030,6 +1040,8 @@ export function CosmosCanvas({
       if (precedent && now - precedent < 31) { raf = requestAnimationFrame(draw); return; }
       // k : vitesse d'origine (pensée pour 60 i/s) quelle que soit la cadence.
       const k = precedent ? Math.min(3, (now - precedent) / 16.7) : 1;
+      // Plus de la moitié des images à plus de 50 ms sur les 3 premières secondes : on passe en mode léger.
+      if (!leger && precedent && mesures < 90) { mesures++; if (now - precedent > 50) lent++; if (mesures === 90 && lent > 45) { leger = true; document.documentElement.dataset.leger = 'true'; } }
       t += 0.016 * k;
       precedent = now;
       mouse.x += (mouse.tx - mouse.x) * 0.06;
@@ -1143,7 +1155,9 @@ export function CosmosCanvas({
       const parallaxY = (mouse.y - 0.5) * 38;
       const nearCursorStars: { sx: number; sy: number; hue: number; dist: number }[] = [];
 
-      for (const s of stars) {
+      // Mode léger : une étoile sur deux.
+      for (let si = 0; si < stars.length; si += leger ? 2 : 1) {
+        const s = stars[si]!;
         const sx = ((s.x * W - parallaxX * s.z) % W + W) % W;
         const sy = ((s.y * H - parallaxY * s.z) % H + H) % H;
         const twinkle = 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
@@ -1187,20 +1201,34 @@ export function CosmosCanvas({
 
       // 5. KAGUYA ICE DIMENSION: Colonnes Boréales, Montagnes de Glace Géantes, Lac Fracturé, Cristaux 3D & Molécules
       if (ice) {
-        ctx.save();
-        if (videoOverlay) ctx.globalAlpha = 0.68;
-        // 5a. Colonnes lumineuses boréales verticales derrière les montagnes (WA0088 & WA0081)
-        drawAuroraPillars(parallaxX, t);
-
-        // 5b. Hautes Chaînes de Montagnes de Glace 3D en Parallaxe
-        drawIceMountains(parallaxX, parallaxY, t);
-
-        // 5c. Lac de Glace Fracturé Bioluminescent au bas de l'écran (WA0086)
-        drawFrozenLakeFloor(parallaxX, t);
-        ctx.restore();
-
-        // 5d. Cristaux de Quartz 3D Géants au Premier Plan Gauche & Droite (WA0081 & WA0088)
-        drawForegroundCrystalClusters(parallaxX, parallaxY, t);
+        // 5a–5d. Le paysage (aurores, montagnes, lac, grands cristaux) bouge lentement : il est peint sur
+        // son propre calque, 8 fois par seconde (5 en mode léger) et en résolution réduite, puis recopié.
+        const echelle = leger ? 0.5 : 0.75;
+        if (paysageCtx && (now - paysageMaj > (leger ? 200 : 125) || paysageW !== W || paysageH !== H || paysageE !== echelle)) {
+          paysageMaj = now;
+          if (paysageW !== W || paysageH !== H || paysageE !== echelle) {
+            paysageW = W; paysageH = H; paysageE = echelle;
+            paysage.width = Math.max(1, Math.ceil(W * echelle)); paysage.height = Math.max(1, Math.ceil(H * echelle));
+          }
+          const principal = ctx;
+          ctx = paysageCtx;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, paysage.width, paysage.height);
+          ctx.setTransform(echelle, 0, 0, echelle, 0, 0);
+          ctx.save();
+          if (videoOverlay) ctx.globalAlpha = 0.68;
+          // 5a. Colonnes lumineuses boréales verticales derrière les montagnes (WA0088 & WA0081)
+          drawAuroraPillars(parallaxX, t);
+          // 5b. Hautes Chaînes de Montagnes de Glace 3D en Parallaxe
+          drawIceMountains(parallaxX, parallaxY, t);
+          // 5c. Lac de Glace Fracturé Bioluminescent au bas de l'écran (WA0086)
+          drawFrozenLakeFloor(parallaxX, t);
+          ctx.restore();
+          // 5d. Cristaux de Quartz 3D Géants au Premier Plan Gauche & Droite (WA0081 & WA0088)
+          drawForegroundCrystalClusters(parallaxX, parallaxY, t);
+          ctx = principal;
+        }
+        if (paysageCtx) ctx.drawImage(paysage, 0, 0, W, H);
 
         // 5d-bis. Éclats & Fractures de Glace Interactives (Ice Shatter Spiderwebs)
         if (Math.random() < 0.014 && iceFractures.length < 4) {
@@ -1282,7 +1310,9 @@ export function CosmosCanvas({
 
         // 5f. Flocons dendritiques, Molécules H2O, Éclats de cristal & Cubes Quantiques 999Hz
         const moleculePositions: { x: number; y: number; alpha: number }[] = [];
-        for (const ic of iceCrystals) {
+        const nbCristaux = leger ? Math.min(28, iceCrystals.length) : iceCrystals.length;
+        for (let ci = 0; ci < nbCristaux; ci++) {
+          const ic = iceCrystals[ci]!;
           ic.x += (ic.vx + Math.sin(t * 1.1 + ic.shimmerPhase) * 0.35) * k;
           ic.y += (ic.vy + Math.cos(t * 0.9 + ic.shimmerPhase) * 0.2) * k;
           ic.angle += (ic.spin) * k;

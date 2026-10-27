@@ -138,7 +138,7 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
     };
     const tick=(now:number)=>{
       raf=0;if(document.hidden)return;
-      const cur=freezingRef.current || iceRef.current;
+      const cur=(freezingRef.current || iceRef.current)&&document.documentElement.dataset.leger!=='true';/* mode léger : pas de givre dessiné (les stalactites CSS restent) */
       if(reduced.matches){if(el.dataset.phase!=='reduced'){clear();active=false;el.dataset.phase='reduced';}previous=cur;raf=requestAnimationFrame(tick);return;}
       if(cur&&!previous){started=now;fade=-1;lastDraw=-1;active=true;openedAt=-1;figee=false;}
       if(!cur&&previous&&active)fade=now;
