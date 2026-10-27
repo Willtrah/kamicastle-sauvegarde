@@ -278,3 +278,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/public/data/historique_initial.json : récupération des anciennes fiches, explicitement non reconfirmées, sans anciennes coordonnées.
 - tests/historique.php : conservation, collecte vide, réapparition, dédoublonnage ; exécuté par CI.
 - client/src/veille.test.ts : séparation entre historique et catalogue courant, compatibilité API antérieure.
+- client/src/archives/ et historique-20261018.html / historique-20261025.html : deux interfaces historiques authentiques, provenance dans archives/README.md, entrées Vite indépendantes.

@@ -142,7 +142,7 @@ it('envoie au raisonnement avancé le contenu public, sans les œuvres', () => {
 
 it('connaît exactement les textes réécrivables des pages (composant Ed)', () => {
   const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../client/src');
-  const fichiers = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap(f => (f.isDirectory() ? fichiers(path.join(d, f.name)) : /\.tsx$/.test(f.name) ? [path.join(d, f.name)] : []));
+  const fichiers = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap(f => (f.isDirectory() ? (f.name === 'archives' ? [] : fichiers(path.join(d, f.name))) : /\.tsx$/.test(f.name) ? [path.join(d, f.name)] : []));
   const trouves = new Map<string, string>();
   for (const f of fichiers(racine)) {
     for (const m of readFileSync(f, 'utf8').matchAll(/<Ed k="([^"]+)" def=(?:"([^"]*)"|\{([^}]*)\})/g)) {

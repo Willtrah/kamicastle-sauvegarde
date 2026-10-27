@@ -1,0 +1,408 @@
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { CosmosCanvas } from './components/CosmosCanvas';
+import { profil } from '../../shared/profil-joanna';
+import { champsARemplir } from '../../shared/profil';
+import { analyserOffre } from '../../collector/scoring/score';
+import { preparerImport, type ImportSaisie } from '../../shared/import-manuel';
+import { dedoublonner, filtrer, filtresInitiaux, memeOffre, VILLES_PRIORITAIRES, type Filtres } from '../../shared/offres';
+import { offresFichierSchema, sourcesFichierSchema, SPECIALITES, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_CONTRAT, LIBELLE_TELETRAVAIL, type Offre, type SourcesFichier, type OffresFichier, type Statut } from '../../shared/types';
+import { etatVide, lireEtat, ecrireEtat, avecImport, avecStatut } from './state';
+import { Kami, KamiStatique } from './components/Kami';
+import { Planete } from './components/Planete';
+import { Hologramme999 } from './components/Hologramme999';
+import { OffreCarte, Score, dateLisible } from './components/Offre';
+import { Pellicule, ordreRecent } from './components/Pellicule';
+// L'igloo (three.js) ne se charge que dans la Dimension de Glace.
+const Igloo = lazy(() => import('./components/Igloo'));
+// La Planète Kami (dessin 2D) ne se charge que dans le mode Nexus.
+const PlaneteKami = lazy(() => import('./components/PlaneteKami'));
+import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSound, playNexusActivationSound, prepareIceSound, stopIceSound, isStudioSoundEnabled, setStudioSoundEnabled } from './utils/sound';
+import { FrostCursorWake } from './components/FrostCursorWake';
+import { FrostDendrites } from './components/FrostDendrites';
+import { NexusCanvas } from './components/NexusCanvas';
+import { SCENES_DECOR, FondPhoto } from './decors';
+import { urlMedia } from './studio/api';
+import { appliquerFusion, appliquerTeinte, ecouterNexus, lireFusion, lireNexus } from './nexus';
+import { appliquerPalettePerso } from './palette';
+import { InterrupteurMode } from './components/Modes';
+import { Ed, useStudio } from './studio/Studio';
+import { Atelier } from './studio/Atelier';
+import { Chambre, Dock } from './studio/Chambre';
+import { useVeille } from './useVeille';
+import { VeilleLigne } from './components/VeilleLigne';
+
+function Icon({ nom }: { nom:string }) {
+  const paths:Record<string,string>={atelier:'M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-1-1.5-1-2.6 0-1 .8-1.6 1.9-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8ZM7.5 11.2h.01M10 7.4h.01M14.5 7.4h.01',today:'M3 18h18M7 18a5 5 0 0 1 10 0M12 4v3M4 8l2 2M20 8l-2 2',offres:'M4 7h13v14H4zM8 3h13v14',ajouter:'M12 5v14M5 12h14',contacts:'M3 5h18v14H3zM3 6l9 7 9-7',profil:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M5 21a7 7 0 0 1 14 0',theme:'M3 8h11v8H3zM14 10l7-3v10l-7-3M7 12h1'};
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[nom]??paths.offres}/></svg>;
+}
+/** Icône Nexus — hexagone quantique */
+function NexusIcon() {
+  return (
+    <svg className="nexus-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polygon points="12 2 20.66 7 20.66 17 12 22 3.34 17 3.34 7"/>
+      <circle cx="12" cy="12" r="3" fill="currentColor" fillOpacity="0.22"/>
+      <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+      <line x1="20.66" y1="7" x2="17.93" y2="8.5"/><line x1="6.07" y1="15.5" x2="3.34" y2="17"/>
+      <line x1="20.66" y1="17" x2="17.93" y2="15.5"/><line x1="6.07" y1="8.5" x2="3.34" y2="7"/>
+    </svg>
+  );
+}
+/** Icône Cristal de Glace / Flocon Hexagonal (Dimension de Glace Kaguya) */
+function IceIcon() {
+  return (
+    <svg className="ice-crystal-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7"/>
+      <path d="m10 4 2 2 2-2M10 20l2-2 2 2M4.6 9.8l2.7-.5-.7-2.7M19.4 14.2l-2.7.5.7 2.7M4.6 14.2l2.7.5-.7 2.7M19.4 9.8l-2.7-.5.7-2.7"/>
+      <polygon points="12 9 14.6 10.5 14.6 13.5 12 15 9.4 13.5 9.4 10.5" fill="currentColor" fillOpacity="0.22"/>
+    </svg>
+  );
+}
+/** Clusters de Cristaux de Quartz / Glace 3D Bioluminescents aux coins inférieurs (WA0081 & WA0088) */
+function FrostCrystalClusters() {
+  return (
+    <>
+      <svg className="frost-crystal-cluster frost-cluster-left" viewBox="0 0 260 320" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="iceSpireLitL" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95"/>
+            <stop offset="38%" stopColor="#67e8f9" stopOpacity="0.85"/>
+            <stop offset="100%" stopColor="#0e7490" stopOpacity="0.9"/>
+          </linearGradient>
+          <linearGradient id="iceSpireShadeL" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0.88"/>
+            <stop offset="50%" stopColor="#0284c7" stopOpacity="0.78"/>
+            <stop offset="100%" stopColor="#04162e" stopOpacity="0.95"/>
+          </linearGradient>
+        </defs>
+        {/* Pointe principale haute gauche */}
+        <polygon points="-10,330 22,120 78,25 64,195" fill="url(#iceSpireLitL)"/>
+        <polygon points="78,25 104,135 68,330 -10,330 64,195" fill="url(#iceSpireShadeL)"/>
+        <polyline points="22,120 78,25 64,195 -10,330" stroke="#ffffff" strokeWidth="1.6" strokeOpacity="0.9"/>
+        {/* Pointe secondaire inclinée vers la droite */}
+        <polygon points="35,330 92,165 156,95 128,235" fill="url(#iceSpireLitL)"/>
+        <polygon points="156,95 168,185 112,330 35,330 128,235" fill="url(#iceSpireShadeL)"/>
+        <polyline points="92,165 156,95 128,235 35,330" stroke="#e0f2fe" strokeWidth="1.4" strokeOpacity="0.88"/>
+        {/* Pointe courte d'avant-plan */}
+        <polygon points="88,330 142,225 198,180 172,275" fill="url(#iceSpireLitL)"/>
+        <polygon points="198,180 205,242 158,330 88,330 172,275" fill="url(#iceSpireShadeL)"/>
+        <polyline points="142,225 198,180 172,275" stroke="#ffffff" strokeWidth="1.2"/>
+      </svg>
+      <svg className="frost-crystal-cluster frost-cluster-right" viewBox="0 0 260 320" fill="none" aria-hidden="true">
+        {/* Pointe principale haute droite */}
+        <polygon points="270,330 238,118 182,22 196,192" fill="url(#iceSpireLitL)"/>
+        <polygon points="182,22 156,132 192,330 270,330 196,192" fill="url(#iceSpireShadeL)"/>
+        <polyline points="238,118 182,22 196,192 270,330" stroke="#ffffff" strokeWidth="1.6" strokeOpacity="0.9"/>
+        {/* Pointe secondaire inclinée vers la gauche */}
+        <polygon points="225,330 168,162 104,92 132,232" fill="url(#iceSpireLitL)"/>
+        <polygon points="104,92 92,182 148,330 225,330 132,232" fill="url(#iceSpireShadeL)"/>
+        <polyline points="168,162 104,92 132,232 225,330" stroke="#e0f2fe" strokeWidth="1.4" strokeOpacity="0.88"/>
+        {/* Pointe courte d'avant-plan */}
+        <polygon points="172,330 118,222 62,178 88,272" fill="url(#iceSpireLitL)"/>
+        <polygon points="62,178 55,240 102,330 172,330 88,272" fill="url(#iceSpireShadeL)"/>
+        <polyline points="118,222 62,178 88,272" stroke="#ffffff" strokeWidth="1.2"/>
+      </svg>
+    </>
+  );
+}
+const navigation=[['today','Aujourd’hui'],['offres','Offres'],['ajouter','Ajouter'],['atelier','Atelier'],['contacts','Contacts'],['profil','Profil']] as const;
+function ContactsPublies({offre,copier}:{offre:Offre;copier:(s:string)=>void}) {
+  if(offre.origine==='exemple') return <p>Aucun contact réel : offre EXEMPLE.</p>;
+  return <><p className="muted">{offre.contactsNote||'Uniquement les coordonnées présentes dans l’annonce.'}</p>{!offre.contacts.length?<p>Aucune coordonnée publiée dans le texte disponible. Consultez l’annonce.</p>:<ul className="contacts-list">{offre.contacts.map((c,i)=><li key={i}><span>{c.type==='email'?'E-mail publié':c.type==='telephone'?'Téléphone publié':c.type==='nom'?'Nom publié':'Lien publié'}<strong>{c.valeur}</strong></span>{c.type==='lien_candidature'?<a className="btn" href={c.valeur} target="_blank" rel="noopener noreferrer">Ouvrir le lien</a>:<button className="btn" onClick={()=>copier(c.valeur)}>Copier<span className="sr-only"> {c.valeur}</span></button>}</li>)}</ul>}</>;
+}
+/** Accord simple « 1 offre » / « 2 offres ». */
+const pluriel=(n:number,un:string,plusieurs:string)=>`${n}\u00a0${n>1?plusieurs:un}`;
+/** Œil de calque façon Harmony : ouvert si le calque est visible dans la sélection. */
+function Oeil({ouvert}:{ouvert:boolean}){return <svg className="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>{ouvert?<circle cx="12" cy="12" r="3" fill="currentColor"/>:<path d="M4 20 20 4"/>}</svg>;}
+/** Perforations de feuille d’animation (trous de barre à tenons) : décor discret, masqué aux lecteurs d’écran. */
+function Perforations(){return <span className="perfs" aria-hidden="true"><i/><b/><i/></span>;}
+
+export default function App() {
+  const [route,setRoute]=useState(()=>location.hash.slice(1)||'today');
+  const [lecture]=useState(()=>{try{return lireEtat(localStorage);}catch{return {etat:etatVide(),erreur:'Stockage inaccessible.'};}});
+  const [local,setLocal]=useState(lecture.etat), [storageError,setStorageError]=useState(lecture.erreur);
+  const visitePrecedente=useRef(lecture.etat.derniereVisite);
+  const [donnees,setDonnees]=useState<OffresFichier|null>(null), [sources,setSources]=useState<SourcesFichier|null>(null);
+  const [dataError,setDataError]=useState(''), [demo,setDemo]=useState(false), [tri,setTri]=useState<'score'|'recent'>('score');
+  const [f,setF]=useState<Filtres>(filtresInitiaux), [notice,setNotice]=useState('');
+  const [selection,setSelection]=useState(false);
+  const [filtersOpen,setFiltersOpen]=useState(false);
+  const [sceneMode,setSceneMode]=useState<'astrolabe'|'planete'|'hologramme'|'igloo'|'kami'>(()=>{try{return localStorage.getItem('kami-archive-20261025-ice-v1')==='true'?'igloo':localStorage.getItem('kami-archive-20261025-nexus-v1')==='true'?'kami':'astrolabe';}catch{return 'astrolabe';}});
+  const [dark,setDark]=useState(()=>{try{const t=localStorage.getItem('kami-archive-20261025-cosmos-v5');return t?t==='dark':true;}catch{return true;}});
+  const [ice,setIce]=useState(()=>{try{return localStorage.getItem('kami-archive-20261025-ice-v1')==='true';}catch{return false;}});
+  const [nexus,setNexus]=useState(()=>{try{return localStorage.getItem('kami-archive-20261025-ice-v1')!=='true'&&localStorage.getItem('kami-archive-20261025-nexus-v1')==='true';}catch{return false;}});
+  const [soundOn,setSoundOn]=useState(isStudioSoundEnabled);
+  useEffect(()=>{
+    void prepareIceSound();
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const quiet=()=>{if(document.hidden||reduced.matches)stopIceSound();};
+    reduced.addEventListener('change',quiet);document.addEventListener('visibilitychange',quiet);
+    return()=>{stopIceSound();reduced.removeEventListener('change',quiet);document.removeEventListener('visibilitychange',quiet);};
+  },[]);
+  const [nexusActivating,setNexusActivating]=useState(false);
+  const nexusTimer=useRef<number|undefined>(undefined);
+  useEffect(()=>()=>window.clearTimeout(nexusTimer.current),[]);
+  const [freezing,setFreezing]=useState(false);
+  const freezeTimer=useRef<number|undefined>(undefined);
+  useEffect(()=>()=>window.clearTimeout(freezeTimer.current),[]);
+  const heading=useRef<HTMLHeadingElement>(null);
+  const routePrecedente=useRef(route);
+  const [saisie,setSaisie]=useState<ImportSaisie>({titre:'',entreprise:'',url:'',texte:''}), [importError,setImportError]=useState(''), [apercu,setApercu]=useState<Offre|null>(null);
+  useEffect(()=>{const onHash=()=>{setRoute(location.hash.slice(1)||'today');window.scrollTo(0,0);};addEventListener('hashchange',onHash);return()=>removeEventListener('hashchange',onHash);},[]);
+  useEffect(()=>{if(routePrecedente.current!==route)heading.current?.focus();routePrecedente.current=route;},[route]);
+  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';},[dark]);
+  const {contenu,edition}=useStudio();
+  // Le thème n'est mémorisé que si la personne l'a vraiment choisi ; sinon « Salle noire » (tous les modes sur OFF).
+  const choisirTheme=(sombre:boolean)=>{setDark(sombre);try{localStorage.setItem('kami-archive-20261025-cosmos-v5',sombre?'dark':'light');}catch{/* thème en mémoire */}};
+  useEffect(()=>{let choisi=false;try{choisi=localStorage.getItem('kami-archive-20261025-cosmos-v5')!==null;}catch{/* ignoré */}if(!choisi&&contenu.theme.mode)setDark(contenu.theme.mode==='dark');},[contenu.theme.mode]);
+  // L'ambiance choisie par Joanna s'applique partout, sauf dans les modes Glace et Nexus qui gardent leurs couleurs
+  // (le Nexus rouge prend la lumière Braise, le bleu d'origine la Nuit étoilée). La palette sur mesure pose ses propres jetons.
+  useEffect(()=>{document.documentElement.dataset.palette=ice?'nuit':nexus?(contenu.theme.nexus==='bleu'?'nuit':'braise'):contenu.theme.palette;},[ice,nexus,contenu.theme.palette,contenu.theme.nexus]);
+  useEffect(()=>{appliquerPalettePerso(!ice&&!nexus&&contenu.theme.palette==='perso'?contenu.theme.perso:null,!dark);},[ice,nexus,dark,contenu.theme.palette,contenu.theme.perso]);
+  useEffect(()=>{appliquerTeinte(contenu.theme.nexus);},[contenu.theme.nexus]);
+  useEffect(()=>{document.documentElement.dataset.fond=contenu.theme.fond;},[contenu.theme.fond]);
+  // Entrée discrète vers la chambre : cinq clics rapides sur le sceau du menu.
+  const clicsSceau=useRef({n:0,t:0});
+  const sceauKami=(e:React.MouseEvent)=>{const now=Date.now(),c=clicsSceau.current;c.n=now-c.t<1500?c.n+1:1;c.t=now;if(c.n>=5){c.n=0;e.preventDefault();location.hash='chambre';}};
+  useEffect(()=>{document.documentElement.dataset.ice=ice?'true':'false';try{localStorage.setItem('kami-archive-20261025-ice-v1',ice?'true':'false');}catch{/* mode glace en mémoire */}},[ice]);
+  useEffect(()=>{document.documentElement.dataset.nexus=nexus?'true':'false';try{localStorage.setItem('kami-archive-20261025-nexus-v1',nexus?'true':'false');}catch{/* nexus en mémoire */}},[nexus]);
+  // Le Nexus est partagé par tout le site : un changement fait ailleurs (studio, autre onglet) s'applique ici.
+  useEffect(()=>{appliquerFusion(lireFusion());return ecouterNexus(()=>{const n=lireNexus();appliquerFusion(lireFusion());setNexus(n);if(n){setIce(false);setSceneMode(m=>m==='igloo'?'kami':m);}else setSceneMode(m=>m==='kami'?'planete':m);});},[]);
+  /** `garderScene` : depuis l'hologramme, on ouvre le vrai Nexus sans quitter la console. */
+  const basculerNexus=(garderScene=false)=>{
+    const next=!nexus;window.clearTimeout(nexusTimer.current);
+    // Une seule dimension à la fois : préserver le calme et éviter deux scènes lourdes.
+    // Nexus ouvre la Planète Kami ; en sortant, on revient à la planète orbitale.
+    if(next){window.clearTimeout(freezeTimer.current);setIce(false);setFreezing(false);stopIceSound();if(!garderScene)setSceneMode('kami');}
+    else setSceneMode(m=>m==='kami'?'planete':m);
+    setNexus(next);playNexusActivationSound(next);
+    if(next){setNexusActivating(true);nexusTimer.current=window.setTimeout(()=>setNexusActivating(false),1600);}
+    else setNexusActivating(false);
+  };
+  const basculerGlace=()=>{
+    // Effets hors du state updater : StrictMode ne doit pas doubler le son.
+    // Annuler l'ancien délai évite qu'un clic rapide coupe le gel suivant.
+    const next=!ice;window.clearTimeout(freezeTimer.current);
+    if(next){window.clearTimeout(nexusTimer.current);setNexus(false);setNexusActivating(false);}
+    setIce(next);playFreezeShockwaveSound(next);setFreezing(next);
+    // La glace ouvre l'igloo des offres ; en sortant, on revient à la planète.
+    setSceneMode(m=>next?'igloo':(m==='igloo'?'planete':m));
+    if(next)freezeTimer.current=window.setTimeout(()=>setFreezing(false),1900);
+  };
+  const veilleActive=useRef(false);
+  useEffect(()=>{
+    if(!lecture.erreur){try{const e={...lecture.etat,derniereVisite:new Date().toISOString()};ecrireEtat(localStorage,e);setLocal(e);}catch{setStorageError('Stockage indisponible : changements non conservés.');}}
+    const c=new AbortController();
+    void Promise.allSettled([
+      fetch(`${import.meta.env.BASE_URL}data/offres.json`,{signal:c.signal,cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('offres');return offresFichierSchema.parse(await r.json());}),
+      fetch(`${import.meta.env.BASE_URL}data/sources_status.json`,{signal:c.signal,cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('sources');return sourcesFichierSchema.parse(await r.json());}),
+    ]).then(([a,b])=>{if(c.signal.aborted||veilleActive.current)return;if(a.status==='fulfilled'){setDonnees(a.value);setDemo(a.value.origine==='exemple');}else setDataError('Fichier des offres absent ou invalide. Seuls les exemples et imports locaux restent consultables.');if(b.status==='fulfilled')setSources(b.value);else setDataError(s=>`${s} État des sources indisponible.`.trim());});
+    return()=>c.abort();
+  },[lecture]);
+  // La veille automatique remplace les annonces enregistrées à la mise en ligne dès qu'elle répond.
+  const {vue:veille,actualiser:actualiserVeille}=useVeille(e=>{veilleActive.current=true;setDonnees(e.offres);setDemo(false);setDataError('');if(e.sources)setSources(e.sources);});
+  const enregistrer=(e:typeof local):boolean=>{if(storageError){setNotice('Enregistrement bloqué pour préserver les données locales.');return false;}try{ecrireEtat(localStorage,e);setLocal(e);return true;}catch{setNotice('Enregistrement impossible : stockage bloqué ou plein. Rien n’a été confirmé.');return false;}};
+  const statut=(id:string,s:Statut)=>{if(ice)playIceCrackClickSound();if(enregistrer(avecStatut(local,id,s)))setNotice('Statut enregistré dans ce navigateur. Aucune candidature envoyée.');};
+  const copier=async(s:string)=>{try{await navigator.clipboard.writeText(s);setNotice('Coordonnée copiée.');}catch{setNotice('Copie indisponible : sélectionnez le texte pour le copier.');}};
+  const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...reelles.filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyserOffre(o,profil)}));},[donnees,local.imports,demo]);
+  const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordreRecent):l;},[toutes,f,local.statuts,selection,tri]);
+  const nouvelles=toutes.filter(o=>o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)).length, pertinentes=toutes.filter(o=>o.analyse.poseCle).length, sauvees=toutes.filter(o=>local.statuts[o.id]==='a_regarder').length;
+  const filtre=<K extends keyof Filtres>(k:K,v:Filtres[K])=>setF(current=>({...current,[k]:v}));
+  const detailId=route.startsWith('offre/')?route.slice(6):null, detail=detailId?toutes.find(o=>o.id===detailId):null;
+  const [routeBase='',sousRoute='']=route.split('/');
+  const page=detailId?'detail':routeBase==='atelier'||routeBase==='chambre'?routeBase:navigation.some(([id])=>id===route)||route==='sources'?route:'inconnue';
+  const titres:Record<string,string>={atelier:'L’atelier de Kami',chambre:'La chambre de Kami',today:'Opportunités du jour',offres:'Toutes les offres',contacts:'Les contacts publiés',profil:'Le profil & le CV',ajouter:'Ajouter une annonce',sources:'État des sources',detail:detail?.titre.replace(/^\[EXEMPLE\] /,'')??'Offre introuvable',inconnue:'Page introuvable'};
+  const analyser=(e:FormEvent)=>{e.preventDefault();setImportError('');try{setApercu(preparerImport(saisie,new Date().toISOString()));}catch(e){setApercu(null);setImportError(e instanceof Error&&!e.message.startsWith('[')?e.message:'Vérifiez le lien HTTP(S), le titre et le texte.');}};
+  const importer=()=>{if(!apercu)return;if(toutes.some(o=>memeOffre(o,apercu))){setImportError('Cette annonce est déjà présente. Aucun doublon ajouté.');return;}if(enregistrer(avecImport(local,apercu))){location.hash=`offre/${apercu.id}`;setApercu(null);setSaisie({titre:'',entreprise:'',url:'',texte:''});setNotice('Annonce enregistrée localement, non vérifiée. Aucun envoi.');}};
+  const saisir=(k:keyof ImportSaisie,v:string)=>{setSaisie(s=>({...s,[k]:v}));setApercu(null);};
+  const meilleur=toutes.reduce((m,o)=>Math.max(m,o.analyse.score),0);
+  const parCalque=SPECIALITES.map(s=>({s,n:toutes.filter(o=>o.analyse.specialites.includes(s)).length}));
+  const seuil=profil.score.seuil_pose_cle;
+  const collecteReelle=(()=>{const ok=(sources?.sources??[]).filter(s=>s.statut==='ok'&&s.derniereVerification).map(s=>s.derniereVerification as string).sort();return ok.length?dateLisible(ok[ok.length-1]??null):null;})();
+  const accueil=page==='today';
+  const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
+
+  return <>
+    {(()=>{if(!ice&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;const Decor=!ice&&!nexus?SCENES_DECOR[contenu.theme.fond]:undefined;return Decor?<Decor dark={dark}/>:<CosmosCanvas dark={dark} ice={ice}/>;})()}
+    <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
+    <FrostDendrites freezing={freezing}/>
+    <FrostCursorWake active={ice}/>
+    <div className={`nexus-portal-overlay ${nexus?'is-open':''} ${nexusActivating?'is-activating':''}`} aria-hidden="true"/>
+    <div className={`kaguya-frost-overlay ${ice?'is-frozen':''} ${freezing?'is-freezing':''}`} aria-hidden="true">
+      <div className="frost-shockwave-ring"/>
+      <div className="frost-icicles-top"/>
+      <div className="frost-corner frost-tl"/>
+      <div className="frost-corner frost-tr"/>
+      <div className="frost-corner frost-bl"/>
+      <div className="frost-corner frost-br"/>
+      <FrostCrystalClusters/>
+    </div>
+    <a className="skip" href="#contenu" onClick={e=>{e.preventDefault();heading.current?.focus();}}>Aller au contenu</a>
+    <nav className="tabs" aria-label="Navigation principale">
+      <a className="nav-brand" href="#today" aria-label="Kami, accueil" onClick={sceauKami}><KamiStatique poseCle={pertinentes>0}/><span>Veille emploi</span></a>
+      {navigation.map(([id,label])=><a key={id} aria-label={label} className={id==='ajouter'?'add':id==='contacts'?'nav-secondary':''} href={`#${id}`} aria-current={page===id||(id==='offres'&&page==='detail')||(id==='profil'&&page==='sources')?'page':undefined}><span className={id==='ajouter'?'plus':''}><Icon nom={id}/></span><span>{label}</span></a>)}
+      <ul className="nav-note" aria-label="Spécialités suivies">{SPECIALITES.map(s=><li key={s}><i className={`dot ${s}`}/>{LIBELLE_SPECIALITE[s]}</li>)}</ul>
+    </nav>
+    <main id="contenu" className={`shell${freezing?' is-shaking':''}${edition?' est-edition':''}`}>
+      <header className="topbar">
+        <span><strong><Ed k="site.nom" def="Kami"/></strong> · <Ed k="topbar.titre" def="Observatoire Studio"/> <strong>Joanna Albert</strong></span>
+        <div className="topbar-actions">
+          <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio">{soundOn?'Son activé':'Son coupé'}</button>
+          <a className="chambre-entree" href="#chambre"><span aria-hidden="true">🗝</span> Ma chambre</a><a className="studio-mode-link" href="constellation.html">✦ Constellation</a>
+        </div>
+        <div className="modes-barre" role="group" aria-label="Modes du site">
+          <span className="modes-etiquette">Modes<small>{[nexus,ice,!dark].filter(Boolean).length===0?'aucun mode actif':[nexus,ice,!dark].filter(Boolean).length===1?'1 mode actif':`${[nexus,ice,!dark].filter(Boolean).length} modes actifs`}</small></span>
+          <InterrupteurMode titre="Mode Nexus" detail="Planète & pluie de lumière" variante="nexus" etat={nexus} onChange={()=>basculerNexus()} icone={<NexusIcon/>}/>
+          <InterrupteurMode titre="Dimension de Glace" detail="Givre, cristaux & aurores" variante="glace" etat={ice} onChange={basculerGlace} icone={<IceIcon/>}/>
+          <InterrupteurMode titre="Papier clair" detail="Atelier lumineux" variante="clair" etat={!dark} onChange={()=>choisirTheme(!dark)} icone={<Icon nom="theme"/>}/>
+        </div>
+      </header>
+      {dataError&&<p className="error" role="alert">{dataError}</p>}{storageError&&<p className="error" role="alert">{storageError}</p>}<div className="notice" role="status" aria-live="polite">{notice}</div>
+      {accueil?<>
+      <div className="astral-deck-unified">
+        {/* Sillon lumineux bleu "Men in Black / Indestructibles" qui signe vers la droite */}
+        <span className="deck-blue-signature-right" aria-hidden="true"/>
+        <section className={`hero${sceneMode!=='astrolabe'?' hero-large':''}`}>
+          <div className="hero-text">
+            <p className="page-context">{ice?'Dimension de Glace · L’hiver en suspension':nexus?'Dimension Nexus · Un univers de possibles':<Ed k="hero.kicker" def="Animation 2D · Layout Posing · Vidéo Mapping"/>}</p>
+            <h1 tabIndex={-1} ref={heading}><Ed k="hero.titre" def={titres.today??'Opportunités du jour'}/></h1>
+            <p className="intro">{`${pluriel(toutes.length,'opportunité à explorer','opportunités à explorer')}, dont `}<strong>{pluriel(pertinentes,'belle correspondance','belles correspondances')}</strong>{nouvelles>0?` (${pluriel(nouvelles,'nouvelle','nouvelles')})`:''}. Un prochain chapitre à dessiner.</p>
+            <div className="hero-paths"><a className="btn primary" href="#offres">Explorer les offres <span aria-hidden="true">↗</span></a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier <span aria-hidden="true">✧</span></a></div>
+            <dl className="day-sheet">
+              <div><dt>Opportunités</dt><dd>{visibles.length}</dd></div>
+              <div><dt>Correspondances ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>
+              <div><dt>Meilleur score</dt><dd>{meilleur}<small>&nbsp;%</small></dd></div>
+              <div><dt>Dernière veille</dt><dd className="small">{collecteReelle??'À actualiser'}</dd></div>
+            </dl>
+            <VeilleLigne vue={veille} actualiser={actualiserVeille}/>
+            <div className="hero-search-hub" role="search" aria-label="Recherche rapide studio">
+              <div className="hub-input-wrap">
+                <span className="hub-icon" aria-hidden="true">{ice?'❄️':'✦'}</span>
+                <input type="search" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Rechercher un studio, poste, logiciel (Harmony, TVPaint, Wakfu…)" aria-label="Rechercher un studio, poste ou logiciel"/>
+              </div>
+              <div className="hub-location-wrap">
+                <input type="text" value={f.lieu} onChange={e=>filtre('lieu',e.target.value)} placeholder="Ville ou pays (Paris, Angoulême, Lille…)" aria-label="Filtrer par ville ou pays"/>
+              </div>
+              {(f.recherche||f.lieu||f.specialites.length>0||f.scoreMin>0||selection)&&<button type="button" className="hub-reset-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Tout afficher</button>}
+            </div>
+            <div className="villes-rapides" role="group" aria-label="Villes prioritaires"><span>Villes</span>{VILLES_PRIORITAIRES.filter(v=>v!=='Roubaix').map(v=><button key={v} type="button" aria-pressed={f.lieu===v} className={f.lieu===v?'is-active':''} onClick={()=>filtre('lieu',f.lieu===v?'':v)}>{v}</button>)}</div>
+          </div>
+          <div className={`stage${sceneMode!=='astrolabe'?' est-large':''}`}>
+            <div className="stage-mode-switch" role="group" aria-label="Mode de visualisation 3D">
+              <button type="button" className={sceneMode==='astrolabe'?'is-active':''} aria-pressed={sceneMode==='astrolabe'} onClick={()=>setSceneMode('astrolabe')}>✦ Astrolabe 3D</button>
+              <button type="button" className={sceneMode==='planete'?'is-active':''} aria-pressed={sceneMode==='planete'} onClick={()=>setSceneMode('planete')}>◌ Planète orbitale</button>
+              <button type="button" className={sceneMode==='hologramme'?'is-active':''} aria-pressed={sceneMode==='hologramme'} onClick={()=>setSceneMode('hologramme')}>⬡ Hologramme du Nexus</button>
+              {ice&&<button type="button" className={sceneMode==='igloo'?'is-active':''} aria-pressed={sceneMode==='igloo'} onClick={()=>setSceneMode('igloo')}>❅ Igloo des offres</button>}
+              {nexus&&<button type="button" className={sceneMode==='kami'?'is-active':''} aria-pressed={sceneMode==='kami'} onClick={()=>setSceneMode('kami')}>✿ Planète Kami</button>}
+            </div>
+            <svg className="field-guide" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:6},(_,i)=><rect key={i} x={24+i*26} y={18+i*15} width={552-i*52} height={268-i*30}/>)}<path d="M300 137v34M283 154h34"/></svg>
+            <div className={`plane${sceneMode==='igloo'?' plane-igloo':sceneMode==='kami'&&nexus?' plane-kami':''}`}>
+              {sceneMode==='igloo'&&ice?<Suspense fallback={<div className="igloo igloo-repli"><p><strong>L’igloo des offres</strong>Le froid s’installe…</p></div>}><Igloo offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='kami'&&nexus?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Planète Kami</strong>La planète se réveille…</p></div>}><PlaneteKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='astrolabe'||sceneMode==='igloo'?<Kami poseCle={pertinentes>0} offres={visibles}/>:sceneMode==='planete'||sceneMode==='kami'?<Planete offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>:<Hologramme999 offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])} nexus={nexus} onNexus={ouvert=>{if(ouvert!==nexus)basculerNexus(true);}} onPlaneteKami={()=>{if(nexus)setSceneMode('kami');else basculerNexus();}} onPosesCles={()=>filtre('scoreMin',seuil)}/>}
+            </div>
+            <svg className="peg-bar" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect className="bar" x="0" y="10" width="600" height="16" rx="3"/><rect className="peg" x="186" y="4" width="54" height="12" rx="6"/><circle className="peg" cx="300" cy="10" r="9"/><rect className="peg" x="360" y="4" width="54" height="12" rx="6"/></svg>
+          </div>
+        </section>
+        <section className="kami-stories-bar" aria-label="Filtrage par univers créatifs et centres d’intérêt">
+          <div className="stories-header">
+            <span className="stories-kicker"><Ed k="stories.kicker" def="✦ UNIVERS CRÉATIFS, SPÉCIALITÉS & AFFINITÉS"/></span>
+            <span className="stories-handle"><Ed k="stories.signature" def="Wakfu · Tyler Cross · Bestiale · La Quête d’Ewilan"/></span>
+          </div>
+          <div className="stories-grid">
+            <button type="button" className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='cut_out_2d'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='cut_out_2d'?[]:['cut_out_2d'])}>
+              <span className="story-ring sakura"><span className="story-core">🌸</span></span>
+              <strong className="story-title">Animation Cut-out 2D</strong>
+              <span className="story-sub">Wakfu · Acting &amp; Rythme 24f</span>
+            </button>
+            <button type="button" className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='layout_posing'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='layout_posing'?[]:['layout_posing'])}>
+              <span className="story-ring medieval"><span className="story-core">⚔️</span></span>
+              <strong className="story-title">Layout &amp; Action Narrative</strong>
+              <span className="story-sub">Bestiale · Tyler Cross</span>
+            </button>
+            <button type="button" className={`story-medallion ${f.specialites.length===1&&f.specialites[0]==='video_mapping'?'is-active':''}`} onClick={()=>filtre('specialites',f.specialites.length===1&&f.specialites[0]==='video_mapping'?[]:['video_mapping'])}>
+              <span className="story-ring astral"><span className="story-core">⭐️</span></span>
+              <strong className="story-title">Vidéo Mapping &amp; Scène</strong>
+              <span className="story-sub">Tiny Cabaret · Krokis · Live</span>
+            </button>
+            <button type="button" className={`story-medallion ${isFloreActive?'is-active':''}`} onClick={()=>filtre('specialites',isFloreActive?[]:['video_mapping','layout_posing'])}>
+              <span className="story-ring vegetal"><span className="story-core">🌿</span></span>
+              <strong className="story-title">Atmosphères &amp; Décors</strong>
+              <span className="story-sub">Flore Nocturne · Scénographie</span>
+            </button>
+            <button type="button" className={`story-medallion ${f.recherche==='Harmony'?'is-active':''}`} onClick={()=>filtre('recherche',f.recherche==='Harmony'?'':'Harmony')}>
+              <span className="story-ring cobalt"><span className="story-core">🎭</span></span>
+              <strong className="story-title">Silhouettes &amp; Pantins 2D</strong>
+              <span className="story-sub">Chara-Design · Rigs Harmony</span>
+            </button>
+            <button type="button" className={`story-medallion ${f.scoreMin===70?'is-active':''}`} onClick={()=>filtre('scoreMin',f.scoreMin===70?0:70)}>
+              <span className="story-ring arcane"><span className="story-core">🎯</span></span>
+              <strong className="story-title">Sélection Poses Clés</strong>
+              <span className="story-sub">Concordance ≥ 70 %</span>
+            </button>
+          </div>
+        </section>
+      </div>
+      <Pellicule offres={toutes} depuisVisite={visitePrecedente.current??null} onToutVoir={()=>{setTri('recent');setF(filtresInitiaux);setSelection(false);location.hash='#offres';}}/>
+      </>:(page==='atelier'||page==='chambre')?null:<section className="page-heading"><p className="page-context">{page==='offres'?`${visibles.length} résultat(s) dans la sélection`:page==='detail'?'Feuille d’exposition 24 ips':'Atelier Studio'}</p><h1 tabIndex={-1} ref={heading}>{titres[page]}</h1>{page==='offres'&&<VeilleLigne vue={veille} actualiser={actualiserVeille}/>}</section>}
+      {page==='atelier'&&<Atelier sous={sousRoute} headingRef={heading}/>}
+      {page==='chambre'&&<Chambre headingRef={heading}/>}
+      {(page==='today'||page==='offres')&&<div className="board">
+        <section className={`filters${filtersOpen?' is-expanded':''}`} aria-label="Filtrer les offres">
+          <button className="filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="filter-fields" onClick={()=>setFiltersOpen(v=>!v)}>Affiner la sélection <span>{filtersOpen?'−':'+'}</span></button>
+          <div id="filter-fields" className="filter-fields">
+          <div className="filters-head"><h2>Spécialités <span>Calques</span></h2><button className="text-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Réinitialiser</button></div>
+          <div className="layer-list">{parCalque.map(({s,n})=>{const actif=f.specialites.includes(s),visible=!f.specialites.length||actif;return <button key={s} className="layer" aria-pressed={actif} onClick={()=>filtre('specialites',actif?f.specialites.filter(v=>v!==s):[...f.specialites,s])}><Oeil ouvert={visible}/><i className={`swatch ${s}`}/><span className="layer-name">{LIBELLE_SPECIALITE[s]}</span><span className="layer-count">{n}<span className="sr-only"> offre(s)</span></span></button>;})}</div>
+          <div className="quick-filters"><label>Rechercher<input type="search" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Poste, studio, logiciel…"/></label><label>Score minimum<select value={f.scoreMin} onChange={e=>filtre('scoreMin',Number(e.target.value))}>{[0,40,60,70,80,90].map(n=><option key={n} value={n}>{n===0?'Tous les scores':`${n} % et plus`}</option>)}</select></label></div>
+          <details className="advanced"><summary>Autres filtres</summary><div className="advanced-grid"><label>Pays ou ville<input value={f.lieu} onChange={e=>filtre('lieu',e.target.value)} placeholder="France, Lille…"/></label>{([['contrat','Contrat',LIBELLE_CONTRAT],['teletravail','Télétravail',LIBELLE_TELETRAVAIL],['statut','Statut',LIBELLE_STATUT]] as const).map(([k,l,options])=><label key={k}>{l}<select value={f[k]} onChange={e=>filtre(k,e.target.value)}><option value="">Tous</option>{Object.entries(options).map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></label>)}<label>Source<select value={f.source} onChange={e=>filtre('source',e.target.value)}><option value="">Toutes</option>{[...new Map(toutes.flatMap(o=>o.sources).map(s=>[s.sourceId,s.nom])).entries()].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><label>Publiée depuis<input type="date" value={f.depuis} onChange={e=>filtre('depuis',e.target.value)}/></label></div></details>
+          </div>
+        </section>
+        <div className="results">
+          <div className="results-heading">
+            <h2>{selection?'Ma sélection':accueil?'À l’affiche':'Les résultats'} <span>{visibles.length}</span></h2>
+            <p>{tri==='recent'?(accueil&&visibles.length>5?`Les 5 plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):(accueil&&visibles.length>5?`Les 5 meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
+            <div className="results-heading-actions">
+              <div className="tri-bascule" role="group" aria-label="Ordre des annonces">
+                <button type="button" aria-pressed={tri==='score'} onClick={()=>setTri('score')}>Meilleur score</button>
+                <button type="button" aria-pressed={tri==='recent'} onClick={()=>setTri('recent')}>Plus récentes</button>
+              </div>
+              <button type="button" className={`selection-filter-pill ${selection?'is-active':''}`} aria-pressed={selection} onClick={()=>setSelection(v=>!v)}>
+                <span aria-hidden="true">★</span> Ma sélection <strong>{sauvees}</strong>
+              </button>
+              {accueil&&<a className="text-link" href="#offres">Toutes les offres</a>}
+            </div>
+          </div>
+          {!visibles.length?<section className="empty panel"><KamiStatique poseCle={false} className="empty-kami"/><h2>{toutes.length===0?'Aucune annonce vérifiée pour le moment':'Aucune offre dans cette sélection'}</h2><p>{toutes.length===0?'La veille relit les sources toutes les six heures et n’affiche que des annonces dont le lien répond encore. Revenez bientôt, ou ajoutez une annonce à la main.':'Ajustez vos filtres ou élargissez la recherche pour explorer toutes les opportunités.'}</p><button className="btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Effacer les filtres</button><a className="btn primary" href="#ajouter">Ajouter une annonce</a></section>:<div className="offers" onPointerOver={event=>{if(!ice||event.pointerType!=='mouse')return;const card=event.target instanceof Element?event.target.closest('.offer-panel'):null;const from=event.relatedTarget instanceof Node?event.relatedTarget:null;if(card&&event.currentTarget.contains(card)&&(!from||!card.contains(from)))playIceCrackHoverSound();}}>{(accueil?visibles.slice(0,5):visibles).map((o,i)=><OffreCarte key={o.id} offre={o} vedette={accueil&&i===0} statut={local.statuts[o.id]??'nouvelle'} nouveau={o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)} onStatut={s=>statut(o.id,s)}/>)}</div>}
+        </div>
+      </div>}
+      {page==='detail'&&(detail?<>
+        <a className="text-link back" href="#offres">Retour aux offres</a>
+        <div className="detail-grid">
+          <div className="detail-main">
+            <section className="panel detail-summary"><Perforations/><div><p className="badge">{detail.analyse.poseCle?'✦ Pose Clé':LIBELLE_CONTRAT[detail.contrat]}</p><h2>{detail.entreprise.replace(/\s*\(fictif\)/gi,'')}</h2><p>{[detail.lieu.ville,detail.lieu.pays].filter(Boolean).join(', ')} / {LIBELLE_CONTRAT[detail.contrat]} / {LIBELLE_TELETRAVAIL[detail.teletravail]}</p><p className="muted">Publication : {dateLisible(detail.datePublication)}<br/>Analyse : {dateLisible(detail.dateCollecte)}</p></div><Score offre={detail}/></section>
+            <section className="panel sheet"><h2>Pourquoi ce score ?</h2><p className="muted">Cinq critères issus de l’annonce et du profil studio de Joanna Albert.</p>
+              <div className="exposure"><div className="exposure-head" aria-hidden="true"><span>Critère</span><span>L’annonce demande</span><span>Le CV indique</span></div>
+                {detail.analyse.criteres.map(c=><article key={c.cle}><div className="criterion-title"><h3>{c.nom}</h3><strong>{c.points} / {c.max}</strong><span className="cells" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} className={i<Math.round(c.points/Math.max(c.max,1)*12)?'on':''}/>)}</span></div><dl><div><dt>L’annonce demande</dt><dd>{c.demande}</dd></div><div><dt>Le CV indique</dt><dd>{c.possede}</dd></div></dl>{c.notes.length>0&&<div className="notes">{c.notes.map((n,i)=><p className="calculation" key={i}>{n}</p>)}</div>}</article>)}
+              </div>{detail.analyse.plafond&&<p className="error">{detail.analyse.plafond}</p>}</section>
+            <section className="panel"><h2>Contacts & annonce d’origine</h2><ContactsPublies offre={detail} copier={s=>void copier(s)}/>{detail.origine!=='exemple'&&<><a className="btn primary" href={detail.urlOrigine} target="_blank" rel="noopener noreferrer">Voir l’annonce</a><div className="sources-links">{detail.sources.map((s,i)=><p key={i}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.nom}</a> — lien vérifié le {dateLisible(s.vuLe)}</p>)}</div></>}</section>
+            <details className="panel"><summary>Description intégrale disponible</summary><p className="raw-text">{detail.description}</p></details>
+          </div>
+          <aside className="detail-margin" aria-label="Notes et suivi">
+            <section className="panel margin-notes"><h2>Points d’attention avant candidature</h2><p>Éléments relevés lors de la comparaison avec les productions et logiciels du CV.</p><ul className="gaps">{detail.analyse.manques.map((m,i)=><li key={i}>{m.message}</li>)}</ul>{!detail.analyse.manques.length&&<p>Concordance complète. Relisez l’annonce intégrale.</p>}</section>
+            <section className="panel"><h2>Votre suivi local</h2><label>Statut de l’offre<select value={local.statuts[detail.id]??'nouvelle'} onChange={e=>statut(detail.id,e.target.value as Statut)}>{Object.entries(LIBELLE_STATUT).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><p className="muted">Suivi personnel conservé dans votre navigateur.</p></section>
+          </aside>
+        </div>
+      </>:<section className="empty panel"><p>Offre introuvable dans la sélection actuelle.</p><a className="btn" href="#offres">Retour aux offres</a></section>)}
+      {page==='contacts'&&<><p className="intro">Coordonnées publiées dans les annonces.</p>{toutes.filter(o=>o.origine!=='exemple'&&o.contacts.length).map(o=><section className="panel" key={o.id}><h2>{o.entreprise.replace(/\s*\(fictif\)/gi,'')}</h2><a className="text-link" href={`#offre/${o.id}`}>{o.titre.replace(/^\[EXEMPLE\]\s*/i,'')}</a><ContactsPublies offre={o} copier={s=>void copier(s)}/></section>)}{!toutes.some(o=>o.origine!=='exemple'&&o.contacts.length)&&<section className="empty panel"><KamiStatique poseCle={false} className="empty-kami"/><h2>Aucun contact direct enregistré</h2><p>Ajoutez une annonce contenant les coordonnées d’un studio ou d’un recruteur pour les retrouver ici.</p><a className="btn primary" href="#ajouter">Ajouter une annonce</a></section>}</>}
+      {page==='profil'&&<>
+        <section className="panel profile-intro"><Perforations/><h2>{profil.identite.prenom_nom}</h2><p className="profile-title">{profil.identite.titre_cv}</p><p className="muted">Profil artistique &amp; technique — Animation 2D, Layout Posing &amp; Vidéo Mapping.</p><p>{profil.identite.disponibilite}</p><p>{profil.identite.modalites}</p><a className="btn" href="#sources">Voir l’état des sources</a></section>
+        <section className="panel"><h2>Ce que le CV atteste</h2><div className="speciality-grid">{SPECIALITES.map(s=><article className={`profile-speciality ${s}`} key={s}><h3><i className={`swatch ${s}`}/>{LIBELLE_SPECIALITE[s]}</h3><p>{profil.specialites[s].competences.join(', ')}.</p><p className="muted">Logiciels cités : {profil.specialites[s].logiciels.join(', ')}.</p></article>)}</div><p>Autres logiciels cités : {profil.logiciels_generaux.join(', ')}.</p><p className="gap-note">Formation technicienne mapping et expériences d’animation pour mapping attestées.</p></section>
+        <section className="credits-roll"><h2>Le générique</h2><p className="credits-sub">Productions citées dans le CV</p><div className="credits">{[...new Map(SPECIALITES.flatMap(s=>profil.specialites[s].productions).map(p=>[p.titre,p])).values()].map(p=><div key={p.titre}><h3>{p.titre}</h3><p>{p.studio} — {p.ville}</p><span>{p.periode}</span></div>)}</div></section>
+        <section className="panel"><h2>Informations complémentaires</h2><ul className="gaps">{champsARemplir(profil).map(q=><li key={q.champ}><strong>{q.champ}</strong><p>{q.impact}.</p></li>)}</ul></section>
+        <section className="panel"><h2>Compétences fréquemment demandées</h2><ul className="gaps">{[...toutes.reduce((m,o)=>{for(const t of new Set(o.analyse.manques.map(m=>m.terme)))m.set(t,(m.get(t)??0)+1);return m;},new Map<string,number>())].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([t,n])=><li key={t}>{t} — {n} annonce(s)</li>)}</ul></section><section className="panel"><h2>Formations</h2><ul>{profil.formations.map(l=><li key={l}>{l}</li>)}</ul></section>
+      </>}
+      {page==='ajouter'&&<><p className="intro">Collez le texte d’une annonce studio (LinkedIn, site de production, AFCA) pour calculer instantanément sa concordance 24 ips.</p><form className="panel import-form" onSubmit={analyser}><Perforations/><label>Lien de l’annonce<input type="url" required value={saisie.url} onChange={e=>saisir('url',e.target.value)} placeholder="https://…"/></label><label>Intitulé du poste<input required minLength={4} value={saisie.titre} onChange={e=>saisir('titre',e.target.value)}/></label><label>Studio ou entreprise<input value={saisie.entreprise} onChange={e=>saisir('entreprise',e.target.value)}/></label><label>Texte complet de l’annonce<textarea required minLength={30} rows={8} value={saisie.texte} onChange={e=>saisir('texte',e.target.value)} placeholder="Poste, exigences, lieu et contacts publiés…"/></label><button className="btn primary" type="submit">Analyser le texte</button>{importError&&<p className="error" role="alert">{importError}</p>}</form>{apercu&&<section className="panel"><h2>Vérifier avant d’enregistrer</h2><h3>{apercu.titre}</h3><p>{apercu.entreprise}, {apercu.lieu.ville??'Ville non détectée'}</p><Score offre={{...apercu,analyse:analyserOffre(apercu,profil)}}/><ContactsPublies offre={apercu} copier={s=>void copier(s)}/><button className="btn primary" onClick={importer}>Enregistrer l’annonce</button></section>}</>}
+      {page==='sources'&&<><a className="text-link back" href="#profil">Retour au profil</a><p className="intro">État des connecteurs et flux de veille.</p>{sources?<div className="sources-grid">{sources.sources.map(s=><section className="panel source-panel" key={s.id}><div><h2>{s.nom}</h2><p className="badge">{s.statut==='ok'?'Actif':s.statut==='erreur'?'En pause':s.statut==='import_manuel'?'Manuel':'Pas encore branchée'}</p></div><p>{s.message}</p><p className="muted">{s.couverture} / {s.nbOffres} offre(s){s.derniereVerification?` / relue le ${new Date(s.derniereVerification).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:''}</p>{s.prerequis.length>0&&<ul>{s.prerequis.map(p=><li key={p}>{p}</li>)}</ul>}</section>)}</div>:<section className="empty panel"><p>État des sources.</p></section>}</>}
+      {page==='inconnue'&&<a className="btn primary" href="#today">Revenir à l’accueil</a>}
+      <footer><p><strong><Ed k="site.nom" def="Kami"/></strong> · <Ed k="footer.ligne1" def="Observatoire Animation 2D, Layout Posing & Vidéo Mapping — Joanna Albert"/></p><p><Ed k="footer.ligne2" def="Cadence 24 ips · France & Europe"/></p><a href="constellation.html">✦ Ouvrir Kami Studio</a><a className="etoile-secrete" href="#chambre" aria-label="Entrée privée" title="✦">✦</a></footer>
+    </main>
+    {page!=='chambre'&&<Dock/>}
+  </>;
+}
