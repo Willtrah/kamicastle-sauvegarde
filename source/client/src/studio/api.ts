@@ -227,7 +227,12 @@ export interface EtatComptes {
   confirmations: { date: string; de: string; sujet: string; code: string; lien: string }[];
   plateformes: Record<string, { nbEmails: number; dernierEmail: string }>;
   stock: number; maj: string;
+  robot?: EtatRobot;
 }
+/** Le robot de l'ordinateur de Joanna : jeton créé ou non, et ce que chaque site a envoyé. */
+export interface EtatRobot { jeton: boolean; fin: string; cree: string; sites: Record<string, { maj: string; annonces: number; arret: string }> }
+export const creerJetonRobot = (cle: string) => appelerPlanete<{ jeton: string; comptes: EtatComptes }>('robot_jeton', cle, {});
+export const retirerJetonRobot = (cle: string) => appelerPlanete<{ comptes: EtatComptes }>('robot_jeton', cle, { retirer: true });
 export const lireComptes = (cle: string) => appelerPlanete<{ comptes: EtatComptes }>('comptes', cle);
 export const reglerComptes = (cle: string, corps: { service: 'francetravail' | 'adzuna'; id: string; secret: string } | { service: 'francetravail' | 'adzuna'; retirer: true }) =>
   appelerPlanete<{ comptes: EtatComptes }>('comptes_regler', cle, corps);

@@ -589,3 +589,7 @@ html[data-theme="light"] .feux-de-fee .fil { stroke: rgba(158, 109, 36, 0.5); }
 .comptes-sites small { color: var(--graphite); }
 .comptes-api { margin-top: 14px; }
 .comptes-api h4 { margin: 0 0 6px; font: 700 1.05rem 'Space Grotesk', sans-serif; }
+.comptes-robot { display: grid; gap: 10px; }
+.comptes-jeton { padding: 12px; border-radius: 12px; border: 1px solid rgba(var(--pal-cool-rgb), 0.5); }
+.comptes-jeton p { margin: 0; }
+.comptes-exemple { margin: 8px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(var(--pal-cool-rgb), 0.08); color: var(--ink); font-size: 0.78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
