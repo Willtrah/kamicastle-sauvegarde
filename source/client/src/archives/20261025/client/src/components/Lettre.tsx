@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { OffreAnalysee } from '../../../shared/types';
-import { profil } from '../../../shared/profil-joanna';
-import { construireLettre, compterMots, LIBELLE_TON, nettoyerTitre, TONS_LETTRE, type TonLettre } from '../../../shared/lettres';
-import { enregistrerBrouillon, lireBrouillon, type StockageBrouillons } from '../../../shared/lettres-brouillons';
+import type { OffreAnalysee } from '@shared/types';
+import { profil } from '@shared/profil-joanna';
+import { construireLettre, compterMots, LIBELLE_TON, nettoyerTitre, TONS_LETTRE, type TonLettre } from '@shared/lettres';
+import { enregistrerBrouillon, lireBrouillon, type StockageBrouillons } from '@shared/lettres-brouillons';
 import './lettre.css';
 
 /** Export historique conservé pour les autres écrans et les reprises d'IA. */

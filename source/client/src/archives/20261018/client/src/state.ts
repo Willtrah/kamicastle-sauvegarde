@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { offreSchema, statutSchema, type Offre, type Statut } from '../../shared/types';
+import { offreSchema, statutSchema, type Offre, type Statut } from '@shared/types';
 export const STORAGE_KEY = 'kami-archive-20261018-local-v1';
 const schema = z.object({ version: z.literal(1), imports: z.array(offreSchema), statuts: z.record(z.string(), statutSchema), derniereVisite: z.string().nullable() });
 export type EtatLocal = z.infer<typeof schema>;

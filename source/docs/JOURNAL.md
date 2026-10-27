@@ -333,3 +333,6 @@ Recette locale avec le catalogue de production : 75 entrées courantes / 74 uniq
 
 ### 27 octobre — Interfaces authentiques restaurées après recherche Git
 Les entrées historique-20261018.html et historique-20261025.html reprennent réellement les sources b5ea47c et 90d4fd1, avec fonts mutualisées, états locaux isolés, exemples fictifs neutralisés et retour visible à l'actuelle. Répertoire source client/src/archives avec README de provenance. Le sélecteur indique les dates, actuelle toujours par défaut. Recette navigateur : les deux pages s'affichent, sombres, cinq offres à l'accueil issues du catalogue courant. Test de cohérence Ed limité au site courant, car les anciens textes diffèrent légitimement.
+
+### Controle de publication des interfaces historiques
+Premier arbre refuse par precaution concernant les copies profil/lettres. Perimetre reduit : aucun shared/, collector/ ou studio/ historique ne sera transmis. Imports vers les modules deja publies. Seuls React, Canvas, CSS et HTML historiques sont conserves. Aucun export de donnees privees ou conversation ; recherche de signatures de cles sans resultat.

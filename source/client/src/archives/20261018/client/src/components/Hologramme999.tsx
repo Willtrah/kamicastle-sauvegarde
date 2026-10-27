@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
+import { SPECIALITES, type OffreAnalysee, type Specialite } from '@shared/types';
 import { playHologramPulseSound } from '../utils/sound';
 
 interface QuantumCube {

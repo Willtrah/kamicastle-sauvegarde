@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { OffreAnalysee } from '../../../shared/types';
+import type { OffreAnalysee } from '@shared/types';
 
 const ETOILES_ORBITALES = [
   { x: 16, y: 18, z: 28, angle: -38 },

@@ -3,7 +3,7 @@
  * vérifie les liens, et le site affiche le dernier résultat. Si le serveur ne répond pas,
  * le site garde les annonces vérifiées enregistrées lors de la dernière mise en ligne.
  */
-import { offreSchema, offresFichierSchema, sourcesFichierSchema, type Offre, type OffresFichier, type SourcesFichier } from '../../shared/types';
+import { offreSchema, offresFichierSchema, sourcesFichierSchema, type Offre, type OffresFichier, type SourcesFichier } from '@shared/types';
 
 export interface EtatVeille {
   offres: OffresFichier;

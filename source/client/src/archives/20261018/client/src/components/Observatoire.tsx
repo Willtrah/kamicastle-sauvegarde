@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
+import { SPECIALITES, type OffreAnalysee, type Specialite } from '@shared/types';
 
 const vertex = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 // Sphère analytique 3D & anneau orbital proportionnel aux disciplines :

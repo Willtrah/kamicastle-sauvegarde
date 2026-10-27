@@ -7,8 +7,8 @@
  * on en survole un pour le lire, on le touche pour ouvrir sa fiche. La console mène aux vraies pièces du site.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
-import { casseTitre } from '../../../shared/texte-fr';
+import { SPECIALITES, type OffreAnalysee, type Specialite } from '@shared/types';
+import { casseTitre } from '@shared/texte-fr';
 import { playHologramPulseSound } from '../utils/sound';
 import { ENCRES, appliquerFusion, ecrireFusion, encresNexus, lireFusion, nomFusion } from '../nexus';
 import { InterrupteurMode } from './Modes';

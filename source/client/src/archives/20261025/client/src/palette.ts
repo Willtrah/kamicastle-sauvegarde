@@ -1,4 +1,4 @@
-import { VARIABLES_PERSO, variablesPalette, type PalettePerso } from '../../shared/palette-perso';
+import { VARIABLES_PERSO, variablesPalette, type PalettePerso } from '@shared/palette-perso';
 
 /**
  * Pose sur toute la page les couleurs d'une palette sur mesure (ou les retire avec `null`).

@@ -1,13 +1,13 @@
 import { Component, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { LIBELLE_CONTRAT, type OffreAnalysee, type Specialite } from '../../../shared/types';
-import { chercher, comprendre, lexiqueOffres, reponse, typo, type Demande, type Recherche } from '../../../shared/dialogue-planete';
-import { profil } from '../../../shared/profil-joanna';
+import { LIBELLE_CONTRAT, type OffreAnalysee, type Specialite } from '@shared/types';
+import { chercher, comprendre, lexiqueOffres, reponse, typo, type Demande, type Recherche } from '@shared/dialogue-planete';
+import { profil } from '@shared/profil-joanna';
 import { isStudioSoundEnabled, playPlaneteBulleSound } from '../utils/sound';
 import { commentairesEnSession, commenterAvance, compacter, demanderAvance, modeAvanceDisponible, resumeProfil, type Echange } from './planete-avancee';
-import { comprendreChambre } from '../../../shared/assistant-chambre';
-import { useStudio } from '../studio/Studio';
-import { commenter } from '../../../shared/commentaires-planete';
-import { casseTitre } from '../../../shared/texte-fr';
+import { comprendreChambre } from '@shared/assistant-chambre';
+import { useStudio } from '../../../../../studio/Studio';
+import { commenter } from '@shared/commentaires-planete';
+import { casseTitre } from '@shared/texte-fr';
 import './planete-kami.css';
 
 /**

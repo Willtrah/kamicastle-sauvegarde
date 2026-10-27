@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
+import { SPECIALITES, type OffreAnalysee, type Specialite } from '@shared/types';
 import { FRAGMENT, SOMMET } from './planete-shader';
 import { R_ANNEAU, R_ORBITE_EXTERNE, cibleVue, pointAnneau, projeter } from './planete-geometrie';
 import { InterrupteurMode } from './Modes';

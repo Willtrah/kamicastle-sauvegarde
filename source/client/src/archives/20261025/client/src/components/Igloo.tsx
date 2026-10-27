@@ -2,7 +2,7 @@ import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import type { OffreAnalysee } from '../../../shared/types';
+import type { OffreAnalysee } from '@shared/types';
 import { playIceCrackClickSound, playIceCrackHoverSound } from '../utils/sound';
 import './igloo.css';
 

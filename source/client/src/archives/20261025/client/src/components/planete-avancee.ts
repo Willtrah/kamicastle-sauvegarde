@@ -4,9 +4,9 @@
  * conversation, un résumé des annonces affichées et le profil (sans e-mail ni lien).
  * Toute erreur renvoie null : la planète répond alors avec son moteur local.
  */
-import type { OffreAnalysee } from '../../../shared/types';
-import { estARemplir, type Profil } from '../../../shared/profil';
-import { normaliserCle } from '../studio/api';
+import type { OffreAnalysee } from '@shared/types';
+import { estARemplir, type Profil } from '@shared/profil';
+import { normaliserCle } from '../../../../../studio/api';
 
 export interface ChoixAvance { id: string; raison: string }
 /** sujet « site » : Joanna (connectée) demande un changement du site ; la planète le confie à Kami (panneau de la chambre). */

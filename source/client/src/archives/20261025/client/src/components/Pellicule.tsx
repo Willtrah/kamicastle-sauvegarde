@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { OffreAnalysee } from '../../../shared/types';
-import { LIBELLE_CONTRAT } from '../../../shared/types';
+import type { OffreAnalysee } from '@shared/types';
+import { LIBELLE_CONTRAT } from '@shared/types';
 import { depuis } from './VeilleLigne';
 import './pellicule.css';
 
