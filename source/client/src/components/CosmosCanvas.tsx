@@ -1020,6 +1020,9 @@ export function CosmosCanvas({
     let nextGust = 0.4;
 
     let precedent = 0;
+    const fond = document.createElement('canvas');
+    const fondCtx = fond.getContext('2d');
+    let fondMaj = -Infinity, fondW = 0, fondH = 0, fondPrecedent = performance.now();
     const draw = (now: number) => {
       raf = 0;
       if (reduced.matches || document.hidden) return;
@@ -1034,10 +1037,22 @@ export function CosmosCanvas({
 
       ctx.clearRect(0, 0, W, H);
 
+      // 1–2. Reflets et nébuleuses : grands dégradés qui bougent à peine. Peints au quart de la taille,
+      // quatre fois par seconde, puis agrandis (identiques à l'œil, beaucoup moins de pixels à chaque image).
+      if (fondCtx && !videoOverlay && (now - fondMaj > 250 || fondW !== W || fondH !== H)) {
+        fondMaj = now;
+        if (fondW !== W || fondH !== H) { fondW = W; fondH = H; fond.width = Math.max(1, Math.ceil(W / 4)); fond.height = Math.max(1, Math.ceil(H / 4)); }
+        const k2 = Math.max(1, (now - fondPrecedent) / 16.7); fondPrecedent = now;
+        const fc = fondCtx;
+        fc.setTransform(1, 0, 0, 1, 0, 0);
+        fc.clearRect(0, 0, fond.width, fond.height);
+        fc.setTransform(fond.width / W, 0, 0, fond.height / H, 0, 0);
+        {
+          const k = k2;
       // 1. Plunging Specular Reflections on the Living Black / Glacial Abyss
       if ((dark || ice) && !videoOverlay) {
         const plungeX = W * (0.28 + mouse.x * 0.44);
-        const plungeGrad = ctx.createLinearGradient(plungeX, 0, plungeX + W * 0.18, H * 0.92);
+        const plungeGrad = fc.createLinearGradient(plungeX, 0, plungeX + W * 0.18, H * 0.92);
         if (ice) {
           plungeGrad.addColorStop(0, 'rgba(186, 230, 253, 0.24)');
           plungeGrad.addColorStop(0.35, 'rgba(0, 255, 225, 0.14)');
@@ -1049,8 +1064,8 @@ export function CosmosCanvas({
           plungeGrad.addColorStop(0.65, 'rgba(15, 13, 34, 0.02)');
           plungeGrad.addColorStop(1, 'transparent');
         }
-        ctx.fillStyle = plungeGrad;
-        ctx.fillRect(0, 0, W, H);
+        fc.fillStyle = plungeGrad;
+        fc.fillRect(0, 0, W, H);
       }
 
       // 2. Deep Volumetric Nebulae / Glacial Aurora Clouds
@@ -1064,15 +1079,19 @@ export function CosmosCanvas({
           const ox = (orb.x + (mouse.x - 0.5) * -0.04) * W;
           const oy = (orb.y + (mouse.y - 0.5) * -0.04) * H;
           const rad = orb.r * Math.max(W, H);
-          const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, rad);
+          const g = fc.createRadialGradient(ox, oy, 0, ox, oy, rad);
           const a = dark || ice ? orb.alpha : orb.alpha * 0.38;
           g.addColorStop(0, `hsla(${orb.hue}, 94%, ${ice ? 70 : dark ? 52 : 64}%, ${a})`);
           g.addColorStop(0.5, `hsla(${orb.hue + 8}, 86%, ${ice ? 52 : dark ? 36 : 56}%, ${a * 0.48})`);
           g.addColorStop(1, 'transparent');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, W, H);
+          fc.fillStyle = g;
+          fc.fillRect(0, 0, W, H);
         }
       }
+
+        }
+      }
+      if (fondCtx && !videoOverlay) ctx.drawImage(fond, 0, 0, W, H);
 
       // 3. Silk Light Ribbons / Boreal Ice Ribbons (actifs même au-dessus de la vidéo en mode Glace !)
       const ribbons =
