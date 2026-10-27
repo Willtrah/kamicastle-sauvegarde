@@ -18,13 +18,14 @@
  */
 
 // ─── Réglages ────────────────────────────────────────────────────────────────
+require_once __DIR__ . '/historique.php';
 const VEILLE_VERSION     = '1.4';
 const INTERVALLE_FRAIS   = 21600;   // 6 h : en dessous, la veille est considérée comme fraîche
 const INTERVALLE_MANUEL  = 900;     // bouton « actualiser » : au plus toutes les 15 min
 const DUREE_MAX          = 110;     // secondes : durée maximale d'une relecture
 const AGE_MAX_AGREGATEUR = 75;      // jours : annonce sans date de fin
 const AGE_MAX_FLUX_ATS   = 300;     // jours : flux officiel d'un studio (ne liste que les offres ouvertes)
-const MAX_OFFRES         = 200;
+const MAX_OFFRES         = 1000;
 const AGENT              = 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)';
 
 const TEAMTAILOR = [
@@ -2963,6 +2964,7 @@ function relire(): array
         'duree' => $duree,
         'offres' => $publiques,
         'sources' => $sourcesFichier['sources'],
+        'historique' => kami_historique(kami_historique(lire_json($STATIQUE . '/historique_initial.json', [])['offres'] ?? [], $ancien['historique'] ?? [], []), $anciennesOffres, $publiques),
         'suivi' => $nouveauSuivi,
         'journal' => $JOURNAL,
     ];
@@ -2995,7 +2997,7 @@ function relire_si_libre(): ?array
 // ─── Lecture publique ────────────────────────────────────────────────────────
 function etat_public(): array
 {
-    global $SNAPSHOT;
+    global $SNAPSHOT, $STATIQUE;
     $s = lire_json($SNAPSHOT, []);
     $exec = lire_etat_execution();
     $enCours = !empty($exec['enCours']) && (time() - (int)($exec['debut'] ?? 0)) < 300;
@@ -3009,6 +3011,7 @@ function etat_public(): array
         'intervalle' => INTERVALLE_FRAIS,
         'enCours'    => $enCours,
         'offres'     => ['version' => 1, 'origine' => 'reelle', 'genereLe' => $s['maj'], 'offres' => $s['offres'] ?? []],
+        'historique' => ['version' => 1, 'origine' => 'reelle', 'genereLe' => $s['maj'], 'offres' => kami_archives(kami_historique(lire_json($STATIQUE . '/historique_initial.json', [])['offres'] ?? [], $s['historique'] ?? [], $s['offres'] ?? []), $s['offres'] ?? [])],
         'sources'    => ['version' => 1, 'origine' => 'reelle', 'genereLe' => $s['maj'], 'sources' => $s['sources'] ?? []],
     ];
 }
