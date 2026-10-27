@@ -278,3 +278,6 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/public/data/historique_initial.json : récupération des anciennes fiches, explicitement non reconfirmées, sans anciennes coordonnées.
 - tests/historique.php : conservation, collecte vide, réapparition, dédoublonnage ; exécuté par CI.
 - client/src/veille.test.ts : séparation entre historique et catalogue courant, compatibilité API antérieure.
+- client/public/veille/veille.php : réception du robot des comptes (`?a=importer`, 27 oct. 2026) et source `source_comptes()`.
+- client/public/planete/api.php : action `robot_jeton` et état du robot dans `etat_comptes()` (27 oct. 2026).
+- client/src/studio/Comptes.tsx : section « Le robot de ton ordinateur » (jeton montré une fois, envois par site, 27 oct. 2026).

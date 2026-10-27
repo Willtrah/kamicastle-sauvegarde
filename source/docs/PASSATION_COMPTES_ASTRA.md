@@ -54,8 +54,8 @@ Dossier du projet sur l'ordinateur (d'après `AGENTS.md`) : `C:\Users\jawad\Docu
 ```
 Ordinateur de l'utilisateur (Windows)                     Serveur kamicastle.art
 ┌──────────────────────────────────────────┐              ┌──────────────────────────────────────────┐
-│ robot/ (Node 22 + Playwright)             │  HTTPS POST  │ veille/import.php  (nouveau)              │
-│  - profil Chrome dédié, connecté à la main ├────────────►│  - vérifie le jeton d'import (HMAC)       │
+│ robot/ (Node 22 + Playwright)             │  HTTPS POST  │ veille/veille.php?a=importer  (FAIT)      │
+│  - profil Chrome dédié, connecté à la main ├────────────►│  - vérifie le jeton (hash_equals)         │
 │  - un « lecteur » par site                │  annonces    │  - nettoie, limite, range dans            │
 │  - lit les pages de recherche/alertes     │  brutes      │    kami_prive/veille/comptes.json         │
 │  - rythme humain, une passe par jour      │              │ veille.php : source_comptes()            │
@@ -81,21 +81,23 @@ Ordinateur de l'utilisateur (Windows)                     Serveur kamicastle.art
     "pub": "2026-10-20", "fin": null, "type": "CDD" }
   ```
 - **Mots de recherche** : ceux du tiroir « Mes comptes emploi » (`MOTS` dans `Comptes.tsx`) : animateur 2D, animation 2D cut-out, layout posing, storyboard, motion design, vidéo mapping, régisseur vidéo, Toon Boom Harmony. Les pages « offres recommandées pour vous » des comptes connectés sont précieuses : ce sont exactement « les annonces que je verrais naturellement ».
-- **Envoi** : `POST https://kamicastle.art/veille/import.php` avec `Authorization: Bearer <jeton>` et `{ "site": "...", "annonces": [ ... ] }` (500 au plus par envoi). Le jeton est dans `robot/.env` (`KAMI_IMPORT_JETON=...`), jamais dans Git.
+- **Envoi** : `POST https://kamicastle.art/veille/veille.php?a=importer` avec `Authorization: Bearer <jeton>` et `{ "site": "...", "annonces": [ ... ] }` (500 au plus par envoi). Le jeton est dans `robot/.env` (`KAMI_IMPORT_JETON=...`), jamais dans Git.
 - **Planification** : Planificateur de tâches Windows, chaque jour vers 7 h 40 (après la relecture du serveur à 6 h 17), « seulement si l'utilisateur est connecté », réveil de l'ordinateur non obligatoire.
 - **Journal local** : `robot/journal.log` (ignoré par Git) : site, nombre d'annonces lues et envoyées, arrêts (captcha, déconnexion). **Ne jamais y écrire de cookie ni d'en-tête d'authentification.**
 
-### 5.2 Côté serveur
+### 5.2 Côté serveur — FAIT le 27 octobre 2026 (Claude), il ne reste que le robot
 
-1. **`source/client/public/veille/import.php`** (nouveau, PHP 8.2, même style que `veille.php`) :
-   - `POST` seulement ; jeton comparé avec `hash_equals` à celui de `kami_prive/veille/jeton_import.txt` (600) ; 10 envois par heure au plus ;
-   - corps JSON de 2 Mo au plus ; `site` dans une liste blanche (`hellowork`, `wttj`, `apec`, `cadremploi`, `meteojob`, `jooble`, `monster`, `profilculture`, `indeed`, `linkedin`, `glassdoor`, `malt`, `jobteaser`, `francetravail`) ;
-   - chaque annonce : chaînes nettoyées et coupées, `lien` en `https://` uniquement, sur le domaine du site déclaré ;
-   - range dans `kami_prive/veille/comptes.json` : `{ "<site>": { "maj": "...", "annonces": [...] } }`, en gardant 30 jours ;
-   - répond `{ ok, recues, gardees }`.
-   - Le jeton : le générer côté serveur (par exemple via `cpanel/commande.sh`, écrit directement dans `kami_prive`, **jamais recopié dans `cpanel/sortie`**), puis l'afficher une fois à l'utilisateur dans la chambre (tiroir « Mes comptes emploi », bouton « Créer le jeton du robot ») pour qu'il le colle dans `robot/.env`. C'est la voie la plus propre ; la chambre a déjà le motif pour les clés (voir `comptes_regler` dans `planete/api.php`).
-2. **`veille.php`** : une source `source_comptes()` qui lit `comptes.json` et passe chaque site dans `retenir_agregateur($brutes, 'compte-' . $site, '<Nom> — ton compte', 'Candidature sur la page de l’annonce, depuis ton compte.')` ; l'ajouter dans `relire()` **après** les studios (les flux officiels gagnent les doublons). `ALERTES_SANS_VISITE` (Indeed, LinkedIn, Glassdoor) concerne le serveur : il ne doit toujours pas visiter ces sites lui-même (adresses bloquées) ; les annonces arrivent par le robot.
-3. **Chambre, tiroir « Mes comptes emploi »** : une section « Le robot de ton ordinateur » : jeton à créer, dernier envoi par site, nombre d'annonces gardées, arrêts signalés (le robot envoie aussi `{ site, arret: "captcha" | "deconnecte" }`).
+1. **Réception** : `veille.php?a=importer` (`importer_robot()` dans `source/client/public/veille/veille.php`) :
+   - `POST` seulement ; `Authorization: Bearer <jeton>` comparé avec `hash_equals` à `kami_prive/veille/jeton_robot.txt` (0600, 32 caractères au moins) ; 20 envois en 2 minutes au plus par site (sinon 429) ;
+   - corps JSON de 2 Mo au plus ; `site` dans `SITES_ROBOT` (`hellowork`, `wttj`, `apec`, `cadremploi`, `meteojob`, `jooble`, `monster`, `profilculture`, `indeed`, `linkedin`, `glassdoor`, `malt`, `jobteaser`, `francetravail`) ; 500 annonces au plus par envoi ;
+   - chaque annonce : chaînes nettoyées et coupées, `lien` en `https://` uniquement, sur le domaine du site déclaré (`fr.indeed.com`, `www.hellowork.com`… ; sinon ignorée) ;
+   - range dans `kami_prive/veille/comptes.json` : `{ "<site>": { "maj", "envois", "arret", "annonces": [...] } }`, 30 jours, 800 au plus par site ;
+   - répond `{ ok, recues, gardees }` ; erreurs : 403 `jeton`, 400 `site`, 405 `methode`, 429 `trop`.
+   - Arrêt signalé : `{ "site": "indeed", "arret": "captcha" }` (ou `"deconnecte"`) : rien n'est effacé, l'arrêt s'affiche dans la chambre.
+2. **Source** : `source_comptes()` dans `veille.php`, ajoutée dans `relire()` après les alertes e-mail : chaque site passe par `retenir_agregateur()` (métier, Europe, date) sous la source « <Site> — ton compte » (`compte-<site>`).
+3. **Le jeton** : chambre → tiroir « Mes comptes emploi » → « 4. Le robot de ton ordinateur » → « Créer le jeton du robot » (action `robot_jeton` de `planete/api.php`, clé de la chambre exigée). Montré **une seule fois**, à coller dans `robot/.env` (`KAMI_IMPORT_JETON=…`). « Remplacer » l'invalide ; « Retirer » coupe le robot. La même section montre, par site, le dernier envoi, le nombre d'annonces gardées et le dernier arrêt.
+
+Ce qu'il te reste : le dossier `robot/` (5.1), un site à la fois dans l'ordre ci-dessous.
 
 ## 6. L'ordre des sites (le moins de double authentification et de détection d'abord)
 

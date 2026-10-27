@@ -80,6 +80,8 @@ $SNAPSHOT   = $PRIVE . '/snapshot.json';
 $ETAT       = $PRIVE . '/etat.json';
 $VERROU     = $PRIVE . '/verrou.lock';
 $JETON      = $PRIVE . '/jeton.txt';
+$COMPTES    = $PRIVE . '/comptes.json';                          // annonces envoyées par le robot des comptes (privé)
+$JETON_ROBOT = $PRIVE . '/jeton_robot.txt';                       // jeton du robot, créé dans la chambre (600)
 $CLES_API   = $PRIVE . '/cles_api.json';                         // clés France Travail et Adzuna (posées dans la chambre, 600)
 $STATIQUE   = $DOC . '/data';
 $JOURNAL    = [];
@@ -1748,6 +1750,126 @@ function source_adzuna(): array
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
 }
 
+// ─── Source : le robot des comptes de Joanna (sur son ordinateur, comptes connectés à la main) ─
+/** Sites acceptés, et le domaine que doivent avoir leurs liens. */
+const SITES_ROBOT = [
+    'hellowork' => ['HelloWork', 'hellowork.com'], 'wttj' => ['Welcome to the Jungle', 'welcometothejungle.com'], 'apec' => ['Apec', 'apec.fr'],
+    'cadremploi' => ['Cadremploi', 'cadremploi.fr'], 'meteojob' => ['Meteojob', 'meteojob.com'], 'jooble' => ['Jooble', 'jooble.org'],
+    'monster' => ['Monster', 'monster.fr'], 'profilculture' => ['Profilculture', 'profilculture.com'], 'indeed' => ['Indeed', 'indeed.com'],
+    'linkedin' => ['LinkedIn', 'linkedin.com'], 'glassdoor' => ['Glassdoor', 'glassdoor.fr'], 'malt' => ['Malt', 'malt.fr'],
+    'jobteaser' => ['JobTeaser', 'jobteaser.com'], 'francetravail' => ['France Travail', 'francetravail.fr'],
+];
+
+/** Le lien est-il bien sur le site annoncé (hellowork.com, fr.indeed.com, indeed.fr, linkedin.com…) ? */
+function lien_du_site(string $lien, string $domaine): bool
+{
+    $hote = strtolower((string)parse_url($lien, PHP_URL_HOST));
+    $base = explode('.', $domaine)[0];
+    foreach (array_unique([$domaine, $base . '.com', $base . '.fr', $base . '.org', $base . '.be', $base . '.ch', $base . '.de', $base . '.es', $base . '.it', $base . '.nl', $base . '.lu', $base . '.co.uk']) as $d) {
+        if ($hote === $d || str_ends_with($hote, '.' . $d)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** Reçoit un lot d'annonces du robot : POST ?a=importer, Authorization: Bearer <jeton>, {site, annonces[]} ou {site, arret}. */
+function importer_robot(): void
+{
+    global $COMPTES, $JETON_ROBOT;
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        sortir(['ok' => false, 'err' => 'methode'], 405);
+    }
+    $jeton = trim((string)@file_get_contents($JETON_ROBOT));
+    $recu = preg_replace('/^Bearer\s+/i', '', (string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? ''));
+    if (strlen($jeton) < 32 || !hash_equals($jeton, trim((string)$recu))) {
+        sortir(['ok' => false, 'err' => 'jeton'], 403);
+    }
+    $corps = (string)file_get_contents('php://input', false, null, 0, 2 * 1024 * 1024 + 1);
+    $p = strlen($corps) <= 2 * 1024 * 1024 ? json_decode($corps, true) : null;
+    $site = is_array($p) ? (string)($p['site'] ?? '') : '';
+    if (!isset(SITES_ROBOT[$site])) {
+        sortir(['ok' => false, 'err' => 'site'], 400);
+    }
+    $memo = lire_json($COMPTES, []);
+    $memo = is_array($memo) ? $memo : [];
+    $entree = is_array($memo[$site] ?? null) ? $memo[$site] : ['annonces' => []];
+    if (time() - (int)strtotime((string)($entree['maj'] ?? '1970-01-01')) < 120 && ($entree['envois'] ?? 0) >= 20) {
+        sortir(['ok' => false, 'err' => 'trop'], 429);
+    }
+    $entree['envois'] = time() - (int)strtotime((string)($entree['maj'] ?? '1970-01-01')) < 3600 ? (int)($entree['envois'] ?? 0) + 1 : 1;
+    $entree['maj'] = gmdate('c');
+    if (!empty($p['arret'])) {
+        $entree['arret'] = couper((string)$p['arret'], 60);
+        $memo[$site] = $entree;
+        ecrire_json($COMPTES, $memo);
+        @chmod($COMPTES, 0600);
+        sortir(['ok' => true, 'recues' => 0, 'gardees' => count($entree['annonces'])]);
+    }
+    $entree['arret'] = '';
+    $domaine = SITES_ROBOT[$site][1];
+    $parLien = [];
+    foreach ($entree['annonces'] as $a) {
+        if (is_array($a) && time() - (int)strtotime((string)($a['vu'] ?? '1970-01-01')) < 30 * 86400) {
+            $parLien[$a['lien']] = $a;
+        }
+    }
+    $recues = 0;
+    foreach (array_slice(is_array($p['annonces'] ?? null) ? $p['annonces'] : [], 0, 500) as $x) {
+        if (!is_array($x)) {
+            continue;
+        }
+        $lien = trim((string)($x['lien'] ?? ''));
+        if (!preg_match('#^https://#', $lien) || !lien_du_site($lien, $domaine)) {
+            continue;
+        }
+        $recues++;
+        $parLien[$lien] = [
+            'titre' => couper(trim((string)($x['titre'] ?? '')), 200), 'lien' => couper($lien, 500),
+            'desc' => couper(trim((string)($x['desc'] ?? '')), 6000), 'entreprise' => couper(trim((string)($x['entreprise'] ?? '')), 120),
+            'ville' => couper(trim((string)($x['ville'] ?? '')), 80), 'pays' => preg_match('/^[A-Z]{2}$/', (string)($x['pays'] ?? '')) ? $x['pays'] : '',
+            'texteLieu' => couper(trim((string)($x['texteLieu'] ?? '')), 200), 'distance' => !empty($x['distance']),
+            'pub' => date_souple($x['pub'] ?? '') ?? gmdate('Y-m-d'), 'fin' => date_souple($x['fin'] ?? ''), 'type' => couper((string)($x['type'] ?? ''), 60),
+            'vu' => gmdate('c'),
+        ];
+    }
+    $entree['annonces'] = array_slice(array_values($parLien), -800);
+    $memo[$site] = $entree;
+    ecrire_json($COMPTES, $memo);
+    @chmod($COMPTES, 0600);
+    sortir(['ok' => true, 'recues' => $recues, 'gardees' => count($entree['annonces'])]);
+}
+
+/** Les annonces envoyées par le robot, triées comme celles des autres sites (métier, Europe, date). */
+function source_comptes(): array
+{
+    global $COMPTES;
+    $memo = lire_json($COMPTES, []);
+    $offres = [];
+    $etats = [];
+    foreach ((is_array($memo) ? $memo : []) as $site => $e) {
+        if (!isset(SITES_ROBOT[$site]) || !is_array($e)) {
+            continue;
+        }
+        $nom = SITES_ROBOT[$site][0] . ' — ton compte';
+        $etat = nouvel_etat_source('compte-' . $site, $nom, 'compte', 'Annonces vues depuis ton compte ' . SITES_ROBOT[$site][0] . ' (robot de ton ordinateur)');
+        $brutes = array_values(array_filter(is_array($e['annonces'] ?? null) ? $e['annonces'] : [], 'is_array'));
+        $retenues = retenir_agregateur($brutes, 'compte-' . $site, $nom, 'Candidature sur la page de l’annonce, depuis ton compte.');
+        $etat = etat_ok($etat, count($brutes), count($retenues), !empty($e['arret']) ? 'Dernier passage arrêté : ' . $e['arret'] . '.' : '');
+        $etats[] = $etat;
+        foreach ($retenues as $o) {
+            $offres[] = $o;
+        }
+    }
+    $etat = nouvel_etat_source('comptes', 'Tes comptes (robot)', 'compte', 'Annonces vues depuis tes comptes connectés');
+    if (!$etats) {
+        $etat['statut'] = 'non_configuree';
+        $etat['message'] = 'Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    return ['offres' => $offres, 'etat' => etat_ok($etat, count($offres), count($offres), count($etats) . ' compte(s).'), 'etats_extra' => $etats];
+}
+
 function source_himalayas(): array
 {
     $id = 'himalayas';
@@ -2856,6 +2978,7 @@ function relire(): array
         $adaptateurs[] = [$s['type'] . '-' . $s['slug'], function () use ($s) { return source_ats($s); }];
     }
     $adaptateurs[] = ['alertes-email', function () { return source_alertes_email(); }];
+    $adaptateurs[] = ['comptes', function () { return source_comptes(); }];
     $adaptateurs[] = ['magelis', function () { return source_magelis(); }];
     $adaptateurs[] = ['afjv', function () { return source_afjv(); }];
     $adaptateurs[] = ['jobvfx', function () { return source_jobvfx(); }];
@@ -3055,6 +3178,10 @@ if ($a === 'ping') {
         'curl' => function_exists('curl_init'), 'mbstring' => function_exists('mb_strtolower'),
         'motifs' => count(motifs()) > 0, 'maj' => $s['maj'] ?? null,
     ]);
+}
+
+if ($a === 'importer') {
+    importer_robot();
 }
 
 if ($a === 'etat') {

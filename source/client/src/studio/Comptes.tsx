@@ -2,10 +2,11 @@
  * Mes comptes emploi : brancher les comptes de Joanna (Indeed, HelloWork, LinkedIn, France Travail…) sur la veille.
  * Le site ne se connecte jamais à un compte avec un mot de passe (interdit par ces sites et par AGENTS.md) : il lit
  * les alertes e-mail que ces comptes envoient, transférées vers alertes@kamicastle.art. France Travail et Adzuna
- * ont en plus une API officielle et gratuite, avec des clés gardées sur le serveur.
+ * ont en plus une API officielle et gratuite, avec des clés gardées sur le serveur. Enfin, un robot sur l'ordinateur de
+ * Joanna (comptes déjà connectés à la main, lecture seule) envoie ce qu'il y voit à veille.php?a=importer, avec un jeton.
  */
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { lireComptes, reglerComptes, type EtatComptes } from './api';
+import { creerJetonRobot, lireComptes, reglerComptes, retirerJetonRobot, type EtatComptes } from './api';
 import { useStudio } from './Studio';
 
 const ADRESSE = 'alertes@kamicastle.art';
@@ -74,7 +75,7 @@ export function TiroirComptes() {
       <p className="tiroir-intro">
         Le site ne se connecte jamais à tes comptes avec ton mot de passe : ces sites l’interdisent. Il lit les <strong>alertes e-mail</strong> que
         tes comptes t’envoient, transférées vers <strong>{ADRESSE}</strong>, et en fait des annonces notées comme les autres. France Travail et Adzuna
-        ajoutent en plus leur API officielle, gratuite.
+        ajoutent en plus leur API officielle, gratuite. Et le robot de ton ordinateur peut envoyer ce que tu vois dans tes comptes connectés.
       </p>
       {etat && (
         <p className="message" role="status">
@@ -132,6 +133,9 @@ export function TiroirComptes() {
         aide={<ol><li>Sur <a href="https://francetravail.io" target="_blank" rel="noopener noreferrer">francetravail.io</a>, crée un compte, puis « Mes applications » → « Créer une application ».</li><li>Ajoute l’API « Offres d’emploi v2 » à l’application.</li><li>Copie l’identifiant client et la clé secrète, et colle-les ici.</li></ol>} />
       <CleService service="adzuna" etat={etat} onEtat={setEtat}
         aide={<ol><li>Sur <a href="https://developer.adzuna.com" target="_blank" rel="noopener noreferrer">developer.adzuna.com</a>, inscris-toi (gratuit).</li><li>Dans ton tableau de bord, copie l’Application ID et l’Application Key, et colle-les ici.</li></ol>} />
+
+      <h3 className="tiroir-sous">4. Le robot de ton ordinateur</h3>
+      <Robot etat={etat} onEtat={setEtat} />
     </div>
   );
 }
@@ -166,6 +170,86 @@ function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' 
         </div>
       </form>
       {msg && <p className={`message ${msg.ok ? 'bon' : 'mauvais'}`} role="status">{msg.texte}</p>}
+    </section>
+  );
+}
+
+const NOMS_ROBOT: Record<string, string> = Object.fromEntries(SITES.map(s => [s.id, s.nom]));
+const ADRESSE_IMPORT = 'https://kamicastle.art/veille/veille.php?a=importer';
+const EXEMPLE_IMPORT = `POST ${ADRESSE_IMPORT}
+Authorization: Bearer <le jeton>
+Content-Type: application/json
+
+{ "site": "hellowork",
+  "annonces": [ { "titre": "Animateur 2D cut-out", "lien": "https://www.hellowork.com/fr-fr/emplois/12345.html",
+                  "entreprise": "Studio", "ville": "Lyon", "pays": "FR", "pub": "2026-10-27", "desc": "…" } ] }`;
+
+/**
+ * Le jeton du robot : créé ici, montré une seule fois, à coller dans le fichier .env du robot (jamais dans Git).
+ * En dessous, ce que chaque site a envoyé et l'éventuel arrêt (captcha, déconnexion).
+ */
+function Robot({ etat, onEtat }: { etat: EtatComptes | null; onEtat: (e: EtatComptes) => void }) {
+  const { avecCle } = useStudio();
+  const [jeton, setJeton] = useState('');
+  const [occupe, setOccupe] = useState(false);
+  const [msg, setMsg] = useState('');
+  const robot = etat?.robot;
+  const sites = robot ? Object.entries(robot.sites).sort((a, b) => b[1].maj.localeCompare(a[1].maj)) : [];
+  const creer = async () => {
+    if (robot?.jeton && !window.confirm('Un nouveau jeton remplace l’ancien : le robot devra recevoir le nouveau. Continuer ?')) return;
+    setOccupe(true); setMsg('');
+    const r = await avecCle(c => creerJetonRobot(c));
+    setOccupe(false);
+    if (r.ok) { setJeton(r.jeton); onEtat(r.comptes); } else setMsg('Le serveur n’a pas pu créer le jeton. Réessaie.');
+  };
+  const retirer = async () => {
+    setOccupe(true); setMsg('');
+    const r = await avecCle(c => retirerJetonRobot(c));
+    setOccupe(false);
+    if (r.ok) { setJeton(''); onEtat(r.comptes); setMsg('Jeton retiré : le robot ne peut plus rien envoyer.'); } else setMsg('Le serveur ne répond pas. Réessaie.');
+  };
+  return (
+    <section className="comptes-api comptes-robot">
+      <p className="tiroir-intro">
+        Un petit programme sur ton ordinateur ouvre tes comptes (déjà connectés à la main, une fois), lit les offres que tu y verrais, et les envoie ici.
+        Lecture seule, une passe par jour, arrêt au premier captcha. Aucun mot de passe n’est tapé ni gardé. Le site les note et les range comme les autres.
+      </p>
+      <p className="message" role="status">
+        {robot?.jeton ? `Jeton actif, terminant par ${robot.fin}${robot.cree ? `, créé le ${jour(robot.cree)}` : ''}.` : 'Pas encore de jeton : le robot ne peut rien envoyer.'}
+      </p>
+      {jeton && (
+        <div className="comptes-jeton">
+          <p><strong>Ton jeton, montré une seule fois :</strong> colle-le dans le fichier <code>.env</code> du robot (<code>KAMI_IMPORT_JETON=…</code>), nulle part ailleurs.</p>
+          <code className="comptes-filtre">{jeton}</code> <Copier texte={jeton} nom="le jeton" />
+        </div>
+      )}
+      <div className="evolution-actions">
+        <button type="button" className="btn primary" disabled={occupe} onClick={() => void creer()}>{occupe ? 'Un instant…' : robot?.jeton ? 'Remplacer le jeton' : 'Créer le jeton du robot'}</button>
+        {robot?.jeton && <button type="button" className="btn" disabled={occupe} onClick={() => void retirer()}>Retirer</button>}
+      </div>
+      {msg && <p className="message" role="status">{msg}</p>}
+      {sites.length > 0 ? (
+        <ul className="comptes-sites">
+          {sites.map(([id, s]) => (
+            <li key={id} className={s.arret ? '' : 'est-branche'}>
+              <div>
+                <strong>{NOMS_ROBOT[id] ?? id}</strong>
+                <span className="muted">{s.annonces} annonce{s.annonces > 1 ? 's' : ''} gardée{s.annonces > 1 ? 's' : ''}, dernier envoi le {jour(s.maj)}</span>
+                {s.arret && <small>Dernier passage arrêté : {s.arret}. Ouvre le site sur ton ordinateur et vérifie que tu es connecté.</small>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="muted">Le robot n’a encore rien envoyé.</p>
+      )}
+      <details className="evolution-aide">
+        <summary>Pour celui qui installe le robot</summary>
+        <p>Adresse d’envoi : <code>{ADRESSE_IMPORT}</code> <Copier texte={ADRESSE_IMPORT} nom="l’adresse d’envoi" /></p>
+        <p>Sites acceptés : {Object.values(NOMS_ROBOT).join(', ')}. Chaque lien doit être sur le site annoncé. 500 annonces au plus par envoi, gardées 30 jours. Pour signaler un arrêt : <code>{'{ "site": "indeed", "arret": "captcha" }'}</code>.</p>
+        <pre className="comptes-exemple">{EXEMPLE_IMPORT}</pre>
+        <p>Plan complet : <code>docs/PASSATION_COMPTES_ASTRA.md</code>.</p>
+      </details>
     </section>
   );
 }

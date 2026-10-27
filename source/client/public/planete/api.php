@@ -36,6 +36,8 @@ $HIGGS       = $PRIVE . '/higgsfield' . $BAC . '.json';    // clé Higgsfield de
 $IMAGES      = $PRIVE . '/images' . $BAC . '.json';        // images demandées à Higgsfield
 $CLES_VEILLE = $PRIVE . '/veille/cles_api.json';          // clés France Travail et Adzuna de la veille (0600)
 $ALERTES     = $PRIVE . '/veille/alertes.json';            // boîte alertes@kamicastle.art lue par la veille
+$ROBOT_COMPTES = $PRIVE . '/veille/comptes.json';          // annonces envoyées par le robot de l'ordinateur (lecture)
+$JETON_ROBOT   = $PRIVE . '/veille/jeton_robot.txt';       // jeton du robot (0600), montré une seule fois
 $MEDIAS_NOM  = 'medias' . $BAC;                               // même dossier que le mur de la chambre
 $MEDIAS      = $DOC . '/chambre/' . $MEDIAS_NOM;
 
@@ -987,7 +989,23 @@ function etat_comptes(): array
             $plats[$id] = ['nbEmails' => (int)($p['nbEmails'] ?? 0), 'dernierEmail' => (string)($p['dernierEmail'] ?? '')];
         }
     }
-    return ['api' => $api, 'confirmations' => $confs, 'plateformes' => $plats, 'stock' => count(is_array($a['offres'] ?? null) ? $a['offres'] : []), 'maj' => (string)($a['maj'] ?? '')];
+    return ['api' => $api, 'confirmations' => $confs, 'plateformes' => $plats, 'stock' => count(is_array($a['offres'] ?? null) ? $a['offres'] : []), 'maj' => (string)($a['maj'] ?? ''),
+        'robot' => etat_robot()];
+}
+
+/** Le robot de l'ordinateur : jeton créé ou non (jamais montré ici), et ce que chaque site a envoyé. */
+function etat_robot(): array
+{
+    global $ROBOT_COMPTES, $JETON_ROBOT;
+    $j = is_file($JETON_ROBOT) ? trim((string)@file_get_contents($JETON_ROBOT)) : '';
+    $sites = [];
+    $memo = lire_json($ROBOT_COMPTES, []);
+    foreach ((is_array($memo) ? $memo : []) as $id => $e) {
+        if (is_array($e) && preg_match('/^[a-z0-9]{2,20}$/', (string)$id)) {
+            $sites[$id] = ['maj' => (string)($e['maj'] ?? ''), 'annonces' => count(is_array($e['annonces'] ?? null) ? $e['annonces'] : []), 'arret' => texte($e['arret'] ?? '', 60)];
+        }
+    }
+    return ['jeton' => strlen($j) >= 32, 'fin' => strlen($j) >= 32 ? substr($j, -4) : '', 'cree' => strlen($j) >= 32 ? gmdate('c', (int)@filemtime($JETON_ROBOT)) : '', 'sites' => $sites];
 }
 
 /** Vérifie des clés auprès du service, avant de les garder. Renvoie [bool|null, message]. */
@@ -1633,7 +1651,7 @@ if ($action === 'chambre') {
 }
 
 // Tout ce qui suit : seulement avec la clé de la chambre.
-if (!in_array($action, ['reglages', 'regler', 'memoire', 'oublier', 'github', 'github_regler', 'evoluer', 'evolutions', 'annuler_evolution', 'images', 'images_regler', 'image_creer', 'comptes', 'comptes_regler'], true)) {
+if (!in_array($action, ['reglages', 'regler', 'memoire', 'oublier', 'github', 'github_regler', 'evoluer', 'evolutions', 'annuler_evolution', 'images', 'images_regler', 'image_creer', 'comptes', 'comptes_regler', 'robot_jeton'], true)) {
     sortir(['ok' => false, 'err' => 'inconnu'], 404);
 }
 controler_origine();
@@ -1710,6 +1728,25 @@ if ($action === 'comptes_regler') {
         sortir(['ok' => false, 'err' => 'ecriture'], 500);
     }
     sortir(['ok' => true, 'comptes' => etat_comptes()]);
+}
+
+// Le jeton du robot des comptes : le créer (ou le remplacer) et le montrer une seule fois, ou le retirer.
+if ($action === 'robot_jeton') {
+    $p = corps_json();
+    if (!is_dir(dirname($JETON_ROBOT))) {
+        @mkdir(dirname($JETON_ROBOT), 0750, true);
+    }
+    if (!empty($p['retirer'])) {
+        @unlink($JETON_ROBOT);
+        sortir(['ok' => true, 'comptes' => etat_comptes()]);
+    }
+    $jeton = bin2hex(random_bytes(24));
+    $tmp = $JETON_ROBOT . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (@file_put_contents($tmp, $jeton . "\n") === false || !@chmod($tmp, 0600) || !@rename($tmp, $JETON_ROBOT)) {
+        @unlink($tmp);
+        sortir(['ok' => false, 'err' => 'ecriture'], 500);
+    }
+    sortir(['ok' => true, 'jeton' => $jeton, 'comptes' => etat_comptes()]);
 }
 
 // Les images (Higgsfield) : la clé, en créer une, les suivre.
