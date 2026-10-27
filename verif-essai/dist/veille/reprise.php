@@ -35,7 +35,7 @@ function reprise_mots(string $texte): array
 }
 
 /** Verdict sur une ancienne fiche : [ok, raison, extrait de la page]. */
-function reprise_verifier(array $o): array
+function reprise_verifier(array $o, ?array $pre = null): array
 {
     global $HOTES_DYN;
     $url = (string)($o['urlOrigine'] ?? '');
@@ -51,7 +51,7 @@ function reprise_verifier(array $o): array
         return [false, 'lien vers l’accueil du site, pas vers une annonce', ''];
     }
     $HOTES_DYN[$hote] = true;
-    $r = http_get($url, 20);
+    $r = $pre ?? http_get($url, 20);
     if ($r['code'] < 200 || $r['code'] >= 300) {
         return [false, 'page injoignable (HTTP ' . $r['code'] . ' ' . ($r['erreur'] ?? '') . ')', ''];
     }
@@ -117,7 +117,7 @@ function reprise_verifier(array $o): array
 }
 
 /**
- * Source de la veille : les anciennes fiches reconfirmées. Vérifie au plus 25 fiches par relecture
+ * Source de la veille : les anciennes fiches reconfirmées. Vérifie au plus 40 fiches par relecture
  * (celles jamais vues d'abord, puis les plus anciennes confirmées, revérifiées tous les 7 jours).
  */
 function source_reprise(): array
@@ -142,12 +142,28 @@ function source_reprise(): array
         }
     }
     usort($aVoir, fn($a, $b) => $b[0] <=> $a[0]);
+    // Les liens précis d'abord (un accueil de site ne peut pas être une annonce), puis lecture en parallèle.
+    usort($aVoir, function ($a, $b) {
+        $pa = rtrim((string)parse_url((string)$a[1]['urlOrigine'], PHP_URL_PATH), '/') !== '' ? 0 : 1;
+        $pb = rtrim((string)parse_url((string)$b[1]['urlOrigine'], PHP_URL_PATH), '/') !== '' ? 0 : 1;
+        return $pa <=> $pb ?: $b[0] <=> $a[0];
+    });
+    $lot = array_slice($aVoir, 0, 40);
+    $urls = [];
+    foreach ($lot as [, $o]) {
+        $h = hote_de((string)$o['urlOrigine']);
+        if (preg_match('#^https://#', (string)$o['urlOrigine']) && $h !== '' && !filter_var($h, FILTER_VALIDATE_IP) && strpos($h, 'linkedin.com') === false) {
+            $GLOBALS['HOTES_DYN'][$h] = true;
+            $urls[] = (string)$o['urlOrigine'];
+        }
+    }
+    $pages = $urls ? http_multi($urls, 6, 20) : [];
     $faites = 0;
-    foreach (array_slice($aVoir, 0, 25) as [, $o]) {
-        if (microtime(true) - $debut > 30) {
+    foreach ($lot as [, $o]) {
+        if (microtime(true) - $debut > 60) {
             break;
         }
-        [$ok, $raison, $extrait] = reprise_verifier($o);
+        [$ok, $raison, $extrait] = reprise_verifier($o, $pages[(string)$o['urlOrigine']] ?? null);
         $memo[$o['id']] = ['ok' => $ok, 'raison' => $raison, 'date' => gmdate('c'), 'extrait' => $ok ? $extrait : ''];
         $faites++;
     }
