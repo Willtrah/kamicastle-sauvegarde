@@ -2980,7 +2980,6 @@ function relire(): array
     }
     $adaptateurs[] = ['alertes-email', function () { return source_alertes_email(); }];
     $adaptateurs[] = ['comptes', function () { return source_comptes(); }];
-    $adaptateurs[] = ['reprise', function () { return source_reprise(); }];
     $adaptateurs[] = ['magelis', function () { return source_magelis(); }];
     $adaptateurs[] = ['afjv', function () { return source_afjv(); }];
     $adaptateurs[] = ['jobvfx', function () { return source_jobvfx(); }];
@@ -2994,6 +2993,8 @@ function relire(): array
     foreach (FLUX_DISTANCE as $f) {
         $adaptateurs[] = [$f['id'], function () use ($f) { return source_flux_distance($f); }];
     }
+    // En dernier : la reprise des anciennes fiches ne doit jamais prendre le temps des sources vivantes.
+    $adaptateurs[] = ['reprise', function () { return source_reprise(); }];
 
     $toutes = [];
     $etats = [];

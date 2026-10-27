@@ -117,7 +117,7 @@ function reprise_verifier(array $o): array
 }
 
 /**
- * Source de la veille : les anciennes fiches reconfirmées. Vérifie au plus 40 fiches par relecture
+ * Source de la veille : les anciennes fiches reconfirmées. Vérifie au plus 25 fiches par relecture
  * (celles jamais vues d'abord, puis les plus anciennes confirmées, revérifiées tous les 7 jours).
  */
 function source_reprise(): array
@@ -143,8 +143,8 @@ function source_reprise(): array
     }
     usort($aVoir, fn($a, $b) => $b[0] <=> $a[0]);
     $faites = 0;
-    foreach (array_slice($aVoir, 0, 40) as [, $o]) {
-        if (microtime(true) - $debut > 45) {
+    foreach (array_slice($aVoir, 0, 25) as [, $o]) {
+        if (microtime(true) - $debut > 30) {
             break;
         }
         [$ok, $raison, $extrait] = reprise_verifier($o);
