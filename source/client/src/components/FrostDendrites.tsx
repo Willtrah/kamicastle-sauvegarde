@@ -147,10 +147,10 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
         const elapsed=now-started;
         const targetAlpha = freezingRef.current ? 1 : (iceRef.current ? 0.77 + 0.09 * Math.sin(now * 0.0024) : 0);
         const alpha=fade<0?targetAlpha:Math.max(0,targetAlpha-(now-fade)/650);
-        // Glace installée (gel fini) : on ouvre la fenêtre de lecture en 0,9 s et la toile passe sous le contenu.
+        // Glace installée (gel fini) : on ouvre la fenêtre de lecture en 0,9 s et la toile passe sous le contenu (main.shell est à 1).
         if(!freezingRef.current&&iceRef.current&&elapsed>=COMPLETE+280&&openedAt<0)openedAt=now;
         const open=openedAt<0?0:Math.min(1,(now-openedAt)/900);
-        const z=open>0?'2':'88';if(el.style.zIndex!==z)el.style.zIndex=z;
+        const z=open>0?'0':'88';if(el.style.zIndex!==z)el.style.zIndex=z;
         if(alpha===0){clear();active=false;openedAt=-1;el.style.zIndex='88';el.dataset.phase='idle';}
         else if(now-lastDraw>=1000/24){drawAll(elapsed,alpha,open);lastDraw=lastDraw<0?now:now-(now-lastDraw)%(1000/24);el.dataset.phase=fade>=0?'fading':elapsed<COMPLETE?'growing':'sealed';}
       }
