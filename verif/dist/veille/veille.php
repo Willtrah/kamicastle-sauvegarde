@@ -19,6 +19,7 @@
 
 // ─── Réglages ────────────────────────────────────────────────────────────────
 require_once __DIR__ . '/historique.php';
+require_once __DIR__ . '/reprise.php';
 const VEILLE_VERSION     = '1.4';
 const INTERVALLE_FRAIS   = 21600;   // 6 h : en dessous, la veille est considérée comme fraîche
 const INTERVALLE_MANUEL  = 900;     // bouton « actualiser » : au plus toutes les 15 min
@@ -2992,6 +2993,8 @@ function relire(): array
     foreach (FLUX_DISTANCE as $f) {
         $adaptateurs[] = [$f['id'], function () use ($f) { return source_flux_distance($f); }];
     }
+    // En dernier : la reprise des anciennes fiches ne doit jamais prendre le temps des sources vivantes.
+    $adaptateurs[] = ['reprise', function () { return source_reprise(); }];
 
     $toutes = [];
     $etats = [];
@@ -3163,12 +3166,15 @@ function reponse_puis_travail(array $reponse, callable $travail): void
 }
 
 // ─── Entrée ──────────────────────────────────────────────────────────────────
-if (PHP_SAPI === 'cli') {
+if (PHP_SAPI === 'cli' && !defined('KAMI_SANS_RUN')) {
     $r = relire_si_libre();
     echo $r === null ? "déjà en cours\n" : ($r['nbOffres'] . " annonce(s), " . $r['duree'] . " s\n");
     exit(0);
 }
 
+if (defined('KAMI_SANS_RUN')) {
+    return; // audit : seulement les fonctions
+}
 $a = (string)($_GET['a'] ?? 'etat');
 
 if ($a === 'ping') {
