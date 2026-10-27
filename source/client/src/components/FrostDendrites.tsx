@@ -119,9 +119,9 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
   useEffect(()=>{
     const el=canvas.current,ctx=el?.getContext('2d');if(!el||!ctx)return;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    let w=0,h=0,dpr=1,raf=0,frost:Frost|null=null,started=0,fade=-1,lastDraw=-1,previous=false,active=false,openedAt=-1;
+    let w=0,h=0,dpr=1,raf=0,frost:Frost|null=null,started=0,fade=-1,lastDraw=-1,previous=false,active=false,openedAt=-1,figee=false;
     const clear=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,el.width,el.height);};
-    const resize=()=>{w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=`${w}px`;el.style.height=`${h}px`;frost=reduced.matches?null:buildDendrites(w,h,ctx);el.dataset.branches=String(frost?.branches.length??0);lastDraw=-1;};
+    const resize=()=>{if(frost&&w&&innerWidth===w&&innerHeight<=h)return;/* barre d'adresse du téléphone : ne pas tout reconstruire */h=innerWidth===w?Math.max(h,innerHeight):innerHeight;w=innerWidth;dpr=Math.min(devicePixelRatio||1,1.5);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=`${w}px`;el.style.height=`${h}px`;frost=reduced.matches?null:buildDendrites(w,h,ctx);el.dataset.branches=String(frost?.branches.length??0);lastDraw=-1;};
     const drawAll=(elapsed:number,alpha:number,open:number)=>{
       if(!frost)return;clear();ctx.setTransform(dpr,0,0,dpr,0,0);
       ctx.globalAlpha=alpha*Math.pow(Math.min(1,elapsed/COMPLETE),1.8);ctx.drawImage(frost.veil,0,0,w,h);ctx.globalAlpha=alpha;
@@ -140,19 +140,22 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
       raf=0;if(document.hidden)return;
       const cur=freezingRef.current || iceRef.current;
       if(reduced.matches){if(el.dataset.phase!=='reduced'){clear();active=false;el.dataset.phase='reduced';}previous=cur;raf=requestAnimationFrame(tick);return;}
-      if(cur&&!previous){started=now;fade=-1;lastDraw=-1;active=true;openedAt=-1;}
+      if(cur&&!previous){started=now;fade=-1;lastDraw=-1;active=true;openedAt=-1;figee=false;}
       if(!cur&&previous&&active)fade=now;
       previous=cur;
       if(active){
         const elapsed=now-started;
-        const targetAlpha = freezingRef.current ? 1 : (iceRef.current ? 0.77 + 0.09 * Math.sin(now * 0.0024) : 0);
+        // Une fois la fenêtre ouverte, le givre est fixe : une seule image, puis plus aucun dessin (0 calcul).
+        const pose=openedAt>=0&&now-openedAt>=900&&fade<0&&!freezingRef.current;
+        const targetAlpha = freezingRef.current ? 1 : (iceRef.current ? (pose ? 0.8 : 0.77 + 0.09 * Math.sin(now * 0.0024)) : 0);
         const alpha=fade<0?targetAlpha:Math.max(0,targetAlpha-(now-fade)/650);
         // Glace installée (gel fini) : on ouvre la fenêtre de lecture en 0,9 s et la toile passe sous le contenu (main.shell est à 1).
         if(!freezingRef.current&&iceRef.current&&elapsed>=COMPLETE+280&&openedAt<0)openedAt=now;
         const open=openedAt<0?0:Math.min(1,(now-openedAt)/900);
         const z=open>0?'0':'88';if(el.style.zIndex!==z)el.style.zIndex=z;
         if(alpha===0){clear();active=false;openedAt=-1;el.style.zIndex='88';el.dataset.phase='idle';}
-        else if(now-lastDraw>=1000/24){drawAll(elapsed,alpha,open);lastDraw=lastDraw<0?now:now-(now-lastDraw)%(1000/24);el.dataset.phase=fade>=0?'fading':elapsed<COMPLETE?'growing':'sealed';}
+        else if(pose&&figee&&lastDraw>=0){/* givre posé : rien à redessiner */}
+        else if(now-lastDraw>=1000/24){drawAll(elapsed,alpha,open);figee=pose;lastDraw=lastDraw<0?now:now-(now-lastDraw)%(1000/24);el.dataset.phase=fade>=0?'fading':elapsed<COMPLETE?'growing':'sealed';}
       }
       // Toujours monté. Au repos : zéro appel de dessin ou allocation de géométrie.
       raf=requestAnimationFrame(tick);

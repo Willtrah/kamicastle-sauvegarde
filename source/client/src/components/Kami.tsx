@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { cadenceToile } from '../utils/cadence-toile';
 import type { OffreAnalysee } from '../../../shared/types';
 
 const ETOILES_ORBITALES = [
@@ -100,8 +101,14 @@ function AstrolabeCeleste3D({
 
     let raf = 0;
     const t0 = performance.now();
+    const reveil = () => { if (!raf) raf = requestAnimationFrame(dessiner); };
+    const cadence = cadenceToile(cvs, 30, reveil);
 
     const dessiner = (now: number) => {
+      raf = 0;
+      const etape = cadence.passe(now);
+      if (etape === 'dormir') return;
+      if (etape === 'attendre') { raf = requestAnimationFrame(dessiner); return; }
       const {
         poseCle: isKey,
         step: st,
@@ -504,7 +511,7 @@ function AstrolabeCeleste3D({
     };
 
     raf = requestAnimationFrame(dessiner);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); cadence.arreter(); };
   }, []);
 
   const progress = Math.min(1, Math.max(0, step / 24));

@@ -150,10 +150,14 @@ export function CosmosCanvas({
       active: false,
     };
 
+    // Fond : 1,25 pixel par point suffit (2 coûtait 2,5 fois plus à chaque image sur téléphone).
+    // Sur téléphone, la barre d'adresse qui se replie au défilement déclenche « resize » : on ne
+    // réalloue la toile que si la largeur change ou si la hauteur grandit (elle garde la plus grande).
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      if (W && window.innerWidth === W && window.innerHeight <= H && cv.width) return;
+      H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight;
       W = window.innerWidth;
-      H = window.innerHeight;
       cv.width = W * dpr;
       cv.height = H * dpr;
       cv.style.width = `${W}px`;
@@ -793,7 +797,8 @@ export function CosmosCanvas({
     });
 
     // Ice Crystals (Snowflakes + Hexagonal H2O Molecules + Diamond Shards + 999Hz Quantum Cubes)
-    const ICE_COUNT = 176;
+    // Sur téléphone, moins de cristaux (chacun a son halo dégradé à chaque image) : l'écran est aussi plus petit.
+    const ICE_COUNT = W < 700 ? 64 : 176;
     const iceCrystals: IceCrystal[] = Array.from({ length: ICE_COUNT }, (_, i) => {
       const z = i < 18 ? 0.95 + Math.random() * 0.45 : 0.35 + Math.random() * 0.75;
       const type: IceCrystal['type'] =
@@ -1014,19 +1019,40 @@ export function CosmosCanvas({
     let nextBlueStreak = 0.6;
     let nextGust = 0.4;
 
-    const draw = () => {
+    let precedent = 0;
+    const fond = document.createElement('canvas');
+    const fondCtx = fond.getContext('2d');
+    let fondMaj = -Infinity, fondW = 0, fondH = 0, fondPrecedent = performance.now();
+    const draw = (now: number) => {
       raf = 0;
       if (reduced.matches || document.hidden) return;
-      t += 0.016;
+      // 30 images par seconde au plus ; le temps suit l'horloge, pas le nombre d'images.
+      if (precedent && now - precedent < 31) { raf = requestAnimationFrame(draw); return; }
+      // k : vitesse d'origine (pensée pour 60 i/s) quelle que soit la cadence.
+      const k = precedent ? Math.min(3, (now - precedent) / 16.7) : 1;
+      t += 0.016 * k;
+      precedent = now;
       mouse.x += (mouse.tx - mouse.x) * 0.06;
       mouse.y += (mouse.ty - mouse.y) * 0.06;
 
       ctx.clearRect(0, 0, W, H);
 
+      // 1–2. Reflets et nébuleuses : grands dégradés qui bougent à peine. Peints au quart de la taille,
+      // quatre fois par seconde, puis agrandis (identiques à l'œil, beaucoup moins de pixels à chaque image).
+      if (fondCtx && !videoOverlay && (now - fondMaj > 250 || fondW !== W || fondH !== H)) {
+        fondMaj = now;
+        if (fondW !== W || fondH !== H) { fondW = W; fondH = H; fond.width = Math.max(1, Math.ceil(W / 4)); fond.height = Math.max(1, Math.ceil(H / 4)); }
+        const k2 = Math.max(1, (now - fondPrecedent) / 16.7); fondPrecedent = now;
+        const fc = fondCtx;
+        fc.setTransform(1, 0, 0, 1, 0, 0);
+        fc.clearRect(0, 0, fond.width, fond.height);
+        fc.setTransform(fond.width / W, 0, 0, fond.height / H, 0, 0);
+        {
+          const k = k2;
       // 1. Plunging Specular Reflections on the Living Black / Glacial Abyss
       if ((dark || ice) && !videoOverlay) {
         const plungeX = W * (0.28 + mouse.x * 0.44);
-        const plungeGrad = ctx.createLinearGradient(plungeX, 0, plungeX + W * 0.18, H * 0.92);
+        const plungeGrad = fc.createLinearGradient(plungeX, 0, plungeX + W * 0.18, H * 0.92);
         if (ice) {
           plungeGrad.addColorStop(0, 'rgba(186, 230, 253, 0.24)');
           plungeGrad.addColorStop(0.35, 'rgba(0, 255, 225, 0.14)');
@@ -1038,30 +1064,34 @@ export function CosmosCanvas({
           plungeGrad.addColorStop(0.65, 'rgba(15, 13, 34, 0.02)');
           plungeGrad.addColorStop(1, 'transparent');
         }
-        ctx.fillStyle = plungeGrad;
-        ctx.fillRect(0, 0, W, H);
+        fc.fillStyle = plungeGrad;
+        fc.fillRect(0, 0, W, H);
       }
 
       // 2. Deep Volumetric Nebulae / Glacial Aurora Clouds
       if (!videoOverlay) {
         for (const orb of orbs) {
-          orb.x += orb.vx;
-          orb.y += orb.vy;
+          orb.x += (orb.vx) * k;
+          orb.y += (orb.vy) * k;
           if (orb.x < 0.05 || orb.x > 0.95) orb.vx *= -1;
           if (orb.y < 0.05 || orb.y > 0.95) orb.vy *= -1;
 
           const ox = (orb.x + (mouse.x - 0.5) * -0.04) * W;
           const oy = (orb.y + (mouse.y - 0.5) * -0.04) * H;
           const rad = orb.r * Math.max(W, H);
-          const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, rad);
+          const g = fc.createRadialGradient(ox, oy, 0, ox, oy, rad);
           const a = dark || ice ? orb.alpha : orb.alpha * 0.38;
           g.addColorStop(0, `hsla(${orb.hue}, 94%, ${ice ? 70 : dark ? 52 : 64}%, ${a})`);
           g.addColorStop(0.5, `hsla(${orb.hue + 8}, 86%, ${ice ? 52 : dark ? 36 : 56}%, ${a * 0.48})`);
           g.addColorStop(1, 'transparent');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, W, H);
+          fc.fillStyle = g;
+          fc.fillRect(0, 0, W, H);
         }
       }
+
+        }
+      }
+      if (fondCtx && !videoOverlay) ctx.drawImage(fond, 0, 0, W, H);
 
       // 3. Silk Light Ribbons / Boreal Ice Ribbons (actifs même au-dessus de la vidéo en mode Glace !)
       const ribbons =
@@ -1178,7 +1208,7 @@ export function CosmosCanvas({
         }
         for (let i = iceFractures.length - 1; i >= 0; i--) {
           const fr = iceFractures[i]!;
-          fr.life++;
+          fr.life += k;
           const prog = Math.min(1, fr.life / 12);
           const fade = fr.life < 25 ? 1 : Math.max(0, 1 - (fr.life - 25) / (fr.maxLife - 25));
           ctx.save();
@@ -1222,9 +1252,9 @@ export function CosmosCanvas({
         for (let i = frostGusts.length - 1; i >= 0; i--) {
           const fg = frostGusts[i];
           if (!fg) continue;
-          fg.x += fg.vx;
-          fg.y += fg.vy;
-          fg.life++;
+          fg.x += (fg.vx) * k;
+          fg.y += (fg.vy) * k;
+          fg.life += k;
           const p = fg.life / fg.maxLife;
           const fade = p < 0.2 ? p / 0.2 : Math.pow(Math.max(0, 1 - p), 1.3);
           const speedMag = Math.hypot(fg.vx, fg.vy) || 1;
@@ -1253,9 +1283,9 @@ export function CosmosCanvas({
         // 5f. Flocons dendritiques, Molécules H2O, Éclats de cristal & Cubes Quantiques 999Hz
         const moleculePositions: { x: number; y: number; alpha: number }[] = [];
         for (const ic of iceCrystals) {
-          ic.x += ic.vx + Math.sin(t * 1.1 + ic.shimmerPhase) * 0.35;
-          ic.y += ic.vy + Math.cos(t * 0.9 + ic.shimmerPhase) * 0.2;
-          ic.angle += ic.spin;
+          ic.x += (ic.vx + Math.sin(t * 1.1 + ic.shimmerPhase) * 0.35) * k;
+          ic.y += (ic.vy + Math.cos(t * 0.9 + ic.shimmerPhase) * 0.2) * k;
+          ic.angle += (ic.spin) * k;
 
           if (ic.x > W + 35) ic.x = -35;
           if (ic.x < -35) ic.x = W + 35;
@@ -1300,9 +1330,9 @@ export function CosmosCanvas({
       } else {
         // Mode Astral Classique : Spores lumineuses
         for (const sp of spores) {
-          sp.x += sp.vx + Math.sin(t * 0.8 + sp.angle) * 0.16;
-          sp.y += sp.vy;
-          sp.angle += sp.spin;
+          sp.x += (sp.vx + Math.sin(t * 0.8 + sp.angle) * 0.16) * k;
+          sp.y += (sp.vy) * k;
+          sp.angle += (sp.spin) * k;
           if (sp.y < -20) {
             sp.y = H + 20;
             sp.x = Math.random() * W;
@@ -1365,9 +1395,9 @@ export function CosmosCanvas({
       for (let i = blueStreaks.length - 1; i >= 0; i--) {
         const bs = blueStreaks[i];
         if (!bs) continue;
-        bs.x += bs.vx;
-        bs.y += bs.vy;
-        bs.life++;
+        bs.x += (bs.vx) * k;
+        bs.y += (bs.vy) * k;
+        bs.life += k;
 
         const p = bs.life / bs.maxLife;
         const fade = p < 0.2 ? p / 0.2 : Math.pow(Math.max(0, 1 - p), 1.4);
@@ -1423,9 +1453,9 @@ export function CosmosCanvas({
       for (let i = meteors.length - 1; i >= 0; i--) {
         const m = meteors[i];
         if (!m) continue;
-        m.x += m.vx;
-        m.y += m.vy;
-        m.life++;
+        m.x += (m.vx) * k;
+        m.y += (m.vy) * k;
+        m.life += k;
 
         const p = m.life / m.maxLife;
         // maxLife est fractionnaire : la dernière frame peut dépasser 1.
@@ -1507,9 +1537,9 @@ export function CosmosCanvas({
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
         if (!sp) continue;
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.life++;
+        sp.x += (sp.vx) * k;
+        sp.y += (sp.vy) * k;
+        sp.life += k;
         const spAlpha = (1 - sp.life / sp.maxLife) * (dark || ice ? 0.9 : 0.48);
         if (sp.isStar) {
           drawFourPointStar(
