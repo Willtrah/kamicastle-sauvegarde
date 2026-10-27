@@ -46,7 +46,7 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[36mhistorique18-DiLU1M44.js                                     [39m[1m[2m105.80 kB[22m[1m[22m[2m │ gzip:  32.57 kB[22m
 [2m../dist/[22m[2massets/[22m[36mstudio-Dbujsy7p.js                                           [39m[1m[2m114.90 kB[22m[1m[22m[2m │ gzip:  37.15 kB[22m
 [2m../dist/[22m[2massets/[22m[36mhistorique25-BzWudLdc.js                                     [39m[1m[2m167.61 kB[22m[1m[22m[2m │ gzip:  54.90 kB[22m
-[2m../dist/[22m[2massets/[22m[36mindex-91qI4Xp3.js                                            [39m[1m[2m179.98 kB[22m[1m[22m[2m │ gzip:  59.45 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-Bw0Ek6QV.js                                            [39m[1m[2m181.11 kB[22m[1m[22m[2m │ gzip:  59.71 kB[22m
 [2m../dist/[22m[2massets/[22m[36moffres-CjIB1Rv0.js                                           [39m[1m[2m355.25 kB[22m[1m[22m[2m │ gzip: 109.97 kB[22m
 [2m../dist/[22m[2massets/[22m[36mthree-igloo-DSiS3q4F.js                                      [39m[1m[2m493.72 kB[22m[1m[22m[2m │ gzip: 124.77 kB[22m
-[32m✓ built in 6.00s[39m
+[32m✓ built in 7.38s[39m
