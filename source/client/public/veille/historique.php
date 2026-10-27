@@ -9,6 +9,12 @@ function kami_historique(array $historique, array $precedentes, array $courantes
             $parId[(string)$offre['id']] = $offre;
         }
     }
+    // Fiches reconnues non réelles (accueil de site sans annonce) : jamais affichées, même si un ancien état les garde.
+    global $STATIQUE;
+    $ecartees = isset($STATIQUE) ? json_decode((string)@file_get_contents($STATIQUE . '/annonces_ecartees.json'), true) : null;
+    foreach ((is_array($ecartees['ids'] ?? null) ? $ecartees['ids'] : []) as $id) {
+        unset($parId[(string)$id]);
+    }
     return array_values($parId);
 }
 function kami_archives(array $historique, array $courantes): array
