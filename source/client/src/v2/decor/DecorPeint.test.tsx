@@ -49,8 +49,8 @@ describe('DecorPeint', () => {
     act(() => { vi.advanceTimersByTime(DUREE_CHASSIS); });
     const apres = plaques(container);
     expect(apres).toHaveLength(1);
-    expect(apres[0].dataset.ambiance).toBe('sakura');
-    expect(apres[0].className).toContain('decor-plaque--stable');
+    expect(apres[0]?.dataset.ambiance).toBe('sakura');
+    expect(apres[0]?.className).toContain('decor-plaque--stable');
   });
 
   it('en mouvement réduit, change de décor d’un coup et ne suit pas le pointeur', () => {
