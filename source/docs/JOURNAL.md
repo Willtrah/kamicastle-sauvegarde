@@ -421,5 +421,5 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - `tests/reed.php` (3 contrôles) ajouté à `verifier-pr.yml`.
 
 ## 28 octobre 2026 — Quatre sources ouvertes sans clé (Claude)
-- `source_arbeitnow` (3 pages des annonces récentes, Allemagne et Europe), `source_remotive` (design, animation, motion à distance ; lieu exigé respecté), `source_bundesagentur` (API publique de la Jobbörse, 7 recherches), `source_jobtech` (Arbetsförmedlingen, 5 recherches).
+- `source_arbeitnow` (3 pages des annonces récentes, Allemagne et Europe), `source_remotive` (design, animation, motion à distance ; lieu exigé respecté), `source_bundesagentur` (API publique de la Jobbörse, format v6 du site, 7 recherches), `source_jobtech` (Arbetsförmedlingen, 5 recherches).
 - `tests/sources_libres.php` (5 contrôles) ajouté à `verifier-pr.yml`.

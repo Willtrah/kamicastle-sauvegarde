@@ -2122,7 +2122,7 @@ function remotive_brutes(array $d): array
         }
         $brutes[] = [
             'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['url'] ?? ''),
-            'desc' => html_vers_texte((string)($o['description'] ?? '') . ' ' . (string)($o['tags'] ?? ''), 6000),
+            'desc' => html_vers_texte((string)($o['description'] ?? '') . ' ' . (is_array($o['tags'] ?? null) ? implode(' ', array_map('strval', $o['tags'])) : (string)($o['tags'] ?? '')), 6000),
             'entreprise' => (string)($o['company_name'] ?? ''),
             'ville' => '', 'pays' => '', 'texteLieu' => 'remote, ' . (string)($o['candidate_required_location'] ?? ''), 'distance' => true,
             'pub' => date_souple($o['publication_date'] ?? ''), 'fin' => null, 'type' => (string)($o['job_type'] ?? ''),
@@ -2161,19 +2161,21 @@ const BA_RECHERCHES = ['2D Animator', 'Animation', 'Animator', 'Layout Artist', 
 
 function ba_brutes(array $d): array
 {
+    // Format de l'API v6 (celui du site arbeitsagentur.de) : ergebnisliste, stellenangebotsTitel, stellenlokationen, referenznummer.
     $brutes = [];
-    foreach ((is_array($d['stellenangebote'] ?? null) ? $d['stellenangebote'] : []) as $o) {
-        if (!is_array($o) || empty($o['refnr'])) {
+    foreach ((is_array($d['ergebnisliste'] ?? null) ? $d['ergebnisliste'] : []) as $o) {
+        if (!is_array($o) || empty($o['referenznummer'])) {
             continue;
         }
-        $lieu = is_array($o['arbeitsort'] ?? null) ? $o['arbeitsort'] : [];
+        $adr = is_array($o['stellenlokationen'][0]['adresse'] ?? null) ? $o['stellenlokationen'][0]['adresse'] : [];
+        $metiers = implode(' ', array_map('strval', (array)($o['alleBerufe'] ?? [])));
         $brutes[] = [
-            'titre' => html_vers_texte((string)($o['titel'] ?? $o['beruf'] ?? ''), 300),
-            'lien' => 'https://www.arbeitsagentur.de/jobsuche/jobdetail/' . rawurlencode((string)$o['refnr']),
-            'desc' => html_vers_texte((string)($o['titel'] ?? '') . ' ' . (string)($o['beruf'] ?? ''), 1000),
-            'entreprise' => (string)($o['arbeitgeber'] ?? ''),
-            'ville' => (string)($lieu['ort'] ?? ''), 'pays' => 'DE', 'texteLieu' => trim((string)($lieu['ort'] ?? '') . ' ' . (string)($lieu['land'] ?? '')), 'distance' => false,
-            'pub' => date_souple($o['aktuelleVeroeffentlichungsdatum'] ?? $o['modifikationsTimestamp'] ?? ''), 'fin' => null, 'type' => '',
+            'titre' => html_vers_texte((string)($o['stellenangebotsTitel'] ?? $o['hauptberuf'] ?? ''), 300),
+            'lien' => 'https://www.arbeitsagentur.de/jobsuche/jobdetail/' . rawurlencode((string)$o['referenznummer']),
+            'desc' => html_vers_texte((string)($o['stellenangebotsTitel'] ?? '') . ' ' . $metiers, 1000),
+            'entreprise' => (string)($o['firma'] ?? ''),
+            'ville' => (string)($adr['ort'] ?? ''), 'pays' => 'DE', 'texteLieu' => trim((string)($adr['ort'] ?? '') . ' Deutschland'), 'distance' => false,
+            'pub' => date_souple($o['veroeffentlichungszeitraum']['von'] ?? $o['datumErsteVeroeffentlichung'] ?? ''), 'fin' => null, 'type' => '',
         ];
     }
     return $brutes;
@@ -2188,7 +2190,7 @@ function source_bundesagentur(): array
     $lues = 0;
     $dernier = ['code' => 0, 'erreur' => ''];
     foreach (BA_RECHERCHES as $m) {
-        $r = http_get_entetes('https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs?' . http_build_query(['was' => $m, 'size' => 100, 'veroeffentlichtseit' => 60]), ['X-API-Key: jobboerse-jobsuche'], 20);
+        $r = http_get_entetes('https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs?' . http_build_query(['was' => $m, 'size' => 100]), ['X-API-Key: jobboerse-jobsuche', 'Origin: https://www.arbeitsagentur.de', 'Referer: https://www.arbeitsagentur.de/jobsuche/'], 20);
         $dernier = $r;
         $d = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
         if (!is_array($d)) {
