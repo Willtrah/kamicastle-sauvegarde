@@ -375,8 +375,17 @@ function dicteeDisponible(): ConstructeurDictee | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 /** La planète parle avec la vraie voix neurale kawaii (fr-FR-EloiseNeural +24Hz +10%), identique à la petite Kami baladeuse. */
-function dire(texte: string, contexteQuestion = '', forcer = false) {
-  const cle = choisirCleVoixKami(`${contexteQuestion} ${texte}`, 'planete-trouve-exact');
+type IssueRecherche = 'aucun' | 'proche' | 'exact';
+let derniereIssue: IssueRecherche | null = null;
+/**
+ * Les voix sont des enregistrements : on ne choisit pas la phrase par mots-clés quand la réponse dit qu'il n'y a rien.
+ * Sans offre, la voix dit qu'il n'y a rien ; avec des offres approchantes, qu'elles sont proches ; sinon le thème.
+ */
+function dire(texte: string, contexteQuestion = '', forcer = false, issue: IssueRecherche | null = derniereIssue) {
+  derniereIssue = issue;
+  const cle = issue === 'aucun' ? 'planete-aucun'
+    : issue === 'proche' ? 'planete-trouve-proche'
+    : choisirCleVoixKami(`${contexteQuestion} ${texte}`, 'planete-trouve-exact');
   parlerVoixKami(cle, { forcer });
 }
 const IDEES_DEPART = ['Cut-out', 'Layout', 'Vidéo mapping', 'Storyboard', 'Fantasy', 'Jeunesse', 'En France', 'Télétravail', 'Les plus récentes', 'Pour mon profil'];
@@ -906,7 +915,7 @@ function Planete({ offres, depuisVisite }: Props) {
       setParole(phrase);
       api.current?.humeur(humeur);
       playPlaneteBulleSound();
-      dire(dite, t, vocal);
+      dire(dite, t, vocal, annonces.length === 0 ? 'aucun' : extra.exact ? 'exact' : 'proche');
       histoire.current = [...histoire.current, { question: t, reponse: phrase, annonces: annonces.map(a => a.id).slice(0, 8) }].slice(-10);
       ajouterBulle({ de: 'kami', texte: phrase, annonces: annonces.slice(0, 12), ...extra });
     };

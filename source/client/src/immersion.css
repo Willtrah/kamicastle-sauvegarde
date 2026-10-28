@@ -227,10 +227,31 @@ html[data-eden="true"] .offer-panel .card-botanical-watermark {
 /* ── Scène Sanctuaire Kami (Arbre de Kami & Lanternes de Vœux) ── */
 .sanctuaire-kami .sanctuaire-filtres {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 6px;
   margin-bottom: 8px;
 }
+.sanctuaire-kami .sanctuaire-filtres::-webkit-scrollbar { display: none; }
+.sanctuaire-kami .sanctuaire-filtres button { flex: 0 0 auto; min-height: 44px; }
+/* La bulle ne doit pas cacher la scène : deux lignes, touche pour tout lire. */
+.sanctuaire-kami .sanctuaire-dit { padding: 8px 12px; gap: 10px; align-items: center; cursor: pointer; }
+.sanctuaire-kami .sanctuaire-dit p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.sanctuaire-kami .sanctuaire-dit.est-ouvert p { -webkit-line-clamp: unset; line-clamp: unset; }
+.sanctuaire-kami .sanctuaire-dit .kami-portrait { font-size: 1.2rem; flex: 0 0 auto; }
+.sanctuaire-kami .sanctuaire-legende { max-width: 58%; padding: 8px 12px; }
+.sanctuaire-kami .sanctuaire-legende strong { font-size: 1.1rem; line-height: 1.15; }
+.sanctuaire-kami .sanctuaire-legende span { display: none; }
 .sanctuaire-kami .sanctuaire-filtres button {
   padding: 5px 10px;
   border-radius: 999px;

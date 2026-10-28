@@ -372,3 +372,8 @@ Cause : 60 i/s avec des centaines de dégradés recréés à chaque image (128 p
 Complément (même jour) : la scène interactive SanctuaireKami (le « cadre blanc » à l'icône cassée) n'importait pas sa feuille de style planete-kami.css, chargée seulement par Planète Kami ; sans elle la toile n'était plus positionnée et grandissait en boucle à chaque mesure (blocage du site). Feuille importée, mesure sans boucle, 30 i/s avec pause hors écran.
 ## 28 octobre 2026 — Fiches vraies à nouveau visibles (Claude)
 Règle changée à la demande de l'utilisateur : une fiche à lien précis dont la page bloque seulement le serveur (403, délai) reste affichée, marquée « page non relue ». Restent écartées : pages démenties (fermée, autre poste), accueil de site, LinkedIn. Revérification des pages injoignables tous les 2 jours.
+
+## 28 octobre 2026 — Voix de la Planète Kami cohérente, bulle du Sanctuaire, Ankama (Claude)
+- Planète Kami : la voix (enregistrements) était choisie par mots-clés avec « trouvé » par défaut, même quand la réponse écrite disait « Rien sur … ». Elle suit maintenant l'issue de la recherche (aucune offre → voix « aucune », approchantes → voix « proches »).
+- Sanctuaire : bulle réduite à 2 lignes (toucher pour tout lire), légende compacte, filtres sur une ligne défilante (cibles de 44 px) ; l'animation reste visible.
+- Ankama : le site officiel n'affiche aucune offre d'animation ; 3 fiches « Kami » sans annonce réelle écartées ; Lead Animateur.trice 2D conservé.
