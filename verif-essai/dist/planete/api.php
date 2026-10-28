@@ -1046,7 +1046,14 @@ function verifier_cles_veille(string $service, string $id, string $secret): arra
             return [false, $nom . ' refuse ces clés (HTTP ' . $code . ') : ' . $cause . ($detail !== '' ? ' — « ' . $detail . ' »' : '') . '.'];
         }
         if ($service === 'careerjet') {
-            return [false, 'Careerjet refuse cette clé (mal copiée, ou adresse IP du serveur pas encore déclarée dans careerjet.com/partners, onglet « Server IP addresses »).'];
+            // On dit à Careerjet-même ce que le serveur voit : l'adresse de sortie réelle peut différer de celle du site.
+            $x = curl_init('https://api.ipify.org');
+            curl_setopt_array($x, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 5]);
+            $ipSortie = trim((string)curl_exec($x));
+            unset($x);
+            $ipSortie = preg_match('/^[0-9a-fA-F:.]{3,45}$/', $ipSortie) ? $ipSortie : 'inconnue';
+            $retour = mb_substr(trim((string)preg_replace('/\s+/', ' ', strip_tags((string)$corps))), 0, 120);
+            return [false, 'Careerjet refuse cette clé (HTTP ' . $code . ($retour !== '' ? ' : « ' . $retour . ' »' : '') . '). Adresse IP de sortie vue par le serveur : ' . $ipSortie . ' — elle doit être déclarée dans careerjet.com/partners, onglet « Server IP addresses ».'];
         }
         return [false, $nom . ' refuse ces clés (mal copiées, ou application sans accès à l’API).'];
     }
