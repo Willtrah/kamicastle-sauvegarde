@@ -8,7 +8,8 @@
   width: 100%;
   height: clamp(380px, 38vw, 440px);
   border-radius: 16px;
-  overflow: hidden;
+  /* clip ne devient pas un conteneur de défilement quand le clavier cible un lien. */
+  overflow: clip;
   isolation: isolate;
   background: #04040c;
   text-align: left;
@@ -56,14 +57,16 @@
 /* Liste des offres (bouton Détails) */
 .planete-liste {
   position: absolute; z-index: 3; right: 12px; top: 54px; bottom: 56px; width: calc(45% - 12px); margin: 0; padding: 0; list-style: none;
-  display: flex; flex-direction: column; justify-content: center; gap: 7px; visibility: hidden; transition: visibility 0s linear 0.6s;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 7px; visibility: hidden; transition: visibility 0s linear 0.6s;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: 3px; scrollbar-color: #9c85ff transparent;
 }
 .planete-liste.est-visible { visibility: visible; transition-delay: 0s; }
-.planete-liste li { opacity: 0; transform: translateX(18px); transition: opacity 0.3s ease, transform 0.35s ease; }
+.planete-liste li { flex-shrink: 0; opacity: 0; transform: translateX(18px); transition: opacity 0.3s ease, transform 0.35s ease; }
 .planete-liste.est-visible li { opacity: 1; transform: none; transition: opacity 0.5s ease calc(var(--i, 0) * 0.34s + 0.35s), transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.1) calc(var(--i, 0) * 0.34s + 0.35s); }
 .planete-liste a {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 11px; border-radius: 12px; text-decoration: none;
-  border: 1px solid rgba(var(--pal-cool-rgb), 0.24); background: rgba(6, 7, 19, 0.82); color: var(--ink); backdrop-filter: blur(8px);
+  border: 1px solid rgba(var(--pal-cool-rgb), 0.24); background: rgba(6, 7, 19, 0.82); color: #f6f5ff; backdrop-filter: blur(8px);
   transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
 }
 .planete-liste li.est-survol a, .planete-liste a:hover, .planete-liste a:focus-visible { border-color: rgba(255, 255, 255, 0.65); background: rgba(255, 255, 255, 0.1); transform: translateX(-3px); }
@@ -71,7 +74,7 @@
 .pl-texte { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .pl-texte strong, .pl-texte small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-texte strong { font: 700 0.8rem 'Space Grotesk', sans-serif; }
-.pl-texte small { font-size: 0.66rem; color: var(--graphite); }
+.pl-texte small { font-size: 0.66rem; color: #c9c1da; }
 .pl-nom { display: block; clip-path: inset(0 100% 0 0); transition: clip-path 0.25s ease; }
 .planete-liste.est-visible .pl-nom { clip-path: inset(0 0 0 0); transition: clip-path 0.7s steps(16, end) calc(var(--i, 0) * 0.34s + 0.6s); }
 .pl-score { font: 800 0.95rem 'Space Grotesk', sans-serif; color: var(--kraft); }
@@ -83,6 +86,13 @@
 /* Téléphone : la liste passe sous la planète */
 .planete.est-petit .planete-liste { left: 12px; right: 12px; width: auto; top: 49%; bottom: 52px; gap: 6px; justify-content: flex-start; }
 .planete.est-petit .planete-legende { flex-direction: row; flex-wrap: wrap; right: 12px; }
+.planete.est-petit .planete-pied { gap: 5px; }
+.planete.est-petit .planete-pied .mode-switch { min-width: 0; flex: 1; gap: 3px; padding-inline: 6px; }
+.planete.est-petit .planete-pied .mode-switch-icone { display: none; }
+.planete.est-petit .planete-pied .mode-switch-texte strong { font-size: .64rem; }
+.planete.est-petit .planete-pied .mode-switch-etat { padding: 3px 4px; gap: 3px; }
+.planete.est-petit .planete-pied .mode-switch-piste { width: 20px; }
+.planete.est-petit .planete-pied .mode-switch.est-actif .mode-switch-piste i { transform: translateX(6px); }
 
 /* La scène s'élargit quand on regarde la planète ou l'hologramme */
 @media (min-width: 700px) {
@@ -210,14 +220,14 @@ html:not([data-nexus-teinte="bleu"]):not([data-ice="true"]) .holo-fusion-value {
 .planete .orb-fallback i {
   width: 178px;
   height: 178px;
-  background: radial-gradient(circle at 30% 24%, #fff7ed 0%, #f9a8d4 22%, #38bdf8 52%, #1e1b4b 78%, #05050d 96%);
-  box-shadow: inset 4px 2px 14px #fdf2f8, 0 0 64px rgba(56, 189, 248, 0.45), 0 0 96px rgba(244, 114, 182, 0.28);
+  background: radial-gradient(circle at 30% 24%, #fff1ed 0%, #d4b8d8 24%, #9a7fae 50%, #332044 78%, #120d1d 96%);
+  box-shadow: inset 2px 1px 8px #e5d2eb, 0 0 36px rgba(170, 135, 210, 0.20);
 }
 .planete .orb-fallback b {
   width: 310px;
   height: 310px;
-  border-width: 4px;
-  box-shadow: 0 0 24px rgba(242, 212, 156, 0.55), inset 0 0 18px rgba(56, 189, 248, 0.45);
+  border-width: 1px;
+  box-shadow: 0 0 8px rgba(242, 212, 156, 0.25);
 }
 
 .holo-action-btn.holo-reset-zero {

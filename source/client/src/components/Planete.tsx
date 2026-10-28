@@ -67,7 +67,11 @@ export function Planete({ offres, ice = false, selected, onSelect, variante = 'g
     const ul = liste.current;
     if (!ul) { ancres.current = []; return; }
     ancres.current = refLi.current.map(li => {
-      return li ? { x: ul.offsetLeft + li.offsetLeft - 4, y: ul.offsetTop + li.offsetTop + li.offsetHeight / 2 }   : null;
+      if (!li) return null;
+      const milieu = li.offsetTop + li.offsetHeight / 2 - ul.scrollTop;
+      // Les traits suivent les lignes visibles, y compris quand la liste défile.
+      return milieu >= 0 && milieu <= ul.clientHeight
+        ? { x: ul.offsetLeft + li.offsetLeft - 4, y: ul.offsetTop + milieu } : null;
     });
   };
   useLayoutEffect(() => { mesurer(); relancer.current?.(); });
@@ -245,7 +249,7 @@ export function Planete({ offres, ice = false, selected, onSelect, variante = 'g
       )}
 
       {grand && (
-        <ul className={`planete-liste${details ? ' est-visible' : ''}`} ref={liste} aria-label="Les offres autour de la planète" aria-hidden={!details}>
+        <ul className={`planete-liste${details ? ' est-visible' : ''}`} ref={liste} onScroll={() => { mesurer(); relancer.current?.(); }} aria-label="Les offres autour de la planète" aria-hidden={!details}>
           {lignes.map((s, i) => (
             <li key={s.o.id} ref={el => { refLi.current[i] = el; }} className={survol === s.o.id ? 'est-survol' : ''} style={{ ['--i' as string]: i }}
               onPointerEnter={() => setSurvol(s.o.id)} onPointerLeave={() => setSurvol(null)}>
