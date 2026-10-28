@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent as EvClavier, type ReactNode } from 'react';
 import { PLAQUES, type AmbianceDecor } from '../decor/DecorPeint';
 import type { Presentation } from '../../components/PresentationSite';
+import { createPortal } from 'react-dom';
 import './tiroir-ambiance.css';
 
 /**
@@ -85,7 +86,7 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
         {r.immersif && <i className="ambiance-pastille" aria-hidden="true" style={{ background: PLAQUES[r.ambiance].lumiere }} />}
         <span>Ambiance</span>
       </button>
-      {ouvert && (
+      {ouvert && createPortal(
         <div className="ambiance-fond" onMouseDown={e => { if (e.target === e.currentTarget) fermer(); }}>
           <div ref={panneau} className="ambiance-tiroir" role="dialog" aria-modal="true" aria-labelledby={titreId}>
             <div className="ambiance-entete">
@@ -135,7 +136,8 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
               </ul>
             </section>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
