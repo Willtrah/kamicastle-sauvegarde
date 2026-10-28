@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import './planete-kami.css';
+import { cadenceToile } from '../utils/cadence-toile';
 import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, type OffreAnalysee, type Specialite } from '../../../shared/types';
 import { casseTitre } from '../../../shared/texte-fr';
 import { playPlaneteBulleSound } from '../utils/sound';
@@ -65,14 +67,19 @@ export default function SanctuaireKami({ offres }: Props) {
     const ctx = cv.getContext('2d');
     if (!ctx) return;
 
-    let W = el.clientWidth || 600;
-    let H = el.clientHeight || 420;
+    let W = 0;
+    let H = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const mesurer = () => {
-      W = el.clientWidth || 600;
-      H = el.clientHeight || 420;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.min(el.clientWidth || 600, 2400);
+      const h = Math.min(el.clientHeight || 420, 1600);
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      // Ne rien refaire si la taille n'a pas changé (évite de vider la toile pour rien).
+      if (w === W && h === H && d === dpr && cv.width > 0) return;
+      W = w;
+      H = h;
+      dpr = d;
       cv.width = Math.round(W * dpr);
       cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -197,8 +204,18 @@ export default function SanctuaireKami({ offres }: Props) {
     let t0 = performance.now();
     let iPrec = -1;
 
+    const reveil = () => {
+      t0 = performance.now();
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    const cadence = cadenceToile(cv, 30, reveil);
+
     const draw = (now: number) => {
+      raf = 0;
+      const etape = cadence.passe(now);
+      if (etape === 'dormir') return;
       raf = requestAnimationFrame(draw);
+      if (etape === 'attendre') return;
       const dt = Math.min(0.05, (now - t0) / 1000);
       t0 = now;
       const t = now / 1000;
@@ -534,6 +551,7 @@ export default function SanctuaireKami({ offres }: Props) {
 
     return () => {
       cancelAnimationFrame(raf);
+      cadence.arreter();
       ro.disconnect();
       el.removeEventListener('pointerdown', surDown);
       window.removeEventListener('pointermove', surMove);

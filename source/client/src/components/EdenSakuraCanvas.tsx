@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { cadenceToile } from '../utils/cadence-toile';
 
 interface SakuraPetal {
   x: number;
@@ -90,7 +91,10 @@ export function EdenSakuraCanvas({
       active: false,
     };
 
+    const grappes: HTMLCanvasElement[] = [];
+    let ciel: HTMLCanvasElement | null = null;
     const resize = () => {
+      if (ciel && W === window.innerWidth && Math.abs(H - window.innerHeight) < 120) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth;
       H = window.innerHeight;
@@ -99,6 +103,8 @@ export function EdenSakuraCanvas({
       cv.style.width = `${W}px`;
       cv.style.height = `${H}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (ciel) peindreCiel();
+      if (ciel && reduced.matches) requestAnimationFrame(() => draw());
     };
     resize();
     window.addEventListener('resize', resize);
@@ -163,6 +169,74 @@ export function EdenSakuraCanvas({
 
     const ripples: WaterRipple[] = [];
 
+    // Éléments lourds dessinés une seule fois (dégradés), puis simplement posés à chaque image.
+    const dprS = Math.min(window.devicePixelRatio || 1, 2);
+    const fabrique = (w: number, h: number, peindre: (c: CanvasRenderingContext2D) => void) => {
+      const o = document.createElement('canvas');
+      o.width = Math.ceil(w * dprS);
+      o.height = Math.ceil(h * dprS);
+      const c = o.getContext('2d');
+      if (c) {
+        c.scale(dprS, dprS);
+        peindre(c);
+      }
+      return o;
+    };
+    const lueur = (rayon: number, stops: Array<[number, string]>) =>
+      fabrique(rayon * 2, rayon * 2, c => {
+        const g = c.createRadialGradient(rayon, rayon, 0, rayon, rayon, rayon);
+        for (const [pos, col] of stops) g.addColorStop(pos, col);
+        c.fillStyle = g;
+        c.fillRect(0, 0, rayon * 2, rayon * 2);
+      });
+    const lueurOr = lueur(32, [[0, 'rgba(254,252,232,1)'], [0.4, 'rgba(250,204,21,0.58)'], [1, 'rgba(250,204,21,0)']]);
+    const lueurWakfu = lueur(32, [[0, 'rgba(209,250,229,1)'], [0.4, 'rgba(52,211,153,0.58)'], [1, 'rgba(52,211,153,0)']]);
+    const lueurLanterne = lueur(40, [[0, 'rgba(254,240,138,0.8)'], [0.5, 'rgba(251,146,60,0.3)'], [1, 'rgba(251,146,60,0)']]);
+    const PETAL_S = 40;
+    const spritesPetale = Array.from({ length: 8 }, (_, b) => {
+      const hue = 336 + (b / 7) * 18;
+      return fabrique(PETAL_S * 2, PETAL_S * 2, c => {
+        const s0 = PETAL_S * 0.92;
+        c.translate(PETAL_S, PETAL_S);
+        const grad = c.createLinearGradient(0, -s0, 0, s0);
+        grad.addColorStop(0, `hsla(${hue}, 100%, 96%, 1)`);
+        grad.addColorStop(0.55, `hsla(${hue}, 92%, 85%, 1)`);
+        grad.addColorStop(1, `hsla(${hue - 6}, 86%, 72%, 0.9)`);
+        c.beginPath();
+        c.moveTo(0, s0);
+        c.bezierCurveTo(-s0 * 0.95, s0 * 0.35, -s0 * 0.85, -s0 * 0.75, -s0 * 0.22, -s0);
+        c.lineTo(0, -s0 * 0.72);
+        c.lineTo(s0 * 0.22, -s0);
+        c.bezierCurveTo(s0 * 0.85, -s0 * 0.75, s0 * 0.95, s0 * 0.35, 0, s0);
+        c.closePath();
+        c.fillStyle = grad;
+        c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.55)';
+        c.lineWidth = 0.9;
+        c.stroke();
+      });
+    });
+    const peindreCiel = () => {
+      ciel = fabrique(W, H, c => {
+        const sky = c.createLinearGradient(0, 0, 0, H * 0.78);
+        if (dark) {
+          sky.addColorStop(0, '#0f292a');
+          sky.addColorStop(0.28, '#1e4642');
+          sky.addColorStop(0.56, '#5c3c58');
+          sky.addColorStop(0.82, '#c86d7c');
+          sky.addColorStop(1, '#f6b28b');
+        } else {
+          sky.addColorStop(0, '#a7f3d0');
+          sky.addColorStop(0.35, '#d1fae5');
+          sky.addColorStop(0.7, '#fce7f3');
+          sky.addColorStop(1, '#fef3c7');
+        }
+        c.fillStyle = sky;
+        c.fillRect(0, 0, W, H);
+      });
+    };
+    peindreCiel();
+
     const spawnRipple = (x: number, y: number, maxR = 95) => {
       ripples.push({ x, y, r: 4, maxR, alpha: 0.78 });
       if (ripples.length > 18) ripples.shift();
@@ -204,31 +278,15 @@ export function EdenSakuraCanvas({
 
     // Dessin d'un pétale de cerisier échancré (encoche caractéristique du Sakura)
     const drawSakuraPetal = (p: SakuraPetal) => {
+      const tilt = 0.35 + 0.65 * Math.abs(Math.cos(p.pitch));
+      const bucket = Math.min(7, Math.max(0, Math.round(((p.hue - 336) / 18) * 7)));
+      const taille = (PETAL_S * 2) * (p.size / (PETAL_S * 0.92));
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
-      const tilt = 0.35 + 0.65 * Math.abs(Math.cos(p.pitch));
       ctx.scale(1, tilt);
-      const s = p.size;
-
-      const grad = ctx.createLinearGradient(0, -s, 0, s);
-      grad.addColorStop(0, `hsla(${p.hue}, 100%, 96%, ${p.alpha})`);
-      grad.addColorStop(0.55, `hsla(${p.hue}, 92%, 85%, ${p.alpha})`);
-      grad.addColorStop(1, `hsla(${p.hue - 6}, 86%, 72%, ${p.alpha * 0.9})`);
-
-      ctx.beginPath();
-      ctx.moveTo(0, s);
-      ctx.bezierCurveTo(-s * 0.95, s * 0.35, -s * 0.85, -s * 0.75, -s * 0.22, -s);
-      ctx.lineTo(0, -s * 0.72); // encoche centrale du pétale de sakura
-      ctx.lineTo(s * 0.22, -s);
-      ctx.bezierCurveTo(s * 0.85, -s * 0.75, s * 0.95, s * 0.35, 0, s);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      ctx.strokeStyle = `rgba(255, 255, 255, ${p.alpha * 0.55})`;
-      ctx.lineWidth = 0.65;
-      ctx.stroke();
+      ctx.globalAlpha = p.alpha;
+      ctx.drawImage(spritesPetale[bucket]!, -taille / 2, -taille / 2, taille, taille);
       ctx.restore();
     };
 
@@ -282,14 +340,12 @@ export function EdenSakuraCanvas({
         const [rx, ry, rad, col] = clusters[i]!;
         const cx = W * rx - px * 0.38 + (i < 5 ? sway : -sway) * 0.85;
         const cy = H * ry - py * 0.22 + Math.cos(time * 1.3 + i) * 3;
-        const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, rad);
-        g.addColorStop(0, 'rgba(255, 248, 252, 0.72)');
-        g.addColorStop(0.55, col);
-        g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        ctx.fill();
+        let spr = grappes[i];
+        if (!spr) {
+          spr = lueur(rad, [[4 / rad, 'rgba(255, 248, 252, 0.72)'], [0.55, col], [1, 'rgba(255,255,255,0)']]);
+          grappes[i] = spr;
+        }
+        ctx.drawImage(spr, cx - rad, cy - rad, rad * 2, rad * 2);
       }
       ctx.restore();
     };
@@ -376,13 +432,36 @@ export function EdenSakuraCanvas({
     };
 
     let t = 0;
+    let precedent = 0;
+    let k = 1;
+    const reveil = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    const cadence = cadenceToile(cv, 30, reveil);
 
-    const draw = () => {
+    const draw = (now: number = performance.now()) => {
       raf = 0;
-      if (reduced.matches || document.hidden) return;
-      t += 0.016;
-      pointer.x += (pointer.tx - pointer.x) * 0.05;
-      pointer.y += (pointer.ty - pointer.y) * 0.05;
+      // Animations réduites : une seule image fixe (le décor reste visible), puis plus rien.
+      const fixe = reduced.matches;
+      if (!fixe) {
+        const etape = cadence.passe(now);
+        if (etape === 'dormir') {
+          precedent = 0;
+          return;
+        }
+        if (etape === 'attendre') {
+          raf = requestAnimationFrame(draw);
+          return;
+        }
+      } else if (document.hidden) {
+        return;
+      }
+      // k garde la vitesse d'origine (pensée pour 60 i/s) quand on dessine à 30 i/s.
+      k = precedent && !fixe ? Math.min(3, (now - precedent) / 16.7) : 1;
+      precedent = now;
+      t += 0.016 * k;
+      pointer.x += (pointer.tx - pointer.x) * 0.05 * k;
+      pointer.y += (pointer.ty - pointer.y) * 0.05 * k;
 
       const px = (pointer.x - 0.5) * 48;
       const py = (pointer.y - 0.5) * 28;
@@ -390,21 +469,7 @@ export function EdenSakuraCanvas({
       ctx.clearRect(0, 0, W, H);
 
       // 1. Ciel d'Éden (Crépuscule Doré Rose & Jade façon Ghibli / Makoto Shinkai)
-      const sky = ctx.createLinearGradient(0, 0, 0, H * 0.78);
-      if (dark) {
-        sky.addColorStop(0, '#0f292a');
-        sky.addColorStop(0.28, '#1e4642');
-        sky.addColorStop(0.56, '#5c3c58');
-        sky.addColorStop(0.82, '#c86d7c');
-        sky.addColorStop(1, '#f6b28b');
-      } else {
-        sky.addColorStop(0, '#a7f3d0');
-        sky.addColorStop(0.35, '#d1fae5');
-        sky.addColorStop(0.7, '#fce7f3');
-        sky.addColorStop(1, '#fef3c7');
-      }
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, W, H);
+      if (ciel) ctx.drawImage(ciel, 0, 0, W, H);
 
       // 2. Soleil Couchant / Astre d'Ambre & Rayons Komorebi (木漏れ日)
       const sunX = W * 0.72 - px * 0.25;
@@ -532,38 +597,38 @@ export function EdenSakuraCanvas({
         const rk = kois[Math.floor(Math.random() * kois.length)];
         if (rk) spawnRipple(rk.x, rk.y, 48);
       }
-      for (const k of kois) {
+      for (const q of kois) {
         // Virage progressif
-        let diff = k.targetAngle - k.angle;
+        let diff = q.targetAngle - q.angle;
         while (diff > Math.PI) diff -= Math.PI * 2;
         while (diff < -Math.PI) diff += Math.PI * 2;
-        k.angle += diff * 0.035;
+        q.angle += diff * 0.035 * k;
         if (Math.random() < 0.015) {
-          k.targetAngle += (Math.random() - 0.5) * 0.9;
+          q.targetAngle += (Math.random() - 0.5) * 0.9;
         }
-        k.x += Math.cos(k.angle) * k.speed;
-        k.y += Math.sin(k.angle) * k.speed * 0.45;
+        q.x += Math.cos(q.angle) * q.speed * k;
+        q.y += Math.sin(q.angle) * q.speed * 0.45 * k;
 
         // Garder la carpe dans le lac miroir
-        if (k.x < -40) k.x = W + 40;
-        if (k.x > W + 40) k.x = -40;
-        if (k.y < waterY + 22) {
-          k.y = waterY + 22;
-          k.targetAngle = Math.abs(k.targetAngle) * 0.5;
+        if (q.x < -40) q.x = W + 40;
+        if (q.x > W + 40) q.x = -40;
+        if (q.y < waterY + 22) {
+          q.y = waterY + 22;
+          q.targetAngle = Math.abs(q.targetAngle) * 0.5;
         }
-        if (k.y > H - 18) {
-          k.y = H - 18;
-          k.targetAngle = -Math.abs(k.targetAngle) * 0.5;
+        if (q.y > H - 18) {
+          q.y = H - 18;
+          q.targetAngle = -Math.abs(q.targetAngle) * 0.5;
         }
 
-        drawKoi(k, t);
+        drawKoi(q, t);
       }
 
       // 6. Ondes concentriques à la surface de l'eau (Ripples)
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i]!;
-        rp.r += 1.35;
-        rp.alpha *= 0.972;
+        rp.r += 1.35 * k;
+        rp.alpha *= Math.pow(0.972, k);
         ctx.save();
         ctx.strokeStyle = `rgba(255, 244, 214, ${rp.alpha * 0.65})`;
         ctx.lineWidth = 1.3;
@@ -585,20 +650,15 @@ export function EdenSakuraCanvas({
 
       // 7. Lanternes Flottantes (Tōrō Nagashi) sur l'eau
       for (const l of lanterns) {
-        l.x += l.vx;
+        l.x += l.vx * k;
         if (l.x > W + 40) l.x = -40;
         const ly = H * l.yRatio + Math.sin(t * 1.5 + l.glowPhase) * 2.5;
         const pulse = 0.82 + 0.18 * Math.sin(t * 2.8 + l.glowPhase);
 
         // Halo doré sur l'eau
-        const glow = ctx.createRadialGradient(l.x, ly, 2, l.x, ly, l.size * 2.8);
-        glow.addColorStop(0, `rgba(254, 240, 138, ${0.72 * pulse})`);
-        glow.addColorStop(0.5, `rgba(251, 146, 60, ${0.28 * pulse})`);
-        glow.addColorStop(1, 'transparent');
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(l.x, ly, l.size * 2.8, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = pulse;
+        ctx.drawImage(lueurLanterne, l.x - l.size * 2.8, ly - l.size * 2.8, l.size * 5.6, l.size * 5.6);
+        ctx.globalAlpha = 1;
 
         // Socle en bois & papier lumineux
         ctx.fillStyle = '#451a03';
@@ -617,14 +677,14 @@ export function EdenSakuraCanvas({
           const dy = pointer.py - f.y;
           const d = Math.hypot(dx, dy);
           if (d < 220 && d > 8) {
-            f.vx += (dx / d) * 0.035;
-            f.vy += (dy / d) * 0.035;
+            f.vx += (dx / d) * 0.035 * k;
+            f.vy += (dy / d) * 0.035 * k;
           }
         }
-        f.vx *= 0.985;
-        f.vy *= 0.985;
-        f.x += f.vx + Math.sin(t * f.speed + f.phase) * 0.45;
-        f.y += f.vy - 0.12 + Math.cos(t * f.speed * 0.8 + f.phase) * 0.3;
+        f.vx *= Math.pow(0.985, k);
+        f.vy *= Math.pow(0.985, k);
+        f.x += (f.vx + Math.sin(t * f.speed + f.phase) * 0.45) * k;
+        f.y += (f.vy - 0.12 + Math.cos(t * f.speed * 0.8 + f.phase) * 0.3) * k;
 
         if (f.y < -20) {
           f.y = H + 15;
@@ -634,29 +694,18 @@ export function EdenSakuraCanvas({
         if (f.x > W + 20) f.x = -20;
 
         const blink = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * f.speed + f.phase), 2);
-        const fg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4.5);
-        if (f.isWakfu) {
-          fg.addColorStop(0, `rgba(209, 250, 229, ${0.95 * blink})`);
-          fg.addColorStop(0.4, `rgba(52, 211, 153, ${0.55 * blink})`);
-          fg.addColorStop(1, 'transparent');
-        } else {
-          fg.addColorStop(0, `rgba(254, 252, 232, ${0.95 * blink})`);
-          fg.addColorStop(0.4, `rgba(250, 204, 21, ${0.55 * blink})`);
-          fg.addColorStop(1, 'transparent');
-        }
-        ctx.fillStyle = fg;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 4.5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = blink;
+        ctx.drawImage(f.isWakfu ? lueurWakfu : lueurOr, f.x - f.r * 4.5, f.y - f.r * 4.5, f.r * 9, f.r * 9);
+        ctx.globalAlpha = 1;
       }
 
       // 10. Pluie de Pétales de Sakura 3D portés par la brise
       const windX = Math.sin(t * 0.55) * 0.38;
       for (const p of petals) {
-        p.x += p.vx + windX * p.z + Math.sin(t * 1.4 + p.pitch) * 0.45;
-        p.y += p.vy + Math.cos(t * 1.1 + p.rot) * 0.22;
-        p.rot += p.vRot;
-        p.pitch += p.vPitch;
+        p.x += (p.vx + windX * p.z + Math.sin(t * 1.4 + p.pitch) * 0.45) * k;
+        p.y += (p.vy + Math.cos(t * 1.1 + p.rot) * 0.22) * k;
+        p.rot += p.vRot * k;
+        p.pitch += p.vPitch * k;
 
         if (p.x > W + 30) p.x = -30;
         if (p.x < -30) p.x = W + 30;
@@ -668,14 +717,12 @@ export function EdenSakuraCanvas({
         drawSakuraPetal(p);
       }
 
-      raf = requestAnimationFrame(draw);
+      if (!fixe) raf = requestAnimationFrame(draw);
     };
 
     const activity = () => {
       cancelAnimationFrame(raf);
-      raf = 0;
-      if (!reduced.matches && !document.hidden) raf = requestAnimationFrame(draw);
-      else ctx.clearRect(0, 0, W, H);
+      raf = requestAnimationFrame(draw);
     };
     reduced.addEventListener('change', activity);
     document.addEventListener('visibilitychange', activity);
@@ -683,6 +730,7 @@ export function EdenSakuraCanvas({
 
     return () => {
       cancelAnimationFrame(raf);
+      cadence.arreter();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
