@@ -430,3 +430,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - `FLUX_METIER_ANIMATION` : Toon Boom, Animation Ireland, Telegael, Skwigly, Cartoon Brew, AWN, Animation Magazine ; seuls les articles qui annoncent des postes sont gardés (`article_de_recrutement`).
 - JobsIreland et Job-Room (Suisse) : pas d'API ouverte (404 et 401), non branchés.
 - `tests/studios_animation.php` (5 contrôles) ajouté à `verifier-pr.yml`.
+
+## 28 octobre 2026 — Sources ouvertes, deuxième vague (Claude)
+- Sonde de 75 adresses d’API et de flux gratuits ; branchés : Working Nomads (JSON), The Muse (catégories design et arts), Jobindex (Danemark, 6 recherches RSS), Coroflot (design, RSS).
+- Écartés : JustJoin (503), Duunitori (0 résultat), 4dayweek (employeurs masqués), Authentic Jobs et EU Remote Jobs (flux d’articles, pas d’offres), Jobijoba et Gamekult (flux fermés, 410).
+- `tests/sources_libres_2.php` (4 contrôles).

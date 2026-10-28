@@ -74,7 +74,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
-    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.workingnomads.com', 'www.themuse.com', 'www.jobindex.dk', 'www.coroflot.com', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -2403,6 +2403,165 @@ function source_flux_metier(array $f): array
     return ['offres' => $retenues, 'etat' => etat_ok($etat, $examines, count($retenues), count($brutes) . ' article(s) de recrutement repéré(s).')];
 }
 
+// ─── Sources ouvertes, deuxième vague : Working Nomads, The Muse, Jobindex (Danemark), Coroflot ─
+
+/** Working Nomads : offres à distance (liste publique en JSON). */
+function workingnomads_brutes(array $d): array
+{
+    $brutes = [];
+    foreach ($d as $o) {
+        if (!is_array($o)) {
+            continue;
+        }
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['url'] ?? ''),
+            'desc' => html_vers_texte((string)($o['description'] ?? '') . ' ' . (string)($o['tags'] ?? '') . ' ' . (string)($o['category_name'] ?? ''), 6000),
+            'entreprise' => (string)($o['company_name'] ?? ''),
+            'ville' => '', 'pays' => '', 'texteLieu' => 'remote, ' . (string)($o['location'] ?? ''), 'distance' => true,
+            'pub' => date_souple($o['pub_date'] ?? ''), 'fin' => null, 'type' => '',
+        ];
+    }
+    return $brutes;
+}
+
+function source_workingnomads(): array
+{
+    $id = 'workingnomads';
+    $nom = 'Working Nomads — offres à distance';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Offres à distance, dont design et animation');
+    $r = http_get('https://www.workingnomads.com/api/exposed_jobs/', 25);
+    $d = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
+    if (!is_array($d)) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $brutes = workingnomads_brutes($d);
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Working Nomads de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues))];
+}
+
+/** The Muse : grandes entreprises, catégories design et arts. */
+function themuse_brutes(array $d): array
+{
+    $brutes = [];
+    foreach ((is_array($d['results'] ?? null) ? $d['results'] : []) as $o) {
+        if (!is_array($o)) {
+            continue;
+        }
+        $lieux = [];
+        foreach (($o['locations'] ?? []) as $l) {
+            $lieux[] = (string)($l['name'] ?? '');
+        }
+        $texteLieu = implode(', ', $lieux);
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['name'] ?? ''), 300), 'lien' => (string)($o['refs']['landing_page'] ?? ''),
+            'desc' => html_vers_texte((string)($o['contents'] ?? ''), 6000),
+            'entreprise' => (string)($o['company']['name'] ?? ''),
+            'ville' => ville_affichee($lieux[0] ?? ''), 'pays' => '', 'texteLieu' => $texteLieu, 'distance' => (bool)preg_match('/remote|flexible/i', $texteLieu),
+            'pub' => date_souple($o['publication_date'] ?? ''), 'fin' => null, 'type' => (string)($o['type'] ?? ''),
+        ];
+    }
+    return $brutes;
+}
+
+function source_themuse(): array
+{
+    $id = 'themuse';
+    $nom = 'The Muse — offres';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Offres design et arts des grandes entreprises');
+    $urls = [];
+    foreach (['Design and UX', 'Arts', 'Creative & Design'] as $cat) {
+        foreach ([1, 2] as $page) {
+            $urls[] = 'https://www.themuse.com/api/public/jobs?' . http_build_query(['category' => $cat, 'page' => $page]);
+        }
+    }
+    $pages = http_multi($urls, 3, 25);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (is_array($d) && is_array($d['results'] ?? null)) {
+            $lues++;
+            array_push($brutes, ...themuse_brutes($d));
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' page(s) lue(s).')];
+}
+
+/** Flux RSS dont le titre vaut « Poste, Employeur » (Jobindex) ou « Employeur is seeking a Poste » (Coroflot). */
+function flux_offres_brutes(string $xml, string $pays): array
+{
+    preg_match_all('#<item\b[^>]*>(.*?)</item>#s', $xml, $items);
+    $brutes = [];
+    foreach ($items[1] as $it) {
+        $brut = html_vers_texte(balise($it, 'title'), 300);
+        $desc = html_vers_texte(balise($it, 'description'), 4000);
+        $entreprise = '';
+        $titre = $brut;
+        $lieu = '';
+        if (preg_match('/^(.{2,80}?) is seeking (?:an? )?(.+)$/u', $brut, $m)) {
+            [$entreprise, $titre, $lieu] = [trim($m[1]), trim($m[2]), $desc];
+        } elseif (preg_match('/^(.+),\s*([^,]{2,80})$/u', $brut, $m)) {
+            [$titre, $entreprise] = [trim($m[1]), trim($m[2])];
+        }
+        $brutes[] = [
+            'titre' => $titre, 'lien' => trim(balise($it, 'link')), 'desc' => $desc,
+            'entreprise' => $entreprise === 'Confidential' ? '' : $entreprise,
+            'ville' => '', 'pays' => $pays, 'texteLieu' => $lieu !== '' ? $lieu : mb_substr($desc, 0, 300, 'UTF-8'), 'distance' => false,
+            'pub' => date_vers_iso(balise($it, 'pubDate')), 'fin' => null, 'type' => '',
+        ];
+    }
+    return $brutes;
+}
+
+const JOBINDEX_RECHERCHES = ['animation', 'animator', '2D animator', 'storyboard', 'motion designer', 'tegnefilm'];
+
+function source_jobindex(): array
+{
+    $id = 'jobindex';
+    $nom = 'Jobindex — annonces au Danemark';
+    $etat = nouvel_etat_source($id, $nom, 'page_publique', 'Premier site d’emploi danois');
+    $urls = [];
+    foreach (JOBINDEX_RECHERCHES as $m) {
+        $urls[] = 'https://www.jobindex.dk/jobsoegning.rss?' . http_build_query(['q' => $m]);
+    }
+    $pages = http_multi($urls, 3, 25);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        if ($r !== null && $r['code'] === 200 && str_contains($r['corps'], '<rss')) {
+            $lues++;
+            array_push($brutes, ...flux_offres_brutes($r['corps'], 'DK'));
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'flux indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Jobindex de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count(JOBINDEX_RECHERCHES) . '.')];
+}
+
+function source_coroflot(): array
+{
+    $id = 'coroflot';
+    $nom = 'Coroflot — offres design';
+    $etat = nouvel_etat_source($id, $nom, 'page_publique', 'Offres de design, d’illustration et d’animation');
+    $r = http_get('https://www.coroflot.com/jobs/rss', 25);
+    if ($r['code'] !== 200 || !str_contains($r['corps'], '<item')) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'flux indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $brutes = flux_offres_brutes($r['corps'], '');
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Coroflot de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues))];
+}
+
 // ─── Source : le robot des comptes de Joanna (sur son ordinateur, comptes connectés à la main) ─
 /** Sites acceptés, et le domaine que doivent avoir leurs liens. */
 const SITES_ROBOT = [
@@ -3648,6 +3807,10 @@ function relire(): array
     $adaptateurs[] = ['bundesagentur', function () { return source_bundesagentur(); }];
     $adaptateurs[] = ['jobtech', function () { return source_jobtech(); }];
     $adaptateurs[] = ['jobsch', function () { return source_jobsch(); }];
+    $adaptateurs[] = ['workingnomads', function () { return source_workingnomads(); }];
+    $adaptateurs[] = ['themuse', function () { return source_themuse(); }];
+    $adaptateurs[] = ['jobindex', function () { return source_jobindex(); }];
+    $adaptateurs[] = ['coroflot', function () { return source_coroflot(); }];
     foreach (FLUX_METIER_ANIMATION as $f) {
         $adaptateurs[] = [$f['id'], function () use ($f) { return source_flux_metier($f); }];
     }

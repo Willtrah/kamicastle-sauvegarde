@@ -290,3 +290,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/public/veille/veille.php, planete/api.php, studio/Comptes.tsx, studio/api.ts, tests/reed.php : source Reed.co.uk (28 oct. 2026).
 - client/public/veille/veille.php, tests/sources_libres.php : sources Arbeitnow, Remotive, Bundesagentur, JobTech (28 oct. 2026).
 - client/public/veille/veille.php, tests/studios_animation.php : studios d'animation, Recruitee, jobs.ch, flux du métier (28 oct. 2026).
+- client/public/veille/veille.php, tests/sources_libres_2.php : Working Nomads, The Muse, Jobindex, Coroflot (28 oct. 2026).
