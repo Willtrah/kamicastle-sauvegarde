@@ -336,3 +336,10 @@ Les entrées historique-20261018.html et historique-20261025.html reprennent ré
 
 ### Controle de publication des interfaces historiques
 Premier arbre refuse par precaution concernant les copies profil/lettres. Perimetre reduit : aucun shared/, collector/ ou studio/ historique ne sera transmis. Imports vers les modules deja publies. Seuls React, Canvas, CSS et HTML historiques sont conserves. Aucun export de donnees privees ou conversation ; recherche de signatures de cles sans resultat.
+
+## 28 octobre 2026 — Codex — publication progressive de la planète orbitale
+- Production consultée : archives 18/25 octobre déjà publiées (PR5, workflow 40490923670 réussi). Main distante 9c287f1 inclut les nouvelles corrections Claude (#6 à #15).
+- Lot restant publié via PR16 : Planete.tsx, planete-shader.ts, planete.css uniquement ; rendu nacré, liste défilante, ancrages visibles et commandes mobiles compactes.
+- EdenSakuraCanvas et sakura.test restent locaux : correction remplacée par la version récente Claude, ne pas écraser main.
+- Validation locale : types OK, build OK, 119 tests OK. Premier essai Vitest bloqué par EPERM du bac à sable Windows ; relance autorisée hors sandbox réussie.
+- Commit distant 74f396a0f4350caefd8493f358ae8c7f48c2cf58 ; PR16 en validation avant fusion. Journal interne gardé localement.
