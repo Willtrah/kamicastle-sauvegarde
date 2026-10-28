@@ -404,3 +404,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 
 ## 28 octobre 2026 — Careerjet : le message de refus donne l’IP de sortie du serveur (Claude)
 - `verifier_cles_veille` : en cas de refus, indique le code, la réponse et l’adresse IP de sortie réelle, à déclarer chez Careerjet.
+
+## 28 octobre 2026 — Careerjet : en-tête Referer et contrôle hors ligne (Claude)
+- Careerjet refusait avec « Undeclared referrer » après déclaration des IP 198.177.120.64 (sortie réelle) et .66 : la veille et la vérification de la chambre envoient maintenant `Referer: https://kamicastle.art/`.
+- Lecture isolée dans `careerjet_brutes()` ; `tests/careerjet.php` (3 contrôles) lancé par `verifier-pr.yml`.
+- Message de refus : l’aide sur l’IP n’apparaît que si Careerjet parle d’IP.

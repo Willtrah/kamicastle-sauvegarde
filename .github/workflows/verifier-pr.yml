@@ -26,3 +26,4 @@ jobs:
           php -l client/public/veille/veille.php
           php -l client/public/veille/historique.php
           php tests/historique.php
+          php tests/careerjet.php

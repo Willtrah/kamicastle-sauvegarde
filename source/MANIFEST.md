@@ -285,3 +285,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/src/utils/cadence-toile.ts : cadence commune des toiles (30 i/s, pause hors écran ou onglet caché), 27 oct. 2026.
 - client/public/veille/reprise.php : reprise des anciennes fiches si leur page confirme le poste ; tests/audit_reprise.php et .github/workflows/auditer-archives.yml : audit sur GitHub ; docs/ANNONCES_ECARTEES.md : fiches sans annonce écartées (28 oct. 2026).
 - client/public/veille/veille.php, client/public/planete/api.php, client/src/studio/Comptes.tsx, client/src/studio/api.ts : source Careerjet (clé unique, 14 recherches), champ dans la chambre (28 oct. 2026).
+- tests/careerjet.php : contrôle hors ligne de la lecture Careerjet (28 oct. 2026).
