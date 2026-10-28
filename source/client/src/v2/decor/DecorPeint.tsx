@@ -106,7 +106,10 @@ export function DecorPeint({ ambiance, pause = false }: { ambiance: AmbianceDeco
   useEffect(() => {
     const el = racine.current; if (!el) return;
     let cible = { x: 0, y: 0 }, pos = { x: 0, y: 0 }, frame = 0;
-    const actif = () => !immediat && !document.hidden;
+    // La préférence est relue en direct à chaque image : aucune image ne peut partir entre son
+    // changement et le nouveau rendu de React.
+    const q = requeteMouvement();
+    const actif = () => !immediat && !q?.matches && !document.hidden;
     const appliquer = () => {
       for (const img of el.querySelectorAll<HTMLElement>('[data-prof]')) {
         const k = Number(img.dataset.prof);
@@ -127,12 +130,15 @@ export function DecorPeint({ ambiance, pause = false }: { ambiance: AmbianceDeco
       if (!frame) frame = requestAnimationFrame(pas);
     };
     const visibilite = () => { if (document.hidden) arreter(); };
+    const preference = () => { if (q?.matches) arreter(); };
+    q?.addEventListener?.('change', preference);
     if (!actif()) arreter();
     window.addEventListener('pointermove', bouger, { passive: true });
     document.addEventListener('visibilitychange', visibilite);
     return () => {
       window.removeEventListener('pointermove', bouger);
       document.removeEventListener('visibilitychange', visibilite);
+      q?.removeEventListener?.('change', preference);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [immediat]);
