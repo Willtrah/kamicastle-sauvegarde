@@ -55,6 +55,7 @@ const STUDIOS_ATS = [
     ['type' => 'smartrecruiters', 'slug' => 'cdprojektred',   'entreprise' => 'CD Projekt Red'],
     // Beaucoup d'offres chez Ubisoft : on ne lit que les recherches utiles (la plateforme cherche dans les intitulés).
     // Studios d'animation et de motion design (pages carrières vérifiées le 28 oct. 2026).
+    ['type' => 'bamboohr',        'slug' => 'lighthouse',     'entreprise' => 'Lighthouse Studios', 'lieu' => 'Kilkenny, Irlande'],
     ['type' => 'bamboohr',        'slug' => 'nwave',          'entreprise' => 'nWave Pictures', 'lieu' => 'Bruxelles, Belgique'],
     ['type' => 'recruitee',       'slug' => 'framestore',     'entreprise' => 'Framestore'],
     ['type' => 'greenhouse',      'slug' => 'brandnewschool', 'entreprise' => 'Brand New School'],
@@ -74,7 +75,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
-    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.workingnomads.com', 'www.themuse.com', 'www.jobindex.dk', 'www.coroflot.com', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.workingnomads.com', 'www.themuse.com', 'www.jobindex.dk', 'www.coroflot.com', 'aproductions.co.uk', 'platige.com', 'studio100.com', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -2562,6 +2563,94 @@ function source_coroflot(): array
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues))];
 }
 
+// ─── Sites des studios eux-mêmes : flux de leur rubrique carrières, ou fiches de poste au format standard ─
+/** Une ligne = un studio. 'flux' : chaque article de la rubrique carrières est un poste ; 'page' : fiches JobPosting dans la page. */
+const PAGES_STUDIOS = [
+    ['id' => 'aproductions', 'nom' => 'A Productions — recrutement', 'entreprise' => 'A Productions', 'pays' => 'GB', 'flux' => 'https://aproductions.co.uk/careers/feed/'],
+    ['id' => 'platige', 'nom' => 'Platige Image — recrutement', 'entreprise' => 'Platige Image', 'pays' => 'PL', 'flux' => 'https://platige.com/careers/feed/'],
+    ['id' => 'studio100', 'nom' => 'Studio 100 — recrutement', 'entreprise' => 'Studio 100', 'pays' => 'BE', 'page' => 'https://studio100.com/be-nl/werken-bij-studio-100/vacatures'],
+];
+
+/** Toutes les fiches JobPosting d'une page (une page carrières en contient souvent plusieurs). */
+function tous_job_postings(string $html): array
+{
+    $trouvees = [];
+    if (!preg_match_all('#<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>#is', $html, $m)) {
+        return [];
+    }
+    foreach ($m[1] as $brut) {
+        $j = json_decode((string)preg_replace('/[\x00-\x1F]+/', ' ', $brut), true);
+        if (!is_array($j)) {
+            continue;
+        }
+        $pile = [$j];
+        while ($pile !== []) {
+            $x = array_pop($pile);
+            if (!is_array($x)) {
+                continue;
+            }
+            $t = $x['@type'] ?? null;
+            if ($t === 'JobPosting' || (is_array($t) && in_array('JobPosting', $t, true))) {
+                $trouvees[] = $x;
+                continue;
+            }
+            foreach ($x as $v) {
+                if (is_array($v)) {
+                    $pile[] = $v;
+                }
+            }
+        }
+    }
+    return $trouvees;
+}
+
+function jobposting_brute(array $ld, string $urlPage, string $entreprise, string $pays): array
+{
+    $lieu = premier($ld['jobLocation'] ?? []);
+    $adr = is_array($lieu) ? ($lieu['address'] ?? []) : [];
+    $ville = is_array($adr) ? (string)($adr['addressLocality'] ?? '') : '';
+    $p = is_array($adr) ? ($adr['addressCountry'] ?? '') : '';
+    $org = $ld['hiringOrganization'] ?? [];
+    $url = trim((string)($ld['url'] ?? ''));
+    return [
+        'titre' => html_vers_texte((string)($ld['title'] ?? ''), 300),
+        // Sans adresse propre, toutes les fiches partagent celle de la page : on les distingue par une ancre.
+        'lien' => preg_match('#^https://#', $url) ? $url : $urlPage . '#poste-' . substr(md5((string)($ld['title'] ?? '')), 0, 8),
+        'desc' => html_vers_texte((string)($ld['description'] ?? ''), 6000),
+        'entreprise' => is_array($org) && !empty($org['name']) ? (string)$org['name'] : $entreprise,
+        'ville' => $ville, 'pays' => is_array($p) ? (string)($p['name'] ?? $pays) : ((string)$p !== '' ? (string)$p : $pays),
+        'texteLieu' => $ville, 'distance' => stripos((string)($ld['jobLocationType'] ?? ''), 'TELECOMMUTE') !== false,
+        'pub' => date_vers_iso((string)($ld['datePosted'] ?? '')), 'fin' => date_vers_iso((string)($ld['validThrough'] ?? '')), 'type' => '',
+    ];
+}
+
+function source_page_studio(array $s): array
+{
+    $etat = nouvel_etat_source($s['id'], $s['nom'], 'page_publique', 'Postes publiés sur le site de ' . $s['entreprise']);
+    $u = (string)($s['flux'] ?? $s['page']);
+    $r = http_get($u, 25);
+    if ($r['code'] !== 200) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'page indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $brutes = [];
+    if (isset($s['flux'])) {
+        preg_match_all('#<item\b[^>]*>(.*?)</item>#s', $r['corps'], $items);
+        foreach ($items[1] as $it) {
+            $titre = html_vers_texte(balise($it, 'title'), 300);
+            $desc = html_vers_texte(balise($it, 'content:encoded') !== '' ? balise($it, 'content:encoded') : balise($it, 'description'), 6000);
+            $brutes[] = ['titre' => $titre, 'lien' => trim(balise($it, 'link')), 'desc' => $titre . ' ' . $desc, 'entreprise' => $s['entreprise'],
+                'ville' => '', 'pays' => $s['pays'], 'texteLieu' => mb_substr($desc, 0, 600, 'UTF-8'), 'distance' => false,
+                'pub' => date_vers_iso(balise($it, 'pubDate')), 'fin' => null, 'type' => ''];
+        }
+    } else {
+        foreach (tous_job_postings($r['corps']) as $ld) {
+            $brutes[] = jobposting_brute($ld, $u, $s['entreprise'], $s['pays']);
+        }
+    }
+    $retenues = retenir_agregateur($brutes, $s['id'], $s['nom'], 'Candidature sur le site du studio.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues))];
+}
+
 // ─── Source : le robot des comptes de Joanna (sur son ordinateur, comptes connectés à la main) ─
 /** Sites acceptés, et le domaine que doivent avoir leurs liens. */
 const SITES_ROBOT = [
@@ -3811,6 +3900,9 @@ function relire(): array
     $adaptateurs[] = ['themuse', function () { return source_themuse(); }];
     $adaptateurs[] = ['jobindex', function () { return source_jobindex(); }];
     $adaptateurs[] = ['coroflot', function () { return source_coroflot(); }];
+    foreach (PAGES_STUDIOS as $ps) {
+        $adaptateurs[] = [$ps['id'], function () use ($ps) { return source_page_studio($ps); }];
+    }
     foreach (FLUX_METIER_ANIMATION as $f) {
         $adaptateurs[] = [$f['id'], function () use ($f) { return source_flux_metier($f); }];
     }
