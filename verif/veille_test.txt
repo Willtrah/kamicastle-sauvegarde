@@ -1,10 +1,10 @@
-100 annonce(s), 85.2 s
+101 annonce(s), 108.2 s
 
-real	1m25.299s
-user	0m3.952s
-sys	0m0.190s
+real	1m48.260s
+user	0m4.177s
+sys	0m0.197s
 
-duree 85.2 s ; offres 100
+duree 108.2 s ; offres 101
 ok         0  ankama: 10 annonces examinées, 0 retenue pour Joanna.
 ok         1  embark: 19 annonces examinées, 1 retenue pour Joanna.
 ok         0  sharkmob: 9 annonces examinées, 0 retenue pour Joanna.
@@ -15,7 +15,7 @@ ok         0  starbreeze: 1 annonce examinée, 0 retenue pour Joanna.
 ok         1  hampa: 1 annonce examinée, 1 retenue pour Joanna.
 ok         1  superprod: 4 annonces examinées, 1 retenue pour Joanna.
 ok         1  ashby-voodoo: 100 annonces examinées, 1 retenue pour Joanna.
-ok         0  lever-larian: 77 annonces examinées, 0 retenue pour Joanna.
+erreur     0  lever-larian: Lecture impossible pour l’instant (liste indisponible 0 Timeout was reached). Les annonces déjà vérifiées rest
 ok         0  lever-illumination: 0 annonce examinée, 0 retenue pour Joanna.
 ok         1  lever-skydance: 7 annonces examinées, 1 retenue pour Joanna.
 ok         2  bamboohr-amuseanimation: 7 annonces examinées, 2 retenues pour Joanna.
@@ -23,7 +23,7 @@ ok         1  ashby-supercell: 35 annonces examinées, 1 retenue pour Joanna.
 ok         0  greenhouse-manvsmachine: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  smartrecruiters-dontnod: 3 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-dwarf: 0 annonce examinée, 0 retenue pour Joanna.
-ok         1  greenhouse-tripledotstudios: 96 annonces examinées, 1 retenue pour Joanna.
+ok         1  greenhouse-tripledotstudios: 95 annonces examinées, 1 retenue pour Joanna.
 ok         5  greenhouse-scopely: 181 annonces examinées, 5 retenues pour Joanna.
 ok         1  smartrecruiters-Gameloft: 62 annonces examinées, 1 retenue pour Joanna.
 ok         1  smartrecruiters-cdprojektred: 49 annonces examinées, 1 retenue pour Joanna.
@@ -76,7 +76,7 @@ non_configuree   0  reed: Clé Reed à poser dans la chambre (tiroir Mes comptes
 ok         2  arbeitnow: 900 annonces examinées, 2 retenues pour Joanna. 3 page(s) lue(s).
 ok         0  remotive: 33 annonces examinées, 0 retenue pour Joanna. 3 recherche(s) lue(s).
 ok         7  bundesagentur: 243 annonces examinées, 7 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
-ok         2  jobtech: 155 annonces examinées, 2 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
+ok         2  jobtech: 150 annonces examinées, 2 retenues pour Joanna. 6 recherche(s) lue(s) sur 7.
 ok         2  jobsch: 89 annonces examinées, 2 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
 ok         0  workingnomads: 42 annonces examinées, 0 retenue pour Joanna.
 ok         0  themuse: 80 annonces examinées, 0 retenue pour Joanna. 6 page(s) lue(s).
@@ -97,7 +97,7 @@ ok         1  jobicy: 55 annonces examinées, 1 retenue pour Joanna.
 ok         0  remoteok: 5 annonces examinées, 0 retenue pour Joanna.
 ok         1  dribbble: 56 annonces examinées, 1 retenue pour Joanna.
 ok         1  wwr-design: 25 annonces examinées, 1 retenue pour Joanna.
-ok        16  reprise: 23 annonces examinées, 16 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(
+ok        17  reprise: 24 annonces examinées, 17 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(
 a_implementer   0  jobotropo: Import manuel uniquement pour le moment. Pas de lecture de contacts derrière compte.
 a_implementer   0  profilculture: Aucun scraping connecté. Import manuel disponible.
 import_manuel   0  linkedin: Texte collé manuellement. Aucun scraping ni accès au compte.
@@ -117,6 +117,7 @@ himalayas | Mid-Level Graphic & Motion Designer | BRND WGN | À distance None | 
 himalayas | Motion Designer (Cyprus) | Sunflower Electric Power Corporation | None CY | 2026-10-25 | https://himalayas.app/companies/sunflower-electric-power-corporation/jobs/motion-designer-cyprus
 himalayas | Principal 2D Animator | RubyPlay | None PL | 2026-10-25 | https://himalayas.app/companies/rubyplay/jobs/principal-2d-animator-5516978829
 artstation | Senior Character Concept Artist (Remote/Permanent) [European Union] | beffio | None SE | 2026-10-25 | https://www.artstation.com/jobs/d5rV
+reprise | 2D Cut-Out & Cel Harmony Animator — Feature & Series | Cartoon Saloon | Kilkenny IE | 2026-10-24 | https://www.cartoonsaloon.ie/careers/
 reprise | 2D Toon Boom Harmony Cut-Out Animator | Gigglebug Entertainment | Helsinki FI | 2026-10-24 | https://www.gigglebugentertainment.com/careers
 reprise | Animateur·rice 2D Cut-Out — Toon Boom Harmony (Bordeaux) | Sun Creature France | Bordeaux FR | 2026-10-24 | https://suncreature.com/careers/
 reprise | Animateur·rice 2D Cut-Out — Toon Boom Harmony (Série TV) | Xilam Animation | Paris FR | 2026-10-24 | https://xilam.com/carrieres/
@@ -370,9 +371,9 @@ Hours – 37.5 hours, Mo
     pertinence 0 | Technischer Redakteur (m/w/d) | München DE München Deutschland
     pertinence 0 | Mitarbeiter Kinderbetreuung, Familienanimation & Reitprogramm (m/w/d) | Obertrubach DE Obertrubach Deutschland
     pertinence 0 | Fachangestellter m/w/d für Bäderbetriebe | Lüneburg DE Lüneburg Deutschland
+    pertinence 0 | Technischer Grafiker (m/w/d) | München DE München Deutschland
     pertinence 0 | Mitarbeiter Social Media (m/w/d) | Langen (Hessen) DE Langen (Hessen) Deutschland
     pertinence 0 | Mitarbeiter Social Media (m/w/d) | Dieburg DE Dieburg Deutschland
-    pertinence 0 | Technischer Grafiker (m/w/d) | München DE München Deutschland
     pertinence 0 | Vertragsmanager TIGER (m/w/d) | Donauwörth DE Donauwörth Deutschland
     pertinence 0 | Mitarbeiter Social Media (m/w/d) | Mörfelden-Walldorf DE Mörfelden-Walldorf Deutschland
     pertinence 0 | Technischer Produktdesigner (m/w/d) - 2027 | Neuweiler, Kreis Calw DE Neuweiler, Kreis Calw Deutschland
@@ -382,8 +383,8 @@ Hours – 37.5 hours, Mo
     pertinence 0 | Fachangestellter für Bäderbetriebe (w/m/d) - 2027 | Pforzheim DE Pforzheim Deutschland
     pertinence 0 | Technischer Grafiker (m/w/d) | DE Deutschland
     pertinence 0 | Freizeitanlagenmitarbeiter/in, Servicekraft, Kaufmann/Frau für Sport und Freizeitanlagen | Cottbus DE Cottbus Deutschland
-    pertinence 0 | Ausbildung als Fachangestellte/r für Bäderbetriebe (d/m/w) | Dorsten DE Dorsten Deutschland
     pertinence 0 | Ausbildung 2027_ Sport- und Fitnesskaufmann/-frau (m/w/d) - Praktikum möglich | Medebach DE Medebach Deutschland
+    pertinence 0 | Ausbildung als Fachangestellte/r für Bäderbetriebe (d/m/w) | Dorsten DE Dorsten Deutschland
     pertinence 0 | Fachangestellte/r - Bäderbetriebe | Mengen, Württemberg DE Mengen, Württemberg Deutschland
     pertinence 3 | Animateur/Kinderbetreuer (m/w/d) | Wurzbach DE Wurzbach Deutschland
     pertinence 0 | Ausbildung 2027 | Harzgerode DE Harzgerode Deutschland
@@ -928,21 +929,21 @@ Hours – 37.5 hours, Mo
     pertinence -4 | Utbildare spelgrafik | Stockholm SE Stockholm Sverige
     pertinence -11 | VFX Artist | Stockholm SE Stockholm Sverige
     pertinence 0 | Social Media Lead | Stockholm SE Stockholm Sverige
-    pertinence -5 | Senior Digital Designer | Solna SE Solna Sverige
     pertinence 0 | Senior Product Designer – TV & Digital Experiences | Stockholm | Stockholm SE Stockholm Sverige
+    pertinence -6 | Maintenance- and Facility Manager for ABB Motion | Västerås SE Västerås Sverige
     pertinence 0 | Creative Designer & AI Creator till I/Store // Göteborg | Mölndal SE Mölndal Sverige
     pertinence 0 | Product Designer - 20455 | Stockholm SE Stockholm Sverige
-    pertinence 0 | Propeller Blade Designer / Hydrodynamicist | Kristinehamn SE Kristinehamn Sverige
-    pertinence -6 | Maintenance- and Facility Manager for ABB Motion | Västerås SE Västerås Sverige
     pertinence -16 | Mechanical Engineer | Lund SE Lund Sverige
     pertinence -6 | Documentation Team Manager | Västerås SE Västerås Sverige
     pertinence -16 | Mechanical Engineer | Lund SE Lund Sverige
     pertinence -8 | Developer | Stockholm SE Stockholm Sverige
+    pertinence 0 | Propeller Blade Designer / Hydrodynamicist | Kristinehamn SE Kristinehamn Sverige
     pertinence -6 | Product Marketing Manager, Growth | Stockholm SE Stockholm Sverige
     pertinence 0 | Senior Project Controller for ABB Motion | Västerås SE Västerås Sverige
     pertinence -6 | Sales support specialist Motors & Generators, for ABB | Västerås SE Västerås Sverige
     pertinence -6 | Area Sales Manager to ABB Motion | Västerås SE Västerås Sverige
     pertinence -6 | Solutions Marketing Lead, SMB | Stockholm SE Stockholm Sverige
+    pertinence -16 | Senior Automation Engineer | Skellefteå SE Skellefteå Sverige
 == platige: 6 écartées {'pertinence': 6}
     pertinence 0 | CHARACTER LEAD / SUPERVISOR – GAME CINEMATICS | PL
     pertinence -6 | Department Producer | PL
@@ -1089,43 +1090,43 @@ Hours – 37.5 hours, Mo
     pertinence 0 | Storyteller: Freelance B2B Interviewer and Writer | remote, EMEA or APAC time zones only
 
 JOURNAL
-16:12:13 smartrecruiters-Ubisoft2 : ok — 196 annonces examinées, 0 retenue pour Joanna.
-16:12:13 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
-16:12:13 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
-16:12:16 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
-16:12:17 afjv : ok — 89 annonces examinées, 1 retenue pour Joanna.
-16:12:18 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
-16:12:19 animatedjobs : ok — 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
-16:12:19 artstation : ok — 103 annonces examinées, 3 retenues pour Joanna.
-16:12:19 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
-16:12:28 eures : ok — 666 annonces examinées, 9 retenues pour Joanna. 14 recherche(s) lue(s).
-16:12:28 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
-16:12:28 careerjet : non_configuree — Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/partners, puis déclarer l’adresse IP du serveur.
-16:12:28 jooble : non_configuree — Clé Jooble à poser dans la chambre (tiroir Mes comptes emploi) : demande gratuite sur jooble.org/api/about, 500 requêtes au total.
-16:12:28 reed : non_configuree — Clé Reed à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur reed.co.uk/developers/jobseeker.
-16:12:29 arbeitnow : ok — 900 annonces examinées, 2 retenues pour Joanna. 3 page(s) lue(s).
-16:12:29 remotive : ok — 33 annonces examinées, 0 retenue pour Joanna. 3 recherche(s) lue(s).
-16:12:31 bundesagentur : ok — 243 annonces examinées, 7 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
-16:12:36 jobtech : ok — 155 annonces examinées, 2 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
-16:12:37 jobsch : ok — 89 annonces examinées, 2 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
-16:12:37 workingnomads : ok — 42 annonces examinées, 0 retenue pour Joanna.
-16:12:38 themuse : ok — 80 annonces examinées, 0 retenue pour Joanna. 6 page(s) lue(s).
-16:12:54 jobindex : ok — 102 annonces examinées, 3 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
-16:12:54 coroflot : ok — 30 annonces examinées, 0 retenue pour Joanna.
-16:12:55 aproductions : ok — 5 annonces examinées, 0 retenue pour Joanna.
-16:12:56 platige : ok — 6 annonces examinées, 0 retenue pour Joanna.
-16:12:57 studio100 : ok — 7 annonces examinées, 0 retenue pour Joanna.
-16:12:57 toonboom : ok — 12 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:12:58 animationireland : ok — 10 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:12:58 telegael : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:12:59 skwigly : ok — 18 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:12:59 cartoonbrew : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:12:59 awn : ok — 30 annonces examinées, 0 retenue pour Joanna. 2 article(s) de recrutement repéré(s).
-16:12:59 animationmagazine : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:13:00 himalayas : ok — 336 annonces examinées, 34 retenues pour Joanna. 20 recherche(s) lue(s).
-16:13:01 jobicy : ok — 55 annonces examinées, 1 retenue pour Joanna.
-16:13:01 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
-16:13:02 dribbble : ok — 56 annonces examinées, 1 retenue pour Joanna.
-16:13:02 wwr-design : ok — 25 annonces examinées, 1 retenue pour Joanna.
-16:13:13 reprise : ok — 23 annonces examinées, 16 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
-16:13:13 terminé : 100 annonce(s) en 85.2 s
+16:15:19 smartrecruiters-Ubisoft2 : ok — 196 annonces examinées, 0 retenue pour Joanna.
+16:15:19 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
+16:15:19 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
+16:15:23 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
+16:15:25 afjv : ok — 89 annonces examinées, 1 retenue pour Joanna.
+16:15:25 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
+16:15:26 animatedjobs : ok — 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
+16:15:26 artstation : ok — 103 annonces examinées, 3 retenues pour Joanna.
+16:15:26 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
+16:15:33 eures : ok — 666 annonces examinées, 9 retenues pour Joanna. 14 recherche(s) lue(s).
+16:15:33 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
+16:15:33 careerjet : non_configuree — Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/partners, puis déclarer l’adresse IP du serveur.
+16:15:33 jooble : non_configuree — Clé Jooble à poser dans la chambre (tiroir Mes comptes emploi) : demande gratuite sur jooble.org/api/about, 500 requêtes au total.
+16:15:33 reed : non_configuree — Clé Reed à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur reed.co.uk/developers/jobseeker.
+16:15:33 arbeitnow : ok — 900 annonces examinées, 2 retenues pour Joanna. 3 page(s) lue(s).
+16:15:34 remotive : ok — 33 annonces examinées, 0 retenue pour Joanna. 3 recherche(s) lue(s).
+16:15:35 bundesagentur : ok — 243 annonces examinées, 7 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
+16:15:57 jobtech : ok — 150 annonces examinées, 2 retenues pour Joanna. 6 recherche(s) lue(s) sur 7.
+16:15:58 jobsch : ok — 89 annonces examinées, 2 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
+16:15:58 workingnomads : ok — 42 annonces examinées, 0 retenue pour Joanna.
+16:15:59 themuse : ok — 80 annonces examinées, 0 retenue pour Joanna. 6 page(s) lue(s).
+16:16:01 jobindex : ok — 102 annonces examinées, 3 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
+16:16:01 coroflot : ok — 30 annonces examinées, 0 retenue pour Joanna.
+16:16:02 aproductions : ok — 5 annonces examinées, 0 retenue pour Joanna.
+16:16:02 platige : ok — 6 annonces examinées, 0 retenue pour Joanna.
+16:16:04 studio100 : ok — 7 annonces examinées, 0 retenue pour Joanna.
+16:16:04 toonboom : ok — 12 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:16:05 animationireland : ok — 10 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:16:06 telegael : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:16:06 skwigly : ok — 18 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:16:06 cartoonbrew : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:16:07 awn : ok — 30 annonces examinées, 0 retenue pour Joanna. 2 article(s) de recrutement repéré(s).
+16:16:07 animationmagazine : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:16:07 himalayas : ok — 336 annonces examinées, 34 retenues pour Joanna. 20 recherche(s) lue(s).
+16:16:08 jobicy : ok — 55 annonces examinées, 1 retenue pour Joanna.
+16:16:09 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
+16:16:09 dribbble : ok — 56 annonces examinées, 1 retenue pour Joanna.
+16:16:10 wwr-design : ok — 25 annonces examinées, 1 retenue pour Joanna.
+16:16:30 reprise : ok — 24 annonces examinées, 17 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
+16:16:30 terminé : 101 annonce(s) en 108.2 s
