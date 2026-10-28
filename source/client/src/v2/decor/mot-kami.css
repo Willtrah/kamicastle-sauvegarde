@@ -1,4 +1,6 @@
-/* Lot L4 V2 — le mot Kami en pièces épinglées. La police Dela Gothic One (OFL) est déclarée par L3. */
+/* Lot L4 V2 — le mot Kami en pièces épinglées.
+   Dela Gothic One, SIL Open Font License 1.1 (polices/OFL.txt), réduite au latin et auto-hébergée. */
+@font-face{font-family:'Dela Gothic One';src:url(./polices/dela-gothic-one-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
 .mot-kami{display:flex;gap:.04em;margin:0;font-family:var(--police-mot,'Dela Gothic One'),system-ui,sans-serif;font-weight:400;font-size:clamp(96px,14vw,220px);line-height:.9;letter-spacing:0}
 .mot-kami--court{font-size:clamp(56px,16vw,84px)}
 .mot-kami-piece{position:relative;display:inline-block;color:transparent;background:linear-gradient(180deg,#fffaf1,#efe6d4);-webkit-background-clip:text;background-clip:text;
