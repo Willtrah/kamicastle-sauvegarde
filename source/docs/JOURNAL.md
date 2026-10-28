@@ -401,3 +401,6 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Chambre (`Comptes.tsx`, `api.php`) : service `careerjet`, un seul champ « Clé API », vérification avant de garder la clé, message clair si l’IP n’est pas déclarée.
 - Contrôles : syntaxe PHP ; types, tests et construction par le workflow `essai.yml`.
 - Reste : poser la clé dans la chambre, puis relire la veille et compter les offres.
+
+## 28 octobre 2026 — Careerjet : le message de refus donne l’IP de sortie du serveur (Claude)
+- `verifier_cles_veille` : en cas de refus, indique le code, la réponse et l’adresse IP de sortie réelle, à déclarer chez Careerjet.
