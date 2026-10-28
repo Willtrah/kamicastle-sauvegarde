@@ -33,6 +33,7 @@ const TEAMTAILOR = [
     ['id' => 'ankama', 'nom' => 'Ankama Recrutement', 'flux' => 'https://recrutement.ankama.com/jobs.rss', 'entreprise' => 'Ankama'],
     ['id' => 'embark', 'nom' => 'Embark Studios — recrutement', 'flux' => 'https://embarkstudios.teamtailor.com/jobs.rss', 'entreprise' => 'Embark Studios'],
     ['id' => 'sharkmob', 'nom' => 'Sharkmob — recrutement', 'flux' => 'https://sharkmob.teamtailor.com/jobs.rss', 'entreprise' => 'Sharkmob'],
+    ['id' => 'hampa', 'nom' => 'Hampa Studio — recrutement', 'flux' => 'https://hampastudio.teamtailor.com/jobs.rss', 'entreprise' => 'Hampa Studio'],
 ];
 const WERECRUIT = [
     ['id' => 'superprod', 'nom' => 'Superprod — recrutement', 'liste' => 'https://careers.werecruit.io/en/superprod', 'entreprise' => 'Superprod'],
@@ -53,6 +54,18 @@ const STUDIOS_ATS = [
     ['type' => 'smartrecruiters', 'slug' => 'Gameloft',       'entreprise' => 'Gameloft'],
     ['type' => 'smartrecruiters', 'slug' => 'cdprojektred',   'entreprise' => 'CD Projekt Red'],
     // Beaucoup d'offres chez Ubisoft : on ne lit que les recherches utiles (la plateforme cherche dans les intitulés).
+    // Studios d'animation et de motion design (pages carrières vérifiées le 28 oct. 2026).
+    ['type' => 'bamboohr',        'slug' => 'nwave',          'entreprise' => 'nWave Pictures', 'lieu' => 'Bruxelles, Belgique'],
+    ['type' => 'recruitee',       'slug' => 'framestore',     'entreprise' => 'Framestore'],
+    ['type' => 'greenhouse',      'slug' => 'brandnewschool', 'entreprise' => 'Brand New School'],
+    ['type' => 'greenhouse',      'slug' => 'atomiccartoons', 'entreprise' => 'Atomic Cartoons'],
+    ['type' => 'greenhouse',      'slug' => 'sonypicturesanimation', 'entreprise' => 'Sony Pictures Animation'],
+    ['type' => 'smartrecruiters', 'slug' => 'mediaparticipations', 'entreprise' => 'Média-Participations (Dupuis, Dargaud, Ellipse)'],
+    // Studios de jeu qui recrutent des animateurs 2D (offres repérées sur leur page carrières).
+    ['type' => 'lever',           'slug' => 'jamcity',        'entreprise' => 'Jam City'],
+    ['type' => 'lever',           'slug' => 'peakgames',      'entreprise' => 'Peak Games'],
+    ['type' => 'lever',           'slug' => 'dreamgames',     'entreprise' => 'Dream Games'],
+    ['type' => 'greenhouse',      'slug' => 'goodjobgames',   'entreprise' => 'Good Job Games'],
     ['type' => 'smartrecruiters', 'slug' => 'Ubisoft2',       'entreprise' => 'Ubisoft', 'q' => ['2D', 'animateur', 'animator', 'storyboard', 'concept artist', 'motion', 'illustrat', 'layout']],
 ];
 /** Sites d'offres à distance : seules les offres ouvertes à l'Europe sont gardées. */
@@ -61,7 +74,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
-    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se',
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -277,7 +290,7 @@ function hote_autorise(string $url): bool
         }
     }
     foreach (STUDIOS_ATS as $s) {
-        if ($s['type'] === 'bamboohr' && $h === strtolower($s['slug']) . '.bamboohr.com') {
+        if (in_array($s['type'], ['bamboohr', 'recruitee'], true) && $h === strtolower($s['slug']) . '.' . $s['type'] . '.com') {
             return true;
         }
     }
@@ -1088,6 +1101,7 @@ function url_liste_ats(array $s): string
         case 'bamboohr':        return 'https://' . $g . '.bamboohr.com/careers/list';
         case 'smartrecruiters': return 'https://api.smartrecruiters.com/v1/companies/' . $g . '/postings?limit=100';
         case 'workable':        return 'https://apply.workable.com/api/v1/widget/accounts/' . $g . '?details=true';
+        case 'recruitee':       return 'https://' . $g . '.recruitee.com/api/offers/';
     }
     return '';
 }
@@ -1352,6 +1366,26 @@ function source_ats(array $s): array
                     'distance' => (bool)($loc['remote'] ?? false),
                     'pub' => date_vers_iso((string)($o['releasedDate'] ?? '')),
                     'type' => (string)($o['typeOfEmployment']['label'] ?? ''),
+                ];
+            }
+            break;
+        case 'recruitee':
+            foreach (($d['offers'] ?? []) as $o) {
+                if (($o['status'] ?? 'published') !== 'published') {
+                    continue;
+                }
+                $lieux = [];
+                foreach (($o['locations'] ?? []) as $l) {
+                    $lieux[] = trim((string)($l['city'] ?? '') . ' ' . (string)($l['country'] ?? ''));
+                }
+                $brutes[] = [
+                    'titre' => trim((string)($o['title'] ?? '')), 'lien' => (string)($o['careers_url'] ?? ''),
+                    'desc' => html_vers_texte((string)($o['description'] ?? '') . ' ' . (string)($o['requirements'] ?? ''), 6000),
+                    'ville' => (string)($o['city'] ?? ''), 'pays' => (string)($o['country_code'] ?? ''),
+                    'texteLieu' => implode(', ', $lieux),
+                    'distance' => false,
+                    'pub' => date_vers_iso((string)($o['published_at'] ?? $o['created_at'] ?? '')),
+                    'type' => (string)($o['employment_type_code'] ?? ''),
                 ];
             }
             break;
@@ -2258,6 +2292,115 @@ function source_jobtech(): array
     }
     $retenues = retenir_agregateur($brutes, $id, $nom, 'Contacts et candidature sur la page de l’annonce.');
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count(JOBTECH_RECHERCHES) . '.')];
+}
+
+/** jobs.ch : premier site d'emploi suisse, recherche publique sans clé. */
+const JOBSCH_RECHERCHES = ['animateur 2D', 'animation 2D', '2D Animator', 'Animation', 'storyboard', 'motion designer', 'layout', 'projection mapping'];
+
+function jobsch_brutes(array $d): array
+{
+    $brutes = [];
+    foreach ((is_array($d['documents'] ?? null) ? $d['documents'] : []) as $o) {
+        if (!is_array($o) || empty($o['job_id']) || ($o['is_active'] ?? true) === false) {
+            continue;
+        }
+        $lien = (string)($o['_links']['detail_fr']['href'] ?? $o['_links']['detail_de']['href'] ?? '');
+        if ($lien === '') {
+            $lien = 'https://www.jobs.ch/fr/offres-emplois/detail/' . rawurlencode((string)$o['job_id']) . '/';
+        }
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => $lien,
+            'desc' => html_vers_texte((string)($o['preview'] ?? ''), 3000),
+            'entreprise' => (string)($o['company_name'] ?? ''),
+            'ville' => (string)($o['place'] ?? ''), 'pays' => 'CH', 'texteLieu' => trim((string)($o['place'] ?? '') . ' Suisse'), 'distance' => false,
+            'pub' => date_souple($o['publication_date'] ?? $o['initial_publication_date'] ?? ''), 'fin' => null, 'type' => '',
+        ];
+    }
+    return $brutes;
+}
+
+function source_jobsch(): array
+{
+    $id = 'jobsch';
+    $nom = 'jobs.ch — annonces en Suisse';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces du premier site d’emploi suisse');
+    $urls = [];
+    foreach (JOBSCH_RECHERCHES as $m) {
+        $urls[] = 'https://www.jobs.ch/api/v1/public/search?' . http_build_query(['query' => $m, 'rows' => 50]);
+    }
+    $pages = http_multi($urls, 3, 25);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (is_array($d) && is_array($d['documents'] ?? null)) {
+            $lues++;
+            array_push($brutes, ...jobsch_brutes($d));
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Contacts et candidature sur la page jobs.ch de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count(JOBSCH_RECHERCHES) . '.')];
+}
+
+/**
+ * Sites du métier de l'animation (éditeur de Harmony, associations de studios, presse spécialisée) :
+ * on ne garde que les articles qui annoncent des postes (« hiring », « recrute », « Job Connections »…),
+ * pas les actualités.
+ */
+const FLUX_METIER_ANIMATION = [
+    ['id' => 'toonboom', 'nom' => 'Toon Boom — Job Connections', 'flux' => 'https://www.toonboom.com/feed'],
+    ['id' => 'animationireland', 'nom' => 'Animation Ireland — offres des studios', 'flux' => 'https://animationireland.com/feed/'],
+    ['id' => 'telegael', 'nom' => 'Telegael — recrutement', 'flux' => 'https://www.telegael.com/blog-1?format=rss'],
+    ['id' => 'skwigly', 'nom' => 'Skwigly — offres', 'flux' => 'https://www.skwigly.co.uk/feed/'],
+    ['id' => 'cartoonbrew', 'nom' => 'Cartoon Brew — offres', 'flux' => 'https://www.cartoonbrew.com/feed'],
+    ['id' => 'awn', 'nom' => 'AWN — offres', 'flux' => 'https://www.awn.com/rss.xml'],
+    ['id' => 'animationmagazine', 'nom' => 'Animation Magazine — offres', 'flux' => 'https://www.animationmagazine.net/feed/'],
+];
+
+/** Le titre de l'article annonce-t-il des postes ? (et pas une actualité, une critique, un festival). */
+function article_de_recrutement(string $titre): bool
+{
+    if (str_starts_with($titre, 'CLOSED') || preg_match('/\b(closed|pourvu|fermé)\b/i', $titre)) {
+        return false;
+    }
+    return (bool)preg_match('/\b(hiring|is hiring|are hiring|now hiring|job connections|jobs? roundup|recrute|recrutement|on recrute|offres? d.emploi|vacanc(y|ies)|we.re looking for|is looking for|are looking for|join (our|the) team|open positions|call for (artists|animators)|apply now)\b/i', $titre);
+}
+
+function flux_metier_brutes(string $xml): array
+{
+    preg_match_all('#<item\b[^>]*>(.*?)</item>#s', $xml, $items);
+    $brutes = [];
+    foreach ($items[1] as $it) {
+        $titre = html_vers_texte(balise($it, 'title'), 300);
+        if (!article_de_recrutement($titre)) {
+            continue;
+        }
+        $desc = html_vers_texte(balise($it, 'content:encoded') !== '' ? balise($it, 'content:encoded') : balise($it, 'description'), 6000);
+        $brutes[] = [
+            'titre' => $titre, 'lien' => trim(balise($it, 'link')), 'desc' => $desc,
+            'entreprise' => preg_match('/^(.{2,60}?)\s+(?:(?:is|are|now)\s+)?hiring\b/i', $titre, $m) ? trim($m[1]) : '',
+            'ville' => '', 'pays' => '', 'texteLieu' => mb_substr($titre . ' ' . $desc, 0, 1500, 'UTF-8'), 'distance' => false,
+            'pub' => date_vers_iso(balise($it, 'pubDate')), 'fin' => null, 'type' => '',
+        ];
+    }
+    return [count($items[1]), $brutes];
+}
+
+function source_flux_metier(array $f): array
+{
+    $etat = nouvel_etat_source($f['id'], $f['nom'], 'page_publique', 'Articles qui annoncent des postes dans l’animation');
+    $r = http_get($f['flux'], 25);
+    if ($r['code'] !== 200 || strpos($r['corps'], '<item') === false) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'flux indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    [$examines, $brutes] = flux_metier_brutes($r['corps']);
+    $retenues = retenir_agregateur($brutes, $f['id'], $f['nom'], 'Article qui annonce des postes : ouvre-le pour voir le détail et la candidature.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, $examines, count($retenues), count($brutes) . ' article(s) de recrutement repéré(s).')];
 }
 
 // ─── Source : le robot des comptes de Joanna (sur son ordinateur, comptes connectés à la main) ─
@@ -3504,6 +3647,10 @@ function relire(): array
     $adaptateurs[] = ['remotive', function () { return source_remotive(); }];
     $adaptateurs[] = ['bundesagentur', function () { return source_bundesagentur(); }];
     $adaptateurs[] = ['jobtech', function () { return source_jobtech(); }];
+    $adaptateurs[] = ['jobsch', function () { return source_jobsch(); }];
+    foreach (FLUX_METIER_ANIMATION as $f) {
+        $adaptateurs[] = [$f['id'], function () use ($f) { return source_flux_metier($f); }];
+    }
     $adaptateurs[] = ['himalayas', function () { return source_himalayas(); }];
     $adaptateurs[] = ['jobicy', function () { return source_jobicy(); }];
     $adaptateurs[] = ['remoteok', function () { return source_remoteok(); }];
