@@ -61,7 +61,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
-    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net',
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -1914,6 +1914,97 @@ function source_careerjet(): array
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count(CAREERJET_RECHERCHES) . '.')];
 }
 
+/** Jooble : moteur d'annonces ; une clé donne 500 requêtes au total, donc une lecture par jour au plus, réponses gardées entre-temps. */
+const JOOBLE_RECHERCHES = [
+    ['animateur 2D', 'France'], ['animation 2D cut-out', 'France'], ['layout animation', 'France'], ['2D animator', 'United Kingdom'],
+];
+const JOOBLE_INTERVALLE = 86400;
+
+/** Annonces d'une réponse Jooble au format commun des agrégateurs. */
+function jooble_brutes(array $d, string $lieu): array
+{
+    $pays = ['France' => 'FR', 'United Kingdom' => 'GB'][$lieu] ?? '';
+    $brutes = [];
+    foreach ((is_array($d['jobs'] ?? null) ? $d['jobs'] : []) as $o) {
+        if (!is_array($o)) {
+            continue;
+        }
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['link'] ?? ''),
+            'desc' => html_vers_texte((string)($o['snippet'] ?? ''), 3000),
+            'entreprise' => (string)($o['company'] ?? ''),
+            'ville' => (string)($o['location'] ?? ''), 'pays' => $pays, 'texteLieu' => (string)($o['location'] ?? ''), 'distance' => false,
+            'pub' => date_souple($o['updated'] ?? ''), 'fin' => null, 'type' => (string)($o['type'] ?? ''),
+        ];
+    }
+    return $brutes;
+}
+
+function source_jooble(): array
+{
+    global $PRIVE;
+    $id = 'jooble';
+    $nom = 'Jooble — moteur d’annonces';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces de nombreux sites d’emploi en France et au Royaume-Uni');
+    $c = cles_api()['jooble'] ?? [];
+    if (empty($c['secret'])) {
+        $etat['statut'] = 'non_configuree';
+        $etat['message'] = 'Clé Jooble à poser dans la chambre (tiroir Mes comptes emploi) : demande gratuite sur jooble.org/api/about, 500 requêtes au total.';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    $memo = $PRIVE . '/jooble.json';
+    $m = lire_json($memo, []);
+    $m = is_array($m) ? $m : [];
+    $brutes = is_array($m['brutes'] ?? null) ? $m['brutes'] : [];
+    $depuis = time() - (int)strtotime((string)($m['maj'] ?? '1970-01-01'));
+    $note = '';
+    if ($depuis >= JOOBLE_INTERVALLE || $brutes === []) {
+        $url = 'https://jooble.org/api/' . rawurlencode((string)$c['secret']);
+        $nouvelles = [];
+        $lues = 0;
+        $dernier = ['code' => 0, 'corps' => ''];
+        foreach (JOOBLE_RECHERCHES as [$mots, $lieu]) {
+            if (!hote_autorise($url)) {
+                break;
+            }
+            $ch = curl_init();
+            $o = options_curl($url, 20);
+            $o[CURLOPT_POST] = true;
+            $o[CURLOPT_POSTFIELDS] = json_encode(['keywords' => $mots, 'location' => $lieu], JSON_UNESCAPED_UNICODE);
+            $o[CURLOPT_HTTPHEADER] = ['Content-Type: application/json', 'Accept: application/json'];
+            curl_setopt_array($ch, $o);
+            $corps = curl_exec($ch);
+            $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+            unset($ch);
+            $dernier = ['code' => $code, 'corps' => is_string($corps) ? $corps : ''];
+            $d = $code === 200 && is_string($corps) ? json_decode($corps, true) : null;
+            if (!is_array($d) || !is_array($d['jobs'] ?? null)) {
+                continue;
+            }
+            $lues++;
+            array_push($nouvelles, ...jooble_brutes($d, $lieu));
+        }
+        $m['appels'] = (int)($m['appels'] ?? 0) + count(JOOBLE_RECHERCHES);
+        if ($lues > 0) {
+            $brutes = $nouvelles;
+            $m['brutes'] = $nouvelles;
+            $m['maj'] = gmdate('c');
+            $note = $lues . ' recherche(s) lue(s) sur ' . count(JOOBLE_RECHERCHES) . ' ; ';
+        } elseif ($brutes === []) {
+            ecrire_json($memo, $m);
+            return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $dernier['code'] . ' ' . couper(trim((string)preg_replace('/\s+/', ' ', strip_tags($dernier['corps']))), 120))];
+        }
+        if (!is_dir(dirname($memo))) {
+            @mkdir(dirname($memo), 0750, true);
+        }
+        ecrire_json($memo, $m);
+    } else {
+        $note = 'réponses de moins de 24 h réutilisées (économie des 500 requêtes) ; ';
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Extrait fourni par Jooble : l’annonce complète est sur le site d’origine.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $note . 'environ ' . (int)($m['appels'] ?? 0) . ' requête(s) utilisée(s) sur 500.')];
+}
+
 // ─── Source : le robot des comptes de Joanna (sur son ordinateur, comptes connectés à la main) ─
 /** Sites acceptés, et le domaine que doivent avoir leurs liens. */
 const SITES_ROBOT = [
@@ -3152,6 +3243,7 @@ function relire(): array
     $adaptateurs[] = ['eures', function () { return source_eures(); }];
     $adaptateurs[] = ['adzuna', function () { return source_adzuna(); }];
     $adaptateurs[] = ['careerjet', function () { return source_careerjet(); }];
+    $adaptateurs[] = ['jooble', function () { return source_jooble(); }];
     $adaptateurs[] = ['himalayas', function () { return source_himalayas(); }];
     $adaptateurs[] = ['jobicy', function () { return source_jobicy(); }];
     $adaptateurs[] = ['remoteok', function () { return source_remoteok(); }];
