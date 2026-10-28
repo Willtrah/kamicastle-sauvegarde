@@ -1033,11 +1033,12 @@ function verifier_cles_veille(string $service, string $id, string $secret): arra
             $j = json_decode((string)$corps, true);
             $erreur = is_array($j) ? preg_replace('/[^a-z_]/', '', strtolower((string)($j['error'] ?? ''))) : '';
             $detail = is_array($j) ? mb_substr(trim((string)preg_replace('/\s+/', ' ', strip_tags((string)($j['error_description'] ?? '')))), 0, 160) : '';
-            $cause = $erreur === 'invalid_scope'
-                ? 'l’application n’a pas les droits (scopes) api_offresdemploiv2 et o2dsoffre : ouvre ton application sur francetravail.io, ajoute l’API « Offres d’emploi » et coche ces deux scopes'
-                : ($erreur === 'invalid_client'
-                    ? 'identifiant ou clé secrète non reconnus : recopie-les en entier, sans espace, ou génère une nouvelle clé secrète'
-                    : 'raison donnée par France Travail : ' . ($erreur !== '' ? $erreur : 'inconnue'));
+            // Depuis octobre 2026, France Travail a retiré l'API « Offres d'emploi » du catalogue libre :
+            // sans accès accordé, le droit demandé n'existe pas pour l'application et le jeton est refusé,
+            // quelles que soient les clés. Inutile de laisser croire à une faute de recopie.
+            $cause = $erreur === 'invalid_scope' || $erreur === 'invalid_client'
+                ? 'l’API « Offres d’emploi » n’est pas ouverte à ton application. France Travail l’a retirée du catalogue libre en octobre 2026 : tant que l’accès n’est pas accordé, aucune clé ne peut marcher. Demande l’accès sur data.gouv.fr (fiche « API Offres d’emploi », bouton « Demander un accès ») ou sur francetravail.io/contact. En attendant, Adzuna fonctionne tout de suite'
+                : 'raison donnée par France Travail : ' . ($erreur !== '' ? $erreur : 'inconnue');
             return [false, $nom . ' refuse ces clés (HTTP ' . $code . ') : ' . $cause . ($detail !== '' ? ' — « ' . $detail . ' »' : '') . '.'];
         }
         return [false, $nom . ' refuse ces clés (mal copiées, ou application sans accès à l’API).'];
