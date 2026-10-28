@@ -1647,7 +1647,7 @@ function source_france_travail(): array
     $c = cles_api()['francetravail'] ?? [];
     if (empty($c['id']) || empty($c['secret'])) {
         $etat['statut'] = 'non_configuree';
-        $etat['message'] = 'Clés France Travail à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur francetravail.io.';
+        $etat['message'] = 'France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.';
         return ['offres' => [], 'etat' => $etat];
     }
     [$jeton, $err] = jeton_france_travail((string)$c['id'], (string)$c['secret']);
