@@ -14,7 +14,8 @@ essai() {
   code=$(curl -s -m 12 -A "$ua" -o /tmp/tt.$$ -w '%{http_code}' "https://$s.teamtailor.com/jobs.rss"); [ "$code" = 200 ] && grep -q '<rss' /tmp/tt.$$ && echo "teamtailor $s $(grep -c '<item>' /tmp/tt.$$)"
   code=$(curl -s -m 12 -A "$ua" -o /tmp/pe.$$ -w '%{http_code}' "https://$s.jobs.personio.de/xml"); [ "$code" = 200 ] && grep -q '<workzag-jobs' /tmp/pe.$$ && echo "personio $s $(grep -c '<position>' /tmp/pe.$$)"
   r=$(c -H 'Accept: application/json' "https://$s.bamboohr.com/careers/list"); n=$(echo "$r" | jq '.result|length' 2>/dev/null); [ -n "$n" ] && [ "$n" != "null" ] && echo "bamboohr $s $n"
-  rm -f /tmp/tt.$$ /tmp/pe.$$
+  code=$(curl -s -m 12 -A "$ua" -o /tmp/wr.$$ -w '%{http_code}' "https://careers.werecruit.io/en/$s"); [ "$code" = 200 ] && n=$(grep -o "/en/$s/offres/[a-z0-9-]*" /tmp/wr.$$ | sort -u | wc -l) && [ "$n" -gt 0 ] && echo "werecruit $s $n"
+  rm -f /tmp/tt.$$ /tmp/pe.$$ /tmp/wr.$$
 }
 export -f essai
-tr ' ' '\n' < sonde/studios.txt | grep -v '^$' | sort -u | xargs -P 16 -I{} bash -c 'essai {}' | sort
+tr ' ' '\n' < sonde/studios.txt | grep -v '^$' | sort -u | xargs -P 16 -I{} bash -c 'essai {}' | awk '$3>0' | sort
