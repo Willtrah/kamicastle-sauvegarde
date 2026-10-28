@@ -1019,7 +1019,7 @@ function verifier_cles_veille(string $service, string $id, string $secret): arra
     } elseif ($service === 'careerjet') {
         // Une seule clé (identifiant d'authentification Basic, mot de passe vide) ; l'adresse IP du serveur doit être déclarée chez Careerjet.
         curl_setopt_array($ch, [CURLOPT_URL => 'https://search.api.careerjet.net/v4/query?' . http_build_query(['locale_code' => 'fr_FR', 'keywords' => 'animation', 'page_size' => 1, 'user_ip' => (string)($_SERVER['SERVER_ADDR'] ?? '') ?: '198.177.120.66', 'user_agent' => 'kami-planete/1']),
-            CURLOPT_HTTPHEADER => ['Authorization: Basic ' . base64_encode($secret . ':'), 'Accept: application/json']]);
+            CURLOPT_HTTPHEADER => ['Authorization: Basic ' . base64_encode($secret . ':'), 'Accept: application/json', 'Referer: https://kamicastle.art/'], CURLOPT_REFERER => 'https://kamicastle.art/']);
     } else {
         curl_setopt_array($ch, [CURLOPT_URL => 'https://api.adzuna.com/v1/api/jobs/fr/search/1?' . http_build_query(['app_id' => $id, 'app_key' => $secret, 'results_per_page' => 1, 'what' => 'animation'])]);
     }
@@ -1053,7 +1053,10 @@ function verifier_cles_veille(string $service, string $id, string $secret): arra
             unset($x);
             $ipSortie = preg_match('/^[0-9a-fA-F:.]{3,45}$/', $ipSortie) ? $ipSortie : 'inconnue';
             $retour = mb_substr(trim((string)preg_replace('/\s+/', ' ', strip_tags((string)$corps))), 0, 120);
-            return [false, 'Careerjet refuse cette clé (HTTP ' . $code . ($retour !== '' ? ' : « ' . $retour . ' »' : '') . '). Adresse IP de sortie vue par le serveur : ' . $ipSortie . ' — elle doit être déclarée dans careerjet.com/partners, onglet « Server IP addresses ».'];
+            $aide = stripos($retour, 'IP') !== false
+                ? ' Adresse IP de sortie vue par le serveur : ' . $ipSortie . ' — à déclarer dans careerjet.com/partners, onglet « Server IP addresses ».'
+                : '';
+            return [false, 'Careerjet refuse cette clé (HTTP ' . $code . ($retour !== '' ? ' : « ' . $retour . ' »' : '') . ').' . $aide];
         }
         return [false, $nom . ' refuse ces clés (mal copiées, ou application sans accès à l’API).'];
     }

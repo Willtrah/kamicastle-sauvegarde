@@ -1855,6 +1855,26 @@ const CAREERJET_RECHERCHES = [
     ['en_GB', '2D animator'], ['en_GB', 'layout artist'], ['de_DE', '2D animator'], ['es_ES', 'animador 2D'], ['nl_NL', '2D animator'], ['it_IT', 'animatore 2D'],
 ];
 
+/** Annonces d'une réponse Careerjet (type JOBS) au format commun des agrégateurs. */
+function careerjet_brutes(array $d, string $loc): array
+{
+    $pays = strtoupper(substr($loc, 3, 2));
+    $brutes = [];
+    foreach ((is_array($d['jobs'] ?? null) ? $d['jobs'] : []) as $o) {
+        if (!is_array($o)) {
+            continue;
+        }
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['url'] ?? ''),
+            'desc' => html_vers_texte((string)($o['description'] ?? ''), 3000),
+            'entreprise' => (string)($o['company'] ?? ''),
+            'ville' => (string)($o['locations'] ?? ''), 'pays' => $pays, 'texteLieu' => (string)($o['locations'] ?? ''), 'distance' => false,
+            'pub' => date_souple($o['date'] ?? ''), 'fin' => null, 'type' => '',
+        ];
+    }
+    return $brutes;
+}
+
 function source_careerjet(): array
 {
     $id = 'careerjet';
@@ -1866,7 +1886,8 @@ function source_careerjet(): array
         $etat['message'] = 'Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/partners, puis déclarer l’adresse IP du serveur.';
         return ['offres' => [], 'etat' => $etat];
     }
-    $entetes = ['Authorization: Basic ' . base64_encode((string)$c['secret'] . ':')];
+    // Careerjet exige le site déclaré comme référent (Referer), en plus de l'IP du serveur.
+    $entetes = ['Authorization: Basic ' . base64_encode((string)$c['secret'] . ':'), 'Referer: https://kamicastle.art/'];
     $ip = (string)($_SERVER['SERVER_ADDR'] ?? '') ?: '198.177.120.66';
     $brutes = [];
     $lues = 0;
@@ -1884,19 +1905,7 @@ function source_careerjet(): array
             continue;
         }
         $lues++;
-        $pays = strtoupper(substr($loc, 3, 2));
-        foreach ($d['jobs'] as $o) {
-            if (!is_array($o)) {
-                continue;
-            }
-            $brutes[] = [
-                'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['url'] ?? ''),
-                'desc' => html_vers_texte((string)($o['description'] ?? ''), 3000),
-                'entreprise' => (string)($o['company'] ?? ''),
-                'ville' => (string)($o['locations'] ?? ''), 'pays' => $pays, 'texteLieu' => (string)($o['locations'] ?? ''), 'distance' => false,
-                'pub' => date_souple($o['date'] ?? ''), 'fin' => null, 'type' => '',
-            ];
-        }
+        array_push($brutes, ...careerjet_brutes($d, $loc));
     }
     if ($lues === 0) {
         return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $dernier['code'] . ' ' . $dernier['erreur'] . ' ' . couper(trim((string)preg_replace('/\s+/', ' ', strip_tags((string)($dernier['corps'] ?? '')))), 120))];
