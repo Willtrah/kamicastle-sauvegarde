@@ -369,7 +369,7 @@ function http_get(string $url, int $delai = 20): array
 }
 
 /** Plusieurs pages à la fois (au plus $simultanes en parallèle). Retourne url => réponse. */
-function http_multi(array $urls, int $simultanes = 5, int $delai = 20): array
+function http_multi(array $urls, int $simultanes = 5, int $delai = 20, array $entetes = []): array
 {
     $urls = array_values(array_unique($urls));
     $resultats = [];
@@ -388,7 +388,11 @@ function http_multi(array $urls, int $simultanes = 5, int $delai = 20): array
                 continue;
             }
             $ch = curl_init();
-            curl_setopt_array($ch, options_curl($url, $delai));
+            $o = options_curl($url, $delai);
+            if ($entetes !== []) {
+                $o[CURLOPT_HTTPHEADER] = array_merge(['Accept: application/json'], $entetes);
+            }
+            curl_setopt_array($ch, $o);
             curl_multi_add_handle($mh, $ch);
             $enCours[spl_object_id($ch)] = [$url, $ch];
         }
@@ -595,6 +599,11 @@ function pertinence(string $titre, string $texte): array
     // design, où ils sont un « plus » (Joanna se sert de Blender et d'After Effects).
     if (!compter('titre2dnet', $t) || compter('mixte23', $t)) {
         $vfx += compter('desc3d', $d);
+    }
+    // « Animator » (anglais, allemand) sans aucun signe de 3D, d'effets visuels ni de métier technique : souvent un poste 2D
+    // dont l'annonce ne le précise pas. En français, « animateur » désigne surtout l'animation de loisirs : pas de bonus.
+    if (preg_match('/\banimator(in|en)?\b/', $t) && !compter('fort2d', $t) && $vfx === 0 && !compter('exclu', $t) && !compter('desc3d', $d) && !compter('horsmetier', $t)) {
+        $s += 1;
     }
     if ($vfx >= 2 && !compter('outils2d', $d)) {
         $s -= 5;                                         // « 2D supervisor » en effets visuels (Nuke, Maya…)
@@ -1958,9 +1967,15 @@ function source_adzuna(): array
 
 /** Careerjet : moteur d'annonces dans de nombreux pays ; une clé, l'adresse IP du serveur déclarée chez eux. */
 const CAREERJET_RECHERCHES = [
-    ['fr_FR', 'animateur 2D'], ['fr_FR', 'animation 2D cut-out'], ['fr_FR', 'layout animation'], ['fr_FR', 'storyboard'], ['fr_FR', 'motion designer'], ['fr_FR', 'mapping vidéo'],
-    ['fr_BE', 'animation 2D'], ['fr_CH', 'animation 2D'],
-    ['en_GB', '2D animator'], ['en_GB', 'layout artist'], ['de_DE', '2D animator'], ['es_ES', 'animador 2D'], ['nl_NL', '2D animator'], ['it_IT', 'animatore 2D'],
+    // Les trois spécialités de Joanna : animation 2D cut-out, chara layout / posing, vidéo mapping (orienté le 28 oct. 2026).
+    ['fr_FR', 'animateur 2D'], ['fr_FR', 'animation 2D cut-out'], ['fr_FR', 'Toon Boom Harmony'], ['fr_FR', 'layout animation'], ['fr_FR', 'layout posing'],
+    ['fr_FR', 'storyboard'], ['fr_FR', 'storyboarder'], ['fr_FR', 'character designer'], ['fr_FR', 'décorateur animation'], ['fr_FR', 'motion designer'],
+    ['fr_FR', 'mapping vidéo'], ['fr_FR', 'régisseur vidéo'], ['fr_FR', 'illustrateur animation'], ['fr_FR', 'série animée'],
+    ['fr_BE', 'animation 2D'], ['fr_BE', 'motion designer'], ['fr_CH', 'animation 2D'], ['fr_CH', 'motion designer'],
+    ['en_GB', '2D animator'], ['en_GB', 'layout artist'], ['en_GB', 'storyboard artist'], ['en_GB', 'Toon Boom'], ['en_GB', 'motion designer'],
+    ['en_IE', '2D animator'], ['en_IE', 'animation'],
+    ['de_DE', '2D animator'], ['de_DE', 'Trickfilm'], ['de_DE', 'Motion Designer'], ['es_ES', 'animador 2D'], ['es_ES', 'storyboard'],
+    ['nl_NL', '2D animator'], ['nl_NL', 'motion designer'], ['it_IT', 'animatore 2D'], ['pt_PT', 'animador 2D'], ['pl_PL', 'animator 2D'],
 ];
 
 /** Annonces d'une réponse Careerjet (type JOBS) au format commun des agrégateurs. */
@@ -2000,13 +2015,14 @@ function source_careerjet(): array
     $brutes = [];
     $lues = 0;
     $dernier = ['code' => 0, 'erreur' => ''];
-    $debut = time();
+    $urls = [];
     foreach (CAREERJET_RECHERCHES as [$loc, $m]) {
-        if (time() - $debut > 70) {
-            break;
-        }
-        $u = 'https://search.api.careerjet.net/v4/query?' . http_build_query(['locale_code' => $loc, 'keywords' => $m, 'sort' => 'date', 'page_size' => 50, 'fragment_size' => 400, 'user_ip' => $ip, 'user_agent' => AGENT]);
-        $r = http_get_entetes($u, $entetes, 20);
+        $urls[$loc . '|' . $m] = 'https://search.api.careerjet.net/v4/query?' . http_build_query(['locale_code' => $loc, 'keywords' => $m, 'sort' => 'date', 'page_size' => 50, 'fragment_size' => 400, 'user_ip' => $ip, 'user_agent' => AGENT]);
+    }
+    $pages = http_multi(array_values($urls), 6, 20, $entetes);
+    foreach ($urls as $cle => $u) {
+        $loc = explode('|', $cle)[0];
+        $r = $pages[$u] ?? ['code' => 0, 'erreur' => '', 'corps' => ''];
         $dernier = $r;
         $d = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
         if (!is_array($d) || ($d['type'] ?? '') !== 'JOBS' || !is_array($d['jobs'] ?? null)) {
@@ -2024,7 +2040,8 @@ function source_careerjet(): array
 
 /** Jooble : moteur d'annonces ; une clé donne 500 requêtes au total, donc une lecture par jour au plus, réponses gardées entre-temps. */
 const JOOBLE_RECHERCHES = [
-    ['animateur 2D', 'France'], ['animation 2D cut-out', 'France'], ['layout animation', 'France'], ['2D animator', 'United Kingdom'],
+    // « animateur 2D » seul ramenait surtout de l'animation périscolaire (0 sur 40) : on cherche par outil et par métier.
+    ['animation 2D cut-out', 'France'], ['Toon Boom Harmony', 'France'], ['storyboard animation', 'France'], ['2D animator', 'United Kingdom'],
 ];
 const JOOBLE_INTERVALLE = 86400;
 
@@ -2114,7 +2131,7 @@ function source_jooble(): array
 }
 
 /** Reed.co.uk : grand moteur d'annonces du Royaume-Uni ; une clé (authentification Basic, mot de passe vide). */
-const REED_RECHERCHES = ['2D animator', 'animator', 'layout artist', 'storyboard artist', 'motion designer', 'character designer', 'projection mapping'];
+const REED_RECHERCHES = ['2D animator', 'animator', 'Toon Boom', 'layout artist', 'storyboard artist', 'motion designer', 'motion graphics', 'character designer', 'background artist', '2D artist', 'projection mapping'];
 
 /** Date Reed (jj/mm/aaaa) en AAAA-MM-JJ. */
 function date_reed($v): ?string
@@ -2156,8 +2173,10 @@ function source_reed(): array
     $brutes = [];
     $lues = 0;
     $dernier = ['code' => 0, 'erreur' => '', 'corps' => ''];
-    foreach (REED_RECHERCHES as $m) {
-        $r = http_get_entetes('https://www.reed.co.uk/api/1.0/search?' . http_build_query(['keywords' => $m, 'resultsToTake' => 100]), $entetes, 20);
+    $urls = array_map(fn($m) => 'https://www.reed.co.uk/api/1.0/search?' . http_build_query(['keywords' => $m, 'resultsToTake' => 100]), REED_RECHERCHES);
+    $pages = http_multi($urls, 5, 20, $entetes);
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? ['code' => 0, 'erreur' => '', 'corps' => ''];
         $dernier = $r;
         $d = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
         if (!is_array($d) || !is_array($d['results'] ?? null)) {
@@ -2265,7 +2284,7 @@ function source_remotive(): array
 }
 
 /** Bundesagentur für Arbeit (service public allemand) : API publique de la Jobbörse, clé publique documentée. */
-const BA_RECHERCHES = ['2D Animator', 'Animation', 'Animator', 'Layout Artist', 'Storyboard', 'Motion Designer', 'Projection Mapping'];
+const BA_RECHERCHES = ['2D Animator', 'Animation', 'Animator', 'Trickfilm', 'Zeichentrick', 'Toon Boom', 'Layout Artist', 'Storyboard', 'Motion Designer', 'Illustrator', 'Projection Mapping'];
 
 function ba_brutes(array $d): array
 {
@@ -2297,8 +2316,10 @@ function source_bundesagentur(): array
     $brutes = [];
     $lues = 0;
     $dernier = ['code' => 0, 'erreur' => ''];
-    foreach (BA_RECHERCHES as $m) {
-        $r = http_get_entetes('https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs?' . http_build_query(['was' => $m, 'size' => 100]), ['X-API-Key: jobboerse-jobsuche', 'Origin: https://www.arbeitsagentur.de', 'Referer: https://www.arbeitsagentur.de/jobsuche/'], 20);
+    $urls = array_map(fn($m) => 'https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs?' . http_build_query(['was' => $m, 'size' => 100]), BA_RECHERCHES);
+    $pages = http_multi($urls, 4, 20, ['X-API-Key: jobboerse-jobsuche', 'Origin: https://www.arbeitsagentur.de', 'Referer: https://www.arbeitsagentur.de/jobsuche/']);
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? ['code' => 0, 'erreur' => '', 'corps' => ''];
         $dernier = $r;
         $d = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
         if (!is_array($d)) {
@@ -2315,7 +2336,7 @@ function source_bundesagentur(): array
 }
 
 /** JobTech (Arbetsförmedlingen, service public suédois) : API ouverte sans clé. */
-const JOBTECH_RECHERCHES = ['2D animator', 'animatör', 'animation', 'storyboard', 'motion designer'];
+const JOBTECH_RECHERCHES = ['2D animator', 'animatör', 'animation', 'storyboard', 'motion designer', 'motion design', 'illustratör'];
 
 function jobtech_brutes(array $d): array
 {
@@ -2369,7 +2390,7 @@ function source_jobtech(): array
 }
 
 /** jobs.ch : premier site d'emploi suisse, recherche publique sans clé. */
-const JOBSCH_RECHERCHES = ['animateur 2D', 'animation 2D', '2D Animator', 'Animation', 'storyboard', 'motion designer', 'layout', 'projection mapping'];
+const JOBSCH_RECHERCHES = ['animateur 2D', 'animation 2D', '2D Animator', 'Animation', 'Toon Boom', 'storyboard', 'motion designer', 'Motion Design', 'Illustrator', 'layout', 'projection mapping'];
 
 function jobsch_brutes(array $d): array
 {
@@ -2593,7 +2614,7 @@ function flux_offres_brutes(string $xml, string $pays): array
     return $brutes;
 }
 
-const JOBINDEX_RECHERCHES = ['animation', 'animator', '2D animator', 'storyboard', 'motion designer', 'tegnefilm'];
+const JOBINDEX_RECHERCHES = ['animation', 'animator', '2D animator', 'Toon Boom', 'storyboard', 'motion designer', 'tegnefilm', 'illustrator'];
 
 function source_jobindex(): array
 {
@@ -2975,6 +2996,7 @@ function source_remoteok(): array
 const EURES_RECHERCHES = [
     ['C2166', 'animation'], ['C2166', 'animator'], ['C2166', 'animateur'], ['C2166', '2D'], ['C2166', 'motion'],
     ['C2166', 'storyboard'], ['C2166', 'illustrator'], ['C2166', 'illustrateur'], ['C2166', 'mapping'], ['C2651', 'animation'],
+    ['C2166', 'toon boom'], ['C2166', 'layout'], ['C2166', 'character design'], ['C2166', 'trickfilm'],
 ];
 
 function source_eures(): array
