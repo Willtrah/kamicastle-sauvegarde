@@ -19,10 +19,14 @@ essai() {
 }
 export -f essai
 tr ' ' '\n' < sonde/studios.txt | grep -v '^$' | sort -u | xargs -P 16 -I{} bash -c 'essai {}' | awk '$3>0' | sort
-echo "=== URLS"
+echo "=== ECHANTILLONS"
 while read -r u; do
   [ -z "$u" ] && continue
-  out=$(curl -s -m 15 -L -A 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)' -o /tmp/u.bin -w '%{http_code} %{content_type}' "$u")
-  items=$(grep -c '<item' /tmp/u.bin 2>/dev/null); ld=$(grep -c 'JobPosting' /tmp/u.bin 2>/dev/null)
-  echo "$out items=$items jobposting=$ld $u"
+  echo "##### $u"
+  curl -s -m 20 -L -A 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)' "$u" > /tmp/e.bin
+  if head -c 1 /tmp/e.bin | grep -q '[\[{]'; then
+    jq -c 'if type=="array" then {type:"array",n:length,premier:.[0]} else {cles:keys, premier:((.results // .jobs // .data // .items // .)|if type=="array" then .[0] else . end)} end' /tmp/e.bin 2>/dev/null | cut -c1-2500
+  else
+    grep -o '<item>.*' /tmp/e.bin | head -c 1 >/dev/null; python3 -c "import re,sys;t=open('/tmp/e.bin',encoding='utf-8',errors='replace').read();m=re.search(r'<item>(.*?)</item>',t,re.S);print((m.group(1) if m else t[:800])[:2000])"
+  fi
 done < sonde/urls.txt
