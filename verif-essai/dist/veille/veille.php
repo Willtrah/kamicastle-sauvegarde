@@ -1752,7 +1752,7 @@ function source_france_travail(): array
         return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible')];
     }
     $retenues = retenir_agregateur($brutes, $id, $nom, 'Contacts et candidature sur la page France Travail de l’offre.');
-    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count($toutes) . ' (le tour se fait sur plusieurs relectures).')];
 }
 
 /** Adzuna : un moteur d'annonces européen ; pays et mots de recherche. */
@@ -1768,6 +1768,9 @@ const ADZUNA_RECHERCHES = [
     'it' => ['animatore 2D', 'motion designer'],
 ];
 
+/** Nombre de recherches Adzuna par relecture : tient dans les 25 appels d'essai et dans les 500 par jour de l'offre payante. */
+const ADZUNA_PAR_PASSAGE = 16;
+
 function source_adzuna(): array
 {
     $id = 'adzuna';
@@ -1776,14 +1779,37 @@ function source_adzuna(): array
     $c = cles_api()['adzuna'] ?? [];
     if (empty($c['id']) || empty($c['secret'])) {
         $etat['statut'] = 'non_configuree';
-        $etat['message'] = 'Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur developer.adzuna.com.';
+        $etat['message'] = 'Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.';
         return ['offres' => [], 'etat' => $etat];
     }
-    $urls = [];
+    // Adzuna compte chaque recherche dans un quota (25 appels d'essai, 500 par jour une fois abonné).
+    // On en lit donc au plus ADZUNA_PAR_PASSAGE par relecture, en tournant : tout le tour est couvert
+    // en quelques passages, et la France revient à chaque fois.
+    global $PRIVE;
+    $toutes = [];
     foreach (ADZUNA_RECHERCHES as $pays => $mots) {
         foreach ($mots as $m) {
-            $urls[$pays . '|' . $m] = 'https://api.adzuna.com/v1/api/jobs/' . $pays . '/search/1?' . http_build_query(['app_id' => (string)$c['id'], 'app_key' => (string)$c['secret'], 'what' => $m, 'results_per_page' => 50, 'max_days_old' => 60, 'content-type' => 'application/json']);
+            $toutes[] = [$pays, $m];
         }
+    }
+    $fixes = array_values(array_filter($toutes, fn($t) => $t[0] === 'fr'));
+    $tournantes = array_values(array_filter($toutes, fn($t) => $t[0] !== 'fr'));
+    $memoRot = $PRIVE . '/adzuna_tour.json';
+    $depart = (int)(lire_json($memoRot, [])['depart'] ?? 0);
+    $place = max(0, ADZUNA_PAR_PASSAGE - count($fixes));
+    $choisies = $fixes;
+    for ($i = 0; $i < min($place, count($tournantes)); $i++) {
+        $choisies[] = $tournantes[($depart + $i) % count($tournantes)];
+    }
+    if (count($tournantes) > 0) {
+        if (!is_dir(dirname($memoRot))) {
+            @mkdir(dirname($memoRot), 0750, true);
+        }
+        ecrire_json($memoRot, ['depart' => ($depart + $place) % count($tournantes)]);
+    }
+    $urls = [];
+    foreach ($choisies as [$pays, $m]) {
+        $urls[$pays . '|' . $m] = 'https://api.adzuna.com/v1/api/jobs/' . $pays . '/search/1?' . http_build_query(['app_id' => (string)$c['id'], 'app_key' => (string)$c['secret'], 'what' => $m, 'results_per_page' => 50, 'max_days_old' => 60, 'content-type' => 'application/json']);
     }
     $pages = http_multi(array_values($urls), 4, 20);
     $brutes = [];
@@ -1815,7 +1841,7 @@ function source_adzuna(): array
         return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
     }
     $retenues = retenir_agregateur($brutes, $id, $nom, 'Description d’Adzuna parfois tronquée : l’annonce complète est sur le site d’origine.');
-    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count($toutes) . ' (le tour se fait sur plusieurs relectures).')];
 }
 
 // ─── Source : le robot des comptes de Joanna (sur son ordinateur, comptes connectés à la main) ─
@@ -1983,7 +2009,7 @@ function source_himalayas(): array
         return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
     }
     $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Himalayas de l’annonce.');
-    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count($toutes) . ' (le tour se fait sur plusieurs relectures).')];
 }
 
 function source_jobicy(): array
@@ -2117,7 +2143,7 @@ function source_eures(): array
         return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
     }
     $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la fiche EURES de l’annonce (coordonnées de l’employeur sur la fiche).');
-    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count($toutes) . ' (le tour se fait sur plusieurs relectures).')];
 }
 
 // ─── Source : alertes e-mail (vos comptes Indeed, LinkedIn, HelloWork, Welcome to the Jungle…) ─
