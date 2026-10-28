@@ -1,20 +1,57 @@
-ashby anima 8
-ashby futureworks 1
-ashby method 9
-ashby onyx 4
 bamboohr nwave 5
-bamboohr onyx 3
-greenhouse atomiccartoons 4
-greenhouse brandnewschool 9
-greenhouse method 4
-greenhouse sonypicturesanimation 7
-personio atlantis 1
-personio dupuis 3
-personio trixter 1
-recruitee framestore 36
-recruitee futureworks 2
-recruitee grid 10
-smartrecruiters jammedia 2
-teamtailor anima 6
-teamtailor ankama 10
 teamtailor hampastudio 1
+=== URLS
+200 application/rss+xml; charset=UTF-8 items=12 jobposting=0 https://www.toonboom.com/feed
+200 application/rss+xml; charset=UTF-8 items=12 jobposting=0 https://www.toonboom.com/blog/feed
+200 application/rss+xml; charset=UTF-8 items=10 jobposting=0 https://animationireland.com/feed/
+404 application/rss+xml; charset=UTF-8 items=0 jobposting=0 https://animationireland.com/category/jobs/feed/
+000  items=0 jobposting=0 https://caribara-animation.com/jobs/feed/
+000  items=0 jobposting=0 https://caribara-animation.com/feed/
+200 text/html items=0 jobposting=0 https://anima.fi/feed/
+200 text/html items=0 jobposting=0 https://anima.fi/job/feed/
+404 text/html items=0 jobposting=0 https://www.productionbase.co.uk/rss/jobs
+200 text/html; charset=utf-8 items=0 jobposting=0 https://productionbase.co.uk/film-tv-jobs/Animation-jobs/rss
+403 text/html; charset=UTF-8 items=0 jobposting=0 https://www.awn.com/jobs/rss.xml
+200 application/rss+xml; charset=utf-8 items=30 jobposting=0 https://www.awn.com/rss.xml
+200 application/rss+xml; charset=UTF-8 items=20 jobposting=0 https://www.cartoonbrew.com/feed
+000  items=20 jobposting=0 https://jobs.cartoonbrew.com/feed
+200 application/rss+xml; charset=UTF-8 items=20 jobposting=0 https://www.animationmagazine.net/feed/
+000  items=20 jobposting=0 https://www.animationjobs.co.uk/feed
+200 application/rss+xml; charset=UTF-8 items=18 jobposting=0 https://www.skwigly.co.uk/feed/
+200 application/rss+xml; charset=UTF-8 items=0 jobposting=0 https://www.animationuk.org/feed/
+000  items=0 jobposting=0 https://www.animation-industry-database.com/feed
+404 text/html; charset=UTF-8 items=0 jobposting=0 https://www.cartoon-media.eu/feed
+404 text/html; charset=UTF-8 items=0 jobposting=0 https://www.afca.asso.fr/feed/
+000  items=0 jobposting=0 https://www.afjv.com/rss/
+404 text/html; charset=utf-8 items=0 jobposting=0 https://www.annecyfestival.com/feed
+000  items=0 jobposting=0 https://www.mifa-annecy.com/feed
+200 application/rss+xml; charset=UTF-8 items=2 jobposting=0 https://www.telegael.com/blog-1?format=rss
+404 text/html; charset=utf-8 items=0 jobposting=0 https://jobsireland.ie/api/jobs
+404 text/html; charset=utf-8 items=0 jobposting=0 https://jobsireland.ie/en-US/Search?Keywords=animator
+401 application/problem+json items=0 jobposting=0 https://www.job-room.ch/api/jobAdvertisements/_search
+404 application/problem+json items=0 jobposting=0 https://api.job-room.ch/jobadservice/api/jobAdvertisements/_search
+200 application/json items=0 jobposting=0 https://www.jobs.ch/api/v1/public/search?query=animator
+200 text/html; charset=utf-8 items=0 jobposting=0 https://www.hellowork.com/fr-fr/emploi/recherche.html?k=animateur+2D
+200 text/html; charset=utf-8 items=0 jobposting=0 https://www.welcometothejungle.com/fr/jobs?query=animation
+000  items=0 jobposting=0 https://www.zerply.com/industry-jobs/rss
+404 text/html;charset=utf-8 items=0 jobposting=0 https://www.conceptartassociation.com/job-board/feed
+200 text/html; charset=utf-8 items=0 jobposting=0 https://www.hollylist.com/feed
+404 text/html; charset=UTF-8 items=0 jobposting=0 https://www.entertainmentcareers.net/rss/animation.xml
+200 application/rss+xml; charset=UTF-8 items=3 jobposting=0 https://staffmeup.com/feed
+403 text/html; charset=UTF-8 items=0 jobposting=0 https://www.mandy.com/rss/jobs
+200 application/xml items=25 jobposting=0 https://www.creativebloq.com/feed
+200 application/rss+xml; charset=UTF-8 items=10 jobposting=0 https://www.animost.com/feed/
+403 text/html; charset=UTF-8 items=0 jobposting=0 https://startup.jobs/job-boards/animatedjobs-com
+000  items=0 jobposting=0 https://www.workinanimation.com/feed
+200 application/rss+xml; charset=UTF-8 items=10 jobposting=0 https://www.animationresources.org/feed/
+404 text/html; charset=utf-8 items=0 jobposting=0 https://www.gamesindustry.biz/jobs/feed
+404 text/html; charset=utf-8 items=0 jobposting=0 https://www.gamesjobsdirect.com/rss
+404 text/html; charset=UTF-8 items=0 jobposting=0 https://www.hitmarker.net/feed
+404 text/html; charset=UTF-8 items=0 jobposting=0 https://hitmarker.net/jobs/feed
+404 text/html; charset=utf-8 items=0 jobposting=0 https://www.workwithindies.com/feed
+404 text/html; charset=UTF-8 items=0 jobposting=0 https://www.games-career.com/rss
+000  items=0 jobposting=0 https://www.vfxjobs.co.uk/feed
+000  items=0 jobposting=0 https://www.stagejobspro.com/rss
+404 text/html; charset=utf-8 items=0 jobposting=0 https://www.lesjeudis.com/rss
+200 text/html; charset=UTF-8 items=0 jobposting=0 https://www.profilculture.com/rss
+200 text/html;charset=UTF-8 items=0 jobposting=0 https://www.cnc.fr/rss
