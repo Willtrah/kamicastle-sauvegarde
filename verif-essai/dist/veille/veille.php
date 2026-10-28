@@ -1696,9 +1696,14 @@ function source_france_travail(): array
 
 /** Adzuna : un moteur d'annonces européen ; pays et mots de recherche. */
 const ADZUNA_RECHERCHES = [
-    'fr' => ['animateur 2D', 'animation 2D', 'storyboard', 'motion design', 'mapping video', 'illustrateur'],
-    'be' => ['animation 2D', 'motion design'], 'gb' => ['2D animator', 'storyboard artist', 'motion designer'],
-    'de' => ['2D animator', 'motion designer'], 'es' => ['animador 2D', 'motion designer'], 'nl' => ['2D animator', 'motion designer'],
+    // Les trois spécialités de Joanna : animation 2D cut-out, chara layout / posing, vidéo mapping.
+    'fr' => ['animateur 2D', 'animation 2D', 'cut-out', 'layout animation', 'character design', 'storyboard', 'motion design', 'mapping video', 'regie video', 'illustrateur'],
+    'be' => ['animation 2D', 'layout animation', 'motion design'],
+    'ch' => ['animation 2D', 'motion design'],
+    'gb' => ['2D animator', 'layout artist', 'storyboard artist', 'character designer', 'motion designer'],
+    'de' => ['2D animator', 'layout artist', 'motion designer'],
+    'es' => ['animador 2D', 'layout', 'motion designer'],
+    'nl' => ['2D animator', 'motion designer'],
     'it' => ['animatore 2D', 'motion designer'],
 ];
 
