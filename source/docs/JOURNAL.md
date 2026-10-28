@@ -383,3 +383,6 @@ Le test des clés dit désormais pourquoi France Travail refuse (scopes manquant
 
 ## 28 octobre 2026 — France Travail : l'API « Offres d'emploi » est fermée, pas les clés (Claude)
 Recherche menée après l'échec répété des clés. L'API « Offres d'emploi » est marquée « Accès restreint » sur data.gouv.fr et n'est plus exposée sur francetravail.io, le temps que France Travail revoie la diffusion du service (usage automatisé massif par des outils d'IA). Elle n'apparaît donc plus dans « Ajouter une API » : l'application de Joanna n'a aucune API, et le jeton OAuth est refusé (« Client authentication failed ») quelles que soient les clés. La chambre et la veille le disent désormais, avec le chemin pour demander l'accès ; la piste Adzuna reste ouverte immédiatement.
+
+## 28 octobre 2026 — Adzuna élargi aux trois spécialités (Claude)
+En attendant l'accès à France Travail, Adzuna devient la source principale : recherches étendues au cut-out, au layout/posing, au character design, au mapping et à la régie vidéo, et ajout de la Suisse. 30 recherches par passage (limite gratuite d'Adzuna : largement tenable).
