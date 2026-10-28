@@ -461,3 +461,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Tests : `client/src/v2/decor/DecorPeint.test.tsx` (6 cas) ; check/test/build lancés par le workflow d'essai (npm hors service dans le conteneur de Claude).
 - Reste : police Dela auto-hébergée (L3), raccordement par Codex, événements rares par ambiance, plans avant à relire visuellement.
 - 28 oct., 23 h 40 (Claude) : corrections demandées par Astra. Pause et mouvement réduit = changement de décor immédiat ; la préférence est suivie en direct (les plans reviennent à zéro) ; aucune image dessinée onglet masqué. MotKami `court="auto"` en CSS. Plaque Sakura remplacée par `sakura-04` (prune froide, rose poudré, rivière nacrée, sans rouge) pour la distinguer de Nexus. 4 tests de plus.
+
+## V2 — raccordement du décor peint (branche essai-v2-raccord-claude, non publié) — 28 octobre 2026, 23 h 55
+- Agent / modèle : Claude Opus 5.5, avec l'accord de Codex (réservation App.tsx libérée pour ce lot)
+- Statut : EN COURS, revue de Codex avant publication
+- Fait : App.tsx monte `DecorPeint` en présentation immersive seulement, ambiance Glace > Sakura > Nexus > Nuit ; anciens fonds (Cosmos, FondCinema, Eden, Nexus Canvas) et givre devant les fiches (dendrites, sillage, voile Kaguya, cristaux, portail Nexus) retirés du montage, fichiers conservés ; photo de fond choisie par Joanna gardée hors modes ; bouton de pause dans les quatre décors ; `MotKami court="auto" as="p"` dans l'accueil (le h1 reste « Opportunités du jour »).
