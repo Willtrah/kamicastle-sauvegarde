@@ -440,3 +440,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Sonde de 110 sites de studios (12 adresses de rubrique carrières chacun) : la plupart publient via Welcome to the Jungle ou une page sans format lisible. Branchés : Lighthouse Studios (BambooHR), A Productions et Platige Image (flux de leur rubrique carrières), Studio 100 (fiches JobPosting dans la page).
 - `PAGES_STUDIOS`, `source_page_studio`, `tous_job_postings` (toutes les fiches d’une page, y compris dans @graph) ; une ancre distingue les fiches sans adresse propre.
 - `tests/pages_studios.php` (2 contrôles).
+
+## 28 octobre 2026 — Deuxième sonde des studios : 25 de plus (Claude)
+- Sonde de 436 noms (studios d’animation, de VFX et de jeu, formes avec et sans tiret) sur 10 plateformes. Ajoutés, avec un nom sans ambiguïté : Guru Studio, Mercury Filmworks, Blur Studio, Jam Filled, Bardel, WildBrain, Gigglebug (animation) ; Keywords Studios (deux tableaux), Remedy, Housemarque, Wooga, Avalanche, Crytek, Deck13, 11 bit studios, Focus Entertainment, Ten Square Games, Paradox, People Can Fly, Gismart, Hireframe, Fatshark, Goodgame, Starbreeze (jeu).
+- Écartés car homonymes d’entreprises hors du métier : amplitude, chromatic, nomad, parallel, lighthouse (Greenhouse), nexus, mpc.
+- Nouveau type de plateforme : Personio (flux XML) ; contrôle ajouté à `tests/studios_animation.php`.

@@ -18,4 +18,6 @@ verifier($n === 2 && count($b) === 1 && $b[0]['entreprise'] === 'JAM Media', 'Fl
 $r = retenir_agregateur($b, 'animationireland', 'A', 'n');
 verifier(count($r) === 1 && ($r[0]['lieu']['codePays'] ?? null) === 'IE', 'Flux du métier : l’article est retenu, en Irlande (' . json_encode($r[0]['lieu'] ?? null) . ')');
 verifier(url_liste_ats(['type' => 'recruitee', 'slug' => 'framestore']) === 'https://framestore.recruitee.com/api/offers/' && hote_autorise('https://framestore.recruitee.com/api/offers/'), 'Recruitee : adresse et hôte autorisés');
-echo "5 contrôles studios et flux du métier PHP réussis\n";
+$x = personio_vers_tableau('<workzag-jobs><position><id>12</id><office>Hamburg</office><name>2D Animator (m/w/d)</name><jobDescriptions><jobDescription><name>Aufgaben</name><value><![CDATA[<p>2D animation in Toon Boom Harmony</p>]]></value></jobDescription></jobDescriptions><employmentType>permanent</employmentType><createdAt>2026-10-20T10:00:00+00:00</createdAt></position></workzag-jobs>');
+verifier(is_array($x) && $x['positions'][0]['name'] === '2D Animator (m/w/d)' && str_contains($x['positions'][0]['texte'], 'Toon Boom') && hote_autorise('https://deck13.jobs.personio.de/xml'), 'Personio : lecture du flux XML');
+echo "6 contrôles studios et flux du métier PHP réussis\n";

@@ -33,6 +33,10 @@ const TEAMTAILOR = [
     ['id' => 'ankama', 'nom' => 'Ankama Recrutement', 'flux' => 'https://recrutement.ankama.com/jobs.rss', 'entreprise' => 'Ankama'],
     ['id' => 'embark', 'nom' => 'Embark Studios — recrutement', 'flux' => 'https://embarkstudios.teamtailor.com/jobs.rss', 'entreprise' => 'Embark Studios'],
     ['id' => 'sharkmob', 'nom' => 'Sharkmob — recrutement', 'flux' => 'https://sharkmob.teamtailor.com/jobs.rss', 'entreprise' => 'Sharkmob'],
+    ['id' => 'fatshark', 'nom' => 'Fatshark — recrutement', 'flux' => 'https://fatshark.teamtailor.com/jobs.rss', 'entreprise' => 'Fatshark'],
+    ['id' => 'gigglebug', 'nom' => 'Gigglebug Entertainment — recrutement', 'flux' => 'https://gigglebug.teamtailor.com/jobs.rss', 'entreprise' => 'Gigglebug Entertainment'],
+    ['id' => 'goodgamestudios', 'nom' => 'Goodgame Studios — recrutement', 'flux' => 'https://goodgamestudios.teamtailor.com/jobs.rss', 'entreprise' => 'Goodgame Studios'],
+    ['id' => 'starbreeze', 'nom' => 'Starbreeze — recrutement', 'flux' => 'https://starbreeze.teamtailor.com/jobs.rss', 'entreprise' => 'Starbreeze'],
     ['id' => 'hampa', 'nom' => 'Hampa Studio — recrutement', 'flux' => 'https://hampastudio.teamtailor.com/jobs.rss', 'entreprise' => 'Hampa Studio'],
 ];
 const WERECRUIT = [
@@ -62,6 +66,28 @@ const STUDIOS_ATS = [
     ['type' => 'greenhouse',      'slug' => 'atomiccartoons', 'entreprise' => 'Atomic Cartoons'],
     ['type' => 'greenhouse',      'slug' => 'sonypicturesanimation', 'entreprise' => 'Sony Pictures Animation'],
     ['type' => 'smartrecruiters', 'slug' => 'mediaparticipations', 'entreprise' => 'Média-Participations (Dupuis, Dargaud, Ellipse)'],
+    // Deuxième sonde (600 noms, 28 oct. 2026) : studios d'animation et de jeu vérifiés.
+    ['type' => 'bamboohr', 'slug' => 'gurustudio', 'entreprise' => 'Guru Studio'],
+    ['type' => 'bamboohr', 'slug' => 'mercuryfilmworks', 'entreprise' => 'Mercury Filmworks'],
+    ['type' => 'greenhouse', 'slug' => 'blurstudio', 'entreprise' => 'Blur Studio'],
+    ['type' => 'greenhouse', 'slug' => 'jamfilled', 'entreprise' => 'Jam Filled Entertainment'],
+    ['type' => 'greenhouse', 'slug' => 'housemarque', 'entreprise' => 'Housemarque'],
+    ['type' => 'greenhouse', 'slug' => 'remedy', 'entreprise' => 'Remedy Entertainment'],
+    ['type' => 'greenhouse', 'slug' => 'wooga', 'entreprise' => 'Wooga'],
+    ['type' => 'lever', 'slug' => 'avalanchestudios', 'entreprise' => 'Avalanche Studios'],
+    ['type' => 'lever', 'slug' => 'crytek', 'entreprise' => 'Crytek'],
+    ['type' => 'personio', 'slug' => 'deck13', 'entreprise' => 'Deck13'],
+    ['type' => 'recruitee', 'slug' => '11bitstudios', 'entreprise' => '11 bit studios'],
+    ['type' => 'recruitee', 'slug' => 'focusentertainment', 'entreprise' => 'Focus Entertainment'],
+    ['type' => 'recruitee', 'slug' => 'tensquaregames', 'entreprise' => 'Ten Square Games'],
+    ['type' => 'smartrecruiters', 'slug' => 'keywordsstudios', 'entreprise' => 'Keywords Studios'],
+    ['type' => 'smartrecruiters', 'slug' => 'paradox', 'entreprise' => 'Paradox Interactive'],
+    ['type' => 'smartrecruiters', 'slug' => 'peoplecanfly', 'entreprise' => 'People Can Fly'],
+    ['type' => 'smartrecruiters', 'slug' => 'wildbrain', 'entreprise' => 'WildBrain'],
+    ['type' => 'workable', 'slug' => 'bardel-entertainment', 'entreprise' => 'Bardel Entertainment'],
+    ['type' => 'workable', 'slug' => 'keywords-intl1', 'entreprise' => 'Keywords Studios (Workable)'],
+    ['type' => 'workable', 'slug' => 'hireframe', 'entreprise' => 'Hireframe'],
+    ['type' => 'ashby', 'slug' => 'gismart', 'entreprise' => 'Gismart'],
     // Studios de jeu qui recrutent des animateurs 2D (offres repérées sur leur page carrières).
     ['type' => 'lever',           'slug' => 'jamcity',        'entreprise' => 'Jam City'],
     ['type' => 'lever',           'slug' => 'peakgames',      'entreprise' => 'Peak Games'],
@@ -292,6 +318,9 @@ function hote_autorise(string $url): bool
     }
     foreach (STUDIOS_ATS as $s) {
         if (in_array($s['type'], ['bamboohr', 'recruitee'], true) && $h === strtolower($s['slug']) . '.' . $s['type'] . '.com') {
+            return true;
+        }
+        if ($s['type'] === 'personio' && $h === strtolower($s['slug']) . '.jobs.personio.de') {
             return true;
         }
     }
@@ -1103,8 +1132,29 @@ function url_liste_ats(array $s): string
         case 'smartrecruiters': return 'https://api.smartrecruiters.com/v1/companies/' . $g . '/postings?limit=100';
         case 'workable':        return 'https://apply.workable.com/api/v1/widget/accounts/' . $g . '?details=true';
         case 'recruitee':       return 'https://' . $g . '.recruitee.com/api/offers/';
+        case 'personio':        return 'https://' . $g . '.jobs.personio.de/xml';
     }
     return '';
+}
+
+/** Le flux XML de Personio en tableau : positions[] avec id, name, office, texte, createdAt, employmentType. */
+function personio_vers_tableau(string $xml): ?array
+{
+    if (!str_contains($xml, '<workzag-jobs')) {
+        return null;
+    }
+    preg_match_all('#<position>(.*?)</position>#s', $xml, $m);
+    $pos = [];
+    foreach ($m[1] as $p) {
+        preg_match_all('#<value>(.*?)</value>#s', $p, $v);
+        $texte = '';
+        foreach ($v[1] as $x) {
+            $texte .= ' ' . html_vers_texte((string)preg_replace('#^\s*<!\[CDATA\[(.*)\]\]>\s*$#s', '$1', $x), 3000);
+        }
+        $pos[] = ['id' => balise($p, 'id'), 'name' => html_vers_texte(balise($p, 'name'), 300), 'office' => balise($p, 'office'),
+            'texte' => trim($texte . ' ' . balise($p, 'keywords')), 'createdAt' => balise($p, 'createdAt'), 'employmentType' => balise($p, 'employmentType')];
+    }
+    return ['positions' => $pos];
 }
 
 /** Les adresses à lire pour un studio : une seule, ou une par recherche (SmartRecruiters, option « q »). */
@@ -1267,7 +1317,7 @@ function source_ats(array $s): array
     $r = ['code' => 0, 'erreur' => 'aucune adresse'];
     foreach (urls_liste_ats($s) as $url) {
         $r = listes_ats()[$url] ?? http_get($url, 25);
-        $j = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
+        $j = $r['code'] !== 200 ? null : ($s['type'] === 'personio' ? personio_vers_tableau($r['corps']) : json_decode($r['corps'], true));
         if (!is_array($j)) {
             continue;
         }
@@ -1367,6 +1417,15 @@ function source_ats(array $s): array
                     'distance' => (bool)($loc['remote'] ?? false),
                     'pub' => date_vers_iso((string)($o['releasedDate'] ?? '')),
                     'type' => (string)($o['typeOfEmployment']['label'] ?? ''),
+                ];
+            }
+            break;
+        case 'personio':
+            foreach (($d['positions'] ?? []) as $o) {
+                $brutes[] = [
+                    'titre' => trim((string)$o['name']), 'lien' => 'https://' . $g . '.jobs.personio.de/job/' . rawurlencode((string)$o['id']),
+                    'desc' => $o['texte'], 'ville' => (string)$o['office'], 'pays' => '', 'texteLieu' => (string)$o['office'],
+                    'distance' => false, 'pub' => date_vers_iso((string)$o['createdAt']), 'type' => (string)$o['employmentType'],
                 ];
             }
             break;
