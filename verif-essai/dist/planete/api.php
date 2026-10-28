@@ -961,7 +961,7 @@ function suivre_images(): array
 }
 
 // ─── Mes comptes emploi : alertes reçues, clés des API officielles ──────────
-const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna', 'careerjet' => 'Careerjet'];
+const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna', 'careerjet' => 'Careerjet', 'jooble' => 'Jooble'];
 
 function etat_comptes(): array
 {
@@ -1011,6 +1011,12 @@ function etat_robot(): array
 /** Vérifie des clés auprès du service, avant de les garder. Renvoie [bool|null, message]. */
 function verifier_cles_veille(string $service, string $id, string $secret): array
 {
+    if ($service === 'jooble') {
+        // Jooble compte chaque appel (500 au total) : pas d'appel d'essai, la forme suffit ; la veille dira si la clé répond.
+        return preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $secret)
+            ? [true, 'Clé gardée sans appel d’essai (Jooble compte chaque requête, 500 au total) : la veille la lit une fois par jour.']
+            : [false, 'Cette clé Jooble n’a pas la bonne forme (attendu : 8-4-4-4-12 caractères, comme dans le mail ou la page de Jooble).'];
+    }
     $ch = curl_init();
     if ($service === 'francetravail') {
         curl_setopt_array($ch, [CURLOPT_URL => 'https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire', CURLOPT_POST => true,
