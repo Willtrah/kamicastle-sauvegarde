@@ -36,8 +36,21 @@ export const DUREE_CHASSIS = 750;
 
 const media = (fichier: string) => `${import.meta.env.BASE_URL}media/v2/${fichier}`;
 
-function mouvementReduit(): boolean {
-  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
+function requeteMouvement(): MediaQueryList | null {
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)'); } catch { return null; }
+}
+
+/** Préférence « mouvement réduit », suivie en direct : un changement en cours de session s'applique tout de suite. */
+function useMouvementReduit(): boolean {
+  const [reduit, setReduit] = useState(() => requeteMouvement()?.matches ?? false);
+  useEffect(() => {
+    const q = requeteMouvement(); if (!q) return;
+    const suivre = () => setReduit(q.matches);
+    suivre();
+    q.addEventListener?.('change', suivre);
+    return () => q.removeEventListener?.('change', suivre);
+  }, []);
+  return reduit;
 }
 
 function Plaque({ ambiance, etat }: { ambiance: AmbianceDecor; etat: 'stable' | 'sort' | 'entre' }) {
@@ -53,10 +66,15 @@ function Plaque({ ambiance, etat }: { ambiance: AmbianceDecor; etat: 'stable' | 
 
 export function DecorPeint({ ambiance, pause = false }: { ambiance: AmbianceDecor; pause?: boolean }) {
   const racine = useRef<HTMLDivElement>(null);
+  const reduit = useMouvementReduit();
   const [affichee, setAffichee] = useState(ambiance);
   const [sortante, setSortante] = useState<AmbianceDecor | null>(null);
 
   // Changement d'ambiance : la plaque sort par le bas, la suivante descend des cintres.
+  // En pause ou en mouvement réduit, le décor change d'un coup, sans châssis.
+  const immediat = pause || reduit;
+  const immediatRef = useRef(immediat);
+  immediatRef.current = immediat;
   const minuteur = useRef<number | undefined>(undefined);
   const precedente = useRef(ambiance);
   useEffect(() => {
@@ -64,10 +82,12 @@ export function DecorPeint({ ambiance, pause = false }: { ambiance: AmbianceDeco
     if (ambiance === avant) return;
     precedente.current = ambiance;
     window.clearTimeout(minuteur.current);
-    if (mouvementReduit()) { setSortante(null); setAffichee(ambiance); return; }
+    if (immediatRef.current) { setSortante(null); setAffichee(ambiance); return; }
     setSortante(avant); setAffichee(ambiance);
     minuteur.current = window.setTimeout(() => setSortante(null), DUREE_CHASSIS);
   }, [ambiance]);
+  // Pause ou mouvement réduit pendant un changement : on termine tout de suite.
+  useEffect(() => { if (immediat) { window.clearTimeout(minuteur.current); setSortante(null); } }, [immediat]);
   useEffect(() => () => window.clearTimeout(minuteur.current), []);
 
   // Lumière partagée avec le reste du site.
@@ -82,30 +102,40 @@ export function DecorPeint({ ambiance, pause = false }: { ambiance: AmbianceDeco
   }, [affichee]);
 
   // Parallaxe : seulement quand le pointeur bouge, jamais en pause, en mouvement réduit ou onglet masqué.
+  // Dès que l'une de ces conditions apparaît, l'image en attente est annulée et les plans reviennent à zéro.
   useEffect(() => {
     const el = racine.current; if (!el) return;
     let cible = { x: 0, y: 0 }, pos = { x: 0, y: 0 }, frame = 0;
-    const actif = () => !pause && !mouvementReduit() && !document.hidden;
+    const actif = () => !immediat && !document.hidden;
     const appliquer = () => {
       for (const img of el.querySelectorAll<HTMLElement>('[data-prof]')) {
         const k = Number(img.dataset.prof);
-        img.style.translate = `${(-pos.x * 14 * k).toFixed(2)}px ${(-pos.y * 6 * k).toFixed(2)}px`;
+        img.style.translate = pos.x || pos.y ? `${(-pos.x * 14 * k).toFixed(2)}px ${(-pos.y * 6 * k).toFixed(2)}px` : '';
       }
     };
+    const arreter = () => { if (frame) cancelAnimationFrame(frame); frame = 0; cible = { x: 0, y: 0 }; pos = { x: 0, y: 0 }; appliquer(); };
     const pas = () => {
+      frame = 0;
+      if (!actif()) { arreter(); return; }
       pos = { x: pos.x + (cible.x - pos.x) * 0.1, y: pos.y + (cible.y - pos.y) * 0.1 };
       appliquer();
-      frame = Math.abs(cible.x - pos.x) + Math.abs(cible.y - pos.y) > 0.002 && actif() ? requestAnimationFrame(pas) : 0;
+      if (Math.abs(cible.x - pos.x) + Math.abs(cible.y - pos.y) > 0.002) frame = requestAnimationFrame(pas);
     };
     const bouger = (e: PointerEvent) => {
       if (!actif() || e.pointerType === 'touch') return;
       cible = { x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 };
       if (!frame) frame = requestAnimationFrame(pas);
     };
-    if (!actif()) { pos = { x: 0, y: 0 }; appliquer(); }
+    const visibilite = () => { if (document.hidden) arreter(); };
+    if (!actif()) arreter();
     window.addEventListener('pointermove', bouger, { passive: true });
-    return () => { window.removeEventListener('pointermove', bouger); if (frame) cancelAnimationFrame(frame); };
-  }, [pause]);
+    document.addEventListener('visibilitychange', visibilite);
+    return () => {
+      window.removeEventListener('pointermove', bouger);
+      document.removeEventListener('visibilitychange', visibilite);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [immediat]);
 
   return (
     <div ref={racine} className={`decor-peint${pause ? ' est-en-pause' : ''}`} aria-hidden="true">
