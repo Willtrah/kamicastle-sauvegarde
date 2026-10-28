@@ -50,7 +50,13 @@
   .shell .results-heading-actions .selection-texte{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .shell .results-heading-actions{max-width:100%}
   .shell .kami-stories-bar{max-width:100%;overflow-x:auto}
-  @media (max-width:340px){.shell .results-heading-actions{flex-wrap:wrap}.shell .results-heading-actions .tri-bascule{flex:1 1 100%}}
+  @media (max-width:340px){
+    .shell .results-heading-actions{flex-wrap:wrap}.shell .results-heading-actions .tri-bascule{flex:1 1 100%}
+    /* Très petite largeur ou zoom à 200 % : la barre passe sur deux lignes plutôt que de déborder. */
+    .shell .topbar{flex-wrap:wrap}.shell .topbar-actions{flex-wrap:wrap;justify-content:flex-start}
+    .shell .topbar-identite svg{max-width:100%;height:auto}
+    .shell .hero-search-hub,.shell .hero-search-hub *{min-width:0;max-width:100%}
+  }
 
   /* Accueil immersif : mot, titre et chiffres, puis les offres ; le reste suit, sans disparaître. */
   html[data-presentation="immersif"] .shell[data-page="today"]{display:flex;flex-direction:column}
