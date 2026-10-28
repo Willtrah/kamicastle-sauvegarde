@@ -377,3 +377,6 @@ Règle changée à la demande de l'utilisateur : une fiche à lien précis dont 
 - Planète Kami : la voix (enregistrements) était choisie par mots-clés avec « trouvé » par défaut, même quand la réponse écrite disait « Rien sur … ». Elle suit maintenant l'issue de la recherche (aucune offre → voix « aucune », approchantes → voix « proches »).
 - Sanctuaire : bulle réduite à 2 lignes (toucher pour tout lire), légende compacte, filtres sur une ligne défilante (cibles de 44 px) ; l'animation reste visible.
 - Ankama : le site officiel n'affiche aucune offre d'animation ; 3 fiches « Kami » sans annonce réelle écartées ; Lead Animateur.trice 2D conservé.
+
+## 28 octobre 2026 — Raison exacte du refus France Travail dans la chambre (Claude)
+Le test des clés dit désormais pourquoi France Travail refuse (scopes manquants, identifiant ou clé non reconnus, ou le code d'erreur brut) ; la veille note la cause dans l'état de la source. Aucune clé n'est affichée ni consignée.

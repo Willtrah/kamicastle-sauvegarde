@@ -1027,7 +1027,20 @@ function verifier_cles_veille(string $service, string $id, string $secret): arra
         return [true, 'Clés vérifiées : les annonces arrivent à la prochaine relecture de la veille.'];
     }
     if (in_array($code, [400, 401, 403], true)) {
-        return [false, SERVICES_VEILLE[$service] . ' refuse ces clés (mal copiées, ou application sans accès à l’API des offres).'];
+        $nom = SERVICES_VEILLE[$service];
+        if ($service === 'francetravail') {
+            // France Travail explique son refus : on le dit tel quel (ce texte ne contient jamais la clé).
+            $j = json_decode((string)$corps, true);
+            $erreur = is_array($j) ? preg_replace('/[^a-z_]/', '', strtolower((string)($j['error'] ?? ''))) : '';
+            $detail = is_array($j) ? mb_substr(trim((string)preg_replace('/\s+/', ' ', strip_tags((string)($j['error_description'] ?? '')))), 0, 160) : '';
+            $cause = $erreur === 'invalid_scope'
+                ? 'l’application n’a pas les droits (scopes) api_offresdemploiv2 et o2dsoffre : ouvre ton application sur francetravail.io, ajoute l’API « Offres d’emploi » et coche ces deux scopes'
+                : ($erreur === 'invalid_client'
+                    ? 'identifiant ou clé secrète non reconnus : recopie-les en entier, sans espace, ou génère une nouvelle clé secrète'
+                    : 'raison donnée par France Travail : ' . ($erreur !== '' ? $erreur : 'inconnue'));
+            return [false, $nom . ' refuse ces clés (HTTP ' . $code . ') : ' . $cause . ($detail !== '' ? ' — « ' . $detail . ' »' : '') . '.'];
+        }
+        return [false, $nom . ' refuse ces clés (mal copiées, ou application sans accès à l’API).'];
     }
     return [null, SERVICES_VEILLE[$service] . ' ne répond pas pour l’instant (HTTP ' . $code . ') : les clés sont gardées, la veille réessaiera.'];
 }
