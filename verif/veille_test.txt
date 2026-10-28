@@ -1,13 +1,13 @@
-91 annonce(s), 71.3 s
+100 annonce(s), 85.2 s
 
-real	1m11.347s
-user	0m4.047s
-sys	0m0.263s
+real	1m25.299s
+user	0m3.952s
+sys	0m0.190s
 
-duree 71.3 s ; offres 91
+duree 85.2 s ; offres 100
 ok         0  ankama: 10 annonces examinées, 0 retenue pour Joanna.
-ok         0  embark: 19 annonces examinées, 0 retenue pour Joanna.
-ok         0  sharkmob: 8 annonces examinées, 0 retenue pour Joanna.
+ok         1  embark: 19 annonces examinées, 1 retenue pour Joanna.
+ok         0  sharkmob: 9 annonces examinées, 0 retenue pour Joanna.
 ok         0  fatshark: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  gigglebug: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  goodgamestudios: 1 annonce examinée, 0 retenue pour Joanna.
@@ -17,14 +17,14 @@ ok         1  superprod: 4 annonces examinées, 1 retenue pour Joanna.
 ok         1  ashby-voodoo: 100 annonces examinées, 1 retenue pour Joanna.
 ok         0  lever-larian: 77 annonces examinées, 0 retenue pour Joanna.
 ok         0  lever-illumination: 0 annonce examinée, 0 retenue pour Joanna.
-ok         0  lever-skydance: 7 annonces examinées, 0 retenue pour Joanna.
+ok         1  lever-skydance: 7 annonces examinées, 1 retenue pour Joanna.
 ok         2  bamboohr-amuseanimation: 7 annonces examinées, 2 retenues pour Joanna.
 ok         1  ashby-supercell: 35 annonces examinées, 1 retenue pour Joanna.
 ok         0  greenhouse-manvsmachine: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  smartrecruiters-dontnod: 3 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-dwarf: 0 annonce examinée, 0 retenue pour Joanna.
 ok         1  greenhouse-tripledotstudios: 96 annonces examinées, 1 retenue pour Joanna.
-ok         4  greenhouse-scopely: 180 annonces examinées, 4 retenues pour Joanna.
+ok         5  greenhouse-scopely: 181 annonces examinées, 5 retenues pour Joanna.
 ok         1  smartrecruiters-Gameloft: 62 annonces examinées, 1 retenue pour Joanna.
 ok         1  smartrecruiters-cdprojektred: 49 annonces examinées, 1 retenue pour Joanna.
 ok         0  bamboohr-lighthouse: 0 annonce examinée, 0 retenue pour Joanna.
@@ -40,7 +40,7 @@ ok         0  greenhouse-blurstudio: 2 annonces examinées, 0 retenue pour Joann
 ok         0  greenhouse-jamfilled: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  greenhouse-housemarque: 5 annonces examinées, 0 retenue pour Joanna.
 ok         0  greenhouse-remedy: 11 annonces examinées, 0 retenue pour Joanna.
-ok         0  greenhouse-wooga: 4 annonces examinées, 0 retenue pour Joanna.
+ok         0  greenhouse-wooga: 5 annonces examinées, 0 retenue pour Joanna.
 ok         0  lever-avalanchestudios: 4 annonces examinées, 0 retenue pour Joanna.
 ok         0  lever-crytek: 5 annonces examinées, 0 retenue pour Joanna.
 ok         0  personio-deck13: 3 annonces examinées, 0 retenue pour Joanna.
@@ -50,7 +50,7 @@ ok         0  recruitee-tensquaregames: 10 annonces examinées, 0 retenue pour J
 ok         0  smartrecruiters-keywordsstudios: 34 annonces examinées, 0 retenue pour Joanna.
 ok         0  smartrecruiters-paradox: 6 annonces examinées, 0 retenue pour Joanna.
 ok         0  smartrecruiters-peoplecanfly: 13 annonces examinées, 0 retenue pour Joanna.
-ok         0  smartrecruiters-wildbrain: 12 annonces examinées, 0 retenue pour Joanna.
+ok         0  smartrecruiters-wildbrain: 13 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-bardel-entertainment: 7 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-keywords-intl1: 271 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-hireframe: 67 annonces examinées, 0 retenue pour Joanna.
@@ -68,19 +68,19 @@ erreur     0  jobvfx: Lecture impossible pour l’instant (plan du site indispon
 ok        14  animatedjobs: 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
 ok         3  artstation: 103 annonces examinées, 3 retenues pour Joanna.
 non_configuree   0  france-travail: France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur d
-ok         9  eures: 500 annonces examinées, 9 retenues pour Joanna. 10 recherche(s) lue(s).
+ok         9  eures: 666 annonces examinées, 9 retenues pour Joanna. 14 recherche(s) lue(s).
 non_configuree   0  adzuna: Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 app
 non_configuree   0  careerjet: Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/par
 non_configuree   0  jooble: Clé Jooble à poser dans la chambre (tiroir Mes comptes emploi) : demande gratuite sur jooble.org/api/about, 50
 non_configuree   0  reed: Clé Reed à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur reed.co.uk/developers/
 ok         2  arbeitnow: 900 annonces examinées, 2 retenues pour Joanna. 3 page(s) lue(s).
 ok         0  remotive: 33 annonces examinées, 0 retenue pour Joanna. 3 recherche(s) lue(s).
-ok         6  bundesagentur: 143 annonces examinées, 6 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
-ok         1  jobtech: 54 annonces examinées, 1 retenue pour Joanna. 5 recherche(s) lue(s) sur 5.
-ok         2  jobsch: 49 annonces examinées, 2 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
+ok         7  bundesagentur: 243 annonces examinées, 7 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
+ok         2  jobtech: 155 annonces examinées, 2 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
+ok         2  jobsch: 89 annonces examinées, 2 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
 ok         0  workingnomads: 42 annonces examinées, 0 retenue pour Joanna.
 ok         0  themuse: 80 annonces examinées, 0 retenue pour Joanna. 6 page(s) lue(s).
-ok         2  jobindex: 62 annonces examinées, 2 retenues pour Joanna. 6 recherche(s) lue(s) sur 6.
+ok         3  jobindex: 102 annonces examinées, 3 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
 ok         0  coroflot: 30 annonces examinées, 0 retenue pour Joanna.
 ok         0  aproductions: 5 annonces examinées, 0 retenue pour Joanna.
 ok         0  platige: 6 annonces examinées, 0 retenue pour Joanna.
@@ -92,10 +92,10 @@ ok         0  skwigly: 18 annonces examinées, 0 retenue pour Joanna. 0 article(
 ok         0  cartoonbrew: 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
 ok         0  awn: 30 annonces examinées, 0 retenue pour Joanna. 2 article(s) de recrutement repéré(s).
 ok         0  animationmagazine: 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-ok        31  himalayas: 336 annonces examinées, 31 retenues pour Joanna. 20 recherche(s) lue(s).
-ok         1  jobicy: 53 annonces examinées, 1 retenue pour Joanna.
+ok        34  himalayas: 336 annonces examinées, 34 retenues pour Joanna. 20 recherche(s) lue(s).
+ok         1  jobicy: 55 annonces examinées, 1 retenue pour Joanna.
 ok         0  remoteok: 5 annonces examinées, 0 retenue pour Joanna.
-ok         1  dribbble: 55 annonces examinées, 1 retenue pour Joanna.
+ok         1  dribbble: 56 annonces examinées, 1 retenue pour Joanna.
 ok         1  wwr-design: 25 annonces examinées, 1 retenue pour Joanna.
 ok        16  reprise: 23 annonces examinées, 16 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(
 a_implementer   0  jobotropo: Import manuel uniquement pour le moment. Pas de lecture de contacts derrière compte.
@@ -104,6 +104,7 @@ import_manuel   0  linkedin: Texte collé manuellement. Aucun scraping ni accès
 import_manuel   0  facebook: Texte collé manuellement. Aucun scraping.
 
 jobsch | Digital & Motion Designer*in | Festland AG | St.Gallen CH | 2026-10-28 | https://www.jobs.ch/fr/offres-emplois/detail/6bc785f0-b722-4684-abf3-7f1938128b83/
+arbeitnow | Vacature: Stagiair Illustrator / Designer | Bigfish.nl | Eindhoven DE | 2026-10-28 | https://www.arbeitnow.nl/jobs/companies/bigfishnl/vacature-stagiair-illustrator-designer-eindhoven-160982
 eures | Freelance Motion Designer | Employeur non précisé | None NL | 2026-10-27 | https://europa.eu/eures/portal/jv-se/jv-details/NWVjYjgyMjctODRjYi04ZTVjLWUwNjMtNjg5M2IyMGEyOTEyIDQy?lang=fr
 bundesagentur | Motion Designer (m/w/d) | Interone GmbH | Hamburg DE | 2026-10-27 | https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003918246-S
 himalayas | 2D Props Concept Artist - Semi-Realistic Style | iLogos Game Studios | None EE | 2026-10-26 | https://himalayas.app/companies/ilogos-game-studios/jobs/2d-props-concept-artist-semi-realistic-style
@@ -116,7 +117,6 @@ himalayas | Mid-Level Graphic & Motion Designer | BRND WGN | À distance None | 
 himalayas | Motion Designer (Cyprus) | Sunflower Electric Power Corporation | None CY | 2026-10-25 | https://himalayas.app/companies/sunflower-electric-power-corporation/jobs/motion-designer-cyprus
 himalayas | Principal 2D Animator | RubyPlay | None PL | 2026-10-25 | https://himalayas.app/companies/rubyplay/jobs/principal-2d-animator-5516978829
 artstation | Senior Character Concept Artist (Remote/Permanent) [European Union] | beffio | None SE | 2026-10-25 | https://www.artstation.com/jobs/d5rV
-arbeitnow | Vacature: Stagiair Illustrator / Designer | Bigfish.nl | Eindhoven DE | 2026-10-25 | https://www.arbeitnow.nl/jobs/companies/bigfishnl/vacature-stagiair-illustrator-designer-eindhoven-64598
 reprise | 2D Toon Boom Harmony Cut-Out Animator | Gigglebug Entertainment | Helsinki FI | 2026-10-24 | https://www.gigglebugentertainment.com/careers
 reprise | Animateur·rice 2D Cut-Out — Toon Boom Harmony (Bordeaux) | Sun Creature France | Bordeaux FR | 2026-10-24 | https://suncreature.com/careers/
 reprise | Animateur·rice 2D Cut-Out — Toon Boom Harmony (Série TV) | Xilam Animation | Paris FR | 2026-10-24 | https://xilam.com/carrieres/
@@ -133,12 +133,14 @@ animatedjobs | Character Design & Animation Intern | Plant With Olive | None Non
 jobicy | Creative (Motion Design) | Superside | À distance None | 2026-10-22 | https://jobicy.com/jobs/153812-creative-motion-design
 smartrecruiters-cdprojektred | Senior 2D Motion Designer | CD Projekt Red | Warsaw PL | 2026-10-21 | https://jobs.smartrecruiters.com/CDPROJEKTRED/744000156742869-senior-2d-motion-designer
 bundesagentur | 2D Grafiker (m/w/d) | CipSoft GmbH | Regensburg DE | 2026-10-20 | https://www.arbeitsagentur.de/jobsuche/jobdetail/20943-r22879-S
+himalayas | Animator | Airship | None GB | 2026-10-20 | https://himalayas.app/companies/goairship/jobs/animator
 animatedjobs | Digital Fashion Illustrator (NYC) | Digital Fashion Illustration App | New York None | 2026-10-20 | https://animatedjobs.com/job/2581596-digital-fashion-illustrator-nyc-digital-fashion-illustration-app
 animatedjobs | Digital Visuals Editor/Illustrator | Disney Television Animation | New York None | 2026-10-20 | https://animatedjobs.com/job/2581592-digital-visuals-editorillustrator-disney-television-animation
 himalayas | Senior Product Designer (Illustration & Motion, EdTech) | Miaplaza | À distance None | 2026-10-20 | https://himalayas.app/companies/miaplaza/jobs/senior-product-designer-illustration-motion-edtech
 smartrecruiters-Gameloft | Video Editor & Motion Designer | Gameloft | Bucharest RO | 2026-10-20 | https://jobs.smartrecruiters.com/Gameloft/744000156541495-video-editor-motion-designer
 himalayas | Concept Artist | Airship | None GB | 2026-10-19 | https://himalayas.app/companies/goairship/jobs/concept-artist
 animatedjobs | Content Creator / Animator — Kids' Educational YouTube Channel (AI-Assisted Cartoons) | Fusion Wellness | None None | 2026-10-19 | https://animatedjobs.com/job/2581246-content-creator-animator-kids-educational-youtube-channel-ai-assisted-cartoons-fusion-wellness
+bundesagentur | Grafikdesigner / Illustrator für Dekordesign (m/w/d) | Idee und Design Markus Binz | Bühl, Baden DE | 2026-10-19 | https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003564803-S
 himalayas | 2D Artist - FTC 6 Months | Storytoys | None GB | 2026-10-17 | https://himalayas.app/companies/storytoys/jobs/2d-artist-ftc-6-months
 himalayas | Animator | Partyhat | None LV | 2026-10-16 | https://himalayas.app/companies/partyhat/jobs/animator
 bundesagentur | Motion Designer/ Grafikdesigner (d/m/w), Medienzentrum/Goseriede TVN | TVN CORPORATE MEDIA GmbH & Co. KG | Hannover DE | 2026-10-15 | https://www.arbeitsagentur.de/jobsuche/jobdetail/12811-2358306-S
@@ -150,6 +152,8 @@ eures | Poseur de films (F/H) | Non renseigné | None FR | 2026-10-09 | https://
 himalayas | 2D Artist for Real-Money Slots Studio | RecruitPro | None CZ | 2026-10-08 | https://himalayas.app/companies/recruitpro/jobs/2d-artist-for-real-money-slots-studio
 animatedjobs | Artista de Storyboard Freelance | Zincotools Studio | None None | 2026-10-08 | https://animatedjobs.com/job/2575976-artista-de-storyboard-freelance-zincotools-studio
 himalayas | Motion Designer / Video Editor (Contract) | Seez | À distance None | 2026-10-08 | https://himalayas.app/companies/seez/jobs/motion-designer-video-editor-contract
+embark | Senior Animator | Embark Studios | Stockholm SE | 2026-10-08 | https://careers.embark-studios.com/jobs/8517286-senior-animator
+jobtech | Senior Animator | Embark Studios AB | Stockholm SE | 2026-10-08 | https://arbetsformedlingen.se/platsbanken/annonser/31571533
 himalayas | Senior Illustrator | Multiplayer Studio | À distance None | 2026-10-07 | https://himalayas.app/companies/multiplayer-studio/jobs/senior-illustrator
 eures | graphiste - illustrateur créatif (H/F) | Gozoki | None FR | 2026-10-07 | https://europa.eu/eures/portal/jv-se/jv-details/Nzc1MDc4MSA5?lang=fr
 himalayas | 2D Artist | Hraymo | À distance None | 2026-10-06 | https://himalayas.app/companies/hraymo/jobs/2d-artist
@@ -158,6 +162,7 @@ himalayas | Senior 2D Animator (Hraymo) | Hraymo | À distance None | 2026-10-06
 himalayas | Senior 2D Designer (Slots / In-Game) | Hraymo | À distance None | 2026-10-06 | https://himalayas.app/companies/hraymo/jobs/senior-2d-designer-slots-in-game
 eures | Concept Artist | Snowprint Studios AB | None SE | 2026-10-05 | https://europa.eu/eures/portal/jv-se/jv-details/NjMyMTkzNyAxMjE?lang=fr
 bundesagentur | Motion Designer & Mediengestalter Video (m/w/d) | Noerr Solutions GmbH Co. KG | Schweinfurt DE | 2026-10-05 | https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003800992-S
+jobindex | Visual & Motion Designer | Whiteaway Group | None DK | 2026-10-05 | https://www.jobindex.dk/vis-job/h1704486
 animatedjobs | 2D Animation Director | LANTHR | None None | 2026-10-04 | https://animatedjobs.com/job/2561642-2d-animation-director-lanthr
 himalayas | Gaming Client #1 | Senior UI / 2D Artist (EU) | SD Solutions | None PL | 2026-10-04 | https://himalayas.app/companies/sd-solutions/jobs/gaming-client-1-senior-ui-2d-artist-eu-6727567289
 himalayas | 2D Animator | TransPerfect | À distance None | 2026-10-02 | https://himalayas.app/companies/transperfect/jobs/2d-animator
@@ -176,11 +181,13 @@ afjv | Stage Chara Design pour Blood Bar Tycoon | Clever Trickster | None FR | 2
 himalayas | Digital Illustrator | Partyhat | None BG | 2026-09-23 | https://himalayas.app/companies/partyhat/jobs/digital-illustrator
 himalayas | Short-Form Video Editor & 3D/2D Motion Designer (Freelance), fern & Simpli | Electrify Video Partners | None FR | 2026-09-21 | https://himalayas.app/companies/electrify-video-partners/jobs/short-form-video-editor-3d-2d-motion-designer-freelance-fern-simpli
 himalayas | Motion Designer | Paintgun | None DE | 2026-09-20 | https://himalayas.app/companies/paintgun/jobs/motion-designer
+himalayas | Character Performance Animator | NetEase Games | None GB | 2026-09-18 | https://himalayas.app/companies/netease-games/jobs/character-performance-animator-6488491836
 eures | Motion Designer (m/f/d) | fonio | None AT | 2026-09-18 | https://europa.eu/eures/portal/jv-se/jv-details/MTczNTc2MTEgNDM?lang=fr
 animatedjobs | 2D Character Animator | Legacy Animation Studios | None None | 2026-09-16 | https://animatedjobs.com/job/2539335-2d-character-animator-legacy-animation-studios
 himalayas | Senior Game Artist | 2D & Motion | GTO Wizard | À distance None | 2026-09-16 | https://himalayas.app/companies/gto-wizard/jobs/senior-game-artist-2d-motion
 himalayas | 2D Animator Slot Games Talent Pool | RecruitPro | None AT | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/2d-animator-slot-games-talent-pool
 himalayas | 2D Artist Talent Pool | RecruitPro | None AT | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/2d-artist-talent-pool
+himalayas | Animator Intern | Bybit | Polynésie française FR | 2026-09-13 | https://himalayas.app/companies/bybit/jobs/animator-intern
 himalayas | Middle+/Senior 2D Artist for AAA-slots Studio | RecruitPro | None BG | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/middle-senior-2d-artist-for-aaa-slots-studio
 artstation | UI Animator | Aristocrat | None ES | 2026-09-13 | https://www.artstation.com/jobs/6yOX
 greenhouse-scopely | 2D Artist | Scopely | Barcelona ES | 2026-09-09 | https://job-boards.greenhouse.io/scopely/jobs/5409498008?gh_jid=5409498008
@@ -191,48 +198,934 @@ bamboohr-amuseanimation | 2D CONCEPT DESIGN ARTIST | Amuse Animation | Las Palma
 greenhouse-scopely | Senior Motion Designer | Scopely | Barcelona ES | 2026-08-31 | https://job-boards.greenhouse.io/scopely/jobs/5394587008?gh_jid=5394587008
 himalayas | Senior Motion Designer | Novra | None PT | 2026-08-30 | https://himalayas.app/companies/novra/jobs/senior-motion-designer
 dribbble | Digital & Motion Designer | eternal.ag | None DE | 2026-08-25 | https://dribbble.com/jobs/309614-Digital-Motion-Designer?source=feed
+greenhouse-scopely | Senior Animator – MONOPOLY GO! | Scopely | Barcelona ES | 2026-08-21 | https://job-boards.greenhouse.io/scopely/jobs/5396208008?gh_jid=5396208008
 greenhouse-scopely | Sr Motion Designer | Scopely | Barcelona ES | 2026-08-18 | https://job-boards.greenhouse.io/scopely/jobs/5393059008?gh_jid=5393059008
 greenhouse-tripledotstudios | Animator | Tripledot Studios | Limassol CY | 2026-08-07 | https://job-boards.eu.greenhouse.io/tripledotstudios/jobs/4948638101
 hampa | 2D ANIMATOR ARTISTS FOR VARIOUS PROJECTS (ALL LEVELS) | Hampa Studio | None None | 2026-05-08 | https://hampastudio.teamtailor.com/jobs/7703969-2d-animator-artists-for-various-projects-all-levels
+lever-skydance | Animator | Skydance Animation | Madrid ES | 2026-04-16 | https://jobs.lever.co/skydance/95e3b293-f655-4d19-b98b-d34ae713d088
+
+ECARTEES (diagnostic)
+== aproductions: 5 écartées {'pertinence': 5}
+    pertinence 2 | FREE ANIMATION TRAINING COURSE | GB Date: Monday 23rd November- Friday 27th November 2026
+
+Ti
+    pertinence -10 | Junior Lighting & Render Artist / Render Wrangler | GB Positions – Junior Lighting & Render Artist / Render Wran
+    pertinence -4 | Compositors | GB Positions – Compositors
+
+Hours – 37.5 hours, Mon-Fri, 9.3
+    pertinence -11 | Unreal Engine – Lighting, Render & VFX Artists | GB Positions – Unreal Engine – Lighting, Render & VFX Artist
+    pertinence -5 | +Applications now closed+ CG Modeller/Generalist | GB Position – CG Modeller/Generalist
+
+Hours – 37.5 hours, Mo
+== arbeitnow: 830 écartées {'pertinence': 830}
+    pertinence 0 | Founders Associate | Berlin DE Berlin
+    pertinence 0 | Techniker / Mechatroniker – Robotik & Anwendungstechnik (m/w/d) | Hanover DE Hanover
+    pertinence -6 | Partnerships Manager | Berlin DE Berlin
+    pertinence -16 | Produkt Marketing Manager CAD/CAM/MES (m/w/d) | Weßling DE Weßling
+    pertinence 0 | Working Student / Intern Finance & Operations (m/f/d) | Cologne DE Cologne
+    pertinence -6 | Manager (m/w/d) Einkaufsberatung | Düsseldorf DE Düsseldorf
+    pertinence -6 | Business Development & AI Sales Operations – Praktikant*in (w/m/d) | Berlin DE Berlin
+    pertinence -16 | Backend Engineer (Node.js / TypeScript) | Berlin DE remote, Berlin
+    pertinence 0 | Senior Risk & Fraud Prevention Analyst | Berlin, Germany DE Berlin, Germany
+    pertinence -6 | Growth Marketing Manager (m/w/d) | Munich DE Munich
+    pertinence -6 | Junior Digital Marketing Manager | Munich DE Munich
+    pertinence -6 | Junior Performance Marketing Manager (m/w/d) | Munich DE Munich
+    pertinence 0 | Personalreferent (m/w/d) | Dresden DE Dresden
+    pertinence -6 | (Senior) Manager Risk & Restructuring – Leveraged Finance / Special Situations (m/w/d) | Frankfurt am Main DE Frankfurt am Main
+    pertinence -6 | Finance Manager (w/m/d) Group Finance & Projektmanagement | Cologne DE Cologne
+    pertinence -6 | (Senior) Sales & Account Manager | Programmatic Full Funnel (m/w/d) | Hamburg DE Hamburg
+    pertinence -6 | Werkstudent Marketplace Manager (m/w/d) – Amazon, TikTok Shop & Temu | Berlin DE remote, Berlin
+    pertinence 0 | Kosmetiker*in (m/w/d) | Munich DE Munich
+    pertinence 0 | Praktikant Energiekonzeption (m/w/d) Vollzeit | Stuttgart DE Stuttgart
+    pertinence 0 | Projektleiter:in Kommunikationstechnik / Direktvorstellung auf CTO-Ebene | Dresden DE Dresden
+    pertinence -6 | CX Manager (d/w/m) | Cologne DE Cologne
+    pertinence -16 | Senior AI Engineer | Munich DE Munich
+    pertinence 0 | Founders Associate Pflichtpraktikum (m/w/d) | Berlin DE Berlin
+    pertinence -6 | Performance Marketing Manager (m/w/d) | Hamburg DE Hamburg
+    pertinence 0 | Customer Service Agent - dentolo (all genders) | Berlin DE remote, Berlin
+    pertinence -6 | Founding GTM Lead (Sales) (m/w/d) | Berlin DE remote, Berlin
+    pertinence -6 | Social Media Manager*in (all gender) | Hamburg DE Hamburg
+    pertinence 0 | Schichtleiter:in | Berlin DE Berlin
+    pertinence 0 | IT Security- und Netzwerkadministrator (m/w/d) | Berlin DE Berlin
+    pertinence 0 | Rohrleitungsmonteur/ Monteur Anlagenbau für Reinstmedienversorgungssysteme | Berlin DE Berlin
+    pertinence 0 | Projektmanager:in (m/w/d) | Cologne DE Cologne
+    pertinence -16 | Microsoft 365 Security Engineer* | Aichach DE Aichach
+    pertinence 0 | IT-Systemadministrator m/w/d | Winterbach DE Winterbach
+    pertinence 0 | Leiter:in IT Einführung von KI-Tools im Enterprise-Umfeld / hybrid | Erfurt DE Erfurt
+    pertinence 0 | HR Business Partner (m/w/d) – People & Culture | Nohra DE Nohra
+    pertinence 0 | Fachplaner*in Versorgungstechnik HLS (m/w/d) | Hamburg DE Hamburg
+    pertinence -16 | DevOps-/Platform-Engineer (m/w/d) | Berlin DE Berlin
+    pertinence 0 | Leiter:in IT Einführung von KI-Tools im Enterprise-Umfeld / hybrid | Nuremberg DE Nuremberg
+    pertinence 0 | Haustechniker / Veranstaltungstechniker (m/w/d) | Badenweiler DE Badenweiler
+    pertinence -6 | Freelance Full-Stack Developer | Django | AI Products | Python & LLM Integration | Remote  | Stuttgart DE remote, Stuttgart
+    pertinence -16 | Senior Robotics Autonomy Engineer - Planning, Decision & Intercept | Berlin DE Berlin
+    pertinence -21 | Mobile Rendering Engineer (w/m/d) | Giebelstadt DE Giebelstadt
+    pertinence 0 | Serviceberater (m/w/d) für BMW | Winnenden DE Winnenden
+    pertinence 0 | Mitarbeiter Finanzbuchhaltung / Accounting (m/w/d) | Rödinghausen DE Rödinghausen
+    pertinence 0 | Serviceberater (m/w/d) | Schorndorf DE Schorndorf
+    pertinence 0 | Teilprojektleiter Softwareeinführung im Energiesektor (m/w/d) | Lehrte DE Lehrte
+    pertinence 0 | Elektroplaner*in (m/w/d) | Hamburg DE Hamburg
+    pertinence 0 | IT Enterprise Architekt (m/w/d) | Munich DE Munich
+    pertinence 0 | Fachplaner*in Versorgungstechnik HLS (m/w/d) | Stuttgart DE Stuttgart
+    pertinence 0 | Senior Industrial Controller m/w/d | Pforzheim DE Pforzheim
+    pertinence -16 | Product Engineer (m/f/x) | Munich DE Munich
+    pertinence 0 | Mitarbeiter Customer Relations (m/w/d) | Berlin DE remote, Berlin
+    pertinence -6 | Founding Recruiter (m/f/x) | Munich DE Munich
+    pertinence 0 | Geldwäschebeauftragte/r (m/w/d) | Frankfurt am Main DE Frankfurt am Main
+    pertinence -6 | SPS und PLS Programmierer (M/W/D) | Vörstetten DE Vörstetten
+    pertinence -16 | Senior Robotics Engineer - State Estimation, VIO & Sensor Fusion | Berlin DE Berlin
+    pertinence -6 | Senior Creator Marketing Manager (m/w/d) | Berlin DE Berlin
+    pertinence 0 | Technische Assistenz (m/w/d) | Nersingen DE Nersingen
+    pertinence 0 | Sachbearbeiter Qualitätssicherung, stellvertretender QMB (m/w/d) | Georgensgmünd DE Georgensgmünd
+    pertinence -6 | Teamlead Customer Support (m/w/d) | Berlin DE remote, Berlin
+== artstation: 95 écartées {'pertinence': 91, 'lieu': 4}
+    pertinence -5 | Principal Materials Artist | Los Angeles US Los Angeles, CA, USA
+    pertinence -8 | VFX Artist | US United States, remote
+    pertinence -11 | ZBrush Modeler | DK Denmark
+    pertinence -11 | 3D Environment Artist | Copenhagen DK Copenhagen, Capital Region, Denmark
+    pertinence -21 | Senior Animation Engineer | Unity3D | Remote | Stylized Games | PL Poland, remote
+    pertinence -16 | Senior VFX Engineer | Unity3D | Remote | Stylized Games | PL Poland, remote
+    pertinence -10 | Technical Director, Applied AI | Game Dev, R&D | Remote | PL Poland, remote
+    pertinence -11 | Senior Character Artist Unity3D Europe, Remote / Permanent | SE Stockholm County, Sweden, London, ENG, UK, remote
+    pertinence 0 | Talent Acquisition Specialist (Gamedev) | SE Sweden, Poland, Germany, remote
+    pertinence 0 | Draft + Ink Artist | Sofia BG Sofia, Sofia-Capital, Bulgaria, remote
+    lieu | 2D Rigger and Animator for Character Paintings | Campbell US Campbell, CA, USA, remote
+    pertinence -11 | Junior Game Developer | US United States
+    pertinence 0 | Localisation Quality Assurance | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -6 | Video Producer (Brazilian Portuguese) | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -16 | DevOps Engineer | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -6 | Senior PHP Web Programmer | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -11 | 3D Item Artist | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -16 | Linux DevOps Engineer | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -11 | Senior 3D Character Modeller | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -16 | Build Engineer | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -6 | C++ macOS/iOS Engine Programmer | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -6 | C++ Gameplay/UI Programmers | Auckland NZ Auckland, AUK, New Zealand
+    pertinence 1 | Senior Animator | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -6 | Senior / Principal C++ Gameplay Programmers | Auckland NZ Auckland, AUK, New Zealand
+    pertinence -11 | VFX Artist II (Apex Legends) | Vancouver CA Vancouver, BC, Canada
+    pertinence -5 | Sound/SFX Designer | VN Vietnam, Philippines, Brazil, remote
+    pertinence -5 | Character Rigger | Vancouver CA Vancouver, BC, Canada
+    pertinence -5 | AI Workflow Specialist / Generative AI Artist | St. Gallen CH St. Gallen, SG, Switzerland, remote
+    pertinence -8 | Principal Environment Artist | CA Canada, remote
+    pertinence -8 | 3D Artist - Indie Co-op PC Game | London GB London, ENG, UK, remote
+    lieu | Marketing Illustrator – Creatives Studio | Seoul KR Seoul, Seoul, South Korea
+    pertinence -2 | Art Director - Freelance | CR Costa Rica, remote
+    pertinence -1 | AI Video Producer / Video Animator | VN Vietnam, Philippines, Brazil, remote
+    pertinence -11 | Lead Character Artist | , remote
+    pertinence 0 | Japanese Interpreter | Kuala Lumpur MY Kuala Lumpur, Kuala Lumpur, Malaysia, remote
+    pertinence 0 | Japanese Translator | Kuala Lumpur MY Kuala Lumpur, Kuala Lumpur, Malaysia, remote
+    pertinence -10 | VFX Artist | Kuala Lumpur MY Kuala Lumpur, Kuala Lumpur, Malaysia, remote
+    pertinence -11 | Technical Artist | Kuala Lumpur MY Kuala Lumpur, Kuala Lumpur, Malaysia, remote
+    pertinence -11 | 3D Rigger | Kuala Lumpur MY Kuala Lumpur, Kuala Lumpur, Malaysia, remote
+    pertinence 0 | Concept Artist | Kuala Lumpur MY Kuala Lumpur, Kuala Lumpur, Malaysia, remote
+    pertinence -11 | 3D Environment Artist | Kuala Lumpur MY Kuala Lumpur, Kuala Lumpur, Malaysia, remote
+    pertinence -8 | 3D Animator | Kuala Lumpur MY Kuala Lumpur, Kuala Lumpur, Malaysia, remote
+    pertinence -11 | 3D Character Artist | Kuala Lumpur MY Kuala Lumpur, Kuala Lumpur, Malaysia, remote
+    pertinence -11 | Lead Environment Artist | , remote
+    pertinence 0 | Digital Colorist - NSFW Gay Artwork | BG Sofia, Bulgaria, remote
+    pertinence 0 | Tik Tok Designer, Social Creative | New York US New York, NY, USA
+    pertinence -11 | 3D Technical Artist | Williamsburg US Williamsburg, VA, USA
+    pertinence -8 | Senior Gameplay Animator | , remote
+    pertinence -2 | Graphiste 2D/3D (H/F) | Paris FR Paris, IDF, France
+    pertinence 0 | Senior Character Concept Artist - AI-Assisted Workflow | Singapore SG Singapore, Singapore
+    pertinence -11 | Senior Lighting Artist | Singapore SG Singapore, Singapore
+    pertinence 0 | Senior Environment Concept Artist | Singapore SG Singapore, Singapore
+    pertinence -11 | Senior 3D Environment Artist | Singapore SG Singapore, Singapore
+    pertinence -6 | Senior VFX Artist｜Unity Real-Time Game Effects | Singapore SG Singapore, Singapore
+    pertinence -11 | Senior AI-Driven Environment / Level Artist | Singapore SG Singapore, Singapore
+    pertinence -11 | Senior 3D Character Artist | Singapore SG Singapore, Singapore
+    pertinence 0 | Senior Game UI Artist | Singapore SG Singapore, Singapore
+    pertinence -2 | Senior AI Video Artist | Singapore SG Singapore, Singapore
+    lieu | Senior Game UI Motion Designer | Singapore SG Singapore, Singapore
+    pertinence -6 | Directeur de la conception de jeu / Game Design Director - 214955 | Montreal CA Montreal, QC, Canada
+== awn: 2 écartées {'pertinence': 2}
+    pertinence -6 | AWN Jobs Roundup, October 28: 85 Animation and VFX Openings Worldwide | AWN Jobs Roundup, October 28: 85 Animation and VFX Openings
+    pertinence -6 | AWN Jobs Roundup, October 27: 31 Animation and VFX Openings Worldwide | AWN Jobs Roundup, October 27: 31 Animation and VFX Openings
+== bundesagentur: 220 écartées {'pertinence': 218, 'age': 2}
+    pertinence 3 | 2D/3D Game Artist (Mid-level/Senior) (w/m/d) | Giebelstadt DE Giebelstadt Deutschland
+    pertinence 0 | Teamleader Animation (m/w/d) | Günzburg DE Günzburg Deutschland
+    pertinence 0 | Leitung Animation / Gästebetreuung (m/w/d) | Friedrichroda DE Friedrichroda Deutschland
+    pertinence 0 | Bildbearbeitung Graphik Animation | Berlin DE Berlin Deutschland
+    pertinence 0 | Praktikum in der technischen Videoproduktion und Animation | Wernau (Neckar) DE Wernau (Neckar) Deutschland
+    pertinence 0 | Teamleiter Animation / Freizeit- und Sportmanager(m/w/d) | Oberhof, Thüringen DE Oberhof, Thüringen Deutschland
+    pertinence 0 | Leitung Familienerlebnis & Animation (m/w/d) | Familienhotel | Usedom | Trassenheide DE Trassenheide Deutschland
+    pertinence 0 | Servicekraft (m/w/d) | Sierksdorf DE Sierksdorf Deutschland
+    pertinence 0 | Sport-/Kinder- und Jugendkoordinator (m/w/d) - Saison | Langeoog DE Langeoog Deutschland
+    pertinence 0 | Sport-/Kinder- und Jugendkoordinator (m/w/d) | Langeoog DE Langeoog Deutschland
+    pertinence -10 | BIM Konstrukteur (m/w/d) | Dresden DE Dresden Deutschland
+    pertinence 0 | Alltagsbegleiter (w/m/d) nach §43b SGBXI für unser Nachtcafe | Villingen-Schwenningen DE Villingen-Schwenningen Deutschland
+    pertinence 0 | Teamleiter Fun & Entertainment (M/W/D) | Heimbach, Eifel DE Heimbach, Eifel Deutschland
+    pertinence 0 | Alltagsbegleiter § 43 b (w/m/d) für unser Nachtcafe | Oberhaching bei München DE Oberhaching bei München Deutschla
+    pertinence 0 | Fachangestellte:r für Bäderbetriebe (m/w/d) | Alfeld (Leine) DE Alfeld (Leine) Deutschland
+    pertinence 0 | Ausbildung 2027 zum Koch (m/w/d) im Familienbetrieb | Weidenberg, Fichtelgebirge DE Weidenberg, Fichtelgebirge Deu
+    pertinence 0 | Ausbildung 2027 zum Fachmann/-frau (m/w/d) in der Restaurant- und Veranstaltungsgastronomi | Weidenberg, Fichtelgebirge DE Weidenberg, Fichtelgebirge Deu
+    pertinence 0 | Azubi Fachangestellte/r für Bäderbetriebe 2027 | Burglengenfeld DE Burglengenfeld Deutschland
+    pertinence 0 | Allrounder für unsere Rezeption (m/w/d) in Voll- oder Teilzeit | Bad Kissingen DE Bad Kissingen Deutschland
+    pertinence -6 | Social Media Manager (m/w/d) | Langen (Hessen) DE Langen (Hessen) Deutschland
+    pertinence 0 | Ausbildung 2027 | Leer (Ostfriesland) DE Leer (Ostfriesland) Deutschland
+    pertinence 0 | Trampolinpark Mitarbeiter Allrounder (M/W/D), 15-20 Std./Woche, ab 14 €/Std., Quereinstieg | Grömitz DE Grömitz Deutschland
+    pertinence 0 | Ausbildung zum/zur Hotelfachmann/-frau 2027 | Zella-Mehlis DE Zella-Mehlis Deutschland
+    pertinence 0 | Mediengestalter Digital und Print (m/w/d) | Laudenbach, Unterfranken DE Laudenbach, Unterfranken Deutsch
+    pertinence 0 | Technischer Redakteur (m/w/d) | München DE München Deutschland
+    pertinence 0 | Mitarbeiter Kinderbetreuung, Familienanimation & Reitprogramm (m/w/d) | Obertrubach DE Obertrubach Deutschland
+    pertinence 0 | Fachangestellter m/w/d für Bäderbetriebe | Lüneburg DE Lüneburg Deutschland
+    pertinence 0 | Mitarbeiter Social Media (m/w/d) | Langen (Hessen) DE Langen (Hessen) Deutschland
+    pertinence 0 | Mitarbeiter Social Media (m/w/d) | Dieburg DE Dieburg Deutschland
+    pertinence 0 | Technischer Grafiker (m/w/d) | München DE München Deutschland
+    pertinence 0 | Vertragsmanager TIGER (m/w/d) | Donauwörth DE Donauwörth Deutschland
+    pertinence 0 | Mitarbeiter Social Media (m/w/d) | Mörfelden-Walldorf DE Mörfelden-Walldorf Deutschland
+    pertinence 0 | Technischer Produktdesigner (m/w/d) - 2027 | Neuweiler, Kreis Calw DE Neuweiler, Kreis Calw Deutschland
+    pertinence 0 | Mathematiker für die Spieleentwicklung (m/w/d) | Dresden DE Dresden Deutschland
+    pertinence -16 | Bauzeichner Tief-/Ingenieurbau (m/w/d) | Dresden DE Dresden Deutschland
+    pertinence 0 | Pflegefachkräfte für das Wohn- und Pflegezentrum für Senioren St. Joseph | Eupen DE Eupen Deutschland
+    pertinence 0 | Fachangestellter für Bäderbetriebe (w/m/d) - 2027 | Pforzheim DE Pforzheim Deutschland
+    pertinence 0 | Technischer Grafiker (m/w/d) | DE Deutschland
+    pertinence 0 | Freizeitanlagenmitarbeiter/in, Servicekraft, Kaufmann/Frau für Sport und Freizeitanlagen | Cottbus DE Cottbus Deutschland
+    pertinence 0 | Ausbildung als Fachangestellte/r für Bäderbetriebe (d/m/w) | Dorsten DE Dorsten Deutschland
+    pertinence 0 | Ausbildung 2027_ Sport- und Fitnesskaufmann/-frau (m/w/d) - Praktikum möglich | Medebach DE Medebach Deutschland
+    pertinence 0 | Fachangestellte/r - Bäderbetriebe | Mengen, Württemberg DE Mengen, Württemberg Deutschland
+    pertinence 3 | Animateur/Kinderbetreuer (m/w/d) | Wurzbach DE Wurzbach Deutschland
+    pertinence 0 | Ausbildung 2027 | Harzgerode DE Harzgerode Deutschland
+    pertinence 0 | Rettungsschwimmer m/w/d | Neusäß DE Neusäß Deutschland
+    pertinence 0 | Ausbildung 2027 Fachangestellter für Bäderbetriebe (m/w/d) | Bad Arolsen DE Bad Arolsen Deutschland
+    pertinence -6 | Unreal TD | Potsdam DE Potsdam Deutschland
+    pertinence 0 | Dualer Student (w/md) Mediendesign im Bereich Zentrale Design-Steuerung & Promotion | München DE München Deutschland
+    pertinence 0 | Gästebetreuer (m/w/d) | Timmendorfer Strand DE Timmendorfer Strand Deutschland
+    pertinence 0 | UI/UX Designer (w/m/d) | München DE München Deutschland
+    pertinence 0 | Praktika sind möglich | Detmold DE Detmold Deutschland
+    pertinence -6 | Praktikum/ Werkstudent (m/w/d) Bereich Marketing & Content Creation | Chemnitz, Sachsen DE Chemnitz, Sachsen Deutschland
+    pertinence 0 | Ausbildung zum Mediengestalter Digital und Print (w/m/d) | München DE München Deutschland
+    pertinence 0 | Grafik-/Kommunikationsdesigner (M/W/D) | Schorndorf, Württemberg DE Schorndorf, Württemberg Deutschla
+    pertinence 0 | Mediendesigner / Content Creator (m/w/d) | Glött, Schwaben DE Glött, Schwaben Deutschland
+    pertinence -6 | Ausbildung zum Mediengestalter Digitalmedien 3D (m/w/d) | Ostfildern DE Ostfildern Deutschland
+    pertinence 0 | Auszubildende zum Fachangestellten für Bäderbetriebe (m/w/x) - 2027 | Erkrath DE Erkrath Deutschland
+    pertinence 0 | Ride Operator (w/m/d) | Minden, Westfalen DE Minden, Westfalen Deutschland
+    pertinence 0 | Wir suchen Altenpfleger (m/w/d) bis 4600 € brutto + Zulagen | Hamburg DE Hamburg Deutschland
+    pertinence 0 | Fachangestellte*r für Bäderbetriebe | Lingen (Ems) DE Lingen (Ems) Deutschland
+== coroflot: 30 écartées {'pertinence': 30}
+    pertinence 0 | Fashion Designer Children's Apparel | New York, NY
+    pertinence 0 | Assistant or Associate Professor of Industrial Design | Bellingham, WA
+    pertinence -6 | Traffic & Marketing Coordinator | Lake Zurich, IL
+    pertinence 0 | Digital Operations Associate | ,
+    pertinence 0 | Assistant Arts Professor of Visual / Multidisciplinary Art | New York, NY
+    pertinence 0 | Assistant Teaching Professor of Visual Communication Design | Lawrence, KS
+    pertinence 0 | Assistant Professor or Professor of Practice in Industrial Design | Manhattan, KS
+    pertinence 0 | School of Design Fellowship | Knoxville, TN
+    pertinence 0 | Lecturer in Industrial Design | Knoxville, TN
+    pertinence 0 | Lead Industrial Designer | Baltimore, MD
+    pertinence 0 | Entrepreneurial Industrial Designer – Potential Path to Ownership | ,
+    pertinence -16 | Mechanical Engineer | Squamish, Canada
+    pertinence 0 | Professor of Practice in Design | New Orleans, LA
+    pertinence 0 | Assistant/Associate Professor in Design (Tenure-Track/Tenured) | New Orleans, LA
+    pertinence 0 | Assistant Professor, Interior Design | San Jose, CA
+    pertinence 0 | Senior Graphic Designer - Packaging | Torrance, CA
+    pertinence 0 | Communication Design (Typographic and Generative Systems) Professor | Pittsburgh, PA
+    pertinence -6 | 3D Event Designer / Experiential designer | Hyattsville, MD
+    pertinence -16 | Expert 3D CAD Records and Data Analyst | Pleasanton, CA
+    pertinence 0 | Interior Designer III / Interior Architect III | New York, NY
+    pertinence 0 | Post-operation pet suit manfuacturing-ready tech-pack design | , TN
+    pertinence 0 | Product Designer, Stationery and Retail Products | Irving, TX
+    pertinence -16 | Engineering Program Manager | Brooklyn, NY
+    pertinence 0 | Industrial Designer | St. Louis, MO
+    pertinence -6 | CONSUMER PRODUCT INNOVATION & DEVELOPMENT LEAD | St. Louis, MO
+    pertinence 0 | Assistant Teaching Professor of Animation | Lawrence, KS
+    pertinence 0 | Senior Designer | Philadelphia, PA
+    pertinence 0 | Graphic Designer | Denver, CO
+    pertinence -16 | Assistant Professor of Engineering Technologies and Applied Design, Non-Tenure/Continuing, | Berea, KY
+    pertinence -16 | Freelance Detail Engineer | ,
+== eures: 386 écartées {'pertinence': 386}
+    pertinence 1 | Grafickí a multimediálni dizajnéri | SK SK
+    pertinence 1 | Designer / Designeuse graphique (H/F) | FR FR
+    pertinence 1 | Designer / Designeuse graphique (H/F) | FR FR
+    pertinence 1 | Projektant / projektantka - branża budowlana | PL PL
+    pertinence 0 | LEAD PRODUCT DESIGNER | MT MT
+    pertinence -7 | ANIMATEUR - EHPAD MAISON ST JACQUES - H/F | FR FR
+    pertinence -9 | BIM Modelleur | NL NL
+    pertinence -9 | BIM Modelleur | NL NL
+    pertinence -9 | BIM Modelleur Werktuigbouwkunde | NL NL
+    pertinence -9 | AutoCAD Tekenaar Revit Modelleur | NL NL
+    pertinence -9 | Junior BIM-Modelleur Civiele Techniek | NL NL
+    pertinence -9 | BIM Modelleur | NL NL
+    pertinence 1 | Senior Constructeur Staalbouw Hoogspanningslijnen | NL NL
+    pertinence -9 | Tekenaar Modelleur | NL NL
+    pertinence -9 | BIM - Modelleur E | NL NL
+    pertinence -9 | BIM Modelleur Grote Projecten | NL NL
+    pertinence -8 | BIM Modelleur | NL NL
+    pertinence -9 | Junior BIM Modelleur | NL NL
+    pertinence 0 | Mitarbeiterin oder Mitarbeiter (w/m/d) Digitale Prüfungen und Lernmanagementsysteme (Medie | DE DE
+    pertinence -1 | 2D/3D Game Artist (Mid-level/Senior) (w/m/d) (Game Artist) | DE DE
+    pertinence -16 | HMI UX/UI Engineer Automotive (m/w/d) (Medieninformatiker/in) | DE DE
+    pertinence 0 | Servicetechniker (w/m/d) (3-D-Artist) | DE DE
+    pertinence 0 | Geodatenmanager/-in (w/m/d) (Wirtschaftsinformatiker/in (Hochschule)) | DE DE
+    pertinence -8 | 3D Designer (M/W/D) - eila (3-D-Artist) | DE DE
+    pertinence -10 | Trainee Softwareeinführung & Kundenbetreuung (m/w/d) (Wirtschaftsingenieur/in) | DE DE
+    pertinence 0 | Softwaretester/in (m/w/d) für den Standort Arnsberg (Informatiker/in) | DE DE
+    pertinence 0 | Medieninformatiker / UI/UX Designer (m/w/d) Angular Frontend (Medieninformatiker/in) | DE DE
+    pertinence 3 | animateur référent H/F - EC9619 | FR FR
+    pertinence 1 | Architecte Modélisation REVIT (H/F) | FR FR
+    pertinence -15 | Dessinateur 3D (h/f) (H/F) | FR FR
+    pertinence -9 | BIM Modelleur Werktuigkundige Installaties | NL NL
+    pertinence -9 | BIM Modelleur Werktuigkundige Installaties | NL NL
+    pertinence -9 | Technisch Tekenaar | NL NL
+    pertinence -9 | Tekenaar Funderingen | NL NL
+    pertinence -9 | Junior BIM Modelleur | NL NL
+    pertinence -9 | CAD Tekenaar / BIM Modelleur | NL NL
+    pertinence -9 | Tekenaar/Modelleur | NL NL
+    pertinence -7 | apprenti animateur périscolaire bpjeps H/F - EC20540 | FR FR
+    pertinence -9 | Tekenaar/Modelleur | NL NL
+    pertinence -9 | BIM Modelleur | NL NL
+    pertinence 1 | Bouwkundig Modelleur | Doorgroeimogelijkheid tot Projectleider | NL NL
+    pertinence 1 | Concepteur / Designer ESI 3DEXPERIENCE (H/F) | FR FR
+    pertinence -9 | Revit Tekenaar | NL NL
+    pertinence -9 | BIM Modelleur | NL NL
+    pertinence -9 | Junior BIM Modelleur | NL NL
+    pertinence -9 | Werkvoorbereider/Tekenaar (122724002) | NL NL
+    pertinence -9 | BIM Modelleur | NL NL
+    pertinence -6 | Consultant Marketing Campaign Management (all genders) (Medienwissenschaftler/in) | DE DE
+    pertinence 0 | Dessinateur construction électricité (H/F) | FR FR
+    pertinence 0 | GRAPHISTE TEXTILE SERIGRAPHIE NUMERIQUE (H/F) | FR FR
+    pertinence -6 | Technicien Référent - maintenance multi technique CVC (H/F) | FR FR
+    pertinence 0 | Dessinateur (H/F/X) | LU LU
+    pertinence -6 | Responsable d'animation (H/F) | FR FR
+    pertinence 0 | MAQUETTISTE INFOGRAPHISTE (H/F) | FR FR
+    pertinence -16 | Responsable Bureau d'Études CVC en Bâtiment (H/F) | FR FR
+    pertinence 2 | Directeur artistique et scénographe d'exposition (H/F) | FR FR
+    pertinence -16 | Responsable de Secteur Produits Bâtiment et Construction pour Négoces (H/F) | FR FR
+    pertinence -16 | Responsable Prix du Bâtiment (H/F) | FR FR
+    pertinence -10 | Chef de projet bâtiment (H/F) | FR FR
+    pertinence -10 | Chef de projet bâtiment (H/F) | FR FR
+== himalayas: 216 écartées {'lieu': 73, 'pertinence': 143}
+    lieu | 2D ANIMATOR ARTISTS FOR VARIOUS PROJECTS (ALL LEVELS) | remote, United States
+    lieu | Spine 2D Animator for Real Money Slot Games Provider | remote, Ukraine
+    lieu | 2D Moho Animator - Human Buddy | remote, Peru
+    lieu | 2d Animator | remote, United States
+    lieu | Junior 2D Animator | remote, Canada
+    lieu | Senior Graphic Designer & 2d Animator | Remote | Karachi | PKR Salary | remote, Pakistan
+    lieu | 2D/3D Motion Designer (Contract) | remote, United States
+    lieu | Junior 2D Motion Designer | remote, Ukraine
+    lieu | GIF animator | remote, United States
+    lieu | Animator / Motion Graphics Designer | remote, Philippines
+    lieu | 2D Artist 1 | remote, India
+    pertinence -1 | Senior 3D Animator (Madrid) | remote, Spain
+    pertinence -7 | Senior Gameplay Animator | remote, Poland
+    lieu | Motion Graphics & Animation Specialist | remote, United States
+    pertinence -7 | Animateur(-trice) de jouabilité sénior(e) / Senior Gameplay Animator - Remote | remote, Canada
+    lieu | Animator / Motion Graphics Designer | remote, Pakistan
+    lieu | Animator / Motion Graphics Designer | remote, Colombia
+    lieu | Animator – Video Content & Ad Creatives (Remote, Full-Time) | remote, United States
+    lieu | Game Artist & Animator | remote, Ukraine
+    pertinence -2 | Animator | remote, Australia
+    pertinence -2 | Animator | remote, Nigeria
+    lieu | Motion Designer | remote, Costa Rica
+    lieu | Sr Animator | remote, India
+    pertinence 2 | Game Artist | remote, Ukraine
+    pertinence -2 | Animateur 3D senior | remote worldwide
+    pertinence 1 | Freelance Animator & GFX Artist | remote, United States
+    lieu | Senior Motion Graphic Designer | remote, Argentina
+    lieu | Senior Motion Graphic Designer | remote, Indonesia
+    lieu | Project-Based Motion Graphic Designer | remote, Indonesia
+    lieu | Senior Motion Graphic Designer | remote, Philippines
+    lieu | Motion Designer | remote, United States
+    lieu | Broadcast Motion Designer- 1648 | remote, United States
+    lieu | Freelance Motion Designer | remote, United States
+    lieu | Senior Motion Designer | remote, Indonesia
+    lieu | Senior Motion Designer | remote, Australia
+    lieu | Senior Motion Designer | remote, Singapore
+    pertinence 0 | Senior Pixel Artist (Modern Fantasy RPG Game) | remote, Singapore
+    lieu | Middle 2D Artist | remote, Ukraine
+    lieu | 2D Artist | remote, Ukraine
+    lieu | Roblox 2D Artist / UI Artist / Graphic Designer (Contract) | remote, United States
+    lieu | 2D Artist - Minecraft Project | remote, Canada
+    lieu | 2D Artist 1 | remote, India
+    lieu | AI Artist | 2D Illustrator (Freelance) | Honeytech | remote, Ukraine
+    lieu | 2D Designer | remote, United States
+    pertinence 1 | BC, 2D Senior Compositor - Expression of Interest | remote, Canada
+    lieu | Freelance Background Artist for YouTube Studio | remote, United States
+    lieu | Concept Artist | remote, Canada
+    pertinence 2 | Generalist Artist | remote, Armenia, Georgia, Poland, Portugal, Serbia, Turkey
+    lieu | Senior 2D Designer - Events | remote, Egypt
+    pertinence -4 | Game Technical Artist | remote, Spain
+    pertinence 1 | Senior Game Artist | remote, Ukraine
+    lieu | Concept Artist | remote, Australia
+    pertinence -3 | Roblox Thumbnail Artist | remote, United States
+    pertinence -5 | Sr. 3D Game Artist | remote, Pakistan
+    lieu | Minecraft 3D & 2D Modeler | remote, Australia
+    pertinence 1 | UI Artist (Implementor) | remote, Canada
+    pertinence -5 | Senior Unity Technical Artist | remote, Poland
+    pertinence -4 | UI Game Artist | remote, United States
+    pertinence -10 | Senior VFX Artist - GameSim - Talent Pipeline | remote, Canada
+    pertinence -4 | Senior UI Artist for Videogames | remote, Mexico
+== jobicy: 48 écartées {'pertinence': 47, 'lieu': 1}
+    pertinence 0 | Post-Production Lead | remote, Belgium,  Denmark,  France,  Germany,  Ireland,  Net
+    pertinence 0 | Senior Product Designer - Compute, Nebius Console | remote, Europe
+    pertinence 0 | Senior Product Designer - Feegow (100% remote friendly in Brazil) | remote, Brazil
+    pertinence 0 | Senior Product Designer, Mobile | remote, USA
+    pertinence 0 | Senior Product Designer | remote, USA
+    pertinence -6 | Manager, Product Design, Growth (Upper Funnel) | remote, Canada,  USA
+    pertinence 0 | Junior Website Builder | remote, Philippines
+    pertinence 0 | Junior Media Specialist | remote, Philippines
+    pertinence 0 | Graphic Designer (Permanent work from home) | remote, Philippines
+    pertinence 0 | Senior Product Designer | remote, USA
+    pertinence 0 | Senior Product Designer | remote, USA
+    lieu | Motion Designer (Permanent work from home) | remote, Philippines
+    pertinence 0 | Director of Product Design | remote, USA
+    pertinence -16 | Staff Design Engineer - Americas | remote, USA
+    pertinence 0 | Senior Product Designer II | remote, Canada,  USA
+    pertinence -16 | Staff Design Engineer | remote, Canada,  USA
+    pertinence 0 | Staff Product Designer - Platform Design | remote, Sweden,  UK
+    pertinence 0 | Senior Product Designer (Fully Remote) | remote, USA
+    pertinence 0 | Lead Brand Designer | remote, USA
+    pertinence -16 | Design Engineer - EU | remote, Croatia,  Estonia,  Germany,  Ireland,  Italy,  Port
+    pertinence 0 | Senior Product Designer | remote, UK
+    pertinence 0 | Product Design Lead | remote, USA
+    pertinence -16 | Design Engineer - UK | remote, UK
+    pertinence -16 | Design Engineer - Canada | remote, Canada
+    pertinence -16 | Design Engineer - Americas | remote, USA
+    pertinence 0 | Video Editor | remote, LATAM
+    pertinence 0 | Product Designer, AI-Native Products (Staff-Level / L6) | remote, Europe
+    pertinence -16 | Audio Engineering (Freelance) | remote, Poland,  UK,  USA
+    pertinence 0 | Senior Product Designer | remote, EMEA,  LATAM,  Canada,  USA
+    pertinence 0 | UI Artist for Games | remote, Europe
+    pertinence 0 | Staff Product Designer | remote, USA
+    pertinence 0 | Senior Product Designer (Fully Remote - anywhere in South America) | remote, LATAM
+    pertinence 0 | Content Designer II (Remote Eligible - Costa Rica) | remote, Costa Rica
+    pertinence -6 | Senior Manager, Visual Design | remote, USA
+    pertinence 0 | Senior Product Designer - Growth | remote, UK
+    pertinence 0 | Lead Product Designer | remote, UK
+    pertinence -5 | Generative Content Creator | remote, Spain
+    pertinence 0 | Senior Product Designer | remote, USA
+    pertinence -6 | Senior Marketing Design Manager | remote, USA
+    pertinence -6 | Sr. Marketing Designer | remote, USA
+    pertinence 0 | Director of Brand and Creative | remote, USA
+    pertinence 0 | Content Creator | remote, Australia,  New Zealand
+    pertinence 0 | Senior/Staff Product Designer | remote, UK
+    pertinence 0 | Creative (Graphic Designer) | remote, LATAM
+    pertinence -21 | Senior Software Engineer (Agentic Search) – Web Rendering (Chromium) | remote, Europe,  Israel
+    pertinence -16 | Senior iOS Engineer, Connectivity | remote, USA
+    pertinence -16 | Senior iOS Engineer | remote, USA
+    pertinence -18 | C++/Rust Graphics and Windowing System Software Engineer - Mir | remote, APAC,  EMEA
+== jobindex: 94 écartées {'pertinence': 94}
+    pertinence 0 | Teknisk driftskoordinator | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Bibliotekar/informationsspecialist til VIA Bibliotek på Campus Viborg | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Salgsspecialist til Armering & Stålløsninger | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Økolariet søger en kreativ kommunikationsudvikler med grafisk snilde | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Forsknings- og udviklingschef for Teknologi og Erhverv | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Senior Product Designer | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence -16 | Software Engineer | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence -16 | Mechanical Engineer | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | LEGOLAND® søger smed/mekaniker til værkstedet | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Butikssælger (håndværk) – Kalundborg | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Frederiksberg Kommune - Center for Digital Udvikling og Erhverv søger studentermedhjælper | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Medarbejdere til socialpsykiatrisk akuttilbud | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Tilsynspædagog til dagplejen og private pasningsordninger | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Faglig dygtige pædagoger søges til Troldehøjen | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Digital læringskonsulent til Politiskolen | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Graphic Designer | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Lagermedarbejder til vores stål lager | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Teknisk Designer | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | CNC-operatører / industriteknikere til drejeafdelingen | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Lagermedhjælper til tung afdeling på Centrallageret i Kolding | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Produktionskoordinator & Creative Specialist – barselsvikariat / Production Coordinator &  | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Filmkonsulent | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Teknisk designer søges til spændende virksomhed i storkøkkenbranchen | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Teknisk designer til DEIF A/S (vikariat) | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence -16 | Sales Project Engineer | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Landskabsarkitekt/Landskabsingeniør/VA-ingeniør | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence -6 | Product Developer - Lighting | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Bliv teknisk designerelev og bidrag til fremtidens energiløsninger | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 1 | Teknisk assistent til dokumentation af kritisk infrastruktur | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Teknisk tegner med koordinerende opgaver til tværfagligt rådgivningshus | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence -16 | Vision Engineer | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence -16 | Mechanical Engineer II | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 1 | Scientist | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence -4 | PhD scholarship in Moiré and Patterned 2D Materials for Bandgap Engineering - DTU Physics, | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence -6 | Technical Sales Manager med flair for metal & projektstyring | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Scantool Group søger en ambitiøs marketingsmedarbejder med grafisk kunnen | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Deltidschauffør søges til afhentning og levering af tæpper – Karlslunde | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Projekterende søges til MMAKE Byggeteknisk rådgivning · Herlev | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Teknisk Designer – Infrastruktur | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Nonfood - Holstebro | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Servicemedarbejder under 18 år til Restaurant - Viborg | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Food og Nearfood - København S | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Bagerudsalget - Vejle | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til delikatessen - Esbjerg N | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Quickfood - Vejle | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Food og Nearfood - Viborg | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Check-out - Slagelse | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til delikatessen - Tilst | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Textile - Hillerød | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til udeområder - Tilst | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Chilled & Frozen - Aalborg SV | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Nonfood - Vejle | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Textile - Vejle | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Chilled & Frozen - Holstebro | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til delikatessen - Greve | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Bagerudsalget - Kolding | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Textile - Randers SØ | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til udeområder - Holstebro | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Frugt og Grønt - Holstebro | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Chauffør til Shell Holsted Biogas | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+== jobsch: 79 écartées {'pertinence': 79}
+    pertinence 0 | Stagiaire graphiste | Genève CH Genève Suisse
+    pertinence 0 | DESIGNER HORLOGER (H/F) | La Chaux-de-Fonds CH La Chaux-de-Fonds Suisse
+    pertinence -6 | Responsable animation | Pully CH Pully Suisse
+    pertinence -7 | Animateur·trice socioculturel·le à 60% CDM | Le Locle CH Le Locle Suisse
+    pertinence -13 | Responsable de l'Espace-Jeunes (animateur-trice socio-culturel-le) | Delémont CH Delémont Suisse
+    pertinence 0 | Assistant(e) Socio-éducatif en EMS | Vaud CH Vaud Suisse
+    pertinence -6 | Training Manager | Zurich CH Zurich Suisse
+    pertinence 0 | • Un.e psychologue remplaçant.e | Nyon CH Nyon Suisse
+    pertinence -6 | Responsable / Gérant.e de boutique (H/F) | Neuchâtel CH Neuchâtel Suisse
+    pertinence 0 | Assistant Socio-Educatif (H/F) | 1227 Les Acacias CH 1227 Les Acacias Suisse
+    pertinence 0 | Auxiliaire de santé | Les Diablerets CH Les Diablerets Suisse
+    pertinence -6 | Collaborateur-trice administratif-ve en Ressources humaines | 1700 Fribourg CH 1700 Fribourg Suisse
+    pertinence 0 | Bibliothécaire spécialisé·e - jeunesse à 75% (6 mois) | 1008 Prilly CH 1008 Prilly Suisse
+    pertinence 0 | Assistant en soins et santé communautaire ASSC en psychiatrie (H/F) | Les Acacias CH Les Acacias Suisse
+    pertinence 0 | Educateur(trice) social(e) au sein de nos CAT | Lausanne CH Lausanne Suisse
+    pertinence 0 | Jugendarbeiter*in 60% | Baden CH Baden Suisse
+    pertinence 0 | Lehrperson Berufskunde MmB für den Fachbereich Fachfrau/-mann Betreuung EFZ | Rheineck CH Rheineck Suisse
+    pertinence 0 | Aide-soignant(e) H/F en psychiatrie région de la Côte vaudoise | 1227 Les Acacias CH 1227 Les Acacias Suisse
+    pertinence 0 | Praktikum in der offenen Kinder- und Jugendarbeit (80%) | Jona CH Jona Suisse
+    pertinence 0 | Technicien Qualité Production (H/F) | Genève CH Genève Suisse
+    pertinence 0 | Jugendarbeiter/in / 70% - 80% | Thun CH Thun Suisse
+    pertinence 0 | Multimedia Content Creator 100% | Luzern CH Luzern Suisse
+    pertinence -6 | Film & Video Producer | Mägenwil CH Mägenwil Suisse
+    pertinence 0 | Visual Brand Lead & Graphic Designer (m/w/d) 100% | Rapperswil CH Rapperswil Suisse
+    pertinence -6 | Multimedia Designer:in Digital Marketing (100%) | Neuhausen am Rheinfall CH Neuhausen am Rheinfall Suisse
+    pertinence -6 | Responsable d'animation | Villeneuve CH Villeneuve Suisse
+    pertinence 0 | Digital & Graphic Designer (Digital, Motion & Print) 80 – 100 % | Zürich CH Zürich Suisse
+    pertinence -10 | Elektroingenieur Hardware-Entwicklung Motion Control (a) | Frauenfeld CH Frauenfeld Suisse
+    pertinence -16 | R&D ELECTRONICS ENGINEER | Môtiers NE CH Môtiers NE Suisse
+    pertinence 0 | STRATEGIC PURCHASER | Môtiers NE CH Môtiers NE Suisse
+    pertinence -16 | SUPPLIER DEVELOPMENT ENGINEER | Môtiers NE CH Môtiers NE Suisse
+    pertinence 0 | Technischer Mitarbeiter Werkstätten und Living Lab | Nidau CH Nidau Suisse
+    pertinence -16 | Software Engineer - Automation (m/w/d) | Beringen SH CH Beringen SH Suisse
+    pertinence 0 | Lead Go To Market | Baden-Daettwil CH Baden-Daettwil Suisse
+    pertinence -16 | Senior IT Infrastructure Engineer | Villars-sur-Glâne CH Villars-sur-Glâne Suisse
+    pertinence -16 | Power Electronics Engineer for Traction Projects (m/f/d) (80 - 100%) | Untersiggenthal CH Untersiggenthal Suisse
+    pertinence -16 | Senior Power Electronics Engineer for Traction Projects (80 - 100%) (m/f/d) | Untersiggenthal CH Untersiggenthal Suisse
+    pertinence -16 | R&D ENGINEER | Môtiers NE CH Môtiers NE Suisse
+    pertinence 0 | Stagiaire Communication Marque Employeur | Sonceboz CH Sonceboz Suisse
+    pertinence 0 | Stage Médiamaticien(ne) 100% – 6 mois | Palézieux CH Palézieux Suisse
+    pertinence -10 | Elektroingenieur Hardware-Entwicklung Motion Control (a) | Frauenfeld CH Frauenfeld Suisse
+    pertinence -10 | Elektroingenieur Hardware-Entwicklung Motion Control (a) | Frauenfeld CH Frauenfeld Suisse
+    pertinence -16 | Internship Mechatronics Engineer | Haag CH Haag Suisse
+    pertinence -6 | Artwork Creation Manager | Basel CH Basel Suisse
+    pertinence -6 | Multimedia Producer / Mediamatiker:in | Wiler b. Seedorf CH Wiler b. Seedorf Suisse
+    pertinence -6 | Praktikum im Marketing (befristet 9 - 12 Mt.) | Zürich CH Zürich Suisse
+    pertinence -6 | Artwork Creation Manager (m/w) | Basel CH Basel Suisse
+    pertinence 0 | STAGIAIRE GRAPHISTE & POLYGRAPHE (H/F) | Bienne 6 CH Bienne 6 Suisse
+    pertinence 0 | Hochschulpraktikant/-in im Bereich Portfoliomanagement | Bern CH Bern Suisse
+    pertinence -6 | Marketing- und Kommunikationsverantwortliche/n | Lyss CH Lyss Suisse
+    pertinence 0 | Collaboratrice ou collaborateur en production graphique et impression (40 %) | Payerne CH Payerne Suisse
+    pertinence -6 | Sachbearbeiter/in Marketing | Mägenwil CH Mägenwil Suisse
+    pertinence -6 | IT-Redaktion und Administration 80 - 100% (m/w/d) | Zollikofen CH Zollikofen Suisse
+    pertinence 0 | Handwerkliche/r Mitarbeiter/in für unsere Gravurwerkstatt 80 % | Adligenswil CH Adligenswil Suisse
+    pertinence 0 | CHEF/CHEFFE DE PROJET CONSTRUCTION ET RÉNOVATION – 60 % | Zürich CH Zürich Suisse
+    pertinence 0 | Stagiaire universitaire en gestion de portefeuille | Berne CH Berne Suisse
+    pertinence 0 | Spezialist:in Sonderanfertigungen Textiles | Dietikon CH Dietikon Suisse
+    pertinence -6 | Artwork Creation Manager (m/f/d) | Basel CH Basel Suisse
+    pertinence -6 | ASAP - Marketing & Digital Communications Officer (m/f/d) 100% | Zürich CH Zürich Suisse
+    pertinence -6 | Marketing Specialist (On-/Offline & E-Commerce) m/w/d | Benken SG CH Benken SG Suisse
+== jobtech: 143 écartées {'pertinence': 143}
+    pertinence -3 | 2D laseroperatör | Ulricehamn SE Ulricehamn Sverige
+    pertinence -6 | Wiring Engineer (3D/2D Routing & Schematics) | Göteborg SE Göteborg Sverige
+    pertinence -3 | Erfaren 2D-laseroperatör sökes till Jobro i Ulricehamn | Ulricehamn SE Ulricehamn Sverige
+    pertinence 1 | Erfarna snickare | Göteborg SE Göteborg Sverige
+    pertinence -14 | Mechanical Design Engineer CATIA V6 - 20062 | Lund SE Lund Sverige
+    pertinence -8 | Junior CAD-konstruktör på deltid | Västerås SE Västerås Sverige
+    pertinence -15 | Mechanical Engineer Chassis Integration & BEV Solutions - 20478 | Södertälje SE Södertälje Sverige
+    pertinence 1 | Ordningsvakter Behov Skåne Län | Malmö SE Malmö Sverige
+    pertinence -15 | Design Engineer Fuel & Gas Control Husqvarna Group | Jönköping SE Jönköping Sverige
+    pertinence 1 | UX Artist - ARC Raiders | Stockholm SE Stockholm Sverige
+    pertinence -15 | Wiring Harness Engineer | Göteborg SE Göteborg Sverige
+    pertinence 1 | Läkarstudent till vaccinbussar - vår och sommar 2027 - Falun | Falun SE Falun Sverige
+    pertinence 1 | Konstruktionsingenjör till Quest Consulting | Stockholm SE Stockholm Sverige
+    pertinence 1 | LIA-praktikant bro- anläggningsprojektering | Solna SE Solna Sverige
+    pertinence 1 | Läkarstudent vaccinbuss vår och sommar 2027 i Falun Dalarna | Falun SE Falun Sverige
+    pertinence 1 | Rörkonstruktör till ledande kund inom processindustrin - Göteborg | Göteborg SE Göteborg Sverige
+    pertinence 1 | Mechanical Technician at CERN | SE Sverige
+    pertinence 1 | Projektledare | Nacka SE Nacka Sverige
+    pertinence 1 | Junior projektör/energiingenjör Fjärrvärme & Fjärrkyla | Göteborg SE Göteborg Sverige
+    pertinence -3 | Marketing Art Director | Stockholm SE Stockholm Sverige
+    pertinence 1 | Design Lead | Ludvika SE Ludvika Sverige
+    pertinence 1 | Environmental, Health & Safety Lead | Stockholm SE Stockholm Sverige
+    pertinence 2 | Junior Product Designer needed for H&M! | Stockholm SE Stockholm Sverige
+    pertinence -15 | Cable Harness Engineer | Stockholm SE Stockholm Sverige
+    pertinence -15 | Design Engineer to Beyond Gravity Linköping | Linköping SE Linköping Sverige
+    pertinence 1 | Uppdragsledare el- & tele | Stockholm SE Stockholm Sverige
+    pertinence 1 | Mekanikkonstruktör för drivlina och transmission | Umeå SE Umeå Sverige
+    pertinence -15 | Application & Project Engineer till Dpower i Kungsbacka | Göteborg SE Göteborg Sverige
+    pertinence 1 | Konstruktör | Luleå SE Luleå Sverige
+    pertinence 1 | Senior konsult inom vattenmiljö eller dagvatten | Borlänge SE Borlänge Sverige
+    pertinence -15 | Electrical Harness Design Engineer to Beyond Gravity Linköping | Linköping SE Linköping Sverige
+    pertinence 1 | Postdoktor i elektroteknik | Lund SE Lund Sverige
+    pertinence 1 | Gas Turbine Aerodynamicist | Finspång SE Finspång Sverige
+    pertinence -15 | Machine Learning Engineer | Stockholm SE Stockholm Sverige
+    pertinence 0 | Spelledare till Yxkastning i Stockholm (kvällar och helger) | Stockholm SE Stockholm Sverige
+    pertinence 0 | AD / Grafisk designer med fokus på rörligt innehål | Varberg SE Varberg Sverige
+    pertinence 0 | Filmpedagog till Kulturskolan | Göteborg SE Göteborg Sverige
+    pertinence -6 | Video & Multimedia Producer | Malmö SE Malmö Sverige
+    pertinence 0 | Kreativ Webbdesigner | Linköping SE Linköping Sverige
+    pertinence 0 | Industrial Designer | Malmö SE Malmö Sverige
+    pertinence 0 | Industrial Designer | Malmö SE Malmö Sverige
+    pertinence 0 | Utbildare spelprogrammering | Stockholm SE Stockholm Sverige
+    pertinence -4 | Utbildare spelgrafik | Stockholm SE Stockholm Sverige
+    pertinence -11 | VFX Artist | Stockholm SE Stockholm Sverige
+    pertinence 0 | Social Media Lead | Stockholm SE Stockholm Sverige
+    pertinence -5 | Senior Digital Designer | Solna SE Solna Sverige
+    pertinence 0 | Senior Product Designer – TV & Digital Experiences | Stockholm | Stockholm SE Stockholm Sverige
+    pertinence 0 | Creative Designer & AI Creator till I/Store // Göteborg | Mölndal SE Mölndal Sverige
+    pertinence 0 | Product Designer - 20455 | Stockholm SE Stockholm Sverige
+    pertinence 0 | Propeller Blade Designer / Hydrodynamicist | Kristinehamn SE Kristinehamn Sverige
+    pertinence -6 | Maintenance- and Facility Manager for ABB Motion | Västerås SE Västerås Sverige
+    pertinence -16 | Mechanical Engineer | Lund SE Lund Sverige
+    pertinence -6 | Documentation Team Manager | Västerås SE Västerås Sverige
+    pertinence -16 | Mechanical Engineer | Lund SE Lund Sverige
+    pertinence -8 | Developer | Stockholm SE Stockholm Sverige
+    pertinence -6 | Product Marketing Manager, Growth | Stockholm SE Stockholm Sverige
+    pertinence 0 | Senior Project Controller for ABB Motion | Västerås SE Västerås Sverige
+    pertinence -6 | Sales support specialist Motors & Generators, for ABB | Västerås SE Västerås Sverige
+    pertinence -6 | Area Sales Manager to ABB Motion | Västerås SE Västerås Sverige
+    pertinence -6 | Solutions Marketing Lead, SMB | Stockholm SE Stockholm Sverige
+== platige: 6 écartées {'pertinence': 6}
+    pertinence 0 | CHARACTER LEAD / SUPERVISOR – GAME CINEMATICS | PL
+    pertinence -6 | Department Producer | PL
+    pertinence 0 | CG SUPERVISOR (GAME CINEMATICS) | PL
+    pertinence 2 | Creative Director/ Art Director – Advertising | PL
+    pertinence -8 | Senior Lighting Artist (Unreal Engine) – Freelance | PL
+    pertinence -8 | Unreal Engine FX Project Lead – Freelance | PL
+== remoteok: 5 écartées {'age': 1, 'pertinence': 4}
+    age 159 | 2D Artist | remote, Warszawa, Warszawa, Woj. Mazowieckie, Polska
+    pertinence 0 | Expression of Interest SMG Studio | remote, Windmill Street,
+    pertinence -5 | 3D Modeling & Python Specialist Freelance AI Trainer Project | remote, worldwide
+    pertinence -11 | VFX Artist AI Training Vancouver Canada | remote, Vancouver
+    pertinence -6 | Social Content Editor Performance Marketing | remote, Sydney, Sydney, New South Wales, Australia
+== remotive: 11 écartées {'pertinence': 11}
+    pertinence -16 | Head of Engineering | remote, Worldwide
+    pertinence 0 | AI Trainer - Video Annotation | remote, Worldwide
+    pertinence -16 | Software Engineer, AI Coding Tasks | remote, Worldwide
+    pertinence -16 | Tech Lead Full-Stack Rails Engineer | remote, USA, Canada, USA timezones
+    pertinence 0 | Remote Office Assistant | remote, Worldwide
+    pertinence -6 | Inside Sales Contractor | remote, Worldwide
+    pertinence -16 | Tier III Service Desk Engineer | remote, Worldwide
+    pertinence 0 | Freelance Writer | remote, Worldwide
+    pertinence 0 | Freelance Copywriter | remote, Worldwide
+    pertinence -8 | Senior React Full-stack Developer | remote, Europe, USA, Canada, APAC
+    pertinence -18 | Senior back-end Engineer | remote, Europe, USA, UK, Canada, Australia, Ireland, Switzer
+== reprise: 6 écartées {'lieu': 5, 'pertinence': 1}
+    lieu | Creative (Motion Design) | À distance  À distance
+    pertinence 2 | 2D / 3D Layout & Posing Artist — Caméra & Mise en Scène | Paris FR Paris
+    lieu | Mid-Level Graphic & Motion Designer | À distance  À distance
+    lieu | Motion Designer | À distance  À distance
+    lieu | Motion Graphic Designer (Contract) | À distance  À distance
+    lieu | Senior Product Designer (Illustration & Motion, EdTech) | À distance  À distance
+== studio100: 7 écartées {'pertinence': 7}
+    pertinence 0 | Vacatures Plopsaland | De Panne BE De Panne
+    pertinence 0 | Stagiair(e) Live Entertainment | Schelle BE Schelle
+    pertinence 0 | Spontaan Solliciteren | Schelle BE Schelle
+    pertinence 0 | Production Crew | Schelle BE Schelle
+    pertinence 0 | Lesgever muziekinitiatie - Machelen | BE
+    pertinence 0 | HR Medewerker Nederland | Barneveld NL Barneveld
+    pertinence 0 | Graphic Designer | Schelle BE Schelle
+== themuse: 80 écartées {'pertinence': 80}
+    pertinence 0 | Staff Product Designer, Core Dasher Experience | New York, NY  New York, NY, San Francisco, CA
+    pertinence -10 | Piping Technician (Starlink) | Lockhart, TX  Lockhart, TX
+    pertinence 0 | Automation & Controls Specialist, Tool & Die - 2nd Shift | Lockhart, TX  Lockhart, TX
+    pertinence -6 | Development Process Technician, Injection Molding (Starlink) - Level 4/5 | Lockhart, TX  Lockhart, TX
+    pertinence -5 | Sr. Graphic Designer, Marketing & Communications | El Segundo, CA  El Segundo, CA
+    pertinence 0 | Propulsion Technician (Raptor Production Machining) | El Segundo, CA  El Segundo, CA
+    pertinence -10 | Chemical Lab Analyst (Starlink PCB) | Lockhart, TX  Lockhart, TX
+    pertinence 0 | Lead UX Designer | Austell, GA  Austell, GA
+    pertinence 0 | Product Designer | New York, NY  New York, NY, San Francisco, CA
+    pertinence 0 | Lead UX Designer | Buckhead, GA  Buckhead, GA
+    pertinence 0 | Propulsion Technician - Raptor Chamber & Nozzle Assembly & Final Assembly - 2nd Shift | El Segundo, CA  El Segundo, CA
+    pertinence -2 | Senior UX Designer – Unpublished R&D Product | Sydney, Australia  Sydney, Australia
+    pertinence -6 | Sr Program Manager - Uber Direct (CX) | São Paulo, Brazil  São Paulo, Brazil
+    pertinence 0 | Sr. Tooling Designer, Investment Casting | Lockhart, TX  Lockhart, TX
+    pertinence -10 | Chemical Process Specialist, PCB (Starlink/Starmind) | Lockhart, TX  Lockhart, TX
+    pertinence 0 | Lead UX Designer | Marietta, GA  Marietta, GA
+    pertinence 0 | UX Design Lead | Bangalore, India  Bangalore, India
+    pertinence 0 | Propulsion Technician - Raptor Chamber & Nozzle Assembly & Final Assembly, Level 4/5 - 2nd | El Segundo, CA  El Segundo, CA
+    pertinence 0 | Water Treatment Technician, UPW & Wastewater (Starlink) | Lockhart, TX  Lockhart, TX
+    pertinence 0 | Senior Experience Designer | Flexible / Remote  Flexible / Remote
+    pertinence -16 | IT Systems Engineer, Propellant Generation & Industrial Systems | Brownsville, TX  Brownsville, TX
+    pertinence -10 | Manager, Visual Design Art - TFT | Los Angeles, CA  Los Angeles, CA
+    pertinence -16 | Mechanical Engineer, Printer Design & Manufacturing (Raptor) | El Segundo, CA  El Segundo, CA
+    pertinence -16 | Sr. Manufacturing Engineer, Tool & Die Machining (Starlink) | Lockhart, TX  Lockhart, TX
+    pertinence -6 | Director, AV Support Services | San Francisco, CA  San Francisco, CA
+    pertinence -6 | Lead UI Developer - Single Dealer Platform (TypeScript / RxJS / React) | Orpington  Orpington, United Kingdom
+    pertinence 0 | Experience Designer | Flexible / Remote  Flexible / Remote
+    pertinence 0 | Test Specialist (Composites) | El Segundo, CA  El Segundo, CA
+    pertinence 0 | Senior Product Designer - Uber Direct & Connect | New York, NY  New York, NY
+    pertinence 0 | Propulsion Technician, Raptor Chamber and Nozzle Assembly | El Segundo, CA  El Segundo, CA
+    pertinence -6 | Manager, Facilities Management | Bentonville, AR  Bentonville, AR
+    pertinence -6 | Merchandising - Senior Manager - Retail | Springdale, AR  Springdale, AR
+    pertinence 0 | Director, UX Design of Experience Strategy - Replenishment | Rogers, AR  Rogers, AR
+    pertinence -16 | Manufacturing Engineer | Kluang, Malaysia  Kluang, Malaysia
+    pertinence 0 | Director, UX Design of Experience Strategy - Replenishment | Bentonville, AR  Bentonville, AR
+    pertinence -6 | Merchandising - Senior Manager - Retail | Bentonville, AR  Bentonville, AR
+    pertinence 0 | UX Designer - 12m FTC | London  London, United Kingdom
+    pertinence -6 | Merchandising - Senior Manager - Retail | Bentonville, AR  Bentonville, AR
+    pertinence -6 | Senior Manager, UX Design - Core Ecommerce | Emeryville, CA  Emeryville, CA
+    pertinence 1 | Content Designer | San Francisco, CA  San Francisco, CA
+    pertinence 0 | Art & Nature Category Management Project Intern (TikTok Shop - Art & Nature) - 2026 Start  | Los Angeles, CA  Los Angeles, CA
+    pertinence -6 | (USA) Senior Manager, Creative- Associate Creative Director, Seasonal Brand Campaigns (Des | Paramount, CA  Paramount, CA
+    pertinence -6 | Senior Manager, Creative - Associate Creative Director, (Design & Art Direction) Brand Cam | Paramount, CA  Paramount, CA
+    pertinence -6 | (USA) Senior Manager, Creative - Associate Creative Director, Fashion (Art) | Huntington Park, CA  Huntington Park, CA
+    pertinence 0 | Warehouse shift leader | Wuhan, China  Wuhan, China
+    pertinence -6 | Senior Manager, Creative - Associate Creative Director, (Design & Art Direction) Brand Cam | Cypress, CA  Cypress, CA
+    pertinence 2 | Senior Art Director- Site | Agoura Hills, CA  Agoura Hills, CA
+    pertinence -6 | (USA) Senior Manager, Creative- Associate Creative Director, Seasonal Brand Campaigns (Des | Paramount, CA  Paramount, CA
+    pertinence -15 | Broadcast IT Systems Engineer | Krakow  Krakow, Poland
+    pertinence -6 | (USA) Senior Manager, Creative- Associate Creative Director, Seasonal Brand Campaigns (Des | Burbank, CA  Burbank, CA
+    pertinence -4 | (USA) Senior Manager, Creative- Senior Art Director, Seasonal Brand Campaign | Cerritos, CA  Cerritos, CA
+    pertinence -6 | (USA) Senior Manager, Creative - Associate Creative Director, Fashion (Art) | Huntington Park, CA  Huntington Park, CA
+    pertinence -6 | (USA) Senior Manager, Creative- Associate Creative Director, Seasonal Brand Campaigns (Des | Pasadena, CA  Pasadena, CA
+    pertinence 2 | Senior Art Director- Site | Paramount, CA  Paramount, CA
+    pertinence -6 | (USA) Senior Manager, Creative- Associate Creative Director, Seasonal Brand Campaigns (Des | Duarte, CA  Duarte, CA
+    pertinence 2 | Senior Art Director- Site | Compton, CA  Compton, CA
+    pertinence 0 | Programa de Estágio 2026.2 | CDBS Resende-RJ (Cummins-Meritor) | Resende, Brazil  Resende, Brazil
+    pertinence -6 | Senior Manager, Creative - Associate Creative Director, (Design & Art Direction) Brand Cam | La Mirada, CA  La Mirada, CA
+    pertinence 0 | Técnico de Teste (Banco de Reserva) | Diamantina, Brazil  Diamantina, Brazil
+    pertinence -6 | (USA) Senior Manager, Creative- Associate Creative Director, Seasonal Brand Campaigns (Des | La Mirada, CA  La Mirada, CA
+== workingnomads: 42 écartées {'pertinence': 42}
+    pertinence -8 | Senior Back-end Developer | remote, Europe, USA, Canada, Australia, Singapore, Mexico
+    pertinence 0 | Looking For Online ESL Teachers - Remote- Joining Rewards of up to USD $100 | remote, North America
+    pertinence -8 | Senior Swift & SwiftUI Developer | remote, Europe, LATAM, APAC, the U.S., Canada
+    pertinence -8 | Senior Angular Developer | remote, Europe, LATAM, APAC, the U.S., Canada
+    pertinence -18 | Senior DevOps Engineer | remote, Europe, LATAM, APAC, the U.S., Canada
+    pertinence 0 | Quality Assurance Rater - Spanish speakers in Spain | remote, Global
+    pertinence 0 | Quality Assurance Rater - French speakers in France | remote, Global
+    pertinence 0 | Quality Assurance Rater - German speakers in Germany | remote, Global
+    pertinence 0 | Video Creator (100% remote) | remote, USA, Canada, Ireland or UK only
+    pertinence -18 | Senior AI Engineer / Architect | remote, Europe, LATAM, APAC, the U.S., Canada
+    pertinence 0 | Language specialist | remote, Global
+    pertinence 0 | AI Trainer | remote, United states, Norway, United Kingdom, Sweden, New Z
+    pertinence -8 | Senior Full-stack PHP Developer | remote, Europe, LATAM, APAC, the U.S., Canada
+    pertinence -6 | Remote Financial Services Agent (Independent Contractor) – Inbound Card & Account Support | remote, United States
+    pertinence -6 | Senior Backend Developer (Node.js / Nest.js) | remote, Time zone: CET (+/- 3 hours)
+    pertinence -6 | Senior Backend Developer (Python) | remote, Time zone: CET (+/- 3 hours)
+    pertinence -6 | Senior Business Central Developer | remote, CET (+/- 3 hours)
+    pertinence -16 | Senior Cloud Engineer (Azure) | remote, Time zone: CET (+/- 3 hours)
+    pertinence -16 | Senior Data Engineer (Azure) | remote, CET (+/- 3 hours)
+    pertinence -16 | Senior DevOps Engineer (Azure) | remote, Time zone: CET (+/- 3 hours)
+    pertinence -6 | Senior Fullstack Developer (React.js / Node.js) | remote, Time zone: CET (+/- 3 hours)
+    pertinence -6 | Senior Python Developer (Fullstack, BE-Heavy) | remote, CET (+/- 3 hours)
+    pertinence -6 | Senior Django Developer | remote, CET (+/- 3 hours)
+    pertinence -6 | Senior Fullstack Developer (.NET) | remote, CET (+/- 3 hours)
+    pertinence -6 | Senior Backend Developer (.NET) | remote, Time zone: CET (+/- 3 hours)
+    pertinence -16 | Senior AI Engineer (Backend-Focused) | remote, Time zone: CET (+/- 3 hours)
+    pertinence -16 | Senior QA Automation Engineer | remote, Time zone: CET (+/- 3 hours)
+    pertinence -6 | Senior Salesforce Developer | remote, Time zone: CET (+/- 3 hours)
+    pertinence -6 | Senior SAP S/4HANA Developer | remote, Time zone: CET (+/- 3 hours)
+    pertinence -8 | Senior Vue Developer | remote, Europe, LATAM, APAC, the U.S., Canada
+    pertinence -6 | Data Analyst (No Experience Required) | remote, Japan - Remote
+    pertinence -8 | Senior React Full-stack Developer | remote, Europe, LATAM, APAC, the U.S., Canada
+    pertinence 0 | AI Content Analyst (No Experience Required) | remote, Australia
+    pertinence -6 | Data Analyst (No Experience Required) | remote, Canada
+    pertinence 0 | Live Photo Collection Study in India | remote, Anywhere in India
+    pertinence 0 | Content Reviewer United States - English-speaking | remote, United States
+    pertinence 0 | Quality Assurance Rater - Spanish (ES) | remote, Global
+    pertinence -6 | Data Analyst (No Experience Required) | remote, Germany
+    pertinence -6 | Data Analyst (No Experience Required) | remote, Belgium
+    pertinence 0 | AI Content Analyst (No Experience Required) | remote, South Korea
+    pertinence -2 | Senior UI & UX / Graphic Designer | remote, Europe, LATAM, APAC, the U.S., Canada
+    pertinence 0 | Storyteller: Freelance B2B Interviewer and Writer | remote, EMEA or APAC time zones only
 
 JOURNAL
-15:35:58 smartrecruiters-Ubisoft2 : ok — 196 annonces examinées, 0 retenue pour Joanna.
-15:35:58 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
-15:35:58 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
-15:36:01 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
-15:36:02 afjv : ok — 89 annonces examinées, 1 retenue pour Joanna.
-15:36:02 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
-15:36:03 animatedjobs : ok — 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
-15:36:04 artstation : ok — 103 annonces examinées, 3 retenues pour Joanna.
-15:36:04 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
-15:36:10 eures : ok — 500 annonces examinées, 9 retenues pour Joanna. 10 recherche(s) lue(s).
-15:36:10 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
-15:36:10 careerjet : non_configuree — Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/partners, puis déclarer l’adresse IP du serveur.
-15:36:10 jooble : non_configuree — Clé Jooble à poser dans la chambre (tiroir Mes comptes emploi) : demande gratuite sur jooble.org/api/about, 500 requêtes au total.
-15:36:10 reed : non_configuree — Clé Reed à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur reed.co.uk/developers/jobseeker.
-15:36:11 arbeitnow : ok — 900 annonces examinées, 2 retenues pour Joanna. 3 page(s) lue(s).
-15:36:11 remotive : ok — 33 annonces examinées, 0 retenue pour Joanna. 3 recherche(s) lue(s).
-15:36:16 bundesagentur : ok — 143 annonces examinées, 6 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
-15:36:18 jobtech : ok — 54 annonces examinées, 1 retenue pour Joanna. 5 recherche(s) lue(s) sur 5.
-15:36:19 jobsch : ok — 49 annonces examinées, 2 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
-15:36:19 workingnomads : ok — 42 annonces examinées, 0 retenue pour Joanna.
-15:36:20 themuse : ok — 80 annonces examinées, 0 retenue pour Joanna. 6 page(s) lue(s).
-15:36:22 jobindex : ok — 62 annonces examinées, 2 retenues pour Joanna. 6 recherche(s) lue(s) sur 6.
-15:36:22 coroflot : ok — 30 annonces examinées, 0 retenue pour Joanna.
-15:36:22 aproductions : ok — 5 annonces examinées, 0 retenue pour Joanna.
-15:36:23 platige : ok — 6 annonces examinées, 0 retenue pour Joanna.
-15:36:24 studio100 : ok — 7 annonces examinées, 0 retenue pour Joanna.
-15:36:25 toonboom : ok — 12 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-15:36:25 animationireland : ok — 10 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-15:36:25 telegael : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-15:36:26 skwigly : ok — 18 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-15:36:26 cartoonbrew : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-15:36:26 awn : ok — 30 annonces examinées, 0 retenue pour Joanna. 2 article(s) de recrutement repéré(s).
-15:36:26 animationmagazine : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-15:36:27 himalayas : ok — 336 annonces examinées, 31 retenues pour Joanna. 20 recherche(s) lue(s).
-15:36:28 jobicy : ok — 53 annonces examinées, 1 retenue pour Joanna.
-15:36:29 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
-15:36:29 dribbble : ok — 55 annonces examinées, 1 retenue pour Joanna.
-15:36:30 wwr-design : ok — 25 annonces examinées, 1 retenue pour Joanna.
-15:36:39 reprise : ok — 23 annonces examinées, 16 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
-15:36:39 terminé : 91 annonce(s) en 71.3 s
+16:12:13 smartrecruiters-Ubisoft2 : ok — 196 annonces examinées, 0 retenue pour Joanna.
+16:12:13 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
+16:12:13 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
+16:12:16 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
+16:12:17 afjv : ok — 89 annonces examinées, 1 retenue pour Joanna.
+16:12:18 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
+16:12:19 animatedjobs : ok — 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
+16:12:19 artstation : ok — 103 annonces examinées, 3 retenues pour Joanna.
+16:12:19 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
+16:12:28 eures : ok — 666 annonces examinées, 9 retenues pour Joanna. 14 recherche(s) lue(s).
+16:12:28 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
+16:12:28 careerjet : non_configuree — Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/partners, puis déclarer l’adresse IP du serveur.
+16:12:28 jooble : non_configuree — Clé Jooble à poser dans la chambre (tiroir Mes comptes emploi) : demande gratuite sur jooble.org/api/about, 500 requêtes au total.
+16:12:28 reed : non_configuree — Clé Reed à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur reed.co.uk/developers/jobseeker.
+16:12:29 arbeitnow : ok — 900 annonces examinées, 2 retenues pour Joanna. 3 page(s) lue(s).
+16:12:29 remotive : ok — 33 annonces examinées, 0 retenue pour Joanna. 3 recherche(s) lue(s).
+16:12:31 bundesagentur : ok — 243 annonces examinées, 7 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
+16:12:36 jobtech : ok — 155 annonces examinées, 2 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
+16:12:37 jobsch : ok — 89 annonces examinées, 2 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
+16:12:37 workingnomads : ok — 42 annonces examinées, 0 retenue pour Joanna.
+16:12:38 themuse : ok — 80 annonces examinées, 0 retenue pour Joanna. 6 page(s) lue(s).
+16:12:54 jobindex : ok — 102 annonces examinées, 3 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
+16:12:54 coroflot : ok — 30 annonces examinées, 0 retenue pour Joanna.
+16:12:55 aproductions : ok — 5 annonces examinées, 0 retenue pour Joanna.
+16:12:56 platige : ok — 6 annonces examinées, 0 retenue pour Joanna.
+16:12:57 studio100 : ok — 7 annonces examinées, 0 retenue pour Joanna.
+16:12:57 toonboom : ok — 12 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:58 animationireland : ok — 10 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:58 telegael : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:59 skwigly : ok — 18 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:59 cartoonbrew : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:59 awn : ok — 30 annonces examinées, 0 retenue pour Joanna. 2 article(s) de recrutement repéré(s).
+16:12:59 animationmagazine : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:13:00 himalayas : ok — 336 annonces examinées, 34 retenues pour Joanna. 20 recherche(s) lue(s).
+16:13:01 jobicy : ok — 55 annonces examinées, 1 retenue pour Joanna.
+16:13:01 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
+16:13:02 dribbble : ok — 56 annonces examinées, 1 retenue pour Joanna.
+16:13:02 wwr-design : ok — 25 annonces examinées, 1 retenue pour Joanna.
+16:13:13 reprise : ok — 23 annonces examinées, 16 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
+16:13:13 terminé : 100 annonce(s) en 85.2 s

@@ -293,3 +293,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/public/veille/veille.php, tests/sources_libres_2.php : Working Nomads, The Muse, Jobindex, Coroflot (28 oct. 2026).
 - client/public/veille/veille.php, tests/pages_studios.php : sites des studios (flux carrières, fiches JobPosting), Lighthouse Studios (28 oct. 2026).
 - client/public/veille/veille.php : 25 studios de plus, lecture Personio (28 oct. 2026).
+- client/public/veille/veille.php, tests/orientation.php, .github/workflows/tester-veille.yml : orientation des recherches, diagnostic des écartées (28 oct. 2026).

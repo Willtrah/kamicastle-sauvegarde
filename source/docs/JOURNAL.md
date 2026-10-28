@@ -445,3 +445,10 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Sonde de 436 noms (studios d’animation, de VFX et de jeu, formes avec et sans tiret) sur 10 plateformes. Ajoutés, avec un nom sans ambiguïté : Guru Studio, Mercury Filmworks, Blur Studio, Jam Filled, Bardel, WildBrain, Gigglebug (animation) ; Keywords Studios (deux tableaux), Remedy, Housemarque, Wooga, Avalanche, Crytek, Deck13, 11 bit studios, Focus Entertainment, Ten Square Games, Paradox, People Can Fly, Gismart, Hireframe, Fatshark, Goodgame, Starbreeze (jeu).
 - Écartés car homonymes d’entreprises hors du métier : amplitude, chromatic, nomad, parallel, lighthouse (Greenhouse), nexus, mpc.
 - Nouveau type de plateforme : Personio (flux XML) ; contrôle ajouté à `tests/studios_animation.php`.
+
+## 28 octobre 2026 — Orientation des recherches sur les trois spécialités (Claude)
+- Diagnostic des annonces écartées (variable `KAMI_DIAG`, seulement dans `tester-veille.yml`) : le filtre écarte bien l’animation de loisirs, la 3D et les postes hors Europe ; le manque vient surtout des recherches trop larges.
+- Recherches élargies vers les outils et les métiers de Joanna (Toon Boom Harmony, cut-out, layout posing, storyboard, character design, décor, motion design, mapping vidéo, régie vidéo) : Careerjet 14 → 35 (dont Irlande, Portugal, Pologne), Reed 7 → 11, Bundesagentur 7 → 11 (Trickfilm, Zeichentrick), jobs.ch 8 → 11, JobTech 5 → 7, Jobindex 6 → 8, EURES 10 → 14 ; Jooble : « animateur 2D » (animation périscolaire) remplacé par « animation 2D cut-out » et « Toon Boom Harmony ».
+- Filtre : « Animator » (anglais, allemand) sans aucun signe de 3D ni d’effets visuels gagne un point (souvent un poste 2D non précisé) ; pas pour « animateur » (loisirs).
+- Careerjet, Reed et Bundesagentur lus en parallèle (`http_multi` accepte des en-têtes) pour tenir dans la durée d’une relecture.
+- `tests/orientation.php` (6 contrôles).

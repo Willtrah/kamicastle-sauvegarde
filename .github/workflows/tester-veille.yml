@@ -16,7 +16,7 @@ jobs:
           mkdir -p /tmp/t/public_html/veille /tmp/t/public_html/data /tmp/t/kami_prive/veille
           cp source/client/public/veille/* /tmp/t/public_html/veille/
           cp source/client/public/data/* /tmp/t/public_html/data/
-          cd /tmp/t/public_html/veille && (time php veille.php) > /tmp/sortie.txt 2>&1 || true
+          cd /tmp/t/public_html/veille && (time KAMI_DIAG=/tmp/rejets.jsonl php veille.php) > /tmp/sortie.txt 2>&1 || true
       - name: Resume
         run: |
           mkdir -p verif
@@ -30,6 +30,17 @@ jobs:
           print()
           for o in s['offres']:
               print(o['sources'][0]['sourceId'], '|', o['titre'], '|', o['entreprise'], '|', o['lieu'].get('ville'), o['lieu'].get('codePays'), '|', o['datePublication'], '|', o['urlOrigine'])
+          import os
+          if os.path.exists('/tmp/rejets.jsonl'):
+              rej = [json.loads(l) for l in open('/tmp/rejets.jsonl') if l.strip()]
+              par = collections.defaultdict(list)
+              for r in rej: par[r['s']].append(r)
+              print('\nECARTEES (diagnostic)')
+              for src, lst in sorted(par.items()):
+                  c = collections.Counter(r['r'].split(' ')[0] for r in lst)
+                  print(f"== {src}: {len(lst)} écartées {dict(c)}")
+                  for r in lst[:60]:
+                      print('   ', r['r'], '|', r['t'][:90], '|', r['l'][:60])
           print('\nJOURNAL'); print('\n'.join(s.get('journal', [])[-40:]))
           PY
           git config user.name claude-bot; git config user.email noreply@anthropic.com
