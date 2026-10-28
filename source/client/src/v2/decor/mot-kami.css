@@ -3,6 +3,7 @@
 @font-face{font-family:'Dela Gothic One';src:url(./polices/dela-gothic-one-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
 .mot-kami{display:flex;gap:.04em;margin:0;font-family:var(--police-mot,'Dela Gothic One'),system-ui,sans-serif;font-weight:400;font-size:clamp(96px,14vw,220px);line-height:.9;letter-spacing:0}
 .mot-kami--court{font-size:clamp(56px,16vw,84px)}
+.mot-kami--auto{font-size:clamp(64px,7.5vw,120px)}
 @media (max-width:700px){.mot-kami--auto{font-size:clamp(56px,16vw,84px)}}
 .mot-kami-piece{position:relative;display:inline-block;color:transparent;background:linear-gradient(180deg,#fffaf1,#efe6d4);-webkit-background-clip:text;background-clip:text;
  filter:drop-shadow(3px 5px 0 color-mix(in srgb,var(--decor-ombre,#0a0828) 70%,transparent)) drop-shadow(0 16px 16px rgba(0,0,0,.32));
