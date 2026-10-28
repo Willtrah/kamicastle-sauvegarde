@@ -1,77 +1,101 @@
-bamboohr nwave 5
-teamtailor hampastudio 1
-=== URLS
-200 application/json items=0 jobposting=0 https://www.workingnomads.com/api/exposed_jobs/
-403 text/html; charset=UTF-8 items=0 jobposting=0 https://landing.jobs/api/v1/jobs?limit=50
-200 application/json; charset=UTF-8 items=0 jobposting=0 https://www.themuse.com/api/public/jobs?category=Design%20and%20UX&location=Paris%2C%20France&page=1
-200 application/json; charset=UTF-8 items=0 jobposting=0 https://www.themuse.com/api/public/jobs?category=Arts&page=1
-200 application/json;charset=UTF-8 items=0 jobposting=0 https://nofluffjobs.com/api/posting
-503 text/html items=0 jobposting=0 https://api.justjoin.it/v2/user-panel/offers?page=1&perPage=50
-404  items=0 jobposting=0 https://justjoin.it/api/offers
-200 application/json items=0 jobposting=0 https://4dayweek.io/api/jobs
-404 application/json; charset=utf-8 items=0 jobposting=0 https://labonnealternance.apprentissage.beta.gouv.fr/api/v1/jobs?romes=E1205&caller=kami
-404 application/json; charset=utf-8 items=0 jobposting=0 https://labonnealternance.apprentissage.beta.gouv.fr/api/V1/jobs?romes=E1205,E1104&latitude=48.85&longitude=2.35&radius=200&caller=kami
-401 application/json; charset=utf-8 items=0 jobposting=0 https://api.apprentissage.beta.gouv.fr/api/job/v1/search?romes=E1205
-404 text/html; charset=utf-8 items=0 jobposting=0 https://arbeidsplassen.nav.no/public-feed/api/v1/ads?size=5
-200 application/rss+xml items=2 jobposting=0 https://www.jobindex.dk/jobsoegning.rss?q=animator
-200 application/rss+xml items=20 jobposting=0 https://www.jobindex.dk/jobsoegning.rss?q=animation
-200 application/json items=0 jobposting=0 https://duunitori.fi/api/v1/jobentries?search=animaattori
-000  items=0 jobposting=0 https://www.jobs.ie/rss
-000  items=0 jobposting=0 https://www.irishjobs.ie/rss
-403 text/html;charset=utf-8 items=0 jobposting=0 https://www.monster.fr/rss
-410 text/html; charset=UTF-8 items=0 jobposting=0 https://www.jobijoba.com/fr/rss?what=animateur+2D
-000  items=0 jobposting=0 https://www.emploi-public.fr/rss
-200 text/html; charset=UTF-8 items=0 jobposting=0 https://www.profilculture.com/annonce/rss.xml
-404 text/html; charset=iso-8859-1 items=0 jobposting=0 https://www.intermittent-spectacle.fr/rss
-000  items=0 jobposting=0 https://www.lesoffresdemploi.com/rss
-200 text/html; charset=utf-8 items=0 jobposting=0 https://www.regionsjob.com/rss
-000  items=0 jobposting=0 https://www.cinemaemploi.com/feed
-404 text/html;charset=UTF-8 items=0 jobposting=0 https://www.audiens.org/feed
-404 text/html; charset=utf-8 items=0 jobposting=0 https://www.afdas.com/feed
-403 text/html; charset=UTF-8 items=0 jobposting=0 https://www.creativeskillset.org/feed
-403 text/html; charset=UTF-8 items=0 jobposting=0 https://www.screenskills.com/jobs/rss
-200 application/rss+xml; charset=UTF-8 items=10 jobposting=0 https://www.ifcic.fr/feed
-404 text/html;charset=UTF-8 items=0 jobposting=0 https://www.cnc.fr/professionnels/offres-d-emploi/rss
-200 application/rss+xml; charset=UTF-8 items=10 jobposting=0 https://www.lafemis.fr/feed
-000  items=10 jobposting=0 https://www.annecy.org/rss
-404 text/html; charset=UTF-8 items=0 jobposting=0 https://www.gobelins.fr/rss
-000  items=0 jobposting=0 https://www.animationfrance.org/feed
-000  items=0 jobposting=0 https://www.spiaf.fr/feed
-000  items=0 jobposting=0 https://www.angouleme-magelis.com/feed
-000  items=0 jobposting=0 https://www.pole-image-magelis.com/feed
-200 application/rss+xml; charset=UTF-8 items=10 jobposting=0 https://www.magelis.org/feed
-200 application/xml items=89 jobposting=0 https://emploi.afjv.com/rss.xml
-000  items=89 jobposting=0 https://www.afjv.com/rss.php
-410 text/html; charset=UTF-8 items=0 jobposting=0 https://www.gamekult.com/emploi/rss
-403 text/html items=0 jobposting=0 https://www.workinstartups.com/job-board/rss
-404 text/html;charset=utf-8 items=0 jobposting=0 https://www.remotive.com/feed
-200 application/rss+xml; charset=utf-8 items=95 jobposting=0 https://weworkremotely.com/remote-jobs.rss
-200 application/rss+xml; charset=utf-8 items=25 jobposting=0 https://weworkremotely.com/categories/remote-design-jobs.rss
-200 application/rss+xml; charset=UTF-8 items=10 jobposting=0 https://www.authenticjobs.com/feed/
-000  items=10 jobposting=0 https://jobs.coroflot.com/rss
-200 application/rss+xml; charset=utf-8 items=1 jobposting=0 https://www.coroflot.com/jobs/rss
-200 text/html; charset=utf-8 items=0 jobposting=0 https://www.behance.net/joblist/rss
-404 text/html items=0 jobposting=0 https://www.krop.com/rss
-200 application/rss+xml; charset=utf-8 items=55 jobposting=0 https://dribbble.com/jobs.rss
-403 text/html; charset=UTF-8 items=0 jobposting=0 https://www.creativepool.com/jobs/rss
-404 text/html; charset=utf-8 items=0 jobposting=0 https://www.thedots.co/jobs/rss
-403 text/html; charset=UTF-8 items=0 jobposting=0 https://www.mandy.com/uk/jobs/rss
-404 text/html; charset=UTF-8 items=0 jobposting=0 https://www.hitmarker.net/rss
-200 text/html; charset=utf-8 items=0 jobposting=0 https://www.vfxjobs.com/rss
-000  items=0 jobposting=0 https://www.cgsociety.org/jobs/rss
-200 text/html; charset=utf-8 items=0 jobposting=0 https://80.lv/jobs/rss
-404 application/rss+xml; charset=utf-8 items=0 jobposting=0 https://www.artstation.com/jobs.rss
-403 text/html; charset=UTF-8 items=0 jobposting=0 https://grafikjobs.de/feed
-404 text/html; charset=iso-8859-1 items=0 jobposting=0 https://www.games-career.com/Jobs/rss
-404 text/html; charset=utf-8 items=0 jobposting=0 https://www.gamesjobsdirect.com/feed
-404 text/html; charset=utf-8 items=0 jobposting=0 https://www.workwithindies.com/rss
-410 text/html items=0 jobposting=0 https://remoteok.com/remote-animation-jobs.rss
-200 application/atom+xml; charset=utf-8 items=20 jobposting=0 https://himalayas.app/jobs/rss
-200 application/rss+xml; charset=UTF-8 items=200 jobposting=0 https://jobicy.com/feed/job_feed
-200 application/rss+xml; charset=UTF-8 items=15 jobposting=0 https://euremotejobs.com/feed/
-200 application/rss+xml; charset=UTF-8 items=0 jobposting=0 https://www.euremotejobs.com/jobs/feed/
-000  items=0 jobposting=0 https://remote.co/feed/
-000  items=0 jobposting=0 https://www.flexjobs.com/rss
-404 text/html; charset=utf-8 items=0 jobposting=0 https://nodesk.co/remote-jobs/rss.xml
-404 text/html; charset=utf-8 items=0 jobposting=0 https://www.workingnomads.com/jobsrss
-200 application/rss+xml; charset=UTF-8 items=0 jobposting=0 https://jobspresso.co/feed/
+=== ECHANTILLONS
+##### https://www.workingnomads.com/api/exposed_jobs/
+{"type":"array","n":42,"premier":{"url":"https://www.workingnomads.com/job/go/1978731/","title":"Senior Back-end Developer","description":"<p><a href=\"https://lemon.io/gpu-infrastructure-jobs/?utm_source=workingnomads&amp;utm_medium=job_ad&amp;utm_campaign=supply_en_gpu_backend_oct_2026_job_ad\" rel=\"nofollow\" target=\"_blank\">Lemon.io</a> helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than 1,500 companies have hired engineers through us.</p>\n<p>Currently, we have a few open positions from our client, an AI-native cloud company. AI teams use its platform to run inference on open-source models, fine-tune them and rent large GPU clusters. The fleet is set to grow about 10×; the team won't. That's where you come in.</p>\n<p><strong>Who they’re looking for</strong>: Site Reliability Engineer, Senior Back-end Developer with Golang, Senior Back-end Developer with Python, AI Infrastructure Engineer, Distributed Storage Engineer, DevOps.</p>\n<p><strong>Requirements for Senior Back-end Developers with Golang</strong></p>\n<ul>\n<li>5+ years of commercial experience with Golang</li>\n<li>2+ years of commercial experience with Kubernetes</li>\n<li>1+ year of experience in AI-assisted coding</li>\n<li>Experience with distributed systems</li>\n</ul>\n<p><strong>Requirements for Senior Back-end Developers with Python</strong></p>\n<ul>\n<li>5+ years of commercial experience with Python</li>\n<li>2+ years of commercial experience with Linux</li>\n<li>2+ years of commercial experience with Kubernetes</li>\n<li>1+ year of experience in AI-assisted coding</li>\n<li>Experience with distributed systems</li>\n</ul>\n<p> </p>\n<ul>\n<li>You own problems end-to-end: you spot the issue, design and build the solution, and ship it to production</li>\n<li>You can show the business impact of your work with concrete results (e.g., faster processing, lower costs, more users, fewer incidents)</li>\n<li>Advanced English: you discuss business tasks, explain your decisions, raise issues early, and present yourself and your results well on client calls</li>\n<li>You work full-time remotely and deliver without supervision</li>\n<li>You onboard quickly and start shipping in your first weeks</li>\n</ul>\n<p>Other job listings you can check using the application link. You will be redirected to the career page with offers from the client on our website.</p>\n
+##### https://www.themuse.com/api/public/jobs?category=Design%20and%20UX&location=Paris%2C%20France&page=1
+{"cles":["aggregations","items_per_page","page","page_count","results","timed_out","took","total"],"premier":{"contents":"<div><p>Maven Clinic is the world's largest virtual clinic for women and families on a mission to make healthcare work for all of us. Through Maven Enterprise, the company partners with more than 2,300 employers and health plans to provide end-to-end women's and family health programs spanning fertility and family building, maternity and newborn care, parenting and pediatrics, and menopause and midlife — improving clinical outcomes, reducing healthcare costs, and expanding equitable access to high-quality care at scale. Through its consumer platform, Maven provides direct access to virtual care across 30+ specialties, as well as dedicated hormone and GLP-1 care programs purpose-built for women. Founded in 2014 by CEO Kate Ryder, Maven Clinic has raised more than $425 million from leading healthcare and technology investors including General Catalyst, Sequoia, Dragoneer Investment Group, Oak HC/FT, StepStone Group, Icon Ventures, and Lux Capital. Recognized for innovation and industry leadership, Maven has been named to the TIME100 Most Influential Companies, CNBC Disruptor 50, Fast Company's Most Innovative Companies, and FORTUNE Best Places to Work. Learn more at mavenclinic.com</p>\n<p><strong>An award-winning culture working towards an important mission –&nbsp; Maven Clinic is a recipient of over 30 workplace and innovation awards, including:&nbsp;</strong></p>\n<ul>\n<li>TIME 100 Most Influential Companies (2023, 2026)</li>\n<li>Fortune Change the World (2024)</li>\n<li>CNBC Disruptor 50 List (2022, 2023, 2024)</li>\n<li>Fortune Best Workplaces for Millennials (2024)</li>\n<li>Fortune Best Workplaces in Health Care (2024)</li>\n<li>Fast Company Most Innovative Companies (2020, 2023)</li>\n<li>Fortune Best Workplaces NY (2020, 2021, 2022, 2023, 2024)</li>\n</ul></div>\n\n<h2><span>About the role</span></h2>\n\n<p>We have recently launched our direct-to-consumer platform that gives women access to GLP-1 care, hormone care, and 30+ healthcare specialties, connecting metabolic, hormonal, reproductive, mental, and physical health in one care experience. We are building for women who are tired of fragmented care, unclear pricing, limited follow-up, and healthcare experiences that treat each symptom or life stage in isolation.</p>\n\n<p><strong>What You'll Do:</strong></p>\n\n<ul>\n<li>We’re looking for a founding Product Design Lead
+##### https://4dayweek.io/api/jobs
+{"cles":["has_more","jobs","meta","page","total"],"premier":{"id":"01a182a9-4d78-7c5b-b329-0fc405807cb2","title":"Senior Performance Marketing Manager - PPC","slug":"","company_name":"","company_id":"locked-1","work_arrangement":"hybrid","locations":[{"city":"Leeds","country":"United Kingdom","continent":"Europe","latitude":53.79648,"longitude":-1.54785,"work_arrangement":"hybrid","is_primary":true}],"timezones":["GMT"],"posted":1793193496,"inserted":"2026-10-28T13:18:15.928071Z","schedule_type":"4_day_week","salary":"£42k - £47k","salary_lower":4200000,"salary_upper":4700000,"salary_currency":"GBP","salary_period":"year","category":"marketing","level":"senior","is_expired":false,"work_life_score":92,"locked":true}}
+##### https://duunitori.fi/api/v1/jobentries?search=animaattori
+{"cles":["count","next","previous","results"],"premier":null}
+##### https://www.jobindex.dk/jobsoegning.rss?q=animation
+
+<title>Teknisk driftskoordinator, Lemvigh-M&#xFC;ller A/S</title>
+<link>https://www.jobindex.dk/vis-job/h1711290</link>
+<description>
+
+&#x3C;div class=&#x22;jobsearch-result&#x22;&#x3E;
+&#x3C;div class=&#x22;PaidJob&#x22;&#x3E;
+
+
+    &#x3C;div class=&#x22;PaidJob-inner&#x22;&#x3E;
+        
+
+&#x3C;CENTER style=&#x22;margin-bottom: 15px;&#x22;&#x3E;&#x3C;A HREF=&#x22;https://www.jobindex.dk/vis-job/h1711290&#x22; rel=&#x22;noopener&#x22; target=&#x22;_blank&#x22;&#x3E;&#x3C;img src=&#x22;https://www.jobindex.dk/img/brand/lemu260206.gif&#x22; ALT=&#x22;Lemvigh-M&#x26;uuml;ller A/S&#x22; style=&#x22;border: 0px; margin: 0;&#x22;&#x3E;&#x3C;/a&#x3E;&#x3C;/CENTER&#x3E;
+&#x3C;h4&#x3E;&#x3C;A HREF=&#x22;https://www.jobindex.dk/vis-job/h1711290&#x22; rel=&#x22;noopener&#x22; target=&#x22;_blank&#x22;&#x3E;Teknisk driftskoordinator&#x3C;/a&#x3E;&#x3C;/h4&#x3E;
+
+        &#x3C;div class=&#x22;jobad-element-area&#x22;&#x3E;
+            &#x3C;span class=&#x22;jix_robotjob--area&#x22;&#x3E;Herlev&#x3C;/span&#x3E;
+            
+        &#x3C;/div&#x3E;
+
+
+
+&#x3C;p&#x3E;Er du h&#xE5;ndv&#xE6;rker, ejendomstekniker eller bare praktisk anlagt? Trives du med at reparere, vedligeholde og s&#xF8;rge for, at tingene fungerer, som de skal?&#x3C;/p&#x3E;&#x3C;p&#x3E;Du bliver en del af Facility-teamet, som sikrer, at vores hovedkontor i Herlev fungerer optimalt b&#xE5;de inde og ude. Du f&#xE5;r en varieret hverdag med b&#xE5;de praktiske opgaver, vedligeholdelse og koordinering med eksterne leverand&#xF8;rer.&#x3C;/p&#x3E;
+&#x3C;center&#x3E;&#x3C;A HREF=&#x22;https://www.jobindex.dk/vis-job/h1711290&#x22; rel=&#x22;noopener&#x22; target=&#x22;_blank&#x22;&#x3E;&#x3C;img src=&#x22;https://www.jobindex.dk/api/imagescaler/v1/brand/bund_lemvigh_muller_2022.png?max_width=525&#x22; alt=&#x22;Lemvigh-M&#x26;uuml;ller A/S&#x22; style=&#x22;border: 0px; margin-top: 5px;&#x22;&#x3E;&#x3C;/a&#x3E;&#x3C;/center&#x3E;
+
+    &#x3C;/div&#x3E;
+
+&#x3C;/div&#x3E;
+&#x3C;/div&#x3E;
+</description>
+<category>Ejen
+##### https://www.authenticjobs.com/feed/
+
+		<title>Hiring Developers and Designers in the Age of AI: What Actually Works in 2026</title>
+		<link>https://authenticjobs.com/hiring-developers-and-designers-in-the-age-of-ai/</link>
+		
+		<dc:creator><![CDATA[Editorial Staff]]></dc:creator>
+		<pubDate>Tue, 21 Jul 2026 21:07:22 +0000</pubDate>
+				<category><![CDATA[Recruiters]]></category>
+		<category><![CDATA[Artificial Intelligence (AI)]]></category>
+		<category><![CDATA[Career]]></category>
+		<category><![CDATA[Hiring]]></category>
+		<category><![CDATA[hiring]]></category>
+		<guid isPermaLink="false">https://authenticjobs.com/?p=36604</guid>
+
+					<description><![CDATA[Quick answer If you&#8217;ve posted a design or development role in the last year, you already know the drill: you get buried. A couple hundred...]]></description>
+										<content:encoded><![CDATA[
+<h2 class="wp-block-heading">Quick answer</h2>
+
+
+
+<p class="wp-block-paragraph">If you&#8217;ve posted a design or development role in the last year, you already know the drill: you get buried. A couple hundred applications land in a day, most of them clean, professional, and completely interchangeable. That&#8217;s not because the field suddenly got more qualified people in it. Applying just takes ten seconds now instead of twenty minutes. The hiring managers doing well right now aren&#8217;t trying to read more resumes faster. They&#8217;re testing for real work instead of polished writing, and sourcing from pools where the noise hasn&#8217;t gotten in yet.</p>
+
+
+
+<h2 class="wp-block-heading"></h2>
+
+
+
+<h2 class="wp-block-heading">What&#8217;s actually changed</h2>
+
+
+
+<p class="wp-block-paragraph">Applying to a job used to take real effort. Now a candidate can run a posting through ChatGPT and have five tailored applications out the door before their coffee&#8217;s cold.</p>
+
+
+
+<p class="wp-block-paragraph">LinkedIn reported close to a 45 percent jump in applications submitted on its platform this year, hitting roughly 11,000 submissions a minute
+##### https://euremotejobs.com/feed/
+
+		<title>Why every job seeker needs a mentor</title>
+		<link>https://euremotejobs.com/why-every-job-seeker-needs-a-mentor/</link>
+		
+		<dc:creator><![CDATA[Rachel Craig]]></dc:creator>
+		<pubDate>Mon, 26 Oct 2026 10:39:26 +0000</pubDate>
+				<category><![CDATA[career advice]]></category>
+		<category><![CDATA[Remote Jobs]]></category>
+		<category><![CDATA[Remote Work]]></category>
+		<category><![CDATA[careers advice]]></category>
+		<category><![CDATA[job applications]]></category>
+		<category><![CDATA[Remote jobs]]></category>
+		<category><![CDATA[Remote work]]></category>
+		<guid isPermaLink="false">https://euremotejobs.com/?p=57703</guid>
+
+					<description><![CDATA[<p>Photo by Gustavo Fring Job hunting can be so hard. You spend hours, or days, on an application and sometimes never hear anything back, and if you do, it’s often just an automatic rejection. There’s no feedback; you try to work out what you&#8217;re doing wrong with no one to ask. A good mentor changes</p>
+<p>The post <a href="https://euremotejobs.com/why-every-job-seeker-needs-a-mentor/">Why every job seeker needs a mentor</a> first appeared on <a href="https://euremotejobs.com">EU Remote Jobs</a>.</p>]]></description>
+										<content:encoded><![CDATA[<p><a href="https://www.pexels.com/photo/women-reviewing-documents-while-having-tea-8770078/">Photo by Gustavo Fring</a></p>
+<p>Job hunting can be so hard. You spend hours, or days, on an application and sometimes never hear anything back, and if you do, it’s often just an automatic rejection. There’s no feedback; you try to work out what you&#8217;re doing wrong with no one to ask. A good mentor changes that. Not because they hand you a job, but because they can give you some honest and valuable feedback that could make all the different between an automatic rejection and an invitation for an interview.</p>
+<p><span style="font-weight: 400;">The evidence backs this up. </span><span style="font-weight: 400;">A recent </span><strong><a href="https://
+##### https://www.coroflot.com/jobs/rss
+<title><![CDATA[Confidential is seeking a Fashion Designer Children's Apparel]]></title><link>https://www.coroflot.com/design-jobs/Fashion-Designer-Childrens-Apparel-Confidential-New-York-NY-685038</link><description><![CDATA[New York, NY]]></description><pubDate>Wed, 28 Oct 2026 10:48:00 GMT</pubDate><guid>https://www.coroflot.com/design-jobs/Fashion-Designer-Childrens-Apparel-Confidential-New-York-NY-685038</guid>
