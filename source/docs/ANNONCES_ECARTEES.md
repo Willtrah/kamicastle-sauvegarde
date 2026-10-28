@@ -71,3 +71,6 @@ Joanna avait signalé que certaines annonces n'étaient pas réelles. L'audit du
 | B-Water Animation Studios | 2D Cut-Out Animator — Toon Boom Harmony (Remote Europe) | https://bwaterstudios.com/ |
 | Mago Production | 2D Harmony Cut-Out Animator & Key Poser | https://magoproduction.com/ |
 | Lightbox Animation Studios | 2D Layout & Posing Artist — Feature & Series | https://lbox.es/ |
+
+## Ajout du 28 octobre 2026 : trois fiches Ankama sans annonce réelle
+`kami-ankama-roubaix-cutout`, `kami-ankama-spine-game`, `kami-ankama-lille-stage-cutout` pointaient vers la page générale des recrutements. Le site officiel (recrutement.ankama.com, 28 octobre) ne liste aucune offre d'animation correspondante. Les deux vraies fiches (Directeur Artistique, Lead Animateur.trice 2D, lien précis) sont conservées.

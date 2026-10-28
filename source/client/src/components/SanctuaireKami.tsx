@@ -37,8 +37,9 @@ export default function SanctuaireKami({ offres }: Props) {
   const [filtreSpec, setFiltreSpec] = useState<Specialite | 'pose_cle' | 'tout'>('tout');
   const [courant, setCourant] = useState(0);
   const [hanamiCount, setHanamiCount] = useState(0);
+  const [ouvert, setOuvert] = useState(false);
   const [parole, setParole] = useState(
-    'Bienvenue dans mon Sanctuaire Sakura 🌸 Chaque lanterne suspendue aux branches porte une vraie offre vérifiée. Fais tourner la brise ou touche une lanterne !',
+    'Bienvenue au Sanctuaire 🌸 Chaque lanterne est une offre vérifiée : touche-en une.',
   );
 
   const liste = useMemo(() => {
@@ -613,7 +614,11 @@ export default function SanctuaireKami({ offres }: Props) {
       </div>
 
       <div className="kami-bas sanctuaire-bas">
-        <div className="kami-dit sanctuaire-dit">
+        <div
+          className={`kami-dit sanctuaire-dit${ouvert ? ' est-ouvert' : ''}`}
+          onClick={() => setOuvert((o) => !o)}
+          title={ouvert ? 'Réduire' : 'Lire en entier'}
+        >
           <span className="kami-portrait" aria-hidden="true">
             🌸
           </span>
