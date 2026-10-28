@@ -30,3 +30,4 @@ jobs:
           php tests/jooble.php
           php tests/reed.php
           php tests/sources_libres.php
+          php tests/studios_animation.php
