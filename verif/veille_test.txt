@@ -1,12 +1,12 @@
-91 annonce(s), 70.5 s
+100 annonce(s), 85.2 s
 
-real	1m10.568s
-user	0m4.092s
-sys	0m0.244s
+real	1m25.299s
+user	0m3.952s
+sys	0m0.190s
 
-duree 70.5 s ; offres 91
+duree 85.2 s ; offres 100
 ok         0  ankama: 10 annonces examinées, 0 retenue pour Joanna.
-ok         0  embark: 19 annonces examinées, 0 retenue pour Joanna.
+ok         1  embark: 19 annonces examinées, 1 retenue pour Joanna.
 ok         0  sharkmob: 9 annonces examinées, 0 retenue pour Joanna.
 ok         0  fatshark: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  gigglebug: 1 annonce examinée, 0 retenue pour Joanna.
@@ -17,14 +17,14 @@ ok         1  superprod: 4 annonces examinées, 1 retenue pour Joanna.
 ok         1  ashby-voodoo: 100 annonces examinées, 1 retenue pour Joanna.
 ok         0  lever-larian: 77 annonces examinées, 0 retenue pour Joanna.
 ok         0  lever-illumination: 0 annonce examinée, 0 retenue pour Joanna.
-ok         0  lever-skydance: 7 annonces examinées, 0 retenue pour Joanna.
+ok         1  lever-skydance: 7 annonces examinées, 1 retenue pour Joanna.
 ok         2  bamboohr-amuseanimation: 7 annonces examinées, 2 retenues pour Joanna.
 ok         1  ashby-supercell: 35 annonces examinées, 1 retenue pour Joanna.
 ok         0  greenhouse-manvsmachine: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  smartrecruiters-dontnod: 3 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-dwarf: 0 annonce examinée, 0 retenue pour Joanna.
 ok         1  greenhouse-tripledotstudios: 96 annonces examinées, 1 retenue pour Joanna.
-ok         4  greenhouse-scopely: 182 annonces examinées, 4 retenues pour Joanna.
+ok         5  greenhouse-scopely: 181 annonces examinées, 5 retenues pour Joanna.
 ok         1  smartrecruiters-Gameloft: 62 annonces examinées, 1 retenue pour Joanna.
 ok         1  smartrecruiters-cdprojektred: 49 annonces examinées, 1 retenue pour Joanna.
 ok         0  bamboohr-lighthouse: 0 annonce examinée, 0 retenue pour Joanna.
@@ -68,19 +68,19 @@ erreur     0  jobvfx: Lecture impossible pour l’instant (plan du site indispon
 ok        14  animatedjobs: 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
 ok         3  artstation: 103 annonces examinées, 3 retenues pour Joanna.
 non_configuree   0  france-travail: France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur d
-ok         9  eures: 500 annonces examinées, 9 retenues pour Joanna. 10 recherche(s) lue(s).
+ok         9  eures: 666 annonces examinées, 9 retenues pour Joanna. 14 recherche(s) lue(s).
 non_configuree   0  adzuna: Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 app
 non_configuree   0  careerjet: Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/par
 non_configuree   0  jooble: Clé Jooble à poser dans la chambre (tiroir Mes comptes emploi) : demande gratuite sur jooble.org/api/about, 50
 non_configuree   0  reed: Clé Reed à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur reed.co.uk/developers/
 ok         2  arbeitnow: 900 annonces examinées, 2 retenues pour Joanna. 3 page(s) lue(s).
 ok         0  remotive: 33 annonces examinées, 0 retenue pour Joanna. 3 recherche(s) lue(s).
-ok         6  bundesagentur: 143 annonces examinées, 6 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
-ok         1  jobtech: 55 annonces examinées, 1 retenue pour Joanna. 5 recherche(s) lue(s) sur 5.
-ok         2  jobsch: 49 annonces examinées, 2 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
+ok         7  bundesagentur: 243 annonces examinées, 7 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
+ok         2  jobtech: 155 annonces examinées, 2 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
+ok         2  jobsch: 89 annonces examinées, 2 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
 ok         0  workingnomads: 42 annonces examinées, 0 retenue pour Joanna.
 ok         0  themuse: 80 annonces examinées, 0 retenue pour Joanna. 6 page(s) lue(s).
-ok         2  jobindex: 62 annonces examinées, 2 retenues pour Joanna. 6 recherche(s) lue(s) sur 6.
+ok         3  jobindex: 102 annonces examinées, 3 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
 ok         0  coroflot: 30 annonces examinées, 0 retenue pour Joanna.
 ok         0  aproductions: 5 annonces examinées, 0 retenue pour Joanna.
 ok         0  platige: 6 annonces examinées, 0 retenue pour Joanna.
@@ -92,8 +92,8 @@ ok         0  skwigly: 18 annonces examinées, 0 retenue pour Joanna. 0 article(
 ok         0  cartoonbrew: 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
 ok         0  awn: 30 annonces examinées, 0 retenue pour Joanna. 2 article(s) de recrutement repéré(s).
 ok         0  animationmagazine: 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-ok        31  himalayas: 336 annonces examinées, 31 retenues pour Joanna. 20 recherche(s) lue(s).
-ok         1  jobicy: 58 annonces examinées, 1 retenue pour Joanna.
+ok        34  himalayas: 336 annonces examinées, 34 retenues pour Joanna. 20 recherche(s) lue(s).
+ok         1  jobicy: 55 annonces examinées, 1 retenue pour Joanna.
 ok         0  remoteok: 5 annonces examinées, 0 retenue pour Joanna.
 ok         1  dribbble: 56 annonces examinées, 1 retenue pour Joanna.
 ok         1  wwr-design: 25 annonces examinées, 1 retenue pour Joanna.
@@ -133,12 +133,14 @@ animatedjobs | Character Design & Animation Intern | Plant With Olive | None Non
 jobicy | Creative (Motion Design) | Superside | À distance None | 2026-10-22 | https://jobicy.com/jobs/153812-creative-motion-design
 smartrecruiters-cdprojektred | Senior 2D Motion Designer | CD Projekt Red | Warsaw PL | 2026-10-21 | https://jobs.smartrecruiters.com/CDPROJEKTRED/744000156742869-senior-2d-motion-designer
 bundesagentur | 2D Grafiker (m/w/d) | CipSoft GmbH | Regensburg DE | 2026-10-20 | https://www.arbeitsagentur.de/jobsuche/jobdetail/20943-r22879-S
+himalayas | Animator | Airship | None GB | 2026-10-20 | https://himalayas.app/companies/goairship/jobs/animator
 animatedjobs | Digital Fashion Illustrator (NYC) | Digital Fashion Illustration App | New York None | 2026-10-20 | https://animatedjobs.com/job/2581596-digital-fashion-illustrator-nyc-digital-fashion-illustration-app
 animatedjobs | Digital Visuals Editor/Illustrator | Disney Television Animation | New York None | 2026-10-20 | https://animatedjobs.com/job/2581592-digital-visuals-editorillustrator-disney-television-animation
 himalayas | Senior Product Designer (Illustration & Motion, EdTech) | Miaplaza | À distance None | 2026-10-20 | https://himalayas.app/companies/miaplaza/jobs/senior-product-designer-illustration-motion-edtech
 smartrecruiters-Gameloft | Video Editor & Motion Designer | Gameloft | Bucharest RO | 2026-10-20 | https://jobs.smartrecruiters.com/Gameloft/744000156541495-video-editor-motion-designer
 himalayas | Concept Artist | Airship | None GB | 2026-10-19 | https://himalayas.app/companies/goairship/jobs/concept-artist
 animatedjobs | Content Creator / Animator — Kids' Educational YouTube Channel (AI-Assisted Cartoons) | Fusion Wellness | None None | 2026-10-19 | https://animatedjobs.com/job/2581246-content-creator-animator-kids-educational-youtube-channel-ai-assisted-cartoons-fusion-wellness
+bundesagentur | Grafikdesigner / Illustrator für Dekordesign (m/w/d) | Idee und Design Markus Binz | Bühl, Baden DE | 2026-10-19 | https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003564803-S
 himalayas | 2D Artist - FTC 6 Months | Storytoys | None GB | 2026-10-17 | https://himalayas.app/companies/storytoys/jobs/2d-artist-ftc-6-months
 himalayas | Animator | Partyhat | None LV | 2026-10-16 | https://himalayas.app/companies/partyhat/jobs/animator
 bundesagentur | Motion Designer/ Grafikdesigner (d/m/w), Medienzentrum/Goseriede TVN | TVN CORPORATE MEDIA GmbH & Co. KG | Hannover DE | 2026-10-15 | https://www.arbeitsagentur.de/jobsuche/jobdetail/12811-2358306-S
@@ -150,6 +152,8 @@ eures | Poseur de films (F/H) | Non renseigné | None FR | 2026-10-09 | https://
 himalayas | 2D Artist for Real-Money Slots Studio | RecruitPro | None CZ | 2026-10-08 | https://himalayas.app/companies/recruitpro/jobs/2d-artist-for-real-money-slots-studio
 animatedjobs | Artista de Storyboard Freelance | Zincotools Studio | None None | 2026-10-08 | https://animatedjobs.com/job/2575976-artista-de-storyboard-freelance-zincotools-studio
 himalayas | Motion Designer / Video Editor (Contract) | Seez | À distance None | 2026-10-08 | https://himalayas.app/companies/seez/jobs/motion-designer-video-editor-contract
+embark | Senior Animator | Embark Studios | Stockholm SE | 2026-10-08 | https://careers.embark-studios.com/jobs/8517286-senior-animator
+jobtech | Senior Animator | Embark Studios AB | Stockholm SE | 2026-10-08 | https://arbetsformedlingen.se/platsbanken/annonser/31571533
 himalayas | Senior Illustrator | Multiplayer Studio | À distance None | 2026-10-07 | https://himalayas.app/companies/multiplayer-studio/jobs/senior-illustrator
 eures | graphiste - illustrateur créatif (H/F) | Gozoki | None FR | 2026-10-07 | https://europa.eu/eures/portal/jv-se/jv-details/Nzc1MDc4MSA5?lang=fr
 himalayas | 2D Artist | Hraymo | À distance None | 2026-10-06 | https://himalayas.app/companies/hraymo/jobs/2d-artist
@@ -158,6 +162,7 @@ himalayas | Senior 2D Animator (Hraymo) | Hraymo | À distance None | 2026-10-06
 himalayas | Senior 2D Designer (Slots / In-Game) | Hraymo | À distance None | 2026-10-06 | https://himalayas.app/companies/hraymo/jobs/senior-2d-designer-slots-in-game
 eures | Concept Artist | Snowprint Studios AB | None SE | 2026-10-05 | https://europa.eu/eures/portal/jv-se/jv-details/NjMyMTkzNyAxMjE?lang=fr
 bundesagentur | Motion Designer & Mediengestalter Video (m/w/d) | Noerr Solutions GmbH Co. KG | Schweinfurt DE | 2026-10-05 | https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003800992-S
+jobindex | Visual & Motion Designer | Whiteaway Group | None DK | 2026-10-05 | https://www.jobindex.dk/vis-job/h1704486
 animatedjobs | 2D Animation Director | LANTHR | None None | 2026-10-04 | https://animatedjobs.com/job/2561642-2d-animation-director-lanthr
 himalayas | Gaming Client #1 | Senior UI / 2D Artist (EU) | SD Solutions | None PL | 2026-10-04 | https://himalayas.app/companies/sd-solutions/jobs/gaming-client-1-senior-ui-2d-artist-eu-6727567289
 himalayas | 2D Animator | TransPerfect | À distance None | 2026-10-02 | https://himalayas.app/companies/transperfect/jobs/2d-animator
@@ -176,11 +181,13 @@ afjv | Stage Chara Design pour Blood Bar Tycoon | Clever Trickster | None FR | 2
 himalayas | Digital Illustrator | Partyhat | None BG | 2026-09-23 | https://himalayas.app/companies/partyhat/jobs/digital-illustrator
 himalayas | Short-Form Video Editor & 3D/2D Motion Designer (Freelance), fern & Simpli | Electrify Video Partners | None FR | 2026-09-21 | https://himalayas.app/companies/electrify-video-partners/jobs/short-form-video-editor-3d-2d-motion-designer-freelance-fern-simpli
 himalayas | Motion Designer | Paintgun | None DE | 2026-09-20 | https://himalayas.app/companies/paintgun/jobs/motion-designer
+himalayas | Character Performance Animator | NetEase Games | None GB | 2026-09-18 | https://himalayas.app/companies/netease-games/jobs/character-performance-animator-6488491836
 eures | Motion Designer (m/f/d) | fonio | None AT | 2026-09-18 | https://europa.eu/eures/portal/jv-se/jv-details/MTczNTc2MTEgNDM?lang=fr
 animatedjobs | 2D Character Animator | Legacy Animation Studios | None None | 2026-09-16 | https://animatedjobs.com/job/2539335-2d-character-animator-legacy-animation-studios
 himalayas | Senior Game Artist | 2D & Motion | GTO Wizard | À distance None | 2026-09-16 | https://himalayas.app/companies/gto-wizard/jobs/senior-game-artist-2d-motion
 himalayas | 2D Animator Slot Games Talent Pool | RecruitPro | None AT | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/2d-animator-slot-games-talent-pool
 himalayas | 2D Artist Talent Pool | RecruitPro | None AT | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/2d-artist-talent-pool
+himalayas | Animator Intern | Bybit | Polynésie française FR | 2026-09-13 | https://himalayas.app/companies/bybit/jobs/animator-intern
 himalayas | Middle+/Senior 2D Artist for AAA-slots Studio | RecruitPro | None BG | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/middle-senior-2d-artist-for-aaa-slots-studio
 artstation | UI Animator | Aristocrat | None ES | 2026-09-13 | https://www.artstation.com/jobs/6yOX
 greenhouse-scopely | 2D Artist | Scopely | Barcelona ES | 2026-09-09 | https://job-boards.greenhouse.io/scopely/jobs/5409498008?gh_jid=5409498008
@@ -191,9 +198,11 @@ bamboohr-amuseanimation | 2D CONCEPT DESIGN ARTIST | Amuse Animation | Las Palma
 greenhouse-scopely | Senior Motion Designer | Scopely | Barcelona ES | 2026-08-31 | https://job-boards.greenhouse.io/scopely/jobs/5394587008?gh_jid=5394587008
 himalayas | Senior Motion Designer | Novra | None PT | 2026-08-30 | https://himalayas.app/companies/novra/jobs/senior-motion-designer
 dribbble | Digital & Motion Designer | eternal.ag | None DE | 2026-08-25 | https://dribbble.com/jobs/309614-Digital-Motion-Designer?source=feed
+greenhouse-scopely | Senior Animator – MONOPOLY GO! | Scopely | Barcelona ES | 2026-08-21 | https://job-boards.greenhouse.io/scopely/jobs/5396208008?gh_jid=5396208008
 greenhouse-scopely | Sr Motion Designer | Scopely | Barcelona ES | 2026-08-18 | https://job-boards.greenhouse.io/scopely/jobs/5393059008?gh_jid=5393059008
 greenhouse-tripledotstudios | Animator | Tripledot Studios | Limassol CY | 2026-08-07 | https://job-boards.eu.greenhouse.io/tripledotstudios/jobs/4948638101
 hampa | 2D ANIMATOR ARTISTS FOR VARIOUS PROJECTS (ALL LEVELS) | Hampa Studio | None None | 2026-05-08 | https://hampastudio.teamtailor.com/jobs/7703969-2d-animator-artists-for-various-projects-all-levels
+lever-skydance | Animator | Skydance Animation | Madrid ES | 2026-04-16 | https://jobs.lever.co/skydance/95e3b293-f655-4d19-b98b-d34ae713d088
 
 ECARTEES (diagnostic)
 == aproductions: 5 écartées {'pertinence': 5}
@@ -333,7 +342,7 @@ Hours – 37.5 hours, Mo
 == awn: 2 écartées {'pertinence': 2}
     pertinence -6 | AWN Jobs Roundup, October 28: 85 Animation and VFX Openings Worldwide | AWN Jobs Roundup, October 28: 85 Animation and VFX Openings
     pertinence -6 | AWN Jobs Roundup, October 27: 31 Animation and VFX Openings Worldwide | AWN Jobs Roundup, October 27: 31 Animation and VFX Openings
-== bundesagentur: 123 écartées {'pertinence': 122, 'age': 1}
+== bundesagentur: 220 écartées {'pertinence': 218, 'age': 2}
     pertinence 3 | 2D/3D Game Artist (Mid-level/Senior) (w/m/d) | Giebelstadt DE Giebelstadt Deutschland
     pertinence 0 | Teamleader Animation (m/w/d) | Günzburg DE Günzburg Deutschland
     pertinence 0 | Leitung Animation / Gästebetreuung (m/w/d) | Friedrichroda DE Friedrichroda Deutschland
@@ -425,7 +434,7 @@ Hours – 37.5 hours, Mo
     pertinence 0 | Graphic Designer | Denver, CO
     pertinence -16 | Assistant Professor of Engineering Technologies and Applied Design, Non-Tenure/Continuing, | Berea, KY
     pertinence -16 | Freelance Detail Engineer | ,
-== eures: 294 écartées {'pertinence': 294}
+== eures: 386 écartées {'pertinence': 386}
     pertinence 1 | Grafickí a multimediálni dizajnéri | SK SK
     pertinence 1 | Designer / Designeuse graphique (H/F) | FR FR
     pertinence 1 | Designer / Designeuse graphique (H/F) | FR FR
@@ -474,19 +483,19 @@ Hours – 37.5 hours, Mo
     pertinence -9 | Werkvoorbereider/Tekenaar (122724002) | NL NL
     pertinence -9 | BIM Modelleur | NL NL
     pertinence -6 | Consultant Marketing Campaign Management (all genders) (Medienwissenschaftler/in) | DE DE
+    pertinence 0 | Dessinateur construction électricité (H/F) | FR FR
+    pertinence 0 | GRAPHISTE TEXTILE SERIGRAPHIE NUMERIQUE (H/F) | FR FR
+    pertinence -6 | Technicien Référent - maintenance multi technique CVC (H/F) | FR FR
+    pertinence 0 | Dessinateur (H/F/X) | LU LU
     pertinence -6 | Responsable d'animation (H/F) | FR FR
+    pertinence 0 | MAQUETTISTE INFOGRAPHISTE (H/F) | FR FR
+    pertinence -16 | Responsable Bureau d'Études CVC en Bâtiment (H/F) | FR FR
+    pertinence 2 | Directeur artistique et scénographe d'exposition (H/F) | FR FR
     pertinence -16 | Responsable de Secteur Produits Bâtiment et Construction pour Négoces (H/F) | FR FR
-    pertinence 0 | Grafik komputerowy (K/M) | PL PL
-    pertinence -6 | Responsable Animation (H/F) | FR FR
-    pertinence 0 | Animation (H/F) | FR FR
-    pertinence -11 | Technical Artist | SE SE
-    pertinence -6 | Responsable d'animation (H/F) | FR FR
-    pertinence 0 | Mediavormgever | NL NL
-    pertinence 0 | Zelfstandige Grafisch Vormgever | NL NL
-    pertinence 0 | Multimedia Designer | NL NL
-    pertinence 0 | Visual Designer | NL NL
-    pertinence -11 | Stage 3D Artist | NL NL
-== himalayas: 219 écartées {'lieu': 71, 'pertinence': 148}
+    pertinence -16 | Responsable Prix du Bâtiment (H/F) | FR FR
+    pertinence -10 | Chef de projet bâtiment (H/F) | FR FR
+    pertinence -10 | Chef de projet bâtiment (H/F) | FR FR
+== himalayas: 216 écartées {'lieu': 73, 'pertinence': 143}
     lieu | 2D ANIMATOR ARTISTS FOR VARIOUS PROJECTS (ALL LEVELS) | remote, United States
     lieu | Spine 2D Animator for Real Money Slot Games Provider | remote, Ukraine
     lieu | 2D Moho Animator - Human Buddy | remote, Peru
@@ -505,12 +514,11 @@ Hours – 37.5 hours, Mo
     lieu | Animator / Motion Graphics Designer | remote, Pakistan
     lieu | Animator / Motion Graphics Designer | remote, Colombia
     lieu | Animator – Video Content & Ad Creatives (Remote, Full-Time) | remote, United States
-    pertinence 3 | Game Artist & Animator | remote, Ukraine
+    lieu | Game Artist & Animator | remote, Ukraine
     pertinence -2 | Animator | remote, Australia
     pertinence -2 | Animator | remote, Nigeria
     lieu | Motion Designer | remote, Costa Rica
-    pertinence 3 | Sr Animator | remote, India
-    pertinence 3 | Animator | remote, United Kingdom
+    lieu | Sr Animator | remote, India
     pertinence 2 | Game Artist | remote, Ukraine
     pertinence -2 | Animateur 3D senior | remote worldwide
     pertinence 1 | Freelance Animator & GFX Artist | remote, United States
@@ -547,7 +555,8 @@ Hours – 37.5 hours, Mo
     pertinence -5 | Senior Unity Technical Artist | remote, Poland
     pertinence -4 | UI Game Artist | remote, United States
     pertinence -10 | Senior VFX Artist - GameSim - Talent Pipeline | remote, Canada
-== jobicy: 49 écartées {'pertinence': 48, 'lieu': 1}
+    pertinence -4 | Senior UI Artist for Videogames | remote, Mexico
+== jobicy: 48 écartées {'pertinence': 47, 'lieu': 1}
     pertinence 0 | Post-Production Lead | remote, Belgium,  Denmark,  France,  Germany,  Ireland,  Net
     pertinence 0 | Senior Product Designer - Compute, Nebius Console | remote, Europe
     pertinence 0 | Senior Product Designer - Feegow (100% remote friendly in Brazil) | remote, Brazil
@@ -592,12 +601,11 @@ Hours – 37.5 hours, Mo
     pertinence 0 | Content Creator | remote, Australia,  New Zealand
     pertinence 0 | Senior/Staff Product Designer | remote, UK
     pertinence 0 | Creative (Graphic Designer) | remote, LATAM
-    pertinence 0 | Senior Product Designer II, Revenue Experimentation | remote, Canada,  USA
     pertinence -21 | Senior Software Engineer (Agentic Search) – Web Rendering (Chromium) | remote, Europe,  Israel
     pertinence -16 | Senior iOS Engineer, Connectivity | remote, USA
     pertinence -16 | Senior iOS Engineer | remote, USA
     pertinence -18 | C++/Rust Graphics and Windowing System Software Engineer - Mir | remote, APAC,  EMEA
-== jobindex: 58 écartées {'pertinence': 58}
+== jobindex: 94 écartées {'pertinence': 94}
     pertinence 0 | Teknisk driftskoordinator | DK <div class="jobsearch-result">
 <div class="PaidJob">
 
@@ -748,83 +756,72 @@ Hours – 37.5 hours, Mo
     pertinence 0 | Teknisk Designer – Infrastruktur | DK <div class="">
 <div class="jobsearch-result">
 <div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Nonfood - Holstebro | DK <div class="jobsearch-result">
+<div class="PaidJob">
+
+<di
+    pertinence 0 | Servicemedarbejder under 18 år til Restaurant - Viborg | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Food og Nearfood - København S | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Bagerudsalget - Vejle | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til delikatessen - Esbjerg N | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Quickfood - Vejle | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Food og Nearfood - Viborg | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Check-out - Slagelse | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til delikatessen - Tilst | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Textile - Hillerød | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til udeområder - Tilst | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Chilled & Frozen - Aalborg SV | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Nonfood - Vejle | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Textile - Vejle | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Chilled & Frozen - Holstebro | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til delikatessen - Greve | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Bagerudsalget - Kolding | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Textile - Randers SØ | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til udeområder - Holstebro | DK <div class="">
+<div class="jobsearch-result">
+<div class=
+    pertinence 0 | Servicemedarbejder under 18 år til Frugt og Grønt - Holstebro | DK <div class="">
+<div class="jobsearch-result">
+<div class=
     pertinence 0 | Chauffør til Shell Holsted Biogas | DK <div class="jobsearch-result">
 <div class="PaidJob">
 
 <di
-    pertinence 0 | PE Senior Specialist | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | Udekørende servicemontør til Øst- og Nordjylland | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | Senior AI Specialist | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | Erfaren teamleder med ansvar for enterprise arkitektur og processer | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | Indkøber | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | Grafisk produktionsmedarbejder – deltid eller freelance (10-20 timer om ugen) | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence -16 | Application Engineer – PDM & AI til CAD | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence -16 | Application Engineer til Edge-Team | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | Privatassurandører til Jylland | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | R&D-servicetekniker hos Siemens Gamesa | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | Senior Specialists - Mechanical, Electrical and Industrialization/Manufacturing Systems | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | HEY er du lærer? Søger du nye udfordringer? Er du en ørn til naturfagene? Så har vi søde b | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | Udvikler, der vil tæt på kunden – og endnu tættere på løsningen | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | It-forretningsarkitekt, der skaber retning og fremdrift i udviklingen | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | Udvikler, der forstår kundens behov – og følger løsningen hele vejen | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence -6 | Global Sales Coordinator | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence -6 | Sales Associate, Royal Copenhagen Magasin Odense (part time) | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-    pertinence 0 | B2B-projektsælger – Jylland & Fyn | DK <div class="jobsearch-result">
-<div class="PaidJob">
-
-<di
-== jobsch: 46 écartées {'pertinence': 46}
+== jobsch: 79 écartées {'pertinence': 79}
     pertinence 0 | Stagiaire graphiste | Genève CH Genève Suisse
     pertinence 0 | DESIGNER HORLOGER (H/F) | La Chaux-de-Fonds CH La Chaux-de-Fonds Suisse
     pertinence -6 | Responsable animation | Pully CH Pully Suisse
@@ -837,13 +834,13 @@ Hours – 37.5 hours, Mo
     pertinence 0 | Assistant Socio-Educatif (H/F) | 1227 Les Acacias CH 1227 Les Acacias Suisse
     pertinence 0 | Auxiliaire de santé | Les Diablerets CH Les Diablerets Suisse
     pertinence -6 | Collaborateur-trice administratif-ve en Ressources humaines | 1700 Fribourg CH 1700 Fribourg Suisse
-    pertinence 0 | Educateur(trice) social(e) au sein de nos CAT | Lausanne CH Lausanne Suisse
     pertinence 0 | Bibliothécaire spécialisé·e - jeunesse à 75% (6 mois) | 1008 Prilly CH 1008 Prilly Suisse
     pertinence 0 | Assistant en soins et santé communautaire ASSC en psychiatrie (H/F) | Les Acacias CH Les Acacias Suisse
+    pertinence 0 | Educateur(trice) social(e) au sein de nos CAT | Lausanne CH Lausanne Suisse
     pertinence 0 | Jugendarbeiter*in 60% | Baden CH Baden Suisse
-    pertinence 0 | Praktikum in der offenen Kinder- und Jugendarbeit (80%) | Jona CH Jona Suisse
-    pertinence 0 | Aide-soignant(e) H/F en psychiatrie région de la Côte vaudoise | 1227 Les Acacias CH 1227 Les Acacias Suisse
     pertinence 0 | Lehrperson Berufskunde MmB für den Fachbereich Fachfrau/-mann Betreuung EFZ | Rheineck CH Rheineck Suisse
+    pertinence 0 | Aide-soignant(e) H/F en psychiatrie région de la Côte vaudoise | 1227 Les Acacias CH 1227 Les Acacias Suisse
+    pertinence 0 | Praktikum in der offenen Kinder- und Jugendarbeit (80%) | Jona CH Jona Suisse
     pertinence 0 | Technicien Qualité Production (H/F) | Genève CH Genève Suisse
     pertinence 0 | Jugendarbeiter/in / 70% - 80% | Thun CH Thun Suisse
     pertinence 0 | Multimedia Content Creator 100% | Luzern CH Luzern Suisse
@@ -852,27 +849,40 @@ Hours – 37.5 hours, Mo
     pertinence -6 | Multimedia Designer:in Digital Marketing (100%) | Neuhausen am Rheinfall CH Neuhausen am Rheinfall Suisse
     pertinence -6 | Responsable d'animation | Villeneuve CH Villeneuve Suisse
     pertinence 0 | Digital & Graphic Designer (Digital, Motion & Print) 80 – 100 % | Zürich CH Zürich Suisse
-    pertinence -5 | Layout & Transients Engineer (m/w/d) | Kriens CH Kriens Suisse
-    pertinence 0 | Monteur/- in / Handwerker/- in | Hinwil CH Hinwil Suisse
-    pertinence -16 | Analog Design Engineer | Stäfa, Schweiz CH Stäfa, Schweiz Suisse
-    pertinence -16 | Embedded Electronics Development Engineer (m/w) | Bülach CH Bülach Suisse
-    pertinence -10 | Entwicklungsingenieur HW | Reiden CH Reiden Suisse
-    pertinence 0 | Mitarbeiter:in Verkauf 50% | Niederbipp CH Niederbipp Suisse
-    pertinence 0 | Mitarbeiter:in Verkauf 40-60% | Eschen CH Eschen Suisse
-    pertinence 0 | Mitarbeiter:in Verkauf 50% | Herzogenbuchsee CH Herzogenbuchsee Suisse
-    pertinence 0 | Mitarbeiter:in Verkauf 40-60% | Willisau CH Willisau Suisse
-    pertinence 0 | Fachspezialist*in Bautechnik 80-100% | Seewen SZ CH Seewen SZ Suisse
-    pertinence 0 | Mitarbeiter:in Verkauf 40-80% | Aarburg CH Aarburg Suisse
-    pertinence 0 | Electronic Technician 80 - 100 % (w/m/d) | Bonaduz CH Bonaduz Suisse
-    pertinence -16 | Development Engineer Electronics with EMV lead | 6036 Dierikon CH 6036 Dierikon Suisse
-    pertinence -16 | Embedded Systems Hardware-Ingenieur:in & technische:r Projektleiter:in 80-100% (all gender | Hitzkirch CH Hitzkirch Suisse
-    pertinence 0 | Mitarbeiter:in Verkauf 60% | Rothenburg CH Rothenburg Suisse
-    pertinence 0 | Mitarbeiter:in Verkauf 50-80% | Oberburg CH Oberburg Suisse
-    pertinence 0 | Schichtleiter:in Verkauf 80-100% | Wil CH Wil Suisse
-    pertinence 0 | Mitarbeiter:in Verkauf 60% | Thalwil<br/>Thalwil CH Thalwil<br/>Thalwil Suisse
-    pertinence 0 | Techniker:in Instandhaltung Prüfstände 80-100 % | Neuheim CH Neuheim Suisse
-== jobtech: 51 écartées {'pertinence': 51}
-    pertinence 3 | Senior Animator | Stockholm SE Stockholm Sverige
+    pertinence -10 | Elektroingenieur Hardware-Entwicklung Motion Control (a) | Frauenfeld CH Frauenfeld Suisse
+    pertinence -16 | R&D ELECTRONICS ENGINEER | Môtiers NE CH Môtiers NE Suisse
+    pertinence 0 | STRATEGIC PURCHASER | Môtiers NE CH Môtiers NE Suisse
+    pertinence -16 | SUPPLIER DEVELOPMENT ENGINEER | Môtiers NE CH Môtiers NE Suisse
+    pertinence 0 | Technischer Mitarbeiter Werkstätten und Living Lab | Nidau CH Nidau Suisse
+    pertinence -16 | Software Engineer - Automation (m/w/d) | Beringen SH CH Beringen SH Suisse
+    pertinence 0 | Lead Go To Market | Baden-Daettwil CH Baden-Daettwil Suisse
+    pertinence -16 | Senior IT Infrastructure Engineer | Villars-sur-Glâne CH Villars-sur-Glâne Suisse
+    pertinence -16 | Power Electronics Engineer for Traction Projects (m/f/d) (80 - 100%) | Untersiggenthal CH Untersiggenthal Suisse
+    pertinence -16 | Senior Power Electronics Engineer for Traction Projects (80 - 100%) (m/f/d) | Untersiggenthal CH Untersiggenthal Suisse
+    pertinence -16 | R&D ENGINEER | Môtiers NE CH Môtiers NE Suisse
+    pertinence 0 | Stagiaire Communication Marque Employeur | Sonceboz CH Sonceboz Suisse
+    pertinence 0 | Stage Médiamaticien(ne) 100% – 6 mois | Palézieux CH Palézieux Suisse
+    pertinence -10 | Elektroingenieur Hardware-Entwicklung Motion Control (a) | Frauenfeld CH Frauenfeld Suisse
+    pertinence -10 | Elektroingenieur Hardware-Entwicklung Motion Control (a) | Frauenfeld CH Frauenfeld Suisse
+    pertinence -16 | Internship Mechatronics Engineer | Haag CH Haag Suisse
+    pertinence -6 | Artwork Creation Manager | Basel CH Basel Suisse
+    pertinence -6 | Multimedia Producer / Mediamatiker:in | Wiler b. Seedorf CH Wiler b. Seedorf Suisse
+    pertinence -6 | Praktikum im Marketing (befristet 9 - 12 Mt.) | Zürich CH Zürich Suisse
+    pertinence -6 | Artwork Creation Manager (m/w) | Basel CH Basel Suisse
+    pertinence 0 | STAGIAIRE GRAPHISTE & POLYGRAPHE (H/F) | Bienne 6 CH Bienne 6 Suisse
+    pertinence 0 | Hochschulpraktikant/-in im Bereich Portfoliomanagement | Bern CH Bern Suisse
+    pertinence -6 | Marketing- und Kommunikationsverantwortliche/n | Lyss CH Lyss Suisse
+    pertinence 0 | Collaboratrice ou collaborateur en production graphique et impression (40 %) | Payerne CH Payerne Suisse
+    pertinence -6 | Sachbearbeiter/in Marketing | Mägenwil CH Mägenwil Suisse
+    pertinence -6 | IT-Redaktion und Administration 80 - 100% (m/w/d) | Zollikofen CH Zollikofen Suisse
+    pertinence 0 | Handwerkliche/r Mitarbeiter/in für unsere Gravurwerkstatt 80 % | Adligenswil CH Adligenswil Suisse
+    pertinence 0 | CHEF/CHEFFE DE PROJET CONSTRUCTION ET RÉNOVATION – 60 % | Zürich CH Zürich Suisse
+    pertinence 0 | Stagiaire universitaire en gestion de portefeuille | Berne CH Berne Suisse
+    pertinence 0 | Spezialist:in Sonderanfertigungen Textiles | Dietikon CH Dietikon Suisse
+    pertinence -6 | Artwork Creation Manager (m/f/d) | Basel CH Basel Suisse
+    pertinence -6 | ASAP - Marketing & Digital Communications Officer (m/f/d) 100% | Zürich CH Zürich Suisse
+    pertinence -6 | Marketing Specialist (On-/Offline & E-Commerce) m/w/d | Benken SG CH Benken SG Suisse
+== jobtech: 143 écartées {'pertinence': 143}
     pertinence -3 | 2D laseroperatör | Ulricehamn SE Ulricehamn Sverige
     pertinence -6 | Wiring Engineer (3D/2D Routing & Schematics) | Göteborg SE Göteborg Sverige
     pertinence -3 | Erfaren 2D-laseroperatör sökes till Jobro i Ulricehamn | Ulricehamn SE Ulricehamn Sverige
@@ -923,6 +933,16 @@ Hours – 37.5 hours, Mo
     pertinence 0 | Creative Designer & AI Creator till I/Store // Göteborg | Mölndal SE Mölndal Sverige
     pertinence 0 | Product Designer - 20455 | Stockholm SE Stockholm Sverige
     pertinence 0 | Propeller Blade Designer / Hydrodynamicist | Kristinehamn SE Kristinehamn Sverige
+    pertinence -6 | Maintenance- and Facility Manager for ABB Motion | Västerås SE Västerås Sverige
+    pertinence -16 | Mechanical Engineer | Lund SE Lund Sverige
+    pertinence -6 | Documentation Team Manager | Västerås SE Västerås Sverige
+    pertinence -16 | Mechanical Engineer | Lund SE Lund Sverige
+    pertinence -8 | Developer | Stockholm SE Stockholm Sverige
+    pertinence -6 | Product Marketing Manager, Growth | Stockholm SE Stockholm Sverige
+    pertinence 0 | Senior Project Controller for ABB Motion | Västerås SE Västerås Sverige
+    pertinence -6 | Sales support specialist Motors & Generators, for ABB | Västerås SE Västerås Sverige
+    pertinence -6 | Area Sales Manager to ABB Motion | Västerås SE Västerås Sverige
+    pertinence -6 | Solutions Marketing Lead, SMB | Stockholm SE Stockholm Sverige
 == platige: 6 écartées {'pertinence': 6}
     pertinence 0 | CHARACTER LEAD / SUPERVISOR – GAME CINEMATICS | PL
     pertinence -6 | Department Producer | PL
@@ -1069,43 +1089,43 @@ Hours – 37.5 hours, Mo
     pertinence 0 | Storyteller: Freelance B2B Interviewer and Writer | remote, EMEA or APAC time zones only
 
 JOURNAL
-16:08:57 smartrecruiters-Ubisoft2 : ok — 196 annonces examinées, 0 retenue pour Joanna.
-16:08:57 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
-16:08:57 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
-16:09:01 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
-16:09:02 afjv : ok — 89 annonces examinées, 1 retenue pour Joanna.
-16:09:03 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
-16:09:04 animatedjobs : ok — 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
-16:09:05 artstation : ok — 103 annonces examinées, 3 retenues pour Joanna.
-16:09:05 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
-16:09:10 eures : ok — 500 annonces examinées, 9 retenues pour Joanna. 10 recherche(s) lue(s).
-16:09:10 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
-16:09:10 careerjet : non_configuree — Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/partners, puis déclarer l’adresse IP du serveur.
-16:09:10 jooble : non_configuree — Clé Jooble à poser dans la chambre (tiroir Mes comptes emploi) : demande gratuite sur jooble.org/api/about, 500 requêtes au total.
-16:09:10 reed : non_configuree — Clé Reed à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur reed.co.uk/developers/jobseeker.
-16:09:11 arbeitnow : ok — 900 annonces examinées, 2 retenues pour Joanna. 3 page(s) lue(s).
-16:09:11 remotive : ok — 33 annonces examinées, 0 retenue pour Joanna. 3 recherche(s) lue(s).
-16:09:16 bundesagentur : ok — 143 annonces examinées, 6 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
-16:09:18 jobtech : ok — 55 annonces examinées, 1 retenue pour Joanna. 5 recherche(s) lue(s) sur 5.
-16:09:19 jobsch : ok — 49 annonces examinées, 2 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
-16:09:20 workingnomads : ok — 42 annonces examinées, 0 retenue pour Joanna.
-16:09:20 themuse : ok — 80 annonces examinées, 0 retenue pour Joanna. 6 page(s) lue(s).
-16:09:22 jobindex : ok — 62 annonces examinées, 2 retenues pour Joanna. 6 recherche(s) lue(s) sur 6.
-16:09:22 coroflot : ok — 30 annonces examinées, 0 retenue pour Joanna.
-16:09:23 aproductions : ok — 5 annonces examinées, 0 retenue pour Joanna.
-16:09:24 platige : ok — 6 annonces examinées, 0 retenue pour Joanna.
-16:09:24 studio100 : ok — 7 annonces examinées, 0 retenue pour Joanna.
-16:09:25 toonboom : ok — 12 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:09:26 animationireland : ok — 10 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:09:26 telegael : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:09:31 skwigly : ok — 18 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:09:31 cartoonbrew : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:09:31 awn : ok — 30 annonces examinées, 0 retenue pour Joanna. 2 article(s) de recrutement repéré(s).
-16:09:31 animationmagazine : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
-16:09:32 himalayas : ok — 336 annonces examinées, 31 retenues pour Joanna. 20 recherche(s) lue(s).
-16:09:33 jobicy : ok — 58 annonces examinées, 1 retenue pour Joanna.
-16:09:34 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
-16:09:34 dribbble : ok — 56 annonces examinées, 1 retenue pour Joanna.
-16:09:34 wwr-design : ok — 25 annonces examinées, 1 retenue pour Joanna.
-16:09:45 reprise : ok — 23 annonces examinées, 16 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
-16:09:45 terminé : 91 annonce(s) en 70.5 s
+16:12:13 smartrecruiters-Ubisoft2 : ok — 196 annonces examinées, 0 retenue pour Joanna.
+16:12:13 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
+16:12:13 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
+16:12:16 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
+16:12:17 afjv : ok — 89 annonces examinées, 1 retenue pour Joanna.
+16:12:18 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
+16:12:19 animatedjobs : ok — 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
+16:12:19 artstation : ok — 103 annonces examinées, 3 retenues pour Joanna.
+16:12:19 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
+16:12:28 eures : ok — 666 annonces examinées, 9 retenues pour Joanna. 14 recherche(s) lue(s).
+16:12:28 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
+16:12:28 careerjet : non_configuree — Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/partners, puis déclarer l’adresse IP du serveur.
+16:12:28 jooble : non_configuree — Clé Jooble à poser dans la chambre (tiroir Mes comptes emploi) : demande gratuite sur jooble.org/api/about, 500 requêtes au total.
+16:12:28 reed : non_configuree — Clé Reed à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur reed.co.uk/developers/jobseeker.
+16:12:29 arbeitnow : ok — 900 annonces examinées, 2 retenues pour Joanna. 3 page(s) lue(s).
+16:12:29 remotive : ok — 33 annonces examinées, 0 retenue pour Joanna. 3 recherche(s) lue(s).
+16:12:31 bundesagentur : ok — 243 annonces examinées, 7 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
+16:12:36 jobtech : ok — 155 annonces examinées, 2 retenues pour Joanna. 7 recherche(s) lue(s) sur 7.
+16:12:37 jobsch : ok — 89 annonces examinées, 2 retenues pour Joanna. 11 recherche(s) lue(s) sur 11.
+16:12:37 workingnomads : ok — 42 annonces examinées, 0 retenue pour Joanna.
+16:12:38 themuse : ok — 80 annonces examinées, 0 retenue pour Joanna. 6 page(s) lue(s).
+16:12:54 jobindex : ok — 102 annonces examinées, 3 retenues pour Joanna. 8 recherche(s) lue(s) sur 8.
+16:12:54 coroflot : ok — 30 annonces examinées, 0 retenue pour Joanna.
+16:12:55 aproductions : ok — 5 annonces examinées, 0 retenue pour Joanna.
+16:12:56 platige : ok — 6 annonces examinées, 0 retenue pour Joanna.
+16:12:57 studio100 : ok — 7 annonces examinées, 0 retenue pour Joanna.
+16:12:57 toonboom : ok — 12 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:58 animationireland : ok — 10 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:58 telegael : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:59 skwigly : ok — 18 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:59 cartoonbrew : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:12:59 awn : ok — 30 annonces examinées, 0 retenue pour Joanna. 2 article(s) de recrutement repéré(s).
+16:12:59 animationmagazine : ok — 20 annonces examinées, 0 retenue pour Joanna. 0 article(s) de recrutement repéré(s).
+16:13:00 himalayas : ok — 336 annonces examinées, 34 retenues pour Joanna. 20 recherche(s) lue(s).
+16:13:01 jobicy : ok — 55 annonces examinées, 1 retenue pour Joanna.
+16:13:01 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
+16:13:02 dribbble : ok — 56 annonces examinées, 1 retenue pour Joanna.
+16:13:02 wwr-design : ok — 25 annonces examinées, 1 retenue pour Joanna.
+16:13:13 reprise : ok — 23 annonces examinées, 16 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
+16:13:13 terminé : 100 annonce(s) en 85.2 s
