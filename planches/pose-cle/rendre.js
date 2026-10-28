@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 (async()=>{const b=await chromium.launch();
 for(const [n,vp] of [['bureau',{width:1440,height:900}],['tel',{width:390,height:844}]]){
 const p=await b.newPage({viewport:vp,hasTouch:n==='tel'});const errs=[];p.on('pageerror',e=>errs.push(String(e)));
-await p.goto('file://'+__dirname+'/index.html');await p.waitForTimeout(500);
+await p.goto('file://'+__dirname+'/index.html?test=1');await p.waitForTimeout(500);
 await p.screenshot({path:`${__dirname}/rendu/pc-${n}-debut.png`});
 // glisser le bras droit
 const box=await p.locator('.piece[data-id="avbrasD"]').boundingBox();
