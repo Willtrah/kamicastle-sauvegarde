@@ -386,3 +386,4 @@ Recherche menée après l'échec répété des clés. L'API « Offres d'emploi �
 
 ## 28 octobre 2026 — Adzuna élargi aux trois spécialités (Claude)
 En attendant l'accès à France Travail, Adzuna devient la source principale : recherches étendues au cut-out, au layout/posing, au character design, au mapping et à la régie vidéo, et ajout de la Suisse. 30 recherches par passage (limite gratuite d'Adzuna : largement tenable).
+Complément (même jour) : Adzuna n'est plus gratuit. L'inscription donne 25 appels d'essai ; l'accès complet coûte 8 £ par mois (5 000 appels par mois, 500 par jour). La veille lit donc au plus 16 recherches par relecture, la France à chaque fois et les autres pays par rotation (mémo `adzuna_tour.json`), pour tenir dans les deux quotas. Les textes de la chambre le disent.
