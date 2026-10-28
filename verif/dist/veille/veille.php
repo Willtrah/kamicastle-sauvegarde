@@ -66,7 +66,7 @@ const HOTES_OK = [
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
     'dribbble.com', 'weworkremotely.com',
-    'www.artstation.com', 'himalayas.app', 'jobicy.com', 'remoteok.com', 'europa.eu', 'animatedjobs.com',
+    'www.artstation.com', 'himalayas.app', 'jobicy.com', 'remoteok.com', 'europa.eu', 'animatedjobs.com', 'www.animatedjobs.com',
 ];
 const EUROPE = ['FR', 'BE', 'LU', 'CH', 'ES', 'PT', 'DE', 'NL', 'DK', 'SE', 'NO', 'FI', 'IE', 'GB', 'IT', 'PL', 'CZ', 'HU', 'AT', 'CY', 'MT', 'GR', 'EE', 'LV', 'LT', 'RO', 'BG', 'SK', 'SI', 'HR', 'IS'];
 const FRANCOPHONE = ['FR', 'BE', 'LU', 'CH'];
@@ -703,7 +703,11 @@ function source_animatedjobs(): array
 {
     $src = ['id' => 'animatedjobs', 'nom' => 'AnimatedJobs'];
     $etat = nouvel_etat_source('animatedjobs', 'AnimatedJobs', 'page_publique', 'Annonces d’animation 2D et 3D, studios du monde entier');
+    // Le site répond parfois très lentement depuis l'hébergeur : on retente sur l'autre nom d'hôte.
     $r = http_get('https://animatedjobs.com/sitemap-jobs.xml', 40);
+    if ($r['code'] !== 200 || strpos($r['corps'], '<urlset') === false) {
+        $r = http_get('https://www.animatedjobs.com/sitemap-jobs.xml', 40);
+    }
     if ($r['code'] !== 200 || strpos($r['corps'], '<urlset') === false) {
         return ['offres' => [], 'etat' => etat_erreur($etat, 'plan du site indisponible ' . $r['code'] . ' ' . $r['erreur'])];
     }
