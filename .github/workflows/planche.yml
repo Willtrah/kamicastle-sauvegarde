@@ -26,9 +26,9 @@ jobs:
       - name: Rendu
         run: |
           mkdir -p planches/typo/rendu /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.48.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
-          cd $GITHUB_WORKSPACE && NODE_PATH=/tmp/pw/node_modules node planches/typo/rendre.js && mkdir -p planches/v2-claude/rendu && NODE_PATH=/tmp/pw/node_modules node planches/v2-claude/rendre.js && NODE_PATH=/tmp/pw/node_modules node planches/v2-claude/rendre-peint.js && mkdir -p planches/pose-cle/rendu && NODE_PATH=/tmp/pw/node_modules node planches/pose-cle/rendre.js && ls planches/v2-claude/rendu planches/pose-cle/rendu
+          cd $GITHUB_WORKSPACE && NODE_PATH=/tmp/pw/node_modules node planches/typo/rendre.js && mkdir -p planches/v2-claude/rendu && NODE_PATH=/tmp/pw/node_modules node planches/v2-claude/rendre.js && NODE_PATH=/tmp/pw/node_modules node planches/v2-claude/rendre-peint.js && mkdir -p planches/pose-cle/rendu && NODE_PATH=/tmp/pw/node_modules node planches/pose-cle/rendre.js && node planches/autonome.js && ls planches/v2-claude/rendu planches/pose-cle/rendu
       - name: Enregistrer
         run: |
           git config user.name claude-bot; git config user.email noreply@anthropic.com
-          git add planches/typo/rendu planches/v2-claude/rendu planches/pose-cle/rendu && git commit -m "rendu de la planche" || true
+          git add planches/typo/rendu planches/v2-claude/rendu planches/pose-cle/rendu planches/autonome && git commit -m "rendu de la planche" || true
           git push
