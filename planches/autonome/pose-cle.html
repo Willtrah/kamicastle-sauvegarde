@@ -115,13 +115,14 @@ function poser(m,A){const P=articulations(A);for(const id of ORDRE)m[id].setAttr
 // attaches parisiennes et zones de prise (invisibles) pour attraper chaque pièce
 const attache={},prise={};
 for(const [id] of OS){if(id!=='torse')attache[id]=el('circle',{r:5.5,fill:'url(#laiton)',stroke:'#4a3512','stroke-width':1},gAttaches);
- prise[id]=id==='tete'?el('circle',{r:62,fill:'transparent',class:'piece',tabindex:0,'data-id':id,role:'slider','aria-label':NOMS[id]},gPrise):el('line',{stroke:'transparent','stroke-width':id.startsWith('tibia')?58:id==='torse'?120:46,'stroke-linecap':'round',class:'piece',tabindex:0,'data-id':id,role:'slider','aria-label':NOMS[id]},gPrise)}
+ prise[id]=id==='tete'?el('circle',{r:62,fill:'transparent',class:'piece',tabindex:0,'data-id':id,role:'slider','aria-valuemin':-180,'aria-valuemax':180,'aria-label':NOMS[id]},gPrise):el('line',{stroke:'transparent','stroke-width':id.startsWith('tibia')?58:id==='torse'?120:46,'stroke-linecap':'round',class:'piece',tabindex:0,'data-id':id,role:'slider','aria-valuemin':-180,'aria-valuemax':180,'aria-label':NOMS[id]},gPrise)}
 gPrise.prepend(prise.torse);
 let niv=0,etape=0,abs={...REPOS},cible={},verrou={},t0=0,total=0,fugitif=false,poses=[],enCours=true,actif=null;
 function rendre(){const P=poser(vue,abs);let n=0;
  for(const [id] of OS){if(attache[id]){attache[id].setAttribute('cx',P[id].x);attache[id].setAttribute('cy',P[id].y)}
   const b=bout(id,abs,P);if(id==='tete'){const w=rot({x:0,y:-120*ECH},rad(-(abs.tete-A0.tete)));prise.tete.setAttribute('cx',P.tete.x+w.x);prise.tete.setAttribute('cy',P.tete.y+w.y)}
   else{prise[id].setAttribute('x1',P[id].x);prise[id].setAttribute('y1',P[id].y);prise[id].setAttribute('x2',b.x);prise[id].setAttribute('y2',b.y)}
+  const lv=((local(id,abs)%360)+540)%360-180;prise[id].setAttribute('aria-valuenow',Math.round(lv));prise[id].setAttribute('aria-valuetext',NOMS[id]+' : '+Math.round(lv)+' degrés, '+(ecart(local(id,abs),local(id,cible))<TOL?'juste':'écart '+Math.round(ecart(local(id,abs),local(id,cible)))+' degrés'));
   const juste=ecart(local(id,abs),local(id,cible))<TOL;vue[id].classList.toggle('juste',juste);if(juste)n++}
  document.getElementById('justes').textContent=n+'/10';document.getElementById('jauge').style.width=(justesse()*100).toFixed(0)+'%';return n}
 function justesse(){let s=0;for(const [id] of OS)s+=Math.max(0,1-ecart(local(id,abs),local(id,cible))/60);return s/OS.length}
@@ -144,7 +145,7 @@ setInterval(()=>{if(enCours)$('temps').textContent=((performance.now()-t0)/1000)
 function valider(parfaite){if(!enCours)return;enCours=false;actif=null;const s=Math.round(justesse()*100);const sec=(performance.now()-t0)/1000;const bonus=Math.max(0,Math.round(40-sec*2));const pts=s+(s>=80?bonus:0)+(fugitif&&s>=80?20:0);
  const sp=$('scorePose');$('scoreVal').textContent=s;sp.classList.remove('montre');void sp.offsetWidth;sp.querySelector('path').style.display=s>=80?'':'none';sp.classList.add('montre');
  $('bandeau').textContent=s>=80?(parfaite?'Pose clé !':'Pose retenue'):'Pas encore juste';$('bandeau').classList.add('montre');
- if(s>=80){total+=pts;poses[etape]={...cible};son(660,.12,'sine',.12);setTimeout(()=>son(990,.18,'sine',.1),120)}else son(220,.15,'sawtooth',.05);
+ if(s>=80){total+=pts;poses[etape]={...abs}; /* la pose réellement faite par le joueur */son(660,.12,'sine',.12);setTimeout(()=>son(990,.18,'sine',.1),120)}else son(220,.15,'sawtooth',.05);
  $('total').textContent=total;gFantome.style.opacity=1;
  setTimeout(()=>{sp.classList.remove('montre');$('bandeau').classList.remove('montre');if(s<80){enCours=true;return}etape++;if(etape<3)chargerPose();else finirNiveau()},s>=80?1300:1100)}
 function finirNiveau(){$('boutonsJeu').style.display='none';$('consigne').style.display='none';$('fin').classList.add('montre');gFantome.style.opacity=0;
@@ -159,5 +160,5 @@ $('fantome').onclick=e=>{fugitif=!fugitif;e.target.textContent='Fantôme fugitif
 $('rejouerScene').onclick=jouerScene;
 $('suivant').onclick=()=>{niv=(niv+1)%NIVEAUX.length;etape=0;total=0;poses=[];abs={...REPOS};$('total').textContent=0;$('fin').classList.remove('montre');$('boutonsJeu').style.display='';$('consigne').style.display='';chargerPose()};
 gPelure.style.opacity=0;chargerPose();
-window.__poser=()=>{abs=absDepuisLocal(Object.fromEntries(OS.map(([id])=>[id,local(id,cible)])));rendre()};
+if(new URLSearchParams(location.search).has('test'))window.__poser=()=>{abs=absDepuisLocal(Object.fromEntries(OS.map(([id])=>[id,local(id,cible)])));rendre()};
 </script></body></html>
