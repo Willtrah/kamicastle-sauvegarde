@@ -460,3 +460,4 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Non touché : App.tsx, index.css, fichiers L1/L2 de Codex, collecteur. Aucun import ajouté dans l'application.
 - Tests : `client/src/v2/decor/DecorPeint.test.tsx` (6 cas) ; check/test/build lancés par le workflow d'essai (npm hors service dans le conteneur de Claude).
 - Reste : police Dela auto-hébergée (L3), raccordement par Codex, événements rares par ambiance, plans avant à relire visuellement.
+- 28 oct., 23 h 40 (Claude) : corrections demandées par Astra. Pause et mouvement réduit = changement de décor immédiat ; la préférence est suivie en direct (les plans reviennent à zéro) ; aucune image dessinée onglet masqué. MotKami `court="auto"` en CSS. Plaque Sakura remplacée par `sakura-04` (prune froide, rose poudré, rivière nacrée, sans rouge) pour la distinguer de Nexus. 4 tests de plus.

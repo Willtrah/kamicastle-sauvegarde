@@ -25,10 +25,10 @@ export interface PlaqueDecor {
 }
 
 export const PLAQUES: Record<AmbianceDecor, PlaqueDecor> = {
-  nuit: { nom: 'Nuit', cadrage: '62% 66%', cadrageTelephone: '49% 60%', lumiere: '#FFB36B', accent: '#F1E2C2', ombre: '#070A1E' },
+  nuit: { nom: 'Nuit', cadrage: '62% 66%', cadrageTelephone: '60% 60%', lumiere: '#FFB36B', accent: '#F1E2C2', ombre: '#070A1E' },
   nexus: { nom: 'Nexus', cadrage: '4% 70%', cadrageTelephone: '84% 58%', lumiere: '#FF5A3C', accent: '#FF8A6B', ombre: '#120201' },
   glace: { nom: 'Glace', cadrage: '70% 60%', cadrageTelephone: '94% 56%', lumiere: '#8FE8F0', accent: '#E8F4FF', ombre: '#04122A' },
-  sakura: { nom: 'Sakura', cadrage: '60% 60%', cadrageTelephone: '86% 55%', lumiere: '#FFC36E', accent: '#F7B8C8', ombre: '#2A0A1A' },
+  sakura: { nom: 'Sakura', cadrage: '60% 62%', cadrageTelephone: '88% 58%', lumiere: '#F3C9E6', accent: '#F7B8D0', ombre: '#170A2A' },
 };
 
 /** Durée du changement de décor (châssis de théâtre), dessiné à 12 images par seconde. */
