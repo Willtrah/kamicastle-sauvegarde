@@ -394,3 +394,4 @@ Complément (même jour) : Adzuna n'est plus gratuit. L'inscription donne 25 app
 
 ## 28 octobre 2026 — Correction : France Travail, Himalayas et EURES cassés par la phrase d'Adzuna (Claude)
 La nouvelle phrase d'état écrite pour Adzuna (« … sur N recherches ») avait été recopiée dans trois autres sources qui n'ont pas la variable `$toutes` : Himalayas et EURES tombaient en erreur sur le site publié (`count(): null given`). Phrase d'origine rétablie partout sauf dans `source_adzuna`.
+Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente (le plan du site répond pourtant normalement depuis un navigateur). Deuxième tentative ajoutée sur www.animatedjobs.com. Après correction d'Himalayas et EURES, le site publié affiche 83 offres (44 en historique).
