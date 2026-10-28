@@ -1,0 +1,55 @@
+/* Lot L1 V2 — premier écran utile.
+   Barre du haut en une ligne (Ambiance, pause, chambre) ; sur téléphone, la recherche et le tri
+   restent visibles et la première offre arrive avant le défilement. Rien n'est supprimé : les
+   éléments secondaires de l'accueil passent seulement après les offres. */
+
+.filtres-rapides{display:contents}
+.recherche-rapide{display:none}
+.decor-pause-icone{font-size:.8em;letter-spacing:-.1em}
+.decor-pause{display:inline-flex;align-items:center;gap:8px}
+
+@media (max-width:700px){
+  /* Barre du haut : une seule ligne de boutons de 44 px. */
+  .shell .topbar{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 10px;margin-bottom:12px}
+  .shell .topbar-identite > span:last-child{display:none}
+  .shell .topbar-actions{flex-wrap:nowrap;justify-content:flex-end;gap:8px}
+  .shell .topbar-actions .decor-pause,.shell .topbar-actions .chambre-entree{min-width:44px;min-height:44px;justify-content:center;padding:0 12px}
+  .decor-pause-texte,.chambre-texte{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* Page Offres : titre compact, recherche et filtres sur une ligne, tri visible, historique après la liste. */
+  .shell[data-page="offres"] .page-heading{padding-top:4px;padding-bottom:6px}
+  .shell[data-page="offres"] .page-heading .page-context,
+  .shell[data-page="offres"] .page-heading .veille-ligne{display:none}
+  .shell[data-page="offres"] .page-heading h1{font-size:2rem;line-height:1.05;margin:0}
+  .shell :is([data-page="offres"],[data-page="today"]) .filtres-rapides{display:flex;align-items:center;gap:8px}
+  .shell :is([data-page="offres"],[data-page="today"]) .recherche-rapide{display:block;flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:12px;
+    border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:var(--lecture-fond,rgba(5,5,14,.8));color:inherit;font:inherit}
+  .shell .filtres-rapides .filter-toggle{width:auto;flex:none;white-space:nowrap;min-height:44px;font-size:.86rem}
+  .shell .filters{margin-bottom:10px}
+  .shell .results{display:flex;flex-direction:column}
+  .shell .results > .historique-offres{order:9;margin-top:16px}
+  .shell .results-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+  .shell .results-heading h2{font-size:1.15rem;margin:0}
+  .shell .results-heading .results-ordre{display:none}
+
+  /* Accueil immersif : mot, titre et chiffres, puis les offres ; le reste suit, sans disparaître. */
+  html[data-presentation="immersif"] .shell[data-page="today"]{display:flex;flex-direction:column}
+  html[data-presentation="immersif"] .shell[data-page="today"] :is(.astral-deck-unified,.hero,.hero-text){display:contents}
+  html[data-presentation="immersif"] .shell[data-page="today"] .topbar-identite,
+  html[data-presentation="immersif"] .shell[data-page="today"] .deck-blue-signature-right,
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .page-context{display:none}
+  html[data-presentation="immersif"] .shell[data-page="today"] .mot-kami{order:1;margin:0 0 4px}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > h1{order:2;font-size:1.9rem;line-height:1.05;margin:0 0 6px}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .intro{order:3;margin:0 0 12px}
+  html[data-presentation="immersif"] .shell[data-page="today"] .board{order:4}
+  html[data-presentation="immersif"] .shell[data-page="today"] .board .filters{display:none}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-paths{order:5}
+  html[data-presentation="immersif"] .shell[data-page="today"] .day-sheet{order:6}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .veille-ligne{order:7}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-search-hub{order:8}
+  html[data-presentation="immersif"] .shell[data-page="today"] .villes-rapides{order:9}
+  html[data-presentation="immersif"] .shell[data-page="today"] .stage{order:10}
+  html[data-presentation="immersif"] .shell[data-page="today"] .kami-stories-bar{order:11}
+  html[data-presentation="immersif"] .shell[data-page="today"] .pellicule{order:12}
+  html[data-presentation="immersif"] .shell[data-page="today"] > :is(.error,.notice){order:0}
+}
