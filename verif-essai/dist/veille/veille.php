@@ -1632,7 +1632,8 @@ function jeton_france_travail(string $id, string $secret): array
     unset($ch);
     $j = is_string($corps) ? json_decode($corps, true) : null;
     $jeton = is_array($j) ? (string)($j['access_token'] ?? '') : '';
-    return $jeton !== '' ? [$jeton, ''] : ['', 'jeton refusé (HTTP ' . $code . ')'];
+    $cause = is_array($j) ? preg_replace('/[^a-z_]/', '', strtolower((string)($j['error'] ?? ''))) : '';
+    return $jeton !== '' ? [$jeton, ''] : ['', 'jeton refusé (HTTP ' . $code . ($cause !== '' ? ', ' . $cause : '') . ')'];
 }
 
 const FT_RECHERCHES = ['animateur 2D', 'animation 2D', 'animatrice', 'storyboard', 'layout animation', 'motion design', 'motion designer',
