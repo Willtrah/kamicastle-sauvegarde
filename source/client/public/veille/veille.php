@@ -2326,7 +2326,7 @@ function source_jobsch(): array
     $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces du premier site d’emploi suisse');
     $urls = [];
     foreach (JOBSCH_RECHERCHES as $m) {
-        $urls[] = 'https://www.jobs.ch/api/v1/public/search?' . http_build_query(['query' => $m, 'rows' => 50]);
+        $urls[] = 'https://www.jobs.ch/api/v1/public/search?' . http_build_query(['query' => $m]);
     }
     $pages = http_multi($urls, 3, 25);
     $brutes = [];
