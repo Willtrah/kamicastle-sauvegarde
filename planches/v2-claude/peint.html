@@ -20,6 +20,7 @@ html,body{background:var(--nuit2);color:var(--encre);font:400 17px/1.5 Atk,syste
 .lune:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#c9a45c 55%,#7a5a22);box-shadow:1px 2px 2px rgba(0,0,0,.5)}
 @media (min-width:701px){.scene{overflow:visible;height:calc(100vh + 150px)}.scene .haut{position:absolute;left:0;right:0;top:0;height:100vh;overflow:hidden}.feuilles{bottom:auto;top:calc(100vh - 250px)}.pied{bottom:auto;top:calc(100vh - 54px)}}
 html,body{background:var(--av3)!important}
+.phrase,.chiffres,.surtitre{text-shadow:0 1px 2px rgba(5,4,20,.9),0 2px 18px rgba(5,4,20,.75)}
 /* plaques peintes GenTube + plans avant découpés en code */
 .plaque{position:absolute;inset:-5% -4% -3% -4%;background:var(--img) var(--pos,center 62%)/cover no-repeat;will-change:transform}
 .plaque.cache{visibility:hidden}
@@ -84,6 +85,9 @@ nav .amb i{width:10px;height:10px;border-radius:50%;background:var(--kraft);box-
  .titre{left:18px;top:74px}.mot{font-size:104px}.phrase{font-size:17px;margin-top:12px;max-width:28ch}
  .chiffres{gap:22px;margin-top:14px}.chiffres strong{font-size:38px}
  .plaque{inset:0 -12% 0 -12%}
+ #plaqueNexus{--pos:80% 62%!important}
+ svg.plan{width:250%;left:-75%}
+ .legende{top:auto;bottom:8px;position:fixed}
  .table{display:none}
  .feuilles{position:relative;right:auto;bottom:auto;flex-direction:column;align-items:stretch;gap:22px;padding:0 18px;margin-top:-34px}
  .feuille{width:auto}.feuille:nth-child(3){display:none}
