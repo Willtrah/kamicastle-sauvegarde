@@ -19,14 +19,17 @@ essai() {
 }
 export -f essai
 tr ' ' '\n' < sonde/studios.txt | grep -v '^$' | sort -u | xargs -P 16 -I{} bash -c 'essai {}' | awk '$3>0' | sort
-echo "=== ECHANTILLONS"
-while read -r u; do
-  [ -z "$u" ] && continue
-  echo "##### $u"
-  curl -s -m 20 -L -A 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)' "$u" > /tmp/e.bin
-  if head -c 1 /tmp/e.bin | grep -q '[\[{]'; then
-    jq -c 'if type=="array" then {type:"array",n:length,premier:.[0]} else {cles:keys, premier:((.results // .jobs // .data // .items // .)|if type=="array" then .[0] else . end)} end' /tmp/e.bin 2>/dev/null | cut -c1-2500
-  else
-    grep -o '<item>.*' /tmp/e.bin | head -c 1 >/dev/null; python3 -c "import re,sys;t=open('/tmp/e.bin',encoding='utf-8',errors='replace').read();m=re.search(r'<item>(.*?)</item>',t,re.S);print((m.group(1) if m else t[:800])[:2000])"
+echo "=== PAGES"
+probe() {
+  u="$1"
+  out=$(curl -s -m 12 -L -A 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)' -o /tmp/p.$$ -w '%{http_code} %{url_effective}' "$u")
+  code=${out%% *}
+  if [ "$code" = 200 ]; then
+    jp=$(grep -c 'JobPosting' /tmp/p.$$); it=$(grep -c '<item' /tmp/p.$$)
+    ats=$(grep -oE '(jobs\.lever\.co|boards\.greenhouse\.io|job-boards\.greenhouse\.io|jobs\.ashbyhq\.com|apply\.workable\.com|[a-z0-9-]+\.recruitee\.com|[a-z0-9-]+\.teamtailor\.com|[a-z0-9-]+\.jobs\.personio\.(de|com)|[a-z0-9-]+\.bamboohr\.com|jobs\.smartrecruiters\.com/[A-Za-z0-9]+|careers\.werecruit\.io/[a-z]+/[a-z0-9-]+|welcometothejungle\.com/[a-z]+/companies/[a-z0-9-]+|taleez\.com/careers/[a-z0-9-]+|jobs\.flatchr\.io/[a-z0-9-]+|[a-z0-9-]+\.softgarden\.io|join\.com/companies/[a-z0-9-]+|[a-z0-9-]+\.breezy\.hr|[a-z0-9-]+\.factorialhr\.[a-z]+|[a-z0-9-]+\.homerun\.co|[a-z0-9-]+\.workable\.com)' /tmp/p.$$ | sort -u | tr '\n' ' ')
+    [ "$jp" -gt 0 ] || [ "$it" -gt 0 ] || [ -n "$ats" ] && echo "OK jsonld=$jp items=$it ats=[$ats] $u -> ${out#* }"
   fi
-done < sonde/urls.txt
+  rm -f /tmp/p.$$
+}
+export -f probe
+grep -v '^$' sonde/urls.txt | xargs -P 16 -I{} bash -c 'probe {}' | sort
