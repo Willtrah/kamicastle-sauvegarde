@@ -1,0 +1,26 @@
+/* Lot L4 V2 — plateau peint. Tout est préfixé « decor- » : aucun sélecteur existant n'est touché. */
+.decor-peint{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--decor-ombre,#070A1E);contain:strict}
+.decor-plaque{position:absolute;inset:0}
+.decor-fond,.decor-avant{position:absolute;display:block;max-width:none;user-select:none;will-change:translate}
+.decor-fond,.decor-avant{inset:-3%;width:106%;height:106%;object-fit:cover;object-position:var(--cadrage)}
+/* Le plan avant est la même image, transparente au-dessus de sa propre crête : à l'arrêt, il se
+   superpose exactement à la plaque ; une ombre très douce le sépare du fond quand il glisse. */
+.decor-avant{filter:drop-shadow(0 -5px 8px color-mix(in srgb,var(--decor-ombre,#000) 50%,transparent))}
+.decor-voile{position:absolute;inset:0;background:
+ radial-gradient(70% 80% at 6% 26%,color-mix(in srgb,var(--decor-ombre,#000) 70%,transparent),color-mix(in srgb,var(--decor-ombre,#000) 22%,transparent) 55%,transparent 78%),
+ linear-gradient(180deg,transparent 58%,color-mix(in srgb,var(--decor-ombre,#000) 40%,transparent))}
+
+/* Châssis de théâtre, 9 images à 12 i/s */
+.decor-plaque--sort{animation:decor-sortie .75s steps(9) forwards;z-index:0}
+.decor-plaque--entre{animation:decor-entree .75s steps(9) both;z-index:1}
+@keyframes decor-sortie{to{transform:translateY(108%) rotate(1deg)}}
+@keyframes decor-entree{from{transform:translateY(-108%) rotate(-1deg)}to{transform:none}}
+
+@media (max-width:700px){
+ .decor-fond,.decor-avant{object-position:var(--cadrage-tel)}
+}
+@media (prefers-reduced-motion:reduce){
+ .decor-plaque--sort,.decor-plaque--entre{animation:none}
+ .decor-plaque--sort{display:none}
+ .decor-fond,.decor-avant{translate:none!important}
+}

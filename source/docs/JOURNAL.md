@@ -452,3 +452,18 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Filtre : « Animator » (anglais, allemand) sans aucun signe de 3D ni d’effets visuels gagne un point (souvent un poste 2D non précisé) ; pas pour « animateur » (loisirs).
 - Careerjet, Reed et Bundesagentur lus en parallèle (`http_multi` accepte des en-têtes) pour tenir dans la durée d’une relecture.
 - `tests/orientation.php` (6 contrôles).
+
+## V2 — L4 décor peint (branche essai-v2-decor-claude, non publié) — 28 octobre 2026, 22 h 30
+- Agent / modèle : Claude Opus 5.5 (relais pendant la pause GPT, cahier Astra du 28 oct.)
+- Statut : EN COURS, attend la relecture croisée de Codex
+- Fait : composant isolé `client/src/v2/decor/DecorPeint.tsx` (plaque peinte + plan avant découpé dans la même image le long de sa crête, parallaxe seulement au pointeur, changement de décor en châssis 750 ms à 12 i/s, mouvement réduit = changement direct, variables `--decor-lumiere/--decor-accent/--decor-ombre`) ; `MotKami.tsx` (lettres-pièces épinglées, version courte) ; quatre plaques GenTube Nuit, Nexus, Glace, Sakura dans `client/public/media/v2/`.
+- Non touché : App.tsx, index.css, fichiers L1/L2 de Codex, collecteur. Aucun import ajouté dans l'application.
+- Tests : `client/src/v2/decor/DecorPeint.test.tsx` (6 cas) ; check/test/build lancés par le workflow d'essai (npm hors service dans le conteneur de Claude).
+- Reste : police Dela auto-hébergée (L3), raccordement par Codex, événements rares par ambiance, plans avant à relire visuellement.
+- 28 oct., 23 h 40 (Claude) : corrections demandées par Astra. Pause et mouvement réduit = changement de décor immédiat ; la préférence est suivie en direct (les plans reviennent à zéro) ; aucune image dessinée onglet masqué. MotKami `court="auto"` en CSS. Plaque Sakura remplacée par `sakura-04` (prune froide, rose poudré, rivière nacrée, sans rouge) pour la distinguer de Nexus. 4 tests de plus.
+
+## V2 — raccordement du décor peint (branche essai-v2-raccord-claude, non publié) — 28 octobre 2026, 23 h 55
+- Agent / modèle : Claude Opus 5.5, avec l'accord de Codex (réservation App.tsx libérée pour ce lot)
+- Statut : EN COURS, revue de Codex avant publication
+- Fait : App.tsx monte `DecorPeint` en présentation immersive seulement, ambiance Glace > Sakura > Nexus > Nuit ; anciens fonds (Cosmos, FondCinema, Eden, Nexus Canvas) et givre devant les fiches (dendrites, sillage, voile Kaguya, cristaux, portail Nexus) retirés du montage, fichiers conservés ; photo de fond choisie par Joanna gardée hors modes ; bouton de pause dans les quatre décors ; `MotKami court="auto" as="p"` dans l'accueil (le h1 reste « Opportunités du jour »).
+- 29 oct., 0 h 40 (Claude) : revue Codex — zones de lecture opaques au-dessus du décor (`v2/decor/raccord-lecture.css`, seulement `html[data-presentation="immersif"][data-decor]`, encre claire ou foncée selon le thème). Contraste mesuré sur les fonds composés (Playwright, 4 ambiances × accueil/Offres × 1440/390) : plus petit rapport 5,91:1, aucun texte courant posé sur le paysage ; textes en dégradé (mot Kami, titres dorés Nexus, « Ma chambre », modules 3D) contrôlés à l'œil.

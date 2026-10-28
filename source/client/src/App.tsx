@@ -1,9 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { PresentationSite, lirePresentation, type Presentation } from './components/PresentationSite';
-import { CosmosCanvas } from './components/CosmosCanvas';
 import { SignatureKami } from './components/SignatureKami';
 import { GlypheAtelier } from './components/GlypheAtelier';
-import { FondCinema, ambianceEnPause, reglerPauseAmbiance, EVENEMENT_AMBIANCE } from './components/FondCinema';
+import { ambianceEnPause, reglerPauseAmbiance, EVENEMENT_AMBIANCE } from './components/FondCinema';
 import { profil } from '../../shared/profil-joanna';
 import { champsARemplir } from '../../shared/profil';
 import { analyserOffre } from '../../collector/scoring/score';
@@ -24,11 +23,10 @@ const PlaneteKami = lazy(() => import('./components/PlaneteKami'));
 const SanctuaireKami = lazy(() => import('./components/SanctuaireKami'));
 import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSound, playNexusActivationSound, prepareIceSound, stopIceSound, isStudioSoundEnabled, setStudioSoundEnabled } from './utils/sound';
 import { jouerCarillonKawaii, parlerVoixKami } from './utils/voix-kami';
-import { FrostCursorWake } from './components/FrostCursorWake';
-import { FrostDendrites } from './components/FrostDendrites';
-import { NexusCanvas } from './components/NexusCanvas';
-import { EdenSakuraCanvas } from './components/EdenSakuraCanvas';
-import { SCENES_DECOR, FondPhoto } from './decors';
+import { FondPhoto } from './decors';
+import { DecorPeint, type AmbianceDecor } from './v2/decor/DecorPeint';
+import { MotKami } from './v2/decor/MotKami';
+import './v2/decor/raccord-lecture.css';
 import { urlMedia } from './studio/api';
 import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireTeinteVisiteur, lireFusion, lireNexus, lireTeinteVisiteur, reinitialiserFusionZero, teinteAffichee } from './nexus';
 import { KamiBaladeuse } from './components/KamiBaladeuse';
@@ -78,53 +76,6 @@ function SakuraIcon() {
       <path d="M6.4 19.8c-.3-3 1-5.3 4-5.6.7 2.9-1.2 5-4 5.6Z"/>
       <path d="M3 9c2.8-1.2 5.4-.7 6.6 2.1C7 12.7 4.5 11.5 3 9Z"/>
     </svg>
-  );
-}
-/** Clusters de Cristaux de Quartz / Glace 3D Bioluminescents aux coins inférieurs (WA0081 & WA0088) */
-function FrostCrystalClusters() {
-  return (
-    <>
-      <svg className="frost-crystal-cluster frost-cluster-left" viewBox="0 0 260 320" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="iceSpireLitL" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95"/>
-            <stop offset="38%" stopColor="#67e8f9" stopOpacity="0.85"/>
-            <stop offset="100%" stopColor="#0e7490" stopOpacity="0.9"/>
-          </linearGradient>
-          <linearGradient id="iceSpireShadeL" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0.88"/>
-            <stop offset="50%" stopColor="#0284c7" stopOpacity="0.78"/>
-            <stop offset="100%" stopColor="#04162e" stopOpacity="0.95"/>
-          </linearGradient>
-        </defs>
-        {/* Pointe principale haute gauche */}
-        <polygon points="-10,330 22,120 78,25 64,195" fill="url(#iceSpireLitL)"/>
-        <polygon points="78,25 104,135 68,330 -10,330 64,195" fill="url(#iceSpireShadeL)"/>
-        <polyline points="22,120 78,25 64,195 -10,330" stroke="#ffffff" strokeWidth="1.6" strokeOpacity="0.9"/>
-        {/* Pointe secondaire inclinée vers la droite */}
-        <polygon points="35,330 92,165 156,95 128,235" fill="url(#iceSpireLitL)"/>
-        <polygon points="156,95 168,185 112,330 35,330 128,235" fill="url(#iceSpireShadeL)"/>
-        <polyline points="92,165 156,95 128,235 35,330" stroke="#e0f2fe" strokeWidth="1.4" strokeOpacity="0.88"/>
-        {/* Pointe courte d'avant-plan */}
-        <polygon points="88,330 142,225 198,180 172,275" fill="url(#iceSpireLitL)"/>
-        <polygon points="198,180 205,242 158,330 88,330 172,275" fill="url(#iceSpireShadeL)"/>
-        <polyline points="142,225 198,180 172,275" stroke="#ffffff" strokeWidth="1.2"/>
-      </svg>
-      <svg className="frost-crystal-cluster frost-cluster-right" viewBox="0 0 260 320" fill="none" aria-hidden="true">
-        {/* Pointe principale haute droite */}
-        <polygon points="270,330 238,118 182,22 196,192" fill="url(#iceSpireLitL)"/>
-        <polygon points="182,22 156,132 192,330 270,330 196,192" fill="url(#iceSpireShadeL)"/>
-        <polyline points="238,118 182,22 196,192 270,330" stroke="#ffffff" strokeWidth="1.6" strokeOpacity="0.9"/>
-        {/* Pointe secondaire inclinée vers la gauche */}
-        <polygon points="225,330 168,162 104,92 132,232" fill="url(#iceSpireLitL)"/>
-        <polygon points="104,92 92,182 148,330 225,330 132,232" fill="url(#iceSpireShadeL)"/>
-        <polyline points="168,162 104,92 132,232 225,330" stroke="#e0f2fe" strokeWidth="1.4" strokeOpacity="0.88"/>
-        {/* Pointe courte d'avant-plan */}
-        <polygon points="172,330 118,222 62,178 88,272" fill="url(#iceSpireLitL)"/>
-        <polygon points="62,178 55,240 102,330 172,330 88,272" fill="url(#iceSpireShadeL)"/>
-        <polyline points="118,222 62,178 88,272" stroke="#ffffff" strokeWidth="1.2"/>
-      </svg>
-    </>
   );
 }
 const navigation=[['today','Aujourd’hui'],['offres','Offres'],['ajouter','Ajouter'],['atelier','Atelier'],['contacts','Contacts'],['profil','Profil']] as const;
@@ -288,36 +239,18 @@ export default function App() {
   const seuil=profil.score.seuil_pose_cle;
   const collecteReelle=(()=>{const ok=(sources?.sources??[]).filter(s=>s.statut==='ok'&&s.derniereVerification).map(s=>s.derniereVerification as string).sort();return ok.length?dateLisible(ok[ok.length-1]??null):null;})();
   const accueil=page==='today';
+  const ambianceV2:AmbianceDecor=ice?'glace':eden?'sakura':nexus?'nexus':'nuit';
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
     {immersif&&<>
-    {(()=>{
-      if(eden)return <EdenSakuraCanvas active={eden} dark={dark}/>;
-      if(ice)return <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice videoOverlay/></>;
-      if(nexus)return null;
-      if(contenu.theme.fond==='photo'&&contenu.theme.photo)return <FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>;
-      const Decor=SCENES_DECOR[contenu.theme.fond];
-      if(!Decor)return <CosmosCanvas dark={dark}/>;
-      // Le ciel transparent complète les vidéos. Sur les autres décors il
-      // masquait la Prairie et lançait deux fois Cosmos et sa boucle de rendu.
-      const video=['ciel','cinema'].includes(contenu.theme.fond);
-      return <><Decor dark={dark}/>{video&&<CosmosCanvas dark={dark} videoOverlay/>}</>;
-    })()}
-    <NexusCanvas active={nexus} etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
-    <FrostDendrites freezing={freezing} ice={ice}/>
-    <FrostCursorWake active={ice}/>
-    <div className={`nexus-portal-overlay ${nexus?'is-open':''} ${nexusActivating?'is-activating':''}`} aria-hidden="true"/>
+    {/* V2 : le plateau peint remplace les anciens fonds (pas d'empilement, pas de givre devant les fiches).
+        Priorité de compatibilité des anciens modes : Glace > Sakura > Nexus > Nuit.
+        Seule exception gardée : la photo de fond choisie par Joanna, hors modes. */}
+    {!ice&&!eden&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo
+      ?<FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>
+      :<DecorPeint ambiance={ambianceV2} pause={decorPause}/>}
     {fusionGlobal>150&&<button type="button" className="nexus-reset-zero-banner" onClick={()=>reinitialiserFusionZero()} aria-label="Remettre immédiatement le compteur de Hz et la fusion à zéro">⚡ {Math.round(fusionGlobal*9.99).toLocaleString('fr-FR')} Hz · ⟲ REMETTRE À 0 Hz</button>}
-    <div className={`kaguya-frost-overlay ${ice?'is-frozen':''} ${freezing?'is-freezing':''}`} aria-hidden="true">
-      <div className="frost-shockwave-ring"/>
-      <div className="frost-icicles-top"/>
-      <div className="frost-corner frost-tl"/>
-      <div className="frost-corner frost-tr"/>
-      <div className="frost-corner frost-bl"/>
-      <div className="frost-corner frost-br"/>
-      <FrostCrystalClusters/>
-    </div>
     </>}
     <a className="skip" href="#contenu" onClick={e=>{e.preventDefault();heading.current?.focus();}}>Aller au contenu</a>
     <nav className="tabs" aria-label="Navigation principale">
@@ -332,7 +265,7 @@ export default function App() {
         <div className="topbar-actions">
           <PresentationSite value={presentation} onChange={setPresentation}/>
           {immersif&&<BoutonTeinte teinte={teinte} onTeinte={ecrireTeinteVisiteur} variante="barre"/>}
-          {immersif&&!nexus&&(ice||['ciel','cinema'].includes(contenu.theme.fond))&&<button type="button" className="studio-sound decor-pause" aria-pressed={decorPause} onClick={()=>reglerPauseAmbiance(!decorPause)} title={decorPause?'Reprendre le décor vidéo':'Mettre le décor vidéo en pause'}>{decorPause?'Reprendre le décor':'Pause du décor'}</button>}
+          {immersif&&<button type="button" className="studio-sound decor-pause" aria-pressed={decorPause} onClick={()=>reglerPauseAmbiance(!decorPause)} title={decorPause?'Reprendre le mouvement du décor':'Mettre le décor en pause'}>{decorPause?'Reprendre le décor':'Pause du décor'}</button>}
           <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio">{soundOn?'Son activé':'Son coupé'}</button>
           <a className="chambre-entree" href="#chambre"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-5-5 3-3m0 6 3-3"/></svg></span> Ma chambre</a><a className="studio-mode-link" href="constellation.html">Constellation</a>
         </div>
@@ -351,6 +284,7 @@ export default function App() {
         <span className="deck-blue-signature-right" aria-hidden="true"/>
         <section className={`hero${sceneMode!=='astrolabe'?' hero-large':''}`}>
           <div className="hero-text">
+            {immersif&&<MotKami court="auto" as="p"/>}
             <p className="page-context">{eden?'Sanctuaire Sakura · Éden de Kami & Carpes Koï':ice?'Dimension de Glace · Blizzard, Quartz & Aurores':nexus?'Dimension Nexus · Un univers de possibles':<Ed k="hero.kicker" def="Animation 2D · Layout Posing · Vidéo Mapping"/>}</p>
             <h1 tabIndex={-1} ref={heading}><Ed k="hero.titre" def={titres.today??'Opportunités du jour'}/></h1>
             <p className="intro">{`${pluriel(toutes.length,'opportunité à explorer','opportunités à explorer')}, dont `}<strong>{pluriel(pertinentes,'belle correspondance','belles correspondances')}</strong>{nouvelles>0?` (${pluriel(nouvelles,'nouvelle','nouvelles')})`:''}. Un prochain chapitre à dessiner.</p>
