@@ -386,3 +386,6 @@ Recherche menée après l'échec répété des clés. L'API « Offres d'emploi �
 
 ## 28 octobre 2026 — Adzuna élargi aux trois spécialités (Claude)
 En attendant l'accès à France Travail, Adzuna devient la source principale : recherches étendues au cut-out, au layout/posing, au character design, au mapping et à la régie vidéo, et ajout de la Suisse. 30 recherches par passage (limite gratuite d'Adzuna : largement tenable).
+
+## 28 octobre 2026 — Nouvelle source gratuite : AnimatedJobs (Claude)
+Adzuna étant devenu payant et France Travail fermé, recherche d'une source gratuite réellement utile. Les API généralistes libres testées en direct ne conviennent pas : Arbeitnow est presque entièrement allemande, Remotive ne renvoie aucune annonce d'animation (11 résultats, tous tech). Retenu : animatedjobs.com, entièrement consacré à l'animation, sans clé, avec plan du site daté et fiche JSON-LD (JobPosting) — même mécanique que JobVFX. Filtrage sur les métiers de Joanna (animation, storyboard, layout/posing, cut-out, Harmony, Moho, Toon Boom, rigging, character design, décors, clean-up, colo), 40 fiches au plus par relecture.

@@ -66,7 +66,7 @@ const HOTES_OK = [
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
     'dribbble.com', 'weworkremotely.com',
-    'www.artstation.com', 'himalayas.app', 'jobicy.com', 'remoteok.com', 'europa.eu',
+    'www.artstation.com', 'himalayas.app', 'jobicy.com', 'remoteok.com', 'europa.eu', 'animatedjobs.com',
 ];
 const EUROPE = ['FR', 'BE', 'LU', 'CH', 'ES', 'PT', 'DE', 'NL', 'DK', 'SE', 'NO', 'FI', 'IE', 'GB', 'IT', 'PL', 'CZ', 'HU', 'AT', 'CY', 'MT', 'GR', 'EE', 'LV', 'LT', 'RO', 'BG', 'SK', 'SI', 'HR', 'IS'];
 const FRANCOPHONE = ['FR', 'BE', 'LU', 'CH'];
@@ -686,6 +686,58 @@ function etat_erreur(array $etat, string $pourquoi): array
     $etat['statut'] = 'erreur';
     $etat['message'] = 'Lecture impossible pour l’instant (' . $pourquoi . '). Les annonces déjà vérifiées restent affichées si elles sont récentes.';
     return $etat;
+}
+
+// ─── Source : AnimatedJobs (plan du site + fiches) ───────────────────────────
+/** AnimatedJobs : site d'annonces entièrement consacré à l'animation (plan du site + fiche JSON-LD). */
+function source_animatedjobs(): array
+{
+    $src = ['id' => 'animatedjobs', 'nom' => 'AnimatedJobs'];
+    $etat = nouvel_etat_source('animatedjobs', 'AnimatedJobs', 'page_publique', 'Annonces d’animation 2D et 3D, studios du monde entier');
+    $r = http_get('https://animatedjobs.com/sitemap-jobs.xml', 40);
+    if ($r['code'] !== 200 || strpos($r['corps'], '<urlset') === false) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'plan du site indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    preg_match_all('#<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>#', $r['corps'], $m, PREG_SET_ORDER);
+    $limite = strtotime('-' . AGE_MAX_AGREGATEUR . ' days');
+    // Les métiers de Joanna, reconnus dans l'adresse de la fiche (elle reprend le titre de l'annonce).
+    $role = '~animat|storyboard|layout|posing|poseur|cut-?out|harmony|moho|toon-?boom|rigg|character-design|background|motion|illustrat|clean-?up|colo~i';
+    $candidats = [];
+    foreach ($m as $x) {
+        $url = trim($x[1]);
+        $lm = strtotime($x[2]);
+        if ($lm === false || $lm < $limite || strpos($url, '/job/') === false || !preg_match($role, $url)) {
+            continue;
+        }
+        $candidats[] = ['url' => $url, 'lm' => $lm];
+    }
+    usort($candidats, fn($a, $b) => $b['lm'] <=> $a['lm']);
+    $examinees = count($candidats);
+    $candidats = array_slice($candidats, 0, 40);
+    $pages = $candidats ? http_multi(array_column($candidats, 'url'), 6, 25) : [];
+    $offres = [];
+    foreach ($candidats as $c) {
+        $p = $pages[$c['url']] ?? null;
+        if ($p === null || $p['code'] < 200 || $p['code'] >= 300 || page_fermee($p['corps'])) {
+            continue;
+        }
+        $ld = trouver_job_posting($p['corps']);
+        if ($ld === null) {
+            continue;
+        }
+        $o = offre_depuis_jsonld($ld, $src, $c['url']);
+        if ($o === null) {
+            continue;
+        }
+        $o['id'] = 'anij-' . substr(md5($o['urlOrigine']), 0, 10);
+        $o['_verifie'] = true;
+        if (count($o['contacts']) === 0) {
+            $o['contactsNote'] = 'Candidature via le lien de l’annonce.';
+        }
+        $offres[] = $o;
+    }
+    $offres = filtrer_offres($offres, 'agregateur');
+    return ['offres' => $offres, 'etat' => etat_ok($etat, $examinees, count($offres), $examinees . ' fiche(s) d’animation repérée(s) dans le plan du site.')];
 }
 
 // ─── Source : JobVFX (plan du site + fiches) ─────────────────────────────────
@@ -2989,6 +3041,7 @@ function relire(): array
     $adaptateurs[] = ['magelis', function () { return source_magelis(); }];
     $adaptateurs[] = ['afjv', function () { return source_afjv(); }];
     $adaptateurs[] = ['jobvfx', function () { return source_jobvfx(); }];
+    $adaptateurs[] = ['animatedjobs', function () { return source_animatedjobs(); }];
     $adaptateurs[] = ['artstation', function () { return source_artstation(); }];
     $adaptateurs[] = ['france-travail', function () { return source_france_travail(); }];
     $adaptateurs[] = ['eures', function () { return source_eures(); }];
