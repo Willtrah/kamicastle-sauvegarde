@@ -627,6 +627,15 @@ function offre_depuis_jsonld(array $ld, array $src, string $urlPage): ?array
         $paysBrut = is_array($p) ? (string)($p['name'] ?? '') : (string)$p;
     }
     $code = code_pays($paysBrut);
+    // Annonce en télétravail sans adresse : le pays demandé au candidat fait office de lieu.
+    if ($code === null && $ville === '') {
+        $exig = premier($ld['applicantLocationRequirements'] ?? []);
+        $nomExig = is_array($exig) ? trim((string)($exig['name'] ?? '')) : trim((string)$exig);
+        if ($nomExig !== '' && stripos($nomExig, 'anywhere') === false) {
+            $paysBrut = $nomExig;
+            $code = code_pays($nomExig);
+        }
+    }
     $description = html_vers_texte((string)($ld['description'] ?? ''), 2500);
     $type = is_array($ld['employmentType'] ?? null) ? implode(' ', $ld['employmentType']) : (string)($ld['employmentType'] ?? '');
     $contrat = detecter_contrat($titre, $description, $type);
