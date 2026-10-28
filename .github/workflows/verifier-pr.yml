@@ -32,3 +32,4 @@ jobs:
           php tests/sources_libres.php
           php tests/studios_animation.php
           php tests/sources_libres_2.php
+          php tests/pages_studios.php

@@ -435,3 +435,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Sonde de 75 adresses d’API et de flux gratuits ; branchés : Working Nomads (JSON), The Muse (catégories design et arts), Jobindex (Danemark, 6 recherches RSS), Coroflot (design, RSS).
 - Écartés : JustJoin (503), Duunitori (0 résultat), 4dayweek (employeurs masqués), Authentic Jobs et EU Remote Jobs (flux d’articles, pas d’offres), Jobijoba et Gamekult (flux fermés, 410).
 - `tests/sources_libres_2.php` (4 contrôles).
+
+## 28 octobre 2026 — Sites des studios eux-mêmes (Claude)
+- Sonde de 110 sites de studios (12 adresses de rubrique carrières chacun) : la plupart publient via Welcome to the Jungle ou une page sans format lisible. Branchés : Lighthouse Studios (BambooHR), A Productions et Platige Image (flux de leur rubrique carrières), Studio 100 (fiches JobPosting dans la page).
+- `PAGES_STUDIOS`, `source_page_studio`, `tous_job_postings` (toutes les fiches d’une page, y compris dans @graph) ; une ancre distingue les fiches sans adresse propre.
+- `tests/pages_studios.php` (2 contrôles).
