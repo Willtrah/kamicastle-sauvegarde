@@ -52,7 +52,7 @@ button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
   <p class="niveau" id="niveau"></p>
   <div class="etapes" id="etapes"><span></span><span></span><span></span></div>
   <p class="cible" id="cible"></p>
-  <p class="consigne" id="consigne">Attrape un membre du pantin et tourne-le pour qu’il recouvre sa silhouette bleue. Une pièce qui tombe juste se fixe d’un clic.</p>
+  <p class="consigne" id="consigne"><span id="consigneTexte"></span></p>
   <div class="compteurs"><div><strong id="temps">0,0</strong>secondes</div><div><strong id="total">0</strong>points</div><div><strong id="justes">0/10</strong>pièces justes</div></div>
   <div class="justesse" aria-hidden="true"><i id="jauge"></i></div>
   <div class="boutons" id="boutonsJeu"><button class="principal" id="valider">Valider la pose</button><button id="fantome" aria-pressed="false">Fantôme fugitif : non</button><button id="recommencer">Recommencer</button></div>
@@ -80,6 +80,8 @@ const ECH=.6, ORIGINE={x:300,y:372};
 const REPOS={...A0};
 // Poses cibles (angles absolus). « D » = bras et jambe de droite à l’écran.
 const NIVEAUX=[
+ {nom:'Premiers pas',apprendre:true,poses:[
+  {nom:'Lever le bras pour saluer',fixe:true,aide:'Seules trois pièces bougent : le bras gauche, l’avant-bras gauche et la tête. Attrape l’avant-bras et monte-le vers la silhouette bleue.',a:Object.assign({},A0,{brasD:112,avbrasD:142,tete:192})}]},
  {nom:'Niveau 1 — Action',poses:[
   {nom:'Élan de course',a:{torse:168,tete:172,brasD:62,avbrasD:128,brasG:-48,avbrasG:-18,jambeD:55,tibiaD:5,jambeG:-35,tibiaG:-80}},
   {nom:'Apex du saut',a:{torse:180,tete:186,brasD:150,avbrasD:172,brasG:-150,avbrasG:-172,jambeD:70,tibiaD:-10,jambeG:-62,tibiaG:12}},
@@ -105,7 +107,7 @@ function articulations(A){const P={};for(const [id,par] of HIER){if(!par){P[id]=
 function bout(id,A,P){const b=BOUT[id];if(!b)return null;const v={x:(J[b][0]-J[PIV[id]][0])*ECH,y:(J[b][1]-J[PIV[id]][1])*ECH};const w=rot(v,rad(-(A[id]-A0[id])));return{x:P[id].x+w.x,y:P[id].y+w.y}}
 const defs=el('defs',{},svg);
 defs.innerHTML=`<filter id="ombre" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="4" dy="7" stdDeviation="3.5" flood-color="#05041a" flood-opacity=".55"/></filter>
-<filter id="bleu"><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .71  0 0 0 0 .94  0 0 0 .55 0"/></filter>
+<filter id="bleu"><feColorMatrix type="matrix" values="0 0 0 0 .62  0 0 0 0 .78  0 0 0 0 1  0 0 0 .74 0"/></filter>
 <filter id="rose"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .36  0 0 0 0 .53  0 0 0 .4 0"/></filter>
 <radialGradient id="laiton" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff2c0"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#6d4f1c"/></radialGradient>`;
 const gFantome=el('g',{filter:'url(#bleu)'},svg),gPelure=el('g',{filter:'url(#rose)'},svg),gPantin=el('g',{filter:'url(#ombre)'},svg),gAttaches=el('g',{},svg),gPrise=el('g',{},svg);
@@ -117,6 +119,9 @@ const attache={},prise={};
 for(const [id] of OS){if(id!=='torse')attache[id]=el('circle',{r:5.5,fill:'url(#laiton)',stroke:'#4a3512','stroke-width':1},gAttaches);
  prise[id]=id==='tete'?el('circle',{r:62,fill:'transparent',class:'piece',tabindex:0,'data-id':id,role:'slider','aria-valuemin':-180,'aria-valuemax':180,'aria-label':NOMS[id]},gPrise):el('line',{stroke:'transparent','stroke-width':id.startsWith('tibia')?58:id==='torse'?120:46,'stroke-linecap':'round',class:'piece',tabindex:0,'data-id':id,role:'slider','aria-valuemin':-180,'aria-valuemax':180,'aria-label':NOMS[id]},gPrise)}
 gPrise.prepend(prise.torse);
+const CONSIGNE='Attrape un membre du pantin et tourne-le pour qu’il recouvre sa silhouette bleue. Une pièce qui tombe juste se fixe d’un clic.';
+const H={ids:new Set(),plus(fn,ms){const id=setTimeout(()=>{H.ids.delete(id);fn()},ms);H.ids.add(id);return id},tout(){for(const i of H.ids)clearTimeout(i);H.ids.clear()}};
+const REDUIT=matchMedia('(prefers-reduced-motion: reduce)');
 let niv=0,etape=0,abs={...REPOS},cible={},verrou={},t0=0,total=0,fugitif=false,poses=[],enCours=true,actif=null;
 function rendre(){const P=poser(vue,abs);let n=0;
  for(const [id] of OS){if(attache[id]){attache[id].setAttribute('cx',P[id].x);attache[id].setAttribute('cy',P[id].y)}
@@ -127,7 +132,7 @@ function rendre(){const P=poser(vue,abs);let n=0;
  document.getElementById('justes').textContent=n+'/10';document.getElementById('jauge').style.width=(justesse()*100).toFixed(0)+'%';return n}
 function justesse(){let s=0;for(const [id] of OS)s+=Math.max(0,1-ecart(local(id,abs),local(id,cible))/60);return s/OS.length}
 let ac=null;function son(f=900,d=.05,type='triangle',v=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*.5,ac.currentTime+d);g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
-function pt(e){const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return{x:(e.clientX-r.left)*vb.width/r.width,y:(e.clientY-r.top)*vb.height/r.height}}
+function pt(e){const m=svg.getScreenCTM().inverse(),q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(m);return{x:r.x,y:r.y}}
 function tourner(id,nouvelAbs){const delta=nouvelAbs-abs[id];const q=[id];while(q.length){const c=q.shift();abs[c]+=delta;for(const [k,p] of Object.entries(PARENT))if(p===c)q.push(k)}}
 function aimanter(id){const l=local(id,abs),lc=local(id,cible);if(ecart(l,lc)<TOL*.6&&!verrou[id]){const par=PARENT[id];tourner(id,(par?abs[par]:0)+lc);verrou[id]=true;son(1400,.04);son(700,.08,'sine',.08)}if(ecart(local(id,abs),lc)>=TOL)verrou[id]=false}
 svg.addEventListener('pointerdown',e=>{if(!enCours)return;const g=e.target.closest('.piece');if(!g)return;actif=g.dataset.id;svg.setPointerCapture(e.pointerId);g.focus({preventScroll:true});son(500,.03,'square',.04)});
@@ -135,30 +140,31 @@ svg.addEventListener('pointermove',e=>{if(!actif)return;const P=articulations(ab
 const lacher=()=>{actif=null};svg.addEventListener('pointerup',lacher);svg.addEventListener('pointercancel',lacher);
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.piece');if(!g||!enCours)return;const id=g.dataset.id;const pas=e.shiftKey?1:5;if(e.key==='ArrowLeft'||e.key==='ArrowDown'){tourner(id,abs[id]-pas);e.preventDefault()}else if(e.key==='ArrowRight'||e.key==='ArrowUp'){tourner(id,abs[id]+pas);e.preventDefault()}else return;aimanter(id);rendre();verifier()});
 const $=id=>document.getElementById(id);
-function chargerPose(){const pose=NIVEAUX[niv].poses[etape];cible={};const vrac=(Math.random()-.5)*12;for(const k in pose.a)cible[k]=pose.a[k]+(k==='torse'?vrac:(Math.random()-.5)*10);verrou={};
- $('niveau').textContent=NIVEAUX[niv].nom;$('cible').textContent='Pose '+(etape+1)+' sur 3 : '+pose.nom;
+function chargerPose(){const pose=NIVEAUX[niv].poses[etape],nb=NIVEAUX[niv].poses.length;cible={};const vrac=(Math.random()-.5)*12;for(const k in pose.a)cible[k]=pose.fixe?pose.a[k]:pose.a[k]+(k==='torse'?vrac:(Math.random()-.5)*10);verrou={};
+ $('consigneTexte').textContent=pose.aide||CONSIGNE;[...$('etapes').children].forEach((x,i)=>x.style.display=i<nb?'':'none');
+ $('niveau').textContent=NIVEAUX[niv].nom;$('cible').textContent=(nb>1?'Pose '+(etape+1)+' sur '+nb+' : ':'')+pose.nom;
  [...$('etapes').children].forEach((s,i)=>{s.className=i<etape?'faite':i===etape?'encours':''});
- poser(vueF,cible);gFantome.style.opacity=1;if(fugitif){setTimeout(()=>{if(enCours)gFantome.style.opacity=0},1600)}
+ poser(vueF,cible);gFantome.style.opacity=1;if(fugitif){H.plus(()=>{if(enCours)gFantome.style.opacity=0},1600)}
  t0=performance.now();enCours=true;rendre()}
 function verifier(){if(rendre()===10)valider(true)}
 setInterval(()=>{if(enCours)$('temps').textContent=((performance.now()-t0)/1000).toFixed(1).replace('.',',')},100);
 function valider(parfaite){if(!enCours)return;enCours=false;actif=null;const s=Math.round(justesse()*100);const sec=(performance.now()-t0)/1000;const bonus=Math.max(0,Math.round(40-sec*2));const pts=s+(s>=80?bonus:0)+(fugitif&&s>=80?20:0);
  const sp=$('scorePose');$('scoreVal').textContent=s;sp.classList.remove('montre');void sp.offsetWidth;sp.querySelector('path').style.display=s>=80?'':'none';sp.classList.add('montre');
  $('bandeau').textContent=s>=80?(parfaite?'Pose clé !':'Pose retenue'):'Pas encore juste';$('bandeau').classList.add('montre');
- if(s>=80){total+=pts;poses[etape]={...abs}; /* la pose réellement faite par le joueur */son(660,.12,'sine',.12);setTimeout(()=>son(990,.18,'sine',.1),120)}else son(220,.15,'sawtooth',.05);
+ if(s>=80){total+=pts;poses[etape]={...abs}; /* la pose réellement faite par le joueur */son(660,.12,'sine',.12);H.plus(()=>son(990,.18,'sine',.1),120)}else son(220,.15,'sawtooth',.05);
  $('total').textContent=total;gFantome.style.opacity=1;
- setTimeout(()=>{sp.classList.remove('montre');$('bandeau').classList.remove('montre');if(s<80){enCours=true;return}etape++;if(etape<3)chargerPose();else finirNiveau()},s>=80?1300:1100)}
+ H.plus(()=>{sp.classList.remove('montre');$('bandeau').classList.remove('montre');if(s<80){enCours=true;return}etape++;if(etape<NIVEAUX[niv].poses.length)chargerPose();else finirNiveau()},s>=80?1300:1100)}
 function finirNiveau(){$('boutonsJeu').style.display='none';$('consigne').style.display='none';$('fin').classList.add('montre');gFantome.style.opacity=0;
- const etoiles=total>=330?3:total>=260?2:1;$('etoiles').textContent='★'.repeat(etoiles)+'☆'.repeat(3-etoiles);$('bilan').textContent=total+' points. Le pantin joue maintenant tes trois poses, avec les intervalles calculés en deux, à 12 images par seconde.';
+ const nbP=NIVEAUX[niv].poses.length,moy=total/nbP;const etoiles=moy>=110?3:moy>=87?2:1;$('etoiles').textContent='★'.repeat(etoiles)+'☆'.repeat(3-etoiles);$('bilan').textContent=total+' points. Le pantin joue maintenant '+(nbP>1?'tes '+nbP+' poses':'ta pose')+', avec les intervalles calculés en deux, à 12 images par seconde.';
  try{const k='kami-pose-cle-'+niv;const m=+localStorage.getItem(k)||0;if(total>m)localStorage.setItem(k,total)}catch{}jouerScene()}
 function absDepuisLocal(L){const A={};for(const [id,par] of HIER)A[id]=par?A[par]+L[id]:L[id];return A}
-function jouerScene(){const seq=[REPOS,...poses,REPOS];const images=[];for(let i=0;i<seq.length-1;i++){for(let f=0;f<8;f++){const t=f/8,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;const L={};for(const k in REPOS){const a=local(k,seq[i]),b=local(k,seq[i+1]);const d=((b-a)%360+540)%360-180;L[k]=a+d*e}images.push(absDepuisLocal(L))}}
- let f=0;gPelure.style.opacity=1;const tic=()=>{if(f>=images.length){abs={...images[images.length-1]};gPelure.style.opacity=0;rendre();return}poser(vueP,images[Math.max(0,f-2)]);abs={...images[f]};rendre();if(f%8===0)son(880,.03);f++;setTimeout(tic,1000/12)};tic()}
+function jouerScene(){H.tout();if(REDUIT.matches){const d=poses.filter(Boolean);abs={...(d[d.length-1]||REPOS)};gPelure.style.opacity=0;rendre();return}const seq=[REPOS,...poses,REPOS];const images=[];for(let i=0;i<seq.length-1;i++){for(let f=0;f<8;f++){const t=f/8,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;const L={};for(const k in REPOS){const a=local(k,seq[i]),b=local(k,seq[i+1]);const d=((b-a)%360+540)%360-180;L[k]=a+d*e}images.push(absDepuisLocal(L))}}
+ let f=0;gPelure.style.opacity=1;const tic=()=>{if(f>=images.length){abs={...images[images.length-1]};gPelure.style.opacity=0;rendre();return}poser(vueP,images[Math.max(0,f-2)]);abs={...images[f]};rendre();if(f%8===0)son(880,.03);f++;H.plus(tic,1000/12)};tic()}
 $('valider').onclick=()=>valider(false);
-$('recommencer').onclick=()=>{abs={...REPOS};total=0;etape=0;poses=[];$('total').textContent=0;chargerPose()};
-$('fantome').onclick=e=>{fugitif=!fugitif;e.target.textContent='Fantôme fugitif : '+(fugitif?'oui (+20)':'non');e.target.setAttribute('aria-pressed',fugitif);chargerPose()};
-$('rejouerScene').onclick=jouerScene;
-$('suivant').onclick=()=>{niv=(niv+1)%NIVEAUX.length;etape=0;total=0;poses=[];abs={...REPOS};$('total').textContent=0;$('fin').classList.remove('montre');$('boutonsJeu').style.display='';$('consigne').style.display='';chargerPose()};
+$('recommencer').onclick=()=>{H.tout();$('scorePose').classList.remove('montre');$('bandeau').classList.remove('montre');gPelure.style.opacity=0;abs={...REPOS};total=0;etape=0;poses=[];$('total').textContent=0;chargerPose()};
+$('fantome').onclick=e=>{H.tout();$('scorePose').classList.remove('montre');$('bandeau').classList.remove('montre');gPelure.style.opacity=0;fugitif=!fugitif;e.target.textContent='Fantôme fugitif : '+(fugitif?'oui (+20)':'non');e.target.setAttribute('aria-pressed',fugitif);chargerPose()};
+$('rejouerScene').onclick=()=>jouerScene();
+$('suivant').onclick=()=>{H.tout();$('scorePose').classList.remove('montre');$('bandeau').classList.remove('montre');gPelure.style.opacity=0;niv=(niv+1)%NIVEAUX.length;etape=0;total=0;poses=[];abs={...REPOS};$('total').textContent=0;$('fin').classList.remove('montre');$('boutonsJeu').style.display='';$('consigne').style.display='';chargerPose()};
 gPelure.style.opacity=0;chargerPose();
 if(new URLSearchParams(location.search).has('test'))window.__poser=()=>{abs=absDepuisLocal(Object.fromEntries(OS.map(([id])=>[id,local(id,cible)])));rendre()};
 </script></body></html>
