@@ -46,8 +46,8 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[36mconstellation-Dtq6mnTP.js                                    [39m[1m[2m 56.45 kB[22m[1m[22m[2m │ gzip:  18.77 kB[22m
 [2m../dist/[22m[2massets/[22m[36mhistorique18-CNUxnfqT.js                                     [39m[1m[2m105.80 kB[22m[1m[22m[2m │ gzip:  32.57 kB[22m
 [2m../dist/[22m[2massets/[22m[36mstudio-CKmLVhiy.js                                           [39m[1m[2m117.46 kB[22m[1m[22m[2m │ gzip:  37.86 kB[22m
-[2m../dist/[22m[2massets/[22m[36mindex-C1kYcxpe.js                                            [39m[1m[2m153.85 kB[22m[1m[22m[2m │ gzip:  50.84 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-BXaLwvKb.js                                            [39m[1m[2m153.97 kB[22m[1m[22m[2m │ gzip:  50.88 kB[22m
 [2m../dist/[22m[2massets/[22m[36mhistorique25-DBOXxVN0.js                                     [39m[1m[2m167.61 kB[22m[1m[22m[2m │ gzip:  54.90 kB[22m
 [2m../dist/[22m[2massets/[22m[36moffres-CjIB1Rv0.js                                           [39m[1m[2m355.25 kB[22m[1m[22m[2m │ gzip: 109.97 kB[22m
 [2m../dist/[22m[2massets/[22m[36mthree-igloo-DSiS3q4F.js                                      [39m[1m[2m493.72 kB[22m[1m[22m[2m │ gzip: 124.77 kB[22m
-[32m✓ built in 9.00s[39m
+[32m✓ built in 7.53s[39m
