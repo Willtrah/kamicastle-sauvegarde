@@ -409,3 +409,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Careerjet refusait avec « Undeclared referrer » après déclaration des IP 198.177.120.64 (sortie réelle) et .66 : la veille et la vérification de la chambre envoient maintenant `Referer: https://kamicastle.art/`.
 - Lecture isolée dans `careerjet_brutes()` ; `tests/careerjet.php` (3 contrôles) lancé par `verifier-pr.yml`.
 - Message de refus : l’aide sur l’IP n’apparaît que si Careerjet parle d’IP.
+
+## 28 octobre 2026 — Nouvelle source : Jooble (Claude)
+- `source_jooble()` : API REST (POST jooble.org/api/<clé>), 4 recherches (France, Royaume-Uni), au plus une lecture par 24 h, réponses gardées dans `kami_prive/jooble.json` avec le compte des requêtes utilisées (500 au total par clé).
+- Chambre : service `jooble`, un seul champ ; pas d’appel d’essai (il coûterait une requête), contrôle de forme de la clé.
+- `tests/jooble.php` (2 contrôles) ajouté à `verifier-pr.yml`.
