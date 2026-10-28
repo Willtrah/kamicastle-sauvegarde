@@ -288,3 +288,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - tests/careerjet.php : contrôle hors ligne de la lecture Careerjet (28 oct. 2026).
 - client/public/veille/veille.php, planete/api.php, studio/Comptes.tsx, studio/api.ts, tests/jooble.php : source Jooble (28 oct. 2026).
 - client/public/veille/veille.php, planete/api.php, studio/Comptes.tsx, studio/api.ts, tests/reed.php : source Reed.co.uk (28 oct. 2026).
+- client/public/veille/veille.php, tests/sources_libres.php : sources Arbeitnow, Remotive, Bundesagentur, JobTech (28 oct. 2026).
