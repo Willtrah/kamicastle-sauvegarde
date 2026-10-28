@@ -2,3 +2,6 @@
 > kami-veille-emploi@0.1.0 check
 > tsc --noEmit
 
+client/src/v2/decor/DecorPeint.test.tsx(52,12): error TS2532: Object is possibly 'undefined'.
+client/src/v2/decor/DecorPeint.test.tsx(53,12): error TS2532: Object is possibly 'undefined'.
+TYPES_ECHEC
