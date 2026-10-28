@@ -61,7 +61,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
-    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org',
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -2005,6 +2005,66 @@ function source_jooble(): array
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $note . 'environ ' . (int)($m['appels'] ?? 0) . ' requête(s) utilisée(s) sur 500.')];
 }
 
+/** Reed.co.uk : grand moteur d'annonces du Royaume-Uni ; une clé (authentification Basic, mot de passe vide). */
+const REED_RECHERCHES = ['2D animator', 'animator', 'layout artist', 'storyboard artist', 'motion designer', 'character designer', 'projection mapping'];
+
+/** Date Reed (jj/mm/aaaa) en AAAA-MM-JJ. */
+function date_reed($v): ?string
+{
+    return is_string($v) && preg_match('#^(\d{2})/(\d{2})/(\d{4})$#', trim($v), $m) ? $m[3] . '-' . $m[2] . '-' . $m[1] : date_souple($v);
+}
+
+/** Annonces d'une réponse Reed au format commun des agrégateurs. */
+function reed_brutes(array $d): array
+{
+    $brutes = [];
+    foreach ((is_array($d['results'] ?? null) ? $d['results'] : []) as $o) {
+        if (!is_array($o)) {
+            continue;
+        }
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['jobTitle'] ?? ''), 300), 'lien' => (string)($o['jobUrl'] ?? ''),
+            'desc' => html_vers_texte((string)($o['jobDescription'] ?? ''), 3000),
+            'entreprise' => (string)($o['employerName'] ?? ''),
+            'ville' => (string)($o['locationName'] ?? ''), 'pays' => 'GB', 'texteLieu' => (string)($o['locationName'] ?? ''), 'distance' => false,
+            'pub' => date_reed($o['date'] ?? ''), 'fin' => date_reed($o['expirationDate'] ?? ''), 'type' => '',
+        ];
+    }
+    return $brutes;
+}
+
+function source_reed(): array
+{
+    $id = 'reed';
+    $nom = 'Reed.co.uk — moteur d’annonces';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces du Royaume-Uni');
+    $c = cles_api()['reed'] ?? [];
+    if (empty($c['secret'])) {
+        $etat['statut'] = 'non_configuree';
+        $etat['message'] = 'Clé Reed à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur reed.co.uk/developers/jobseeker.';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    $entetes = ['Authorization: Basic ' . base64_encode((string)$c['secret'] . ':')];
+    $brutes = [];
+    $lues = 0;
+    $dernier = ['code' => 0, 'erreur' => '', 'corps' => ''];
+    foreach (REED_RECHERCHES as $m) {
+        $r = http_get_entetes('https://www.reed.co.uk/api/1.0/search?' . http_build_query(['keywords' => $m, 'resultsToTake' => 100]), $entetes, 20);
+        $dernier = $r;
+        $d = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
+        if (!is_array($d) || !is_array($d['results'] ?? null)) {
+            continue;
+        }
+        $lues++;
+        array_push($brutes, ...reed_brutes($d));
+    }
+    if ($lues === 0) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $dernier['code'] . ' ' . $dernier['erreur'] . ' ' . couper(trim((string)preg_replace('/\s+/', ' ', strip_tags((string)$dernier['corps']))), 120))];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Extrait fourni par Reed : l’annonce complète est sur reed.co.uk.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count(REED_RECHERCHES) . '.')];
+}
+
 // ─── Source : le robot des comptes de Joanna (sur son ordinateur, comptes connectés à la main) ─
 /** Sites acceptés, et le domaine que doivent avoir leurs liens. */
 const SITES_ROBOT = [
@@ -3244,6 +3304,7 @@ function relire(): array
     $adaptateurs[] = ['adzuna', function () { return source_adzuna(); }];
     $adaptateurs[] = ['careerjet', function () { return source_careerjet(); }];
     $adaptateurs[] = ['jooble', function () { return source_jooble(); }];
+    $adaptateurs[] = ['reed', function () { return source_reed(); }];
     $adaptateurs[] = ['himalayas', function () { return source_himalayas(); }];
     $adaptateurs[] = ['jobicy', function () { return source_jobicy(); }];
     $adaptateurs[] = ['remoteok', function () { return source_remoteok(); }];

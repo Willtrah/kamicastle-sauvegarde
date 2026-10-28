@@ -414,3 +414,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - `source_jooble()` : API REST (POST jooble.org/api/<clé>), 4 recherches (France, Royaume-Uni), au plus une lecture par 24 h, réponses gardées dans `kami_prive/jooble.json` avec le compte des requêtes utilisées (500 au total par clé).
 - Chambre : service `jooble`, un seul champ ; pas d’appel d’essai (il coûterait une requête), contrôle de forme de la clé.
 - `tests/jooble.php` (2 contrôles) ajouté à `verifier-pr.yml`.
+
+## 28 octobre 2026 — Nouvelle source : Reed.co.uk (Claude)
+- `source_reed()` : API Jobseeker (authentification Basic, clé seule), 7 recherches au Royaume-Uni (animation 2D, layout, storyboard, motion, character design, projection mapping), dates jj/mm/aaaa converties, date d’expiration respectée.
+- Chambre : service `reed`, un seul champ, vérification par un appel d’essai.
+- `tests/reed.php` (3 contrôles) ajouté à `verifier-pr.yml`.
