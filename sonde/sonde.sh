@@ -19,3 +19,10 @@ essai() {
 }
 export -f essai
 tr ' ' '\n' < sonde/studios.txt | grep -v '^$' | sort -u | xargs -P 16 -I{} bash -c 'essai {}' | awk '$3>0' | sort
+echo "=== URLS"
+while read -r u; do
+  [ -z "$u" ] && continue
+  out=$(curl -s -m 15 -L -A 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)' -o /tmp/u.bin -w '%{http_code} %{content_type}' "$u")
+  items=$(grep -c '<item' /tmp/u.bin 2>/dev/null); ld=$(grep -c 'JobPosting' /tmp/u.bin 2>/dev/null)
+  echo "$out items=$items jobposting=$ld $u"
+done < sonde/urls.txt

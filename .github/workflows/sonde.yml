@@ -2,7 +2,7 @@ name: Sonde des studios (sans toucher au site)
 on:
   push:
     branches: ['sonde-*']
-    paths: ['sonde/studios.txt', 'sonde/sonde.sh', '.github/workflows/sonde.yml']
+    paths: ['sonde/urls.txt', 'sonde/studios.txt', 'sonde/sonde.sh', '.github/workflows/sonde.yml']
 permissions:
   contents: write
 jobs:
