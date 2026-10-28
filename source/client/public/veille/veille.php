@@ -61,7 +61,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
-    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com',
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -1848,6 +1848,63 @@ function source_adzuna(): array
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count($toutes) . ' (le tour se fait sur plusieurs relectures).')];
 }
 
+/** Careerjet : moteur d'annonces dans de nombreux pays ; une clé, l'adresse IP du serveur déclarée chez eux. */
+const CAREERJET_RECHERCHES = [
+    ['fr_FR', 'animateur 2D'], ['fr_FR', 'animation 2D cut-out'], ['fr_FR', 'layout animation'], ['fr_FR', 'storyboard'], ['fr_FR', 'motion designer'], ['fr_FR', 'mapping vidéo'],
+    ['fr_BE', 'animation 2D'], ['fr_CH', 'animation 2D'],
+    ['en_GB', '2D animator'], ['en_GB', 'layout artist'], ['de_DE', '2D animator'], ['es_ES', 'animador 2D'], ['nl_NL', '2D animator'], ['it_IT', 'animatore 2D'],
+];
+
+function source_careerjet(): array
+{
+    $id = 'careerjet';
+    $nom = 'Careerjet — moteur d’annonces';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces de nombreux sites d’emploi en France et en Europe');
+    $c = cles_api()['careerjet'] ?? [];
+    if (empty($c['secret'])) {
+        $etat['statut'] = 'non_configuree';
+        $etat['message'] = 'Clé Careerjet à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur careerjet.com/partners, puis déclarer l’adresse IP du serveur.';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    $entetes = ['Authorization: Basic ' . base64_encode((string)$c['secret'] . ':')];
+    $ip = (string)($_SERVER['SERVER_ADDR'] ?? '') ?: '198.177.120.66';
+    $brutes = [];
+    $lues = 0;
+    $dernier = ['code' => 0, 'erreur' => ''];
+    $debut = time();
+    foreach (CAREERJET_RECHERCHES as [$loc, $m]) {
+        if (time() - $debut > 70) {
+            break;
+        }
+        $u = 'https://search.api.careerjet.net/v4/query?' . http_build_query(['locale_code' => $loc, 'keywords' => $m, 'sort' => 'date', 'page_size' => 50, 'fragment_size' => 400, 'user_ip' => $ip, 'user_agent' => AGENT]);
+        $r = http_get_entetes($u, $entetes, 20);
+        $dernier = $r;
+        $d = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
+        if (!is_array($d) || ($d['type'] ?? '') !== 'JOBS' || !is_array($d['jobs'] ?? null)) {
+            continue;
+        }
+        $lues++;
+        $pays = strtoupper(substr($loc, 3, 2));
+        foreach ($d['jobs'] as $o) {
+            if (!is_array($o)) {
+                continue;
+            }
+            $brutes[] = [
+                'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['url'] ?? ''),
+                'desc' => html_vers_texte((string)($o['description'] ?? ''), 3000),
+                'entreprise' => (string)($o['company'] ?? ''),
+                'ville' => (string)($o['locations'] ?? ''), 'pays' => $pays, 'texteLieu' => (string)($o['locations'] ?? ''), 'distance' => false,
+                'pub' => date_souple($o['date'] ?? ''), 'fin' => null, 'type' => '',
+            ];
+        }
+    }
+    if ($lues === 0) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $dernier['code'] . ' ' . $dernier['erreur'] . ' ' . couper(trim((string)preg_replace('/\s+/', ' ', strip_tags((string)($dernier['corps'] ?? '')))), 120))];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Extrait fourni par Careerjet : l’annonce complète est sur le site d’origine.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count(CAREERJET_RECHERCHES) . '.')];
+}
+
 // ─── Source : le robot des comptes de Joanna (sur son ordinateur, comptes connectés à la main) ─
 /** Sites acceptés, et le domaine que doivent avoir leurs liens. */
 const SITES_ROBOT = [
@@ -3085,6 +3142,7 @@ function relire(): array
     $adaptateurs[] = ['france-travail', function () { return source_france_travail(); }];
     $adaptateurs[] = ['eures', function () { return source_eures(); }];
     $adaptateurs[] = ['adzuna', function () { return source_adzuna(); }];
+    $adaptateurs[] = ['careerjet', function () { return source_careerjet(); }];
     $adaptateurs[] = ['himalayas', function () { return source_himalayas(); }];
     $adaptateurs[] = ['jobicy', function () { return source_jobicy(); }];
     $adaptateurs[] = ['remoteok', function () { return source_remoteok(); }];

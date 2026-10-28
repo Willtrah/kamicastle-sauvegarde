@@ -223,7 +223,7 @@ export const annulerEvolution = (cle: string, ref: string) => appelerPlanete<{ e
 
 /** Mes comptes emploi : alertes reçues sur alertes@kamicastle.art, clés des API officielles de la veille. */
 export interface EtatComptes {
-  api: Record<'francetravail' | 'adzuna', { nom: string; actif: boolean; fin: string; message: string; maj: string }>;
+  api: Record<'francetravail' | 'adzuna' | 'careerjet', { nom: string; actif: boolean; fin: string; message: string; maj: string }>;
   confirmations: { date: string; de: string; sujet: string; code: string; lien: string }[];
   plateformes: Record<string, { nbEmails: number; dernierEmail: string }>;
   stock: number; maj: string;
@@ -234,7 +234,7 @@ export interface EtatRobot { jeton: boolean; fin: string; cree: string; sites: R
 export const creerJetonRobot = (cle: string) => appelerPlanete<{ jeton: string; comptes: EtatComptes }>('robot_jeton', cle, {});
 export const retirerJetonRobot = (cle: string) => appelerPlanete<{ comptes: EtatComptes }>('robot_jeton', cle, { retirer: true });
 export const lireComptes = (cle: string) => appelerPlanete<{ comptes: EtatComptes }>('comptes', cle);
-export const reglerComptes = (cle: string, corps: { service: 'francetravail' | 'adzuna'; id: string; secret: string } | { service: 'francetravail' | 'adzuna'; retirer: true }) =>
+export const reglerComptes = (cle: string, corps: { service: 'francetravail' | 'adzuna' | 'careerjet'; id: string; secret: string } | { service: 'francetravail' | 'adzuna' | 'careerjet'; retirer: true }) =>
   appelerPlanete<{ comptes: EtatComptes }>('comptes_regler', cle, corps);
 
 /** Les images créées par Kami avec Higgsfield (Claude ne génère pas d'image). */

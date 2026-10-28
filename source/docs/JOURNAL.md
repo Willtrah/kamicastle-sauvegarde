@@ -395,3 +395,9 @@ Complément (même jour) : Adzuna n'est plus gratuit. L'inscription donne 25 app
 ## 28 octobre 2026 — Correction : France Travail, Himalayas et EURES cassés par la phrase d'Adzuna (Claude)
 La nouvelle phrase d'état écrite pour Adzuna (« … sur N recherches ») avait été recopiée dans trois autres sources qui n'ont pas la variable `$toutes` : Himalayas et EURES tombaient en erreur sur le site publié (`count(): null given`). Phrase d'origine rétablie partout sauf dans `source_adzuna`.
 Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente (le plan du site répond pourtant normalement depuis un navigateur). Deuxième tentative ajoutée sur www.animatedjobs.com. Après correction d'Himalayas et EURES, le site publié affiche 83 offres (44 en historique).
+
+## 2026-10-28 — Claude — Careerjet branché
+- Nouvelle source `careerjet` (`veille.php`, `source_careerjet`) : API de recherche v4, authentification Basic avec la clé (mot de passe vide), 14 recherches (France, Belgique, Suisse, Royaume-Uni, Allemagne, Espagne, Pays-Bas, Italie), IP du serveur déclarée chez Careerjet (198.177.120.66). Hôte `search.api.careerjet.net` ajouté à la liste autorisée.
+- Chambre (`Comptes.tsx`, `api.php`) : service `careerjet`, un seul champ « Clé API », vérification avant de garder la clé, message clair si l’IP n’est pas déclarée.
+- Contrôles : syntaxe PHP ; types, tests et construction par le workflow `essai.yml`.
+- Reste : poser la clé dans la chambre, puis relire la veille et compter les offres.

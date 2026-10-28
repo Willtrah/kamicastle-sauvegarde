@@ -961,7 +961,7 @@ function suivre_images(): array
 }
 
 // ─── Mes comptes emploi : alertes reçues, clés des API officielles ──────────
-const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna'];
+const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna', 'careerjet' => 'Careerjet'];
 
 function etat_comptes(): array
 {
@@ -1016,6 +1016,10 @@ function verifier_cles_veille(string $service, string $id, string $secret): arra
         curl_setopt_array($ch, [CURLOPT_URL => 'https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire', CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => http_build_query(['grant_type' => 'client_credentials', 'client_id' => $id, 'client_secret' => $secret, 'scope' => 'api_offresdemploiv2 o2dsoffre']),
             CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded']]);
+    } elseif ($service === 'careerjet') {
+        // Une seule clé (identifiant d'authentification Basic, mot de passe vide) ; l'adresse IP du serveur doit être déclarée chez Careerjet.
+        curl_setopt_array($ch, [CURLOPT_URL => 'https://search.api.careerjet.net/v4/query?' . http_build_query(['locale_code' => 'fr_FR', 'keywords' => 'animation', 'page_size' => 1, 'user_ip' => (string)($_SERVER['SERVER_ADDR'] ?? '') ?: '198.177.120.66', 'user_agent' => 'kami-planete/1']),
+            CURLOPT_HTTPHEADER => ['Authorization: Basic ' . base64_encode($secret . ':'), 'Accept: application/json']]);
     } else {
         curl_setopt_array($ch, [CURLOPT_URL => 'https://api.adzuna.com/v1/api/jobs/fr/search/1?' . http_build_query(['app_id' => $id, 'app_key' => $secret, 'results_per_page' => 1, 'what' => 'animation'])]);
     }
@@ -1040,6 +1044,9 @@ function verifier_cles_veille(string $service, string $id, string $secret): arra
                 ? 'l’API « Offres d’emploi » n’est pas ouverte à ton application. France Travail l’a retirée du catalogue libre en octobre 2026 : tant que l’accès n’est pas accordé, aucune clé ne peut marcher. Demande l’accès sur data.gouv.fr (fiche « API Offres d’emploi », bouton « Demander un accès ») ou sur francetravail.io/contact. En attendant, Adzuna fonctionne tout de suite'
                 : 'raison donnée par France Travail : ' . ($erreur !== '' ? $erreur : 'inconnue');
             return [false, $nom . ' refuse ces clés (HTTP ' . $code . ') : ' . $cause . ($detail !== '' ? ' — « ' . $detail . ' »' : '') . '.'];
+        }
+        if ($service === 'careerjet') {
+            return [false, 'Careerjet refuse cette clé (mal copiée, ou adresse IP du serveur pas encore déclarée dans careerjet.com/partners, onglet « Server IP addresses »).'];
         }
         return [false, $nom . ' refuse ces clés (mal copiées, ou application sans accès à l’API).'];
     }

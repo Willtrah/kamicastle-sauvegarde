@@ -133,6 +133,8 @@ export function TiroirComptes() {
         aide={<ol><li><strong>Fermée depuis octobre 2026 :</strong> France Travail a retiré l’API « Offres d’emploi » du catalogue libre, le temps de revoir la diffusion de ce service. Elle n’apparaît plus dans « Ajouter une API », et aucune clé ne peut fonctionner avant d’obtenir l’accès.</li><li>Pour demander l’accès : <a href="https://www.data.gouv.fr/dataservices/api-offres-demploi" target="_blank" rel="noopener noreferrer">la fiche data.gouv.fr</a> (bouton « Demander un accès ») ou le formulaire de <a href="https://francetravail.io/contact" target="_blank" rel="noopener noreferrer">francetravail.io/contact</a>.</li><li>Une fois l’accès accordé, ajoute l’API à ton application sur <a href="https://francetravail.io" target="_blank" rel="noopener noreferrer">francetravail.io</a>, puis colle ici l’identifiant client et la clé secrète.</li><li>En attendant, Adzuna ci-dessous donne des annonces en France et en Europe, tout de suite.</li></ol>} />
       <CleService service="adzuna" etat={etat} onEtat={setEtat}
         aide={<ol><li>Sur <a href="https://developer.adzuna.com" target="_blank" rel="noopener noreferrer">developer.adzuna.com</a>, inscris-toi : l’inscription donne 25 appels d’essai. L’accès complet (5 000 appels par mois, 500 par jour) est payant, 8 £ par mois.</li><li>Dans ton tableau de bord, copie l’Application ID et l’Application Key, et colle-les ici.</li><li>Le site lit au plus 16 recherches par relecture : les 25 appels d’essai suffisent pour un premier essai.</li></ol>} />
+      <CleService service="careerjet" etat={etat} onEtat={setEtat}
+        aide={<ol><li>Sur <a href="https://www.careerjet.com/partners/" target="_blank" rel="noopener noreferrer">careerjet.com/partners</a>, inscris-toi comme éditeur (gratuit) et ajoute ton site.</li><li>Dans « Access API », onglet « Server IP addresses », déclare l’adresse IP de ton hébergement : sans elle, Careerjet refuse les appels.</li><li>Copie la clé de l’onglet « API Key » et colle-la ici.</li></ol>} />
 
       <h3 className="tiroir-sous">4. Le robot de ton ordinateur</h3>
       <Robot etat={etat} onEtat={setEtat} />
@@ -140,14 +142,15 @@ export function TiroirComptes() {
   );
 }
 
-function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' | 'adzuna'; etat: EtatComptes | null; onEtat: (e: EtatComptes) => void; aide: React.ReactNode }) {
+function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' | 'adzuna' | 'careerjet'; etat: EtatComptes | null; onEtat: (e: EtatComptes) => void; aide: React.ReactNode }) {
   const { avecCle } = useStudio();
   const [id, setId] = useState('');
   const [secret, setSecret] = useState('');
   const [occupe, setOccupe] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; texte: string } | null>(null);
   const info = etat?.api[service];
-  const nom = service === 'francetravail' ? 'France Travail' : 'Adzuna';
+  const nom = service === 'francetravail' ? 'France Travail' : service === 'careerjet' ? 'Careerjet' : 'Adzuna';
+  const uneCle = service === 'careerjet';
   const envoyer = async (corps: Parameters<typeof reglerComptes>[1]) => {
     setOccupe(true); setMsg(null);
     const r = await avecCle(c => reglerComptes(c, corps));
@@ -155,17 +158,17 @@ function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' 
     if (r.ok) { onEtat(r.comptes); setId(''); setSecret(''); setMsg({ ok: true, texte: r.comptes.api[service].message || 'Fait.' }); }
     else setMsg({ ok: false, texte: (r as { message?: string }).message ?? (r.err === 'cles_format' ? 'Ces clés n’ont pas la bonne forme : colle-les sans espace.' : 'Le serveur ne répond pas. Réessaie.') });
   };
-  const poser = (e: FormEvent) => { e.preventDefault(); void envoyer({ service, id: id.trim(), secret: secret.trim() }); };
+  const poser = (e: FormEvent) => { e.preventDefault(); void envoyer({ service, id: uneCle ? 'careerjet' : id.trim(), secret: secret.trim() }); };
   return (
     <section className="comptes-api">
       <h4>{nom}</h4>
-      <p className="message" role="status">{info?.actif ? `Actif : identifiant terminant par ${info.fin}. ${info.message}` : 'Inactif.'}</p>
+      <p className="message" role="status">{info?.actif ? `Actif : ${uneCle ? 'clé enregistrée' : `identifiant terminant par ${info.fin}`}. ${info.message}` : 'Inactif.'}</p>
       <details className="evolution-aide"><summary>Obtenir les clés {nom}</summary>{aide}</details>
       <form className="champs" onSubmit={poser}>
-        <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Identifiant client' : 'Application ID'}</span><input value={id} onChange={e => setId(e.target.value)} autoComplete="off" spellCheck={false} /></label>
-        <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Clé secrète' : 'Application Key'}</span><input type="password" value={secret} onChange={e => setSecret(e.target.value)} autoComplete="off" spellCheck={false} /></label>
+        {!uneCle && <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Identifiant client' : 'Application ID'}</span><input value={id} onChange={e => setId(e.target.value)} autoComplete="off" spellCheck={false} /></label>}
+        <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Clé secrète' : uneCle ? 'Clé API' : 'Application Key'}</span><input type="password" value={secret} onChange={e => setSecret(e.target.value)} autoComplete="off" spellCheck={false} /></label>
         <div className="evolution-actions">
-          <button type="submit" className="btn primary" disabled={!id.trim() || !secret.trim() || occupe}>{occupe ? 'Vérification…' : info?.actif ? 'Remplacer les clés' : `Brancher ${nom}`}</button>
+          <button type="submit" className="btn primary" disabled={(!uneCle && !id.trim()) || !secret.trim() || occupe}>{occupe ? 'Vérification…' : info?.actif ? 'Remplacer les clés' : `Brancher ${nom}`}</button>
           {info?.actif && <button type="button" className="btn" disabled={occupe} onClick={() => void envoyer({ service, retirer: true })}>Retirer</button>}
         </div>
       </form>
