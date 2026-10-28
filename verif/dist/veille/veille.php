@@ -61,7 +61,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
-    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk',
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -2065,6 +2065,201 @@ function source_reed(): array
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count(REED_RECHERCHES) . '.')];
 }
 
+// ─── Sources ouvertes sans clé : Arbeitnow, Remotive, Bundesagentur für Arbeit, JobTech (Suède) ─
+
+/** Arbeitnow : annonces d'Europe (surtout Allemagne), les plus récentes d'abord, sans recherche par mot. */
+function arbeitnow_brutes(array $d): array
+{
+    $brutes = [];
+    foreach ((is_array($d['data'] ?? null) ? $d['data'] : []) as $o) {
+        if (!is_array($o)) {
+            continue;
+        }
+        $distance = !empty($o['remote']);
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['url'] ?? ''),
+            'desc' => html_vers_texte((string)($o['description'] ?? '') . ' ' . implode(' ', array_map('strval', (array)($o['tags'] ?? []))), 4000),
+            'entreprise' => (string)($o['company_name'] ?? ''),
+            'ville' => (string)($o['location'] ?? ''), 'pays' => 'DE', 'texteLieu' => ($distance ? 'remote, ' : '') . (string)($o['location'] ?? ''), 'distance' => $distance,
+            'pub' => date_souple($o['created_at'] ?? ''), 'fin' => null, 'type' => implode(' ', array_map('strval', (array)($o['job_types'] ?? []))),
+        ];
+    }
+    return $brutes;
+}
+
+function source_arbeitnow(): array
+{
+    $id = 'arbeitnow';
+    $nom = 'Arbeitnow — annonces en Europe';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces récentes en Allemagne et en Europe');
+    $urls = ['https://www.arbeitnow.com/api/job-board-api?page=1', 'https://www.arbeitnow.com/api/job-board-api?page=2', 'https://www.arbeitnow.com/api/job-board-api?page=3'];
+    $pages = http_multi($urls, 3, 25);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (is_array($d) && is_array($d['data'] ?? null)) {
+            $lues++;
+            array_push($brutes, ...arbeitnow_brutes($d));
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Arbeitnow de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' page(s) lue(s).')];
+}
+
+/** Remotive : offres en télétravail ; le lieu exigé du candidat décide si l'Europe est ouverte. */
+function remotive_brutes(array $d): array
+{
+    $brutes = [];
+    foreach ((is_array($d['jobs'] ?? null) ? $d['jobs'] : []) as $o) {
+        if (!is_array($o)) {
+            continue;
+        }
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['url'] ?? ''),
+            'desc' => html_vers_texte((string)($o['description'] ?? '') . ' ' . (is_array($o['tags'] ?? null) ? implode(' ', array_map('strval', $o['tags'])) : (string)($o['tags'] ?? '')), 6000),
+            'entreprise' => (string)($o['company_name'] ?? ''),
+            'ville' => '', 'pays' => '', 'texteLieu' => 'remote, ' . (string)($o['candidate_required_location'] ?? ''), 'distance' => true,
+            'pub' => date_souple($o['publication_date'] ?? ''), 'fin' => null, 'type' => (string)($o['job_type'] ?? ''),
+        ];
+    }
+    return $brutes;
+}
+
+function source_remotive(): array
+{
+    $id = 'remotive';
+    $nom = 'Remotive — offres à distance';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Offres à distance en design et animation');
+    $urls = ['https://remotive.com/api/remote-jobs?category=design', 'https://remotive.com/api/remote-jobs?search=animation', 'https://remotive.com/api/remote-jobs?search=motion'];
+    $pages = http_multi($urls, 3, 25);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (is_array($d) && is_array($d['jobs'] ?? null)) {
+            $lues++;
+            array_push($brutes, ...remotive_brutes($d));
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'liste indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Remotive de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
+}
+
+/** Bundesagentur für Arbeit (service public allemand) : API publique de la Jobbörse, clé publique documentée. */
+const BA_RECHERCHES = ['2D Animator', 'Animation', 'Animator', 'Layout Artist', 'Storyboard', 'Motion Designer', 'Projection Mapping'];
+
+function ba_brutes(array $d): array
+{
+    // Format de l'API v6 (celui du site arbeitsagentur.de) : ergebnisliste, stellenangebotsTitel, stellenlokationen, referenznummer.
+    $brutes = [];
+    foreach ((is_array($d['ergebnisliste'] ?? null) ? $d['ergebnisliste'] : []) as $o) {
+        if (!is_array($o) || empty($o['referenznummer'])) {
+            continue;
+        }
+        $adr = is_array($o['stellenlokationen'][0]['adresse'] ?? null) ? $o['stellenlokationen'][0]['adresse'] : [];
+        $metiers = implode(' ', array_map('strval', (array)($o['alleBerufe'] ?? [])));
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['stellenangebotsTitel'] ?? $o['hauptberuf'] ?? ''), 300),
+            'lien' => 'https://www.arbeitsagentur.de/jobsuche/jobdetail/' . rawurlencode((string)$o['referenznummer']),
+            'desc' => html_vers_texte((string)($o['stellenangebotsTitel'] ?? '') . ' ' . $metiers, 1000),
+            'entreprise' => (string)($o['firma'] ?? ''),
+            'ville' => (string)($adr['ort'] ?? ''), 'pays' => 'DE', 'texteLieu' => trim((string)($adr['ort'] ?? '') . ' Deutschland'), 'distance' => false,
+            'pub' => date_souple($o['veroeffentlichungszeitraum']['von'] ?? $o['datumErsteVeroeffentlichung'] ?? ''), 'fin' => null, 'type' => '',
+        ];
+    }
+    return $brutes;
+}
+
+function source_bundesagentur(): array
+{
+    $id = 'bundesagentur';
+    $nom = 'Bundesagentur für Arbeit — service public allemand';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces du service public de l’emploi allemand');
+    $brutes = [];
+    $lues = 0;
+    $dernier = ['code' => 0, 'erreur' => ''];
+    foreach (BA_RECHERCHES as $m) {
+        $r = http_get_entetes('https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs?' . http_build_query(['was' => $m, 'size' => 100]), ['X-API-Key: jobboerse-jobsuche', 'Origin: https://www.arbeitsagentur.de', 'Referer: https://www.arbeitsagentur.de/jobsuche/'], 20);
+        $dernier = $r;
+        $d = $r['code'] === 200 ? json_decode($r['corps'], true) : null;
+        if (!is_array($d)) {
+            continue;
+        }
+        $lues++;
+        array_push($brutes, ...ba_brutes($d));
+    }
+    if ($lues === 0) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $dernier['code'] . ' ' . $dernier['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Contacts et candidature sur la page de l’annonce (arbeitsagentur.de).');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count(BA_RECHERCHES) . '.')];
+}
+
+/** JobTech (Arbetsförmedlingen, service public suédois) : API ouverte sans clé. */
+const JOBTECH_RECHERCHES = ['2D animator', 'animatör', 'animation', 'storyboard', 'motion designer'];
+
+function jobtech_brutes(array $d): array
+{
+    $brutes = [];
+    foreach ((is_array($d['hits'] ?? null) ? $d['hits'] : []) as $o) {
+        if (!is_array($o)) {
+            continue;
+        }
+        $adr = is_array($o['workplace_address'] ?? null) ? $o['workplace_address'] : [];
+        $lien = (string)($o['webpage_url'] ?? '');
+        if ($lien === '' && !empty($o['id'])) {
+            $lien = 'https://arbetsformedlingen.se/platsbanken/annonser/' . rawurlencode((string)$o['id']);
+        }
+        $brutes[] = [
+            'titre' => html_vers_texte((string)($o['headline'] ?? ''), 300), 'lien' => $lien,
+            'desc' => html_vers_texte((string)($o['description']['text'] ?? ''), 4000),
+            'entreprise' => (string)($o['employer']['name'] ?? ''),
+            'ville' => (string)($adr['municipality'] ?? $adr['city'] ?? ''), 'pays' => 'SE', 'texteLieu' => trim((string)($adr['municipality'] ?? '') . ' Sverige'), 'distance' => false,
+            'pub' => date_souple($o['publication_date'] ?? ''), 'fin' => date_souple($o['application_deadline'] ?? ''), 'type' => (string)($o['employment_type']['label'] ?? ''),
+        ];
+    }
+    return $brutes;
+}
+
+function source_jobtech(): array
+{
+    $id = 'jobtech';
+    $nom = 'JobTech — service public suédois';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces du service public de l’emploi suédois');
+    $urls = [];
+    foreach (JOBTECH_RECHERCHES as $m) {
+        $urls[] = 'https://jobsearch.api.jobtechdev.se/search?' . http_build_query(['q' => $m, 'limit' => 100]);
+    }
+    $pages = http_multi($urls, 3, 25);
+    $brutes = [];
+    $lues = 0;
+    foreach ($urls as $u) {
+        $r = $pages[$u] ?? null;
+        $d = ($r !== null && $r['code'] === 200) ? json_decode($r['corps'], true) : null;
+        if (is_array($d) && is_array($d['hits'] ?? null)) {
+            $lues++;
+            array_push($brutes, ...jobtech_brutes($d));
+        }
+    }
+    if ($lues === 0) {
+        $r = $pages[$urls[0]] ?? ['code' => 0, 'erreur' => ''];
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
+    }
+    $retenues = retenir_agregateur($brutes, $id, $nom, 'Contacts et candidature sur la page de l’annonce.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count(JOBTECH_RECHERCHES) . '.')];
+}
+
 // ─── Source : le robot des comptes de Joanna (sur son ordinateur, comptes connectés à la main) ─
 /** Sites acceptés, et le domaine que doivent avoir leurs liens. */
 const SITES_ROBOT = [
@@ -3305,6 +3500,10 @@ function relire(): array
     $adaptateurs[] = ['careerjet', function () { return source_careerjet(); }];
     $adaptateurs[] = ['jooble', function () { return source_jooble(); }];
     $adaptateurs[] = ['reed', function () { return source_reed(); }];
+    $adaptateurs[] = ['arbeitnow', function () { return source_arbeitnow(); }];
+    $adaptateurs[] = ['remotive', function () { return source_remotive(); }];
+    $adaptateurs[] = ['bundesagentur', function () { return source_bundesagentur(); }];
+    $adaptateurs[] = ['jobtech', function () { return source_jobtech(); }];
     $adaptateurs[] = ['himalayas', function () { return source_himalayas(); }];
     $adaptateurs[] = ['jobicy', function () { return source_jobicy(); }];
     $adaptateurs[] = ['remoteok', function () { return source_remoteok(); }];
