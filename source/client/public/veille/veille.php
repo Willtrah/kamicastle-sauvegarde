@@ -1752,7 +1752,7 @@ function source_france_travail(): array
         return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible')];
     }
     $retenues = retenir_agregateur($brutes, $id, $nom, 'Contacts et candidature sur la page France Travail de l’offre.');
-    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count($toutes) . ' (le tour se fait sur plusieurs relectures).')];
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
 }
 
 /** Adzuna : un moteur d'annonces européen ; pays et mots de recherche. */
@@ -2009,7 +2009,7 @@ function source_himalayas(): array
         return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
     }
     $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la page Himalayas de l’annonce.');
-    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count($toutes) . ' (le tour se fait sur plusieurs relectures).')];
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
 }
 
 function source_jobicy(): array
@@ -2143,7 +2143,7 @@ function source_eures(): array
         return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche indisponible ' . $r['code'] . ' ' . $r['erreur'])];
     }
     $retenues = retenir_agregateur($brutes, $id, $nom, 'Candidature via la fiche EURES de l’annonce (coordonnées de l’employeur sur la fiche).');
-    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count($toutes) . ' (le tour se fait sur plusieurs relectures).')];
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s).')];
 }
 
 // ─── Source : alertes e-mail (vos comptes Indeed, LinkedIn, HelloWork, Welcome to the Jungle…) ─
