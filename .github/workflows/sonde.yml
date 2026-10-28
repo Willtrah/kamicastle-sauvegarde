@@ -1,0 +1,14 @@
+name: Sonde des studios (sans toucher au site)
+on:
+  push:
+    branches: ['sonde-*']
+permissions:
+  contents: read
+jobs:
+  sonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sonder
+        run: bash sonde/sonde.sh | tee sonde/resultat.txt
