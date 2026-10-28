@@ -131,12 +131,15 @@ nav .amb i{width:10px;height:10px;border-radius:50%;background:var(--kraft);box-
 <script>
 // Plans de papier découpé : crêtes taillées au cutter, grain de papier, bord clair de la coupe, ombre selon la profondeur.
 function rng(s){return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0)>>>0)/4294967296}
-function crete(w,h,n,amp,base,r){let d=`M0 ${h} L0 ${base}`;let x=0;while(x<w){const pas=w/n*(.6+r()*.8);const xm=x+pas*.5;d+=` L${xm.toFixed(1)} ${(base-amp*(.4+r()*.6)).toFixed(1)} L${(x+pas).toFixed(1)} ${(base-amp*r()*.25).toFixed(1)}`;x+=pas}return d+` L${w} ${h} Z`}
-const plans=[['p2',1440,300,15,110,190,'--av1','--av2',23,'rgba(0,0,0,.5)'],['p3',1440,200,21,70,120,'--av3','--av4',37,'rgba(0,0,0,.65)']];
+function crete(w,h,n,amp,base,r){// collines de papier arrondies, comme sur la plaque peinte
+ const pts=[];let x=-40;while(x<w+80){pts.push([x,base-amp*(.25+r()*.75)]);x+=w/n*(.7+r()*.6)}
+ let d=`M-40 ${h} L${pts[0][0]} ${pts[0][1].toFixed(1)}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];const xm=(x0+x1)/2;d+=` C${(x0+(x1-x0)*.35).toFixed(1)} ${(y0-amp*.18).toFixed(1)} ${(x1-(x1-x0)*.35).toFixed(1)} ${(y1-amp*.18).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`}
+ return d+` L${w+80} ${h} Z`}
+const plans=[['p2',1440,300,6,120,210,'--av1','--av2',23,'rgba(0,0,0,.5)'],['p3',1440,200,8,70,130,'--av3','--av4',37,'rgba(0,0,0,.65)']];
 for(const [id,w,h,n,amp,base,c1,c2,seed,omb] of plans){const r=rng(seed);const s=document.getElementById(id);const d=crete(w,h,n,amp,base,r);
 s.innerHTML=`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(${c2})"/><stop offset="1" style="stop-color:var(${c1})"/></linearGradient>
 <filter id="f${id}" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="${seed}" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncA type="linear" slope=".22"/></feComponentTransfer><feComposite in="g2" in2="SourceGraphic" operator="in" result="grain"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="grain"/></feMerge></filter></defs>
-<path d="${d}" fill="url(#g${id})" filter="url(#f${id})" style="filter:drop-shadow(0 -10px 14px ${omb})"/><path d="${d}" fill="none" style="stroke:var(--rive)" stroke-width="2"/>`;}
+<path d="${d}" fill="url(#g${id})" filter="url(#f${id})" style="filter:drop-shadow(0 -10px 14px ${omb})"/><path d="${d}" fill="none" style="stroke:var(--rive)" stroke-width="2.4" stroke-linejoin="round"/>`;}
 // Changement de décor : la plaque sort par le bas comme un châssis de théâtre, la suivante descend des cintres, à 12 i/s.
 const amb=document.getElementById('amb'),nom=document.getElementById('ambNom'),pN=document.getElementById('plaqueNuit'),pX=document.getElementById('plaqueNexus'),avant=document.getElementById('avant');
 const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
