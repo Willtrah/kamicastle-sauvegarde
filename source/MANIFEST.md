@@ -298,3 +298,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/public/media/v2/{nuit,nexus,glace,sakura}.webp et -avant.webp : plaques GenTube et plans avant découpés (originaux et prompts : SITE_JOANNA/05_ASSETS/GENTUBE_V2_CLAUDE_20261028) (28 oct. 2026).
 - client/src/v2/decor/polices/dela-gothic-one-latin.woff + OFL.txt : Dela Gothic One réduite au latin (19 Ko), licence OFL 1.1 (28 oct. 2026).
 - client/src/App.tsx : raccordement du décor peint V2 (28 oct. 2026).
+- client/src/v2/decor/raccord-lecture.css : zones de lecture opaques au-dessus du décor peint (29 oct. 2026).

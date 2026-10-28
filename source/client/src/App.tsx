@@ -26,6 +26,7 @@ import { jouerCarillonKawaii, parlerVoixKami } from './utils/voix-kami';
 import { FondPhoto } from './decors';
 import { DecorPeint, type AmbianceDecor } from './v2/decor/DecorPeint';
 import { MotKami } from './v2/decor/MotKami';
+import './v2/decor/raccord-lecture.css';
 import { urlMedia } from './studio/api';
 import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireTeinteVisiteur, lireFusion, lireNexus, lireTeinteVisiteur, reinitialiserFusionZero, teinteAffichee } from './nexus';
 import { KamiBaladeuse } from './components/KamiBaladeuse';
