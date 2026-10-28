@@ -137,7 +137,7 @@ function source_reprise(): array
         }
         $m = $memo[$o['id']] ?? null;
         $age = $m ? time() - (int)strtotime((string)($m['date'] ?? '1970-01-01')) : PHP_INT_MAX;
-        if ($m === null || $age > ($m['ok'] ? 7 * 86400 : 14 * 86400)) {
+        if ($m === null || $age > ($m['ok'] ? 7 * 86400 : (strpos((string)($m['raison'] ?? ''), 'page injoignable') === 0 ? 2 * 86400 : 14 * 86400))) {
             $aVoir[] = [$m === null ? 0 : $age, $o];
         }
     }
@@ -176,18 +176,24 @@ function source_reprise(): array
     $brutes = [];
     foreach ($anciennes as $o) {
         $m = $memo[$o['id'] ?? ''] ?? null;
-        if (!is_array($o) || !$m || empty($m['ok'])) {
+        $injoignable = is_array($m) && empty($m['ok']) && strpos((string)($m['raison'] ?? ''), 'page injoignable') === 0;
+        if (!is_array($o) || !$m || (empty($m['ok']) && !$injoignable)) {
             continue;
         }
+        // Page qui bloque notre serveur (403, délai dépassé) : lien précis, rien ne prouve que la fiche est fausse,
+        // elle reste visible, marquée « page non relue ». Les fiches démenties par leur page restent écartées.
         $brutes[] = [
             'titre' => (string)$o['titre'], 'lien' => (string)$o['urlOrigine'], 'desc' => (string)$m['extrait'],
             'entreprise' => (string)($o['entreprise'] ?? ''), 'ville' => (string)($o['lieu']['ville'] ?? ''),
             'pays' => (string)($o['lieu']['codePays'] ?? ''), 'texteLieu' => (string)($o['lieu']['ville'] ?? ''),
             'distance' => ($o['teletravail'] ?? '') === 'total', 'pub' => (string)($o['datePublication'] ?? gmdate('Y-m-d')), 'fin' => null,
-            'type' => (string)($o['contrat'] ?? ''),
+            'type' => (string)($o['contrat'] ?? ''), 'nonLue' => $injoignable,
         ];
     }
-    $retenues = retenir_agregateur($brutes, 'reprise', 'Ancienne fiche reconfirmée', 'Candidature sur la page de l’annonce.');
+    $retenues = array_merge(
+        retenir_agregateur(array_values(array_filter($brutes, fn($b) => empty($b['nonLue']))), 'reprise', 'Ancienne fiche reconfirmée', 'Candidature sur la page de l’annonce.'),
+        retenir_agregateur(array_values(array_filter($brutes, fn($b) => !empty($b['nonLue']))), 'reprise', 'Ancienne fiche, page non relue par le site', 'Ouvre la page pour vérifier que l’annonce est encore ouverte.')
+    );
     $nbOk = count(array_filter($memo, fn($m) => !empty($m['ok'])));
     $msg = $nbOk . ' fiche(s) reconfirmée(s) sur ' . count($anciennes) . ' ; ' . count($aVoir) . ' à vérifier, ' . $faites . ' vérifiée(s) cette fois.';
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $msg)];
