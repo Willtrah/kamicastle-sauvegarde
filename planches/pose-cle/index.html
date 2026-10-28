@@ -1,0 +1,158 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pose clé — prototype</title>
+<style>
+@font-face{font-family:Dela;src:url(../typo/fonts/DelaGothicOne-Regular.ttf)}
+@font-face{font-family:Brico;src:url(../typo/fonts/BricolageGrotesque.ttf);font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:Atk;src:url(../typo/fonts/Atkinson.ttf);font-weight:200 800}
+:root{--nuit:#15133A;--encre:#EDEFF7;--graph:#B4B9CF;--bleu:#8DB4F0;--rouge:#FF5C86;--rougep:#C8174F;--kraft:#D6AE84;--papier:#F4F1EA;--encrep:#1F1D4D;--vert:#7BE0B0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:radial-gradient(80% 60% at 50% 0%,#2a2470,#15133A 60%,#0c0a26);color:var(--encre);font:400 16px/1.45 Atk,system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.jeu{display:grid;grid-template-columns:1fr 330px;height:100%;gap:0}
+.plateau{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.table{position:absolute;inset:6% 6% 8% 6%;border-radius:14px;background:radial-gradient(70% 60% at 50% 55%,rgba(255,244,222,.22),rgba(255,244,222,.05) 60%,transparent 75%),linear-gradient(#232057,#1a174a);box-shadow:inset 0 0 0 2px rgba(141,180,240,.18),inset 0 0 80px rgba(0,0,0,.45),0 30px 60px -30px #000}
+.table:before{content:"";position:absolute;inset:18px;border-radius:8px;background:linear-gradient(transparent 39px,rgba(141,180,240,.08) 40px) 0 0/100% 40px,linear-gradient(90deg,transparent 39px,rgba(141,180,240,.08) 40px) 0 0/40px 100%}
+svg#scene{position:relative;width:min(100%,82vh);height:auto;max-height:92%;touch-action:none;overflow:visible}
+.piece{cursor:grab;transition:filter .12s}
+.piece:focus{outline:none}.piece:focus-visible .forme{stroke:var(--bleu);stroke-width:4}
+.piece.actif{cursor:grabbing}
+.piece.juste .forme{stroke:#2f8f63;stroke-width:3}
+.panneau{position:relative;padding:26px 24px;background:linear-gradient(180deg,rgba(13,11,40,.75),rgba(13,11,40,.92));border-left:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:16px;overflow:auto}
+h1{font:400 34px/1 Dela,'Arial Black',sans-serif;letter-spacing:.01em}
+.niveau{font:600 15px/1.3 Atk,system-ui,sans-serif;color:var(--graph)}
+.etapes{display:flex;gap:8px}.etapes span{flex:1;height:8px;border-radius:2px;background:rgba(255,255,255,.12)}.etapes span.faite{background:var(--rouge)}.etapes span.encours{background:var(--kraft)}
+.cible{font:700 22px/1.2 Brico,sans-serif}
+.consigne{color:#d7dbea;font-size:15.5px}
+.compteurs{display:flex;gap:22px}.compteurs div{font:500 13px/1.3 Atk,system-ui,sans-serif;color:var(--graph)}.compteurs strong{display:block;font:800 40px/1 Brico,sans-serif;font-stretch:75%;color:var(--encre);font-variant-numeric:tabular-nums}
+.justesse{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}.justesse i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--kraft),var(--vert));transition:width .15s}
+.boutons{display:flex;flex-wrap:wrap;gap:10px}
+button{font:700 15px/1 Atk,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+button.principal{background:var(--papier);color:var(--encrep);border-color:var(--papier)}
+button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.score-pose{position:absolute;left:50%;top:10%;transform:translateX(-50%);font:800 92px/1 Brico,sans-serif;font-stretch:75%;color:var(--rouge);text-shadow:0 6px 0 rgba(0,0,0,.35);pointer-events:none;opacity:0}
+.score-pose svg{position:absolute;left:-26px;top:-18px;width:calc(100% + 52px);height:calc(100% + 36px);overflow:visible}
+.score-pose path{fill:none;stroke:var(--rouge);stroke-width:4;stroke-linecap:round;stroke-dasharray:460;stroke-dashoffset:460}
+.score-pose.montre{opacity:1}.score-pose.montre path{animation:cercle .9s steps(11) forwards}
+@keyframes cercle{to{stroke-dashoffset:0}}
+.bandeau{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:400 30px/1.1 Dela,'Arial Black',sans-serif;color:var(--papier);text-shadow:0 4px 0 rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity .2s}
+.bandeau.montre{opacity:1}
+.fin{display:none;flex-direction:column;gap:12px}.fin.montre{display:flex}
+.etoiles{font-size:34px;letter-spacing:6px;color:var(--kraft)}
+.petit{font-size:13px;color:var(--graph)}
+@media (max-width:820px){.jeu{grid-template-columns:1fr;grid-template-rows:58vh auto}.panneau{border-left:0;border-top:1px solid rgba(255,255,255,.08);padding:16px}h1{font-size:26px}.compteurs strong{font-size:32px}.score-pose{font-size:70px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.score-pose.montre path{stroke-dashoffset:0}}
+</style></head><body>
+<div class="jeu">
+ <div class="plateau" id="plateau"><div class="table"></div>
+  <svg id="scene" viewBox="0 0 600 620" role="application" aria-label="Pantin à poser. Sélectionne une pièce avec Tab, tourne-la avec les flèches."></svg>
+  <div class="score-pose" id="scorePose"><span id="scoreVal">0</span><svg viewBox="0 0 100 80" preserveAspectRatio="none"><path d="M52 6C22 4 4 22 6 42s22 34 48 32 40-18 38-38S70 4 44 9"/></svg></div>
+  <div class="bandeau" id="bandeau">Pose clé !</div>
+ </div>
+ <aside class="panneau">
+  <h1>Pose clé</h1>
+  <p class="niveau" id="niveau"></p>
+  <div class="etapes" id="etapes"><span></span><span></span><span></span></div>
+  <p class="cible" id="cible"></p>
+  <p class="consigne" id="consigne">Attrape un membre du pantin et tourne-le pour qu’il recouvre le fantôme bleu. Une pièce qui tombe juste se fixe d’un clic.</p>
+  <div class="compteurs"><div><strong id="temps">0,0</strong>secondes</div><div><strong id="total">0</strong>points</div><div><strong id="justes">0/10</strong>pièces justes</div></div>
+  <div class="justesse" aria-hidden="true"><i id="jauge"></i></div>
+  <div class="boutons" id="boutonsJeu"><button class="principal" id="valider">Valider la pose</button><button id="fantome" aria-pressed="false">Fantôme fugitif : non</button><button id="recommencer">Recommencer</button></div>
+  <div class="fin" id="fin"><p class="cible">Ta scène</p><div class="etoiles" id="etoiles"></div><p id="bilan"></p><div class="boutons"><button class="principal" id="rejouerScene">Revoir à 12 images/s</button><button id="suivant">Niveau suivant</button></div></div>
+  <p class="petit">Prototype Claude, 28 oct. Souris, doigt ou clavier : Tab pour choisir une pièce, flèches pour la tourner.</p>
+ </aside>
+</div>
+<script>
+'use strict';
+// ── Squelette : angle absolu θ, direction (sin θ, cos θ) ; θ = 0 vers le bas, 180 vers le haut. ──
+const OS=[ // id, parent, attache (fraction du parent), longueur, largeur, couleur, ordre
+ ['jambeG','torse',0,82,28,'#3b3480',0],['tibiaG','jambeG',1,78,23,'#2f2a6c',1],
+ ['brasG','torse',.9,68,22,'#d6ae84',2],['avbrasG','brasG',1,62,18,'#c99a6c',3],
+ ['torse',null,0,124,62,'#c8174f',4],['tete','torse',1,0,0,'#f4f1ea',5],
+ ['jambeD','torse',0,82,28,'#4a42a0',6],['tibiaD','jambeD',1,78,23,'#3b3480',7],
+ ['brasD','torse',.9,68,22,'#e3bd93',8],['avbrasD','brasD',1,62,18,'#d6ae84',9]];
+const PARENT=Object.fromEntries(OS.map(o=>[o[0],o[1]]));
+const COTE={brasD:-20,brasG:20,jambeD:-15,jambeG:15};
+const ORIGINE={x:300,y:360};
+const REPOS={torse:180,tete:180,brasD:18,avbrasD:8,brasG:-18,avbrasG:-8,jambeD:8,tibiaD:3,jambeG:-8,tibiaG:-3};
+const NIVEAUX=[
+ {nom:'Niveau 1 — Action',poses:[
+  {nom:'Élan de course',a:{torse:165,tete:172,brasD:125,avbrasD:165,brasG:-55,avbrasG:-15,jambeD:62,tibiaD:12,jambeG:-32,tibiaG:-85}},
+  {nom:'Apex du saut',a:{torse:180,tete:180,brasD:150,avbrasD:175,brasG:-150,avbrasG:-175,jambeD:78,tibiaD:-8,jambeG:-72,tibiaG:8}},
+  {nom:'Réception',a:{torse:200,tete:190,brasD:70,avbrasD:110,brasG:-70,avbrasG:-110,jambeD:55,tibiaD:-15,jambeG:-55,tibiaG:15}}]},
+ {nom:'Niveau 2 — Acting',poses:[
+  {nom:'Surprise',a:{torse:188,tete:200,brasD:150,avbrasD:195,brasG:-150,avbrasG:-195,jambeD:12,tibiaD:8,jambeG:-14,tibiaG:-6}},
+  {nom:'Pensive, main au menton',a:{torse:176,tete:165,brasD:40,avbrasD:200,brasG:-10,avbrasG:60,jambeD:6,tibiaD:2,jambeG:-20,tibiaG:-4}},
+  {nom:'Salut de scène',a:{torse:140,tete:120,brasD:100,avbrasD:80,brasG:-120,avbrasG:-160,jambeD:10,tibiaD:0,jambeG:-30,tibiaG:-10}}]},
+ {nom:'Niveau 3 — Combat',poses:[
+  {nom:'Garde',a:{torse:172,tete:176,brasD:120,avbrasD:200,brasG:-110,avbrasG:-200,jambeD:40,tibiaD:0,jambeG:-40,tibiaG:0}},
+  {nom:'Coup de pied',a:{torse:150,tete:160,brasD:130,avbrasD:170,brasG:-100,avbrasG:-60,jambeD:110,tibiaD:95,jambeG:-10,tibiaG:-5}},
+  {nom:'Victoire',a:{torse:182,tete:188,brasD:170,avbrasD:182,brasG:-60,avbrasG:-10,jambeD:30,tibiaD:5,jambeG:-10,tibiaG:-2}}]}];
+const TOL=10; // degrés pour qu’une pièce soit juste
+const svg=document.getElementById('scene');const NS='http://www.w3.org/2000/svg';
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,dirv=t=>({x:Math.sin(rad(t)),y:Math.cos(rad(t))});
+const ecart=(a,b)=>{let d=((a-b)%360+540)%360-180;return Math.abs(d)};
+let niv=0,etape=0,abs={...REPOS},cible={},verrou={},t0=0,total=0,fugitif=false,poses=[],enCours=true,actif=null;
+// positions des articulations
+const HIER=[...OS].sort((a,b)=>prof(a[0])-prof(b[0]));function prof(id){let n=0;while(PARENT[id]){id=PARENT[id];n++}return n}
+function articulations(A){const P={};for(const [id,par,att,len] of HIER){if(!par){P[id]={x:ORIGINE.x,y:ORIGINE.y};continue}const pp=P[par],L=OS.find(o=>o[0]===par)[3],d=dirv(A[par]);const o=COTE[id]||0;P[id]={x:pp.x+d.x*L*att+d.y*o,y:pp.y+d.y*L*att-d.x*o}}return P}
+// ── dessin ──
+const defs=el('defs',{},svg);
+defs.innerHTML=`<filter id="ombre" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="6" stdDeviation="3" flood-color="#05041a" flood-opacity=".55"/></filter>
+<filter id="papier"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+<radialGradient id="laiton" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff2c0"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#6d4f1c"/></radialGradient>`;
+const gFantome=el('g',{opacity:.55},svg),gPelure=el('g',{opacity:.28},svg),gPantin=el('g',{filter:'url(#ombre)'},svg);
+function formeOs(g,id,len,w,coul,trait){
+ if(id==='tete'){ // la tête prolonge le torse : dessinée dans le sens de l’os (+y), visage tourné vers la droite
+ el('path',{d:'M-30,78 C-52,60 -50,20 -24,8 C-6,0 22,2 36,16 C54,36 50,70 30,84 C12,94 -14,92 -30,78Z',fill:'#2a2660',stroke:trait,'stroke-width':2},g);
+ el('circle',{cx:0,cy:44,r:36,fill:coul,stroke:trait,'stroke-width':2,class:'forme'},g);
+ el('path',{d:'M-36,52 C-40,86 -6,100 22,88 C4,84 -16,74 -22,52Z',fill:'#2a2660'},g);
+ el('circle',{cx:-14,cy:40,r:4.5,fill:'#1f1d4d'},g);el('path',{d:'M-20,22 q-8,-3 -14,2',stroke:'#c8174f','stroke-width':3,fill:'none','stroke-linecap':'round'},g);
+ el('circle',{cx:-2,cy:28,r:5,fill:'#ff9db6',opacity:.6},g);return}
+ const r=w/2;el('path',{d:`M${-r},0 Q${-r},${-r} 0,${-r} Q${r},${-r} ${r},0 L${r*.82},${len} Q${r*.82},${len+r*.85} 0,${len+r*.85} Q${-r*.82},${len+r*.85} ${-r*.82},${len} Z`,fill:coul,stroke:trait,'stroke-width':2,class:'forme'},g);
+ if(id==='torse')el('path',{d:`M${-r*.6},${len*.35} L${r*.6},${len*.35}`,stroke:'#f4f1ea','stroke-width':3,opacity:.6},g);
+}
+const pieces={};
+for(const [id,,,len,w,coul] of OS){const g=el('g',{class:'piece',tabindex:0,'data-id':id,role:'slider','aria-label':id},gPantin);const inner=el('g',{filter:'url(#papier)'},g);formeOs(inner,id,len,w,coul,'#1b1846');el('circle',{cx:0,cy:0,r:6,fill:'url(#laiton)',stroke:'#4a3512','stroke-width':1},g);pieces[id]=g}
+function dessinerFantome(A,g,coul){g.innerHTML='';const P=articulations(A);for(const [id,,,len,w] of OS){const t=A[id];const p=P[id];const q=el('g',{transform:`translate(${p.x},${p.y}) rotate(${-t})`},g);if(id==='tete'){el('circle',{cx:0,cy:44,r:36,fill:'none',stroke:coul,'stroke-width':3,'stroke-dasharray':'7 5'},q)}else{const r=w/2;el('path',{d:`M${-r},0 L${-r*.82},${len} L${r*.82},${len} L${r},0 Z`,fill:coul,'fill-opacity':.18,stroke:coul,'stroke-width':2.5,'stroke-dasharray':'7 5'},q)}}}
+function rendre(){const P=articulations(abs);let n=0;for(const [id] of OS){const p=P[id];pieces[id].setAttribute('transform',`translate(${p.x.toFixed(2)},${p.y.toFixed(2)}) rotate(${(-abs[id]).toFixed(2)})`);const juste=ecart(local(id,abs),local(id,cible))<TOL;pieces[id].classList.toggle('juste',juste);if(juste)n++}
+ document.getElementById('justes').textContent=n+'/10';document.getElementById('jauge').style.width=(justesse()*100).toFixed(0)+'%';return n}
+const local=(id,A)=>PARENT[id]?A[id]-A[PARENT[id]]:A[id];
+function justesse(){let s=0;for(const [id] of OS)s+=Math.max(0,1-ecart(local(id,abs),local(id,cible))/60);return s/OS.length}
+// ── son : clic de papier et punaise (WebAudio, très court) ──
+let ac=null;function son(f=900,d=.05,type='triangle',v=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*.5,ac.currentTime+d);g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
+// ── interaction : on fait tourner une pièce autour de son pivot ; les enfants suivent ──
+function pt(e){const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return{x:(e.clientX-r.left)*vb.width/r.width,y:(e.clientY-r.top)*vb.height/r.height}}
+function tourner(id,nouvelAbs){const delta=nouvelAbs-abs[id];const q=[id];while(q.length){const c=q.shift();abs[c]+=delta;for(const [k,p] of Object.entries(PARENT))if(p===c)q.push(k)}}
+function aimanter(id){const l=local(id,abs),lc=local(id,cible);if(ecart(l,lc)<TOL*.6&&!verrou[id]){const par=PARENT[id];tourner(id,(par?abs[par]:0)+lc);verrou[id]=true;son(1400,.04);son(700,.08,'sine',.08)}if(ecart(local(id,abs),lc)>=TOL)verrou[id]=false}
+svg.addEventListener('pointerdown',e=>{if(!enCours)return;const g=e.target.closest('.piece');if(!g)return;actif=g.dataset.id;g.classList.add('actif');svg.setPointerCapture(e.pointerId);g.focus({preventScroll:true});son(500,.03,'square',.04)});
+svg.addEventListener('pointermove',e=>{if(!actif)return;const P=articulations(abs),p=P[actif],m=pt(e);const t=deg(Math.atan2(m.x-p.x,m.y-p.y));tourner(actif,actif==='tete'?t+180:t);aimanter(actif);rendre();verifier()});
+const fin=()=>{if(actif){pieces[actif].classList.remove('actif');actif=null}};svg.addEventListener('pointerup',fin);svg.addEventListener('pointercancel',fin);
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.piece');if(!g||!enCours)return;const id=g.dataset.id;const pas=e.shiftKey?1:5;if(e.key==='ArrowLeft'||e.key==='ArrowDown'){tourner(id,abs[id]-pas);e.preventDefault()}else if(e.key==='ArrowRight'||e.key==='ArrowUp'){tourner(id,abs[id]+pas);e.preventDefault()}else return;aimanter(id);rendre();verifier()});
+// ── déroulé ──
+const $=id=>document.getElementById(id);
+function chargerPose(){const pose=NIVEAUX[niv].poses[etape];cible={};const vrac=(Math.random()-.5)*12;for(const k in pose.a)cible[k]=pose.a[k]+(k==='torse'?vrac:(Math.random()-.5)*10);verrou={};
+ $('niveau').textContent=NIVEAUX[niv].nom;$('cible').textContent='Pose '+(etape+1)+' sur 3 : '+pose.nom;
+ [...$('etapes').children].forEach((s,i)=>{s.className=i<etape?'faite':i===etape?'encours':''});
+ dessinerFantome(cible,gFantome,'#8DB4F0');gFantome.style.opacity=.55;if(fugitif){setTimeout(()=>{if(enCours)gFantome.style.opacity=0},1600)}
+ t0=performance.now();enCours=true;rendre()}
+function verifier(){if(rendre()===10)valider(true)}
+function valider(parfaite){if(!enCours)return;enCours=false;fin();const s=Math.round(justesse()*100);const sec=(performance.now()-t0)/1000;const bonus=Math.max(0,Math.round(40-sec*2));const pts=s+(s>=80?bonus:0)+(fugitif?20:0);total+=pts;poses[etape]={...cible};
+ $('scoreVal').textContent=s;const sp=$('scorePose');sp.classList.remove('montre');void sp.offsetWidth;if(s>=80){sp.classList.add('montre');$('bandeau').textContent=parfaite?'Pose clé !':'Pose retenue';$('bandeau').classList.add('montre');son(660,.12,'sine',.12);setTimeout(()=>son(990,.18,'sine',.1),120)}else{sp.classList.add('montre');sp.querySelector('path').style.display='none';$('bandeau').textContent='Pas encore juste';$('bandeau').classList.add('montre');son(220,.15,'sawtooth',.05)}
+ $('total').textContent=total;gFantome.style.opacity=.55;
+ setTimeout(()=>{sp.classList.remove('montre');sp.querySelector('path').style.display='';$('bandeau').classList.remove('montre');if(s<80){enCours=true;t0=performance.now();return}etape++;if(etape<3){abs={...abs};chargerPose()}else finirNiveau()},s>=80?1300:1100)}
+function finirNiveau(){$('boutonsJeu').style.display='none';$('consigne').style.display='none';$('fin').classList.add('montre');gFantome.innerHTML='';
+ const etoiles=total>=330?3:total>=260?2:1;$('etoiles').textContent='★'.repeat(etoiles)+'☆'.repeat(3-etoiles);$('bilan').textContent=total+' points. Le pantin joue maintenant tes trois poses, avec les intervalles calculés en deux, à 12 images par seconde.';
+ try{const k='kami-pose-cle-'+niv;const m=+localStorage.getItem(k)||0;if(total>m)localStorage.setItem(k,total)}catch{}jouerScene()}
+// intervalles : courbe lente-rapide-lente entre poses, 8 images par passage, affichées à 12 i/s
+function jouerScene(){const seq=[REPOS,...poses,REPOS];const images=[];for(let i=0;i<seq.length-1;i++){for(let f=0;f<8;f++){const t=f/8,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;const A={};for(const k in REPOS){const a=local(k,seq[i]),b=local(k,seq[i+1]);let d=((b-a)%360+540)%360-180;A[k]=a+d*e}images.push(A)}}
+ let f=0;gPelure.innerHTML='';const tic=()=>{if(f>=images.length){abs=absDepuisLocal(images[images.length-1]);rendre();return}const prec=images[Math.max(0,f-2)];dessinerFantome(absDepuisLocal(prec),gPelure,'#FF5C86');abs=absDepuisLocal(images[f]);rendre();if(f%8===0)son(880,.03);f++;setTimeout(tic,1000/12)};tic()}
+function absDepuisLocal(L){const A={};for(const [id,par] of HIER)A[id]=par?A[par]+L[id]:L[id];return A}
+$('valider').onclick=()=>valider(false);
+$('recommencer').onclick=()=>{abs={...REPOS};total=0;etape=0;$('total').textContent=0;chargerPose()};
+$('fantome').onclick=e=>{fugitif=!fugitif;e.target.textContent='Fantôme fugitif : '+(fugitif?'oui (+20)':'non');e.target.setAttribute('aria-pressed',fugitif);chargerPose()};
+$('rejouerScene').onclick=jouerScene;
+$('suivant').onclick=()=>{niv=(niv+1)%NIVEAUX.length;etape=0;total=0;poses=[];abs={...REPOS};$('total').textContent=0;$('fin').classList.remove('montre');$('boutonsJeu').style.display='';$('consigne').style.display='';gPelure.innerHTML='';chargerPose()};
+chargerPose();
+// Test automatique (?auto=1) : pose parfaite simulée pour les captures.
+window.__poser=()=>{abs=absDepuisLocal(Object.fromEntries(OS.map(([id])=>[id,local(id,cible)])));rendre()};
+</script></body></html>
