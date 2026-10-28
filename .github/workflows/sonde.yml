@@ -2,13 +2,21 @@ name: Sonde des studios (sans toucher au site)
 on:
   push:
     branches: ['sonde-*']
+    paths: ['sonde/studios.txt', 'sonde/sonde.sh', '.github/workflows/sonde.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   sonder:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Sonder
-        run: bash sonde/sonde.sh | tee sonde/resultat.txt
+        run: bash sonde/sonde.sh > sonde/resultat.txt; wc -l sonde/resultat.txt
+      - name: Enregistrer le résultat
+        run: |
+          git config user.name claude-bot
+          git config user.email noreply@anthropic.com
+          git add sonde/resultat.txt
+          git commit -m "résultat de la sonde" || true
+          git push
