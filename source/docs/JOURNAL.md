@@ -452,3 +452,11 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Filtre : « Animator » (anglais, allemand) sans aucun signe de 3D ni d’effets visuels gagne un point (souvent un poste 2D non précisé) ; pas pour « animateur » (loisirs).
 - Careerjet, Reed et Bundesagentur lus en parallèle (`http_multi` accepte des en-têtes) pour tenir dans la durée d’une relecture.
 - `tests/orientation.php` (6 contrôles).
+
+## V2 — L4 décor peint (branche essai-v2-decor-claude, non publié) — 28 octobre 2026, 22 h 30
+- Agent / modèle : Claude Opus 5.5 (relais pendant la pause GPT, cahier Astra du 28 oct.)
+- Statut : EN COURS, attend la relecture croisée de Codex
+- Fait : composant isolé `client/src/v2/decor/DecorPeint.tsx` (plaque peinte + plan avant découpé dans la même image le long de sa crête, parallaxe seulement au pointeur, changement de décor en châssis 750 ms à 12 i/s, mouvement réduit = changement direct, variables `--decor-lumiere/--decor-accent/--decor-ombre`) ; `MotKami.tsx` (lettres-pièces épinglées, version courte) ; quatre plaques GenTube Nuit, Nexus, Glace, Sakura dans `client/public/media/v2/`.
+- Non touché : App.tsx, index.css, fichiers L1/L2 de Codex, collecteur. Aucun import ajouté dans l'application.
+- Tests : `client/src/v2/decor/DecorPeint.test.tsx` (6 cas) ; check/test/build lancés par le workflow d'essai (npm hors service dans le conteneur de Claude).
+- Reste : police Dela auto-hébergée (L3), raccordement par Codex, événements rares par ambiance, plans avant à relire visuellement.

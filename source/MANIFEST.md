@@ -294,3 +294,5 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/public/veille/veille.php, tests/pages_studios.php : sites des studios (flux carrières, fiches JobPosting), Lighthouse Studios (28 oct. 2026).
 - client/public/veille/veille.php : 25 studios de plus, lecture Personio (28 oct. 2026).
 - client/public/veille/veille.php, tests/orientation.php, .github/workflows/tester-veille.yml : orientation des recherches, diagnostic des écartées (28 oct. 2026).
+- client/src/v2/decor/DecorPeint.tsx, decor-peint.css, MotKami.tsx, mot-kami.css, DecorPeint.test.tsx : lot L4 V2, plateau peint isolé (28 oct. 2026).
+- client/public/media/v2/{nuit,nexus,glace,sakura}.webp et -avant.webp : plaques GenTube et plans avant découpés (originaux et prompts : SITE_JOANNA/05_ASSETS/GENTUBE_V2_CLAUDE_20261028) (28 oct. 2026).
