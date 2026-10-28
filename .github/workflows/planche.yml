@@ -22,6 +22,7 @@ jobs:
           curl -sSLf -o $d/ZenKakuGothicNew-Black.ttf "$g/zenkakugothicnew/ZenKakuGothicNew-Black.ttf"
           curl -sSLf -o $d/InstrumentSerif-Italic.ttf "$g/instrumentserif/InstrumentSerif-Italic.ttf"
           curl -sSLf -o $d/SpaceGrotesk.ttf "$g/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf"
+          curl -sSLf -o $d/OFL-DelaGothicOne.txt "$g/delagothicone/OFL.txt"
           ls -la $d
       - name: Rendu
         run: |
@@ -30,5 +31,5 @@ jobs:
       - name: Enregistrer
         run: |
           git config user.name claude-bot; git config user.email noreply@anthropic.com
-          git add planches/typo/rendu planches/v2-claude/rendu planches/pose-cle/rendu planches/autonome && git commit -m "rendu de la planche" || true
+          git add planches/typo/rendu planches/v2-claude/rendu planches/pose-cle/rendu planches/autonome planches/typo/fonts/DelaGothicOne-Regular.ttf planches/typo/fonts/OFL-DelaGothicOne.txt && git commit -m "rendu de la planche" || true
           git push
