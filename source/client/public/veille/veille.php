@@ -1640,6 +1640,16 @@ function date_souple($v): ?string
  * Garde ce qui convient à Joanna parmi les annonces d'un site : son métier, l'Europe (ou le télétravail ouvert à
  * l'Europe), une annonce encore valable (date de fin à venir, sinon publiée depuis moins de AGE_MAX_AGREGATEUR jours).
  */
+/** Mode diagnostic (variable KAMI_DIAG, seulement sur GitHub) : garde la trace des annonces écartées et de la raison. */
+function diag_rejet(string $source, array $x, string $raison): void
+{
+    $f = getenv('KAMI_DIAG');
+    if ($f === false || $f === '') {
+        return;
+    }
+    @file_put_contents($f, json_encode(['s' => $source, 'r' => $raison, 't' => $x['titre'], 'l' => trim((string)($x['ville'] ?? '') . ' ' . (string)($x['pays'] ?? '') . ' ' . mb_substr((string)($x['texteLieu'] ?? ''), 0, 60, 'UTF-8'))], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
+}
+
 function retenir_agregateur(array $brutes, string $sourceId, string $nomSource, string $note): array
 {
     $retenues = [];
@@ -1650,7 +1660,9 @@ function retenir_agregateur(array $brutes, string $sourceId, string $nomSource, 
             continue;
         }
         $vus[$x['lien']] = true;
-        if (!pertinence($x['titre'], $x['desc'])['ok']) {
+        $pert = pertinence($x['titre'], $x['desc']);
+        if (!$pert['ok']) {
+            diag_rejet($sourceId, $x, 'pertinence ' . $pert['score']);
             continue;
         }
         $fin = $x['fin'] ?? null;
@@ -1661,11 +1673,13 @@ function retenir_agregateur(array $brutes, string $sourceId, string $nomSource, 
         } else {
             $age = jours_depuis($x['pub']);
             if ($age === null || $age > AGE_MAX_AGREGATEUR) {
+                diag_rejet($sourceId, $x, 'age ' . var_export($age, true));
                 continue;
             }
         }
         $x['lieu'] = lieu_europeen($x['ville'], $x['pays'], $x['texteLieu'], $x['distance']);
         if (!$x['lieu']['ok']) {
+            diag_rejet($sourceId, $x, 'lieu');
             continue;
         }
         $x['entreprise'] = couper(trim($x['entreprise']) !== '' ? trim($x['entreprise']) : 'Employeur non précisé', 120);
