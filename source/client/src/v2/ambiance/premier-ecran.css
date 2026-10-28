@@ -21,7 +21,8 @@
   .shell[data-page="offres"] .page-heading{padding-top:4px;padding-bottom:6px}
   .shell[data-page="offres"] .page-heading .page-context,
   .shell[data-page="offres"] .page-heading .veille-ligne{display:none}
-  .shell[data-page="offres"] .page-heading h1{font-size:2rem;line-height:1.05;margin:0}
+  .shell[data-page="offres"] .page-heading h1{font-size:1.8rem;line-height:1.05;margin:0}
+  .shell[data-page="offres"] .page-heading{margin-bottom:10px}
   .shell:is([data-page="offres"],[data-page="today"]) .filtres-rapides{display:flex;align-items:center;gap:8px}
   .shell:is([data-page="offres"],[data-page="today"]) .recherche-rapide{display:block;flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:12px;
     border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:var(--lecture-fond,rgba(5,5,14,.8));color:inherit;font:inherit}
@@ -32,12 +33,21 @@
   .shell .results-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
   .shell .results-heading h2{font-size:1.15rem;margin:0}
   .shell .results-heading .results-ordre{display:none}
-  .shell[data-page="offres"] .results-heading h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Le titre de la liste reste lu par les lecteurs d'écran ; à l'œil, le h1 et le tri suffisent. */
+  .shell .results-heading h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .shell .results-heading{position:relative}
   .shell .results-heading-actions{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
-  .shell .results-heading-actions .tri-bascule button{padding-inline:12px}
+  .shell .results-heading-actions .tri-bascule button{padding-inline:10px;white-space:nowrap;font-size:.84rem}
   .shell .results-heading-actions .selection-filter-pill{padding-inline:12px;white-space:nowrap}
   .shell[data-page="today"] .results-heading-actions .text-link{display:none}
   .shell .filtres-rapides .filter-toggle{padding:0 14px;border-radius:12px;gap:8px}
+  /* Plaques de lecture plus serrées au téléphone (le fond reste opaque). */
+  html[data-presentation="immersif"][data-decor] .shell .topbar{background:none;padding:0;border:0}
+  html[data-presentation="immersif"][data-decor] .shell :is(.page-heading,.results-heading){padding:6px 12px}
+  html[data-presentation="immersif"][data-decor] .shell .results-heading{margin-bottom:10px}
+  html[data-presentation="immersif"][data-decor] .shell .filters .filter-fields{padding:10px}
+  .shell .filters{padding:0}
+  @media (max-width:360px){.shell .results-heading-actions{flex-wrap:wrap}}
 
   /* Accueil immersif : mot, titre et chiffres, puis les offres ; le reste suit, sans disparaître. */
   html[data-presentation="immersif"] .shell[data-page="today"]{display:flex;flex-direction:column}
@@ -45,7 +55,7 @@
   html[data-presentation="immersif"] .shell[data-page="today"] .topbar-identite,
   html[data-presentation="immersif"] .shell[data-page="today"] .deck-blue-signature-right,
   html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .page-context{display:none}
-  html[data-presentation="immersif"] .shell[data-page="today"] .mot-kami{order:1;margin:0 0 4px}
+  html[data-presentation="immersif"] .shell[data-page="today"] .mot-kami{order:1;margin:0 0 2px;font-size:54px}
   html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > h1{order:2;font-size:1.9rem;line-height:1.05;margin:0 0 6px}
   html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .intro{order:3;margin:0 0 12px}
   html[data-presentation="immersif"] .shell[data-page="today"] .board{order:4}
