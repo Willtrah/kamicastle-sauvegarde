@@ -1,10 +1,10 @@
-75 annonce(s), 44.8 s
+75 annonce(s), 44.2 s
 
-real	0m44.899s
-user	0m2.527s
-sys	0m0.175s
+real	0m44.246s
+user	0m2.508s
+sys	0m0.160s
 
-duree 44.8 s ; offres 75
+duree 44.2 s ; offres 75
 ok         0  ankama: 10 annonces examinées, 0 retenue pour Joanna.
 ok         0  embark: 19 annonces examinées, 0 retenue pour Joanna.
 ok         0  sharkmob: 8 annonces examinées, 0 retenue pour Joanna.
@@ -121,39 +121,39 @@ greenhouse-scopely | Sr Motion Designer | Scopely | Barcelona ES | 2026-08-18 | 
 greenhouse-tripledotstudios | Animator | Tripledot Studios | Limassol CY | 2026-08-07 | https://job-boards.eu.greenhouse.io/tripledotstudios/jobs/4948638101
 
 JOURNAL
-10:46:57 relecture démarrée
-10:46:58 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
-10:46:58 embark : ok — 19 annonces examinées, 0 retenue pour Joanna.
-10:46:58 sharkmob : ok — 8 annonces examinées, 0 retenue pour Joanna.
-10:47:01 superprod : ok — 4 annonces examinées, 1 retenue pour Joanna.
-10:47:02 ashby-voodoo : ok — 101 annonces examinées, 1 retenue pour Joanna.
-10:47:02 lever-larian : ok — 77 annonces examinées, 0 retenue pour Joanna.
-10:47:02 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
-10:47:02 lever-skydance : ok — 7 annonces examinées, 0 retenue pour Joanna.
-10:47:03 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
-10:47:03 ashby-supercell : ok — 35 annonces examinées, 1 retenue pour Joanna.
-10:47:03 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
-10:47:03 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
-10:47:03 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
-10:47:03 greenhouse-tripledotstudios : ok — 96 annonces examinées, 1 retenue pour Joanna.
-10:47:03 greenhouse-scopely : ok — 180 annonces examinées, 4 retenues pour Joanna.
-10:47:04 smartrecruiters-Gameloft : ok — 63 annonces examinées, 1 retenue pour Joanna.
-10:47:05 smartrecruiters-cdprojektred : ok — 49 annonces examinées, 1 retenue pour Joanna.
-10:47:06 smartrecruiters-Ubisoft2 : ok — 195 annonces examinées, 0 retenue pour Joanna.
-10:47:06 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
-10:47:06 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
-10:47:10 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
-10:47:11 afjv : ok — 89 annonces examinées, 1 retenue pour Joanna.
-10:47:14 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
-10:47:15 animatedjobs : ok — 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
-10:47:15 artstation : ok — 108 annonces examinées, 3 retenues pour Joanna.
-10:47:15 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
-10:47:22 eures : ok — 500 annonces examinées, 7 retenues pour Joanna. 10 recherche(s) lue(s).
-10:47:22 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
-10:47:23 himalayas : ok — 336 annonces examinées, 31 retenues pour Joanna. 20 recherche(s) lue(s).
-10:47:24 jobicy : ok — 53 annonces examinées, 1 retenue pour Joanna.
-10:47:27 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
-10:47:27 dribbble : ok — 55 annonces examinées, 1 retenue pour Joanna.
-10:47:27 wwr-design : ok — 26 annonces examinées, 1 retenue pour Joanna.
-10:47:42 reprise : ok — 23 annonces examinées, 16 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
-10:47:42 terminé : 75 annonce(s) en 44.8 s
+10:53:19 relecture démarrée
+10:53:20 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
+10:53:20 embark : ok — 19 annonces examinées, 0 retenue pour Joanna.
+10:53:21 sharkmob : ok — 8 annonces examinées, 0 retenue pour Joanna.
+10:53:23 superprod : ok — 4 annonces examinées, 1 retenue pour Joanna.
+10:53:26 ashby-voodoo : ok — 101 annonces examinées, 1 retenue pour Joanna.
+10:53:26 lever-larian : ok — 77 annonces examinées, 0 retenue pour Joanna.
+10:53:26 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
+10:53:26 lever-skydance : ok — 7 annonces examinées, 0 retenue pour Joanna.
+10:53:27 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
+10:53:27 ashby-supercell : ok — 35 annonces examinées, 1 retenue pour Joanna.
+10:53:27 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
+10:53:27 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
+10:53:27 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
+10:53:27 greenhouse-tripledotstudios : ok — 96 annonces examinées, 1 retenue pour Joanna.
+10:53:27 greenhouse-scopely : ok — 180 annonces examinées, 4 retenues pour Joanna.
+10:53:28 smartrecruiters-Gameloft : ok — 63 annonces examinées, 1 retenue pour Joanna.
+10:53:29 smartrecruiters-cdprojektred : ok — 49 annonces examinées, 1 retenue pour Joanna.
+10:53:30 smartrecruiters-Ubisoft2 : ok — 195 annonces examinées, 0 retenue pour Joanna.
+10:53:30 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
+10:53:30 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
+10:53:35 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
+10:53:36 afjv : ok — 89 annonces examinées, 1 retenue pour Joanna.
+10:53:36 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
+10:53:38 animatedjobs : ok — 23 annonces examinées, 14 retenues pour Joanna. 23 fiche(s) d’animation repérée(s) dans le plan du site.
+10:53:38 artstation : ok — 108 annonces examinées, 3 retenues pour Joanna.
+10:53:38 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
+10:53:48 eures : ok — 500 annonces examinées, 7 retenues pour Joanna. 10 recherche(s) lue(s).
+10:53:48 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
+10:53:49 himalayas : ok — 336 annonces examinées, 31 retenues pour Joanna. 20 recherche(s) lue(s).
+10:53:50 jobicy : ok — 53 annonces examinées, 1 retenue pour Joanna.
+10:53:50 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
+10:53:51 dribbble : ok — 55 annonces examinées, 1 retenue pour Joanna.
+10:53:51 wwr-design : ok — 26 annonces examinées, 1 retenue pour Joanna.
+10:54:04 reprise : ok — 23 annonces examinées, 16 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
+10:54:04 terminé : 75 annonce(s) en 44.2 s
