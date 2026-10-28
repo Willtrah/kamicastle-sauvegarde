@@ -961,7 +961,7 @@ function suivre_images(): array
 }
 
 // ─── Mes comptes emploi : alertes reçues, clés des API officielles ──────────
-const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna', 'careerjet' => 'Careerjet', 'jooble' => 'Jooble'];
+const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna', 'careerjet' => 'Careerjet', 'jooble' => 'Jooble', 'reed' => 'Reed.co.uk'];
 
 function etat_comptes(): array
 {
@@ -1022,6 +1022,9 @@ function verifier_cles_veille(string $service, string $id, string $secret): arra
         curl_setopt_array($ch, [CURLOPT_URL => 'https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire', CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => http_build_query(['grant_type' => 'client_credentials', 'client_id' => $id, 'client_secret' => $secret, 'scope' => 'api_offresdemploiv2 o2dsoffre']),
             CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded']]);
+    } elseif ($service === 'reed') {
+        curl_setopt_array($ch, [CURLOPT_URL => 'https://www.reed.co.uk/api/1.0/search?keywords=animator&resultsToTake=1',
+            CURLOPT_HTTPHEADER => ['Authorization: Basic ' . base64_encode($secret . ':'), 'Accept: application/json']]);
     } elseif ($service === 'careerjet') {
         // Une seule clé (identifiant d'authentification Basic, mot de passe vide) ; l'adresse IP du serveur doit être déclarée chez Careerjet.
         curl_setopt_array($ch, [CURLOPT_URL => 'https://search.api.careerjet.net/v4/query?' . http_build_query(['locale_code' => 'fr_FR', 'keywords' => 'animation', 'page_size' => 1, 'user_ip' => (string)($_SERVER['SERVER_ADDR'] ?? '') ?: '198.177.120.66', 'user_agent' => 'kami-planete/1']),

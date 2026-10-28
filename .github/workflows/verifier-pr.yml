@@ -28,3 +28,4 @@ jobs:
           php tests/historique.php
           php tests/careerjet.php
           php tests/jooble.php
+          php tests/reed.php

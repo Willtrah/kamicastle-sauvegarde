@@ -287,3 +287,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/public/veille/veille.php, client/public/planete/api.php, client/src/studio/Comptes.tsx, client/src/studio/api.ts : source Careerjet (clé unique, 14 recherches), champ dans la chambre (28 oct. 2026).
 - tests/careerjet.php : contrôle hors ligne de la lecture Careerjet (28 oct. 2026).
 - client/public/veille/veille.php, planete/api.php, studio/Comptes.tsx, studio/api.ts, tests/jooble.php : source Jooble (28 oct. 2026).
+- client/public/veille/veille.php, planete/api.php, studio/Comptes.tsx, studio/api.ts, tests/reed.php : source Reed.co.uk (28 oct. 2026).

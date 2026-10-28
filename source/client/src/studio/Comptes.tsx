@@ -139,21 +139,24 @@ export function TiroirComptes() {
       <CleService service="jooble" etat={etat} onEtat={setEtat}
         aide={<ol><li>Sur <a href="https://jooble.org/api/about" target="_blank" rel="noopener noreferrer">jooble.org/api/about</a>, remplis le formulaire : la clé s’affiche tout de suite.</li><li>Une clé donne 500 requêtes au total : le site lit Jooble une fois par jour au plus (4 recherches), et garde les réponses entre-temps.</li><li>Colle la clé ici.</li></ol>} />
 
+      <CleService service="reed" etat={etat} onEtat={setEtat}
+        aide={<ol><li>Sur <a href="https://www.reed.co.uk/developers/jobseeker" target="_blank" rel="noopener noreferrer">reed.co.uk/developers/jobseeker</a>, inscris-toi avec ton prénom, ton nom et ton e-mail.</li><li>La clé arrive par mail : colle-la ici.</li></ol>} />
+
       <h3 className="tiroir-sous">4. Le robot de ton ordinateur</h3>
       <Robot etat={etat} onEtat={setEtat} />
     </div>
   );
 }
 
-function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' | 'adzuna' | 'careerjet' | 'jooble'; etat: EtatComptes | null; onEtat: (e: EtatComptes) => void; aide: React.ReactNode }) {
+function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' | 'adzuna' | 'careerjet' | 'jooble' | 'reed'; etat: EtatComptes | null; onEtat: (e: EtatComptes) => void; aide: React.ReactNode }) {
   const { avecCle } = useStudio();
   const [id, setId] = useState('');
   const [secret, setSecret] = useState('');
   const [occupe, setOccupe] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; texte: string } | null>(null);
   const info = etat?.api[service];
-  const nom = service === 'francetravail' ? 'France Travail' : service === 'careerjet' ? 'Careerjet' : service === 'jooble' ? 'Jooble' : 'Adzuna';
-  const uneCle = service === 'careerjet' || service === 'jooble';
+  const nom = service === 'francetravail' ? 'France Travail' : service === 'careerjet' ? 'Careerjet' : service === 'jooble' ? 'Jooble' : service === 'reed' ? 'Reed.co.uk' : 'Adzuna';
+  const uneCle = service === 'careerjet' || service === 'jooble' || service === 'reed';
   const envoyer = async (corps: Parameters<typeof reglerComptes>[1]) => {
     setOccupe(true); setMsg(null);
     const r = await avecCle(c => reglerComptes(c, corps));
