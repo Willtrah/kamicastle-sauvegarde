@@ -136,21 +136,24 @@ export function TiroirComptes() {
       <CleService service="careerjet" etat={etat} onEtat={setEtat}
         aide={<ol><li>Sur <a href="https://www.careerjet.com/partners/" target="_blank" rel="noopener noreferrer">careerjet.com/partners</a>, inscris-toi comme éditeur (gratuit) et ajoute ton site.</li><li>Dans « Access API », onglet « Server IP addresses », déclare l’adresse IP de ton hébergement : sans elle, Careerjet refuse les appels.</li><li>Copie la clé de l’onglet « API Key » et colle-la ici.</li></ol>} />
 
+      <CleService service="jooble" etat={etat} onEtat={setEtat}
+        aide={<ol><li>Sur <a href="https://jooble.org/api/about" target="_blank" rel="noopener noreferrer">jooble.org/api/about</a>, remplis le formulaire : la clé s’affiche tout de suite.</li><li>Une clé donne 500 requêtes au total : le site lit Jooble une fois par jour au plus (4 recherches), et garde les réponses entre-temps.</li><li>Colle la clé ici.</li></ol>} />
+
       <h3 className="tiroir-sous">4. Le robot de ton ordinateur</h3>
       <Robot etat={etat} onEtat={setEtat} />
     </div>
   );
 }
 
-function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' | 'adzuna' | 'careerjet'; etat: EtatComptes | null; onEtat: (e: EtatComptes) => void; aide: React.ReactNode }) {
+function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' | 'adzuna' | 'careerjet' | 'jooble'; etat: EtatComptes | null; onEtat: (e: EtatComptes) => void; aide: React.ReactNode }) {
   const { avecCle } = useStudio();
   const [id, setId] = useState('');
   const [secret, setSecret] = useState('');
   const [occupe, setOccupe] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; texte: string } | null>(null);
   const info = etat?.api[service];
-  const nom = service === 'francetravail' ? 'France Travail' : service === 'careerjet' ? 'Careerjet' : 'Adzuna';
-  const uneCle = service === 'careerjet';
+  const nom = service === 'francetravail' ? 'France Travail' : service === 'careerjet' ? 'Careerjet' : service === 'jooble' ? 'Jooble' : 'Adzuna';
+  const uneCle = service === 'careerjet' || service === 'jooble';
   const envoyer = async (corps: Parameters<typeof reglerComptes>[1]) => {
     setOccupe(true); setMsg(null);
     const r = await avecCle(c => reglerComptes(c, corps));
@@ -158,7 +161,7 @@ function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' 
     if (r.ok) { onEtat(r.comptes); setId(''); setSecret(''); setMsg({ ok: true, texte: r.comptes.api[service].message || 'Fait.' }); }
     else setMsg({ ok: false, texte: (r as { message?: string }).message ?? (r.err === 'cles_format' ? 'Ces clés n’ont pas la bonne forme : colle-les sans espace.' : 'Le serveur ne répond pas. Réessaie.') });
   };
-  const poser = (e: FormEvent) => { e.preventDefault(); void envoyer({ service, id: uneCle ? 'careerjet' : id.trim(), secret: secret.trim() }); };
+  const poser = (e: FormEvent) => { e.preventDefault(); void envoyer({ service, id: uneCle ? service : id.trim(), secret: secret.trim() }); };
   return (
     <section className="comptes-api">
       <h4>{nom}</h4>
