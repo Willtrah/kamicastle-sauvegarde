@@ -1,8 +1,50 @@
-=== PAGES
-OK jsonld=0 items=0 ats=[lighthouse.bamboohr.com ] https://www.lighthousestudios.ie/careers -> https://lighthousestudios.ie/careers
-OK jsonld=0 items=0 ats=[lighthouse.bamboohr.com ] https://www.lighthousestudios.ie/en/careers -> https://lighthousestudios.ie/careers
-OK jsonld=0 items=0 ats=[lighthouse.bamboohr.com ] https://www.lighthousestudios.ie/jobs -> https://lighthousestudios.ie/jobs-at-lighthouse-updated-monthly
-OK jsonld=0 items=0 ats=[nwave.bamboohr.com ] https://www.nwave.com/jobs -> https://www.nwave.com/jobs
-OK jsonld=0 items=5 ats=[] https://www.aproductions.co.uk/careers/feed -> https://aproductions.co.uk/careers/feed/
-OK jsonld=0 items=6 ats=[] https://www.platige.com/careers/feed -> https://platige.com/careers/feed/
-OK jsonld=7 items=0 ats=[] https://www.studio100.com/jobs -> https://studio100.com/be-nl/werken-bij-studio-100/vacatures
+ashby amplitude 43
+ashby chromatic 7
+ashby gismart 17
+ashby nomad 1
+ashby paradox 5
+ashby parallel 27
+ashby supercell 37
+bamboohr gurustudio 5
+bamboohr mercuryfilmworks 1
+bamboohr nwave 5
+greenhouse atomiccartoons 4
+greenhouse blurstudio 2
+greenhouse housemarque 5
+greenhouse jamfilled 1
+greenhouse lighthouse 38
+greenhouse manvsmachine 1
+greenhouse nexus 2
+greenhouse parallel 20
+greenhouse remedy 11
+greenhouse sonypicturesanimation 7
+greenhouse tripledotstudios 96
+greenhouse wooga 4
+lever avalanchestudios 4
+lever crytek 5
+lever skydance 7
+personio deck13 3
+personio mpc 7
+personio trixter 1
+recruitee 11bitstudios 6
+recruitee focusentertainment 10
+recruitee framestore 36
+recruitee parallel 7
+recruitee tensquaregames 10
+smartrecruiters cdprojektred 49
+smartrecruiters dontnod 3
+smartrecruiters gameloft 62
+smartrecruiters jammedia 2
+smartrecruiters keywordsstudios 34
+smartrecruiters paradox 6
+smartrecruiters peoplecanfly 13
+smartrecruiters wildbrain 12
+teamtailor ankama 10
+teamtailor fatshark 1
+teamtailor gigglebug 1
+teamtailor goodgamestudios 1
+teamtailor hampastudio 1
+teamtailor starbreeze 1
+workable bardel-entertainment 7
+workable hireframe 67
+workable keywords-intl1 271
