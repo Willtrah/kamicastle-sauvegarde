@@ -1,0 +1,59 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Brico;src:url(fonts/BricolageGrotesque.ttf);font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:Atk;src:url(fonts/Atkinson.ttf);font-weight:200 800}
+@font-face{font-family:Dela;src:url(fonts/DelaGothicOne-Regular.ttf)}
+@font-face{font-family:Unb;src:url(fonts/Unbounded.ttf);font-weight:200 900}
+@font-face{font-family:Zen;src:url(fonts/ZenKakuGothicNew-Black.ttf);font-weight:900}
+@font-face{font-family:Instr;src:url(fonts/InstrumentSerif-Italic.ttf);font-style:italic}
+@font-face{font-family:Space;src:url(fonts/SpaceGrotesk.ttf);font-weight:300 700}
+:root{--nuit:#15133A;--encre:#EDEFF7;--graph:#A9AEC4;--bleu:#8DB4F0;--rouge:#FF5C86;--kraft:#D6AE84;--violet:#9C85FF;--papier:#F3F6FA;--encre-p:#1F1D4D}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(120% 80% at 70% 0%,#2a2470 0%,var(--nuit) 55%,#0e0c2a 100%);color:var(--encre);font-family:var(--texte);padding:56px 64px;min-height:100vh}
+.tag{font:600 14px/1 Atk;color:var(--graph);letter-spacing:.02em;margin-bottom:18px}
+h1{font-family:var(--titre);font-weight:var(--tw,700);font-stretch:var(--ts,100%);font-style:var(--ti,normal);font-size:var(--h1,88px);line-height:.98;letter-spacing:var(--tl,-.01em);text-wrap:balance;max-width:14ch}
+.sous{font:400 22px/1.5 var(--texte);color:var(--graph);margin:20px 0 36px;max-width:46ch;text-wrap:pretty}
+.sous b{color:var(--encre);font-weight:700}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1100px}
+.feuille{position:relative;background:var(--papier);color:var(--encre-p);padding:26px 28px 24px;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.25),0 18px 40px -18px rgba(0,0,0,.6)}
+.feuille:before,.feuille:after{content:"";position:absolute;width:16px;height:16px;border:2px solid #4D86D9;opacity:.7}
+.feuille:before{top:8px;left:8px;border-right:0;border-bottom:0}.feuille:after{bottom:8px;right:8px;border-left:0;border-top:0}
+.cal{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--texte);color:#565B73}.cal i{width:10px;height:10px;border-radius:50%;background:#B98A5E}
+.ti{font-family:var(--titre2,var(--titre));font-weight:var(--t2w,700);font-stretch:var(--t2s,100%);font-style:var(--ti,normal);font-size:var(--h3,28px);line-height:1.12;margin:14px 0 8px;text-wrap:balance}
+.meta{font:400 17px/1.5 var(--texte);color:#565B73}
+.score{display:flex;align-items:flex-end;gap:16px;margin-top:18px}
+.pc{font-family:var(--chiffre);font-weight:var(--cw,800);font-stretch:var(--cs,75%);font-size:72px;line-height:.85;color:#C8174F;font-variant-numeric:tabular-nums}
+.pc small{font-size:.42em;margin-left:.08em}
+.barre{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;flex:1;margin-bottom:8px}.barre span{height:16px;background:#C8174F;border-radius:1px}.barre span.v{background:#d9dce8}
+.pq{font:400 17px/1.5 var(--texte);margin-top:14px;color:var(--encre-p)}
+.nom{position:absolute;top:22px;right:28px;font:700 15px/1 Atk;color:var(--kraft);text-align:right}
+.chif{display:flex;gap:48px;margin:0 0 34px}.chif div{font:400 15px/1.3 var(--texte);color:var(--graph)}.chif strong{display:block;font-family:var(--chiffre);font-weight:var(--cw,800);font-stretch:var(--cs,75%);font-size:54px;line-height:1;color:var(--encre)}
+.nav{display:flex;gap:28px;margin-top:34px;font:600 17px/1 var(--texte);color:var(--graph)}.nav b{color:var(--encre)}
+body.tel{padding:28px 18px}body.tel h1{font-size:var(--h1t,52px)}body.tel .sous{font-size:18px}body.tel .grille{grid-template-columns:1fr}body.tel .feuille:nth-child(2){display:none}body.tel .pc{font-size:60px}body.tel .chif{gap:26px}body.tel .chif strong{font-size:42px}body.tel .nom{position:static;margin-bottom:12px;text-align:left}
+</style></head><body>
+<div class="nom" id="nom"></div>
+<p class="tag">Veille du 28 octobre · France et Europe</p>
+<h1>Opportunités du jour</h1>
+<p class="sous">208 offres lues ce matin, dont <b>19 poses clés</b> pour le cut-out, le layout et le mapping.</p>
+<div class="chif"><div><strong>208</strong>offres</div><div><strong>19</strong>poses clés</div><div><strong>87 %</strong>meilleur score</div></div>
+<div class="grille">
+ <article class="feuille"><span class="cal"><i></i>Cut-out 2D</span><h3 class="ti">Animateur·rice 2D cut-out — Toon Boom Harmony (série TV)</h3><p class="meta">Xilam Animation, Angoulême — CDDU, sur site</p>
+ <div class="score"><div class="pc">87<small>%</small></div><div class="barre" id="b1"></div></div><p class="pq">Harmony et rigs de personnages demandés : présents sur le CV (Wakfu, Ewilan).</p></article>
+ <article class="feuille"><span class="cal" style="--x:1"><i style="background:#4D86D9"></i>Layout posing</span><h3 class="ti">Character layout artist, long métrage</h3><p class="meta">Sun Creature, Copenhague — CDD, hybride</p>
+ <div class="score"><div class="pc" style="color:#1F1D4D">64<small>%</small></div><div class="barre" id="b2"></div></div><p class="pq">Posing d’action demandé : Tyler Cross. Danois non requis.</p></article>
+</div>
+<div class="nav"><b>Aujourd’hui</b><span>Offres</span><span>Contacts</span><span>Profil</span></div>
+<script>
+const P={
+ A:{nom:'A — Bricolage Grotesque + Atkinson (direction actuelle du dépôt)',titre:'Brico',texte:'Atk',chiffre:'Brico',tw:750,ts:'87%',cs:'75%'},
+ B:{nom:'B — Dela Gothic One (titres) + Atkinson, chiffres Bricolage condensé',titre:'Dela',titre2:'Brico',t2w:700,texte:'Atk',chiffre:'Brico',tw:400,tl:'0',cs:'75%',h1:'80px',h1t:'46px'},
+ C:{nom:'C — Unbounded + Atkinson',titre:'Unb',texte:'Atk',chiffre:'Unb',tw:800,t2w:600,cw:800,cs:'100%',h1:'78px',h1t:'44px',h3:'24px'},
+ D:{nom:'D — Zen Kaku Gothic New Black (titres) + Atkinson, chiffres Bricolage',titre:'Zen',titre2:'Brico',t2w:700,texte:'Atk',chiffre:'Brico',tw:900,cs:'75%'},
+ E:{nom:'E — actuel : Instrument Serif italique + Space Grotesk',titre:'Instr',titre2:'Space',t2w:600,texte:'Space',chiffre:'Space',tw:400,ti:'normal',cw:600,cs:'100%',tl:'-.02em',h1:'96px'}};
+const q=new URLSearchParams(location.search);const k=q.get('p')||'A';const c=P[k];const r=document.documentElement.style;
+r.setProperty('--titre',c.titre);r.setProperty('--texte',c.texte);r.setProperty('--chiffre',c.chiffre);if(c.titre2)r.setProperty('--titre2',c.titre2);
+for(const [a,b] of [['tw','--tw'],['ts','--ts'],['cs','--cs'],['cw','--cw'],['tl','--tl'],['h1','--h1'],['h1t','--h1t'],['h3','--h3'],['t2w','--t2w']]) if(c[a]) r.setProperty(b,c[a]);
+if(k==='E'){document.querySelector('h1').style.fontStyle='italic';}
+if(q.get('tel'))document.body.classList.add('tel');document.getElementById('nom').textContent=c.nom;
+for(const [id,n] of [['b1',21],['b2',15]]){const b=document.getElementById(id);for(let i=0;i<24;i++){const s=document.createElement('span');if(i>=n)s.className='v';b.appendChild(s);}}
+</script></body></html>
