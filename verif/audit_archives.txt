@@ -18,7 +18,7 @@ non | TAT Productions | Artiste Layout & Posing / Storyboard — Studio Toulouse
 non | Sun Creature France | Animateur·rice 2D Cut-Out — Toon Boom Harmony (Bordeaux) | https://suncreature.com/careers/ | page injoignable (HTTP 404 ) | 
 non | Cartoon Saloon | 2D Cut-Out & Cel Harmony Animator — Feature & Series | https://www.cartoonsaloon.ie/careers/ | la page ne parle pas de ce poste (2/3 mots du titre) | 
 non | Lighthouse Studios | 2D Harmony Cut-Out Animator & Layout Poser | https://lighthousestudios.ie/careers/ | redirigée vers une page d’accueil ou de liste | 
-non | Brown Bag Films | 2D Layout & Posing Artist — Toon Boom Harmony | https://www.brownbagfilms.com/labs/page/jobs | page injoignable (HTTP 404 ) | 
+non | Brown Bag Films | 2D Layout & Posing Artist — Toon Boom Harmony | https://www.brownbagfilms.com/labs/page/jobs | page injoignable (HTTP 0 Timeout was reached) | 
 non | Studio Souza / Panique! | Animateur·rice 2D Cut-Out & Motion Design — Bruxelles | https://screen.brussels/fr | la page ne parle pas de ce poste (2/4 mots du titre) | 
 non | Ubisoft Montpellier | 2D Cinematics & Spine Cut-Out Animator | https://www.ubisoft.com/fr-fr/company/careers | la page ne parle pas de ce poste (0/2 mots du titre) | 
 non | Pôle Image Magelis — Studios Partenaires | Stage / Junior — Animation 2D Cut-Out & Posing (Pôle Magelis) | https://www.magelis.org/emploi-formation/offres-demploi/ | page injoignable (HTTP 404 ) | 
@@ -75,7 +75,7 @@ non | Omnisend | Mid-Senior Graphic Designer / Illustrator (Freelance) | https:/
 non | FEMME FATALE STUDIO | Directeur / Directrice artistique - Motion designer (H/F) | https://europa.eu/eures/portal/jv-se/jv-details/MjE0UVpDUCA5?lang=fr | la page ne parle pas de ce poste (0/5 mots du titre) | 
 non | iLogos | 2D Artist Props and Customization | https://weworkremotely.com/remote-jobs/ilogos-2d-artist-props-and-customization | page injoignable (HTTP 403 ) | 
 non | Amuse Animation | STORYBOARD ARTIST | https://amuseanimation.bamboohr.com/careers/183 | titre trop vague pour être confirmé | 
-OUI | Clever Trickster | Stage Chara Design pour Blood Bar Tycoon | https://emploi.afjv.com/emploi-jeux-video/SINF2196-29121 | page confirmée (4/4 mots du titre) | • Offre de stage Chara Design pour Blood Bar Tycoon - Télétravail (00) - Clever Trickster (Septembre 2026) • • • • • • Menu 3,124 lecteursAccueil00 - IndéfiniCl
+OUI | Clever Trickster | Stage Chara Design pour Blood Bar Tycoon | https://emploi.afjv.com/emploi-jeux-video/SINF2196-29121 | page confirmée (4/4 mots du titre) | • Offre de stage Chara Design pour Blood Bar Tycoon - Télétravail (00) - Clever Trickster (Septembre 2026) • • • • • • Menu 3,137 lecteursAccueil00 - IndéfiniCl
 non | Partyhat | Digital Illustrator | https://himalayas.app/companies/partyhat/jobs/digital-illustrator | page injoignable (HTTP 403 ) | 
 non | Electrify Video Partners | Short-Form Video Editor & 3D/2D Motion Designer (Freelance), fern & Simpli | https://himalayas.app/companies/electrify-video-partners/jobs/short-form-video-editor-3d-2d-motion-designer-freelance-fern-simpli | page injoignable (HTTP 403 ) | 
 non | Paintgun | Motion Designer | https://himalayas.app/companies/paintgun/jobs/motion-designer | page injoignable (HTTP 403 ) | 
