@@ -47,7 +47,10 @@
   html[data-presentation="immersif"][data-decor] .shell .results-heading{margin-bottom:10px}
   html[data-presentation="immersif"][data-decor] .shell .filters .filter-fields{padding:10px}
   .shell .filters{padding:0}
-  @media (max-width:360px){.shell .results-heading-actions{flex-wrap:wrap}}
+  .shell .results-heading-actions .selection-texte{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .shell .results-heading-actions{max-width:100%}
+  .shell .kami-stories-bar{max-width:100%;overflow-x:auto}
+  @media (max-width:340px){.shell .results-heading-actions{flex-wrap:wrap}.shell .results-heading-actions .tri-bascule{flex:1 1 100%}}
 
   /* Accueil immersif : mot, titre et chiffres, puis les offres ; le reste suit, sans disparaître. */
   html[data-presentation="immersif"] .shell[data-page="today"]{display:flex;flex-direction:column}

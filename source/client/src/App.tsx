@@ -395,7 +395,7 @@ export default function App() {
                 <button type="button" aria-pressed={tri==='recent'} onClick={()=>setTri('recent')}>Plus récentes</button>
               </div>
               <button type="button" className={`selection-filter-pill ${selection?'is-active':''}`} aria-pressed={selection} onClick={()=>setSelection(v=>!v)}>
-                <span aria-hidden="true">★</span> Ma sélection <strong>{sauvees}</strong>
+                <span aria-hidden="true">★</span> <span className="selection-texte">Ma sélection</span> <strong>{sauvees}</strong>
               </button>
               {accueil&&<a className="text-link" href="#offres">Toutes les offres</a>}
             </div>
