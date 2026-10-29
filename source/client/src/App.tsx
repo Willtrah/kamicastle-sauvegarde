@@ -22,7 +22,7 @@ const Igloo = lazy(() => import('./components/Igloo'));
 const PlaneteKami = lazy(() => import('./components/PlaneteKami'));
 const SanctuaireKami = lazy(() => import('./components/SanctuaireKami'));
 import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSound, playNexusActivationSound, prepareIceSound, stopIceSound, isStudioSoundEnabled, setStudioSoundEnabled } from './utils/sound';
-import { jouerCarillonKawaii, parlerVoixKami } from './utils/voix-kami';
+import { arreterVoixKamiSi, jouerCarillonKawaii, parlerVoixKami } from './utils/voix-kami';
 import { FondPhoto } from './decors';
 import { DecorPeint, type AmbianceDecor } from './v2/decor/DecorPeint';
 import { MotKami } from './v2/decor/MotKami';
@@ -211,6 +211,9 @@ export default function App() {
     }
     setEden(next);
   };
+  // Quitter Sakura (portail, autre dimension, Bureau, autre présentation) fait taire sa présentation tout de suite.
+  const edenAvant=useRef(eden);
+  useEffect(()=>{if(edenAvant.current&&!eden)arreterVoixKamiSi('eden-bienvenue');edenAvant.current=eden;},[eden]);
   const [offresVeille,setOffresVeille]=useState<Offre[]|null>(null);
   const [historique,setHistorique]=useState<Offre[]>([]);
   useEffect(()=>{

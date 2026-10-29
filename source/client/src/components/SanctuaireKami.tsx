@@ -4,7 +4,7 @@ import { cadenceToile } from '../utils/cadence-toile';
 import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, type OffreAnalysee, type Specialite } from '../../../shared/types';
 import { casseTitre } from '../../../shared/texte-fr';
 import { playPlaneteBulleSound } from '../utils/sound';
-import { parlerVoixKami, jouerCarillonKawaii } from '../utils/voix-kami';
+import { arreterVoixKamiSi, parlerVoixKami, jouerCarillonKawaii } from '../utils/voix-kami';
 
 const TAU = Math.PI * 2;
 const propre = (t: string) => t.replace(/^\[EXEMPLE\]\s*/i, '').replace(/\s*\(fictif\)/gi, '');
@@ -60,6 +60,8 @@ export default function SanctuaireKami({ offres }: Props) {
   useEffect(() => {
     setCourant(0);
   }, [filtreSpec]);
+  // Quitter le sanctuaire (autre scène ou autre dimension) fait taire sa présentation.
+  useEffect(() => () => arreterVoixKamiSi('eden-bienvenue'), []);
 
   useEffect(() => {
     const el = containerRef.current;
