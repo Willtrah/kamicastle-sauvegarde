@@ -77,6 +77,20 @@ describe('DecorPeint', () => {
     window.dispatchEvent(new MouseEvent('pointermove', { clientX: 10, clientY: 10 }));
     expect(frames.size).toBe(0);
   });
+
+  it('Bureau : une photographie seule, sans plan avant, sans châssis ni parallaxe', () => {
+    const { container, rerender } = render(<DecorPeint ambiance="nuit" />);
+    rerender(<DecorPeint ambiance="bureau" />);
+    expect(plaques(container)).toHaveLength(1);
+    const imgs = [...container.querySelectorAll('img')].map(i => i.getAttribute('src'));
+    expect(imgs).toHaveLength(1);
+    expect(imgs[0]?.endsWith('media/v2/bureau.webp')).toBe(true);
+    expect(document.documentElement.dataset.decor).toBe('bureau');
+    bougerPointeur();
+    expect(frames.size).toBe(0);
+    rerender(<DecorPeint ambiance="sakura" />);
+    expect(plaques(container)).toHaveLength(1);
+  });
 });
 
 describe('DecorPeint, préférences en cours de session', () => {

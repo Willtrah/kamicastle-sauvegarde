@@ -18,6 +18,8 @@ html[data-theme="light"] .ambiance-tiroir{background:#F4F1EA;color:#1F1D4D;borde
 .ambiance-section{margin-top:22px}
 .ambiance-section h3{margin:0 0 10px;font:600 .95rem/1.2 'Atkinson Hyperlegible Next',system-ui;color:inherit;opacity:.82}
 .ambiance-decors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Bureau, cinquième choix : sur toute la largeur, il se lit comme une autre famille que les quatre peintures. */
+.ambiance-decor[data-ambiance="bureau"]{grid-column:1/-1}
 .ambiance-decor{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0 0 10px;border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;
  border:2px solid transparent;background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;font:inherit}
 .ambiance-decor[aria-checked="true"]{border-color:var(--decor-lumiere,#FFB36B)}

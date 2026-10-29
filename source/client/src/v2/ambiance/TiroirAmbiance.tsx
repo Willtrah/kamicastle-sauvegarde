@@ -29,12 +29,13 @@ export interface ReglagesAmbiance {
   teinte?: ReactNode;
 }
 
-const ORDRE: AmbianceDecor[] = ['nuit', 'nexus', 'glace', 'sakura'];
+const ORDRE: AmbianceDecor[] = ['nuit', 'nexus', 'glace', 'sakura', 'bureau'];
 const DESCRIPTION: Record<AmbianceDecor, string> = {
   nuit: 'Vallée de papier sous la lune',
   nexus: 'Planète de papier et maisons-studios',
   glace: 'Glacier de papier et lune froide',
   sakura: 'Jardin de cerisiers au crépuscule',
+  bureau: 'Studio de production au crépuscule, sobre et sans effet',
 };
 const ARCHIVES: [string, string][] = [
   ['historique-20261018', 'Archive · Cosmos du 18 octobre'],

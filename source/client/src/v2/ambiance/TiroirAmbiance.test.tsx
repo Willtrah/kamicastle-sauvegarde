@@ -29,16 +29,18 @@ describe('TiroirAmbiance', () => {
     expect(document.activeElement).toBe(declencheur);
   });
 
-  it('propose quatre décors exclusifs ; un choix appelle onAmbiance, les flèches passent au suivant', () => {
+  it('propose cinq décors exclusifs, Bureau compris ; un choix appelle onAmbiance, les flèches passent au suivant', () => {
     const r = monter();
     ouvrir();
     const radios = screen.getAllByRole('radio').filter(x => x.hasAttribute('data-ambiance'));
-    expect(radios.map(x => x.getAttribute('data-ambiance'))).toEqual(['nuit', 'nexus', 'glace', 'sakura']);
+    expect(radios.map(x => x.getAttribute('data-ambiance'))).toEqual(['nuit', 'nexus', 'glace', 'sakura', 'bureau']);
     expect(radios.filter(x => x.getAttribute('aria-checked') === 'true')).toHaveLength(1);
     fireEvent.click(screen.getByRole('radio', { name: /Sakura/ }));
     expect(r.onAmbiance).toHaveBeenCalledWith('sakura');
     fireEvent.keyDown(radios[0]!, { key: 'ArrowRight' });
     expect(r.onAmbiance).toHaveBeenLastCalledWith('nexus');
+    fireEvent.keyDown(radios[0]!, { key: 'ArrowLeft' });
+    expect(r.onAmbiance).toHaveBeenLastCalledWith('bureau');
   });
 
   it('garde la pause, le son, le papier clair et les présentations ; le son n’est jamais touché par un changement de décor', () => {
