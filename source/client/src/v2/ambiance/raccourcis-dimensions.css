@@ -1,12 +1,12 @@
 /* Raccourcis de dimensions : un bouton isolé par dimension dans la barre du haut (préfixe « rd- »).
-   Grand écran : la dimension actuelle s'élargit et porte son nom. En dessous de 1360 px, elle garde un anneau
+   Grand écran : la dimension actuelle s'élargit et porte son nom. En dessous de 1440 px, elle garde un anneau
    épais (forme, pas seulement couleur). Au téléphone, « Ambiance » devient une icône et la pause passe
    dans les réglages du portail, pour que tout tienne sur une ligne sans repousser la première offre. */
 .rd{
   --rd-nuit:#C9B8FF;--rd-nexus:#FF7A5C;--rd-glace:#8FE8F0;--rd-sakura:#F7B8D0;--rd-bureau:#E3B26B;
   --rd-fond:rgba(10,10,22,.42);--rd-bord:rgba(255,255,255,.14);--rd-encre:#F6F2EA;--rd-bulle:rgba(10,10,22,.94);
-  display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
-  background:var(--rd-fond);border:1px solid var(--rd-bord);
+  display:flex;align-items:center;gap:2px;padding:0;border-radius:999px;
+  background:var(--rd-fond);box-shadow:inset 0 0 0 1px var(--rd-bord);
 }
 html[data-theme="light"] .rd{
   --rd-nuit:#5B47B8;--rd-nexus:#B8361C;--rd-glace:#0B6F7C;--rd-sakura:#A8325F;--rd-bureau:#7A4E0E;
@@ -37,13 +37,14 @@ html[data-theme="light"] .rd-coeur{fill:#F4F1EA}
 /* Bureau : sobre, sans halo. */
 html[data-decor="bureau"] .rd-glyphe svg{filter:none}
 
-/* Sous 1360 px, le nom de la dimension actuelle laisse la place ; le sous-titre de la barre aussi. */
-@media (max-width:1359px){
+/* Sous 1440 px (mesuré : « Étoiles filantes » active ne tient sur une ligne qu'à partir d'environ 1390 px),
+   le nom de la dimension actuelle laisse la place ; le sous-titre de la barre aussi. */
+@media (max-width:1439px){
   .rd-nom{display:none}
   .rd-b[aria-current="true"]{padding:0 10px}
   html[data-presentation="immersif"] .shell .topbar-identite > span:last-child{display:none}
 }
-@media (max-width:700px){
+@media (min-width:360px) and (max-width:700px){
   .rd{gap:3px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
   .rd-b{width:44px;padding:0;background:var(--rd-fond);border-color:var(--rd-bord)}
   .rd-b[aria-current="true"]{padding:0}
@@ -55,4 +56,6 @@ html[data-decor="bureau"] .rd-glyphe svg{filter:none}
   html[data-presentation="immersif"] .shell .topbar-actions .ambiance-glyphe{display:grid;place-items:center}
   .ambiance-glyphe svg{width:22px;height:22px}
 }
+/* Sous 360 px (ou fort zoom), sept boutons de 44 px ne tiennent pas sur une ligne : seul le portail reste. */
+@media (max-width:359px){.rd{display:none}}
 @media (prefers-reduced-motion:reduce){.rd-b,.rd-bulle{transition:none}}
