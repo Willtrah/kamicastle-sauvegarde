@@ -2,3 +2,27 @@
 > kami-veille-emploi@0.1.0 check
 > tsc --noEmit
 
+client/src/v2/vivant/EtoilesPremierPlan.tsx(69,18): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(82,22): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(84,9): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(85,9): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(85,26): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(85,46): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(85,68): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(85,92): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(85,127): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(86,23): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(88,9): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(88,26): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(88,46): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(88,68): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(88,93): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(88,122): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(89,22): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(91,9): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(91,31): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(91,48): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(91,87): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(92,9): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+client/src/v2/vivant/EtoilesPremierPlan.tsx(99,9): error TS18049: 'ctx' is possibly 'null' or 'undefined'.
+TYPES_ECHEC
