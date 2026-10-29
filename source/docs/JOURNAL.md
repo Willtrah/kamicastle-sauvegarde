@@ -767,3 +767,4 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - nouvelle clé `kami-ambiance-pause-v2` ; l'ancienne est effacée et n'est pas reprise ;
   - la pastille « Décor en pause · Reprendre » est visible partout : au-dessus de la barre du bas, ou à côté du menu latéral à partir de 1050 px ;
   - en pause, le bouton de la barre passe en fond clair.
+
