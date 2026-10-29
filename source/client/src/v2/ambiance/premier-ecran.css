@@ -60,6 +60,8 @@
     .shell .results-heading-actions .tri-bascule button{white-space:normal}
     .shell .results-heading,.shell .results-heading-actions,.shell .tri-bascule{min-width:0;max-width:100%}
     .shell .day-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shell .stage{max-width:100%;overflow:hidden}
+    .shell .constellation-hud-pill{max-width:100%;flex-wrap:wrap}
     .shell .day-sheet dd{overflow-wrap:anywhere}
     .shell[data-page="today"] > *,.shell[data-page="today"] .hero-text > *{min-width:0;max-width:100%}
   }
