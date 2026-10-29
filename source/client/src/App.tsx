@@ -28,6 +28,7 @@ import { DecorPeint, type AmbianceDecor } from './v2/decor/DecorPeint';
 import { MotKami } from './v2/decor/MotKami';
 import { CouchesVivantes } from './v2/vivant/CouchesVivantes';
 import './v2/decor/raccord-lecture.css';
+import { RaccourcisDimensions } from './v2/ambiance/RaccourcisDimensions';
 import { TiroirAmbiance } from './v2/ambiance/TiroirAmbiance';
 import { FicheOffre } from './v2/fiche/FicheOffre';
 import './v2/fiche/typographie.css';
@@ -294,6 +295,7 @@ export default function App() {
       <header className="topbar">
         <span className="topbar-identite"><SignatureKami poseCle={pertinentes>0} animation={immersif&&!enBureau}/><span><strong className={`nom-site-texte${contenu.site.nom.trim().toLowerCase()==='kami'?' est-nom-defaut':''}`}><Ed k="site.nom" def="Kami"/></strong><Ed k="topbar.titre" def="Observatoire Studio"/> · <strong>Joanna Albert</strong></span></span>
         <div className="topbar-actions">
+          {immersif&&<RaccourcisDimensions ambiance={ambianceV2} onAmbiance={choisirAmbiance}/>}
           <TiroirAmbiance immersif={immersif} ambiance={ambianceV2} onAmbiance={choisirAmbiance}
             onOuvert={setPortailOuvert}
             sombre={dark} onSombre={choisirTheme} pause={decorPause} onPause={reglerPauseAmbiance} pauseApplicable={!enBureau}

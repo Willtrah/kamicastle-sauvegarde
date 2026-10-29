@@ -94,7 +94,8 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
     <>
       <button ref={declencheur} type="button" className="ambiance-declencheur" aria-haspopup="dialog" aria-expanded={ouvert} onClick={() => setOuvert(true)}>
         {r.immersif && <i className="ambiance-pastille" aria-hidden="true" style={{ background: PLAQUES[r.ambiance].lumiere }} />}
-        <span>Ambiance</span>
+        {r.immersif && <span className="ambiance-glyphe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="2.5" y="5" width="5" height="14" rx="1" /><rect x="9.5" y="3" width="5" height="18" rx="1" /><rect x="16.5" y="5" width="5" height="14" rx="1" /></svg></span>}
+        <span className="ambiance-texte">Ambiance</span>
       </button>
       {ouvert && createPortal(
         r.immersif ? (
