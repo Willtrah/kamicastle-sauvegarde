@@ -309,3 +309,6 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/src/v2/vivant/CouchesVivantes.tsx, verre-vivant.css : couches vivantes des dimensions remontées et verre dépoli des zones de lecture (29 oct. 2026).
 - client/src/v2/ambiance/PortailDimensions.tsx, portail-dimensions.css : portail des dimensions (29 oct. 2026).
 | client/src/v2/ambiance/RaccourcisDimensions.tsx, raccourcis-dimensions.css, RaccourcisDimensions.test.tsx | Raccourcis de dimensions en un clic dans la barre du haut (un bouton isolé par dimension, sans menu) | 29 oct. 2026 |
+| client/src/v2/vivant/CouchesVivantes.tsx, CouchesVivantes.test.tsx, verre-vivant.css | Deux étages : fond vivant sous les fiches, premier plan aux niveaux d'avant la V2 (gel, cristaux, portail) ; verre plus clair ; vitres givrées ; pastille de pause au téléphone | 29 oct. 2026 |
+| client/src/v2/vivant/EtoilesPremierPlan.tsx, NexusPremierPlan.tsx | Étoile filante au clic et gerbe de signes du Nexus, au premier plan, sans clic intercepté | 29 oct. 2026 |
+| client/src/components/EdenSakuraCanvas.tsx (premierPlan), CosmosCanvas.tsx (clicAuPremierPlan), App.tsx | Koï, pétales proches et lucioles au premier plan ; craquements sur les fiches V2 | 29 oct. 2026 |

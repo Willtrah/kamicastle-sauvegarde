@@ -1,17 +1,18 @@
-/* Le vivant se voit à travers les zones de lecture (29 oct. 2026).
-   Dans les quatre dimensions peintes, les panneaux opaques de L4 deviennent du verre dépoli :
-   teinte de la dimension, flou marqué, liseré clair. Le texte garde un contraste mesuré ≥ 4,5:1.
+/* Le vivant se voit à travers les zones de lecture (29 oct. 2026, puis plus clair à 12 h 30 à la demande du
+   propriétaire : « avant on avait de la vidéo interactive et immersive »).
+   Dans les quatre dimensions vivantes, les panneaux sont du verre dépoli : teinte de la dimension, flou marqué,
+   couleurs ravivées, liseré clair. Le texte garde un contraste mesuré (relevé dans le journal).
    Bureau a sa propre finition (bureau.css). Sans backdrop-filter : retour aux panneaux opaques. */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]) :is(.panel,.offer-panel,.filters .filter-fields,.filter-toggle,.astral-deck-unified,.page-heading,.results-heading,.topbar){
-    background:color-mix(in srgb,var(--lecture-fond) 72%,transparent) !important;
-    -webkit-backdrop-filter:blur(18px) saturate(130%) !important;backdrop-filter:blur(18px) saturate(130%) !important;
+    background:color-mix(in srgb,var(--lecture-fond) 62%,transparent) !important;
+    -webkit-backdrop-filter:blur(22px) saturate(150%) !important;backdrop-filter:blur(22px) saturate(150%) !important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.05),0 18px 40px -26px rgba(0,0,0,.75);
     border:1px solid color-mix(in srgb,var(--decor-accent,#fff) 20%,transparent);
   }
   html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]) .fiche{
-    background:color-mix(in srgb,var(--lecture-fond) 78%,transparent);
-    -webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%);
+    background:color-mix(in srgb,var(--lecture-fond) 66%,transparent);
+    -webkit-backdrop-filter:blur(20px) saturate(145%);backdrop-filter:blur(20px) saturate(145%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px -22px rgba(0,0,0,.7),0 -12px 40px -24px var(--decor-lumiere,transparent);
   }
 }
@@ -22,10 +23,35 @@
   html[data-presentation="immersif"][data-decor][data-theme="light"]:not([data-decor="bureau"],[data-ice="true"],[data-nexus="true"]) .fiche{background:color-mix(in srgb,var(--lecture-fond) 94%,transparent)}
 }
 
-/* La barre du haut et les boutons posés sur la scène : verre un peu plus dense (texte court, fond très animé). */
+/* Le bloc d'accueil (grand titre, chiffres) laisse voir la scène ; la barre du haut reste un peu plus dense
+   (petits textes sur un fond très animé). */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]) :is(.topbar,.astral-deck-unified):not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 84%,transparent) !important}
+  html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):is(:not([data-theme="light"]),[data-ice="true"],[data-nexus="true"]) .astral-deck-unified:not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 56%,transparent) !important}
+  html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):is(:not([data-theme="light"]),[data-ice="true"],[data-nexus="true"]) .topbar:not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 72%,transparent) !important}
+  /* Papier clair (Étoiles filantes, Sakura) : encre sombre, le papier reste dense comme avant. */
+  html[data-presentation="immersif"][data-decor][data-theme="light"]:not([data-decor="bureau"],[data-ice="true"],[data-nexus="true"]) :is(.topbar,.astral-deck-unified):not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 88%,transparent) !important}
 }
+
+/* Sakura a le ciel le plus lumineux (couchant rose et or) : son verre est un peu plus dense, pour garder les
+   textes secondaires au-dessus de 4,5:1 (mesuré). */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-presentation="immersif"][data-decor="sakura"]:not([data-theme="light"]) :is(.panel,.offer-panel,.filters .filter-fields,.filter-toggle,.page-heading,.results-heading):not(#kami-sakura){background:color-mix(in srgb,var(--lecture-fond) 68%,transparent) !important}
+  html[data-presentation="immersif"][data-decor="sakura"]:not([data-theme="light"]) .astral-deck-unified:not(#kami-sakura):not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 62%,transparent) !important}
+  html[data-presentation="immersif"][data-decor="sakura"]:not([data-theme="light"]) .fiche:not(#kami-sakura){background:color-mix(in srgb,var(--lecture-fond) 70%,transparent)}
+}
+
+/* Glace : les vitres sont givrées (liseré froid, lueur intérieure). Pendant le gel, on les voit se prendre en glace :
+   la lueur monte puis se pose (1,5 s), au rythme des dendrites qui couvrent l'écran. */
+@keyframes vitre-qui-gele{
+  0%{box-shadow:inset 0 0 0 1px rgba(224,250,255,0),inset 0 0 0 0 rgba(186,250,255,0)}
+  42%{box-shadow:inset 0 0 0 1px rgba(236,252,255,.85),inset 0 0 52px 8px rgba(186,250,255,.38)}
+  100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 28px rgba(186,250,255,.13),0 18px 40px -26px rgba(0,0,0,.75)}
+}
+html[data-presentation="immersif"][data-decor="glace"] :is(.panel,.offer-panel,.fiche,.filters .filter-fields,.astral-deck-unified,.results-heading,.topbar):not(#kami-givre){
+  border-color:rgba(186,250,255,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 28px rgba(186,250,255,.13),0 18px 40px -26px rgba(0,0,0,.75)}
+html[data-presentation="immersif"][data-decor="glace"] .shell.is-shaking :is(.panel,.offer-panel,.fiche,.filters .filter-fields,.astral-deck-unified,.results-heading,.topbar){
+  animation:vitre-qui-gele 1.5s cubic-bezier(.16,1,.3,1) both}
 /* Glace et Nexus gardent leurs couleurs de nuit, comme avant la V2 : le Papier clair n'y change pas
    l'encre (leur décor animé reste sombre ou très lumineux, une encre sombre y deviendrait illisible). */
 html[data-presentation="immersif"][data-decor][data-theme="light"]:is([data-ice="true"],[data-nexus="true"]){
@@ -39,16 +65,34 @@ html[data-presentation="immersif"][data-theme="light"]:is([data-ice="true"],[dat
   --fiche-fond:var(--lecture-fond);--fiche-encre:var(--lecture-encre);--fiche-douce:var(--lecture-encre-douce)}
 
 /* Les couches vivantes : un seul contexte d'empilement, au-dessus du tableau peint (z-index 0, plus tôt dans la page)
-   et sous les zones de lecture (.shell, z-index 1). Leurs anciens niveaux (85 à 95) restent internes à ce contexte. */
+   et sous les zones de lecture (.shell, z-index 1). Il ne contient plus que le fond (cosmos, vidéo, ciel du Nexus) :
+   les effets qui doivent passer devant vivent dans .couches-avant, ci-dessous. */
 .couches-vivantes{position:fixed;inset:0;z-index:0;isolation:isolate;pointer-events:none;overflow:hidden}
 .couches-vivantes *{pointer-events:none!important}
+/* Le premier plan n'a pas de boîte ni de contexte d'empilement : ses couches (position fixe) gardent leur
+   niveau d'origine dans la page, devant ou derrière les zones de lecture selon le moment. Jamais de clic capté. */
+.couches-avant{display:contents}
+.couches-avant *{pointer-events:none!important}
 /* Mouvement réduit : les flashes, ondes et secousses CSS s'arrêtent aussi (les canvas le font eux-mêmes). */
 @media (prefers-reduced-motion:reduce){
-  .couches-vivantes .kaguya-frost-overlay,.couches-vivantes .kaguya-frost-overlay *,
-  .couches-vivantes .nexus-portal-overlay,.couches-vivantes .nexus-portal-overlay *{animation:none!important;transition:none!important}
-  .couches-vivantes .frost-shockwave-ring{display:none}
-  .shell.is-shaking{animation:none!important}
+  .couches-avant .kaguya-frost-overlay,.couches-avant .kaguya-frost-overlay *,
+  .couches-avant .nexus-portal-overlay,.couches-avant .nexus-portal-overlay *{animation:none!important;transition:none!important}
+  .couches-avant .frost-shockwave-ring{display:none}
+  .shell.is-shaking,.shell.is-shaking *{animation:none!important}
 }
 
 /* Onglet masqué : plus aucune animation CSS des couches vivantes. */
-.couches-vivantes.est-cachee,.couches-vivantes.est-cachee *{animation-play-state:paused!important}
+.couches-vivantes.est-cachee,.couches-vivantes.est-cachee *,.couches-avant.est-cachee *{animation-play-state:paused!important}
+
+/* Pastille « Décor en pause » : au téléphone seulement (au bureau, le bouton Pause de la barre dit déjà « Reprendre »).
+   Au-dessus de la barre de navigation du bas, jamais sur une offre plus de quelques instants : elle reste petite. */
+.pause-pastille{display:none}
+@media (max-width:700px){
+  .pause-pastille{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:30;
+    display:flex;align-items:center;gap:12px;padding:4px 4px 4px 16px;border-radius:999px;white-space:nowrap;
+    background:rgba(10,10,22,.92);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 30px -14px rgba(0,0,0,.8);
+    color:#F2EEE6;font:600 .9rem/1 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif}
+  .pause-pastille button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#F2EEE6;color:#15133A;
+    font:700 .9rem/1 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif;cursor:pointer}
+  .pause-pastille button:focus-visible{outline:3px solid #8DB4F0;outline-offset:2px}
+}

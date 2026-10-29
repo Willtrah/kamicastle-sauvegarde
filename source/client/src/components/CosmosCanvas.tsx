@@ -113,10 +113,13 @@ export function CosmosCanvas({
   dark = true,
   ice = false,
   videoOverlay = false,
+  clicAuPremierPlan = false,
 }: {
   dark?: boolean;
   ice?: boolean;
   videoOverlay?: boolean;
+  /** L'étoile filante lancée au clic est dessinée au premier plan (EtoilesPremierPlan) : le ciel ne la double pas derrière les fiches. */
+  clicAuPremierPlan?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const prevIceRef = useRef(ice);
@@ -1007,7 +1010,7 @@ export function CosmosCanvas({
           });
         }
         spawnFrostGust(e.clientX - 140, e.clientY);
-      } else {
+      } else if (!clicAuPremierPlan) {
         spawnMeteor(e.clientX - 80, Math.max(16, e.clientY - 45));
         spawnBlueStreak(e.clientX - 110, Math.max(16, e.clientY - 15));
       }
@@ -1674,7 +1677,7 @@ export function CosmosCanvas({
       reduced.removeEventListener('change', activity);
       document.removeEventListener('visibilitychange', activity);
     };
-  }, [dark, ice, videoOverlay]);
+  }, [dark, ice, videoOverlay, clicAuPremierPlan]);
 
   return (
     <canvas
