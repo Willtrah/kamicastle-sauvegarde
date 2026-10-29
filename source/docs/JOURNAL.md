@@ -757,3 +757,4 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - **Agent** : Claude (Opus 5.5).
 - **Constat**, au contrôle refait après la publication de #45, avec des captures distinctes pour chaque construction (la première comparaison relisait par erreur les mêmes images) : en Papier clair, la Glace perdait du contraste sur le texte d'accueil, avec « (96 nouvelles) » à 2,69:1. Sur main, la valeur était plus haute. Le verre plus clair de #45 s'appliquait aussi à l'encre de nuit sur le ciel clair.
 - **Correction** : le verre plus clair ne s'applique qu'au thème sombre. En Papier clair, la Glace et le Nexus retrouvent les densités d'avant, mesurées sur main : panneaux à 72 %, fiches à 78 %, barre et accueil à 84 %. Étoiles filantes et Sakura gardent leur papier à 88 %, qui améliore le relevé de main à l'accueil (5 textes sous le seuil au lieu de 14).
+
