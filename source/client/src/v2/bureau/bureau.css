@@ -105,3 +105,39 @@ html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .tri
   .bureau-indicateurs span{font-size:.78rem;margin-top:4px}
   .bureau-indicateurs small{display:none}
 }
+
+/* --- Raccords après la première recette sur la construction d'essai --- */
+/* Accueil : la liste occupe la colonne entière ; l'historique reste sur la page Offres. */
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .board{display:block}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] :is(.historique-offres,.results-ordre){display:none !important}
+html[data-presentation="immersif"][data-decor="bureau"] .results-heading h2 span,
+html[data-presentation="immersif"][data-decor="bureau"] .page-heading .page-context{color:var(--lecture-encre-douce)}
+.bureau-indicateurs li{margin:0}
+
+/* Ligne de veille : sobre, voyant fixe (pas de pulsation dans Bureau). */
+html[data-presentation="immersif"][data-decor="bureau"] .veille-ligne{
+  font:600 .84rem/1.35 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif;color:var(--lecture-encre-douce);
+  background:none;border-color:var(--bureau-bord)}
+html[data-presentation="immersif"][data-decor="bureau"] .veille-ligne .veille-texte strong{color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .veille-pouls{animation:none;box-shadow:0 0 0 3px rgba(123,214,168,.18);background:#7BD6A8}
+html[data-presentation="immersif"][data-decor="bureau"] .veille-bouton{background:rgba(242,238,230,.06);border-color:var(--bureau-bord);color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .veille-lien{color:var(--lecture-encre)}
+
+/* Ce qui est posé directement sur la photographie (titre, veille) garde l'encre ivoire,
+   y compris en Papier clair : le voile de gauche reste sombre. */
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text > :is(h1,.veille-ligne){
+  --lecture-encre:#F2EEE6;--lecture-encre-douce:#C9C4BA;--bureau-bord:rgba(242,238,230,.16)}
+
+/* Navigation : verre neutre, la marque en ivoire, « Ajouter » sans dégradé ni halo. */
+html[data-presentation="immersif"][data-decor="bureau"] .tabs .nav-brand .signature-kami{filter:grayscale(1) brightness(1.7)}
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .tabs .nav-brand .signature-kami{filter:grayscale(1) brightness(.35)}
+html[data-presentation="immersif"][data-decor="bureau"] .plus{background:var(--lecture-encre);color:var(--bureau-graphite) !important;box-shadow:none}
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .plus{color:#F4F1EA !important}
+html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="page"]{border-color:var(--bureau-ambre)}
+
+@media (max-width:700px){
+  /* Téléphone : la veille tient en une ligne ; Actualiser et Sources restent sur la page Offres et dans Sources. */
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text > .veille-ligne{flex-wrap:nowrap;gap:8px;border:0;min-height:0}
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .veille-texte{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .veille-ligne :is(.veille-texte strong,.veille-sep,.veille-bouton,.veille-lien){display:none}
+}
