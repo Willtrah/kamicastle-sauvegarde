@@ -1,6 +1,6 @@
 import { isStudioSoundEnabled } from './sound';
 
-// Un seul canal de parole pour les deux planètes, Sakura et Pantin 24.
+// Un seul canal de parole pour les deux planètes et Sakura.
 // Chaque appel reçoit son propre arrêt : démonter l'ancien locuteur ne coupe pas le suivant.
 let arretCourant: (() => void) | null = null;
 let arretCarillon: (() => void) | null = null;

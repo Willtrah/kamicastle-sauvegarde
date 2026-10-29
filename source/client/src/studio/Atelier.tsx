@@ -4,14 +4,14 @@ import { Ed, useStudio } from './Studio';
 import { FeuxDeFee, Polaroid, Sceau, Visionneuse } from './Decors';
 
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
-const Pantin24 = lazy(() => import('./Pantin24'));
+const PoseCle = lazy(() => import('./PoseCle'));
 
 // La table lumineuse apparaît dès qu'elle est prête (mettre TABLE_PRETE à true).
 const TABLE_PRETE = true;
 const ONGLETS = ([
   ['', 'Le mur'],
   ['table', 'Table lumineuse'],
-  ['pantin', 'Pantin 24 (Jeu)'],
+  ['pose-cle', 'Pose clé (jeu)'],
   ['commissions', 'Commissions'],
   ['apropos', 'À propos'],
 ] as const).filter(([id]) => id !== 'table' || TABLE_PRETE);
@@ -133,7 +133,9 @@ export function Atelier({ sous, headingRef }: { sous: string; headingRef: RefObj
     s.liens.linkedin && { href: lienSur(s.liens.linkedin), nom: 'LinkedIn', signe: 'in' },
     s.liens.email && { href: `mailto:${s.liens.email}`, nom: 'Écrire', signe: '✉' },
   ].filter(Boolean) as { href: string; nom: string; signe: string }[];
-  const actif = ONGLETS.some(([id]) => id === sous) ? sous : '';
+  // L'ancienne adresse du jeu (#atelier/pantin) mène à Pose clé, qui l'a remplacé.
+  const demande = sous === 'pantin' ? 'pose-cle' : sous;
+  const actif = ONGLETS.some(([id]) => id === demande) ? demande : '';
   return (
     <div className="atelier">
       <header className="atelier-hero">
@@ -165,9 +167,9 @@ export function Atelier({ sous, headingRef }: { sous: string; headingRef: RefObj
           <TableLumineuse />
         </Suspense>
       )}
-      {actif === 'pantin' && (
-        <Suspense fallback={<p className="muted atelier-chargement">Assemblage du pantin 24 ips…</p>}>
-          <Pantin24 />
+      {actif === 'pose-cle' && (
+        <Suspense fallback={<p className="muted atelier-chargement">Le pantin se met en place…</p>}>
+          <PoseCle />
         </Suspense>
       )}
       {actif === 'commissions' && <Commissions />}

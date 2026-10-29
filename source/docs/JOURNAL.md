@@ -546,3 +546,38 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - Les JSON de veille, le PHP et les médias ne sont pas touchés.
 - **Transport** : la publication envoie les fichiers cachés (`include-hidden-files: true`, puis `lftp mirror -R`).
 - **Reste** : la branche temporaire `lire-configuration-serveur` n'a pas pu être supprimée depuis mon environnement (droits refusés). Elle ne contient que la liste de `public_html` et des fichiers « absent ». Elle est à supprimer à la main sur GitHub.
+## V2 — Pose clé remplace Pantin 24 dans l'Atelier (branche v2-pose-cle, PR à valider par Codex) — 29 octobre 2026, 4 h 30
+- **Agent** : Claude (Opus 5.5).
+- **Ce qui change** : l'onglet « Pantin 24 (Jeu) » devient « Pose clé (jeu) » (`#atelier/pose-cle`). L'ancienne adresse `#atelier/pantin` y mène. Le lien de l'accueil devient « Jeu Pose clé », sans émoji. Les autres onglets de l'Atelier et la Chambre ne changent pas.
+- **Code** : `Pantin24.tsx` et ses styles (`immersion.css`) sont retirés.
+- **Origine du jeu** : port du prototype validé (`planche-typo`, commit ab3e2d6), en trois fichiers :
+  - `studio/pose-cle/rig.ts` : pantin, poses et calculs purs ;
+  - `studio/pose-cle/partie.ts` : la partie sur le SVG ;
+  - `studio/PoseCle.tsx` : le panneau.
+- **Pièces peintes** : sorties de la planche vers `public/media/pose-cle/`, au lieu d'images en base 64.
+- **Conditions de la revue** :
+  - pose d'apprentissage à trois pièces : les autres pièces sont vraiment fixes (hors de la tabulation, `aria-disabled`) ;
+  - la scène rejoue la pose réellement faite, avec son écart ;
+  - une seule horloge annulable ;
+  - pointeur converti par `getScreenCTM().inverse()` ;
+  - clavier : Tab pour choisir, flèches pour tourner, Maj pour un degré ; valeurs ARIA complètes ;
+  - mouvement réduit : la scène va directement à la dernière pose ;
+  - son seulement si le son du site est actif ;
+  - tout est démonté en quittant l'onglet ;
+  - le banc `window.__poseCle` n'existe qu'avec `?test`.
+- **Recette** (construction d'essai, Playwright, 1440×900 et 390×844) :
+  - glisser au pointeur, au bureau et au téléphone ;
+  - parties complètes de l'apprentissage et du niveau 1, dont une pose imparfaite gardée ;
+  - clavier seul ;
+  - Recommencer pendant le score : aucune suite ne part ;
+  - son coupé : aucun contexte audio ;
+  - mouvement réduit ;
+  - ancienne adresse ; quatre autres onglets intacts.
+  - Aucune erreur de page.
+- **Tests** : Vitest **152/152** (11 nouveaux). Types sans erreur, construction réussie.
+- **Écart à la règle Git** : en préparant l'essai, j'ai poussé une fois avec `-f` sur ma propre branche d'essai `essai-v2-pose-cle`, ce qui a remplacé le commit de journal ajouté par le workflow. `main` et les branches de PR ne sont pas touchées. Je ne le referai pas.
+- **Correctifs de la revue Codex** (29 oct., 5 h 45) :
+  - **Note d'apprentissage** : la justesse, la jauge, le compteur (« 0/3 ») et la validation automatique ne portent plus que sur les pièces jouables. Valider sans bouger donne 47 % et échoue, alors qu'avant les sept pièces fixes donnaient 84 % et faisaient réussir. Les niveaux complets ne changent pas.
+  - **Pointeur** : une prise en cours est relâchée (`releasePointerCapture`) dès qu'on valide ou qu'une pose se charge.
+  - **Mouvement réduit** : s'il s'active pendant la scène, la lecture s'arrête sur la dernière pose.
+  - Deux tests ajoutés.
