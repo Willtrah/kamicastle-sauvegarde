@@ -522,3 +522,27 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - Lien au téléphone : visible après la 4ᵉ fiche ; avec la touche Entrée, il ouvre #offres avec 96 fiches.
   - Libellés de première visite puis de visite connue corrects. Aucune erreur de page.
 - **Tests** : Vitest **141/141**. Types sans erreur, construction réussie.
+
+## Cache HTML du navigateur (branche v2-cache-html, PR à valider par Codex) — 29 octobre 2026, 4 h 15
+- **Agent** : Claude (Opus 5.5).
+- **Constat** : l'accueil public n'envoie aucun `Cache-Control`. Codex l'a confirmé par une lecture HTTP (serveur LiteSpeed). Un navigateur peut donc garder l'ancien HTML, et donc l'ancien JS, après une publication.
+- **Lecture préalable du serveur** : workflow ponctuel en lecture seule, sur une branche temporaire. `public_html` ne contient **aucun** `.htaccess`, ni à la racine ni dans veille, chambre, planete, data, assets ou media. Rien à fusionner.
+- **Correctif** :
+  - `client/public/.htaccess` : `Cache-Control: no-cache` sur les `.html` (revalidation, validateurs conservés) ;
+  - `client/public/assets/.htaccess` : `max-age=31536000, immutable` pour les fichiers construits nommés par empreinte uniquement.
+  - Ne sont pas touchés : les JSON de veille, le PHP et les médias.
+- **Transport** : Vite copie `public/` avec les fichiers cachés. L'artefact de publication a `include-hidden-files: true`, et `lftp mirror -R` envoie les fichiers cachés.
+- **À vérifier après publication** : en-têtes de `/`, `index.html`, une archive HTML, un asset et `data/offres.json` ; rechargement de l'adresse normale.
+
+## Cache HTML (branche v2-cache-html) — 29 octobre 2026, 4 h 15
+- **Agent** : Claude (Opus 5.5).
+- **Constat** :
+  - après la publication de Bureau, le navigateur du propriétaire servait encore l'ancien `index.html`, qui appelait l'ancien code ;
+  - Codex a confirmé par une lecture HTTP directe que le serveur LiteSpeed n'envoie aucun `Cache-Control` sur l'accueil.
+- **Lecture du serveur** : workflow ponctuel, en lecture seule, sur une branche temporaire. Il n'existe **aucun `.htaccess`** dans `public_html` ni dans ses dossiers (`veille`, `chambre`, `planete`, `data`, `assets`, `media`). Le premier fichier ne risque donc d'écraser aucune règle.
+- **Correctif** :
+  - `client/public/.htaccess` : `Cache-Control: no-cache` sur les `.html` (revalidation à chaque visite ; les validateurs sont gardés) ;
+  - `client/public/assets/.htaccess` : `max-age` d'un an et `immutable`, seulement sur les fichiers nommés par empreinte.
+  - Les JSON de veille, le PHP et les médias ne sont pas touchés.
+- **Transport** : la publication envoie les fichiers cachés (`include-hidden-files: true`, puis `lftp mirror -R`).
+- **Reste** : la branche temporaire `lire-configuration-serveur` n'a pas pu être supprimée depuis mon environnement (droits refusés). Elle ne contient que la liste de `public_html` et des fichiers « absent ». Elle est à supprimer à la main sur GitHub.
