@@ -3,6 +3,8 @@ import { isStudioSoundEnabled } from './sound';
 // Un seul canal de parole pour les deux planètes et Sakura.
 // Chaque appel reçoit son propre arrêt : démonter l'ancien locuteur ne coupe pas le suivant.
 let arretCourant: (() => void) | null = null;
+/** Le fichier que Kami est en train de dire (pour couper seulement la voix d'une dimension qu'on quitte). */
+let fichierCourant: string | null = null;
 let arretCarillon: (() => void) | null = null;
 
 /** Carillon cristallin pentatonique kawaii quand Kami prend la parole */
@@ -160,6 +162,15 @@ export function arreterVoixKami() {
 }
 
 /**
+ * Coupe la voix seulement si elle dit encore cette réplique. Sert quand on quitte une dimension :
+ * la présentation de Sakura se tait, sans couper la voix de la dimension où l'on entre.
+ */
+export function arreterVoixKamiSi(cleOuTexte: CleVoixKami | string) {
+  const fichier = fichierVoixKami(cleOuTexte);
+  if (fichier && arretCourant && fichierCourant === fichier) arreterVoixKami();
+}
+
+/**
  * Fait parler Kami avec sa vraie voix neurale kawaii (fr-FR-EloiseNeural +24Hz +10%).
  * Identique sur la petite planète baladeuse, la grande Planète Kami et le Sanctuaire Sakura.
  */
@@ -205,7 +216,7 @@ export function parlerVoixKami(
       audio.pause();
       try { audio.currentTime = 0; } catch { /* média pas encore chargé */ }
     }
-    if (arretCourant === finir) { arretCourant = null; arretCarillon?.(); }
+    if (arretCourant === finir) { arretCourant = null; fichierCourant = null; arretCarillon?.(); }
     options?.onFin?.();
   };
   const debut = () => {
@@ -215,6 +226,7 @@ export function parlerVoixKami(
     if (!commence) { commence = true; options?.onDebut?.(); }
   };
   arretCourant = finir;
+  fichierCourant = fichier;
   window.addEventListener('kami-studio-sound-change', surSon);
   document.addEventListener('visibilitychange', surVisibilite);
   try {
