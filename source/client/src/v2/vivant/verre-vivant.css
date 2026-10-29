@@ -26,10 +26,14 @@
 /* Le bloc d'accueil (grand titre, chiffres) laisse voir la scène ; la barre du haut reste un peu plus dense
    (petits textes sur un fond très animé). */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):is(:not([data-theme="light"]),[data-ice="true"],[data-nexus="true"]) .astral-deck-unified:not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 56%,transparent) !important}
-  html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):is(:not([data-theme="light"]),[data-ice="true"],[data-nexus="true"]) .topbar:not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 72%,transparent) !important}
+  html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):not([data-theme="light"]) .astral-deck-unified:not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 56%,transparent) !important}
+  html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):not([data-theme="light"]) .topbar:not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 72%,transparent) !important}
   /* Papier clair (Étoiles filantes, Sakura) : encre sombre, le papier reste dense comme avant. */
   html[data-presentation="immersif"][data-decor][data-theme="light"]:not([data-decor="bureau"],[data-ice="true"],[data-nexus="true"]) :is(.topbar,.astral-deck-unified):not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 88%,transparent) !important}
+  /* Papier clair en Glace et en Nexus (encre de nuit sur un ciel plus clair) : les densités d'avant, mesurées sur main. */
+  html[data-presentation="immersif"][data-theme="light"]:is([data-ice="true"],[data-nexus="true"]) :is(.panel,.offer-panel,.filters .filter-fields,.filter-toggle,.page-heading,.results-heading):not(#kami-clair-nuit){background:color-mix(in srgb,var(--lecture-fond) 72%,transparent) !important}
+  html[data-presentation="immersif"][data-theme="light"]:is([data-ice="true"],[data-nexus="true"]) .fiche:not(#kami-clair-nuit){background:color-mix(in srgb,var(--lecture-fond) 78%,transparent)}
+  html[data-presentation="immersif"][data-theme="light"]:is([data-ice="true"],[data-nexus="true"]) :is(.topbar,.astral-deck-unified):not(#kami-clair-nuit):not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 84%,transparent) !important}
 }
 
 /* Sakura a le ciel le plus lumineux (couchant rose et or) : son verre est un peu plus dense, pour garder les
