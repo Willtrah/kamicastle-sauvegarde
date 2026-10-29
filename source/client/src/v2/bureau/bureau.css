@@ -150,3 +150,5 @@ html[data-presentation="immersif"][data-decor="bureau"] .selection-filter-pill s
 html[data-presentation="immersif"][data-decor="bureau"] .tabs :is(a,.nav-brand > span:last-child,.nav-note li){color:var(--lecture-encre-douce)}
 html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="page"],
 html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="page"] > span:last-child{color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .filters :is(.text-btn,.layer-count,.layer-name,label){color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .filters .layer-count{background:color-mix(in srgb,var(--lecture-encre) 10%,transparent)}
