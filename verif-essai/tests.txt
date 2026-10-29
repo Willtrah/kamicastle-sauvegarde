@@ -1,22 +1,61 @@
 
 [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/home/runner/work/kamicastle-site/kamicastle-site/source[39m
 
- [32m✓[39m shared/assistant-chambre.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 43[2mms[22m[39m
- [32m✓[39m shared/dialogue-planete.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 62[2mms[22m[39m
- [32m✓[39m client/src/components/immersion.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 78[2mms[22m[39m
- [32m✓[39m shared/lettres.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m collector/connectors/connectors.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 24[2mms[22m[39m
- [32m✓[39m client/src/utils/voix-kami.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
- [32m✓[39m shared/offres.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 28[2mms[22m[39m
- [32m✓[39m collector/scoring/score.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 44[2mms[22m[39m
- [32m✓[39m client/src/nexus.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
- [32m✓[39m shared/palette-perso.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
- [32m✓[39m client/src/state.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
- [32m✓[39m client/src/veille.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 14[2mms[22m[39m
- [32m✓[39m client/src/ordre-publication.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m shared/assistant-chambre.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m shared/dialogue-planete.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m client/src/v2/decor/DecorPeint.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m client/src/components/immersion.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+ [31m❯[39m client/src/v2/ambiance/TiroirAmbiance.test.tsx [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 819[2mms[22m[39m
+[31m     [31m×[31m s’ouvre en dialogue nommé, met le focus sur la dimension actuelle, se ferme avec Échap et rend le focus au bouton[39m[32m 274[2mms[22m[39m
+     [32m✓[39m cinq châssis ; survol, toucher et flèches ouvrent l’aperçu sans rien changer ; seul le bouton confirme[32m 126[2mms[22m[39m
+     [32m✓[39m entrée animée : le châssis s’agrandit, puis la dimension change et le portail se ferme[32m 94[2mms[22m[39m
+     [32m✓[39m sur la dimension actuelle, « Rester dans… » ferme sans rejouer d’effet[32m 57[2mms[22m[39m
+     [32m✓[39m garde la pause, le son, le papier clair et les présentations ; le son n’est jamais touché par un changement de décor[32m 147[2mms[22m[39m
+     [32m✓[39m hors présentation immersive, n’affiche ni dimensions ni pause, mais garde présentation et son[32m 35[2mms[22m[39m
+     [32m✓[39m confine le focus : Tab sur le dernier élément revient au premier[32m 39[2mms[22m[39m
+     [32m✓[39m Bureau : la bascule de pause est cachée sans toucher au réglage gardé[32m 44[2mms[22m[39m
+ [32m✓[39m shared/lettres.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m collector/connectors/connectors.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m client/src/studio/PoseCle.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 368[2mms[22m[39m
+ [32m✓[39m client/src/utils/voix-kami.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m client/src/v2/fiche/FicheOffre.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 254[2mms[22m[39m
+ [32m✓[39m shared/offres.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m collector/scoring/score.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m client/src/nexus.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m client/src/studio/pose-cle/rig.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m shared/palette-perso.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m client/src/state.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m client/src/v2/bureau/IndicateursBureau.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 190[2mms[22m[39m
+ [32m✓[39m client/src/veille.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m client/src/ordre-publication.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
 
-[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
-[2m      Tests [22m [1m[32m117 passed[39m[22m[90m (117)[39m
-[2m   Start at [22m 16:12:07
-[2m   Duration [22m 4.21s[2m (transform 611ms, setup 0ms, import 1.34s, tests 340ms, environment 1.20s)[22m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
 
+[41m[1m FAIL [22m[49m client/src/v2/ambiance/TiroirAmbiance.test.tsx[2m > [22mTiroirAmbiance[2m > [22ms’ouvre en dialogue nommé, met le focus sur la dimension actuelle, se ferme avec Échap et rend le focus au bouton
+[31m[1mAssertionError[22m: expected null to be 'glace' // Object.is equality[39m
+
+[32m- Expected:[39m
+"glace"
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m client/src/v2/ambiance/TiroirAmbiance.test.tsx:[2m25:67[22m[39m
+    [90m 23|[39m     const dialogue = screen.getByRole('dialog', { name: 'Choisir une d…
+    [90m 24|[39m     [34mexpect[39m(dialogue[33m.[39m[34mgetAttribute[39m([32m'aria-modal'[39m))[33m.[39m[34mtoBe[39m([32m'true'[39m)[33m;[39m
+    [90m 25|[39m     expect(document.activeElement?.getAttribute('data-ambiance')).toBe…
+    [90m   |[39m                                                                   [31m^[39m
+    [90m 26|[39m     [34mexpect[39m(declencheur[33m.[39m[34mgetAttribute[39m([32m'aria-expanded'[39m))[33m.[39m[34mtoBe[39m([32m'true'[39m)[33m;[39m
+    [90m 27|[39m     fireEvent[33m.[39m[34mkeyDown[39m(document[33m,[39m { key[33m:[39m [32m'Escape'[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m18 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m155 passed[39m[22m[90m (156)[39m
+[2m   Start at [22m 08:19:02
+[2m   Duration [22m 13.54s[2m (transform 1.05s, setup 0ms, import 3.13s, tests 2.22s, environment 5.54s)[22m
+
+
+::error file=/home/runner/work/kamicastle-site/kamicastle-site/source/client/src/v2/ambiance/TiroirAmbiance.test.tsx,title=client/src/v2/ambiance/TiroirAmbiance.test.tsx > TiroirAmbiance > s’ouvre en dialogue nommé%2C met le focus sur la dimension actuelle%2C se ferme avec Échap et rend le focus au bouton,line=25,column=67::AssertionError: expected null to be 'glace' // Object.is equality%0A%0A- Expected:%0A"glace"%0A%0A+ Received:%0Anull%0A%0A ❯ client/src/v2/ambiance/TiroirAmbiance.test.tsx:25:67%0A%0A
+TESTS_ECHEC
