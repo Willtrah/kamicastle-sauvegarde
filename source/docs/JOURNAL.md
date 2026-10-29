@@ -702,3 +702,4 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - sous 360 px, ou avec un zoom fort, sept boutons de 44 px ne tiennent pas : les raccourcis s'effacent et le portail reste ;
   - au téléphone (700 px et moins), « Ambiance » devient une icône de portail (nom accessible inchangé), et la pause passe dans les réglages du portail, pour que la barre tienne sur une ligne sans repousser la première offre.
 - **Tests** : `RaccourcisDimensions.test.tsx`, qui vérifie l'ordre, les libellés, l'absence de menu, la dimension actuelle, le clic direct et l'absence de rejeu.
+
