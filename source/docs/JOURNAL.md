@@ -612,3 +612,4 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - Bureau, qui reste sobre.
 - **Tests** : Vitest 141/141. Types sans erreur, construction réussie.
 - **Reste** : un tiroir Ambiance plus immersif pour choisir la dimension. Les étoiles filantes et le reste des couches sont là ; le choix lui-même doit redevenir un moment.
+
