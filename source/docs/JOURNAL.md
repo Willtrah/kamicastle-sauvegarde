@@ -673,3 +673,13 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   2. **Téléphone** : l'en-tête (Fermer, Réglages) reste collé en haut pendant le défilement. Le châssis ouvert prend la hauteur de son contenu, avec 300 px au minimum.
   3. **Suspension** : portail ouvert, le site suspend ses couches vivantes (vidéo, canvas) via `onOuvert` puis `suspendu`, sans toucher à la pause enregistrée. À la fermeture, ou avec « Rester », elles reprennent sans gel ni jingle ; une vraie nouvelle entrée joue son effet une fois. Les miniatures se figent aussi quand l'onglet est masqué.
   - **Tests ajoutés** : Échap pendant l'agrandissement (aucun changement), `onOuvert` et `inert`, Maj+Tab et retour du focus, absence de bouton imbriqué.
+
+## Correctif — la voix de Sakura se tait quand on quitte la dimension (branche v2-voix-sakura) — 29 octobre 2026, 11 h
+- **Agent** : Claude (Opus 5.5).
+- **Signalé par le propriétaire** : en quittant Sakura pendant que Kami présente la dimension, la voix continuait alors qu'on n'était plus dans Sakura.
+- **Correction** :
+  - `voix-kami.ts` retient le fichier en cours de lecture et expose `arreterVoixKamiSi(cle)`, qui coupe la voix seulement si elle dit encore cette réplique ;
+  - `App.tsx` appelle `arreterVoixKamiSi('eden-bienvenue')` dès que Sakura s'éteint, quel que soit le chemin : portail, autre dimension, Bureau ou autre présentation ;
+  - `SanctuaireKami.tsx` fait de même quand on quitte la scène du sanctuaire.
+- **Ce qui ne change pas** : la voix de la dimension où l'on entre n'est pas coupée.
+- **Test ajouté** : `voix-kami.test.ts` vérifie que la présentation de Sakura s'arrête et que la voix de la Glace continue.

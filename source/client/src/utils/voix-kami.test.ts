@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readdirSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { arreterVoixKami, fichierVoixKami, FICHIERS_VOIX_KAMI, parlerVoixKami } from './voix-kami';
+import { arreterVoixKami, arreterVoixKamiSi, fichierVoixKami, FICHIERS_VOIX_KAMI, parlerVoixKami } from './voix-kami';
 import { setStudioSoundEnabled } from './sound';
 
 class Lecteur {
@@ -83,4 +83,18 @@ it('résout les anciens noms vers les vrais fichiers sans inventer de réplique'
 it('chaque réplique annoncée existe dans les médias publiés', () => {
   const fichiers = readdirSync('client/public/audio/kami-voix').filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)).sort();
   expect([...FICHIERS_VOIX_KAMI].sort()).toEqual(fichiers);
+});
+
+it('quitter Sakura coupe sa présentation, mais pas la voix de la dimension suivante', () => {
+  const finSakura = vi.fn();
+  parlerVoixKami('eden-bienvenue', { onFin: finSakura });
+  const sakura = Lecteur.instances[0]!;
+  arreterVoixKamiSi('eden-bienvenue');
+  expect(finSakura).toHaveBeenCalledOnce();
+  expect(sakura.pause).toHaveBeenCalled();
+
+  const finGlace = vi.fn();
+  parlerVoixKami('glace', { onFin: finGlace });
+  arreterVoixKamiSi('eden-bienvenue');
+  expect(finGlace).not.toHaveBeenCalled();
 });
