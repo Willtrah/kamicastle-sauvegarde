@@ -49,3 +49,6 @@ html[data-presentation="immersif"][data-theme="light"]:is([data-ice="true"],[dat
   .couches-vivantes .frost-shockwave-ring{display:none}
   .shell.is-shaking{animation:none!important}
 }
+
+/* Onglet masqué : plus aucune animation CSS des couches vivantes. */
+.couches-vivantes.est-cachee,.couches-vivantes.est-cachee *{animation-play-state:paused!important}

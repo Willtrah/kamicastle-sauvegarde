@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CosmosCanvas } from '../../components/CosmosCanvas';
 import { FondCinema } from '../../components/FondCinema';
 import { FrostCursorWake } from '../../components/FrostCursorWake';
@@ -86,6 +86,9 @@ export function CouchesVivantes({ ambiance, pause, dark, gel, ouvertureNexus, et
 }) {
   const glace = ambiance === 'glace', nexus = ambiance === 'nexus';
   const anime = !pause;
+  // Onglet masqué : les animations CSS (portail, givre) sont mises en pause explicitement, sans compter sur le navigateur.
+  const [cache, setCache] = useState(() => typeof document !== 'undefined' && document.hidden);
+  useEffect(() => { const v = () => setCache(document.hidden); document.addEventListener('visibilitychange', v); return () => document.removeEventListener('visibilitychange', v); }, []);
   // Un gel interrompu par la pause ne repart pas à la reprise : il est consommé jusqu'à sa fin naturelle.
   const gelCoupe = useRef(false);
   if (pause && gel) gelCoupe.current = true;
@@ -96,7 +99,7 @@ export function CouchesVivantes({ ambiance, pause, dark, gel, ouvertureNexus, et
   return (
     // Contexte d'empilement décoratif : au-dessus du tableau peint, toujours SOUS les zones de lecture (.shell),
     // quels que soient les niveaux internes hérités des anciennes couches. Aucun clic n'est intercepté.
-    <div className="couches-vivantes" aria-hidden="true">
+    <div className={`couches-vivantes${cache?' est-cachee':''}`} aria-hidden="true">
       {ambiance === 'nuit' && <CosmosCanvas dark={dark} videoOverlay/>}
       {glace && <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice videoOverlay/></>}
       {ambiance === 'sakura' && <EdenSakuraCanvas active dark={dark}/>}

@@ -612,4 +612,20 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - Bureau, qui reste sobre.
 - **Tests** : Vitest 141/141. Types sans erreur, construction réussie.
 - **Reste** : un tiroir Ambiance plus immersif pour choisir la dimension. Les étoiles filantes et le reste des couches sont là ; le choix lui-même doit redevenir un moment.
-
+- **Correctifs de la revue Codex** (29 oct., 6 h 50) :
+  - **Pause** : plus aucune couche vivante n'est montée (canvas, vidéo, gel, flash, stalactites, portail). Le tableau peint reste seul.
+    - Un gel interrompu par la pause ne repart pas à la reprise.
+    - `FrostDendrites` n'est monté qu'en Glace.
+    - La secousse de l'écran s'arrête aussi en pause.
+  - **Empilement** : toutes les couches vivent dans `.couches-vivantes`, un contexte `z-index: 0` avec `isolation` et `pointer-events: none`, sous `.shell` (`z-index: 1`). Les anciens niveaux 85 à 95 restent internes à ce contexte. Les écouteurs globaux (`window`) sont conservés.
+  - **Mouvement réduit** : les flashes, ondes et secousses CSS s'arrêtent aussi (`verre-vivant.css`).
+  - **Recette ciblée** (`06_CONTROLES/V2_CLAUDE_VIVANT_20261029/raccords.txt`) :
+    - entrées en Glace et en Nexus en pause : aucune couche, tableau présent ;
+    - pause pendant le gel, puis reprise : pas de nouveau gel ;
+    - mouvement réduit activé pendant le gel : aucune animation CSS ;
+    - pendant le flash : 6/6 textes de lecture au-dessus des couches, en Glace et en Nexus, au bureau et au téléphone.
+  - Vitest 154/154 (après fusion de `main`).
+- **Correctif de la reprise du givre** (29 oct., 7 h 55) — revue Codex :
+  - **Cause** : `FrostDendrites` traitait tout front montant de `ice` (remontage après pause, retour d'onglet) comme une entrée en Glace, donc la croissance repartait.
+  - **Correction** : seule une vraie entrée (`freezing=true`) fait pousser le givre. Les autres cas restaurent le givre déjà formé : phase `sealed`, fenêtre de lecture ouverte, aucun flash, une image puis plus aucun dessin.
+  - **Onglet masqué** : le parent met en pause les animations CSS des couches (`.est-cachee`).
