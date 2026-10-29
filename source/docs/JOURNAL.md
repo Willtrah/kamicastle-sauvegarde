@@ -522,3 +522,34 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - Lien au téléphone : visible après la 4ᵉ fiche ; avec la touche Entrée, il ouvre #offres avec 96 fiches.
   - Libellés de première visite puis de visite connue corrects. Aucune erreur de page.
 - **Tests** : Vitest **141/141**. Types sans erreur, construction réussie.
+
+## V2 — Pose clé remplace Pantin 24 dans l'Atelier (branche v2-pose-cle, PR à valider par Codex) — 29 octobre 2026, 4 h 30
+- **Agent** : Claude (Opus 5.5).
+- **Ce qui change** : l'onglet « Pantin 24 (Jeu) » devient « Pose clé (jeu) » (`#atelier/pose-cle`). L'ancienne adresse `#atelier/pantin` y mène. Le lien de l'accueil devient « Jeu Pose clé », sans émoji. Les autres onglets de l'Atelier et la Chambre ne changent pas.
+- **Code** : `Pantin24.tsx` et ses styles (`immersion.css`) sont retirés.
+- **Origine du jeu** : port du prototype validé (`planche-typo`, commit ab3e2d6), en trois fichiers :
+  - `studio/pose-cle/rig.ts` : pantin, poses et calculs purs ;
+  - `studio/pose-cle/partie.ts` : la partie sur le SVG ;
+  - `studio/PoseCle.tsx` : le panneau.
+- **Pièces peintes** : sorties de la planche vers `public/media/pose-cle/`, au lieu d'images en base 64.
+- **Conditions de la revue** :
+  - pose d'apprentissage à trois pièces : les autres pièces sont vraiment fixes (hors de la tabulation, `aria-disabled`) ;
+  - la scène rejoue la pose réellement faite, avec son écart ;
+  - une seule horloge annulable ;
+  - pointeur converti par `getScreenCTM().inverse()` ;
+  - clavier : Tab pour choisir, flèches pour tourner, Maj pour un degré ; valeurs ARIA complètes ;
+  - mouvement réduit : la scène va directement à la dernière pose ;
+  - son seulement si le son du site est actif ;
+  - tout est démonté en quittant l'onglet ;
+  - le banc `window.__poseCle` n'existe qu'avec `?test`.
+- **Recette** (construction d'essai, Playwright, 1440×900 et 390×844) :
+  - glisser au pointeur, au bureau et au téléphone ;
+  - parties complètes de l'apprentissage et du niveau 1, dont une pose imparfaite gardée ;
+  - clavier seul ;
+  - Recommencer pendant le score : aucune suite ne part ;
+  - son coupé : aucun contexte audio ;
+  - mouvement réduit ;
+  - ancienne adresse ; quatre autres onglets intacts.
+  - Aucune erreur de page.
+- **Tests** : Vitest **152/152** (11 nouveaux). Types sans erreur, construction réussie.
+- **Écart à la règle Git** : en préparant l'essai, j'ai poussé une fois avec `-f` sur ma propre branche d'essai `essai-v2-pose-cle`, ce qui a remplacé le commit de journal ajouté par le workflow. `main` et les branches de PR ne sont pas touchées. Je ne le referai pas.

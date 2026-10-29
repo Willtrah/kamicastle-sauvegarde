@@ -302,3 +302,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/src/v2/ambiance/TiroirAmbiance.tsx, tiroir-ambiance.css, premier-ecran.css, TiroirAmbiance.test.tsx : lot L1 V2 (29 oct. 2026).
 - client/src/v2/fiche/FicheOffre.tsx, fiche.css, typographie.css, FicheOffre.test.tsx : lot L2/L3 V2 (29 oct. 2026).
 - client/src/v2/bureau/IndicateursBureau.tsx, bureau.css, IndicateursBureau.test.tsx ; client/public/media/v2/bureau.webp : ambiance Bureau V2 (29 oct. 2026).
+- client/src/studio/PoseCle.tsx, PoseCle.test.tsx, studio/pose-cle/rig.ts, rig.test.ts, partie.ts, pose-cle.css ; client/public/media/pose-cle/*.webp : jeu Pose clé (remplace Pantin24.tsx, supprimé) (29 oct. 2026).
