@@ -60,6 +60,10 @@
 
 /* Papier clair */
 html[data-theme="light"] .fiche{--fiche-fond:#F4F1EA;--fiche-encre:#1F1D4D;--fiche-douce:#4A4D6B;box-shadow:0 1px 0 #fff inset,0 12px 28px -20px rgba(31,29,77,.45)}
+/* Sur papier clair, les états gardent une encre sombre (la lumière du décor est trop pâle pour du texte) ;
+   l'accent du décor reste en bordure et en soulignement, purement décoratif. */
+html[data-theme="light"] .fiche--cle .fiche-score strong{color:var(--fiche-encre);text-decoration:underline 3px var(--decor-lumiere,#C8174F);text-underline-offset:5px}
+html[data-theme="light"] .fiche-garder.est-garde{color:var(--fiche-encre);border-color:var(--decor-lumiere,#C8174F);background:color-mix(in srgb,var(--decor-lumiere,#C8174F) 18%,transparent)}
 
 @media (max-width:700px){
   .fiche{padding:16px 16px 14px 24px}
