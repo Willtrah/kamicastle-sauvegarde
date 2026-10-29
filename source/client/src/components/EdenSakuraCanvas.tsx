@@ -64,18 +64,31 @@ interface FloatingLantern {
 export function EdenSakuraCanvas({
   active = false,
   dark = true,
+  premierPlan = false,
 }: {
   active?: boolean;
   dark?: boolean;
+  /**
+   * Premier plan (29 octobre 2026, demande du propriétaire) : les carpes koï et leurs ondes, les pétales proches et les
+   * lucioles qui rejoignent le doigt sont dessinés sur une seconde toile, au-dessus des zones de lecture (sans clic
+   * intercepté). Le paysage (ciel, collines, eau, lanternes, branches) reste derrière les fiches.
+   */
+  premierPlan?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const avantRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const cv = ref.current;
     if (!cv || !active) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const ctx = cv.getContext('2d');
-    if (!ctx) return;
+    const ctxFond = cv.getContext('2d');
+    if (!ctxFond) return;
+    // Toile courante : les fonctions de dessin écrivent sur `ctx`, que l'on bascule vers la toile avant
+    // pour les koï, les ondes, les pétales proches et les lucioles autour du doigt.
+    let ctx: CanvasRenderingContext2D = ctxFond;
+    const av = premierPlan ? avantRef.current : null;
+    const ctxAvant = av ? av.getContext('2d') : null;
 
     let raf = 0;
     let W = window.innerWidth;
@@ -102,7 +115,14 @@ export function EdenSakuraCanvas({
       cv.height = H * dpr;
       cv.style.width = `${W}px`;
       cv.style.height = `${H}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctxFond.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (av && ctxAvant) {
+        av.width = W * dpr;
+        av.height = H * dpr;
+        av.style.width = `${W}px`;
+        av.style.height = `${H}px`;
+        ctxAvant.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
       if (ciel) peindreCiel();
       if (ciel && reduced.matches) requestAnimationFrame(() => draw());
     };
@@ -466,7 +486,11 @@ export function EdenSakuraCanvas({
       const px = (pointer.x - 0.5) * 48;
       const py = (pointer.y - 0.5) * 28;
 
+      ctx = ctxFond;
       ctx.clearRect(0, 0, W, H);
+      // Mouvement réduit : une seule image, tout sur le paysage (rien d'immobile au-dessus du texte).
+      const avant = !fixe && ctxAvant ? ctxAvant : null;
+      if (ctxAvant) ctxAvant.clearRect(0, 0, W, H);
 
       // 1. Ciel d'Éden (Crépuscule Doré Rose & Jade façon Ghibli / Makoto Shinkai)
       if (ciel) ctx.drawImage(ciel, 0, 0, W, H);
@@ -592,7 +616,8 @@ export function EdenSakuraCanvas({
       }
       ctx.restore();
 
-      // 5. Nage des Carpes Koï dans le Miroir d'Eau
+      // 5. Nage des Carpes Koï dans le Miroir d'Eau (premier plan : elles nagent devant les fiches)
+      if (avant) ctx = avant;
       if (Math.random() < 0.03) {
         const rk = kois[Math.floor(Math.random() * kois.length)];
         if (rk) spawnRipple(rk.x, rk.y, 48);
@@ -648,7 +673,8 @@ export function EdenSakuraCanvas({
         }
       }
 
-      // 7. Lanternes Flottantes (Tōrō Nagashi) sur l'eau
+      // 7. Lanternes Flottantes (Tōrō Nagashi) sur l'eau (paysage)
+      ctx = ctxFond;
       for (const l of lanterns) {
         l.x += l.vx * k;
         if (l.x > W + 40) l.x = -40;
@@ -671,16 +697,21 @@ export function EdenSakuraCanvas({
       drawSakuraCanopy(px, py, t);
 
       // 9. Lucioles d'Or & Énergie Wakfu Émeraude qui suivent le doigt
-      for (const f of fireflies) {
+      // (premier plan : celles qui rejoignent le doigt, et une sur quatre en permanence)
+      for (let fi = 0; fi < fireflies.length; fi++) {
+        const f = fireflies[fi]!;
+        let pres = false;
         if (pointer.active) {
           const dx = pointer.px - f.x;
           const dy = pointer.py - f.y;
           const d = Math.hypot(dx, dy);
+          pres = d < 240;
           if (d < 220 && d > 8) {
             f.vx += (dx / d) * 0.035 * k;
             f.vy += (dy / d) * 0.035 * k;
           }
         }
+        ctx = avant && (pres || fi % 4 === 0) ? avant : ctxFond;
         f.vx *= Math.pow(0.985, k);
         f.vy *= Math.pow(0.985, k);
         f.x += (f.vx + Math.sin(t * f.speed + f.phase) * 0.45) * k;
@@ -700,8 +731,11 @@ export function EdenSakuraCanvas({
       }
 
       // 10. Pluie de Pétales de Sakura 3D portés par la brise
+      // (premier plan : les 28 pétales proches, dont l'éclosion au toucher)
       const windX = Math.sin(t * 0.55) * 0.38;
-      for (const p of petals) {
+      for (let pi = 0; pi < petals.length; pi++) {
+        const p = petals[pi]!;
+        ctx = avant && pi < 28 ? avant : ctxFond;
         p.x += (p.vx + windX * p.z + Math.sin(t * 1.4 + p.pitch) * 0.45) * k;
         p.y += (p.vy + Math.cos(t * 1.1 + p.rot) * 0.22) * k;
         p.rot += p.vRot * k;
@@ -716,6 +750,7 @@ export function EdenSakuraCanvas({
 
         drawSakuraPetal(p);
       }
+      ctx = ctxFond;
 
       if (!fixe) raf = requestAnimationFrame(draw);
     };
@@ -731,28 +766,46 @@ export function EdenSakuraCanvas({
     return () => {
       cancelAnimationFrame(raf);
       cadence.arreter();
+      if (av && ctxAvant) { ctxAvant.setTransform(1, 0, 0, 1, 0, 0); ctxAvant.clearRect(0, 0, av.width, av.height); }
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       reduced.removeEventListener('change', activity);
       document.removeEventListener('visibilitychange', activity);
     };
-  }, [active, dark]);
+  }, [active, dark, premierPlan]);
 
   if (!active) return null;
 
   return (
-    <canvas
-      ref={ref}
-      aria-hidden="true"
-      className="eden-sakura-canvas"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 0,
-        pointerEvents: 'none',
-        display: 'block',
-      }}
-    />
+    <>
+      <canvas
+        ref={ref}
+        aria-hidden="true"
+        className="eden-sakura-canvas"
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          display: 'block',
+        }}
+      />
+      {premierPlan && (
+        <canvas
+          ref={avantRef}
+          aria-hidden="true"
+          className="eden-sakura-avant"
+          data-vivant="sakura-avant"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 12,
+            pointerEvents: 'none',
+            display: 'block',
+          }}
+        />
+      )}
+    </>
   );
 }

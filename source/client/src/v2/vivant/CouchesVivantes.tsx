@@ -5,25 +5,30 @@ import { FrostCursorWake } from '../../components/FrostCursorWake';
 import { FrostDendrites } from '../../components/FrostDendrites';
 import { NexusCanvas } from '../../components/NexusCanvas';
 import { EdenSakuraCanvas } from '../../components/EdenSakuraCanvas';
+import { EtoilesPremierPlan } from './EtoilesPremierPlan';
 import type { AmbianceDecor } from '../decor/DecorPeint';
 import './verre-vivant.css';
 
 /**
- * Le vivant des dimensions, rendu au site (demande du propriétaire, 29 octobre 2026 :
- * « du fun ET du premium », jamais l'un à la place de l'autre).
+ * Le vivant des dimensions (demandes du propriétaire, 29 octobre 2026 : « du fun ET du premium », puis
+ * « tu vois l'écran se cryogéniser en direct… tu faisais un clic, le poisson se retournait »).
  *
- * Le lot L4 avait retiré ces couches de l'écran ; elles reviennent telles qu'elles étaient,
- * par-dessus le plateau peint :
- * - Étoiles filantes (identifiant « nuit ») : le cosmos d'origine du site en plein écran, avec sa pluie d'étoiles filantes.
- * - Glace : la vidéo de glace, la neige et les cristaux, le gel qui envahit l'écran à l'entrée,
- *   le givre qui suit la souris, les stalactites et les cristaux en bord d'écran.
- * - Sakura : le sanctuaire vivant (pluie de pétales, carpes koï qui suivent le doigt, lucioles, éclosion au toucher).
- * - Nexus : le ciel du Nexus et l'ouverture du portail.
- * - Bureau : rien de plus (photographie sobre, par nature).
+ * Deux étages :
+ * 1. Le fond vivant, SOUS les zones de lecture (contexte isolé `.couches-vivantes`) :
+ *    Étoiles filantes : le cosmos d'origine ; Glace : la vidéo de glace, la neige et les cristaux ;
+ *    Nexus : son ciel animé (pluie de signes, vortex, cubes).
+ * 2. Le premier plan, DEVANT les fiches quand il le faut (`.couches-avant`, sans contexte d'empilement : chaque
+ *    couche garde son niveau d'origine, comme avant la V2 ; aucun clic n'est intercepté) :
+ *    - Glace : le gel envahit tout l'écran pendant l'entrée (dendrites, onde de choc, flash), puis se retire vers
+ *      les bords et passe derrière le texte ; les cristaux suivent le pointeur et éclatent au clic, au-dessus des fiches ;
+ *    - Nexus : l'ouverture du portail balaie l'écran ;
+ *    - Sakura : les carpes koï et leurs ondes, les pétales proches et les lucioles qui rejoignent le doigt
+ *      (le paysage reste derrière) ;
+ *    - Étoiles filantes : l'étoile lancée au clic et quelques passages rares.
+ * Bureau : rien (photographie sobre, par nature).
  *
- * Pause du décor : plus aucune couche vivante n'est montée (ni gel, ni flash, ni portail) ; le tableau peint
- * reste seul, immobile. Le mouvement réduit est respecté par chaque couche, et par verre-vivant.css pour les flashes.
- * Toutes les couches vivent dans un contexte d'empilement placé sous les zones de lecture.
+ * Pause du décor : plus aucune couche n'est montée (ni gel, ni flash, ni portail) ; le tableau peint reste seul.
+ * Mouvement réduit : chaque couche le respecte elle-même, et verre-vivant.css coupe les flashes CSS.
  */
 /** Clusters de Cristaux de Quartz / Glace 3D Bioluminescents aux coins inférieurs (WA0081 & WA0088) */
 function CristauxDeGlace() {
@@ -98,26 +103,34 @@ export function CouchesVivantes({ ambiance, pause, suspendu = false, dark, gel, 
   const gelVisible = anime && gel && !gelCoupe.current;
   // Pause : aucune couche vivante n'est montée (ni canvas, ni gel, ni flash, ni portail) ; le tableau peint reste seul.
   if (pause || suspendu || ambiance === 'bureau') return null;
+  const cachee = cache ? ' est-cachee' : '';
   return (
-    // Contexte d'empilement décoratif : au-dessus du tableau peint, toujours SOUS les zones de lecture (.shell),
-    // quels que soient les niveaux internes hérités des anciennes couches. Aucun clic n'est intercepté.
-    <div className={`couches-vivantes${cache?' est-cachee':''}`} aria-hidden="true">
-      {ambiance === 'nuit' && <CosmosCanvas dark={dark}/>}
-      {glace && <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice videoOverlay/></>}
-      {ambiance === 'sakura' && <EdenSakuraCanvas active dark={dark}/>}
-      {nexus && <NexusCanvas active etiquettes={etiquettes}/>}
-      {glace && <FrostDendrites freezing={gelVisible} ice/>}
-      {glace && <FrostCursorWake active/>}
-      {nexus && <div className={`nexus-portal-overlay is-open ${ouvertureNexus?'is-activating':''}`}/>}
-      {glace && <div className={`kaguya-frost-overlay is-frozen ${gelVisible?'is-freezing':''}`}>
-        <div className="frost-shockwave-ring"/>
-        <div className="frost-icicles-top"/>
-        <div className="frost-corner frost-tl"/>
-        <div className="frost-corner frost-tr"/>
-        <div className="frost-corner frost-bl"/>
-        <div className="frost-corner frost-br"/>
-        <CristauxDeGlace/>
-      </div>}
-    </div>
+    <>
+      {/* 1. Fond vivant, sous les zones de lecture (.shell est à 1). */}
+      <div className={`couches-vivantes${cachee}`} aria-hidden="true">
+        {ambiance === 'nuit' && <CosmosCanvas dark={dark} clicAuPremierPlan/>}
+        {glace && <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice videoOverlay/></>}
+        {nexus && <NexusCanvas active etiquettes={etiquettes}/>}
+      </div>
+      {/* 2. Premier plan, sans contexte d'empilement : Sakura et les étoiles du clic à 12 (sous le menu, à 20) ;
+          le gel (38 et 88 pendant l'entrée, puis 0 derrière le texte), le portail du Nexus (86) et les cristaux du
+          curseur (95) aux niveaux d'avant la V2. Les dialogues (2000) restent au-dessus de tout. */}
+      <div className={`couches-avant${cachee}`} aria-hidden="true">
+        {ambiance === 'sakura' && <EdenSakuraCanvas active dark={dark} premierPlan/>}
+        {ambiance === 'nuit' && <EtoilesPremierPlan dark={dark}/>}
+        {glace && <FrostDendrites freezing={gelVisible} ice/>}
+        {glace && <div className={`kaguya-frost-overlay is-frozen ${gelVisible?'is-freezing':''}`}>
+          <div className="frost-shockwave-ring"/>
+          <div className="frost-icicles-top"/>
+          <div className="frost-corner frost-tl"/>
+          <div className="frost-corner frost-tr"/>
+          <div className="frost-corner frost-bl"/>
+          <div className="frost-corner frost-br"/>
+          <CristauxDeGlace/>
+        </div>}
+        {glace && <FrostCursorWake active/>}
+        {nexus && <div className={`nexus-portal-overlay is-open ${ouvertureNexus?'is-activating':''}`}/>}
+      </div>
+    </>
   );
 }
