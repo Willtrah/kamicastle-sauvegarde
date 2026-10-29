@@ -26,7 +26,7 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[35mstudio-BY-ytlEc.css                                          [39m[1m[2m 44.35 kB[22m[1m[22m[2m │ gzip:   9.78 kB[22m
 [2m../dist/[22m[2massets/[22m[35mhistorique18-NIwygXrB.css                                    [39m[1m[2m 60.11 kB[22m[1m[22m[2m │ gzip:  14.10 kB[22m
 [2m../dist/[22m[2massets/[22m[35mhistorique25-mmhPVyQp.css                                    [39m[1m[2m131.22 kB[22m[1m[22m[2m │ gzip:  28.46 kB[22m
-[2m../dist/[22m[2massets/[22m[35mindex-bYUjoP3z.css                                           [39m[1m[2m202.80 kB[22m[1m[22m[2m │ gzip:  42.02 kB[22m
+[2m../dist/[22m[2massets/[22m[35mindex-B8u3G4QC.css                                           [39m[1m[2m203.70 kB[22m[1m[22m[2m │ gzip:  42.08 kB[22m
 [2m../dist/[22m[2massets/[22m[36mpalette-B4-qu1c-.js                                          [39m[1m[2m  0.22 kB[22m[1m[22m[2m │ gzip:   0.18 kB[22m
 [2m../dist/[22m[2massets/[22m[36mimport-manuel-DzXE7yWq.js                                    [39m[1m[2m  0.87 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m
 [2m../dist/[22m[2massets/[22m[36mplanete-avancee-C0VfDOLX.js                                  [39m[1m[2m  2.98 kB[22m[1m[22m[2m │ gzip:   1.40 kB[22m
@@ -47,7 +47,7 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[36mhistorique18-CNUxnfqT.js                                     [39m[1m[2m105.80 kB[22m[1m[22m[2m │ gzip:  32.57 kB[22m
 [2m../dist/[22m[2massets/[22m[36mstudio-BUSgSGg7.js                                           [39m[1m[2m117.46 kB[22m[1m[22m[2m │ gzip:  37.86 kB[22m
 [2m../dist/[22m[2massets/[22m[36mhistorique25-B7YNxyLM.js                                     [39m[1m[2m167.61 kB[22m[1m[22m[2m │ gzip:  54.90 kB[22m
-[2m../dist/[22m[2massets/[22m[36mindex-B5EjjF9r.js                                            [39m[1m[2m193.02 kB[22m[1m[22m[2m │ gzip:  63.98 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-COkotwFb.js                                            [39m[1m[2m193.02 kB[22m[1m[22m[2m │ gzip:  63.98 kB[22m
 [2m../dist/[22m[2massets/[22m[36moffres-CjIB1Rv0.js                                           [39m[1m[2m355.25 kB[22m[1m[22m[2m │ gzip: 109.97 kB[22m
 [2m../dist/[22m[2massets/[22m[36mthree-igloo-DSiS3q4F.js                                      [39m[1m[2m493.72 kB[22m[1m[22m[2m │ gzip: 124.77 kB[22m
-[32m✓ built in 7.04s[39m
+[32m✓ built in 8.52s[39m
