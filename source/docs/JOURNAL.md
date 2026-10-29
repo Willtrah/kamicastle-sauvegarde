@@ -768,3 +768,13 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - la pastille « Décor en pause · Reprendre » est visible partout : au-dessus de la barre du bas, ou à côté du menu latéral à partir de 1050 px ;
   - en pause, le bouton de la barre passe en fond clair.
 - **Étoiles filantes sans fausses étoiles** (constat du propriétaire : « on voit certaines étoiles rester statiques ») : le tableau `media/v2/nuit.webp`, visible sous le cosmos transparent, portait sept traînées peintes, immobiles. Elles sont effacées par retouche (inpainting) ; le ciel, ses bandes et ses petites étoiles restent. Seules bougent maintenant les vraies étoiles filantes du cosmos et celles du clic. Les tableaux portent un paramètre de version (`?v=20261029b`), pour ne pas rester en cache.
+
+## 2026-10-29 16 h — Claude — Igloo : retrouver une offre ouverte (« Vues récemment »)
+- Agent / modèle : Claude Opus 5.5
+- Statut : EN REVUE (PR)
+- Demande du propriétaire : après avoir ouvert une offre intéressante et être revenu, on galère à la retrouver parmi les cubes de l'igloo ; il faut une sorte d'historique, par exemple des briques d'une autre couleur pour les annonces consultées récemment.
+- Fait :
+  - `utils/consultees.ts` : les 6 dernières offres ouvertes, dans ce navigateur seulement (`kami-consultees-v1`), la plus récente d'abord, sans doublon ; stockage abîmé ignoré. `App.tsx` note chaque fiche d'offre réelle ouverte.
+  - Igloo : une offre vue récemment devient une brique ambrée (carte « VUE RÉCEMMENT », bord ambre, bulle ambre), rangée devant sur la face qu'on voit d'abord et en tête du manège en lévitation. Le rose reste réservé aux nouvelles ; une offre déjà vue n'est plus comptée comme nouvelle.
+  - Étagère « Vues récemment » sous la scène : briques ambrées (studio, poste, « vue il y a 12 min ») qui rouvrent l'annonce d'un clic. Fond de nuit comme la scène (lisible dans les deux thèmes), cibles de 44 px, défilement horizontal, mouvement réduit respecté ; aussi présente quand la 3D passe en repli.
+- Tests : `utils/consultees.test.tsx` (ordre, limite, stockage abîmé, durées en français, étagère de l'igloo et mise à jour en direct).

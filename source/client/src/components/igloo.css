@@ -28,6 +28,7 @@
 }
 .igloo-legende strong { display: block; margin-bottom: 2px; font: 400 1.45rem/1.05 'Instrument Serif', Georgia, serif; color: #fff; }
 .igloo-legende .rose { color: #ffb8d2; font-weight: 800; }
+.igloo-legende .ambre { color: #ffd59a; font-weight: 800; }
 
 .igloo-annonce {
   position: absolute; left: 50%; bottom: 74px; z-index: 2; margin: 0; transform: translate(-50%, 8px);
@@ -54,6 +55,8 @@
 .igloo-bulle.est-neuve { border-color: rgba(255, 120, 172, 0.8); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.8), 0 0 28px -8px rgba(255, 79, 147, 0.7); }
 .igloo-bulle em { display: block; font: 800 0.66rem 'Space Grotesk', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; font-style: normal; color: #9fe3ff; }
 .igloo-bulle.est-neuve em { color: #ffb8d2; }
+.igloo-bulle.est-vue { border-color: rgba(255, 196, 107, 0.85); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.8), 0 0 28px -8px rgba(255, 176, 72, 0.7); }
+.igloo-bulle.est-vue em { color: #ffd59a; }
 .igloo-bulle b { display: block; margin-top: 3px; font: 400 1.2rem/1.1 'Instrument Serif', Georgia, serif; color: #fff; }
 .igloo-bulle span { display: block; margin-top: 2px; font: 600 0.82rem/1.3 'Space Grotesk', sans-serif; color: #e2f2ff; }
 .igloo-bulle small { display: block; margin-top: 5px; font: 500 0.72rem 'Space Grotesk', sans-serif; color: #a9c6dc; }
@@ -77,6 +80,36 @@
 .igloo-repli p { margin: 0; max-width: 320px; font: 600 0.95rem/1.45 'Space Grotesk', sans-serif; color: #e4f4ff; }
 .igloo-repli strong { display: block; margin-bottom: 6px; font: 400 1.6rem 'Instrument Serif', Georgia, serif; color: #fff; }
 
+/* « Vues récemment » : les offres ouvertes, rangées comme des briques ambrées sous l'igloo.
+   Toujours sur fond de nuit (comme la scène), donc lisible dans les deux thèmes. */
+.igloo-vues {
+  display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 8px 10px 8px 14px;
+  border-radius: 14px; background: linear-gradient(180deg, #0b1d36, #10284a);
+  border: 1px solid rgba(255, 196, 107, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.igloo-vues-titre {
+  flex: 0 0 auto; margin: 0; font: 400 1.1rem/1.05 'Instrument Serif', Georgia, serif; color: #ffe3b8;
+}
+.igloo-vues ul {
+  display: flex; gap: 8px; margin: 0; padding: 2px; list-style: none; min-width: 0;
+  overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity;
+}
+.igloo-vues li { flex: 0 0 auto; scroll-snap-align: start; }
+.igloo-brique {
+  display: grid; gap: 1px; width: 168px; min-height: 44px; padding: 7px 11px 8px; border-radius: 9px;
+  text-decoration: none; color: #fff4e2;
+  background: linear-gradient(180deg, rgba(255, 214, 150, 0.26), rgba(255, 160, 70, 0.12)), #1a2a44;
+  border: 1px solid rgba(255, 204, 128, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 214, 0.45), inset 0 -2px 0 rgba(150, 80, 20, 0.35), 0 6px 16px -10px rgba(0, 0, 0, 0.9);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.igloo-brique b { font: 400 1.02rem/1.1 'Instrument Serif', Georgia, serif; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.igloo-brique span { font: 600 0.74rem/1.25 'Space Grotesk', sans-serif; color: #ffe9c9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.igloo-brique small { font: 500 0.68rem/1.2 'Space Grotesk', sans-serif; color: #e9c99a; }
+.igloo-brique:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 240, 214, 0.55), inset 0 -2px 0 rgba(150, 80, 20, 0.35), 0 0 20px -6px rgba(255, 186, 90, 0.75); }
+.igloo-brique:focus-visible { outline: 3px solid #ffd59a; outline-offset: 2px; }
+
 /* Dans la scène élargie, l'igloo prend toute la place de la vitrine. */
 .stage.est-large .plane.plane-igloo { max-width: none; flex: 1 1 auto; align-self: stretch; display: flex; flex-direction: column; }
 .plane-igloo .igloo { flex: 1 1 auto; height: auto; min-height: clamp(380px, 40vw, 540px); }
@@ -86,7 +119,9 @@
   .igloo-legende { max-width: 78%; }
   .igloo-annonce { bottom: 70px; white-space: normal; width: 86%; text-align: center; }
   .plane-igloo .igloo { min-height: 460px; }
+  .igloo-vues { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 8px 8px 12px; }
+  .igloo-brique { width: 150px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .igloo-annonce, .igloo-bulle, .igloo-bouton { transition: none; }
+  .igloo-annonce, .igloo-bulle, .igloo-bouton, .igloo-brique { transition: none; }
 }

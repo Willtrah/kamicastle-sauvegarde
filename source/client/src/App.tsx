@@ -44,6 +44,7 @@ import { Atelier } from './studio/Atelier';
 import { Chambre, Dock } from './studio/Chambre';
 import { useVeille } from './useVeille';
 import { VeilleLigne } from './components/VeilleLigne';
+import { noterConsultee } from './utils/consultees';
 
 function Icon({ nom }: { nom:string }) {
   const paths:Record<string,string>={atelier:'M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-1-1.5-1-2.6 0-1 .8-1.6 1.9-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8ZM7.5 11.2h.01M10 7.4h.01M14.5 7.4h.01',today:'M3 18h18M7 18a5 5 0 0 1 10 0M12 4v3M4 8l2 2M20 8l-2 2',offres:'M4 7h13v14H4zM8 3h13v14',ajouter:'M12 5v14M5 12h14',contacts:'M3 5h18v14H3zM3 6l9 7 9-7',profil:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M5 21a7 7 0 0 1 14 0',theme:'M3 8h11v8H3zM14 10l7-3v10l-7-3M7 12h1'};
@@ -244,6 +245,8 @@ export default function App() {
   const nouvelles=toutes.filter(o=>o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)).length, pertinentes=toutes.filter(o=>o.analyse.poseCle).length, sauvees=toutes.filter(o=>local.statuts[o.id]==='a_regarder').length;
   const filtre=<K extends keyof Filtres>(k:K,v:Filtres[K])=>setF(current=>({...current,[k]:v}));
   const detailId=route.startsWith('offre/')?route.slice(6):null, detail=detailId?[...toutes,...archives].find(o=>o.id===detailId):null;
+  // Une offre ouverte rejoint « Vues récemment » (igloo de la Glace) : on la retrouve sans chercher parmi les cubes.
+  useEffect(()=>{if(detail&&detail.origine!=='exemple')noterConsultee(detail.id);},[detail?.id]);
   const [routeBase='',sousRoute='']=route.split('/');
   const page=detailId?'detail':routeBase==='atelier'||routeBase==='chambre'?routeBase:navigation.some(([id])=>id===route)||route==='sources'?route:'inconnue';
   const titres:Record<string,string>={atelier:'L’atelier de Kami',chambre:'La chambre de Kami',today:'Opportunités du jour',offres:'Toutes les offres',contacts:'Les contacts publiés',profil:'Le profil & le CV',ajouter:'Ajouter une annonce',sources:'État des sources',detail:detail?.titre.replace(/^\[EXEMPLE\] /,'')??'Offre introuvable',inconnue:'Page introuvable'};

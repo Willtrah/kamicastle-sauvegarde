@@ -4,13 +4,14 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type { OffreAnalysee } from '../../../shared/types';
 import { playIceCrackClickSound, playIceCrackHoverSound } from '../utils/sound';
+import { EVENEMENT_CONSULTEES, depuisQuand, lireConsultees, type Consultee } from '../utils/consultees';
 import './igloo.css';
 
 /**
  * L'igloo des offres — Dimension de Glace.
  * Un igloo de blocs de glace sous une aurore, dans la brume des montagnes.
  * Chaque vraie offre est une petite carte (studio, poste, ville) prise dans un cube de glace :
- * bord cyan, ou rose si elle est nouvelle.
+ * bord cyan, rose si elle est nouvelle, ambre si Joanna l'a ouverte récemment (rangée devant, et dans « Vues récemment »).
  * « Faire léviter les offres » : les cubes-offres flottent sur deux étages autour du cœur de cristal
  * en se tournant vers toi, les autres blocs tournent plus haut.
  * Ordinateur : survoler une offre l'approche et la décrit, cliquer l'ouvre.
@@ -142,11 +143,14 @@ function lignes(g: CanvasRenderingContext2D, texte: string, largeur: number, max
 }
 
 /** La petite carte d'une offre, dessinée pour être prise dans la glace. */
-function carteOffre(o: OffreAnalysee, estNeuve: boolean): THREE.CanvasTexture {
+type Marque = 'neuve' | 'vue' | 'simple';
+const ACCENT: Record<Marque, string> = { neuve: '#ff6fa8', vue: '#ffc46b', simple: '#7fe3ff' };
+const ETIQUETTE: Record<Marque, string> = { neuve: 'NOUVELLE', vue: 'VUE RÉCEMMENT', simple: 'OFFRE' };
+function carteOffre(o: OffreAnalysee, marque: Marque): THREE.CanvasTexture {
   const W = 320, H = 224;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d')!;
-  const acc = estNeuve ? '#ff6fa8' : '#7fe3ff';
+  const acc = ACCENT[marque];
   const arrondi = (x: number, y: number, w: number, h: number, r: number) => {
     g.beginPath(); g.moveTo(x + r, y);
     g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
@@ -161,7 +165,7 @@ function carteOffre(o: OffreAnalysee, estNeuve: boolean): THREE.CanvasTexture {
   const ville = (o.lieu.ville ?? o.lieu.pays ?? '').trim();
   g.fillStyle = acc;
   g.font = '700 19px "Space Grotesk", system-ui, sans-serif';
-  g.fillText(lignes(g, `${estNeuve ? 'NOUVELLE' : 'OFFRE'}${ville ? ` · ${ville.toUpperCase()}` : ''}`, larg, 1)[0] ?? '', m, 46);
+  g.fillText(lignes(g, `${ETIQUETTE[marque]}${ville ? ` · ${ville.toUpperCase()}` : ''}`, larg, 1)[0] ?? '', m, 46);
   // Le studio en grand (lisible même de loin) : la taille s'adapte au mot le plus long.
   const studioTexte = propre(o.entreprise);
   let taille = 54;
@@ -188,7 +192,7 @@ function carteOffre(o: OffreAnalysee, estNeuve: boolean): THREE.CanvasTexture {
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
-interface Api { majOffres: (o: OffreAnalysee[], depuis: string | null) => void; basculer: () => void; }
+interface Api { majOffres: (o: OffreAnalysee[], depuis: string | null, vues: string[]) => void; basculer: () => void; }
 interface Props { offres: OffreAnalysee[]; depuisVisite: string | null }
 
 function Igloo({ offres, depuisVisite }: Props) {
@@ -203,6 +207,18 @@ function Igloo({ offres, depuisVisite }: Props) {
   offresRef.current = offres;
   const depuisRef = useRef(depuisVisite);
   depuisRef.current = depuisVisite;
+  // Les offres ouvertes récemment (ce navigateur) : briques ambrées devant, et l'étagère « Vues récemment ».
+  const [consultees, setConsultees] = useState<Consultee[]>(lireConsultees);
+  useEffect(() => {
+    const relire = () => setConsultees(lireConsultees());
+    window.addEventListener(EVENEMENT_CONSULTEES, relire);
+    window.addEventListener('storage', relire);
+    window.addEventListener('hashchange', relire);
+    return () => { window.removeEventListener(EVENEMENT_CONSULTEES, relire); window.removeEventListener('storage', relire); window.removeEventListener('hashchange', relire); };
+  }, []);
+  const idsVues = consultees.map(c => c.id).join('|');
+  const vuesRef = useRef<string[]>([]);
+  vuesRef.current = idsVues ? idsVues.split('|') : [];
 
   useEffect(() => {
     const el = boite.current;
@@ -329,7 +345,7 @@ function Igloo({ offres, depuisVisite }: Props) {
     // Place de la carte dans son cube : au cœur de la glace, ou sortie devant quand on la lit (nette, sans reflets).
     const localCarte = new THREE.Matrix4(), posCarte = new THREE.Vector3(), rotCarte = new THREE.Quaternion(), tailleCarte = new THREE.Vector3(0.86, 0.84, 1);
     // La glace bleue mange le rose : on ravive les cartes prises dans la glace pour qu'elles gardent leur couleur.
-    const eclatNeuve = new THREE.Color(1.55, 1.15, 1.25), eclat = new THREE.Color(1.25, 1.1, 1.05), blanc = new THREE.Color(1, 1, 1);
+    const eclatNeuve = new THREE.Color(1.55, 1.15, 1.25), eclatVue = new THREE.Color(1.5, 1.25, 0.95), eclat = new THREE.Color(1.25, 1.1, 1.05), blanc = new THREE.Color(1, 1, 1);
     let cartes: THREE.Mesh[] = [];
     const viderCartes = () => {
       for (const c of cartes) {
@@ -400,22 +416,31 @@ function Igloo({ offres, depuisVisite }: Props) {
     let nbSimples = N, nbEtages = 2, parEtage = 1, rayonOffres = 2.3, yCristal = 1.95, yHaut = 3.6;
     let offreDeBloc: OffreAnalysee[] = [];
     let neuve: boolean[] = [];
+    let vue: boolean[] = [];
     let signature = '';
     const teinte = new THREE.Color();
-    const majOffres = (liste: OffreAnalysee[], depuis: string | null, forcer = false) => {
+    const majOffres = (liste: OffreAnalysee[], depuis: string | null, vues: string[], forcer = false) => {
       const jour = (iso: string) => Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-      const tri = liste.filter(o => o.origine !== 'exemple').slice().sort((a, b) => b.dateCollecte.localeCompare(a.dateCollecte));
+      // Les offres vues récemment d'abord (la dernière ouverte en tête), puis les plus récentes.
+      const rangVue = new Map(vues.map((id, r) => [id, r]));
+      const tri = liste.filter(o => o.origine !== 'exemple').slice().sort((a, b) => {
+        const ra = rangVue.get(a.id), rb = rangVue.get(b.id);
+        if (ra !== undefined || rb !== undefined) return (ra ?? 99) - (rb ?? 99);
+        return b.dateCollecte.localeCompare(a.dateCollecte);
+      });
       const face = new THREE.Vector3(0.32, 0.1, 1).normalize();
       const visibles = blocs.map((b, i) => ({ i, s: b.tunnel ? -9 : b.normale.dot(face) - b.anneau * 0.04 })).filter(x => x.s > -9).sort((a, b) => b.s - a.s);
       const M = Math.min(tri.length, visibles.length, MAX_CARTES);
-      const estNeuve = tri.slice(0, M).map(o => (depuis ? o.dateCollecte > depuis : jour(o.dateCollecte) <= 1));
-      const sig = tri.slice(0, M).map((o, k) => `${o.id}:${estNeuve[k] ? 1 : 0}`).join('|');
+      const estVue = tri.slice(0, M).map(o => rangVue.has(o.id));
+      const estNeuve = tri.slice(0, M).map((o, k) => !estVue[k] && (depuis ? o.dateCollecte > depuis : jour(o.dateCollecte) <= 1));
+      const sig = tri.slice(0, M).map((o, k) => `${o.id}:${estVue[k] ? 2 : estNeuve[k] ? 1 : 0}`).join('|');
       if (sig === signature && !forcer) return;
       signature = sig;
       const pas = visibles.length >= M * 2 ? 2 : 1;
       blocOffre = new Int32Array(N).fill(-1);
       offreDeBloc = tri.slice(0, M);
       neuve = estNeuve;
+      vue = estVue;
       for (let k = 0; k < M; k++) blocOffre[visibles[Math.min(visibles.length - 1, k * pas)]!.i] = k;
       // Les offres lévitent sur deux étages (plus s'il y en a beaucoup), les autres blocs au-dessus.
       nbEtages = Math.min(4, Math.max(2, Math.ceil(M / 16)));
@@ -428,13 +453,13 @@ function Igloo({ offres, depuisVisite }: Props) {
       for (let i = 0; i < N; i++) {
         const k = blocOffre[i]!;
         if (k < 0) rangSimple[i] = nbSimples++;
-        teinte.set(k < 0 ? '#c9e4fb' : neuve[k] ? '#ffe3ee' : '#f2fbff');
+        teinte.set(k < 0 ? '#c9e4fb' : vue[k] ? '#ffe7c2' : neuve[k] ? '#ffe3ee' : '#f2fbff');
         murs.setColorAt(i, teinte);
       }
       if (murs.instanceColor) murs.instanceColor.needsUpdate = true;
       viderCartes();
       for (let k = 0; k < M; k++) {
-        const mat = new THREE.MeshBasicMaterial({ map: carteOffre(offreDeBloc[k]!, Boolean(neuve[k])), alphaTest: 0.5, toneMapped: false, fog: false });
+        const mat = new THREE.MeshBasicMaterial({ map: carteOffre(offreDeBloc[k]!, vue[k] ? 'vue' : neuve[k] ? 'neuve' : 'simple'), alphaTest: 0.5, toneMapped: false, fog: false });
         const carte = new THREE.Mesh(geoCarte, mat);
         carte.matrixAutoUpdate = false;
         carte.frustumCulled = false;
@@ -442,12 +467,12 @@ function Igloo({ offres, depuisVisite }: Props) {
         cartes.push(carte);
       }
     };
-    majOffres(offresRef.current, depuisRef.current);
+    majOffres(offresRef.current, depuisRef.current, vuesRef.current);
     // Les polices du site arrivent parfois après la scène : on redessine les cartes une fois prêtes.
     let actif = true;
     if (document.fonts?.load) {
       Promise.all([document.fonts.load('400 54px "Instrument Serif"'), document.fonts.load('700 19px "Space Grotesk"'), document.fonts.load('600 22px "Space Grotesk"')])
-        .then(() => { if (actif) majOffres(offresRef.current, depuisRef.current, true); })
+        .then(() => { if (actif) majOffres(offresRef.current, depuisRef.current, vuesRef.current, true); })
         .catch(() => { /* polices de secours */ });
     }
 
@@ -553,7 +578,7 @@ function Igloo({ offres, depuisVisite }: Props) {
       const o = offreDeBloc[k]!;
       const lieu = [o.lieu.ville, o.lieu.pays].filter(Boolean).join(', ');
       b.innerHTML = '';
-      const em = document.createElement('em'); em.textContent = neuve[k] ? '✦ Nouvelle offre' : 'Offre vérifiée';
+      const em = document.createElement('em'); em.textContent = vue[k] ? 'Vue récemment' : neuve[k] ? '✦ Nouvelle offre' : 'Offre vérifiée';
       const s = document.createElement('b'); s.textContent = propre(o.entreprise);
       const ti = document.createElement('span'); ti.textContent = propre(o.titre);
       const li = document.createElement('small');
@@ -561,6 +586,7 @@ function Igloo({ offres, depuisVisite }: Props) {
       li.textContent = lieu ? `${lieu} · ${geste}` : geste;
       b.append(em, s, ti, li);
       b.classList.toggle('est-neuve', Boolean(neuve[k]));
+      b.classList.toggle('est-vue', Boolean(vue[k]));
       b.classList.add('est-visible');
       el.style.cursor = 'pointer';
     };
@@ -654,7 +680,7 @@ function Igloo({ offres, depuisVisite }: Props) {
     el.addEventListener('pointerleave', surLeave);
 
     api.current = {
-      majOffres: (o, depuis) => majOffres(o, depuis),
+      majOffres: (o, depuis, vues) => majOffres(o, depuis, vues),
       basculer: () => {
         survol = -1; majBulle();
         if (etat === 'igloo' || etat === 'assemblage') { lancer('ouverture'); setOuvert(true); playIceCrackClickSound(); }
@@ -731,7 +757,7 @@ function Igloo({ offres, depuisVisite }: Props) {
           localCarte.compose(posCarte.set(0, 0, 0.16 + 0.42 * sortie), rotCarte, tailleCarte);
           carte.matrix.multiplyMatrices(m, localCarte);
           carte.matrixWorldNeedsUpdate = true;
-          (carte.material as THREE.MeshBasicMaterial).color.copy(neuve[ko] ? eclatNeuve : eclat).lerp(blanc, sortie);
+          (carte.material as THREE.MeshBasicMaterial).color.copy(vue[ko] ? eclatVue : neuve[ko] ? eclatNeuve : eclat).lerp(blanc, sortie);
         }
       }
       murs.instanceMatrix.needsUpdate = true;
@@ -793,19 +819,39 @@ function Igloo({ offres, depuisVisite }: Props) {
     };
   }, []);
 
-  useEffect(() => { api.current?.majOffres(offres, depuisVisite); }, [offres, depuisVisite]);
+  useEffect(() => { api.current?.majOffres(offres, depuisVisite, idsVues ? idsVues.split('|') : []); }, [offres, depuisVisite, idsVues]);
 
   const reelles = offres.filter(o => o.origine !== 'exemple');
-  const nbNeuves = reelles.filter(o => (depuisVisite ? o.dateCollecte > depuisVisite : Date.now() - new Date(o.dateCollecte).getTime() < 2 * 86400000)).length;
+  const parId = new Map(reelles.map(o => [o.id, o]));
+  const vuesPresentes = consultees.flatMap(c => { const o = parId.get(c.id); return o ? [{ o, le: c.le }] : []; });
+  const idsPresents = new Set(vuesPresentes.map(v => v.o.id));
+  const nbNeuves = reelles.filter(o => !idsPresents.has(o.id) && (depuisVisite ? o.dateCollecte > depuisVisite : Date.now() - new Date(o.dateCollecte).getTime() < 2 * 86400000)).length;
   const tactile = typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches;
 
-  if (repli) return <IglooRepli total={reelles.length} />;
+  const etagere = vuesPresentes.length > 0 && (
+    <nav className="igloo-vues" aria-label="Offres vues récemment">
+      <p className="igloo-vues-titre">Vues récemment</p>
+      <ul>
+        {vuesPresentes.map(({ o, le }) => (
+          <li key={o.id}>
+            <a className="igloo-brique" href={`#offre/${o.id}`}>
+              <b>{propre(o.entreprise)}</b>
+              <span>{propre(o.titre)}</span>
+              <small>{depuisQuand(le)}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+  if (repli) return <><IglooRepli total={reelles.length} />{etagere}</>;
   return (
+    <>
     <div className="igloo" ref={boite}>
       <div className="igloo-toile" ref={toile} />
       <div className="igloo-legende">
         <strong>L’igloo des offres</strong>
-        <span>Chaque carte prise dans la glace est une vraie offre · {reelles.length} au total{nbNeuves > 0 ? <> · <b className="rose">{nbNeuves} nouvelle{nbNeuves > 1 ? 's' : ''} en rose</b></> : null}</span>
+        <span>Chaque carte prise dans la glace est une vraie offre · {reelles.length} au total{nbNeuves > 0 ? <> · <b className="rose">{nbNeuves} nouvelle{nbNeuves > 1 ? 's' : ''} en rose</b></> : null}{vuesPresentes.length > 0 ? <> · <b className="ambre">{vuesPresentes.length} vue{vuesPresentes.length > 1 ? 's' : ''} récemment en ambre</b></> : null}</span>
       </div>
       <p className={`igloo-annonce${ouvert ? ' est-visible' : ''}`} aria-live="polite">
         {!ouvert ? '' : lecture
@@ -820,6 +866,8 @@ function Igloo({ offres, depuisVisite }: Props) {
         {reelles.slice(0, MAX_CARTES).map(o => <li key={o.id}><a href={`#offre/${o.id}`}>{propre(o.entreprise)} — {propre(o.titre)}</a></li>)}
       </ul>
     </div>
+    {etagere}
+    </>
   );
 }
 
