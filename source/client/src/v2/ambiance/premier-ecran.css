@@ -59,6 +59,9 @@
     .shell .filtres-rapides{flex-wrap:wrap}.shell .filtres-rapides .filter-toggle{flex:1 1 100%;white-space:normal}
     .shell .results-heading-actions .tri-bascule button{white-space:normal}
     .shell .results-heading,.shell .results-heading-actions,.shell .tri-bascule{min-width:0;max-width:100%}
+    .shell .day-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shell .day-sheet dd{overflow-wrap:anywhere}
+    .shell[data-page="today"] > *,.shell[data-page="today"] .hero-text > *{min-width:0;max-width:100%}
   }
 
   /* Accueil immersif : mot, titre et chiffres, puis les offres ; le reste suit, sans disparaître. */
