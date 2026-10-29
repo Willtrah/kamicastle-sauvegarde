@@ -88,15 +88,14 @@ html[data-presentation="immersif"][data-theme="light"]:is([data-ice="true"],[dat
 /* Onglet masqué : plus aucune animation CSS des couches vivantes. */
 .couches-vivantes.est-cachee,.couches-vivantes.est-cachee *,.couches-avant.est-cachee *{animation-play-state:paused!important}
 
-/* Pastille « Décor en pause » : au téléphone seulement (au bureau, le bouton Pause de la barre dit déjà « Reprendre »).
-   Au-dessus de la barre de navigation du bas, jamais sur une offre plus de quelques instants : elle reste petite. */
-.pause-pastille{display:none}
-@media (max-width:700px){
-  .pause-pastille{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:30;
+/* Visible partout (la pause passait inaperçue) : au-dessus de la barre du bas, ou à côté du menu latéral au bureau. */
+.pause-pastille{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:30;
     display:flex;align-items:center;gap:12px;padding:4px 4px 4px 16px;border-radius:999px;white-space:nowrap;
     background:rgba(10,10,22,.92);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 30px -14px rgba(0,0,0,.8);
     color:#F2EEE6;font:600 .9rem/1 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif}
-  .pause-pastille button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#F2EEE6;color:#15133A;
+.pause-pastille button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#F2EEE6;color:#15133A;
     font:700 .9rem/1 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif;cursor:pointer}
-  .pause-pastille button:focus-visible{outline:3px solid #8DB4F0;outline-offset:2px}
-}
+.pause-pastille button:focus-visible{outline:3px solid #8DB4F0;outline-offset:2px}
+@media (min-width:1050px){.pause-pastille{left:272px;bottom:24px;translate:none}}
+/* Bouton Pause de la barre : en pause, il se voit (fond clair), au lieu d'un discret « Reprendre ». */
+html[data-presentation="immersif"] .topbar .decor-pause[aria-pressed="true"]{background:#F2EEE6!important;color:#15133A!important;border-color:#F2EEE6!important}

@@ -40,7 +40,8 @@ export const PLAQUES: Record<AmbianceDecor, PlaqueDecor> = {
 /** Durée du changement de décor (châssis de théâtre), dessiné à 12 images par seconde. */
 export const DUREE_CHASSIS = 750;
 
-const media = (fichier: string) => `${import.meta.env.BASE_URL}media/v2/${fichier}`;
+// ?v : les tableaux changent parfois (29 oct. : étoiles filantes sans traînées peintes) ; le paramètre évite une image en cache.
+const media = (fichier: string) => `${import.meta.env.BASE_URL}media/v2/${fichier}?v=20261029b`;
 
 function requeteMouvement(): MediaQueryList | null {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)'); } catch { return null; }

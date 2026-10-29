@@ -35,8 +35,8 @@ describe('DecorPeint', () => {
     const racine = container.querySelector('.decor-peint')!;
     expect(racine.getAttribute('aria-hidden')).toBe('true');
     const imgs = [...container.querySelectorAll('img')].map(i => i.getAttribute('src'));
-    expect(imgs.some(s => s?.endsWith('media/v2/glace.webp'))).toBe(true);
-    expect(imgs.some(s => s?.endsWith('media/v2/glace-avant.webp'))).toBe(true);
+    expect(imgs.some(s => s?.includes('media/v2/glace.webp'))).toBe(true);
+    expect(imgs.some(s => s?.includes('media/v2/glace-avant.webp'))).toBe(true);
   });
 
   it('expose lumière, accent et ombre de l’ambiance sur la racine du document, et les retire au démontage', () => {
@@ -84,7 +84,7 @@ describe('DecorPeint', () => {
     expect(plaques(container)).toHaveLength(1);
     const imgs = [...container.querySelectorAll('img')].map(i => i.getAttribute('src'));
     expect(imgs).toHaveLength(1);
-    expect(imgs[0]?.endsWith('media/v2/bureau.webp')).toBe(true);
+    expect(imgs[0]?.includes('media/v2/bureau.webp')).toBe(true);
     expect(document.documentElement.dataset.decor).toBe('bureau');
     bougerPointeur();
     expect(frames.size).toBe(0);

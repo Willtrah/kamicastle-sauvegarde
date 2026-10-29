@@ -7,7 +7,11 @@ const MEDIA = {
   glace: 'kami-glace',
 } as const;
 export const EVENEMENT_AMBIANCE = 'kami-ambiance-change';
-const CLE_PAUSE = 'kami-ambiance-pause-v1';
+// v2 (29 octobre 2026) : depuis la V2, la pause fige tout le décor (vidéo, toiles, gel, créatures). L'ancienne clé (v1)
+// ne coupait que la vidéo de fond : reprise telle quelle, elle figeait tout le site chez qui l'avait activée avant la V2,
+// sans qu'il s'en rende compte (constat du propriétaire). Elle n'est donc pas reprise, et on l'efface.
+const CLE_PAUSE = 'kami-ambiance-pause-v2';
+try { localStorage.removeItem('kami-ambiance-pause-v1'); } catch { /* stockage indisponible */ }
 
 export function ambianceEnPause(): boolean {
   try { return localStorage.getItem(CLE_PAUSE) === 'true'; } catch { return false; }
