@@ -141,3 +141,12 @@ html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="pa
   html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .veille-texte{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .veille-ligne :is(.veille-texte strong,.veille-sep,.veille-bouton,.veille-lien){display:none}
 }
+/* Papier clair : la fiche prend l'encre graphite de Bureau (pas le bleu nuit des peintures). */
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .fiche{--fiche-encre:#16171D;--fiche-douce:#45474F}
+/* Papier clair : la navigation et les liens restent à l'encre graphite, sur un verre plus dense. */
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .tabs{background:var(--bureau-verre-dense) !important}
+html[data-presentation="immersif"][data-decor="bureau"] :is(.text-link,.results-heading-actions .text-link){color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .selection-filter-pill strong{color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .tabs :is(a,.nav-brand > span:last-child,.nav-note li){color:var(--lecture-encre-douce)}
+html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="page"],
+html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="page"] > span:last-child{color:var(--lecture-encre)}
