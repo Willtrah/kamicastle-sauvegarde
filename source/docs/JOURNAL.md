@@ -663,3 +663,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - **Hors immersion** (Studio, Lecture) : le tiroir de réglages reste, sans dimensions.
 - **Accessibilité** : le dialogue modal est conservé (nom, focus confiné, Échap, retour au bouton) ; groupe radio d'aperçu ; cibles de 44 px.
 - **Tests** : `TiroirAmbiance.test.tsx`, adapté à l'aperçu sans changement, à la confirmation par bouton, à « Rester dans… », à l'entrée animée avec minuterie simulée et au bouton Réglages.
+- **Étoiles filantes remplace Nuit** (demande du propriétaire, 29 oct., 9 h 30 : « à la base on était sur une pluie d'étoiles filantes ») :
+  - **Décor** : la dimension retrouve le cosmos d'origine du site, `CosmosCanvas` en plein écran avec sa pluie d'étoiles filantes, ses étincelles et ses constellations, au lieu de la vallée peinte sous la lune.
+  - **Identifiant** : il reste `nuit`, pour ne pas perdre les préférences enregistrées. Le nom affiché devient « Étoiles filantes ».
+  - **Tableau en pause** : `media/v2/nuit.webp` est maintenant une image de ce ciel, avec des traînées d'étoiles filantes. Le plan avant est vide.
+  - **Portail** : « Entrer sous les étoiles » ou « Rester sous les étoiles » ; cinq étoiles filantes dans la miniature.
