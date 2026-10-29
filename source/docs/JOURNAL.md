@@ -683,3 +683,4 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - `SanctuaireKami.tsx` fait de même quand on quitte la scène du sanctuaire.
 - **Ce qui ne change pas** : la voix de la dimension où l'on entre n'est pas coupée.
 - **Test ajouté** : `voix-kami.test.ts` vérifie que la présentation de Sakura s'arrête et que la voix de la Glace continue.
+
