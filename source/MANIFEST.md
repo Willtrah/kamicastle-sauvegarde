@@ -305,3 +305,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/public/.htaccess, client/public/assets/.htaccess : en-têtes de cache (HTML revérifié, assets immuables) (29 oct. 2026).
 - client/public/.htaccess, client/public/assets/.htaccess : en-têtes de cache (HTML revalidé, fichiers construits immuables) (29 oct. 2026).
 - client/src/studio/PoseCle.tsx, PoseCle.test.tsx, studio/pose-cle/rig.ts, rig.test.ts, partie.ts, pose-cle.css ; client/public/media/pose-cle/*.webp : jeu Pose clé (remplace Pantin24.tsx, supprimé) (29 oct. 2026).
+- client/src/v2/vivant/CouchesVivantes.tsx, verre-vivant.css : couches vivantes des dimensions remontées et verre dépoli des zones de lecture (29 oct. 2026).

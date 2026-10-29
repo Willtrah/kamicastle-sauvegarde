@@ -140,7 +140,14 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
       raf=0;if(document.hidden)return;
       const cur=freezingRef.current || iceRef.current;
       if(reduced.matches){if(el.dataset.phase!=='reduced'){clear();active=false;el.dataset.phase='reduced';}previous=cur;raf=requestAnimationFrame(tick);return;}
-      if(cur&&!previous){started=now;fade=-1;lastDraw=-1;active=true;openedAt=-1;figee=false;}
+      // Front montant. Seule une vraie entrée en Glace (freezing) fait pousser le givre ; un remontage,
+      // une reprise après pause ou un retour d'onglet alors que la Glace est déjà installée restaure le givre
+      // déjà formé (fenêtre de lecture ouverte, aucun flash), sans relancer la cristallisation.
+      if(cur&&!previous){
+        if(freezingRef.current){started=now;openedAt=-1;}
+        else{started=now-COMPLETE-400;openedAt=now-900;}
+        fade=-1;lastDraw=-1;active=true;figee=false;
+      }
       if(!cur&&previous&&active)fade=now;
       previous=cur;
       if(active){

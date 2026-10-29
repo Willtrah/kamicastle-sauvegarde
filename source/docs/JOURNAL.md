@@ -581,3 +581,51 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - **Pointeur** : une prise en cours est relâchée (`releasePointerCapture`) dès qu'on valide ou qu'une pose se charge.
   - **Mouvement réduit** : s'il s'active pendant la scène, la lecture s'arrête sur la dernière pose.
   - Deux tests ajoutés.
+## V2 — le vivant revient (branche v2-vivant, PR à valider par Codex) — 29 octobre 2026, 5 h 30
+- **Agent** : Claude (Opus 5.5).
+- **Demande du propriétaire** : « du fun ET du premium ». Le lot L4 (PR #34) avait démonté de l'écran les couches vivantes des dimensions ; elles reviennent, sans rien retirer des apports de la V2 (tiroir, fiches, typographie, Bureau, Pose clé).
+- **`v2/vivant/CouchesVivantes.tsx`** : les couches montées par-dessus le tableau peint.
+  - **Nuit** : le tableau, plus le ciel vivant par-dessus (étoiles et étoiles filantes, `CosmosCanvas` transparent).
+  - **Glace** :
+    - la vidéo de glace, la neige et les cristaux ;
+    - le gel qui envahit l'écran à l'entrée (`FrostDendrites`, onde de choc) ;
+    - le givre qui suit la souris ;
+    - les stalactites et les cristaux en bord d'écran.
+  - **Sakura** : le sanctuaire vivant (`EdenSakuraCanvas` : pétales, koï qui suivent le doigt, lucioles, éclosion au toucher).
+  - **Nexus** : son ciel animé (`NexusCanvas`) et l'ouverture du portail.
+  - **Bureau** : inchangé.
+- **Pause** : les couches animées s'effacent et le tableau peint reste, immobile.
+- **Mouvement réduit** : chaque couche le respecte elle-même. Contrôle : image fixe en Sakura.
+- **Règle des scènes** (demande du propriétaire) : la Planète Kami n'apparaît qu'avec Nexus, l'Arbre de Kami qu'avec Sakura, l'Igloo qu'avec Glace. En quittant la dimension, la scène revient à la planète orbitale.
+- **`v2/vivant/verre-vivant.css`** : dans les quatre dimensions peintes, les zones de lecture opaques deviennent du verre dépoli (teinte à 72 %, flou de 18 px, liseré clair ; fiches à 78 % ; barre et bloc d'accueil à 84 %).
+  - Repli opaque sans `backdrop-filter`.
+  - Papier clair : verre à 90 et 94 %.
+  - Glace et Nexus gardent leurs encres de nuit, comme avant la V2. Leur Papier clair rendait l'accueil illisible sur `main`.
+- **Contraste**, mesuré sur le décor animé réel : 4 dimensions × 2 formats × sombre/clair × accueil/Offres, comparé au même relevé sur `main` (`06_CONTROLES/V2_CLAUDE_VIVANT_20261029/`).
+  - **Sombre** : 4,92:1 au minimum, hors titres en dégradé (ceux-ci sont contrôlés à l'œil et ne changent pas par rapport à `main`).
+  - **Papier clair de Glace et de Nexus** : amélioré (sur `main`, des textes clairs tombaient sur du verre clair).
+  - **Papier clair de Nuit et de Sakura** : des faiblesses déjà présentes sur `main` restent (boutons de scène, navigation), sans régression. Elles sont à traiter à part.
+- **Recette** : sans erreur de page. Vérifié :
+  - l'entrée en Glace (captures à 350, 900 et 2 200 ms), le givre sous la souris et la pause qui laisse le tableau ;
+  - les koï au téléphone ;
+  - la règle des scènes ;
+  - Bureau, qui reste sobre.
+- **Tests** : Vitest 141/141. Types sans erreur, construction réussie.
+- **Reste** : un tiroir Ambiance plus immersif pour choisir la dimension. Les étoiles filantes et le reste des couches sont là ; le choix lui-même doit redevenir un moment.
+- **Correctifs de la revue Codex** (29 oct., 6 h 50) :
+  - **Pause** : plus aucune couche vivante n'est montée (canvas, vidéo, gel, flash, stalactites, portail). Le tableau peint reste seul.
+    - Un gel interrompu par la pause ne repart pas à la reprise.
+    - `FrostDendrites` n'est monté qu'en Glace.
+    - La secousse de l'écran s'arrête aussi en pause.
+  - **Empilement** : toutes les couches vivent dans `.couches-vivantes`, un contexte `z-index: 0` avec `isolation` et `pointer-events: none`, sous `.shell` (`z-index: 1`). Les anciens niveaux 85 à 95 restent internes à ce contexte. Les écouteurs globaux (`window`) sont conservés.
+  - **Mouvement réduit** : les flashes, ondes et secousses CSS s'arrêtent aussi (`verre-vivant.css`).
+  - **Recette ciblée** (`06_CONTROLES/V2_CLAUDE_VIVANT_20261029/raccords.txt`) :
+    - entrées en Glace et en Nexus en pause : aucune couche, tableau présent ;
+    - pause pendant le gel, puis reprise : pas de nouveau gel ;
+    - mouvement réduit activé pendant le gel : aucune animation CSS ;
+    - pendant le flash : 6/6 textes de lecture au-dessus des couches, en Glace et en Nexus, au bureau et au téléphone.
+  - Vitest 154/154 (après fusion de `main`).
+- **Correctif de la reprise du givre** (29 oct., 7 h 55) — revue Codex :
+  - **Cause** : `FrostDendrites` traitait tout front montant de `ice` (remontage après pause, retour d'onglet) comme une entrée en Glace, donc la croissance repartait.
+  - **Correction** : seule une vraie entrée (`freezing=true`) fait pousser le givre. Les autres cas restaurent le givre déjà formé : phase `sealed`, fenêtre de lecture ouverte, aucun flash, une image puis plus aucun dessin.
+  - **Onglet masqué** : le parent met en pause les animations CSS des couches (`.est-cachee`).
