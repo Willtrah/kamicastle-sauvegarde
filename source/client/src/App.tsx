@@ -284,7 +284,7 @@ export default function App() {
       {navigation.map(([id,label])=><a key={id} aria-label={label} className={id==='ajouter'?'add':id==='contacts'?'nav-secondary':''} href={`#${id}`} aria-current={page===id||(id==='offres'&&page==='detail')||(id==='profil'&&page==='sources')?'page':undefined}><span className={id==='ajouter'?'plus':''}><Icon nom={id}/></span><span>{label}</span></a>)}
       <ul className="nav-note" aria-label="Spécialités suivies">{SPECIALITES.map(s=><li key={s}><i className={`dot ${s}`}/>{LIBELLE_SPECIALITE[s]}</li>)}</ul>
     </nav>
-    <main id="contenu" data-page={page} data-dock={admin ? 'true' : 'false'} className={`shell${freezing?' is-shaking':''}${edition?' est-edition':''}`}>
+    <main id="contenu" data-page={page} data-dock={admin ? 'true' : 'false'} className={`shell${freezing&&!decorPause?' is-shaking':''}${edition?' est-edition':''}`}>
       <div key={route} className="changement-plan" aria-hidden="true"/>
       <header className="topbar">
         <span className="topbar-identite"><SignatureKami poseCle={pertinentes>0} animation={immersif&&!enBureau}/><span><strong className={`nom-site-texte${contenu.site.nom.trim().toLowerCase()==='kami'?' est-nom-defaut':''}`}><Ed k="site.nom" def="Kami"/></strong><Ed k="topbar.titre" def="Observatoire Studio"/> · <strong>Joanna Albert</strong></span></span>

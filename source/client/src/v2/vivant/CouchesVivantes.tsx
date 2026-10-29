@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { CosmosCanvas } from '../../components/CosmosCanvas';
 import { FondCinema } from '../../components/FondCinema';
 import { FrostCursorWake } from '../../components/FrostCursorWake';
@@ -20,8 +21,9 @@ import './verre-vivant.css';
  * - Nexus : le ciel du Nexus et l'ouverture du portail.
  * - Bureau : rien de plus (photographie sobre, par nature).
  *
- * Pause du décor : les couches animées s'effacent et le tableau peint de la dimension reste,
- * immobile. Le mouvement réduit est respecté par chaque couche elle-même.
+ * Pause du décor : plus aucune couche vivante n'est montée (ni gel, ni flash, ni portail) ; le tableau peint
+ * reste seul, immobile. Le mouvement réduit est respecté par chaque couche, et par verre-vivant.css pour les flashes.
+ * Toutes les couches vivent dans un contexte d'empilement placé sous les zones de lecture.
  */
 /** Clusters de Cristaux de Quartz / Glace 3D Bioluminescents aux coins inférieurs (WA0081 & WA0088) */
 function CristauxDeGlace() {
@@ -84,22 +86,33 @@ export function CouchesVivantes({ ambiance, pause, dark, gel, ouvertureNexus, et
 }) {
   const glace = ambiance === 'glace', nexus = ambiance === 'nexus';
   const anime = !pause;
-  return <>
-    {anime && ambiance === 'nuit' && <CosmosCanvas dark={dark} videoOverlay/>}
-    {anime && glace && <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice videoOverlay/></>}
-    {anime && ambiance === 'sakura' && <EdenSakuraCanvas active dark={dark}/>}
-    <NexusCanvas active={anime && nexus} etiquettes={etiquettes}/>
-    <FrostDendrites freezing={gel} ice={glace}/>
-    <FrostCursorWake active={anime && glace}/>
-    <div className={`nexus-portal-overlay ${nexus?'is-open':''} ${ouvertureNexus?'is-activating':''}`} aria-hidden="true"/>
-    <div className={`kaguya-frost-overlay ${glace?'is-frozen':''} ${gel?'is-freezing':''}`} aria-hidden="true">
-      <div className="frost-shockwave-ring"/>
-      <div className="frost-icicles-top"/>
-      <div className="frost-corner frost-tl"/>
-      <div className="frost-corner frost-tr"/>
-      <div className="frost-corner frost-bl"/>
-      <div className="frost-corner frost-br"/>
-      <CristauxDeGlace/>
+  // Un gel interrompu par la pause ne repart pas à la reprise : il est consommé jusqu'à sa fin naturelle.
+  const gelCoupe = useRef(false);
+  if (pause && gel) gelCoupe.current = true;
+  if (!gel) gelCoupe.current = false;
+  const gelVisible = anime && gel && !gelCoupe.current;
+  // Pause : aucune couche vivante n'est montée (ni canvas, ni gel, ni flash, ni portail) ; le tableau peint reste seul.
+  if (pause || ambiance === 'bureau') return null;
+  return (
+    // Contexte d'empilement décoratif : au-dessus du tableau peint, toujours SOUS les zones de lecture (.shell),
+    // quels que soient les niveaux internes hérités des anciennes couches. Aucun clic n'est intercepté.
+    <div className="couches-vivantes" aria-hidden="true">
+      {ambiance === 'nuit' && <CosmosCanvas dark={dark} videoOverlay/>}
+      {glace && <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice videoOverlay/></>}
+      {ambiance === 'sakura' && <EdenSakuraCanvas active dark={dark}/>}
+      {nexus && <NexusCanvas active etiquettes={etiquettes}/>}
+      {glace && <FrostDendrites freezing={gelVisible} ice/>}
+      {glace && <FrostCursorWake active/>}
+      {nexus && <div className={`nexus-portal-overlay is-open ${ouvertureNexus?'is-activating':''}`}/>}
+      {glace && <div className={`kaguya-frost-overlay is-frozen ${gelVisible?'is-freezing':''}`}>
+        <div className="frost-shockwave-ring"/>
+        <div className="frost-icicles-top"/>
+        <div className="frost-corner frost-tl"/>
+        <div className="frost-corner frost-tr"/>
+        <div className="frost-corner frost-bl"/>
+        <div className="frost-corner frost-br"/>
+        <CristauxDeGlace/>
+      </div>}
     </div>
-  </>;
+  );
 }

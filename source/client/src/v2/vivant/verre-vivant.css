@@ -37,3 +37,15 @@ html[data-presentation="immersif"][data-decor][data-theme="light"]:is([data-ice=
 }
 html[data-presentation="immersif"][data-theme="light"]:is([data-ice="true"],[data-nexus="true"]) .fiche{
   --fiche-fond:var(--lecture-fond);--fiche-encre:var(--lecture-encre);--fiche-douce:var(--lecture-encre-douce)}
+
+/* Les couches vivantes : un seul contexte d'empilement, au-dessus du tableau peint (z-index 0, plus tôt dans la page)
+   et sous les zones de lecture (.shell, z-index 1). Leurs anciens niveaux (85 à 95) restent internes à ce contexte. */
+.couches-vivantes{position:fixed;inset:0;z-index:0;isolation:isolate;pointer-events:none;overflow:hidden}
+.couches-vivantes *{pointer-events:none!important}
+/* Mouvement réduit : les flashes, ondes et secousses CSS s'arrêtent aussi (les canvas le font eux-mêmes). */
+@media (prefers-reduced-motion:reduce){
+  .couches-vivantes .kaguya-frost-overlay,.couches-vivantes .kaguya-frost-overlay *,
+  .couches-vivantes .nexus-portal-overlay,.couches-vivantes .nexus-portal-overlay *{animation:none!important;transition:none!important}
+  .couches-vivantes .frost-shockwave-ring{display:none}
+  .shell.is-shaking{animation:none!important}
+}
