@@ -77,4 +77,10 @@ describe('TiroirAmbiance', () => {
     fireEvent.keyDown(document, { key: 'Tab' });
     expect(document.activeElement).toBe(liste[0]);
   });
+  it('Bureau : la bascule de pause est cachée sans toucher au réglage gardé', () => {
+    const r = monter({ ambiance: 'bureau', pause: true, pauseApplicable: false });
+    ouvrir();
+    expect(screen.queryByRole('switch', { name: /Décor en pause/ })).toBeNull();
+    expect(r.onPause).not.toHaveBeenCalled();
+  });
 });
