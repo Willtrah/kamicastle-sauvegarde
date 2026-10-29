@@ -1,0 +1,80 @@
+import { useState, type CSSProperties } from 'react';
+import { LettreDialogue } from '../../components/Lettre';
+import { dateLisible } from '../../components/Offre';
+import type { OffreAnalysee, Statut } from '../../../../shared/types';
+import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_TELETRAVAIL } from '../../../../shared/types';
+import './fiche.css';
+
+/**
+ * Lot L2/L3 de la V2 : la fiche d'offre, version « feuille d'exposition ».
+ * Lecture d'abord : spécialité, titre entier, studio, puis lieu · contrat · télétravail · date · source.
+ * Une seule ligne d'atout et une seule ligne à vérifier, tirées de l'analyse (jamais de texte de remplissage).
+ * Le score n'apparaît qu'en tri par score (demande du propriétaire) : repère latéral contenu et feuille de 24 images.
+ * L'action principale ouvre la fiche complète ; « Garder » et la lettre restent accessibles.
+ */
+const nettoyerTitre = (t: string) => t.replace(/^\[EXEMPLE\]\s*/i, '');
+const nettoyerStudio = (s: string) => s.replace(/\s*\(fictif\)/gi, '');
+
+export function FicheOffre({
+  offre: o, statut, nouveau, afficherScore = false, onStatut,
+}: {
+  offre: OffreAnalysee;
+  statut: Statut;
+  nouveau: boolean;
+  afficherScore?: boolean;
+  onStatut?: (s: Statut) => void;
+}) {
+  const a = o.analyse;
+  const spec = a.specialitePrincipale;
+  const lien = `#offre/${encodeURIComponent(o.id)}`;
+  const garde = statut === 'a_regarder';
+  const [lettre, setLettre] = useState(false);
+  const lieu = [o.lieu.ville, o.lieu.pays].filter(Boolean).join(', ') || 'Lieu non précisé';
+  const date = `${o.datePublication ? 'Publiée le' : 'Repérée le'} ${dateLisible(o.datePublication ?? o.dateCollecte)}`;
+  const source = o.sources[0]?.nom;
+  const atout = a.pointsForts[0];
+  const aVerifier = a.manques[0]?.message;
+  const titreId = `fiche-${o.id}`;
+
+  return (
+    <article className={`fiche ${spec ?? 'hors'}${afficherScore && a.poseCle ? ' fiche--cle' : ''}`} aria-labelledby={titreId}>
+      <span className="fiche-reperes" aria-hidden="true"><i /><i /></span>
+      <div className="fiche-corps">
+        {afficherScore && (
+          <div className="fiche-score" aria-label={`Correspondance ${a.score} %${a.poseCle ? ', pose clé' : ''}`}>
+            <strong>{a.score}<small>&nbsp;%</small></strong>
+            <span className="fiche-score-libelle" aria-hidden="true">{a.poseCle ? 'Pose clé' : 'Correspondance'}</span>
+            <span className="fiche-images" aria-hidden="true">
+              {Array.from({ length: 24 }, (_, i) => <i key={i} className={i < a.framesSur24 ? 'on' : ''} style={{ '--i': i } as CSSProperties} />)}
+            </span>
+          </div>
+        )}
+        <p className="fiche-tete">
+          <span className="fiche-specialite"><i className={`swatch ${spec ?? ''}`} aria-hidden="true" />{spec ? LIBELLE_SPECIALITE[spec] : 'Studio et pipeline'}</span>
+          {nouveau && <span className="fiche-nouvelle">Nouvelle</span>}
+          {statut !== 'nouvelle' && statut !== 'a_regarder' && <span className="fiche-statut">{LIBELLE_STATUT[statut]}</span>}
+        </p>
+        <h3 id={titreId} className="fiche-titre"><a href={lien}>{nettoyerTitre(o.titre)}</a></h3>
+        <p className="fiche-studio">{nettoyerStudio(o.entreprise)}</p>
+        <p className="fiche-meta">{[lieu, LIBELLE_CONTRAT[o.contrat], LIBELLE_TELETRAVAIL[o.teletravail], date, source].filter(Boolean).join(' · ')}</p>
+        {(atout || aVerifier) && (
+          <dl className="fiche-raisons">
+            {atout && <div><dt>Atout</dt><dd>{atout}</dd></div>}
+            {aVerifier && <div><dt>À vérifier</dt><dd>{aVerifier}</dd></div>}
+          </dl>
+        )}
+        <div className="fiche-actions">
+          <a className="fiche-ouvrir" href={lien}>Voir la fiche<span className="sr-only"> : {nettoyerTitre(o.titre)}</span></a>
+          {onStatut && (
+            <button type="button" className={`fiche-garder${garde ? ' est-garde' : ''}`} aria-pressed={garde}
+              onClick={() => onStatut(garde ? 'nouvelle' : 'a_regarder')}>
+              <span aria-hidden="true">{garde ? '★' : '☆'}</span> {garde ? 'Gardée' : 'Garder'}<span className="sr-only"> : {nettoyerTitre(o.titre)}</span>
+            </button>
+          )}
+          <button type="button" className="fiche-lettre" onClick={() => setLettre(true)}>Lettre<span className="sr-only"> de motivation pour {nettoyerTitre(o.titre)}</span></button>
+        </div>
+      </div>
+      {lettre && <LettreDialogue offre={o} onFermer={() => setLettre(false)} />}
+    </article>
+  );
+}
