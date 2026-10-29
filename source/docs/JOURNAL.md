@@ -673,3 +673,22 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   2. **Téléphone** : l'en-tête (Fermer, Réglages) reste collé en haut pendant le défilement. Le châssis ouvert prend la hauteur de son contenu, avec 300 px au minimum.
   3. **Suspension** : portail ouvert, le site suspend ses couches vivantes (vidéo, canvas) via `onOuvert` puis `suspendu`, sans toucher à la pause enregistrée. À la fermeture, ou avec « Rester », elles reprennent sans gel ni jingle ; une vraie nouvelle entrée joue son effet une fois. Les miniatures se figent aussi quand l'onglet est masqué.
   - **Tests ajoutés** : Échap pendant l'agrandissement (aucun changement), `onOuvert` et `inert`, Maj+Tab et retour du focus, absence de bouton imbriqué.
+
+## V2 — raccourcis de dimensions en un clic (branche v2-raccourcis-dimensions) — 29 octobre 2026, 11 h 30
+- **Agent** : Claude (Opus 5.5).
+- **Origine** : maquette validée par Codex (06_CONTROLES/V2_CLAUDE_RACCOURCIS_MAQUETTE_20261029). Le propriétaire a ensuite tranché : pas de petit menu. Le grand portail reste le seul menu, et chaque dimension a son bouton isolé.
+- **Composant** : `v2/ambiance/RaccourcisDimensions.tsx` et `raccourcis-dimensions.css`. Cinq boutons dans la barre du haut, devant « Ambiance », en présentation immersive seulement :
+  - « Retour aux étoiles filantes » ;
+  - « Ouvrir le Nexus » ;
+  - « Glacer le site » ;
+  - « Faire fleurir Sakura » ;
+  - « Passer au Bureau ».
+- **Fonctionnement** :
+  - Chaque bouton a son glyphe SVG et sa couleur ; les couleurs sont plus sombres en Papier clair.
+  - Un clic appelle le même `choisirAmbiance` que le portail : la dimension joue son entrée sur la page, avec la cryogénisation en direct, une seule fois, et le son coupé reste coupé.
+  - La dimension actuelle porte `aria-current` et un anneau épais. Elle ne rejoue rien.
+- **Disposition** :
+  - à partir de 1360 px, la dimension actuelle affiche aussi son nom ;
+  - en dessous, le sous-titre de la barre laisse la place aux boutons ;
+  - au téléphone (700 px et moins), « Ambiance » devient une icône de portail (nom accessible inchangé), et la pause passe dans les réglages du portail, pour que la barre tienne sur une ligne sans repousser la première offre.
+- **Tests** : `RaccourcisDimensions.test.tsx`, qui vérifie l'ordre, les libellés, l'absence de menu, la dimension actuelle, le clic direct et l'absence de rejeu.
