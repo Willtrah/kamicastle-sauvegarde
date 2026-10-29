@@ -122,79 +122,9 @@ function reprise_verifier(array $o, ?array $pre = null): array
  */
 function source_reprise(): array
 {
-    global $STATIQUE, $PRIVE;
-    $fichier = $PRIVE . '/reprise.json';
-    $etat = nouvel_etat_source('reprise', 'Anciennes fiches reconfirmées', 'page_publique', 'Fiches du catalogue du 25 octobre, rouvertes seulement si la page confirme le poste');
-    $anciennes = lire_json($STATIQUE . '/historique_initial.json', []);
-    $anciennes = is_array($anciennes['offres'] ?? null) ? $anciennes['offres'] : [];
-    $memo = lire_json($fichier, []);
-    $memo = is_array($memo) ? $memo : [];
-    $debut = microtime(true);
-    $aVoir = [];
-    foreach ($anciennes as $o) {
-        if (!is_array($o) || empty($o['id'])) {
-            continue;
-        }
-        $m = $memo[$o['id']] ?? null;
-        $age = $m ? time() - (int)strtotime((string)($m['date'] ?? '1970-01-01')) : PHP_INT_MAX;
-        if ($m === null || $age > ($m['ok'] ? 7 * 86400 : (strpos((string)($m['raison'] ?? ''), 'page injoignable') === 0 ? 2 * 86400 : 14 * 86400))) {
-            $aVoir[] = [$m === null ? 0 : $age, $o];
-        }
-    }
-    usort($aVoir, fn($a, $b) => $b[0] <=> $a[0]);
-    // Les liens précis d'abord (un accueil de site ne peut pas être une annonce), puis lecture en parallèle.
-    usort($aVoir, function ($a, $b) {
-        $pa = rtrim((string)parse_url((string)$a[1]['urlOrigine'], PHP_URL_PATH), '/') !== '' ? 0 : 1;
-        $pb = rtrim((string)parse_url((string)$b[1]['urlOrigine'], PHP_URL_PATH), '/') !== '' ? 0 : 1;
-        return $pa <=> $pb ?: $b[0] <=> $a[0];
-    });
-    $lot = array_slice($aVoir, 0, 40);
-    $urls = [];
-    foreach ($lot as [, $o]) {
-        $h = hote_de((string)$o['urlOrigine']);
-        if (preg_match('#^https://#', (string)$o['urlOrigine']) && $h !== '' && !filter_var($h, FILTER_VALIDATE_IP) && strpos($h, 'linkedin.com') === false) {
-            $GLOBALS['HOTES_DYN'][$h] = true;
-            $urls[] = (string)$o['urlOrigine'];
-        }
-    }
-    $pages = $urls ? http_multi($urls, 6, 20) : [];
-    $faites = 0;
-    foreach ($lot as [, $o]) {
-        if (microtime(true) - $debut > 60) {
-            break;
-        }
-        [$ok, $raison, $extrait] = reprise_verifier($o, $pages[(string)$o['urlOrigine']] ?? null);
-        $memo[$o['id']] = ['ok' => $ok, 'raison' => $raison, 'date' => gmdate('c'), 'extrait' => $ok ? $extrait : ''];
-        $faites++;
-    }
-    if ($faites > 0) {
-        if (!is_dir(dirname($fichier))) {
-            @mkdir(dirname($fichier), 0750, true);
-        }
-        ecrire_json($fichier, $memo);
-    }
-    $brutes = [];
-    foreach ($anciennes as $o) {
-        $m = $memo[$o['id'] ?? ''] ?? null;
-        $injoignable = is_array($m) && empty($m['ok']) && strpos((string)($m['raison'] ?? ''), 'page injoignable') === 0;
-        if (!is_array($o) || !$m || (empty($m['ok']) && !$injoignable)) {
-            continue;
-        }
-        // Page qui bloque notre serveur (403, délai dépassé) : lien précis, rien ne prouve que la fiche est fausse,
-        // elle reste visible, marquée « page non relue ». Les fiches démenties par leur page restent écartées.
-        $brutes[] = [
-            'titre' => (string)$o['titre'], 'lien' => (string)$o['urlOrigine'], 'desc' => (string)$m['extrait'],
-            'entreprise' => (string)($o['entreprise'] ?? ''), 'ville' => (string)($o['lieu']['ville'] ?? ''),
-            'pays' => (string)($o['lieu']['codePays'] ?? ''), 'texteLieu' => (string)($o['lieu']['ville'] ?? ''),
-            'distance' => ($o['teletravail'] ?? '') === 'total', 'pub' => (string)($o['datePublication'] ?? gmdate('Y-m-d')), 'fin' => null,
-            'type' => (string)($o['contrat'] ?? ''), 'nonLue' => $injoignable,
-        ];
-    }
-    $retenues = array_merge(
-        retenir_agregateur(array_values(array_filter($brutes, fn($b) => empty($b['nonLue']))), 'reprise', 'Ancienne fiche reconfirmée', 'Candidature sur la page de l’annonce.'),
-        retenir_agregateur(array_values(array_filter($brutes, fn($b) => !empty($b['nonLue']))), 'reprise', 'Ancienne fiche, page non relue par le site', 'Ouvre la page pour vérifier que l’annonce est encore ouverte.')
-    );
-    $nbOk = count(array_filter($memo, fn($m) => !empty($m['ok'])));
-    $msg = $nbOk . ' fiche(s) reconfirmée(s) sur ' . count($anciennes) . ' ; ' . count($aVoir) . ' à vérifier, ' . $faites . ' vérifiée(s) cette fois.';
-    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $msg)];
+    // Le catalogue historique contient des intitulés sans preuve de poste. Même un HTTP 200 ou
+    // quelques mots communs ne suffisent pas. Les studios restent collectés par leurs flux officiels,
+    // avec leur vrai intitulé (ex. Easybrain), sans republier les anciennes formulations.
+    $etat = nouvel_etat_source('reprise', 'Ancien catalogue — reprise désactivée', 'page_publique', 'Les postes doivent être retrouvés dans une source vivante');
+    return ['offres' => [], 'etat' => etat_ok($etat, 0, 0, 'Catalogue non utilisé comme source : anciens intitulés non prouvés. Les annonces des studios sont collectées directement.')];
 }

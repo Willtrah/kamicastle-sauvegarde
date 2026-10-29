@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/authenticite.php";
 /** Historique indépendant de la disponibilité : jamais purgé par une collecte.
  * Les offres absentes restent consultables, sans promesse qu'elles sont ouvertes. */
 function kami_historique(array $historique, array $precedentes, array $courantes): array
@@ -15,7 +16,7 @@ function kami_historique(array $historique, array $precedentes, array $courantes
     foreach ((is_array($ecartees['ids'] ?? null) ? $ecartees['ids'] : []) as $id) {
         unset($parId[(string)$id]);
     }
-    return array_values($parId);
+    return kami_offres_authentiques(array_values($parId), false);
 }
 function kami_archives(array $historique, array $courantes): array
 {

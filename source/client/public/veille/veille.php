@@ -20,7 +20,7 @@
 // ─── Réglages ────────────────────────────────────────────────────────────────
 require_once __DIR__ . '/historique.php';
 require_once __DIR__ . '/reprise.php';
-const VEILLE_VERSION     = '1.4';
+const VEILLE_VERSION     = '1.5';
 const INTERVALLE_FRAIS   = 21600;   // 6 h : en dessous, la veille est considérée comme fraîche
 const INTERVALLE_MANUEL  = 900;     // bouton « actualiser » : au plus toutes les 15 min
 const DUREE_MAX          = 110;     // secondes : durée maximale d'une relecture
@@ -574,6 +574,7 @@ function pertinence(string $titre, string $texte): array
     $M = motifs();
     $t = norm($titre);
     $d = norm($texte);
+    if (preg_match('/\b(nanostructur\w*|heterostructur\w*|photovoltaic\w*|optoelectronic\w*|quantum|van der waals)\b/', $t)) return ['score' => 0, 'ok' => false];
     $s = 0;
     if (compter('fort2d', $t)) {
         $s += compter('mixte23', $t) ? 2 : 5;            // « 2D/3D » : ambigu, on n'y croit qu'à moitié
@@ -3868,7 +3869,7 @@ function verifier_liens(array $offres): array
                 $mort = true;
             } elseif ($r['code'] >= 200 && $r['code'] < 300) {
                 $chemin = rtrim((string)parse_url($r['url'], PHP_URL_PATH), '/');
-                if (hote_de($r['url']) !== hote_de($o['urlOrigine']) || in_array($chemin, ['', '/jobs', '/offres', '/emplois'], true) || page_fermee($r['corps'])) {
+                if (hote_de($r['url']) !== hote_de($o['urlOrigine']) || kami_url_generique($r['url']) || page_fermee($r['corps'])) {
                     $mort = true;
                 } else {
                     $o['_verifie'] = true;
@@ -4046,6 +4047,7 @@ function relire(): array
             if (in_array($sid, $enPanne, true) && $ok !== null && (time() - strtotime($ok)) < 72 * 3600) {
                 $o['_texte'] = ($o['titre'] ?? '') . ' ' . ($o['description'] ?? '');
                 $o['_fin'] = null;
+                $o['_sourceEnPanne'] = true;
                 $reprises[] = $o;
             }
         }
@@ -4054,7 +4056,7 @@ function relire(): array
         }
     }
 
-    $toutes = dedoublonner_offres($toutes);
+    $toutes = dedoublonner_offres(kami_offres_authentiques($toutes));
     usort($toutes, function ($a, $b) {
         return strcmp((string)($b['datePublication'] ?? ''), (string)($a['datePublication'] ?? '')) ?: strcmp((string)$a['titre'], (string)$b['titre']);
     });
@@ -4074,7 +4076,7 @@ function relire(): array
     foreach ($toutes as $o) {
         $id = $o['id'];
         $prem = $suivi[$id]['premiereVue'] ?? $maintenant;
-        $nouveauSuivi[$id] = ['premiereVue' => $prem, 'dernierOk' => $maintenant];
+        $nouveauSuivi[$id] = ['premiereVue' => $prem, 'dernierOk' => kami_dernier_ok($o, $suivi[$id]['dernierOk'] ?? null, $maintenant)];
         foreach (array_keys($o) as $k) {
             if ($k[0] === '_') {
                 unset($o[$k]);
@@ -4144,6 +4146,8 @@ function etat_public(): array
     if (empty($s['maj'])) {
         return ['ok' => true, 'vide' => true, 'enCours' => $enCours, 'intervalle' => INTERVALLE_FRAIS];
     }
+    // Nettoyer également un snapshot antérieur à la correction, sans attendre le prochain passage.
+    $s['offres'] = kami_offres_authentiques($s['offres'] ?? []);
     return [
         'ok'         => true,
         'maj'        => $s['maj'],

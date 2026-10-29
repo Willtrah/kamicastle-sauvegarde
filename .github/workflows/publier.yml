@@ -23,6 +23,7 @@ jobs:
         working-directory: source
         run: |
           npm ci --no-audit --no-fund
+          php scripts/filtrer-catalogue.php
           npm run build
           npx vitest run
           npm run check > ../types.txt 2>&1 || echo TYPES_ECHEC >> ../types.txt
@@ -59,19 +60,18 @@ jobs:
           P="K$(openssl rand -hex 16)!a"; echo "::add-mask::$P"
           curl -sS -H "Authorization: cpanel jaunbxbm:$CPANEL_TOKEN" --get "https://server702.web-hosting.com:2083/execute/Ftp/passwd" --data-urlencode "user=Claude" --data-urlencode "domain=kamicastle.art" --data-urlencode "pass=$P" | grep -q '"status":1'
           O="set ftp:ssl-allow yes; set ssl:verify-certificate no; set net:max-retries 2"
-          # Fichier de secours des offres = dernieres annonces verifiees par la veille du serveur (jamais d'exemples)
-          lftp -u "Claude@kamicastle.art,$P" server702.web-hosting.com -e "$O; get /kami_prive/veille/snapshot.json -o /tmp/snapshot.json; bye"
-          python3 - <<'PY'
-          import json
-          s = json.load(open('/tmp/snapshot.json'))
-          offres = [o for o in s.get('offres', []) if o.get('origine') == 'reelle']
-          if offres:
-              json.dump({'version': 1, 'origine': 'reelle', 'genereLe': s.get('maj'), 'offres': offres},
-                        open('source/dist/data/offres.json', 'w'), ensure_ascii=False)
-          print(len(offres), 'offres verifiees dans le fichier de secours')
-          PY
           # Les dossiers geres par le serveur (veille, chambre) gardent leurs donnees : on n'envoie que le code
           lftp -u "Claude@kamicastle.art,$P" server702.web-hosting.com -e "$O; mirror -R --verbose source/dist /public_html; bye" | tee publication.txt
+          # Le nouveau filtre est maintenant en ligne : le secours doit utiliser son résultat public.
+          curl --fail --silent --show-error --max-time 30 'https://kamicastle.art/veille/veille.php?a=etat' -o /tmp/etat-public.json
+          python3 - <<'PY'
+          import json
+          s = json.load(open('/tmp/etat-public.json'))
+          assert s.get('ok') and isinstance(s.get('offres', {}).get('offres'), list)
+          json.dump(s['offres'], open('source/dist/data/offres.json', 'w'), ensure_ascii=False)
+          print(len(s['offres']['offres']), 'offres après filtre, dans le secours')
+          PY
+          lftp -u "Claude@kamicastle.art,$P" server702.web-hosting.com -e "$O; put source/dist/data/offres.json -o /public_html/data/offres.json; bye"
       - name: Journal
         run: |
           mkdir -p verif && mv publication.txt verif/ || true; mv types.txt verif/ || true; rm -rf verif/dist && cp -r source/dist verif/dist
