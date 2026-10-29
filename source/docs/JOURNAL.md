@@ -688,8 +688,9 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - Un clic appelle le même `choisirAmbiance` que le portail : la dimension joue son entrée sur la page, avec la cryogénisation en direct, une seule fois, et le son coupé reste coupé.
   - La dimension actuelle porte `aria-current` et un anneau épais. Elle ne rejoue rien.
 - **Disposition** :
-  - à partir de 1360 px, la dimension actuelle affiche aussi son nom ;
+  - à partir de 1440 px, la dimension actuelle affiche aussi son nom. Le seuil a été mesuré : avec « Étoiles filantes » active, la barre ne tient sur une ligne qu'à partir d'environ 1390 px, et 1360 px la faisait passer sur deux lignes ;
   - en dessous, le sous-titre de la barre laisse la place aux boutons ;
+  - sous 360 px, ou avec un zoom fort, sept boutons de 44 px ne tiennent pas : les raccourcis s'effacent et le portail reste ;
   - au téléphone (700 px et moins), « Ambiance » devient une icône de portail (nom accessible inchangé), et la pause passe dans les réglages du portail, pour que la barre tienne sur une ligne sans repousser la première offre.
 - **Tests** : `RaccourcisDimensions.test.tsx`, qui vérifie l'ordre, les libellés, l'absence de menu, la dimension actuelle, le clic direct et l'absence de rejeu.
 
