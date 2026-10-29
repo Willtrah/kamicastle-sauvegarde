@@ -57,7 +57,11 @@
 .pd-reglages .ambiance-section{margin:0;padding:12px 14px;border-radius:18px;background:rgba(16,17,24,.5);border:1px solid var(--pd-bord)}
 
 /* Entrée : le châssis choisi s'agrandit jusqu'au plein écran. */
-.pd-entree{position:fixed;z-index:5;border-radius:22px;overflow:hidden;transition:top .6s cubic-bezier(.7,0,.2,1),left .6s cubic-bezier(.7,0,.2,1),width .6s cubic-bezier(.7,0,.2,1),height .6s cubic-bezier(.7,0,.2,1),border-radius .6s}
+.pd-entree{--pd-courbe:cubic-bezier(.65,0,.25,1);position:fixed;z-index:5;border-radius:22px;overflow:hidden;
+  transition:top .58s var(--pd-courbe),left .58s var(--pd-courbe),width .58s var(--pd-courbe),height .58s var(--pd-courbe),border-radius .58s var(--pd-courbe)}
+.pd-entree-nom{position:absolute;left:50%;top:50%;translate:-50% -50%;font:400 clamp(2.4rem,7vw,6rem)/1 'Dela Gothic One',system-ui,sans-serif;color:#F2EEE6;text-shadow:0 6px 0 rgba(0,0,0,.35);
+  opacity:0;transition:opacity .3s .25s}
+.pd-entree.est-plein .pd-entree-nom{opacity:1}
 .pd-entree.est-plein{top:0;left:0;width:100vw;height:100vh;border-radius:0}
 .pd-entree .pd-plaque{inset:0;filter:none}
 

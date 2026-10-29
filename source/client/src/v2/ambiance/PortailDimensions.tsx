@@ -7,7 +7,7 @@ import './portail-dimensions.css';
  * Cinq châssis de théâtre, un par dimension, chacun avec son tableau et son vivant en miniature.
  * - Survol, toucher, focus ou flèches : la dimension s'ouvre en aperçu. Rien ne change encore.
  * - Seul le bouton d'entrée confirme. Sur la dimension actuelle : « Rester dans… », sans effet rejoué.
- * - Entrée : le châssis choisi s'agrandit jusqu'au plein écran, puis la dimension prend le relais
+ * - Entrée : le châssis choisi s'agrandit jusqu'au plein écran (0,58 s, puis un temps de pose), et la dimension prend le relais
  *   (son propre effet d'entrée). En pause ou en mouvement réduit : changement immédiat, miniatures figées.
  */
 export const ORDRE_DIMENSIONS: AmbianceDecor[] = ['nuit', 'nexus', 'glace', 'sakura', 'bureau'];
@@ -19,7 +19,7 @@ const TEXTES: Record<AmbianceDecor, { phrase: string; vie: string; entrer: strin
   bureau: { phrase: 'Studio de production au crépuscule. Sobre, pour lire et décider.', vie: 'la lumière du soir à travers le verre. Aucun effet.', entrer: 'Passer au Bureau', rester: 'Rester au Bureau' },
 };
 /** Durée de l'agrandissement du châssis choisi jusqu'au plein écran. */
-export const DUREE_ENTREE = 620;
+export const DUREE_ENTREE = 760;
 
 const media = (a: AmbianceDecor) => `${import.meta.env.BASE_URL}media/v2/${a}.webp`;
 const reduit = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
@@ -117,6 +117,7 @@ export function PortailDimensions({ titreId, ambiance, pause, onAmbiance, onFerm
         <div className={`pd-entree${entree.plein ? ' est-plein' : ''}`} aria-hidden="true"
           style={entree.plein ? undefined : { top: entree.cadre.top, left: entree.cadre.left, width: entree.cadre.width, height: entree.cadre.height }}>
           <span className="pd-plaque" style={{ backgroundImage: `url("${media(entree.a)}")`, '--cadrage': PLAQUES[entree.a].cadrage, '--cadrage-tel': PLAQUES[entree.a].cadrageTelephone } as CSSProperties} />
+          <span className="pd-entree-nom">{PLAQUES[entree.a].nom}</span>
         </div>
       )}
     </div>
