@@ -79,6 +79,33 @@ describe('Pose clé : une partie', () => {
   });
 });
 
+describe('Pose clé : apprentissage et reprises', () => {
+  it('valider sans bouger ne réussit pas l’apprentissage ; aligner les trois pièces le réussit', () => {
+    const { p, dernier } = partie();
+    p.valider(false);
+    expect(dernier().scorePose).toBeLessThan(80);
+    expect(dernier().bandeau).toBe('Pas encore juste');
+    expect(dernier().nbPieces).toBe(3);
+    act(() => { vi.advanceTimersByTime(1200); });
+    p.poserSurCible(); p.valider(true);
+    act(() => { vi.advanceTimersByTime(1400); });
+    expect(dernier().fin).not.toBeNull();
+    p.detruire();
+  });
+
+  it('le mouvement réduit activé pendant la scène l’arrête sur la dernière pose', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); document.body.appendChild(svg);
+    let reduit = false;
+    const p = new Partie({ svg, media: '/m/', onEtat: () => {}, sonActif: () => false, mouvementReduit: () => reduit, hasard: () => .5, stockage: null });
+    p.poserSurCible(); p.valider(true);
+    act(() => { vi.advanceTimersByTime(1300 + 3 * 1000 / 12); });
+    reduit = true;
+    act(() => { vi.advanceTimersByTime(1000 / 12); });
+    expect(vi.getTimerCount()).toBe(1); // seule l'horloge d'affichage du temps reste
+    p.detruire();
+  });
+});
+
 describe('PoseCle (composant)', () => {
   it('affiche le jeu, ses dix pièces réglables et ses commandes', () => {
     render(<PoseCle />);

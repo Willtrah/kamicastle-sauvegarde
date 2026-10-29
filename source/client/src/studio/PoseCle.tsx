@@ -51,7 +51,7 @@ export default function PoseCle() {
         <p className="pc-cible">{fin ? 'Ta scène' : e?.nomPose}</p>
         {!fin && <p className="pc-consigne">{e?.consigne}</p>}
         <dl className="pc-compteurs">
-          <div><dt>secondes</dt><dd>{secondes}</dd></div>
+          {!fin && <div><dt>secondes</dt><dd>{secondes}</dd></div>}
           <div><dt>points</dt><dd>{e?.total ?? 0}</dd></div>
           {!fin && <div><dt>pièces justes</dt><dd>{e?.justes ?? 0}/{e?.nbPieces ?? 10}</dd></div>}
         </dl>

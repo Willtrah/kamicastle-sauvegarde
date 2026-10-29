@@ -553,3 +553,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - Aucune erreur de page.
 - **Tests** : Vitest **152/152** (11 nouveaux). Types sans erreur, construction réussie.
 - **Écart à la règle Git** : en préparant l'essai, j'ai poussé une fois avec `-f` sur ma propre branche d'essai `essai-v2-pose-cle`, ce qui a remplacé le commit de journal ajouté par le workflow. `main` et les branches de PR ne sont pas touchées. Je ne le referai pas.
+- **Correctifs de la revue Codex** (29 oct., 5 h 45) :
+  - **Note d'apprentissage** : la justesse, la jauge, le compteur (« 0/3 ») et la validation automatique ne portent plus que sur les pièces jouables. Valider sans bouger donne 47 % et échoue, alors qu'avant les sept pièces fixes donnaient 84 % et faisaient réussir. Les niveaux complets ne changent pas.
+  - **Pointeur** : une prise en cours est relâchée (`releasePointerCapture`) dès qu'on valide ou qu'une pose se charge.
+  - **Mouvement réduit** : s'il s'active pendant la scène, la lecture s'arrête sur la dernière pose.
+  - Deux tests ajoutés.

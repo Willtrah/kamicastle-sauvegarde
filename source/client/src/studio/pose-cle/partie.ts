@@ -77,6 +77,7 @@ export class Partie {
   private poses: Angles[] = [];
   private enCours = true;
   private actif: PieceId | null = null;
+  private capture: number | null = null;
   private etat!: EtatPartie;
 
   constructor(o: OptionsPartie) {
@@ -163,9 +164,9 @@ export class Partie {
       pr.setAttribute('aria-disabled', bouge ? 'false' : 'true');
       pr.classList.toggle('est-fixe', !bouge);
       this.vue[id].classList.toggle('juste', juste);
-      if (juste) n++;
+      if (juste && bouge) n++;
     }
-    this.publier({ justes: n, jauge: justesse(this.abs, this.cible) });
+    this.publier({ justes: n, jauge: justesse(this.abs, this.cible, mob) });
     return n;
   }
 
@@ -177,7 +178,7 @@ export class Partie {
       ...p,
       niveau: this.niv, nomNiveau: niveau.nom, apprendre: !!niveau.apprendre, etape: this.etape, nbPoses: nb,
       nomPose: pose ? (nb > 1 ? `Pose ${this.etape + 1} sur ${nb} : ` : '') + pose.nom : '',
-      consigne: pose?.aide ?? CONSIGNE, total: this.total, nbPieces: IDS.length, fugitif: this.fugitif,
+      consigne: pose?.aide ?? CONSIGNE, total: this.total, nbPieces: (pose?.mobiles ?? IDS).length, fugitif: this.fugitif,
     };
     this.o.onEtat({ ...this.etat });
   }
@@ -218,7 +219,7 @@ export class Partie {
     };
     const bas = (e: PointerEvent) => {
       if (!this.enCours) return; const id = pieceDe(e.target); if (!id) return;
-      this.actif = id; try { s.setPointerCapture(e.pointerId); } catch { /* capture indisponible */ }
+      this.actif = id; try { s.setPointerCapture(e.pointerId); this.capture = e.pointerId; } catch { /* capture indisponible */ }
       this.prise[id].focus({ preventScroll: true }); this.son(500, .03, 'square', .04); e.preventDefault();
     };
     const bouge = (e: PointerEvent) => {
@@ -226,7 +227,7 @@ export class Partie {
       const p = articulations(this.abs)[this.actif];
       this.tournerPiece(this.actif, deg(Math.atan2(m.x - p.x, m.y - p.y))); this.aimanter(this.actif); this.verifier();
     };
-    const lacher = () => { this.actif = null; };
+    const lacher = () => { this.actif = null; this.capture = null; };
     const clavier = (e: KeyboardEvent) => {
       const id = pieceDe(e.target); if (!id || !this.enCours) return;
       const pas = e.shiftKey ? 1 : 5;
@@ -243,7 +244,14 @@ export class Partie {
     });
   }
 
+  /** Lâche une prise en cours (pointeur capturé) : une nouvelle pose ne doit jamais hériter d'un geste. */
+  private lacherPrise() {
+    this.actif = null;
+    if (this.capture !== null) { try { this.svg.releasePointerCapture(this.capture); } catch { /* déjà relâché */ } this.capture = null; }
+  }
+
   private chargerPose() {
+    this.lacherPrise();
     const pose = NIVEAUX[this.niv]!.poses[this.etape]!;
     this.cible = cibleDe(pose, this.o.hasard); this.verrou = {};
     this.poser(this.vueF, this.cible); this.gFantome.style.opacity = '1';
@@ -253,13 +261,13 @@ export class Partie {
     this.rendre();
   }
 
-  private verifier() { if (this.rendre() === IDS.length) this.valider(true); }
+  private verifier() { if (this.rendre() === this.mobiles().length) this.valider(true); }
 
   /** Valide la pose en cours. `parfaite` : toutes les pièces sont justes. */
   valider(parfaite = false) {
     if (!this.enCours) return;
-    this.enCours = false; this.actif = null;
-    const sec = (performance.now() - this.t0) / 1000, s = Math.round(justesse(this.abs, this.cible) * 100);
+    this.enCours = false; this.lacherPrise();
+    const sec = (performance.now() - this.t0) / 1000, s = Math.round(justesse(this.abs, this.cible, this.mobiles()) * 100);
     const retenue = s >= SEUIL;
     if (retenue) {
       this.total += points(s, sec, this.fugitif);
@@ -298,6 +306,7 @@ export class Partie {
     const images = imagesScene(faites);
     let f = 0; this.gPelure.style.opacity = '1';
     const tic = () => {
+      if (this.o.mouvementReduit?.()) { this.abs = { ...(faites[faites.length - 1] ?? REPOS) }; this.gPelure.style.opacity = '0'; this.rendre(); return; }
       if (f >= images.length) { this.abs = { ...images[images.length - 1]! }; this.gPelure.style.opacity = '0'; this.rendre(); return; }
       this.poser(this.vueP, images[Math.max(0, f - 2)]!); this.abs = { ...images[f]! }; this.rendre();
       if (f % 8 === 0) this.son(880, .03);
