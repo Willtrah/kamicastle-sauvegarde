@@ -64,7 +64,9 @@
 @media (max-width:760px){
   .pd{padding:14px 14px 12px;gap:12px;overflow:auto}
   .pd-tete{flex-wrap:wrap;align-items:center}
-  .pd-tete h2{font-size:1.6rem;margin-right:auto}
+  .pd-tete h2{font-size:1.35rem;margin-right:auto}
+  .pd-tete .pd-btn{padding:0 14px}
+  .pd-rangee .ambiance-liens{margin-left:0}
   .pd-tete p{order:3;flex:1 1 100%;margin:0;font-size:.9rem}
   .pd-btn-reglages{display:inline-flex}
   /* Téléphone : les réglages restent accessibles près de « Fermer », repliés par défaut. */
@@ -87,6 +89,9 @@
 .pd-rangee h3{margin:0 6px 0 0}
 .pd-rangee .ambiance-bascule{width:auto;flex:0 1 auto}
 .pd-rangee .ambiance-bascule small{display:none}
-.pd-rangee .ambiance-presentations{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
-.pd-rangee .ambiance-liens{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;flex:1 1 100%;font-size:.84rem}
+.pd-rangee .ambiance-presentations{display:flex;flex-wrap:wrap;gap:6px}
+.pd-rangee .ambiance-liens{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 0 auto;padding:0;list-style:none;font-size:.84rem}
+.pd-rangee .ambiance-liens li{margin:0}
+.pd-rangee .ambiance-bascule{min-height:44px;padding:0 12px;gap:10px}
+.pd-rangee .ambiance-choix{min-height:44px;padding:0 12px}
 @media (max-width:760px){.pd-rangee .ambiance-presentations{margin-left:0}.pd-rangee .ambiance-bascule{flex:1 1 100%}}
