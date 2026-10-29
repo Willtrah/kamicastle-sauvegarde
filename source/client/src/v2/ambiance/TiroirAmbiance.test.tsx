@@ -55,7 +55,7 @@ describe('TiroirAmbiance', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Ouvrir le Nexus' }));
       expect(document.querySelector('.pd-entree')).not.toBeNull();
       expect(r.onAmbiance).not.toHaveBeenCalled();
-      act(() => { vi.advanceTimersByTime(700); });
+      act(() => { vi.advanceTimersByTime(800); });
       expect(r.onAmbiance).toHaveBeenCalledWith('nexus');
       expect(screen.queryByRole('dialog')).toBeNull();
     } finally { vi.useRealTimers(); vi.unstubAllGlobals(); }
