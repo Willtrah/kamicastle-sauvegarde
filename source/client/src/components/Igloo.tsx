@@ -158,7 +158,9 @@ function carteOffre(o: OffreAnalysee, marque: Marque): THREE.CanvasTexture {
   };
   arrondi(8, 8, W - 16, H - 16, 24);
   const fond = g.createLinearGradient(0, 0, 0, H);
-  fond.addColorStop(0, '#13335a'); fond.addColorStop(1, '#06111f');
+  // Une offre déjà ouverte se reconnaît de loin : toute la carte prend la chaleur de l'ambre.
+  if (marque === 'vue') { fond.addColorStop(0, '#6a4210'); fond.addColorStop(1, '#2a1706'); }
+  else { fond.addColorStop(0, '#13335a'); fond.addColorStop(1, '#06111f'); }
   g.fillStyle = fond; g.fill();
   g.lineWidth = 7; g.strokeStyle = acc; g.shadowColor = acc; g.shadowBlur = 16; g.stroke(); g.shadowBlur = 0;
   const m = 28, larg = W - m * 2;
@@ -345,7 +347,7 @@ function Igloo({ offres, depuisVisite }: Props) {
     // Place de la carte dans son cube : au cœur de la glace, ou sortie devant quand on la lit (nette, sans reflets).
     const localCarte = new THREE.Matrix4(), posCarte = new THREE.Vector3(), rotCarte = new THREE.Quaternion(), tailleCarte = new THREE.Vector3(0.86, 0.84, 1);
     // La glace bleue mange le rose : on ravive les cartes prises dans la glace pour qu'elles gardent leur couleur.
-    const eclatNeuve = new THREE.Color(1.55, 1.15, 1.25), eclatVue = new THREE.Color(1.5, 1.25, 0.95), eclat = new THREE.Color(1.25, 1.1, 1.05), blanc = new THREE.Color(1, 1, 1);
+    const eclatNeuve = new THREE.Color(1.55, 1.15, 1.25), eclatVue = new THREE.Color(1.6, 1.3, 0.9), eclat = new THREE.Color(1.25, 1.1, 1.05), blanc = new THREE.Color(1, 1, 1);
     let cartes: THREE.Mesh[] = [];
     const viderCartes = () => {
       for (const c of cartes) {
@@ -453,7 +455,7 @@ function Igloo({ offres, depuisVisite }: Props) {
       for (let i = 0; i < N; i++) {
         const k = blocOffre[i]!;
         if (k < 0) rangSimple[i] = nbSimples++;
-        teinte.set(k < 0 ? '#c9e4fb' : vue[k] ? '#ffe7c2' : neuve[k] ? '#ffe3ee' : '#f2fbff');
+        teinte.set(k < 0 ? '#c9e4fb' : vue[k] ? '#ffbe73' : neuve[k] ? '#ffe3ee' : '#f2fbff');
         murs.setColorAt(i, teinte);
       }
       if (murs.instanceColor) murs.instanceColor.needsUpdate = true;
