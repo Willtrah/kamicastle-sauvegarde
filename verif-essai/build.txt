@@ -26,7 +26,7 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[35mstudio-BY-ytlEc.css                                          [39m[1m[2m 44.35 kB[22m[1m[22m[2m │ gzip:   9.78 kB[22m
 [2m../dist/[22m[2massets/[22m[35mhistorique18-NIwygXrB.css                                    [39m[1m[2m 60.11 kB[22m[1m[22m[2m │ gzip:  14.10 kB[22m
 [2m../dist/[22m[2massets/[22m[35mhistorique25-mmhPVyQp.css                                    [39m[1m[2m131.22 kB[22m[1m[22m[2m │ gzip:  28.46 kB[22m
-[2m../dist/[22m[2massets/[22m[35mindex-BzPUI0DN.css                                           [39m[1m[2m182.63 kB[22m[1m[22m[2m │ gzip:  38.76 kB[22m
+[2m../dist/[22m[2massets/[22m[35mindex-BB6K6iFO.css                                           [39m[1m[2m182.92 kB[22m[1m[22m[2m │ gzip:  38.81 kB[22m
 [2m../dist/[22m[2massets/[22m[36mpalette-BvAIKsOU.js                                          [39m[1m[2m  0.22 kB[22m[1m[22m[2m │ gzip:   0.18 kB[22m
 [2m../dist/[22m[2massets/[22m[36mimport-manuel-DzXE7yWq.js                                    [39m[1m[2m  0.87 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m
 [2m../dist/[22m[2massets/[22m[36mplanete-avancee-BZhEbnvP.js                                  [39m[1m[2m  2.98 kB[22m[1m[22m[2m │ gzip:   1.40 kB[22m
@@ -46,8 +46,8 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[36mconstellation-Dtq6mnTP.js                                    [39m[1m[2m 56.45 kB[22m[1m[22m[2m │ gzip:  18.77 kB[22m
 [2m../dist/[22m[2massets/[22m[36mhistorique18-CNUxnfqT.js                                     [39m[1m[2m105.80 kB[22m[1m[22m[2m │ gzip:  32.57 kB[22m
 [2m../dist/[22m[2massets/[22m[36mstudio-CKmLVhiy.js                                           [39m[1m[2m117.46 kB[22m[1m[22m[2m │ gzip:  37.86 kB[22m
-[2m../dist/[22m[2massets/[22m[36mindex-DlodGPi1.js                                            [39m[1m[2m155.60 kB[22m[1m[22m[2m │ gzip:  51.27 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-LilBzNIr.js                                            [39m[1m[2m155.60 kB[22m[1m[22m[2m │ gzip:  51.27 kB[22m
 [2m../dist/[22m[2massets/[22m[36mhistorique25-DBOXxVN0.js                                     [39m[1m[2m167.61 kB[22m[1m[22m[2m │ gzip:  54.90 kB[22m
 [2m../dist/[22m[2massets/[22m[36moffres-CjIB1Rv0.js                                           [39m[1m[2m355.25 kB[22m[1m[22m[2m │ gzip: 109.97 kB[22m
 [2m../dist/[22m[2massets/[22m[36mthree-igloo-DSiS3q4F.js                                      [39m[1m[2m493.72 kB[22m[1m[22m[2m │ gzip: 124.77 kB[22m
-[32m✓ built in 6.67s[39m
+[32m✓ built in 7.90s[39m
