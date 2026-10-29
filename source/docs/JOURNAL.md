@@ -625,3 +625,7 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
     - mouvement réduit activé pendant le gel : aucune animation CSS ;
     - pendant le flash : 6/6 textes de lecture au-dessus des couches, en Glace et en Nexus, au bureau et au téléphone.
   - Vitest 154/154 (après fusion de `main`).
+- **Correctif de la reprise du givre** (29 oct., 7 h 55) — revue Codex :
+  - **Cause** : `FrostDendrites` traitait tout front montant de `ice` (remontage après pause, retour d'onglet) comme une entrée en Glace, donc la croissance repartait.
+  - **Correction** : seule une vraie entrée (`freezing=true`) fait pousser le givre. Les autres cas restaurent le givre déjà formé : phase `sealed`, fenêtre de lecture ouverte, aucun flash, une image puis plus aucun dessin.
+  - **Onglet masqué** : le parent met en pause les animations CSS des couches (`.est-cachee`).
