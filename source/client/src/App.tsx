@@ -26,6 +26,7 @@ import { jouerCarillonKawaii, parlerVoixKami } from './utils/voix-kami';
 import { FondPhoto } from './decors';
 import { DecorPeint, type AmbianceDecor } from './v2/decor/DecorPeint';
 import { MotKami } from './v2/decor/MotKami';
+import { CouchesVivantes } from './v2/vivant/CouchesVivantes';
 import './v2/decor/raccord-lecture.css';
 import { TiroirAmbiance } from './v2/ambiance/TiroirAmbiance';
 import { FicheOffre } from './v2/fiche/FicheOffre';
@@ -248,6 +249,8 @@ export default function App() {
   const seuil=profil.score.seuil_pose_cle;
   const collecteReelle=(()=>{const ok=(sources?.sources??[]).filter(s=>s.statut==='ok'&&s.derniereVerification).map(s=>s.derniereVerification as string).sort();return ok.length?dateLisible(ok[ok.length-1]??null):null;})();
   const accueil=page==='today';
+  // Chaque scène 3D appartient à sa dimension : en la quittant, on revient à la planète orbitale.
+  useEffect(()=>{setSceneMode(m=>(m==='kami'&&!nexus)||(m==='sanctuaire'&&!eden)||(m==='igloo'&&!ice)?'planete':m);},[nexus,eden,ice]);
   const ambianceV2:AmbianceDecor=ice?'glace':eden?'sakura':nexus?'nexus':bureau?'bureau':'nuit';
   const enBureau=immersif&&ambianceV2==='bureau';
   const nbAccueil=enBureau?4:5;
@@ -270,6 +273,9 @@ export default function App() {
     {!ice&&!eden&&!nexus&&contenu.theme.fond==='photo'&&contenu.theme.photo
       ?<FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>
       :<DecorPeint ambiance={ambianceV2} pause={decorPause}/>}
+    {/* Le vivant de chaque dimension, par-dessus le tableau peint (pause : le tableau seul reste). */}
+    <CouchesVivantes ambiance={ambianceV2} pause={decorPause} dark={dark} gel={freezing} ouvertureNexus={nexusActivating}
+      etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
     {fusionGlobal>150&&<button type="button" className="nexus-reset-zero-banner" onClick={()=>reinitialiserFusionZero()} aria-label="Remettre immédiatement le compteur de Hz et la fusion à zéro">⚡ {Math.round(fusionGlobal*9.99).toLocaleString('fr-FR')} Hz · ⟲ REMETTRE À 0 Hz</button>}
     </>}
     <a className="skip" href="#contenu" onClick={e=>{e.preventDefault();heading.current?.focus();}}>Aller au contenu</a>
@@ -328,8 +334,9 @@ export default function App() {
               <button type="button" className={sceneMode==='astrolabe'?'is-active':''} aria-pressed={sceneMode==='astrolabe'} onClick={()=>setSceneMode('astrolabe')}>✦ Astrolabe 3D</button>
               <button type="button" className={sceneMode==='planete'?'is-active':''} aria-pressed={sceneMode==='planete'} onClick={()=>setSceneMode('planete')}>◌ Planète orbitale</button>
               <button type="button" className={sceneMode==='hologramme'?'is-active':''} aria-pressed={sceneMode==='hologramme'} onClick={()=>setSceneMode('hologramme')}>⬡ Hologramme du Nexus</button>
-              <button type="button" className={sceneMode==='kami'?'is-active':''} aria-pressed={sceneMode==='kami'} onClick={()=>setSceneMode('kami')}>✿ Planète Kami</button>
-              <button type="button" className={sceneMode==='sanctuaire'?'is-active':''} aria-pressed={sceneMode==='sanctuaire'} onClick={()=>{if(!eden)basculerEden();else setSceneMode('sanctuaire');}}>🌸 Arbre de Kami</button>
+              {/* Règle du propriétaire : chaque scène appartient à sa dimension (Planète Kami avec Nexus, Arbre avec Sakura, Igloo avec Glace). */}
+              {nexus&&<button type="button" className={sceneMode==='kami'?'is-active':''} aria-pressed={sceneMode==='kami'} onClick={()=>setSceneMode('kami')}>✿ Planète Kami</button>}
+              {eden&&<button type="button" className={sceneMode==='sanctuaire'?'is-active':''} aria-pressed={sceneMode==='sanctuaire'} onClick={()=>setSceneMode('sanctuaire')}>🌸 Arbre de Kami</button>}
               {ice&&<button type="button" className={sceneMode==='igloo'?'is-active':''} aria-pressed={sceneMode==='igloo'} onClick={()=>setSceneMode('igloo')}>❅ Igloo des offres</button>}
             </div>
             <svg className="field-guide" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:6},(_,i)=><rect key={i} x={24+i*26} y={18+i*15} width={552-i*52} height={268-i*30}/>)}<path d="M300 137v34M283 154h34"/></svg>
