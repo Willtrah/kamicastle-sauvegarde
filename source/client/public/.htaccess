@@ -1,0 +1,9 @@
+# Kami — cache du navigateur (29 octobre 2026).
+# Les pages HTML sont toujours revérifiées : après une publication, l'adresse normale charge la nouvelle version.
+# Lecture faite avant ajout : public_html ne contenait aucun .htaccess (rien d'existant à fusionner).
+# Les données de veille (JSON), le PHP et les médias ne sont pas touchés ici.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
