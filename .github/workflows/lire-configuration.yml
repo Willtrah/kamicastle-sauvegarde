@@ -1,16 +1,17 @@
 name: Lire la configuration du serveur
 # Lecture seule et ponctuelle : récupère les fichiers .htaccess de public_html (racine et dossiers du site)
-# pour préparer la correction du cache HTML sans écraser les règles existantes. Rien n'est envoyé au serveur ni commité.
+# pour préparer la correction du cache HTML sans écraser les règles existantes. Rien n'est envoyé au serveur ; le résultat est commité sur cette branche temporaire seulement.
 on:
   push:
     branches: [lire-configuration-serveur]
 permissions:
-  contents: read
+  contents: write
 concurrency: serveur
 jobs:
   lire:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
       - name: Copier les .htaccess (lecture seule)
         env:
@@ -26,5 +27,7 @@ jobs:
             lftp -u "Claude@kamicastle.art,$P" server702.web-hosting.com -e "$O; get /public_html/${d:+$d/}.htaccess -o conf/htaccess-${d:-racine}.txt; bye" >/dev/null 2>&1 || echo "absent" > conf/htaccess-${d:-racine}.txt
           done
           ls -la conf
-      - uses: actions/upload-artifact@v4
-        with: { name: configuration, path: conf, retention-days: 1 }
+      - name: Enregistrer sur cette branche temporaire seulement
+        run: |
+          git config user.name claude-bot; git config user.email noreply@anthropic.com
+          git add conf && git commit -m "configuration lue" && git push
