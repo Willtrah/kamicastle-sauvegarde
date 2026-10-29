@@ -12,7 +12,10 @@ import './decor-peint.css';
  * (--decor-lumiere, --decor-accent, --decor-ombre) sur la racine du document, pour que les
  * feuilles d'offres reçoivent la même lumière.
  */
-export type AmbianceDecor = 'nuit' | 'nexus' | 'glace' | 'sakura';
+export type AmbianceDecor = 'nuit' | 'nexus' | 'glace' | 'sakura' | 'bureau';
+
+/** Bureau : une photographie d'architecture, immobile. Pas de plan avant, pas de parallaxe, pas de châssis. */
+export const estPhotographie = (a: AmbianceDecor) => a === 'bureau';
 
 export interface PlaqueDecor {
   nom: string;
@@ -29,6 +32,7 @@ export const PLAQUES: Record<AmbianceDecor, PlaqueDecor> = {
   nexus: { nom: 'Nexus', cadrage: '4% 70%', cadrageTelephone: '84% 58%', lumiere: '#FF5A3C', accent: '#FF8A6B', ombre: '#120201' },
   glace: { nom: 'Glace', cadrage: '70% 60%', cadrageTelephone: '94% 56%', lumiere: '#8FE8F0', accent: '#E8F4FF', ombre: '#04122A' },
   sakura: { nom: 'Sakura', cadrage: '60% 62%', cadrageTelephone: '88% 58%', lumiere: '#F3C9E6', accent: '#F7B8D0', ombre: '#170A2A' },
+  bureau: { nom: 'Bureau', cadrage: '50% 55%', cadrageTelephone: '80% 50%', lumiere: '#E3B26B', accent: '#F2EEE6', ombre: '#0B0C10' },
 };
 
 /** Durée du changement de décor (châssis de théâtre), dessiné à 12 images par seconde. */
@@ -59,7 +63,7 @@ function Plaque({ ambiance, etat }: { ambiance: AmbianceDecor; etat: 'stable' | 
   return (
     <div className={`decor-plaque decor-plaque--${etat}`} data-ambiance={ambiance} style={style}>
       <img className="decor-fond" src={media(`${ambiance}.webp`)} alt="" decoding="async" draggable={false} data-prof="0.25" />
-      <img className="decor-avant" src={media(`${ambiance}-avant.webp`)} alt="" decoding="async" draggable={false} data-prof="1" />
+      {!estPhotographie(ambiance) && <img className="decor-avant" src={media(`${ambiance}-avant.webp`)} alt="" decoding="async" draggable={false} data-prof="1" />}
     </div>
   );
 }
@@ -82,7 +86,8 @@ export function DecorPeint({ ambiance, pause = false }: { ambiance: AmbianceDeco
     if (ambiance === avant) return;
     precedente.current = ambiance;
     window.clearTimeout(minuteur.current);
-    if (immediatRef.current) { setSortante(null); setAffichee(ambiance); return; }
+    // Bureau entre et sort sans châssis de théâtre : la photographie apparaît d'un coup.
+    if (immediatRef.current || estPhotographie(ambiance) || estPhotographie(avant)) { setSortante(null); setAffichee(ambiance); return; }
     setSortante(avant); setAffichee(ambiance);
     minuteur.current = window.setTimeout(() => setSortante(null), DUREE_CHASSIS);
   }, [ambiance]);
@@ -101,6 +106,7 @@ export function DecorPeint({ ambiance, pause = false }: { ambiance: AmbianceDeco
     };
   }, [affichee]);
 
+  const fixe = estPhotographie(affichee);
   // Parallaxe : seulement quand le pointeur bouge, jamais en pause, en mouvement réduit ou onglet masqué.
   // Dès que l'une de ces conditions apparaît, l'image en attente est annulée et les plans reviennent à zéro.
   useEffect(() => {
@@ -109,7 +115,7 @@ export function DecorPeint({ ambiance, pause = false }: { ambiance: AmbianceDeco
     // La préférence est relue en direct à chaque image : aucune image ne peut partir entre son
     // changement et le nouveau rendu de React.
     const q = requeteMouvement();
-    const actif = () => !immediat && !q?.matches && !document.hidden;
+    const actif = () => !immediat && !fixe && !q?.matches && !document.hidden;
     const appliquer = () => {
       for (const img of el.querySelectorAll<HTMLElement>('[data-prof]')) {
         const k = Number(img.dataset.prof);
@@ -141,7 +147,7 @@ export function DecorPeint({ ambiance, pause = false }: { ambiance: AmbianceDeco
       q?.removeEventListener?.('change', preference);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [immediat]);
+  }, [immediat, fixe]);
 
   return (
     <div ref={racine} className={`decor-peint${pause ? ' est-en-pause' : ''}`} aria-hidden="true">
