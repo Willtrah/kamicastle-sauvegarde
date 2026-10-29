@@ -21,7 +21,7 @@ const TEXTES: Record<AmbianceDecor, { phrase: string; vie: string; entrer: strin
 /** Durée de l'agrandissement du châssis choisi jusqu'au plein écran. */
 export const DUREE_ENTREE = 760;
 
-const media = (a: AmbianceDecor) => `${import.meta.env.BASE_URL}media/v2/${a}.webp`;
+const media = (a: AmbianceDecor) => `${import.meta.env.BASE_URL}media/v2/${a}.webp?v=20261029b`;
 const reduit = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 
 /** Graines déterministes : les miniatures sont identiques d'une ouverture à l'autre. */
