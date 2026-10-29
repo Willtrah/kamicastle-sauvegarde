@@ -28,26 +28,26 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[35mhistorique18-NIwygXrB.css                                    [39m[1m[2m 60.11 kB[22m[1m[22m[2m │ gzip:  14.10 kB[22m
 [2m../dist/[22m[2massets/[22m[35mhistorique25-mmhPVyQp.css                                    [39m[1m[2m131.22 kB[22m[1m[22m[2m │ gzip:  28.46 kB[22m
 [2m../dist/[22m[2massets/[22m[35mindex-BMWYOtoc.css                                           [39m[1m[2m199.58 kB[22m[1m[22m[2m │ gzip:  41.49 kB[22m
-[2m../dist/[22m[2massets/[22m[36mpalette-O-4BKvgs.js                                          [39m[1m[2m  0.22 kB[22m[1m[22m[2m │ gzip:   0.18 kB[22m
+[2m../dist/[22m[2massets/[22m[36mpalette-CoKdyq6w.js                                          [39m[1m[2m  0.22 kB[22m[1m[22m[2m │ gzip:   0.18 kB[22m
 [2m../dist/[22m[2massets/[22m[36mimport-manuel-DzXE7yWq.js                                    [39m[1m[2m  0.87 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m
-[2m../dist/[22m[2massets/[22m[36mplanete-avancee-CgOFBiVj.js                                  [39m[1m[2m  2.98 kB[22m[1m[22m[2m │ gzip:   1.40 kB[22m
+[2m../dist/[22m[2massets/[22m[36mplanete-avancee-B0fy2q20.js                                  [39m[1m[2m  2.98 kB[22m[1m[22m[2m │ gzip:   1.40 kB[22m
 [2m../dist/[22m[2massets/[22m[36mErrorBoundary-Diq1Kq0s.js                                    [39m[1m[2m  3.53 kB[22m[1m[22m[2m │ gzip:   1.74 kB[22m
 [2m../dist/[22m[2massets/[22m[36msound-9dkHAdEa.js                                            [39m[1m[2m 12.87 kB[22m[1m[22m[2m │ gzip:   4.50 kB[22m
-[2m../dist/[22m[2massets/[22m[36mSanctuaireKami-DmLyjbMs.js                                   [39m[1m[2m 12.94 kB[22m[1m[22m[2m │ gzip:   5.29 kB[22m
-[2m../dist/[22m[2massets/[22m[36mPoseCle-DanNCIce.js                                          [39m[1m[2m 18.80 kB[22m[1m[22m[2m │ gzip:   7.27 kB[22m
-[2m../dist/[22m[2massets/[22m[36mAssistante-DcO82y3A.js                                       [39m[1m[2m 19.98 kB[22m[1m[22m[2m │ gzip:   7.28 kB[22m
-[2m../dist/[22m[2massets/[22m[36mTableLumineuse-BuOXwPPE.js                                   [39m[1m[2m 21.36 kB[22m[1m[22m[2m │ gzip:   8.16 kB[22m
+[2m../dist/[22m[2massets/[22m[36mSanctuaireKami-CRQsaE5R.js                                   [39m[1m[2m 12.94 kB[22m[1m[22m[2m │ gzip:   5.29 kB[22m
+[2m../dist/[22m[2massets/[22m[36mPoseCle-1PgYCzcD.js                                          [39m[1m[2m 19.18 kB[22m[1m[22m[2m │ gzip:   7.36 kB[22m
+[2m../dist/[22m[2massets/[22m[36mAssistante-DyawYBHS.js                                       [39m[1m[2m 19.98 kB[22m[1m[22m[2m │ gzip:   7.28 kB[22m
+[2m../dist/[22m[2massets/[22m[36mTableLumineuse-i8RAje5J.js                                   [39m[1m[2m 21.36 kB[22m[1m[22m[2m │ gzip:   8.16 kB[22m
 [2m../dist/[22m[2massets/[22m[36mIgloo-BgA2_zhv.js                                            [39m[1m[2m 22.68 kB[22m[1m[22m[2m │ gzip:   9.85 kB[22m
-[2m../dist/[22m[2massets/[22m[36mIgloo-REDWM9Bm.js                                            [39m[1m[2m 22.78 kB[22m[1m[22m[2m │ gzip:   9.91 kB[22m
-[2m../dist/[22m[2massets/[22m[36massistant-chambre-B-ySKd7V.js                                [39m[1m[2m 35.14 kB[22m[1m[22m[2m │ gzip:  12.89 kB[22m
-[2m../dist/[22m[2massets/[22m[36mPlaneteKami-BYznTlPC.js                                      [39m[1m[2m 40.83 kB[22m[1m[22m[2m │ gzip:  15.52 kB[22m
+[2m../dist/[22m[2massets/[22m[36mIgloo-CbDdLVPe.js                                            [39m[1m[2m 22.78 kB[22m[1m[22m[2m │ gzip:   9.91 kB[22m
+[2m../dist/[22m[2massets/[22m[36massistant-chambre-Bp1dzoZg.js                                [39m[1m[2m 35.14 kB[22m[1m[22m[2m │ gzip:  12.89 kB[22m
+[2m../dist/[22m[2massets/[22m[36mPlaneteKami-BVwZpzSt.js                                      [39m[1m[2m 40.83 kB[22m[1m[22m[2m │ gzip:  15.52 kB[22m
 [2m../dist/[22m[2massets/[22m[36mcommentaires-planete-NP52WIJg.js                             [39m[1m[2m 43.34 kB[22m[1m[22m[2m │ gzip:  16.32 kB[22m
-[2m../dist/[22m[2massets/[22m[36mPlaneteKami-Do6ASWds.js                                      [39m[1m[2m 44.05 kB[22m[1m[22m[2m │ gzip:  16.75 kB[22m
+[2m../dist/[22m[2massets/[22m[36mPlaneteKami-C3M9vlXq.js                                      [39m[1m[2m 44.05 kB[22m[1m[22m[2m │ gzip:  16.75 kB[22m
 [2m../dist/[22m[2massets/[22m[36mconstellation-CiFDOObT.js                                    [39m[1m[2m 56.45 kB[22m[1m[22m[2m │ gzip:  18.77 kB[22m
 [2m../dist/[22m[2massets/[22m[36mhistorique18-CNUxnfqT.js                                     [39m[1m[2m105.80 kB[22m[1m[22m[2m │ gzip:  32.57 kB[22m
-[2m../dist/[22m[2massets/[22m[36mstudio-DAHZvnnv.js                                           [39m[1m[2m117.49 kB[22m[1m[22m[2m │ gzip:  37.87 kB[22m
-[2m../dist/[22m[2massets/[22m[36mindex-B7tG2uDH.js                                            [39m[1m[2m165.07 kB[22m[1m[22m[2m │ gzip:  53.89 kB[22m
-[2m../dist/[22m[2massets/[22m[36mhistorique25-CTF4xCGK.js                                     [39m[1m[2m167.61 kB[22m[1m[22m[2m │ gzip:  54.90 kB[22m
+[2m../dist/[22m[2massets/[22m[36mstudio-DmVS9dLd.js                                           [39m[1m[2m117.49 kB[22m[1m[22m[2m │ gzip:  37.87 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-COXPpO-8.js                                            [39m[1m[2m165.07 kB[22m[1m[22m[2m │ gzip:  53.89 kB[22m
+[2m../dist/[22m[2massets/[22m[36mhistorique25-CDq2HlUO.js                                     [39m[1m[2m167.61 kB[22m[1m[22m[2m │ gzip:  54.90 kB[22m
 [2m../dist/[22m[2massets/[22m[36moffres-CjIB1Rv0.js                                           [39m[1m[2m355.25 kB[22m[1m[22m[2m │ gzip: 109.97 kB[22m
 [2m../dist/[22m[2massets/[22m[36mthree-igloo-DSiS3q4F.js                                      [39m[1m[2m493.72 kB[22m[1m[22m[2m │ gzip: 124.77 kB[22m
-[32m✓ built in 9.54s[39m
+[32m✓ built in 5.90s[39m
