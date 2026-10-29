@@ -53,9 +53,10 @@ export default function PoseCle() {
         <dl className="pc-compteurs">
           <div><dt>secondes</dt><dd>{secondes}</dd></div>
           <div><dt>points</dt><dd>{e?.total ?? 0}</dd></div>
-          <div><dt>pièces justes</dt><dd>{e?.justes ?? 0}/{e?.nbPieces ?? 10}</dd></div>
+          {!fin && <div><dt>pièces justes</dt><dd>{e?.justes ?? 0}/{e?.nbPieces ?? 10}</dd></div>}
         </dl>
-        <div className="pc-justesse" aria-hidden="true"><i style={{ width: `${Math.round((e?.jauge ?? 0) * 100)}%` }} /></div>
+        {/* Pendant la scène, le pantin rejoue tes poses : la justesse n'a plus de sens, on la retire. */}
+        {!fin && <div className="pc-justesse" aria-hidden="true"><i style={{ width: `${Math.round((e?.jauge ?? 0) * 100)}%` }} /></div>}
         {/* Annonce discrète pour les lecteurs d'écran : résultat de chaque validation. */}
         <p className="sr-only" role="status" aria-live="polite">{e?.bandeau ? `${e.bandeau}, ${e.scorePose ?? 0} % de justesse.` : ''}</p>
 
