@@ -452,3 +452,4 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Filtre : « Animator » (anglais, allemand) sans aucun signe de 3D ni d’effets visuels gagne un point (souvent un poste 2D non précisé) ; pas pour « animateur » (loisirs).
 - Careerjet, Reed et Bundesagentur lus en parallèle (`http_multi` accepte des en-têtes) pour tenir dans la durée d’une relecture.
 - `tests/orientation.php` (6 contrôles).
+
