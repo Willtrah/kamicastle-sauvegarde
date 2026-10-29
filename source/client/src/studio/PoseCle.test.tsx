@@ -6,7 +6,7 @@ import { Partie, type EtatPartie } from './pose-cle/partie';
 import { ecart, IDS } from './pose-cle/rig';
 
 beforeEach(() => { vi.useFakeTimers(); });
-afterEach(() => { cleanup(); vi.useRealTimers(); });
+afterEach(() => { cleanup(); document.body.replaceChildren(); vi.useRealTimers(); });
 
 function partie() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -36,16 +36,16 @@ describe('Pose clé : une partie', () => {
   });
 
   it('la scène garde la pose réellement faite, avec son écart', () => {
-    const { p, dernier, piece } = partie();
+    const { p, dernier } = partie();
     p.niveauSuivant();
-    p.poserSurCible();
     const cible = p.cibleCourante();
-    // Trois degrés d'écart sur le bras : la pose reste retenue, mais elle n'est plus la cible.
-    for (let i = 0; i < 3; i++) fireEvent.keyDown(piece('tete'), { key: 'ArrowRight', shiftKey: true });
+    // Vingt degrés d'écart sur la tête : la pose reste retenue (plus de 80 %), mais elle n'est plus la cible.
+    p.poserSurCible({ tete: 20 });
     p.valider(false);
+    expect(dernier().bandeau).toBe('Pose retenue');
     expect(dernier().scorePose).toBeGreaterThanOrEqual(80);
     const faite = p.posesFaites()[0]!;
-    expect(ecart(faite.tete, cible.tete)).toBeGreaterThan(0);
+    expect(ecart(faite.tete, cible.tete)).toBeCloseTo(20);
     for (const id of IDS) if (id !== 'tete') expect(faite[id]).toBeCloseTo(cible[id]);
     p.detruire();
   });

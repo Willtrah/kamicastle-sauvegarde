@@ -170,16 +170,15 @@ export class Partie {
   }
 
   private publier(p: Partial<EtatPartie>) {
-    const pose = NIVEAUX[this.niv]!.poses[this.etape], nb = NIVEAUX[this.niv]!.poses.length;
+    const niveau = NIVEAUX[this.niv]!, pose = niveau.poses[this.etape], nb = niveau.poses.length, avant = this.etat;
     this.etat = {
-      niveau: this.niv, nomNiveau: NIVEAUX[this.niv]!.nom, apprendre: !!NIVEAUX[this.niv]!.apprendre, etape: this.etape, nbPoses: nb,
-      nomPose: pose ? (nb > 1 ? `Pose ${this.etape + 1} sur ${nb} : ` : '') + pose.nom : '', consigne: pose?.aide ?? CONSIGNE,
-      secondes: 0, total: this.total, justes: 0, nbPieces: IDS.length, jauge: 0, fugitif: this.fugitif, scorePose: null, bandeau: null, fin: null,
-      ...this.etat, ...p,
+      secondes: avant?.secondes ?? 0, justes: avant?.justes ?? 0, jauge: avant?.jauge ?? 0,
+      scorePose: avant?.scorePose ?? null, bandeau: avant?.bandeau ?? null, fin: avant?.fin ?? null,
+      ...p,
+      niveau: this.niv, nomNiveau: niveau.nom, apprendre: !!niveau.apprendre, etape: this.etape, nbPoses: nb,
+      nomPose: pose ? (nb > 1 ? `Pose ${this.etape + 1} sur ${nb} : ` : '') + pose.nom : '',
+      consigne: pose?.aide ?? CONSIGNE, total: this.total, nbPieces: IDS.length, fugitif: this.fugitif,
     };
-    this.etat.total = this.total; this.etat.fugitif = this.fugitif; this.etat.niveau = this.niv; this.etat.etape = this.etape;
-    this.etat.nomNiveau = NIVEAUX[this.niv]!.nom; this.etat.nbPoses = nb; this.etat.apprendre = !!NIVEAUX[this.niv]!.apprendre;
-    if (pose) { this.etat.nomPose = (nb > 1 ? `Pose ${this.etape + 1} sur ${nb} : ` : '') + pose.nom; this.etat.consigne = pose.aide ?? CONSIGNE; }
     this.o.onEtat({ ...this.etat });
   }
 
@@ -313,8 +312,12 @@ export class Partie {
   basculerFantome() { this.remettre(); this.fugitif = !this.fugitif; this.etape = Math.min(this.etape, NIVEAUX[this.niv]!.poses.length - 1); this.chargerPose(); }
   niveauSuivant() { this.remettre(); this.niv = (this.niv + 1) % NIVEAUX.length; this.etape = 0; this.total = 0; this.poses = []; this.abs = { ...REPOS }; this.chargerPose(); }
 
-  /** Banc de test uniquement : pose le pantin exactement sur la cible. */
-  poserSurCible() { this.abs = { ...this.cible }; this.rendre(); }
+  /** Banc de test uniquement : pose le pantin sur la cible, avec un écart éventuel (degrés) sur certaines pièces. */
+  poserSurCible(decalage: Partial<Angles> = {}) {
+    let A = { ...this.cible };
+    for (const [id, d] of Object.entries(decalage) as [PieceId, number][]) A = tourner(A, id, A[id] + d);
+    this.abs = A; this.rendre();
+  }
   /** Banc de test uniquement. */
   cibleCourante(): Angles { return { ...this.cible }; }
   /** Banc de test uniquement. */
