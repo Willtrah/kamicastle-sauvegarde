@@ -533,3 +533,16 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - Ne sont pas touchés : les JSON de veille, le PHP et les médias.
 - **Transport** : Vite copie `public/` avec les fichiers cachés. L'artefact de publication a `include-hidden-files: true`, et `lftp mirror -R` envoie les fichiers cachés.
 - **À vérifier après publication** : en-têtes de `/`, `index.html`, une archive HTML, un asset et `data/offres.json` ; rechargement de l'adresse normale.
+
+## Cache HTML (branche v2-cache-html) — 29 octobre 2026, 4 h 15
+- **Agent** : Claude (Opus 5.5).
+- **Constat** :
+  - après la publication de Bureau, le navigateur du propriétaire servait encore l'ancien `index.html`, qui appelait l'ancien code ;
+  - Codex a confirmé par une lecture HTTP directe que le serveur LiteSpeed n'envoie aucun `Cache-Control` sur l'accueil.
+- **Lecture du serveur** : workflow ponctuel, en lecture seule, sur une branche temporaire. Il n'existe **aucun `.htaccess`** dans `public_html` ni dans ses dossiers (`veille`, `chambre`, `planete`, `data`, `assets`, `media`). Le premier fichier ne risque donc d'écraser aucune règle.
+- **Correctif** :
+  - `client/public/.htaccess` : `Cache-Control: no-cache` sur les `.html` (revalidation à chaque visite ; les validateurs sont gardés) ;
+  - `client/public/assets/.htaccess` : `max-age` d'un an et `immutable`, seulement sur les fichiers nommés par empreinte.
+  - Les JSON de veille, le PHP et les médias ne sont pas touchés.
+- **Transport** : la publication envoie les fichiers cachés (`include-hidden-files: true`, puis `lftp mirror -R`).
+- **Reste** : la branche temporaire `lire-configuration-serveur` n'a pas pu être supprimée depuis mon environnement (droits refusés). Elle ne contient que la liste de `public_html` et des fichiers « absent ». Elle est à supprimer à la main sur GitHub.
