@@ -1,0 +1,31 @@
+drwxr-x--- 3253     99                Oct 29 02:26 /public_html/./
+drwx--x--x 3253     3252              Oct 28 10:17 /public_html/../
+drwxr-xr-x 3253     3252              Oct 18 13:57 /public_html/.well-known/
+-rw-r--r-- 3253     3252        24184 Oct 13 14:57 /public_html/app.js
+drwxr-xr-x 3253     3252              Oct 29 02:27 /public_html/assets/
+drwxr-xr-x 3253     3252              Oct 29 02:27 /public_html/audio/
+drwxr-xr-x 3253     3252              Oct 13 10:46 /public_html/cgi-bin/
+drwxr-xr-x 3253     3252              Oct 29 02:28 /public_html/chambre/
+-rw-r--r-- 3253     3252         3884 Oct 13 13:45 /public_html/cinema-renderer.js
+-rw-r--r-- 3253     3252         1264 Oct 13 11:53 /public_html/cinema-state.mjs
+-rw-r--r-- 3253     3252        10339 Oct 13 13:45 /public_html/cinema.css
+-rw-r--r-- 3253     3252         7666 Oct 13 12:07 /public_html/cinema.js
+-rw-r--r-- 3253     3252         1126 Oct 29 02:26 /public_html/constellation.html
+drwxr-xr-x 3253     3252              Oct 29 02:28 /public_html/data/
+-rw-r--r-- 3253     3252          496 Oct 29 02:26 /public_html/favicon.svg
+-rw-r--r-- 3253     3252         7161 Oct 13 12:03 /public_html/garment.js
+-rw-r--r-- 3253     3252          539 Oct 29 02:26 /public_html/historique-20261018.html
+-rw-r--r-- 3253     3252          764 Oct 29 02:26 /public_html/historique-20261025.html
+-rw-r--r-- 3253     3252         1466 Oct 29 02:26 /public_html/index.html
+drwxr-xr-x 3253     3252              Oct 29 02:28 /public_html/media/
+-rw-r--r-- 3253     3252         2442 Oct 13 11:56 /public_html/motion.js
+drwxr-xr-x 3253     3252              Apr  9  2024 /public_html/nc_assets/
+-rw-r--r-- 3253     3252         5106 May 17  2023 /public_html/parking-page.shtml
+-rw-r--r-- 3253     3252          303 Oct 13 14:56 /public_html/payment-config.mjs
+-rw-r--r-- 3253     3252         2413 Oct 13 14:56 /public_html/payment.mjs
+drwxr-xr-x 3253     3252              Oct 29 02:29 /public_html/planete/
+-rw-r--r-- 3253     3252        11834 Oct 13 10:51 /public_html/premium.css
+-rw-r--r-- 3253     3252         8345 Oct 13 02:58 /public_html/store.mjs
+-rw-r--r-- 3253     3252        36687 Oct 12 21:13 /public_html/styles.css
+drwxr-xr-x 3253     3252              Oct 29 02:29 /public_html/veille/
+drwxr-xr-x 3253     3252              Oct 13 12:27 /public_html/vendor/
