@@ -629,3 +629,19 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - **Cause** : `FrostDendrites` traitait tout front montant de `ice` (remontage après pause, retour d'onglet) comme une entrée en Glace, donc la croissance repartait.
   - **Correction** : seule une vraie entrée (`freezing=true`) fait pousser le givre. Les autres cas restaurent le givre déjà formé : phase `sealed`, fenêtre de lecture ouverte, aucun flash, une image puis plus aucun dessin.
   - **Onglet masqué** : le parent met en pause les animations CSS des couches (`.est-cachee`).
+
+## Bureau — verre clair (branche v2-bureau-verre-clair, PR à valider par Codex) — 29 octobre 2026, 9 h
+- **Agent** : Claude (Opus 5.5).
+- **Demande** : celle du propriétaire, validée par Codex. Plus de transparence, comme dans la vidéo de référence.
+- **Valeurs**, appliquées seulement si le navigateur sait flouter (`@supports`) ; sinon, les panneaux denses existants restent en repli opaque :
+  - **Panneaux, barre, indicateurs et navigation** : teinte à 30 %, au lieu de 62 %.
+  - **Fiches** : 52 %, au lieu de 88 %.
+  - **Flou et saturation** : flou de 30 px, saturation à 140 %.
+  - **Bords** : liseré clair d'un pixel, reflet dégradé en haut du panneau.
+- **Papier clair** : verre à 78 % et fiches à 86 %. L'ambre des scores passe à #744A0E.
+- **Correction** : le bouton « Voir la fiche » prenait sa couleur de texte du fond de la fiche, devenu translucide. Son encre est maintenant pleine.
+- **Contraste**, mesuré sur la photographie réelle, à 390 et 1440 px, en sombre et en clair, sur l'accueil et Offres :
+  - **Sombre** : 5,26:1 au minimum.
+  - **Clair** : 4,82:1 au minimum.
+  - **Tri par score avec une fiche gardée** : 5,30:1 en sombre. En clair, 4,48:1 avant le changement d'ambre, à remesurer.
+- **Mise en page** : aucun débordement. Première fiche à 336 px au téléphone, comme avant.

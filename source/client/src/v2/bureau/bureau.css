@@ -26,7 +26,7 @@ html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"]{
   --bureau-bord:rgba(18,19,24,.14);
   --lecture-encre:#16171D;
   --lecture-encre-douce:#45474F;
-  --bureau-ambre:#8A5A14;
+  --bureau-ambre:#744A0E;
 }
 
 /* Voile de lecture : sombre à gauche, la baie reste dégagée à droite. */
