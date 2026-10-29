@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { PresentationSite, lirePresentation, type Presentation } from './components/PresentationSite';
+import { lirePresentation, type Presentation } from './components/PresentationSite';
 import { SignatureKami } from './components/SignatureKami';
 import { GlypheAtelier } from './components/GlypheAtelier';
 import { ambianceEnPause, reglerPauseAmbiance, EVENEMENT_AMBIANCE } from './components/FondCinema';
@@ -27,11 +27,12 @@ import { FondPhoto } from './decors';
 import { DecorPeint, type AmbianceDecor } from './v2/decor/DecorPeint';
 import { MotKami } from './v2/decor/MotKami';
 import './v2/decor/raccord-lecture.css';
+import { TiroirAmbiance } from './v2/ambiance/TiroirAmbiance';
+import './v2/ambiance/premier-ecran.css';
 import { urlMedia } from './studio/api';
 import { appliquerFusion, appliquerTeinte, ecouterNexus, ecouterTeinteVisiteur, ecrireTeinteVisiteur, lireFusion, lireNexus, lireTeinteVisiteur, reinitialiserFusionZero, teinteAffichee } from './nexus';
 import { KamiBaladeuse } from './components/KamiBaladeuse';
 import { appliquerPalettePerso } from './palette';
-import { InterrupteurMode } from './components/Modes';
 import { BoutonTeinte } from './components/BoutonTeinte';
 import { Ed, useStudio } from './studio/Studio';
 import { Atelier } from './studio/Atelier';
@@ -240,6 +241,12 @@ export default function App() {
   const collecteReelle=(()=>{const ok=(sources?.sources??[]).filter(s=>s.statut==='ok'&&s.derniereVerification).map(s=>s.derniereVerification as string).sort();return ok.length?dateLisible(ok[ok.length-1]??null):null;})();
   const accueil=page==='today';
   const ambianceV2:AmbianceDecor=ice?'glace':eden?'sakura':nexus?'nexus':'nuit';
+  /** Un seul décor à la fois : on éteint l'ancien mode et on allume le nouveau avec ses bascules existantes. */
+  const choisirAmbiance=(a:AmbianceDecor)=>{
+    if(a===ambianceV2)return;
+    if(a==='nexus')basculerNexus();else if(a==='glace')basculerGlace();else if(a==='sakura')basculerEden();
+    else if(nexus)basculerNexus();else if(ice)basculerGlace();else if(eden)basculerEden();
+  };
   const isFloreActive=f.specialites.length===2&&f.specialites.includes('video_mapping')&&f.specialites.includes('layout_posing');
 
   return <>
@@ -263,19 +270,14 @@ export default function App() {
       <header className="topbar">
         <span className="topbar-identite"><SignatureKami poseCle={pertinentes>0} animation={immersif}/><span><strong className={`nom-site-texte${contenu.site.nom.trim().toLowerCase()==='kami'?' est-nom-defaut':''}`}><Ed k="site.nom" def="Kami"/></strong><Ed k="topbar.titre" def="Observatoire Studio"/> · <strong>Joanna Albert</strong></span></span>
         <div className="topbar-actions">
-          <PresentationSite value={presentation} onChange={setPresentation}/>
-          {immersif&&<BoutonTeinte teinte={teinte} onTeinte={ecrireTeinteVisiteur} variante="barre"/>}
-          {immersif&&<button type="button" className="studio-sound decor-pause" aria-pressed={decorPause} onClick={()=>reglerPauseAmbiance(!decorPause)} title={decorPause?'Reprendre le mouvement du décor':'Mettre le décor en pause'}>{decorPause?'Reprendre le décor':'Pause du décor'}</button>}
-          <button type="button" className="studio-sound" aria-pressed={soundOn} onClick={()=>{const enabled=!soundOn;setStudioSoundEnabled(enabled);setSoundOn(enabled);}} title="Activer ou couper les sons du studio">{soundOn?'Son activé':'Son coupé'}</button>
-          <a className="chambre-entree" href="#chambre"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-5-5 3-3m0 6 3-3"/></svg></span> Ma chambre</a><a className="studio-mode-link" href="constellation.html">Constellation</a>
+          <TiroirAmbiance immersif={immersif} ambiance={ambianceV2} onAmbiance={choisirAmbiance}
+            sombre={dark} onSombre={choisirTheme} pause={decorPause} onPause={reglerPauseAmbiance}
+            son={soundOn} onSon={enabled=>{setStudioSoundEnabled(enabled);setSoundOn(enabled);}}
+            presentation={presentation} onPresentation={setPresentation}
+            teinte={<BoutonTeinte teinte={teinte} onTeinte={ecrireTeinteVisiteur} variante="barre"/>}/>
+          {immersif&&<button type="button" className="studio-sound decor-pause" aria-pressed={decorPause} onClick={()=>reglerPauseAmbiance(!decorPause)} aria-label={decorPause?'Reprendre le mouvement du décor':'Mettre le décor en pause'}><span aria-hidden="true" className="decor-pause-icone">{decorPause?'▶':'❚❚'}</span><span className="decor-pause-texte">{decorPause?'Reprendre':'Pause'}</span></button>}
+          <a className="chambre-entree" href="#chambre"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-5-5 3-3m0 6 3-3"/></svg></span> <span className="chambre-texte">Ma chambre</span></a>
         </div>
-        {immersif&&<div className="modes-barre" role="group" aria-label="Modes du site">
-          <span className="modes-etiquette">Modes<small>{[nexus,ice,eden,!dark].filter(Boolean).length===0?'aucun mode actif':[nexus,ice,eden,!dark].filter(Boolean).length===1?'1 mode actif':`${[nexus,ice,eden,!dark].filter(Boolean).length} modes actifs`}</small></span>
-          <InterrupteurMode titre="Mode Nexus" detail="Planète & pluie de lumière" variante="nexus" etat={nexus} onChange={()=>basculerNexus()} icone={<NexusIcon/>}/>
-          <InterrupteurMode titre="Dimension de Glace" detail="Blizzard, cristaux & aurores" variante="glace" etat={ice} onChange={basculerGlace} icone={<IceIcon/>}/>
-          <InterrupteurMode titre="Sanctuaire Sakura" detail="Cerisiers, carpes koï & lucioles" variante="eden" etat={eden} onChange={basculerEden} icone={<SakuraIcon/>}/>
-          <InterrupteurMode titre="Papier clair" detail="Atelier lumineux" variante="clair" etat={!dark} onChange={()=>choisirTheme(!dark)} icone={<Icon nom="theme"/>}/>
-        </div>}
       </header>
       {dataError&&<p className="error" role="alert">{dataError}</p>}{storageError&&<p className="error" role="alert">{storageError}</p>}<div className="notice" role="status" aria-live="polite">{notice}</div>
       {accueil?<>
@@ -369,7 +371,8 @@ export default function App() {
       {page==='chambre'&&<Chambre headingRef={heading}/>}
       {(page==='today'||page==='offres')&&<div className="board">
         <section className={`filters${filtersOpen?' is-expanded':''}`} aria-label="Filtrer les offres">
-          <button className="filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="filter-fields" onClick={()=>setFiltersOpen(v=>!v)}>Affiner la sélection <span>{filtersOpen?'−':'+'}</span></button>
+          <div className="filtres-rapides"><input type="search" className="recherche-rapide" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Poste, studio, logiciel…" aria-label="Rechercher une offre"/>
+          <button className="filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="filter-fields" onClick={()=>setFiltersOpen(v=>!v)}>Affiner la sélection <span>{filtersOpen?'−':'+'}</span></button></div>
           <div id="filter-fields" className="filter-fields">
           <div className="filters-head"><h2>Spécialités <span>Calques</span></h2><button className="text-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Réinitialiser</button></div>
           <div className="layer-list">{parCalque.map(({s,n})=>{const actif=f.specialites.includes(s),visible=!f.specialites.length||actif;return <button key={s} className="layer" aria-pressed={actif} onClick={()=>filtre('specialites',actif?f.specialites.filter(v=>v!==s):[...f.specialites,s])}><Oeil ouvert={visible}/><i className={`swatch ${s}`}/><span className="layer-name">{LIBELLE_SPECIALITE[s]}</span><span className="layer-count">{n}<span className="sr-only"> offre(s)</span></span></button>;})}</div>
@@ -385,14 +388,14 @@ export default function App() {
           </details>
           <div className="results-heading">
             <h2>{selection?'Ma sélection':accueil?'À l’affiche':'Les résultats'} <span>{visibles.length}</span></h2>
-            <p>{tri==='recent'?(accueil&&immersif&&visibles.length>5?`Les 5 plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):(accueil&&immersif&&visibles.length>5?`Les 5 meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
+            <p className="results-ordre">{tri==='recent'?(accueil&&immersif&&visibles.length>5?`Les 5 plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):(accueil&&immersif&&visibles.length>5?`Les 5 meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
             <div className="results-heading-actions">
               <div className="tri-bascule" role="group" aria-label="Ordre des annonces">
                 <button type="button" aria-pressed={tri==='score'} onClick={()=>setTri('score')}>Meilleur score</button>
                 <button type="button" aria-pressed={tri==='recent'} onClick={()=>setTri('recent')}>Plus récentes</button>
               </div>
               <button type="button" className={`selection-filter-pill ${selection?'is-active':''}`} aria-pressed={selection} onClick={()=>setSelection(v=>!v)}>
-                <span aria-hidden="true">★</span> Ma sélection <strong>{sauvees}</strong>
+                <span aria-hidden="true">★</span> <span className="selection-texte">Ma sélection</span> <strong>{sauvees}</strong>
               </button>
               {accueil&&<a className="text-link" href="#offres">Toutes les offres</a>}
             </div>

@@ -1,0 +1,104 @@
+/* Lot L1 V2 — premier écran utile.
+   Barre du haut en une ligne (Ambiance, pause, chambre) ; sur téléphone, la recherche et le tri
+   restent visibles et la première offre arrive avant le défilement. Rien n'est supprimé : les
+   éléments secondaires de l'accueil passent seulement après les offres. */
+
+.filtres-rapides{display:contents}
+.recherche-rapide{display:none}
+.decor-pause-icone{font-size:.8em;letter-spacing:-.1em}
+.decor-pause{display:inline-flex;align-items:center;gap:8px}
+
+@media (max-width:700px){
+  /* Barre du haut : une seule ligne de boutons de 44 px. */
+  .shell .topbar{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 10px;margin-bottom:12px}
+  .shell .topbar-identite{width:auto;flex:0 1 auto;min-width:0}
+  .shell .topbar-identite > span:last-child{display:none}
+  .shell .topbar-actions{flex-wrap:nowrap;justify-content:flex-end;gap:8px}
+  .shell .topbar-actions .decor-pause,.shell .topbar-actions .chambre-entree{min-width:44px;min-height:44px;justify-content:center;padding:0 12px}
+  .decor-pause-texte,.chambre-texte{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* Page Offres : titre compact, recherche et filtres sur une ligne, tri visible, historique après la liste. */
+  .shell[data-page="offres"] .page-heading{padding-top:4px;padding-bottom:6px}
+  .shell[data-page="offres"] .page-heading .page-context{display:none}
+  /* Fraîcheur des annonces en une ligne compacte (« 196 annonces vérifiées, relue il y a 2 h ») ;
+     Actualiser et Sources restent sur l'accueil et dans la page Sources. */
+  .shell[data-page="offres"] .page-heading .veille-ligne{display:flex;align-items:center;gap:8px;margin:4px 0 0;padding:0;border:0;background:none;font-size:.8rem;min-height:0}
+  .shell[data-page="offres"] .page-heading .veille-texte{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shell[data-page="offres"] .page-heading .veille-texte strong,
+  .shell[data-page="offres"] .page-heading .veille-sep,
+  .shell[data-page="offres"] .page-heading :is(.veille-bouton,.veille-lien){display:none}
+  .shell[data-page="offres"] .page-heading h1{font-size:1.8rem;line-height:1.05;margin:0}
+  .shell[data-page="offres"] .page-heading{margin-bottom:10px}
+  .shell:is([data-page="offres"],[data-page="today"]) .filtres-rapides{display:flex;align-items:center;gap:8px}
+  .shell:is([data-page="offres"],[data-page="today"]) .recherche-rapide{display:block;flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:12px;
+    border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:var(--lecture-fond,rgba(5,5,14,.8));color:inherit;font:inherit}
+  .shell .filtres-rapides .filter-toggle{width:auto;flex:none;white-space:nowrap;min-height:44px;font-size:.86rem}
+  .shell .filters{margin-bottom:10px}
+  .shell .results{display:flex;flex-direction:column}
+  .shell .results > .historique-offres{order:9;margin-top:16px}
+  .shell .results-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:0;margin-bottom:10px}
+  .shell .board{margin-top:0}
+  .shell .results-heading h2{font-size:1.15rem;margin:0}
+  .shell .results-heading .results-ordre{display:none}
+  /* Le titre de la liste reste lu par les lecteurs d'écran ; à l'œil, le h1 et le tri suffisent. */
+  .shell .results-heading h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .shell .results-heading{position:relative}
+  .shell .results-heading-actions{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
+  .shell .results-heading-actions .tri-bascule button{padding-inline:10px;white-space:nowrap;font-size:.84rem}
+  .shell .results-heading-actions .selection-filter-pill{padding-inline:12px;white-space:nowrap}
+  .shell[data-page="today"] .results-heading-actions .text-link{display:none}
+  .shell .filtres-rapides .filter-toggle{padding:0 14px;border-radius:12px;gap:8px}
+  /* Plaques de lecture plus serrées au téléphone (le fond reste opaque). */
+  html[data-presentation="immersif"][data-decor] .shell .topbar{background:none;padding:0;border:0}
+  html[data-presentation="immersif"][data-decor] .shell :is(.page-heading,.results-heading){padding:6px 12px}
+  html[data-presentation="immersif"][data-decor] .shell .results-heading{margin-bottom:10px}
+  html[data-presentation="immersif"][data-decor] .shell .filters .filter-fields{padding:10px}
+  .shell .filters{padding:0}
+  .shell .results-heading-actions .selection-texte{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .shell .results-heading-actions{max-width:100%}
+  .shell .kami-stories-bar{max-width:100%;overflow-x:auto}
+  @media (max-width:340px){
+    .shell .results-heading-actions{flex-wrap:wrap}.shell .results-heading-actions .tri-bascule{flex:1 1 100%}
+    /* Très petite largeur ou zoom à 200 % : la barre passe sur deux lignes plutôt que de déborder. */
+    .shell .topbar{flex-wrap:wrap}.shell .topbar-actions{flex-wrap:wrap;justify-content:flex-start}
+    .shell .topbar-identite svg{max-width:100%;height:auto}
+    .shell .hero-search-hub,.shell .hero-search-hub *{min-width:0;max-width:100%}
+    .shell .filtres-rapides{flex-wrap:wrap}.shell .filtres-rapides .filter-toggle{flex:1 1 100%;white-space:normal}
+    .shell .results-heading-actions .tri-bascule button{white-space:normal}
+    .shell .results-heading,.shell .results-heading-actions,.shell .tri-bascule{min-width:0;max-width:100%}
+    .shell .day-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shell .stage,.shell .constellation-nodes-layer,.shell .signature-wrap{max-width:100%;overflow:hidden}
+    .shell .constellation-hud-pill{max-width:100%;flex-wrap:wrap}
+    .shell .day-sheet dd{overflow-wrap:anywhere}
+    .shell[data-page="today"] > *,.shell[data-page="today"] .hero-text > *{min-width:0;max-width:100%}
+  }
+
+  /* Accueil immersif : mot, titre et chiffres, puis les offres ; le reste suit, sans disparaître. */
+  html[data-presentation="immersif"] .shell[data-page="today"]{display:flex;flex-direction:column}
+  html[data-presentation="immersif"] .shell[data-page="today"] :is(.astral-deck-unified,.hero,.hero-text){display:contents}
+  html[data-presentation="immersif"] .shell[data-page="today"] .topbar-identite,
+  html[data-presentation="immersif"] .shell[data-page="today"] .deck-blue-signature-right,
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .page-context{display:none}
+  html[data-presentation="immersif"] .shell[data-page="today"] .mot-kami{order:1;margin:0 0 2px;font-size:54px}
+  /* Titre et phrase chiffrée gardent une plaque de lecture opaque (le bloc d'accueil n'en dessine plus). */
+  /* La plaque du titre est dessinée par un pseudo-élément : certains décors donnent au titre un dégradé
+     découpé dans le texte (background-clip), qui ne doit pas être écrasé. */
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > h1{order:2;position:relative;font-size:1.9rem;line-height:1.05;margin:0;padding:10px 14px 4px}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > h1::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:var(--lecture-fond-doux,#0d1024);border-radius:16px 16px 0 0}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .intro{order:3;margin:0 0 12px;padding:2px 14px 12px;
+    background:var(--lecture-fond-doux,#0d1024);border-radius:0 0 16px 16px;color:var(--lecture-encre-douce,#C9CEE0)}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .intro strong{color:var(--lecture-encre,#EDEFF7)}
+  html[data-presentation="immersif"] .shell[data-page="today"] .board{order:4}
+  html[data-presentation="immersif"] .shell[data-page="today"] .board .filters{display:none}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-paths{order:5}
+  html[data-presentation="immersif"] .shell[data-page="today"] .day-sheet{order:6}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .veille-ligne{order:7}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-search-hub{order:8}
+  html[data-presentation="immersif"] .shell[data-page="today"] .villes-rapides{order:9}
+  html[data-presentation="immersif"] .shell[data-page="today"] .stage{order:10}
+  html[data-presentation="immersif"] .shell[data-page="today"] .kami-stories-bar{order:11}
+  html[data-presentation="immersif"] .shell[data-page="today"] .pellicule{order:12}
+  html[data-presentation="immersif"] .shell[data-page="today"] > :is(.error,.notice){order:0}
+  html[data-presentation="immersif"] .shell[data-page="today"] > footer{order:20}
+}

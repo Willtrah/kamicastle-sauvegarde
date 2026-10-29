@@ -299,3 +299,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/src/v2/decor/polices/dela-gothic-one-latin.woff + OFL.txt : Dela Gothic One réduite au latin (19 Ko), licence OFL 1.1 (28 oct. 2026).
 - client/src/App.tsx : raccordement du décor peint V2 (28 oct. 2026).
 - client/src/v2/decor/raccord-lecture.css : zones de lecture opaques au-dessus du décor peint (29 oct. 2026).
+- client/src/v2/ambiance/TiroirAmbiance.tsx, tiroir-ambiance.css, premier-ecran.css, TiroirAmbiance.test.tsx : lot L1 V2 (29 oct. 2026).

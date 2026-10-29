@@ -1,0 +1,44 @@
+/* Lot L1 V2 — tiroir « Ambiance ». Préfixe « ambiance- » : aucun sélecteur existant touché. */
+.ambiance-declencheur{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--decor-accent,#EDEFF7) 30%,transparent);
+ background:color-mix(in srgb,var(--decor-ombre,#0b0d1e) 86%,transparent);color:#EDEFF7;font:600 .92rem/1 'Atkinson Hyperlegible Next',system-ui,sans-serif;cursor:pointer}
+html[data-theme="light"] .ambiance-declencheur{background:#F4F1EA;color:#1F1D4D;border-color:rgba(31,29,77,.2)}
+.ambiance-declencheur:focus-visible,.ambiance-tiroir :focus-visible{outline:2px solid #EDEFF7;outline-offset:3px}
+html[data-theme="light"] .ambiance-tiroir :focus-visible{outline-color:#1F1D4D}
+.ambiance-pastille{width:12px;height:12px;border-radius:50%;box-shadow:0 0 10px currentColor}
+
+.ambiance-fond{position:fixed;inset:0;z-index:2000;background:rgba(4,4,14,.55);display:flex;justify-content:flex-end}
+.ambiance-tiroir{width:min(420px,100%);height:100%;overflow:auto;overscroll-behavior:contain;padding:20px 20px 32px;
+ background:color-mix(in srgb,var(--decor-ombre,#0b0d1e) 94%,#11132b);color:#EDEFF7;border-left:1px solid color-mix(in srgb,var(--decor-accent,#fff) 22%,transparent);
+ box-shadow:-24px 0 60px rgba(0,0,0,.45);font:400 1rem/1.45 'Atkinson Hyperlegible Next',system-ui,sans-serif;animation:ambiance-entree .25s steps(3) both}
+html[data-theme="light"] .ambiance-tiroir{background:#F4F1EA;color:#1F1D4D;border-left-color:rgba(31,29,77,.16)}
+@keyframes ambiance-entree{from{transform:translateX(24px);opacity:0}}
+.ambiance-entete{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.ambiance-entete h2{margin:0;font:700 1.5rem/1.1 'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif}
+.ambiance-fermer{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:600 .92rem 'Atkinson Hyperlegible Next',system-ui;cursor:pointer}
+.ambiance-section{margin-top:22px}
+.ambiance-section h3{margin:0 0 10px;font:600 .95rem/1.2 'Atkinson Hyperlegible Next',system-ui;color:inherit;opacity:.82}
+.ambiance-decors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ambiance-decor{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0 0 10px;border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;
+ border:2px solid transparent;background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;font:inherit}
+.ambiance-decor[aria-checked="true"]{border-color:var(--decor-lumiere,#FFB36B)}
+.ambiance-vignette{display:block;width:100%;aspect-ratio:16/9;background:center/cover no-repeat;margin-bottom:6px}
+.ambiance-decor strong,.ambiance-decor small{padding:0 10px}
+.ambiance-decor strong{font:700 1rem/1.2 'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui}
+.ambiance-decor small{font-size:.82rem;opacity:.8}
+.ambiance-bascules{display:grid;gap:8px}
+.ambiance-bascule{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);
+ background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ambiance-bascule strong{display:block;font-weight:600}
+.ambiance-bascule small{display:block;font-size:.82rem;opacity:.78}
+.ambiance-bascule i{flex:none;width:44px;height:26px;border-radius:13px;background:color-mix(in srgb,currentColor 22%,transparent);position:relative}
+.ambiance-bascule i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:currentColor;transition:left .15s}
+.ambiance-bascule[aria-checked="true"] i{background:var(--decor-lumiere,#FFB36B)}
+.ambiance-bascule[aria-checked="true"] i::after{left:21px;background:#1F1D4D}
+.ambiance-teinte{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.ambiance-presentations{display:grid;gap:8px}
+.ambiance-choix{min-height:44px;padding:8px 12px;border-radius:12px;text-align:left;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:none;color:inherit;font:inherit;cursor:pointer}
+.ambiance-choix[aria-checked="true"]{border-color:var(--decor-lumiere,#FFB36B);background:color-mix(in srgb,currentColor 6%,transparent)}
+.ambiance-liens{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.ambiance-liens a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.ambiance-tiroir{width:100%;border-left:0}}
+@media (prefers-reduced-motion:reduce){.ambiance-tiroir{animation:none}.ambiance-bascule i::after{transition:none}}
