@@ -52,6 +52,7 @@ export function PortailDimensions({ titreId, ambiance, pause, onAmbiance, onFerm
   const [reglagesTel, setReglagesTel] = useState(false);
   const minuteurs = useRef<number[]>([]);
   const chassis = useRef<Partial<Record<AmbianceDecor, HTMLLIElement | null>>>({});
+  const panneauReglages = useRef<HTMLDivElement>(null);
   const apercus = useRef<Partial<Record<AmbianceDecor, HTMLButtonElement | null>>>({});
   // Onglet masqué : les miniatures se figent aussi.
   const [cache, setCache] = useState(() => typeof document !== 'undefined' && document.hidden);
@@ -85,10 +86,9 @@ export function PortailDimensions({ titreId, ambiance, pause, onAmbiance, onFerm
       <div className="pd-tete">
         <h2 id={titreId}>Choisir une dimension</h2>
         <p>Chaque dimension change le décor, la lumière et ce qui vit derrière tes offres. Choisis-en une pour y entrer.</p>
-        <button type="button" className="pd-btn pd-btn-reglages" aria-expanded={reglagesTel} aria-controls={`${titreId}-reglages`} onClick={() => setReglagesTel(v => !v)}>Réglages</button>
+        <button type="button" className="pd-btn pd-btn-reglages" aria-expanded={reglagesTel} aria-controls={`${titreId}-reglages`} onClick={() => setReglagesTel(v => { if (!v) requestAnimationFrame(() => panneauReglages.current?.querySelector<HTMLElement>('button, [href]')?.focus()); return !v; })}>Réglages</button>
         <button type="button" className="pd-btn ambiance-fermer" onClick={onFermer}>Fermer</button>
       </div>
-      <div id={`${titreId}-reglages`} className={`pd-reglages${reglagesTel ? ' est-ouvert' : ''}`}>{reglages}</div>
       {/* Chaque châssis : un bouton d'aperçu (aria-expanded) et, à côté, son détail avec le bouton d'entrée.
           L'aperçu exploré est distinct de la dimension appliquée (« Dimension actuelle »). */}
       <ul className="pd-chassis" aria-label="Dimensions">
@@ -122,6 +122,9 @@ export function PortailDimensions({ titreId, ambiance, pause, onAmbiance, onFerm
           );
         })}
       </ul>
+      {/* Après les châssis dans l'ordre du clavier (rangée du bas sur ordinateur). Au téléphone, le panneau
+          s'affiche sous l'en-tête et reçoit le focus quand on l'ouvre. */}
+      <div id={`${titreId}-reglages`} ref={panneauReglages} className={`pd-reglages${reglagesTel ? ' est-ouvert' : ''}`}>{reglages}</div>
       {entree && (
         <div className={`pd-entree${entree.plein ? ' est-plein' : ''}`} aria-hidden="true"
           style={entree.plein ? undefined : { top: entree.cadre.top, left: entree.cadre.left, width: entree.cadre.width, height: entree.cadre.height }}>
