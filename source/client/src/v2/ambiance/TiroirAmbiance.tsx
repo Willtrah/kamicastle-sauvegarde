@@ -52,7 +52,7 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
   useEffect(() => {
     if (!ouvert) return;
     const el = panneau.current; if (!el) return;
-    const actif = el.querySelector<HTMLElement>('[aria-checked="true"]') ?? el.querySelector<HTMLElement>(FOCALISABLES);
+    const actif = (el.querySelector<HTMLElement>('[data-ambiance][aria-checked="true"]') ?? el.querySelector<HTMLElement>('[aria-checked="true"]')) ?? el.querySelector<HTMLElement>(FOCALISABLES);
     actif?.focus();
     const clavier = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.preventDefault(); fermer(); return; }
