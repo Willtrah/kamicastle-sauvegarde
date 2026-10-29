@@ -643,5 +643,6 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - **Contraste**, mesuré sur la photographie réelle, à 390 et 1440 px, en sombre et en clair, sur l'accueil et Offres :
   - **Sombre** : 5,26:1 au minimum.
   - **Clair** : 4,82:1 au minimum.
-  - **Tri par score avec une fiche gardée** : 5,30:1 en sombre. En clair, 4,48:1 avant le changement d'ambre, à remesurer.
+  - **Tri par score avec une fiche gardée** : 5,30:1 en sombre et 4,83:1 en clair (avec l'ambre #744A0E ; c'était 4,48:1 avec l'ancien).
+- **Tests** : Vitest 154/154. Types sans erreur, construction réussie.
 - **Mise en page** : aucun débordement. Première fiche à 336 px au téléphone, comme avant.
