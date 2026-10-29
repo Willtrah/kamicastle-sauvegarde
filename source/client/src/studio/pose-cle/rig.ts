@@ -120,9 +120,10 @@ export function tourner(A: Angles, id: PieceId, nouvelAbs: number): Angles {
   return R;
 }
 export const estJuste = (id: PieceId, A: Angles, cible: Angles) => ecart(local(id, A), local(id, cible)) < TOLERANCE;
-/** Justesse globale de 0 à 1 : chaque pièce perd tout à 60° d'écart. */
-export function justesse(A: Angles, cible: Angles): number {
-  let s = 0; for (const id of IDS) s += Math.max(0, 1 - ecart(local(id, A), local(id, cible)) / 60); return s / IDS.length;
+/** Justesse de 0 à 1 sur les pièces jouables (toutes par défaut) : chaque pièce perd tout à 60° d'écart.
+ *  Pendant l'apprentissage, seules les pièces mobiles comptent : le repos intact ne doit jamais réussir. */
+export function justesse(A: Angles, cible: Angles, pieces: readonly PieceId[] = IDS): number {
+  let s = 0; for (const id of pieces) s += Math.max(0, 1 - ecart(local(id, A), local(id, cible)) / 60); return s / pieces.length;
 }
 export function absDepuisLocal(L: Angles): Angles {
   const A = {} as Angles; for (const [id, par] of HIERARCHIE) A[id] = par ? A[par] + L[id] : L[id]; return A;
