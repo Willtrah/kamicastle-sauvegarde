@@ -24,7 +24,7 @@ describe('FicheOffre', () => {
     render(<FicheOffre offre={offre()} statut="nouvelle" nouveau />);
     const fiche = screen.getByRole('article', { name: /Animateur·rice 2D Cut-Out — Toon Boom Harmony \(Série TV, saison 3, équipe de Paris\)/ });
     expect(fiche.textContent).toContain('Xilam Animation');
-    const meta = screen.getByRole('list', { name: 'Informations clés' }).textContent ?? '';
+    const meta = fiche.querySelector('.fiche-meta')?.textContent ?? '';
     for (const t of ['Paris, France', 'Xilam Animation Carrières', '2026']) expect(meta).toContain(t);
     expect(screen.getByText('Nouvelle')).toBeTruthy();
   });

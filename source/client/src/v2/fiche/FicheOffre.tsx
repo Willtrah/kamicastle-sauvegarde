@@ -40,6 +40,15 @@ export function FicheOffre({
     <article className={`fiche ${spec ?? 'hors'}${afficherScore && a.poseCle ? ' fiche--cle' : ''}`} aria-labelledby={titreId}>
       <span className="fiche-reperes" aria-hidden="true"><i /><i /></span>
       <div className="fiche-corps">
+        {afficherScore && (
+          <div className="fiche-score" aria-label={`Correspondance ${a.score} %${a.poseCle ? ', pose clé' : ''}`}>
+            <strong>{a.score}<small>&nbsp;%</small></strong>
+            <span className="fiche-score-libelle" aria-hidden="true">{a.poseCle ? 'Pose clé' : 'Correspondance'}</span>
+            <span className="fiche-images" aria-hidden="true">
+              {Array.from({ length: 24 }, (_, i) => <i key={i} className={i < a.framesSur24 ? 'on' : ''} style={{ '--i': i } as CSSProperties} />)}
+            </span>
+          </div>
+        )}
         <p className="fiche-tete">
           <span className="fiche-specialite"><i className={`swatch ${spec ?? ''}`} aria-hidden="true" />{spec ? LIBELLE_SPECIALITE[spec] : 'Studio et pipeline'}</span>
           {nouveau && <span className="fiche-nouvelle">Nouvelle</span>}
@@ -47,13 +56,7 @@ export function FicheOffre({
         </p>
         <h3 id={titreId} className="fiche-titre"><a href={lien}>{nettoyerTitre(o.titre)}</a></h3>
         <p className="fiche-studio">{nettoyerStudio(o.entreprise)}</p>
-        <ul className="fiche-meta" aria-label="Informations clés">
-          <li>{lieu}</li>
-          <li>{LIBELLE_CONTRAT[o.contrat]}</li>
-          <li>{LIBELLE_TELETRAVAIL[o.teletravail]}</li>
-          <li>{date}</li>
-          {source && <li className="fiche-source">{source}</li>}
-        </ul>
+        <p className="fiche-meta">{[lieu, LIBELLE_CONTRAT[o.contrat], LIBELLE_TELETRAVAIL[o.teletravail], date, source].filter(Boolean).join(' · ')}</p>
         {(atout || aVerifier) && (
           <dl className="fiche-raisons">
             {atout && <div><dt>Atout</dt><dd>{atout}</dd></div>}
@@ -71,15 +74,6 @@ export function FicheOffre({
           <button type="button" className="fiche-lettre" onClick={() => setLettre(true)}>Lettre<span className="sr-only"> de motivation pour {nettoyerTitre(o.titre)}</span></button>
         </div>
       </div>
-      {afficherScore && (
-        <div className="fiche-score" aria-label={`Correspondance ${a.score} %${a.poseCle ? ', pose clé' : ''}`}>
-          <strong>{a.score}<small>&nbsp;%</small></strong>
-          <span className="fiche-score-libelle" aria-hidden="true">{a.poseCle ? 'Pose clé' : 'Correspondance'}</span>
-          <span className="fiche-images" aria-hidden="true">
-            {Array.from({ length: 24 }, (_, i) => <i key={i} className={i < a.framesSur24 ? 'on' : ''} style={{ '--i': i } as CSSProperties} />)}
-          </span>
-        </div>
-      )}
       {lettre && <LettreDialogue offre={o} onFermer={() => setLettre(false)} />}
     </article>
   );
