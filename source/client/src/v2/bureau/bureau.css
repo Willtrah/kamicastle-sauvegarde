@@ -173,8 +173,9 @@ html[data-presentation="immersif"][data-decor="bureau"] .filters .layer-count{ba
     --bureau-reflet:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 60%);
   }
   html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"]{
-    --bureau-verre:rgba(242,238,230,.62);
-    --bureau-verre-dense:rgba(244,241,234,.82);
+    /* Papier clair : l'encre graphite demande un verre ivoire plus présent devant la photographie sombre. */
+    --bureau-verre:rgba(242,238,230,.78);
+    --bureau-verre-dense:rgba(244,241,234,.86);
     --bureau-bord:rgba(255,255,255,.55);
     --bureau-reflet:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 55%);
   }
