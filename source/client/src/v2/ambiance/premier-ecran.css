@@ -36,7 +36,8 @@
   .shell .filters{margin-bottom:10px}
   .shell .results{display:flex;flex-direction:column}
   .shell .results > .historique-offres{order:9;margin-top:16px}
-  .shell .results-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+  .shell .results-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:0;margin-bottom:10px}
+  .shell .board{margin-top:0}
   .shell .results-heading h2{font-size:1.15rem;margin:0}
   .shell .results-heading .results-ordre{display:none}
   /* Le titre de la liste reste lu par les lecteurs d'écran ; à l'œil, le h1 et le tri suffisent. */
@@ -80,8 +81,11 @@
   html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .page-context{display:none}
   html[data-presentation="immersif"] .shell[data-page="today"] .mot-kami{order:1;margin:0 0 2px;font-size:54px}
   /* Titre et phrase chiffrée gardent une plaque de lecture opaque (le bloc d'accueil n'en dessine plus). */
-  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > h1{order:2;font-size:1.9rem;line-height:1.05;margin:0;padding:10px 14px 4px;
-    background:var(--lecture-fond-doux,#0d1024);border-radius:16px 16px 0 0;color:var(--lecture-encre,#EDEFF7)}
+  /* La plaque du titre est dessinée par un pseudo-élément : certains décors donnent au titre un dégradé
+     découpé dans le texte (background-clip), qui ne doit pas être écrasé. */
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > h1{order:2;position:relative;font-size:1.9rem;line-height:1.05;margin:0;padding:10px 14px 4px}
+  html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > h1::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:var(--lecture-fond-doux,#0d1024);border-radius:16px 16px 0 0}
   html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .intro{order:3;margin:0 0 12px;padding:2px 14px 12px;
     background:var(--lecture-fond-doux,#0d1024);border-radius:0 0 16px 16px;color:var(--lecture-encre-douce,#C9CEE0)}
   html[data-presentation="immersif"] .shell[data-page="today"] .hero-text > .intro strong{color:var(--lecture-encre,#EDEFF7)}
