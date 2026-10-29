@@ -56,6 +56,9 @@
     .shell .topbar{flex-wrap:wrap}.shell .topbar-actions{flex-wrap:wrap;justify-content:flex-start}
     .shell .topbar-identite svg{max-width:100%;height:auto}
     .shell .hero-search-hub,.shell .hero-search-hub *{min-width:0;max-width:100%}
+    .shell .filtres-rapides{flex-wrap:wrap}.shell .filtres-rapides .filter-toggle{flex:1 1 100%;white-space:normal}
+    .shell .results-heading-actions .tri-bascule button{white-space:normal}
+    .shell .results-heading,.shell .results-heading-actions,.shell .tri-bascule{min-width:0;max-width:100%}
   }
 
   /* Accueil immersif : mot, titre et chiffres, puis les offres ; le reste suit, sans disparaître. */
