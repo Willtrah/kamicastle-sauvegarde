@@ -5,6 +5,7 @@ import { FrostDendrites } from '../../components/FrostDendrites';
 import { NexusCanvas } from '../../components/NexusCanvas';
 import { EdenSakuraCanvas } from '../../components/EdenSakuraCanvas';
 import type { AmbianceDecor } from '../decor/DecorPeint';
+import './verre-vivant.css';
 
 /**
  * Le vivant des dimensions, rendu au site (demande du propriétaire, 29 octobre 2026 :
