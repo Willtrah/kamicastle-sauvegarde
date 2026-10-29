@@ -1,11 +1,13 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent as EvClavier, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { PLAQUES, type AmbianceDecor } from '../decor/DecorPeint';
 import type { Presentation } from '../../components/PresentationSite';
 import { createPortal } from 'react-dom';
 import './tiroir-ambiance.css';
+import { PortailDimensions } from './PortailDimensions';
 
 /**
- * Lot L1 de la V2 : tous les réglages d'apparence dans un seul tiroir « Ambiance ».
+ * Lot L1 de la V2 : tous les réglages d'apparence derrière le bouton « Ambiance ».
+ * En présentation immersive, il ouvre le portail des dimensions (PortailDimensions) ; sinon, un tiroir de réglages.
  * Il remplace la rangée permanente (présentation, modes, teinte, son, pause) pour laisser
  * la place à la peinture et aux offres. La pause garde un raccourci visible hors du tiroir.
  *
@@ -31,18 +33,12 @@ export interface ReglagesAmbiance {
   teinte?: ReactNode;
 }
 
-const ORDRE: AmbianceDecor[] = ['nuit', 'nexus', 'glace', 'sakura', 'bureau'];
-const DESCRIPTION: Record<AmbianceDecor, string> = {
-  nuit: 'Vallée de papier sous la lune',
-  nexus: 'Planète de papier et maisons-studios',
-  glace: 'Glacier de papier et lune froide',
-  sakura: 'Jardin de cerisiers au crépuscule',
-  bureau: 'Studio de production au crépuscule, sobre et sans effet',
-};
 const ARCHIVES: [string, string][] = [
   ['historique-20261018', 'Archive · Cosmos du 18 octobre'],
   ['historique-20261025', 'Archive · Cosmos du 25 octobre'],
 ];
+
+const PRESENTATIONS: [Presentation, string][] = [['immersif', 'Actuelle · immersion'], ['studio', 'Studio · sobre'], ['lecture', 'Lecture simplifiée']];
 
 const FOCALISABLES = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -72,17 +68,6 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
     return () => { document.removeEventListener('keydown', clavier); declen?.focus(); };
   }, [ouvert]);
 
-  // Choix de décor : groupe radio, flèches pour changer, comme un vrai bouton radio.
-  const choisirAvecFleches = (e: EvClavier, a: AmbianceDecor) => {
-    const i = ORDRE.indexOf(a);
-    const pas = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-    if (!pas) return;
-    e.preventDefault();
-    const suivant = ORDRE[(i + pas + ORDRE.length) % ORDRE.length]!;
-    r.onAmbiance(suivant);
-    (e.currentTarget.parentElement?.querySelector<HTMLElement>(`[data-ambiance="${suivant}"]`))?.focus();
-  };
-
   return (
     <>
       <button ref={declencheur} type="button" className="ambiance-declencheur" aria-haspopup="dialog" aria-expanded={ouvert} onClick={() => setOuvert(true)}>
@@ -90,6 +75,32 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
         <span>Ambiance</span>
       </button>
       {ouvert && createPortal(
+        r.immersif ? (
+          // Présentation immersive : le portail des dimensions, plein écran.
+          <div className="ambiance-fond ambiance-fond--portail" onMouseDown={e => { if (e.target === e.currentTarget) fermer(); }}>
+            <div ref={panneau} className="ambiance-portail" role="dialog" aria-modal="true" aria-labelledby={titreId}>
+              <PortailDimensions titreId={titreId} ambiance={r.ambiance} pause={r.pause} onAmbiance={r.onAmbiance} onFermer={fermer}
+                reglages={(
+                  <section className="ambiance-section pd-rangee" aria-label="Réglages de la vue">
+                    <h3>Réglages</h3>
+                    <Bascule etiquette="Papier clair" detail="Fiches sur papier lumineux" actif={!r.sombre} onChange={v => r.onSombre(!v)} />
+                    {r.pauseApplicable !== false && <Bascule etiquette="Décor en pause" detail="Plus aucun mouvement du décor" actif={r.pause} onChange={r.onPause} />}
+                    <Bascule etiquette="Sons du studio" detail="Jamais activés par un changement de décor" actif={r.son} onChange={r.onSon} />
+                    {r.teinte && <div className="ambiance-teinte"><span>Teinte du Nexus</span>{r.teinte}</div>}
+                    <div className="ambiance-presentations" role="radiogroup" aria-label="Présentation du site">
+                      {PRESENTATIONS.map(([v, l]) => (
+                        <button key={v} type="button" role="radio" aria-checked={r.presentation === v} className="ambiance-choix" onClick={() => r.onPresentation(v)}>{l}</button>
+                      ))}
+                    </div>
+                    <ul className="ambiance-liens">
+                      {ARCHIVES.map(([f, l]) => <li key={f}><a href={`${f}.html`}>{l}</a></li>)}
+                      <li><a href="constellation.html">Constellation</a></li>
+                    </ul>
+                  </section>
+                )} />
+            </div>
+          </div>
+        ) : (
         <div className="ambiance-fond" onMouseDown={e => { if (e.target === e.currentTarget) fermer(); }}>
           <div ref={panneau} className="ambiance-tiroir" role="dialog" aria-modal="true" aria-labelledby={titreId}>
             <div className="ambiance-entete">
@@ -97,39 +108,18 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
               <button type="button" className="ambiance-fermer" onClick={fermer}>Fermer</button>
             </div>
 
-            {r.immersif && (
-              <section className="ambiance-section" aria-labelledby={`${titreId}-decor`}>
-                <h3 id={`${titreId}-decor`}>Décor</h3>
-                <div className="ambiance-decors" role="radiogroup" aria-labelledby={`${titreId}-decor`}>
-                  {ORDRE.map(a => {
-                    const choisi = r.ambiance === a;
-                    return (
-                      <button key={a} type="button" role="radio" aria-checked={choisi} tabIndex={choisi ? 0 : -1}
-                        data-ambiance={a} className="ambiance-decor" onClick={() => r.onAmbiance(a)} onKeyDown={e => choisirAvecFleches(e, a)}>
-                        <span className="ambiance-vignette" aria-hidden="true" style={{ backgroundImage: `url("${import.meta.env.BASE_URL}media/v2/${a}.webp")` }} />
-                        <strong>{PLAQUES[a].nom}</strong>
-                        <small>{DESCRIPTION[a]}</small>
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-
             <section className="ambiance-section" aria-label="Lumière, mouvement et son">
               <h3>Réglages</h3>
               <div className="ambiance-bascules">
                 <Bascule etiquette="Papier clair" detail="Fiches sur papier lumineux" actif={!r.sombre} onChange={v => r.onSombre(!v)} />
-                {r.immersif && r.pauseApplicable !== false && <Bascule etiquette="Décor en pause" detail="Plus aucun mouvement du décor" actif={r.pause} onChange={r.onPause} />}
                 <Bascule etiquette="Sons du studio" detail="Jamais activés par un changement de décor" actif={r.son} onChange={r.onSon} />
               </div>
-              {r.immersif && r.teinte && <div className="ambiance-teinte"><span>Teinte du Nexus</span>{r.teinte}</div>}
             </section>
 
             <section className="ambiance-section" aria-label="Présentation du site">
               <h3>Présentation</h3>
               <div className="ambiance-presentations" role="radiogroup" aria-label="Présentation du site">
-                {([['immersif', 'Actuelle · immersion'], ['studio', 'Studio · sobre'], ['lecture', 'Lecture simplifiée']] as [Presentation, string][]).map(([v, l]) => (
+                {PRESENTATIONS.map(([v, l]) => (
                   <button key={v} type="button" role="radio" aria-checked={r.presentation === v} className="ambiance-choix" onClick={() => r.onPresentation(v)}>{l}</button>
                 ))}
               </div>
@@ -139,7 +129,8 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
               </ul>
             </section>
           </div>
-        </div>,
+        </div>
+        ),
         document.body,
       )}
     </>

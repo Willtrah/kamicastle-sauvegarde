@@ -646,3 +646,20 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - **Tri par score avec une fiche gardée** : 5,30:1 en sombre et 4,83:1 en clair (avec l'ambre #744A0E ; c'était 4,48:1 avec l'ancien).
 - **Tests** : Vitest 154/154. Types sans erreur, construction réussie.
 - **Mise en page** : aucun débordement. Première fiche à 336 px au téléphone, comme avant.
+
+## V2 — le portail des dimensions (branche v2-portail-dimensions, PR à valider par Codex) — 29 octobre 2026, 10 h
+- **Agent** : Claude (Opus 5.5).
+- **Origine** : maquette validée par Codex. En présentation immersive, le bouton « Ambiance » ouvre un portail plein écran au lieu du tiroir. Le site reste visible derrière, flouté.
+- **Cinq châssis de théâtre** (`v2/ambiance/PortailDimensions.tsx`, `portail-dimensions.css`), chacun avec son tableau et son vivant en miniature (CSS) :
+  - **Nuit** : étoiles, étoile filante.
+  - **Nexus** : anneau-portail, balayage.
+  - **Glace** : neige, givre qui gagne le châssis ouvert.
+  - **Sakura** : pétales.
+  - **Bureau** : reflet lent.
+- **Aperçu et confirmation** : le survol, le toucher, le focus ou les flèches ouvrent l'aperçu (nom, phrase, « Ce qui vit ici », bouton). Seul le bouton confirme : « Entrer dans la Nuit », « Ouvrir le Nexus », « Entrer dans la Glace », « Entrer dans Sakura », « Passer au Bureau ».
+- **Dimension actuelle** : pastille « Dimension actuelle » et bouton « Rester dans… », qui ferme sans rejouer d'effet.
+- **Entrée** : le châssis choisi s'agrandit jusqu'au plein écran (0,62 s), puis la dimension change et joue sa propre entrée. En pause ou en mouvement réduit, le changement est immédiat et les miniatures sont figées.
+- **Réglages** : rangée en bas sur ordinateur. Au téléphone, un bouton « Réglages » toujours visible près de « Fermer » les déplie.
+- **Hors immersion** (Studio, Lecture) : le tiroir de réglages reste, sans dimensions.
+- **Accessibilité** : le dialogue modal est conservé (nom, focus confiné, Échap, retour au bouton) ; groupe radio d'aperçu ; cibles de 44 px.
+- **Tests** : `TiroirAmbiance.test.tsx`, adapté à l'aperçu sans changement, à la confirmation par bouton, à « Rester dans… », à l'entrée animée avec minuterie simulée et au bouton Réglages.
