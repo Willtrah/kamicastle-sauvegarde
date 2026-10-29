@@ -768,3 +768,4 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - la pastille « Décor en pause · Reprendre » est visible partout : au-dessus de la barre du bas, ou à côté du menu latéral à partir de 1050 px ;
   - en pause, le bouton de la barre passe en fond clair.
 - **Étoiles filantes sans fausses étoiles** (constat du propriétaire : « on voit certaines étoiles rester statiques ») : le tableau `media/v2/nuit.webp`, visible sous le cosmos transparent, portait sept traînées peintes, immobiles. Elles sont effacées par retouche (inpainting) ; le ciel, ses bandes et ses petites étoiles restent. Seules bougent maintenant les vraies étoiles filantes du cosmos et celles du clic. Les tableaux portent un paramètre de version (`?v=20261029b`), pour ne pas rester en cache.
+
