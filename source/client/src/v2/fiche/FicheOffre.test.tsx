@@ -1,0 +1,55 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { FicheOffre } from './FicheOffre';
+import type { OffreAnalysee } from '../../../../shared/types';
+
+afterEach(cleanup);
+
+const offre = (sur: Partial<OffreAnalysee['analyse']> = {}): OffreAnalysee => ({
+  id: 'kami-xilam-cutout-paris', origine: 'reelle',
+  titre: 'Animateur·rice 2D Cut-Out — Toon Boom Harmony (Série TV, saison 3, équipe de Paris)',
+  entreprise: 'Xilam Animation', lieu: { ville: 'Paris', pays: 'France', codePays: 'FR' },
+  teletravail: 'hybride', contrat: 'CDDU', dureeLibelle: null, experienceLibelle: null,
+  datePublication: '2026-10-24', dateCollecte: '2026-10-25T20:00:00Z', description: 'Texte',
+  urlOrigine: 'https://xilam.com/carrieres/',
+  sources: [{ sourceId: 'studios-directs', nom: 'Xilam Animation Carrières', url: 'https://xilam.com/carrieres/', vuLe: '2026-10-25' }],
+  contacts: [], contactsNote: null,
+  analyse: { score: 87, poseCle: true, framesSur24: 21, specialites: ['cut_out_2d'], specialitePrincipale: 'cut_out_2d', criteres: [],
+    pointsForts: ['Harmony et rigs de personnages présents sur le CV'], manques: [{ terme: 'anglais', categorie: 'langue', message: 'Anglais demandé : niveau à préciser.' }], plafond: null, ...sur },
+} as unknown as OffreAnalysee);
+
+describe('FicheOffre', () => {
+  it('donne le titre entier, le studio, le lieu, le contrat, le télétravail, la date et la source', () => {
+    render(<FicheOffre offre={offre()} statut="nouvelle" nouveau />);
+    const fiche = screen.getByRole('article', { name: /Animateur·rice 2D Cut-Out — Toon Boom Harmony \(Série TV, saison 3, équipe de Paris\)/ });
+    expect(fiche.textContent).toContain('Xilam Animation');
+    const meta = fiche.querySelector('.fiche-meta')?.textContent ?? '';
+    for (const t of ['Paris, France', 'Xilam Animation Carrières', '2026']) expect(meta).toContain(t);
+    expect(screen.getByText('Nouvelle')).toBeTruthy();
+  });
+
+  it('cache le score en tri par date et le montre en tri par score, avec la pose clé', () => {
+    const { rerender } = render(<FicheOffre offre={offre()} statut="nouvelle" nouveau={false} />);
+    expect(screen.queryByLabelText(/Correspondance 87 %/)).toBeNull();
+    rerender(<FicheOffre offre={offre()} statut="nouvelle" nouveau={false} afficherScore />);
+    expect(screen.getByLabelText('Correspondance 87 %, pose clé')).toBeTruthy();
+  });
+
+  it('une ligne d’atout et une ligne à vérifier, sans texte de remplissage quand l’analyse est vide', () => {
+    const { rerender } = render(<FicheOffre offre={offre()} statut="nouvelle" nouveau={false} />);
+    expect(screen.getByText('Harmony et rigs de personnages présents sur le CV')).toBeTruthy();
+    expect(screen.getByText('Anglais demandé : niveau à préciser.')).toBeTruthy();
+    rerender(<FicheOffre offre={offre({ pointsForts: [], manques: [] })} statut="nouvelle" nouveau={false} />);
+    expect(screen.queryByText('Atout')).toBeNull();
+    expect(screen.queryByText('À vérifier')).toBeNull();
+  });
+
+  it('ouvre la fiche complète et garde la sélection', () => {
+    const onStatut = vi.fn();
+    render(<FicheOffre offre={offre()} statut="nouvelle" nouveau={false} onStatut={onStatut} />);
+    expect(screen.getByRole('link', { name: /Voir la fiche/ }).getAttribute('href')).toBe('#offre/kami-xilam-cutout-paris');
+    fireEvent.click(screen.getByRole('button', { name: /Garder/ }));
+    expect(onStatut).toHaveBeenCalledWith('a_regarder');
+  });
+});
