@@ -21,6 +21,8 @@ export interface ReglagesAmbiance {
   onSombre: (sombre: boolean) => void;
   pause: boolean;
   onPause: (pause: boolean) => void;
+  /** Faux dans Bureau (photographie fixe) : la bascule est cachée, le réglage reste gardé pour les peintures. */
+  pauseApplicable?: boolean;
   son: boolean;
   onSon: (son: boolean) => void;
   presentation: Presentation;
@@ -29,12 +31,13 @@ export interface ReglagesAmbiance {
   teinte?: ReactNode;
 }
 
-const ORDRE: AmbianceDecor[] = ['nuit', 'nexus', 'glace', 'sakura'];
+const ORDRE: AmbianceDecor[] = ['nuit', 'nexus', 'glace', 'sakura', 'bureau'];
 const DESCRIPTION: Record<AmbianceDecor, string> = {
   nuit: 'Vallée de papier sous la lune',
   nexus: 'Planète de papier et maisons-studios',
   glace: 'Glacier de papier et lune froide',
   sakura: 'Jardin de cerisiers au crépuscule',
+  bureau: 'Studio de production au crépuscule, sobre et sans effet',
 };
 const ARCHIVES: [string, string][] = [
   ['historique-20261018', 'Archive · Cosmos du 18 octobre'],
@@ -117,7 +120,7 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
               <h3>Réglages</h3>
               <div className="ambiance-bascules">
                 <Bascule etiquette="Papier clair" detail="Fiches sur papier lumineux" actif={!r.sombre} onChange={v => r.onSombre(!v)} />
-                {r.immersif && <Bascule etiquette="Décor en pause" detail="Plus aucun mouvement du décor" actif={r.pause} onChange={r.onPause} />}
+                {r.immersif && r.pauseApplicable !== false && <Bascule etiquette="Décor en pause" detail="Plus aucun mouvement du décor" actif={r.pause} onChange={r.onPause} />}
                 <Bascule etiquette="Sons du studio" detail="Jamais activés par un changement de décor" actif={r.son} onChange={r.onSon} />
               </div>
               {r.immersif && r.teinte && <div className="ambiance-teinte"><span>Teinte du Nexus</span>{r.teinte}</div>}

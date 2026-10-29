@@ -1,0 +1,162 @@
+/* Bureau — cinquième ambiance de la V2 (validée par Codex le 29 octobre 2026).
+   Studio de production au crépuscule : photographie d'architecture immobile, verre dépoli maîtrisé,
+   graphite et ivoire, un seul accent ambre. Ni mascotte, ni mouvement, ni effet.
+   Bricolage pour titres et chiffres, Atkinson pour la lecture. Tout est limité à
+   html[data-presentation="immersif"][data-decor="bureau"] : les quatre peintures ne changent pas. */
+
+html[data-presentation="immersif"][data-decor="bureau"]{
+  --bureau-graphite:#121318;
+  --bureau-ivoire:#F2EEE6;
+  --bureau-ivoire-doux:#C9C4BA;
+  --bureau-ambre:#E3B26B;
+  --bureau-verre:rgba(20,21,27,.62);
+  --bureau-verre-dense:rgba(16,17,22,.88);
+  --bureau-bord:rgba(242,238,230,.13);
+  --lecture-fond:var(--bureau-verre-dense);
+  --lecture-fond-doux:var(--bureau-verre);
+  --lecture-encre:var(--bureau-ivoire);
+  --lecture-encre-douce:var(--bureau-ivoire-doux);
+  --lecture-bord:var(--bureau-bord);
+  background:var(--bureau-graphite);
+}
+/* Papier clair : verre ivoire et encre graphite, même structure. */
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"]{
+  --bureau-verre:rgba(242,238,230,.80);
+  --bureau-verre-dense:rgba(244,241,234,.95);
+  --bureau-bord:rgba(18,19,24,.14);
+  --lecture-encre:#16171D;
+  --lecture-encre-douce:#45474F;
+  --bureau-ambre:#8A5A14;
+}
+
+/* Voile de lecture : sombre à gauche, la baie reste dégagée à droite. */
+html[data-decor="bureau"] .decor-voile{background:
+  linear-gradient(90deg,rgba(8,9,12,.82) 0%,rgba(8,9,12,.62) 38%,rgba(8,9,12,.18) 66%,rgba(8,9,12,0) 82%),
+  linear-gradient(180deg,rgba(8,9,12,.35) 0%,transparent 22%,transparent 70%,rgba(8,9,12,.55) 100%)}
+html[data-decor="bureau"] .decor-fond{inset:0;width:100%;height:100%}
+
+/* Verre dépoli : flou dense, repli opaque si le navigateur ne sait pas flouter. */
+html[data-presentation="immersif"][data-decor="bureau"] :is(.topbar,.page-heading,.results-heading,.bureau-indicateurs li,.tabs){
+  background:var(--bureau-verre) !important;
+  border:1px solid var(--bureau-bord);
+  -webkit-backdrop-filter:blur(22px) saturate(115%);backdrop-filter:blur(22px) saturate(115%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px -24px rgba(0,0,0,.8);
+  color:var(--lecture-encre);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-presentation="immersif"][data-decor="bureau"] :is(.topbar,.page-heading,.results-heading,.bureau-indicateurs li,.tabs){background:var(--bureau-verre-dense) !important}
+}
+html[data-presentation="immersif"][data-decor="bureau"] :is(.panel,.filters .filter-fields,.filter-toggle){
+  background:var(--bureau-verre-dense) !important;border-color:var(--bureau-bord)}
+
+/* Typographie : Bricolage droite, aucun dégradé dans le texte, aucune lueur. */
+html[data-presentation="immersif"][data-decor="bureau"] .shell :is(h1,h2){
+  font-family:'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;font-stretch:88%;letter-spacing:-.02em;
+  background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;
+  -webkit-text-fill-color:currentColor !important;color:var(--lecture-encre) !important;text-shadow:none !important;filter:none !important;animation:none !important}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text > h1::before{display:none}
+html[data-presentation="immersif"][data-decor="bureau"] .topbar-identite .signature-kami{filter:grayscale(1) brightness(1.6)}
+
+/* Accueil : une colonne de lecture à gauche, la vue reste ouverte à droite. */
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] :is(.astral-deck-unified,.hero,.hero-text){
+  display:block;background:none !important;border:0;box-shadow:none;padding:0;margin:0;min-height:0}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] :is(
+  .deck-blue-signature-right,.page-context,.hero-text > .intro,.hero-paths,.hero-search-hub,.villes-rapides,.board .filters){display:none !important}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text{display:flex;flex-direction:column;max-width:760px}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text > .veille-ligne{order:1;margin:28px 0 0;padding:0;background:none !important;border:0;color:var(--lecture-encre-douce)}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text > h1{order:2;margin:6px 0 0;padding:0;font-size:clamp(2.2rem,3.2vw,3.1rem);line-height:1.04;font-weight:700}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .bureau-indicateurs{order:3}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .board{max-width:760px;margin-top:22px}
+
+.bureau-indicateurs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.bureau-indicateurs li{padding:16px 18px;border-radius:16px;min-width:0}
+.bureau-indicateurs b{display:block;font:750 2.4rem/1 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--lecture-encre)}
+.bureau-indicateurs span{display:block;margin-top:6px;font-weight:600;font-size:.9rem;color:var(--lecture-encre)}
+.bureau-indicateurs small{display:block;font-size:.8rem;color:var(--lecture-encre-douce)}
+
+/* Listes : deux colonnes à l'accueil, la page Offres prend la largeur. */
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="offres"] .offers{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+
+/* Fiche, finition Bureau : verre dense, filet de marge neutre (la spécialité reste écrite), un seul accent ambre. */
+html[data-presentation="immersif"][data-decor="bureau"] .fiche{
+  --fiche-fond:var(--bureau-verre-dense);--fiche-marge:color-mix(in srgb,var(--lecture-encre) 38%,transparent);
+  background:var(--bureau-verre-dense);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 34px -22px rgba(0,0,0,.7)}
+html[data-presentation="immersif"][data-decor="bureau"] .fiche-specialite .swatch{display:none}
+html[data-presentation="immersif"][data-decor="bureau"] .fiche--cle .fiche-score strong{color:var(--bureau-ambre);text-decoration:none}
+html[data-presentation="immersif"][data-decor="bureau"] .fiche-images i.on{background:var(--bureau-ambre)}
+html[data-presentation="immersif"][data-decor="bureau"] .fiche-garder.est-garde{color:var(--lecture-encre);border-color:var(--bureau-ambre);background:color-mix(in srgb,var(--bureau-ambre) 16%,transparent)}
+
+/* Boutons de la barre : ivoire sobre, point d'ambiance ambre. */
+html[data-presentation="immersif"][data-decor="bureau"] .topbar :is(.ambiance-declencheur,.decor-pause,.chambre-entree){
+  background:rgba(242,238,230,.06);border:1px solid var(--bureau-bord);color:var(--lecture-encre);box-shadow:none;text-shadow:none}
+html[data-presentation="immersif"][data-decor="bureau"] .tri-bascule button[aria-pressed="true"]{background:var(--lecture-encre);color:var(--bureau-graphite)}
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .tri-bascule button[aria-pressed="true"]{color:#F4F1EA}
+
+@media (max-width:700px){
+  html[data-decor="bureau"] .decor-voile{background:linear-gradient(180deg,rgba(8,9,12,.55) 0%,rgba(8,9,12,.72) 40%,rgba(8,9,12,.86) 100%)}
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text > .veille-ligne{margin-top:4px;font-size:.84rem}
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text > h1{font-size:1.85rem}
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .offers{grid-template-columns:1fr}
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="offres"] .offers{grid-template-columns:1fr}
+  .bureau-indicateurs{gap:8px;margin-top:14px}
+  .bureau-indicateurs li{padding:10px 12px;border-radius:12px}
+  .bureau-indicateurs b{font-size:1.6rem}
+  .bureau-indicateurs span{font-size:.78rem;margin-top:4px}
+  .bureau-indicateurs small{display:none}
+}
+
+/* --- Raccords après la première recette sur la construction d'essai --- */
+/* Accueil : la liste occupe la colonne entière ; l'historique reste sur la page Offres. */
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .board{display:block}
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] :is(.historique-offres,.results-ordre){display:none !important}
+html[data-presentation="immersif"][data-decor="bureau"] .results-heading h2 span,
+html[data-presentation="immersif"][data-decor="bureau"] .page-heading .page-context{color:var(--lecture-encre-douce)}
+.bureau-indicateurs li{margin:0}
+
+/* Ligne de veille : sobre, voyant fixe (pas de pulsation dans Bureau). */
+html[data-presentation="immersif"][data-decor="bureau"] .veille-ligne{
+  font:600 .84rem/1.35 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif;color:var(--lecture-encre-douce);
+  background:none;border-color:var(--bureau-bord)}
+html[data-presentation="immersif"][data-decor="bureau"] .veille-ligne .veille-texte strong{color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .veille-pouls{animation:none;box-shadow:0 0 0 3px rgba(123,214,168,.18);background:#7BD6A8}
+html[data-presentation="immersif"][data-decor="bureau"] .veille-bouton{background:rgba(242,238,230,.06);border-color:var(--bureau-bord);color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .veille-lien{color:var(--lecture-encre)}
+
+/* Ce qui est posé directement sur la photographie (titre, veille) garde l'encre ivoire,
+   y compris en Papier clair : le voile de gauche reste sombre. */
+html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text > :is(h1,.veille-ligne){
+  --lecture-encre:#F2EEE6;--lecture-encre-douce:#C9C4BA;--bureau-bord:rgba(242,238,230,.16)}
+
+/* Navigation : verre neutre, la marque en ivoire, « Ajouter » sans dégradé ni halo. */
+html[data-presentation="immersif"][data-decor="bureau"] .tabs .nav-brand .signature-kami{filter:grayscale(1) brightness(1.7)}
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .tabs .nav-brand .signature-kami{filter:grayscale(1) brightness(.35)}
+html[data-presentation="immersif"][data-decor="bureau"] .plus{background:var(--lecture-encre);color:var(--bureau-graphite) !important;box-shadow:none}
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .plus{color:#F4F1EA !important}
+html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="page"]{border-color:var(--bureau-ambre)}
+
+@media (max-width:700px){
+  /* Téléphone : la veille tient en une ligne ; Actualiser et Sources restent sur la page Offres et dans Sources. */
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .hero-text > .veille-ligne{flex-wrap:nowrap;gap:8px;border:0;min-height:0}
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .veille-texte{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-presentation="immersif"][data-decor="bureau"] .shell[data-page="today"] .veille-ligne :is(.veille-texte strong,.veille-sep,.veille-bouton,.veille-lien){display:none}
+}
+/* Papier clair : la fiche prend l'encre graphite de Bureau (pas le bleu nuit des peintures). */
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .fiche{--fiche-encre:#16171D;--fiche-douce:#45474F}
+/* Papier clair : la navigation et les liens restent à l'encre graphite, sur un verre plus dense. */
+html[data-presentation="immersif"][data-decor="bureau"][data-theme="light"] .tabs{background:var(--bureau-verre-dense) !important}
+html[data-presentation="immersif"][data-decor="bureau"] :is(.text-link,.results-heading-actions .text-link){color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .selection-filter-pill strong{color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .tabs :is(a,.nav-brand > span:last-child,.nav-note li){color:var(--lecture-encre-douce)}
+html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="page"],
+html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="page"] > span:last-child{color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .filters :is(.text-btn,.layer-count,.layer-name,label){color:var(--lecture-encre)}
+html[data-presentation="immersif"][data-decor="bureau"] .filters .layer-count{background:color-mix(in srgb,var(--lecture-encre) 10%,transparent)}
+
+/* Après les quatre fiches de l'accueil : l'accès à toute la liste, au clavier comme au toucher. */
+.bureau-toutes{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:14px 0 0;padding:0 18px;border-radius:999px;
+  border:1px solid var(--bureau-bord);background:var(--bureau-verre-dense);color:var(--lecture-encre);
+  font:600 .95rem/1 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif;text-decoration:none}
+.bureau-toutes span{color:var(--lecture-encre-douce);font-variant-numeric:tabular-nums}
+.bureau-toutes:hover{border-color:var(--bureau-ambre)}
+.bureau-toutes:focus-visible{outline:2px solid var(--lecture-encre);outline-offset:3px}

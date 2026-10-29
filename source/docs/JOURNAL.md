@@ -481,3 +481,44 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Fait : `v2/fiche/FicheOffre.tsx` (présentation immersive seulement ; Lecture et Studio gardent `OffreCarte`) : spécialité, titre entier en Bricolage, studio, lieu · contrat · télétravail · date · source, une ligne d'atout et une ligne à vérifier issues de l'analyse, score latéral et 24 images seulement en tri par score, « Voir la fiche », « Garder », lettre ; `typographie.css` : fin de l'italique historique dans l'immersion (Bricolage pour titres et chiffres, Atkinson pour la lecture). Catalogue et calcul du score inchangés.
 - 29 oct., 3 h (Claude) : recette L2/L3 sur la construction d'essai. Fiches en Bricolage, titres entiers (aucun tronqué), une colonne ; hauteur de la première fiche 332 px au téléphone en tri par date, 403 px en tri par score. Premier écran L1 conservé : première fiche à 291 px (Offres) et 348 px (accueil) avec la veille. Contraste sur fonds composés, Offres et détail, 4 décors, 390 et 1440 px : minimum 7,93:1, aucun texte sur le paysage. Vitest 137/137.
 - 29 oct., 3 h 30 (Claude) : revue Codex — papier clair : score des poses clés et « Gardée » en encre sombre (accent du décor en soulignement et en bordure). Mesure sur les quatre décors, fiche pose clé en tri par score et gardée : score et « % » 13,88:1, « Gardée » 9,15:1. Vitest 137/137.
+
+## V2 — Bureau, cinquième ambiance (branche v2-bureau, PR à valider par Codex) — 29 octobre 2026, 3 h 30
+- **Agent** : Claude (Opus 5.5).
+- **Choix** : Bureau devient le 5ᵉ choix exclusif du tiroir Ambiance, sur toute la largeur.
+  - Mémorisé dans `kami-bureau-v1`.
+  - Choisir Bureau éteint le mode en cours. Choisir une peinture éteint Bureau.
+  - Comme les autres modes, Bureau s'éteint hors présentation immersive.
+- **Décor** : photographie `media/v2/bureau.webp`, tirée de `bureau-03-retouche`, qui est un original GenTube conservé dans SITE_JOANNA avec son prompt.
+  - Image immobile : pas de plan avant, pas de parallaxe, pas de châssis. Le passage vers Bureau, ou depuis Bureau, est immédiat.
+  - Voile sombre à gauche, baie dégagée à droite. Au téléphone, l'image est cadrée sur la baie, sous un voile vertical.
+- **Accueil** :
+  - ligne de veille, titre « Opportunités du jour » en Bricolage, puis trois indicateurs réels (annonces disponibles, nouvelles depuis la dernière visite, ma sélection) ;
+  - **quatre fiches**, puis « Toutes les offres » ;
+  - ne sont pas montés : mot Kami, scène 3D, univers, pellicule ;
+  - masqués à l'accueil : intro, liens, recherche, villes, historique ; ils restent sur Offres et dans la navigation.
+- **Offres** : la grille prend toute la largeur.
+- **Matières** : verre dépoli à 22 px, avec repli opaque. Fiches en verre dense, filet de marge neutre (la spécialité reste écrite), un seul accent ambre. Navigation et boutons sans dégradé. Voyant de veille fixe.
+- **Papier clair** : verre ivoire et encre graphite. Le titre et la veille, posés sur le voile sombre, restent ivoire.
+- **Contrôles** (construction d'essai, Playwright, 390×844 et 1440×900, sombre et clair, accueil et Offres) :
+  - contraste mesuré sur le fond réellement composé : minimum **5,06:1** ;
+  - première fiche à **334 px** au téléphone et **504 px** au bureau ;
+  - aucun débordement horizontal ;
+  - cinq bascules Bureau ↔ peintures : exclusivité et mémoire vérifiées, aucune erreur de page.
+- **Tests** : Vitest **139/139** (Bureau dans le tiroir, décor photographique, indicateurs). Types sans erreur, construction réussie.
+- **Reste** : Pose clé, événements rares, débordement de la constellation au zoom.
+
+## V2 — Bureau, raccords de la revue Codex (branche v2-bureau, PR #37) — 29 octobre 2026, 3 h 50
+- **Entrée silencieuse** : `basculerNexus` accepte une sortie sans son, utilisée seulement pour Nexus → Bureau. Le réglage du son ne change pas. Glace s'arrête déjà sans nouveau son (`stopIceSound`).
+- **Signature de la barre** : immobile en Bureau (`animation={immersif && !enBureau}`).
+- **Pause** :
+  - en Bureau, le bouton de la barre et la bascule du tiroir sont cachés (`pauseApplicable`) ;
+  - `decorPause` n'est pas modifié et se retrouve en revenant dans une peinture.
+- **« Toutes les offres (n) »** : un lien de 48 px après les quatre fiches de l'accueil, visible au téléphone. Offres ne reçoit pas ce lien et garde toute la liste.
+- **Indicateurs** : sans visite précédente, ils affichent « Nouvelles disponibles · première visite ». Le calcul n'a pas changé.
+- **Recette ciblée** (construction d'essai, `06_CONTROLES/V2_CLAUDE_BUREAU_20261029/raccords.txt`) :
+  - Nexus → Bureau avec le son actif : **0** source audio créée. En contre-épreuve, Bureau → Nexus en crée 6.
+  - Signature immobile après 7,5 s.
+  - Pause vraie puis fausse : cachée en Bureau, retrouvée en Nuit.
+  - Lien au téléphone : visible après la 4ᵉ fiche ; avec la touche Entrée, il ouvre #offres avec 96 fiches.
+  - Libellés de première visite puis de visite connue corrects. Aucune erreur de page.
+- **Tests** : Vitest **141/141**. Types sans erreur, construction réussie.
