@@ -4,7 +4,7 @@ on:
   push:
     paths: ['source/client/public/veille/**', '.github/workflows/tester-veille.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
   tester:
     runs-on: ubuntu-latest
@@ -43,6 +43,10 @@ jobs:
                       print('   ', r['r'], '|', r['t'][:90], '|', r['l'][:60])
           print('\nJOURNAL'); print('\n'.join(s.get('journal', [])[-40:]))
           PY
-          git config user.name claude-bot; git config user.email noreply@anthropic.com
-          git add verif/veille_test.txt && git commit -m "test de la veille" || true
-          git pull --rebase && git push
+      - name: Conserver le rapport sans modifier la branche
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veille-${{ github.run_id }}
+          path: verif/*.txt
+          retention-days: 14
