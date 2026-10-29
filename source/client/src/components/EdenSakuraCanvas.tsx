@@ -262,7 +262,10 @@ export function EdenSakuraCanvas({
       if (ripples.length > 18) ripples.shift();
     };
 
+    // Dernier geste (mouvement ou toucher) : les lucioles ne viennent devant les fiches que juste après.
+    let dernierGeste = -Infinity;
     const onPointerMove = (e: PointerEvent) => {
+      dernierGeste = performance.now();
       pointer.tx = e.clientX / Math.max(1, W);
       pointer.ty = e.clientY / Math.max(1, H);
       pointer.px = e.clientX;
@@ -274,6 +277,10 @@ export function EdenSakuraCanvas({
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      dernierGeste = performance.now();
+      pointer.px = e.clientX;
+      pointer.py = e.clientY;
+      pointer.active = true;
       spawnRipple(e.clientX, e.clientY, 130);
       // Attirer la carpe Koï la plus proche vers l'onde !
       for (const k of kois) {
@@ -296,6 +303,30 @@ export function EdenSakuraCanvas({
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
 
+    // Premier plan et lecture : une créature qui traverse une zone de lecture (fiche, panneau, barre) s'y estompe,
+    // comme vue à travers la vitre ; elle reste vive dans les espaces libres. Zones relevées toutes les 400 ms
+    // (et aussitôt après un défilement), pas à chaque image.
+    let attenuation = 1;
+    let zones: Array<[number, number, number, number]> = [];
+    let zonesRelevees = -Infinity;
+    const SELECTEUR_ZONES = '.fiche, .panel, .offer-panel, .astral-deck-unified, .topbar, .results-heading, .page-heading, .filters .filter-fields, .tabs';
+    const releverZones = (now: number) => {
+      if (now - zonesRelevees < 400) return;
+      zonesRelevees = now;
+      zones = [];
+      for (const el of document.querySelectorAll(SELECTEUR_ZONES)) {
+        const r = el.getBoundingClientRect();
+        if (r.width < 40 || r.height < 24 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
+        zones.push([r.left, r.top, r.right, r.bottom]);
+      }
+    };
+    const dansZone = (x: number, y: number) => {
+      for (const z of zones) if (x > z[0] && x < z[2] && y > z[1] && y < z[3]) return true;
+      return false;
+    };
+    const auDefilement = () => { zonesRelevees = -Infinity; };
+    window.addEventListener('scroll', auDefilement, { passive: true });
+
     // Dessin d'un pétale de cerisier échancré (encoche caractéristique du Sakura)
     const drawSakuraPetal = (p: SakuraPetal) => {
       const tilt = 0.35 + 0.65 * Math.abs(Math.cos(p.pitch));
@@ -305,7 +336,7 @@ export function EdenSakuraCanvas({
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.scale(1, tilt);
-      ctx.globalAlpha = p.alpha;
+      ctx.globalAlpha = p.alpha * attenuation;
       ctx.drawImage(spritesPetale[bucket]!, -taille / 2, -taille / 2, taille, taille);
       ctx.restore();
     };
@@ -617,7 +648,7 @@ export function EdenSakuraCanvas({
       ctx.restore();
 
       // 5. Nage des Carpes Koï dans le Miroir d'Eau (premier plan : elles nagent devant les fiches)
-      if (avant) ctx = avant;
+      if (avant) { ctx = avant; releverZones(now); }
       if (Math.random() < 0.03) {
         const rk = kois[Math.floor(Math.random() * kois.length)];
         if (rk) spawnRipple(rk.x, rk.y, 48);
@@ -646,7 +677,9 @@ export function EdenSakuraCanvas({
           q.targetAngle = -Math.abs(q.targetAngle) * 0.5;
         }
 
+        ctx.globalAlpha = avant && dansZone(q.x, q.y) ? 0.5 : 1;
         drawKoi(q, t);
+        ctx.globalAlpha = 1;
       }
 
       // 6. Ondes concentriques à la surface de l'eau (Ripples)
@@ -655,6 +688,7 @@ export function EdenSakuraCanvas({
         rp.r += 1.35 * k;
         rp.alpha *= Math.pow(0.972, k);
         ctx.save();
+        ctx.globalAlpha = avant && dansZone(rp.x, rp.y) ? 0.55 : 1;
         ctx.strokeStyle = `rgba(255, 244, 214, ${rp.alpha * 0.65})`;
         ctx.lineWidth = 1.3;
         ctx.beginPath();
@@ -697,7 +731,9 @@ export function EdenSakuraCanvas({
       drawSakuraCanopy(px, py, t);
 
       // 9. Lucioles d'Or & Énergie Wakfu Émeraude qui suivent le doigt
-      // (premier plan : celles qui rejoignent le doigt, et une sur quatre en permanence)
+      // (premier plan : celles qui rejoignent le doigt pendant les 3 s qui suivent un geste, et une sur huit en permanence ;
+      // les autres restent dans le paysage, pour que les textes ne soient pas couverts de halos)
+      const gesteRecent = now - dernierGeste < 3000;
       for (let fi = 0; fi < fireflies.length; fi++) {
         const f = fireflies[fi]!;
         let pres = false;
@@ -705,13 +741,14 @@ export function EdenSakuraCanvas({
           const dx = pointer.px - f.x;
           const dy = pointer.py - f.y;
           const d = Math.hypot(dx, dy);
-          pres = d < 240;
+          pres = gesteRecent && d < 170;
           if (d < 220 && d > 8) {
             f.vx += (dx / d) * 0.035 * k;
             f.vy += (dy / d) * 0.035 * k;
           }
         }
-        ctx = avant && (pres || fi % 4 === 0) ? avant : ctxFond;
+        ctx = avant && (pres || fi % 8 === 0) ? avant : ctxFond;
+        const voile = avant && ctx === avant && !pres && dansZone(f.x, f.y) ? 0.38 : 1;
         f.vx *= Math.pow(0.985, k);
         f.vy *= Math.pow(0.985, k);
         f.x += (f.vx + Math.sin(t * f.speed + f.phase) * 0.45) * k;
@@ -725,7 +762,7 @@ export function EdenSakuraCanvas({
         if (f.x > W + 20) f.x = -20;
 
         const blink = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * f.speed + f.phase), 2);
-        ctx.globalAlpha = blink;
+        ctx.globalAlpha = blink * voile;
         ctx.drawImage(f.isWakfu ? lueurWakfu : lueurOr, f.x - f.r * 4.5, f.y - f.r * 4.5, f.r * 9, f.r * 9);
         ctx.globalAlpha = 1;
       }
@@ -736,6 +773,7 @@ export function EdenSakuraCanvas({
       for (let pi = 0; pi < petals.length; pi++) {
         const p = petals[pi]!;
         ctx = avant && pi < 28 ? avant : ctxFond;
+        attenuation = avant && ctx === avant && dansZone(p.x, p.y) ? 0.38 : 1;
         p.x += (p.vx + windX * p.z + Math.sin(t * 1.4 + p.pitch) * 0.45) * k;
         p.y += (p.vy + Math.cos(t * 1.1 + p.rot) * 0.22) * k;
         p.rot += p.vRot * k;
@@ -770,6 +808,7 @@ export function EdenSakuraCanvas({
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('scroll', auDefilement);
       reduced.removeEventListener('change', activity);
       document.removeEventListener('visibilitychange', activity);
     };

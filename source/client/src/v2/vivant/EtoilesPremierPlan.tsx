@@ -20,8 +20,10 @@ export function EtoilesPremierPlan({ dark = true }: { dark?: boolean }) {
   darkRef.current = dark;
 
   useEffect(() => {
-    const cv = ref.current, ctx = cv?.getContext('2d');
-    if (!cv || !ctx) return;
+    const cv = ref.current, contexte = cv?.getContext('2d');
+    if (!cv || !contexte) return;
+    // Lié une fois, non nul : la fonction d'image (déclarée plus bas) s'en sert.
+    const ctx: CanvasRenderingContext2D = contexte;
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)');
     let W = 0, H = 0, dpr = 1, raf = 0, precedent = 0, minuteur = 0;
     const filantes: Filante[] = [], eclats: Eclat[] = [];
