@@ -443,7 +443,23 @@ function Igloo({ offres, depuisVisite }: Props) {
       offreDeBloc = tri.slice(0, M);
       neuve = estNeuve;
       vue = estVue;
-      for (let k = 0; k < M; k++) blocOffre[visibles[Math.min(visibles.length - 1, k * pas)]!.i] = k;
+      // Les offres vues récemment : briques ambrées rangées côte à côte, à hauteur d'yeux, face à la caméra
+      // (pas derrière le tunnel), pour les retrouver d'un coup d'œil.
+      const nbVues = estVue.filter(Boolean).length;
+      const regard = new THREE.Vector3(-0.41, 0.22, 0.89).normalize();
+      const places = blocs
+        .map((b, i) => ({ i, s: b.tunnel || b.anneau < 1 || b.anneau > 3 || Math.abs(Math.atan2(b.normale.x, b.normale.z)) < 0.45 ? -9 : b.normale.dot(regard) }))
+        .filter(x => x.s > -9).sort((a, b) => b.s - a.s);
+      const pris = new Set<number>();
+      for (let k = 0; k < nbVues && k < places.length; k++) { blocOffre[places[k]!.i] = k; pris.add(places[k]!.i); }
+      let j = 0;
+      for (let k = pris.size; k < M; k++) {
+        let place = -1;
+        while (j * pas < visibles.length) { const c = visibles[j * pas]!.i; j++; if (!pris.has(c)) { place = c; break; } }
+        if (place < 0) place = visibles.find(v => !pris.has(v.i))?.i ?? -1;
+        if (place < 0) break;
+        blocOffre[place] = k; pris.add(place);
+      }
       // Les offres lévitent sur deux étages (plus s'il y en a beaucoup), les autres blocs au-dessus.
       nbEtages = Math.min(4, Math.max(2, Math.ceil(M / 16)));
       parEtage = Math.max(1, Math.ceil(M / nbEtages));
