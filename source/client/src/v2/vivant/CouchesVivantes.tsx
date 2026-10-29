@@ -74,9 +74,11 @@ function CristauxDeGlace() {
 }
 
 
-export function CouchesVivantes({ ambiance, pause, dark, gel, ouvertureNexus, etiquettes }: {
+export function CouchesVivantes({ ambiance, pause, suspendu = false, dark, gel, ouvertureNexus, etiquettes }: {
   ambiance: AmbianceDecor;
   pause: boolean;
+  /** Suspension temporaire (portail des dimensions ouvert) : rien n'est rendu derrière, sans toucher à la pause. */
+  suspendu?: boolean;
   dark: boolean;
   /** Le gel est en train de gagner l'écran (entrée en Glace). */
   gel: boolean;
@@ -95,7 +97,7 @@ export function CouchesVivantes({ ambiance, pause, dark, gel, ouvertureNexus, et
   if (!gel) gelCoupe.current = false;
   const gelVisible = anime && gel && !gelCoupe.current;
   // Pause : aucune couche vivante n'est montée (ni canvas, ni gel, ni flash, ni portail) ; le tableau peint reste seul.
-  if (pause || ambiance === 'bureau') return null;
+  if (pause || suspendu || ambiance === 'bureau') return null;
   return (
     // Contexte d'empilement décoratif : au-dessus du tableau peint, toujours SOUS les zones de lecture (.shell),
     // quels que soient les niveaux internes hérités des anciennes couches. Aucun clic n'est intercepté.

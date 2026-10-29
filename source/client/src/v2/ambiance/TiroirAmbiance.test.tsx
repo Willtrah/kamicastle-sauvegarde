@@ -32,13 +32,16 @@ describe('TiroirAmbiance', () => {
   it('cinq châssis ; survol, toucher et flèches ouvrent l’aperçu sans rien changer ; seul le bouton confirme', () => {
     const r = monter({ pause: true });
     ouvrir();
-    const chassis = screen.getAllByRole('radio').filter(x => x.hasAttribute('data-ambiance'));
+    const chassis = [...document.querySelectorAll<HTMLElement>('button[data-ambiance]')];
     expect(chassis.map(x => x.getAttribute('data-ambiance'))).toEqual(['nuit', 'nexus', 'glace', 'sakura', 'bureau']);
-    fireEvent.mouseEnter(chassis[3]!);
+    // Aucun bouton d'entrée n'est imbriqué dans un autre contrôle.
+    for (const c of chassis) expect(c.querySelector('button')).toBeNull();
+    fireEvent.mouseEnter(chassis[3]!.closest('li')!);
     fireEvent.click(chassis[3]!);
     fireEvent.keyDown(chassis[3]!, { key: 'ArrowLeft' });
     expect(r.onAmbiance).not.toHaveBeenCalled();
-    expect(chassis[2]!.getAttribute('aria-checked')).toBe('true');
+    expect(chassis[2]!.getAttribute('aria-expanded')).toBe('true');
+    expect(document.activeElement).toBe(chassis[2]);
     fireEvent.click(screen.getByRole('button', { name: 'Entrer dans la Glace' }));
     // En pause : changement immédiat, sans agrandissement, et le portail se ferme.
     expect(r.onAmbiance).toHaveBeenCalledWith('glace');
@@ -51,7 +54,7 @@ describe('TiroirAmbiance', () => {
     try {
       const r = monter();
       ouvrir();
-      fireEvent.click(screen.getAllByRole('radio').find(x => x.getAttribute('data-ambiance') === 'nexus')!);
+      fireEvent.click(document.querySelector<HTMLElement>('button[data-ambiance="nexus"]')!);
       fireEvent.click(screen.getByRole('button', { name: 'Ouvrir le Nexus' }));
       expect(document.querySelector('.pd-entree')).not.toBeNull();
       expect(r.onAmbiance).not.toHaveBeenCalled();
@@ -59,6 +62,49 @@ describe('TiroirAmbiance', () => {
       expect(r.onAmbiance).toHaveBeenCalledWith('nexus');
       expect(screen.queryByRole('dialog')).toBeNull();
     } finally { vi.useRealTimers(); vi.unstubAllGlobals(); }
+  });
+
+  it('Échap pendant l’agrandissement annule l’entrée : la dimension ne change pas', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => setTimeout(() => f(0), 16));
+    try {
+      const r = monter();
+      ouvrir();
+      fireEvent.click(document.querySelector<HTMLElement>('button[data-ambiance="glace"]')!);
+      fireEvent.click(screen.getByRole('button', { name: 'Entrer dans la Glace' }));
+      act(() => { vi.advanceTimersByTime(300); });
+      fireEvent.keyDown(document, { key: 'Escape' });
+      act(() => { vi.advanceTimersByTime(1000); });
+      expect(r.onAmbiance).not.toHaveBeenCalled();
+      expect(screen.queryByRole('dialog')).toBeNull();
+    } finally { vi.useRealTimers(); vi.unstubAllGlobals(); }
+  });
+
+  it('prévient le site à l’ouverture et à la fermeture, et rend le fond inerte pendant ce temps', () => {
+    const racine = document.createElement('div'); racine.id = 'root'; document.body.appendChild(racine);
+    const onOuvert = vi.fn();
+    monter({ onOuvert });
+    ouvrir();
+    expect(onOuvert).toHaveBeenLastCalledWith(true);
+    expect(racine.hasAttribute('inert')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }));
+    expect(onOuvert).toHaveBeenLastCalledWith(false);
+    expect(racine.hasAttribute('inert')).toBe(false);
+    racine.remove();
+  });
+
+  it('Maj+Tab sur le premier élément boucle sur le dernier ; un focus sorti du dialogue y revient', () => {
+    monter();
+    ouvrir();
+    const dialogue = screen.getByRole('dialog');
+    const liste = [...dialogue.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input, select, [tabindex]:not([tabindex="-1"])')].filter(x => !x.closest('[hidden]'));
+    liste[0]!.focus();
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(liste[liste.length - 1]);
+    const dehors = document.createElement('button'); document.body.appendChild(dehors); dehors.focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(dialogue.contains(document.activeElement)).toBe(true);
+    dehors.remove();
   });
 
   it('sur la dimension actuelle, « Rester dans… » ferme sans rejouer d’effet', () => {
@@ -76,7 +122,7 @@ describe('TiroirAmbiance', () => {
     expect(r.onPause).toHaveBeenCalledWith(false);
     fireEvent.click(screen.getByRole('switch', { name: /Papier clair/ }));
     expect(r.onSombre).toHaveBeenCalledWith(false);
-    fireEvent.click(screen.getAllByRole('radio').find(x => x.getAttribute('data-ambiance') === 'nexus')!);
+    fireEvent.click(document.querySelector<HTMLElement>('button[data-ambiance="nexus"]')!);
     fireEvent.click(screen.getByRole('button', { name: 'Ouvrir le Nexus' }));
     expect(r.onSon).not.toHaveBeenCalled();
     ouvrir();
@@ -105,7 +151,7 @@ describe('TiroirAmbiance', () => {
     monter();
     ouvrir();
     const dialogue = screen.getByRole('dialog');
-    const liste = [...dialogue.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input, select, [tabindex]:not([tabindex="-1"])')];
+    const liste = [...dialogue.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input, select, [tabindex]:not([tabindex="-1"])')].filter(x => !x.closest('[hidden]'));
     liste[liste.length - 1]!.focus();
     fireEvent.keyDown(document, { key: 'Tab' });
     expect(document.activeElement).toBe(liste[0]);

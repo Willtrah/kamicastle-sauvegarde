@@ -52,6 +52,10 @@ export function PortailDimensions({ titreId, ambiance, pause, onAmbiance, onFerm
   const [reglagesTel, setReglagesTel] = useState(false);
   const minuteurs = useRef<number[]>([]);
   const chassis = useRef<Partial<Record<AmbianceDecor, HTMLLIElement | null>>>({});
+  const apercus = useRef<Partial<Record<AmbianceDecor, HTMLButtonElement | null>>>({});
+  // Onglet masqué : les miniatures se figent aussi.
+  const [cache, setCache] = useState(() => typeof document !== 'undefined' && document.hidden);
+  useEffect(() => { const v = () => setCache(document.hidden); document.addEventListener('visibilitychange', v); return () => document.removeEventListener('visibilitychange', v); }, []);
   useEffect(() => () => { for (const m of minuteurs.current) clearTimeout(m); }, []);
 
   const entrer = (a: AmbianceDecor) => {
@@ -72,11 +76,12 @@ export function PortailDimensions({ titreId, ambiance, pause, onAmbiance, onFerm
     e.preventDefault();
     const suivant = ORDRE_DIMENSIONS[(i + pas + ORDRE_DIMENSIONS.length) % ORDRE_DIMENSIONS.length]!;
     setApercu(suivant);
-    chassis.current[suivant]?.focus();
+    apercus.current[suivant]?.focus();
   };
 
   return (
-    <div className={`pd${pause ? ' pd--fige' : ''}`}>
+    <div className={`pd${pause || cache ? ' pd--fige' : ''}`}>
+      {/* Barre d'en-tête : collante au téléphone, « Fermer » et « Réglages » restent toujours accessibles. */}
       <div className="pd-tete">
         <h2 id={titreId}>Choisir une dimension</h2>
         <p>Chaque dimension change le décor, la lumière et ce qui vit derrière tes offres. Choisis-en une pour y entrer.</p>
@@ -84,31 +89,35 @@ export function PortailDimensions({ titreId, ambiance, pause, onAmbiance, onFerm
         <button type="button" className="pd-btn ambiance-fermer" onClick={onFermer}>Fermer</button>
       </div>
       <div id={`${titreId}-reglages`} className={`pd-reglages${reglagesTel ? ' est-ouvert' : ''}`}>{reglages}</div>
-      <ul className="pd-chassis" role="radiogroup" aria-label="Dimensions (aperçu)">
+      {/* Chaque châssis : un bouton d'aperçu (aria-expanded) et, à côté, son détail avec le bouton d'entrée.
+          L'aperçu exploré est distinct de la dimension appliquée (« Dimension actuelle »). */}
+      <ul className="pd-chassis" aria-label="Dimensions">
         {ORDRE_DIMENSIONS.map((a, i) => {
-          const ouvert = apercu === a, actuelle = ambiance === a, t = TEXTES[a];
+          const ouvert = apercu === a, actuelle = ambiance === a, t = TEXTES[a], detail = `${titreId}-${a}`;
           return (
-            <li key={a} ref={el => { chassis.current[a] = el; }} role="radio" aria-checked={ouvert} tabIndex={ouvert ? 0 : -1}
-              aria-label={`${PLAQUES[a].nom}${actuelle ? ', dimension actuelle' : ''}`} data-ambiance={a}
+            <li key={a} ref={el => { chassis.current[a] = el; }}
               className={`pd-dim${ouvert ? ' est-ouvert' : ''}${actuelle ? ' est-actuelle' : ''}`}
-              onMouseEnter={() => setApercu(a)} onFocus={() => setApercu(a)} onClick={() => setApercu(a)} onKeyDown={e => fleches(e, i)}>
+              onMouseEnter={() => setApercu(a)}>
               <span className="pd-plaque" aria-hidden="true" style={{ backgroundImage: `url("${media(a)}")`, '--cadrage': PLAQUES[a].cadrage, '--cadrage-tel': PLAQUES[a].cadrageTelephone } as CSSProperties} />
               <Vivant a={a} />
-              <span className="pd-texte">
-                {actuelle && <span className="pd-etat">Dimension actuelle</span>}
+              <button type="button" ref={el => { apercus.current[a] = el; }} className="pd-apercu" data-ambiance={a}
+                aria-expanded={ouvert} aria-controls={detail}
+                onFocus={() => setApercu(a)} onClick={() => setApercu(a)} onKeyDown={e => fleches(e, i)}>
+                <span className="sr-only">Aperçu : {PLAQUES[a].nom}{actuelle ? ', dimension actuelle' : ''}</span>
+              </button>
+              <div className="pd-texte" id={detail}>
+                {actuelle && <span className="pd-etat" aria-hidden="true">Dimension actuelle</span>}
                 <span className="pd-nom" aria-hidden="true">{PLAQUES[a].nom}</span>
-                <span className="pd-plus">
-                  <span>
-                    <span className="pd-phrase">{t.phrase}</span>
-                    <span className="pd-vit">Ce qui vit ici : {t.vie}</span>
-                    {ouvert && (
-                      <button type="button" className="pd-btn pd-entrer" onClick={e => { e.stopPropagation(); entrer(a); }}>
-                        {actuelle ? t.rester : t.entrer}
-                      </button>
-                    )}
-                  </span>
-                </span>
-              </span>
+                <div className="pd-plus" hidden={!ouvert}>
+                  <div>
+                    <p className="pd-phrase">{t.phrase}</p>
+                    <p className="pd-vit">Ce qui vit ici : {t.vie}</p>
+                    <button type="button" className="pd-btn pd-entrer" onClick={() => entrer(a)}>
+                      {actuelle ? t.rester : t.entrer}
+                    </button>
+                  </div>
+                </div>
+              </div>
             </li>
           );
         })}
