@@ -65,6 +65,7 @@ describe('CouchesVivantes : le fond derrière, le geste devant', () => {
     const { container } = monter('nexus', { ouvertureNexus: true });
     expect(fond(container).querySelector('canvas')).not.toBeNull();
     expect(avant(container).querySelector('.nexus-portal-overlay.is-activating')).not.toBeNull();
+    expect(avant(container).querySelector('[data-vivant="nexus-avant"]')).not.toBeNull();
   });
 
   it('pause, portail ouvert ou Bureau : rien n\'est monté, ni devant ni derrière', () => {

@@ -6,6 +6,7 @@ import { FrostDendrites } from '../../components/FrostDendrites';
 import { NexusCanvas } from '../../components/NexusCanvas';
 import { EdenSakuraCanvas } from '../../components/EdenSakuraCanvas';
 import { EtoilesPremierPlan } from './EtoilesPremierPlan';
+import { NexusPremierPlan } from './NexusPremierPlan';
 import type { AmbianceDecor } from '../decor/DecorPeint';
 import './verre-vivant.css';
 
@@ -21,7 +22,7 @@ import './verre-vivant.css';
  *    couche garde son niveau d'origine, comme avant la V2 ; aucun clic n'est intercepté) :
  *    - Glace : le gel envahit tout l'écran pendant l'entrée (dendrites, onde de choc, flash), puis se retire vers
  *      les bords et passe derrière le texte ; les cristaux suivent le pointeur et éclatent au clic, au-dessus des fiches ;
- *    - Nexus : l'ouverture du portail balaie l'écran ;
+ *    - Nexus : l'ouverture du portail balaie l'écran ; un clic fait jaillir une gerbe de signes du Nexus ;
  *    - Sakura : les carpes koï et leurs ondes, les pétales proches et les lucioles qui rejoignent le doigt
  *      (le paysage reste derrière) ;
  *    - Étoiles filantes : l'étoile lancée au clic et quelques passages rares.
@@ -130,6 +131,7 @@ export function CouchesVivantes({ ambiance, pause, suspendu = false, dark, gel, 
         </div>}
         {glace && <FrostCursorWake active/>}
         {nexus && <div className={`nexus-portal-overlay is-open ${ouvertureNexus?'is-activating':''}`}/>}
+        {nexus && <NexusPremierPlan/>}
       </div>
     </>
   );

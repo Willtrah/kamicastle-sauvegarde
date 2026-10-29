@@ -30,6 +30,14 @@
   html[data-presentation="immersif"][data-decor]:not([data-decor="bureau"]) .topbar:not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 72%,transparent) !important}
 }
 
+/* Sakura a le ciel le plus lumineux (couchant rose et or) : son verre est un peu plus dense, pour garder les
+   textes secondaires au-dessus de 4,5:1 (mesuré). */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-presentation="immersif"][data-decor="sakura"]:not([data-theme="light"]) :is(.panel,.offer-panel,.filters .filter-fields,.filter-toggle,.page-heading,.results-heading):not(#kami-sakura){background:color-mix(in srgb,var(--lecture-fond) 68%,transparent) !important}
+  html[data-presentation="immersif"][data-decor="sakura"]:not([data-theme="light"]) .astral-deck-unified:not(#kami-sakura):not(#kami-plus-dense){background:color-mix(in srgb,var(--lecture-fond) 62%,transparent) !important}
+  html[data-presentation="immersif"][data-decor="sakura"]:not([data-theme="light"]) .fiche:not(#kami-sakura){background:color-mix(in srgb,var(--lecture-fond) 70%,transparent)}
+}
+
 /* Glace : les vitres sont givrées (liseré froid, lueur intérieure). Pendant le gel, on les voit se prendre en glace :
    la lueur monte puis se pose (1,5 s), au rythme des dendrites qui couvrent l'écran. */
 @keyframes vitre-qui-gele{
