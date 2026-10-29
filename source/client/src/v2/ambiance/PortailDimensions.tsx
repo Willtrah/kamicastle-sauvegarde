@@ -12,7 +12,7 @@ import './portail-dimensions.css';
  */
 export const ORDRE_DIMENSIONS: AmbianceDecor[] = ['nuit', 'nexus', 'glace', 'sakura', 'bureau'];
 const TEXTES: Record<AmbianceDecor, { phrase: string; vie: string; entrer: string; rester: string }> = {
-  nuit: { phrase: 'Vallée de papier sous la lune.', vie: 'étoiles, étoiles filantes, constellations qui suivent ton pointeur.', entrer: 'Entrer dans la Nuit', rester: 'Rester dans la Nuit' },
+  nuit: { phrase: 'La pluie d’étoiles filantes du cosmos de Kami, comme au premier jour.', vie: 'pluie d’étoiles filantes, étincelles, constellations ; une étoile part de là où tu cliques.', entrer: 'Entrer sous les étoiles', rester: 'Rester sous les étoiles' },
   nexus: { phrase: 'Planète de papier et maisons-studios.', vie: 'pluie de signes, portail qui s’ouvre, la Planète Kami.', entrer: 'Ouvrir le Nexus', rester: 'Rester dans le Nexus' },
   glace: { phrase: 'Glacier de papier et lune froide.', vie: 'le gel envahit l’écran à l’entrée, le givre suit ta souris, neige, cristaux, l’Igloo des offres.', entrer: 'Entrer dans la Glace', rester: 'Rester dans la Glace' },
   sakura: { phrase: 'Jardin de cerisiers au crépuscule.', vie: 'pétales, carpes koï qui suivent ton doigt, lucioles, l’Arbre de Kami.', entrer: 'Entrer dans Sakura', rester: 'Rester dans Sakura' },
@@ -29,10 +29,10 @@ function semis(n: number, graine: number) {
   let s = graine; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
   return Array.from({ length: n }, () => ({ x: r() * 100, y: r() * 100, d: r(), v: r() }));
 }
-const ETOILES = semis(36, 7), FLOCONS = semis(30, 11), PETALES = semis(22, 13);
+const ETOILES = semis(36, 7), FILANTES = semis(5, 17), FLOCONS = semis(30, 11), PETALES = semis(22, 13);
 
 function Vivant({ a }: { a: AmbianceDecor }) {
-  if (a === 'nuit') return <span className="pd-vie pd-v-nuit">{ETOILES.map((p, i) => <i key={i} style={{ left: `${p.x}%`, top: `${p.y * .6}%`, animationDelay: `${-p.d * 3}s` }} />)}<b /></span>;
+  if (a === 'nuit') return <span className="pd-vie pd-v-nuit">{ETOILES.map((p, i) => <i key={i} style={{ left: `${p.x}%`, top: `${p.y * .8}%`, animationDelay: `${-p.d * 3}s` }} />)}{FILANTES.map((p, i) => <b key={i} style={{ left: `${40 + p.x * .6}%`, top: `${p.y * .5}%`, animationDelay: `${p.d * 4}s` }} />)}</span>;
   if (a === 'glace') return <span className="pd-vie pd-v-glace">{FLOCONS.map((p, i) => <i key={i} style={{ left: `${p.x}%`, animationDelay: `${-p.d * 7}s`, animationDuration: `${5 + p.v * 5}s` }} />)}</span>;
   if (a === 'sakura') return <span className="pd-vie pd-v-sakura">{PETALES.map((p, i) => <i key={i} style={{ left: `${p.x}%`, animationDelay: `${-p.d * 8}s`, animationDuration: `${6 + p.v * 6}s` }} />)}</span>;
   return <span className={`pd-vie pd-v-${a}`} />;

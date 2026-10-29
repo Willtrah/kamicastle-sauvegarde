@@ -14,7 +14,7 @@ import './verre-vivant.css';
  *
  * Le lot L4 avait retiré ces couches de l'écran ; elles reviennent telles qu'elles étaient,
  * par-dessus le plateau peint :
- * - Nuit : la plaque peinte, avec le ciel vivant par-dessus (étoiles, étoiles filantes, constellations).
+ * - Étoiles filantes (identifiant « nuit ») : le cosmos d'origine du site en plein écran, avec sa pluie d'étoiles filantes.
  * - Glace : la vidéo de glace, la neige et les cristaux, le gel qui envahit l'écran à l'entrée,
  *   le givre qui suit la souris, les stalactites et les cristaux en bord d'écran.
  * - Sakura : le sanctuaire vivant (pluie de pétales, carpes koï qui suivent le doigt, lucioles, éclosion au toucher).
@@ -100,7 +100,7 @@ export function CouchesVivantes({ ambiance, pause, dark, gel, ouvertureNexus, et
     // Contexte d'empilement décoratif : au-dessus du tableau peint, toujours SOUS les zones de lecture (.shell),
     // quels que soient les niveaux internes hérités des anciennes couches. Aucun clic n'est intercepté.
     <div className={`couches-vivantes${cache?' est-cachee':''}`} aria-hidden="true">
-      {ambiance === 'nuit' && <CosmosCanvas dark={dark} videoOverlay/>}
+      {ambiance === 'nuit' && <CosmosCanvas dark={dark}/>}
       {glace && <><FondCinema key="glace" dimension="glace" dark/><CosmosCanvas dark={dark} ice videoOverlay/></>}
       {ambiance === 'sakura' && <EdenSakuraCanvas active dark={dark}/>}
       {nexus && <NexusCanvas active etiquettes={etiquettes}/>}
