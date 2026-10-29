@@ -152,3 +152,11 @@ html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="pa
 html[data-presentation="immersif"][data-decor="bureau"] .tabs a[aria-current="page"] > span:last-child{color:var(--lecture-encre)}
 html[data-presentation="immersif"][data-decor="bureau"] .filters :is(.text-btn,.layer-count,.layer-name,label){color:var(--lecture-encre)}
 html[data-presentation="immersif"][data-decor="bureau"] .filters .layer-count{background:color-mix(in srgb,var(--lecture-encre) 10%,transparent)}
+
+/* Après les quatre fiches de l'accueil : l'accès à toute la liste, au clavier comme au toucher. */
+.bureau-toutes{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:14px 0 0;padding:0 18px;border-radius:999px;
+  border:1px solid var(--bureau-bord);background:var(--bureau-verre-dense);color:var(--lecture-encre);
+  font:600 .95rem/1 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif;text-decoration:none}
+.bureau-toutes span{color:var(--lecture-encre-douce);font-variant-numeric:tabular-nums}
+.bureau-toutes:hover{border-color:var(--bureau-ambre)}
+.bureau-toutes:focus-visible{outline:2px solid var(--lecture-encre);outline-offset:3px}

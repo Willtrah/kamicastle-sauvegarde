@@ -506,3 +506,19 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - cinq bascules Bureau ↔ peintures : exclusivité et mémoire vérifiées, aucune erreur de page.
 - **Tests** : Vitest **139/139** (Bureau dans le tiroir, décor photographique, indicateurs). Types sans erreur, construction réussie.
 - **Reste** : Pose clé, événements rares, débordement de la constellation au zoom.
+
+## V2 — Bureau, raccords de la revue Codex (branche v2-bureau, PR #37) — 29 octobre 2026, 3 h 50
+- **Entrée silencieuse** : `basculerNexus` accepte une sortie sans son, utilisée seulement pour Nexus → Bureau. Le réglage du son ne change pas. Glace s'arrête déjà sans nouveau son (`stopIceSound`).
+- **Signature de la barre** : immobile en Bureau (`animation={immersif && !enBureau}`).
+- **Pause** :
+  - en Bureau, le bouton de la barre et la bascule du tiroir sont cachés (`pauseApplicable`) ;
+  - `decorPause` n'est pas modifié et se retrouve en revenant dans une peinture.
+- **« Toutes les offres (n) »** : un lien de 48 px après les quatre fiches de l'accueil, visible au téléphone. Offres ne reçoit pas ce lien et garde toute la liste.
+- **Indicateurs** : sans visite précédente, ils affichent « Nouvelles disponibles · première visite ». Le calcul n'a pas changé.
+- **Recette ciblée** (construction d'essai, `06_CONTROLES/V2_CLAUDE_BUREAU_20261029/raccords.txt`) :
+  - Nexus → Bureau avec le son actif : **0** source audio créée. En contre-épreuve, Bureau → Nexus en crée 6.
+  - Signature immobile après 7,5 s.
+  - Pause vraie puis fausse : cachée en Bureau, retrouvée en Nuit.
+  - Lien au téléphone : visible après la 4ᵉ fiche ; avec la touche Entrée, il ouvre #offres avec 96 fiches.
+  - Libellés de première visite puis de visite connue corrects. Aucune erreur de page.
+- **Tests** : Vitest **141/141**. Types sans erreur, construction réussie.
