@@ -31,7 +31,7 @@
 .pd-vie{position:absolute;inset:0;pointer-events:none;opacity:.6;transition:opacity .5s;overflow:hidden}
 .pd-dim.est-ouvert .pd-vie{opacity:1}
 .pd-v-nuit i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:pd-scintille 3s infinite}
-.pd-v-nuit b{position:absolute;top:14%;left:70%;width:120px;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-24deg);opacity:0;animation:pd-filante 5s 1s infinite}
+.pd-v-nuit b{position:absolute;width:120px;height:2px;background:linear-gradient(90deg,#fff,rgba(201,184,255,.6) 30%,transparent);transform:rotate(-24deg);opacity:0;animation:pd-filante 4s infinite}
 @keyframes pd-scintille{50%{opacity:.2}}
 @keyframes pd-filante{0%{opacity:0;translate:0 0}6%{opacity:1}18%{opacity:0;translate:-260px 120px}100%{opacity:0}}
 .pd-v-glace{background:radial-gradient(120% 70% at 50% -10%,rgba(200,250,255,.3),transparent 60%),radial-gradient(60% 50% at 0 100%,rgba(200,250,255,.3),transparent 70%),radial-gradient(60% 50% at 100% 100%,rgba(200,250,255,.3),transparent 70%)}
