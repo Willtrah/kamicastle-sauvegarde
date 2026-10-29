@@ -702,3 +702,53 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - sous 360 px, ou avec un zoom fort, sept boutons de 44 px ne tiennent pas : les raccourcis s'effacent et le portail reste ;
   - au téléphone (700 px et moins), « Ambiance » devient une icône de portail (nom accessible inchangé), et la pause passe dans les réglages du portail, pour que la barre tienne sur une ligne sans repousser la première offre.
 - **Tests** : `RaccourcisDimensions.test.tsx`, qui vérifie l'ordre, les libellés, l'absence de menu, la dimension actuelle, le clic direct et l'absence de rejeu.
+
+## V2 — l'immersion revient au premier plan (branche v2-immersion-vivante) — 29 octobre 2026, 13 h
+- **Agent** : Claude (Opus 5.5). Tâche reprise de Codex (quota épuisé) à la demande du propriétaire : « prends les choses en main ».
+- **Constat du propriétaire** (11 h 46) : « que des images fixes partout » ; la Glace ne se cryogénise plus en direct ; plus de cristaux à la souris ; Sakura sans ses poissons ni ses pétales ; le Nexus réduit à une image rouge.
+- **Cause, confirmée par Codex puis par la comparaison avec la construction d'avant la V2 (`3d7e703`)** :
+  - en #40, toutes les couches vivantes ont été rangées dans `.couches-vivantes`, un contexte isolé à z-index 0 sous les fiches. Le gel (z-index 88 puis 38), les cristaux du curseur (95) et le portail du Nexus (86) ne pouvaient plus passer devant ;
+  - les zones de lecture, en verre à 72-84 %, couvraient presque tout l'écran. Au téléphone, il ne restait que des plaques. Avant la V2, le bloc d'accueil était à environ 56 % et la barre sans plaque.
+- **Correction** :
+  - **Deux étages** (`v2/vivant/CouchesVivantes.tsx`) :
+    - le fond vivant reste isolé sous les fiches : cosmos, vidéo et neige de la Glace, ciel du Nexus ;
+    - `.couches-avant` (`display: contents`, aucun contexte d'empilement) rend à chaque couche son niveau d'avant la V2.
+  - **Glace** :
+    - le gel envahit tout l'écran, devant les fiches, pendant l'entrée (dendrites, flash, onde de choc), puis se retire vers les bords et passe derrière le texte ;
+    - les cristaux suivent le pointeur et éclatent au clic, au-dessus des fiches ;
+    - les vitres de lecture se givrent pendant le gel (`vitre-qui-gele`, 1,5 s), puis gardent un liseré et une lueur froids.
+  - **Sakura** (`EdenSakuraCanvas`, nouvelle prop `premierPlan`) :
+    - une seconde toile, à z-index 12 (sous le menu), porte les carpes koï et leurs ondes, les 28 pétales proches, dont l'éclosion au toucher, ainsi que les lucioles ;
+    - les lucioles ne passent au premier plan que celles qui rejoignent le doigt dans les 3 s qui suivent un geste, plus une sur huit en permanence ;
+    - le paysage reste derrière ;
+    - une créature qui traverse une zone de lecture s'y estompe (alpha 0,38 à 0,55), comme vue à travers la vitre. Les zones sont relevées toutes les 400 ms et aussitôt après un défilement.
+  - **Étoiles filantes** (`v2/vivant/EtoilesPremierPlan.tsx`) :
+    - un clic lance une étoile filante depuis le doigt, avec une gerbe d'éclats, au premier plan ;
+    - de 7 à 13 s, un passage traverse le tiers haut de l'écran ;
+    - `CosmosCanvas` ne double plus l'étoile du clic derrière (`clicAuPremierPlan`).
+  - **Nexus** (`v2/vivant/NexusPremierPlan.tsx`) : un clic fait jaillir une gerbe de signes et un anneau hexagonal, aux couleurs de la teinte ; l'ouverture du portail balaie de nouveau l'écran.
+  - **Verre** (`verre-vivant.css`), à l'encre de nuit :
+    - panneaux à 62 %, fiches à 66 % ;
+    - bloc d'accueil à 56 %, barre à 72 % ;
+    - flou de 22 px, saturation à 150 % ;
+    - Sakura, au ciel le plus lumineux, un peu plus dense : 68, 70 et 62 % ;
+    - Papier clair inchangé (papier dense).
+  - **Pause** : au téléphone, où le bouton Pause vit dans les réglages du portail, une pastille « Décor en pause · Reprendre » apparaît quand la pause est active.
+  - **Craquements de glace** : le son au survol des fiches marche de nouveau avec les fiches V2 (`.fiche`).
+- **Ce qui ne change pas** :
+  - en pause, en mouvement réduit, avec le portail ouvert ou en Bureau, rien n'est monté ou rien ne bouge, comme avant ;
+  - aucun clic n'est intercepté ;
+  - aucune image n'est demandée au repos ;
+  - le son coupé reste coupé.
+- **Recette** (construction d'essai, `06_CONTROLES/V2_CLAUDE_IMMERSION_20261029/`) :
+  - **Gel** : il couvre l'écran devant les fiches, au bureau et au téléphone, puis le texte redevient net.
+  - **Cristaux** : 19 à 45 particules au-dessus d'une fiche (z-index 95).
+  - **Koï** : au premier plan (z-index 12), ils réagissent au clic dans le bassin.
+  - **Étoile filante** : elle part du titre au clic.
+  - **Gerbe du Nexus** : elle jaillit au clic.
+  - **Pastille de pause** : elle s'affiche, et Reprendre relance le décor.
+  - **Contraste du fond seul**, sur 4 dimensions × bureau et téléphone × accueil et Offres : 5,09:1 au minimum hors artefacts (étiquettes de chiffres posées sur un filet clair, déjà sur main) et défauts déjà présents sur main (« Pays ou ville » 3,15:1 ; « Ces fiches ne figurent pas… » 3,90:1). Au téléphone : 6,81:1 au minimum.
+  - **Créatures** : quand une carpe ou un pétale passe sur un texte, le contraste baisse un instant. C'est le choix d'immersion du propriétaire ; la créature est estompée dans les vitres.
+  - **Papier clair** : relevé identique à main, sans régression.
+  - **Mise en page** : hauteur de la barre et première offre identiques à main (320, 390, 768, 1440 px).
+- **Tests** : Vitest 170/170, dont `CouchesVivantes.test.tsx` (le gel, les cristaux, les koï, les étoiles et la gerbe du Nexus au premier plan ; rien en pause, portail ouvert ou Bureau). Types sans erreur, construction réussie.
