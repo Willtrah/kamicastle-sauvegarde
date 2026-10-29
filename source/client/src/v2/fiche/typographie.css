@@ -1,0 +1,12 @@
+/* Lot L3 V2 — typographie de l'immersion : fin de l'italique historique.
+   Dela Gothic One : la marque (mot Kami) seulement. Bricolage Grotesque : titres de page, de section et chiffres.
+   Atkinson Hyperlegible Next : lecture. Lecture simplifiée, Studio et archives gardent leur typographie. */
+html[data-presentation="immersif"][data-theme] :is(.hero h1,.page-heading h1,.atelier-entete h1){
+  font-family:'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;font-weight:700;font-stretch:88%;letter-spacing:-.015em;line-height:1.05}
+html[data-presentation="immersif"][data-theme] .hero h1{font-size:clamp(2.4rem,3.4vw,3.4rem);margin:10px 0 14px}
+html[data-presentation="immersif"][data-theme] .page-heading h1{font-size:clamp(1.9rem,2.6vw,2.6rem)}
+html[data-presentation="immersif"][data-theme] :is(.results-heading h2,.shell .panel h2,.detail-summary h2,.margin-notes h2){
+  font-family:'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;font-weight:650;font-stretch:90%;letter-spacing:-.01em}
+html[data-presentation="immersif"][data-theme] .results-heading h2{font-size:1.5rem}
+html[data-presentation="immersif"][data-theme] :is(.day-sheet dd,.detail-summary .pct b,.criterion-title strong){font-family:'Bricolage Grotesque',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-stretch:80%}
+html[data-presentation="immersif"][data-theme] :is(.intro,.raw-text,.detail-main p,.margin-notes li){font-family:'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif}
