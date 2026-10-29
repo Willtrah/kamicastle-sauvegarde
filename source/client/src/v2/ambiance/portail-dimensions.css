@@ -71,10 +71,11 @@
   .pd-tete h2{font-size:1.35rem;margin-right:auto}
   .pd-tete .pd-btn{padding:0 14px}
   .pd-rangee .ambiance-liens{margin-left:0}
-  .pd-tete p{order:3;flex:1 1 100%;margin:0;font-size:.9rem}
+  .pd-tete p{display:none}
   .pd-btn-reglages{display:inline-flex}
   /* Téléphone : les réglages restent accessibles près de « Fermer », repliés par défaut. */
-  .pd-reglages{order:0;display:none}
+  .pd-reglages{order:1;display:none}
+  .pd-chassis{order:2}
   .pd-reglages.est-ouvert{display:block}
   .pd-chassis{flex-direction:column;gap:8px;flex:none}
   .pd-dim{flex:none;height:86px;transition:height .55s cubic-bezier(.2,.8,.2,1)}
