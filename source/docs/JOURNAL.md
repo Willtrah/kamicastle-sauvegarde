@@ -629,3 +629,4 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - **Cause** : `FrostDendrites` traitait tout front montant de `ice` (remontage après pause, retour d'onglet) comme une entrée en Glace, donc la croissance repartait.
   - **Correction** : seule une vraie entrée (`freezing=true`) fait pousser le givre. Les autres cas restaurent le givre déjà formé : phase `sealed`, fenêtre de lecture ouverte, aucun flash, une image puis plus aucun dessin.
   - **Onglet masqué** : le parent met en pause les animations CSS des couches (`.est-cachee`).
+
