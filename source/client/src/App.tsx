@@ -118,6 +118,8 @@ export default function App() {
   useEffect(()=>{if(!immersif){setNexus(false);setIce(false);setEden(false);setBureau(false);stopIceSound();}},[immersif]);
   const [soundOn,setSoundOn]=useState(isStudioSoundEnabled);
   const [decorPause,setDecorPause]=useState(ambianceEnPause);
+  // Portail des dimensions ouvert : les couches vivantes sont suspendues derrière lui (la pause enregistrée n'est pas touchée).
+  const [portailOuvert,setPortailOuvert]=useState(false);
   useEffect(()=>{
     const local=(e:Event)=>setDecorPause((e as CustomEvent<boolean>).detail);
     const externe=()=>setDecorPause(ambianceEnPause());
@@ -274,7 +276,7 @@ export default function App() {
       ?<FondPhoto src={urlMedia(contenu.theme.photo)} dark={dark}/>
       :<DecorPeint ambiance={ambianceV2} pause={decorPause}/>}
     {/* Le vivant de chaque dimension, par-dessus le tableau peint (pause : le tableau seul reste). */}
-    <CouchesVivantes ambiance={ambianceV2} pause={decorPause} dark={dark} gel={freezing} ouvertureNexus={nexusActivating}
+    <CouchesVivantes ambiance={ambianceV2} pause={decorPause} suspendu={portailOuvert} dark={dark} gel={freezing} ouvertureNexus={nexusActivating}
       etiquettes={[...toutes].sort((a,b)=>b.dateCollecte.localeCompare(a.dateCollecte)).slice(0,6).map(o=>o.entreprise.replace(/\s*\(fictif\)/gi,''))}/>
     {fusionGlobal>150&&<button type="button" className="nexus-reset-zero-banner" onClick={()=>reinitialiserFusionZero()} aria-label="Remettre immédiatement le compteur de Hz et la fusion à zéro">⚡ {Math.round(fusionGlobal*9.99).toLocaleString('fr-FR')} Hz · ⟲ REMETTRE À 0 Hz</button>}
     </>}
@@ -290,6 +292,7 @@ export default function App() {
         <span className="topbar-identite"><SignatureKami poseCle={pertinentes>0} animation={immersif&&!enBureau}/><span><strong className={`nom-site-texte${contenu.site.nom.trim().toLowerCase()==='kami'?' est-nom-defaut':''}`}><Ed k="site.nom" def="Kami"/></strong><Ed k="topbar.titre" def="Observatoire Studio"/> · <strong>Joanna Albert</strong></span></span>
         <div className="topbar-actions">
           <TiroirAmbiance immersif={immersif} ambiance={ambianceV2} onAmbiance={choisirAmbiance}
+            onOuvert={setPortailOuvert}
             sombre={dark} onSombre={choisirTheme} pause={decorPause} onPause={reglerPauseAmbiance} pauseApplicable={!enBureau}
             son={soundOn} onSon={enabled=>{setStudioSoundEnabled(enabled);setSoundOn(enabled);}}
             presentation={presentation} onPresentation={setPresentation}

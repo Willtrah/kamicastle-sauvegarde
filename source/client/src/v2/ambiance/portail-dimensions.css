@@ -99,3 +99,21 @@
 .pd-rangee .ambiance-bascule{min-height:44px;padding:0 12px;gap:10px}
 .pd-rangee .ambiance-choix{min-height:44px;padding:0 12px}
 @media (max-width:760px){.pd-rangee .ambiance-presentations{margin-left:0}.pd-rangee .ambiance-bascule{flex:1 1 100%}}
+
+/* Bouton d'aperçu : couvre tout le châssis (clic, toucher, focus), sous le texte ; le bouton d'entrée reste cliquable. */
+.pd-apercu{position:absolute;inset:0;z-index:1;width:100%;margin:0;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;color:inherit}
+.pd-apercu:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.pd-texte{pointer-events:none}
+.pd-texte .pd-entrer{pointer-events:auto}
+.pd-plus[hidden]{display:none}
+.pd-phrase,.pd-vit{margin:0}
+.pd-phrase{margin-top:10px}
+
+@media (max-width:760px){
+  /* En-tête collant : Fermer et Réglages restent à l'écran pendant le défilement des châssis. */
+  .pd-tete{position:sticky;top:-14px;z-index:4;margin:-14px -14px 0;padding:14px 14px 10px;
+    background:rgba(8,8,18,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--pd-bord)}
+  /* Châssis ouvert : hauteur selon son contenu (rien n'est coupé à 320 px ou au zoom). */
+  .pd-dim.est-ouvert{height:auto;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+  .pd-dim.est-ouvert .pd-texte{position:relative;padding-top:120px}
+}

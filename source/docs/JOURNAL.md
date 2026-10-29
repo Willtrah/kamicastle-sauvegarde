@@ -668,3 +668,8 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - **Identifiant** : il reste `nuit`, pour ne pas perdre les préférences enregistrées. Le nom affiché devient « Étoiles filantes ».
   - **Tableau en pause** : `media/v2/nuit.webp` est maintenant une image de ce ciel, avec des traînées d'étoiles filantes. Le plan avant est vide.
   - **Portail** : « Entrer sous les étoiles » ou « Rester sous les étoiles » ; cinq étoiles filantes dans la miniature.
+- **Raccords de la revue Codex (PR #42)** (29 oct., 10 h 30) :
+  1. **Clavier** : le confinement ne retient que les commandes réellement affichées. Le bouton Réglages, masqué par CSS au bureau, cassait Tab et Maj+Tab. Un focus sorti du dialogue y revient, et `#root` est `inert` tant que le dialogue est ouvert. Les châssis ne sont plus des `li role="radio"` contenant un bouton : chacun a un bouton d'aperçu (`aria-expanded`, `aria-controls`) et, à côté, son détail avec le bouton d'entrée, masqué quand l'aperçu est fermé.
+  2. **Téléphone** : l'en-tête (Fermer, Réglages) reste collé en haut pendant le défilement. Le châssis ouvert prend la hauteur de son contenu, avec 300 px au minimum.
+  3. **Suspension** : portail ouvert, le site suspend ses couches vivantes (vidéo, canvas) via `onOuvert` puis `suspendu`, sans toucher à la pause enregistrée. À la fermeture, ou avec « Rester », elles reprennent sans gel ni jingle ; une vraie nouvelle entrée joue son effet une fois. Les miniatures se figent aussi quand l'onglet est masqué.
+  - **Tests ajoutés** : Échap pendant l'agrandissement (aucun changement), `onOuvert` et `inert`, Maj+Tab et retour du focus, absence de bouton imbriqué.

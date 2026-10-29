@@ -31,6 +31,8 @@ export interface ReglagesAmbiance {
   onPresentation: (p: Presentation) => void;
   /** Le réglage de teinte du Nexus (bouton existant), affiché tel quel. */
   teinte?: ReactNode;
+  /** Prévenu à l'ouverture et à la fermeture : le site suspend ses rendus coûteux derrière le portail. */
+  onOuvert?: (ouvert: boolean) => void;
 }
 
 const ARCHIVES: [string, string][] = [
@@ -39,6 +41,15 @@ const ARCHIVES: [string, string][] = [
 ];
 
 const PRESENTATIONS: [Presentation, string][] = [['immersif', 'Actuelle · immersion'], ['studio', 'Studio · sobre'], ['lecture', 'Lecture simplifiée']];
+
+/** Affiché à l'écran (ni display:none, ni visibility:hidden, ni attribut hidden). jsdom n'a pas de mise en page : on y garde tout. */
+const visible = (x: HTMLElement) => {
+  if (x.hasAttribute('hidden') || x.closest('[hidden]')) return false;
+  const cs = getComputedStyle(x);
+  if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+  if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent)) return true;
+  return x.getClientRects().length > 0;
+};
 
 const FOCALISABLES = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -49,15 +60,26 @@ export function TiroirAmbiance(r: ReglagesAmbiance) {
   const titreId = useId();
 
   const fermer = () => { setOuvert(false); };
+  const onOuvert = useRef(r.onOuvert); onOuvert.current = r.onOuvert;
+  useEffect(() => { onOuvert.current?.(ouvert); }, [ouvert]);
+  // Fond non interactif tant que le dialogue est ouvert (aria-modal ne suffit pas à le rendre inerte).
+  useEffect(() => {
+    if (!ouvert) return;
+    const racine = document.getElementById('root');
+    racine?.setAttribute('inert', '');
+    return () => racine?.removeAttribute('inert');
+  }, [ouvert]);
   useEffect(() => {
     if (!ouvert) return;
     const el = panneau.current; if (!el) return;
-    const actif = (el.querySelector<HTMLElement>('[data-ambiance][aria-checked="true"]') ?? el.querySelector<HTMLElement>('[aria-checked="true"]')) ?? el.querySelector<HTMLElement>(FOCALISABLES);
+    const actif = el.querySelector<HTMLElement>('[data-ambiance][aria-expanded="true"]') ?? el.querySelector<HTMLElement>('[aria-checked="true"]') ?? el.querySelector<HTMLElement>(FOCALISABLES);
     actif?.focus();
     const clavier = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.preventDefault(); fermer(); return; }
       if (e.key !== 'Tab') return;
-      const liste = [...el.querySelectorAll<HTMLElement>(FOCALISABLES)].filter(x => !x.hasAttribute('hidden'));
+      // Seules les commandes réellement affichées comptent (le bouton Réglages est masqué par CSS au bureau).
+      const liste = [...el.querySelectorAll<HTMLElement>(FOCALISABLES)].filter(visible);
+      if (!el.contains(document.activeElement)) { e.preventDefault(); (liste[0] ?? el).focus(); return; }
       if (!liste.length) return;
       const premier = liste[0]!, dernier = liste[liste.length - 1]!;
       if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
