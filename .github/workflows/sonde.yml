@@ -1,10 +1,13 @@
 name: Sonde diffuseurs (temporaire, sans publication)
-on: { push: { branches: [sonde-diffuseurs] } }
-permissions: { contents: read }
+on: { push: { branches: [sonde-diffuseurs], paths: [sonde.py, .github/workflows/sonde.yml] } }
+permissions: { contents: write }
 jobs:
   sonde:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 sonde.py
+      - run: python3 sonde.py > resultat.txt; cat resultat.txt
+      - run: |
+          git config user.name kami-sonde; git config user.email sonde@users.noreply.github.com
+          git add resultat.txt; git commit -m "résultat de la sonde [skip ci]"; git push
