@@ -35,3 +35,4 @@ jobs:
           php tests/pages_studios.php
           php tests/orientation.php
           php tests/authenticite.php
+          php tests/diffuseurs.php

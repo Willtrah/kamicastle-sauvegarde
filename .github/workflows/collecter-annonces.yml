@@ -1,0 +1,41 @@
+name: Actualiser automatiquement les annonces
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: collecte-annonces
+  cancel-in-progress: false
+jobs:
+  collecter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Lancer la veille publique et contrôler son résultat
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+          BASE = 'https://kamicastle.art/veille/veille.php?a='
+          def lire(action):
+              req = urllib.request.Request(BASE + action, headers={'User-Agent': 'KamiVeille-Schedule/1.0'})
+              with urllib.request.urlopen(req, timeout=130) as r:
+                  data = json.load(r)
+              if not data.get('ok'): raise RuntimeError('Réponse de veille invalide')
+              return data
+          avant = lire('etat')
+          # Le garde-fou serveur impose encore 15 minutes entre deux collectes forcées.
+          demande = lire('rafraichir&force=1')
+          print('Collecte demandée :', demande)
+          apres = avant
+          for _ in range(16):
+              time.sleep(10)
+              apres = lire('etat')
+              if not apres.get('enCours') and (apres.get('maj') != avant.get('maj') or demande.get('raison') == 'frais'):
+                  break
+          if apres.get('enCours') or apres.get('ageSec', 999999) > 7 * 3600 or (demande.get('demarre') and apres.get('maj') == avant.get('maj')):
+              raise RuntimeError('La veille ne produit pas de résultat récent')
+          print('Dernière collecte :', apres.get('maj'), '; annonces :', len(apres.get('offres', {}).get('offres', [])))
+          print('Contrôle des pages :', lire('verifier'))
+          PY
