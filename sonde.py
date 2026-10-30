@@ -1,12 +1,12 @@
 import json, re, urllib.request, concurrent.futures as cf
 C = {
- 'greenhouse': ['buck','psyop','giantant','oddfellows','titmouse','nexusstudios','aardman','blinkink','goldenwolf','elastic','laika','rovio','ustwogames','roll7','zynga','sumodigital','homagames','miniclip','outfit7','innogames','kolibrigames','moonbug','spinmaster','cartoonnetwork','framestore','dneg','mpc','thirdfloor','mikros','studioaka','passion','tendril','animade','manifold','pixomondo','thesimpsons','duolingo','supercellgames','kingdotcom','king'],
- 'lever': ['moonbug','ustwo','homagames','xilam','cybergroupstudios','tatproductions','sumodigital','saygames','rollicgames','playrix','voodoo','buck','giantant','psyop','animade','duolingo','miniclip','outfit7','netflix','spotify','tonic','kingartgames','nordeus','nanobit','plarium','playtika','wargaming','paradoxinteractive','frogwares'],
- 'ashby': ['homagames','saygames','miniclip','moonbug','animade','duolingo','buck','kolibri','bending-spoons','lilith','playtika','rovio','nordeus','tripledot','kingartgames'],
- 'workable': ['xilam','folivari','cyber-group-studios','tat-productions','mikros-animation','macguff','illogic','studio-hari','blue-spirit','ellipse-animation','2minutes','superprod','teamto','gaumont','moonbug-entertainment','nordeus','frogwares','nanobit','ubisoft','sumo-digital','splash-damage','kwalee','hutch-games','space-ape','creative-assembly','rebellion','frontier'],
- 'recruitee': ['xilam','cybergroupstudios','tatproductions','folimage','teamto','ubisoft','kwalee','nordeus','nanobit','frogwares','artefacts','saber','4a-games','bloober','techland','cdprojektred','creepyjar','flyingwildhog','klabater','reikon','thefarm51'],
- 'smartrecruiters': ['Ubisoft2','Xilam','TeamTO','GaumontAnimation','MacGuff','Mikros','Technicolor','Kwalee','Rebellion','SplashDamage','Frontier','CreativeAssembly','SumoDigital','Techland','Bloober','KingDigital','Playtika','Wargaming','Tinybuild'],
- 'personio': ['daedalic','kingart','yager','mimimi','threefields','ksk','blackforestgames','handygames','assemble','ravensburger','studiofizbin','bitwise','deck13','brightrock','ustwo'],
+ 'teamtailor': ['xilam','folimage','teamto','cybergroupstudios','tatproductions','bluespirit','mikros','gaumont','studiocanal','ilion','cartoonsaloon','brownbagfilms','salonfilms','submarine','tocaboca','sybo','king','rovio','mojang','avalanchestudios','paradox','platige','grid','studio100','ustwo','thatgamecompany','massive','remedy','frictionalgames','thunderful','stillfront','toonz','pinkparrot','wolfsburg','dupuis','dargaud','ellipse','madlab','ankama','supamonks','illogic','andarta','dwarfanimation','fortiche','moving-puppet','normaal','autourdeminuit','millimages','kazak','les-armateurs','vivement-lundi','miyu','hiroshima'],
+ 'greenhouse': ['tocaboca','sybo','cartoonsaloon','brownbagfilms','mojang','unity3d','kingcom','jellyfish','jellyfishpictures','lupusfilms','karrotanimation','cloudco','blue-zoo','bluezoo','apro','kavaleer','piranhabar','tinygiant','studionos','grid','platige','trixter','risefx','mackevision','tritone','ambient','studiosoi','ulyssesfilms','motionworks','hiddenpeople','unit9','nexus','animade','ordinary-folk','ordinaryfolk','golden-wolf','andfriends','reveal','thirdeye'],
+ 'workable': ['brown-bag-films','boulder-media','jam-media','salon-films','blue-zoo-animation-studio','a-productions','kavaleer','piranha-bar','cloudco','jellyfish-pictures','lupus-films','karrot-animation','tiny-giant','grid-animation','platige-image','studio-100-animation','trixter','unit9','animade','golden-wolf','ordinary-folk','hidden-people','nexus-studios','blinkink','studio-aka','sun-creature','tumblehead','m2-animation','dazzle','toonz','ilion-animation-studios'],
+ 'recruitee': ['platige','grid','studio100','trixter','unit9','sybo','tocaboca','jellyfish','sun-creature','suncreature','tumblehead','dazzle','ilion','gunner','animade','studiosoi','mackevision','ambient','risefx'],
+ 'personio': ['trixter','risefx','mackevision','tritone','ambient','studiosoi','ulyssesfilms','studio100','grid','platige','bigpoint','travian','innogames','kolibri','wooga','goodgame','gameforge','yager','mimimi','daedalic'],
+ 'lever': ['tocaboca','sybo','jellyfish','unit9','animade','king','rovio','mojang','sun-creature','ilion','platige','grid'],
+ 'ashby': ['tocaboca','sybo','unit9','animade','king','rovio','mojang','jellyfish'],
 }
 U = {
  'lever': 'https://api.lever.co/v0/postings/{}?mode=json',
@@ -16,10 +16,12 @@ U = {
  'workable': 'https://apply.workable.com/api/v1/widget/accounts/{}?details=false',
  'recruitee': 'https://{}.recruitee.com/api/offers/',
  'personio': 'https://{}.jobs.personio.de/xml',
+ 'teamtailor': 'https://{}.teamtailor.com/jobs.rss',
 }
 MOT = re.compile(r'2d|anim|layout|storyboard|motion|illustrat|concept art|character|cut.?out|harmony|toon ?boom|mapping|projection|compositing|clean.?up|background|décor|graphiste|graphic', re.I)
 def titres(t, body):
     if t == 'personio': return re.findall(r'<name>(.*?)</name>', body)
+    if t == 'teamtailor': return re.findall(r'<item>.*?<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>', body, re.S)
     j = json.loads(body)
     if t == 'lever': return [x.get('text','') for x in j]
     if t == 'greenhouse': return [x.get('title','') for x in j.get('jobs',[])]
