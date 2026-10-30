@@ -71,5 +71,5 @@ export function filtrer(offres: OffreAnalysee[], f: Filtres, statuts: Record<str
       (!f.contrat || o.contrat === f.contrat) && (!f.teletravail || o.teletravail === f.teletravail) &&
       (!f.source || o.sources.some(s => s.sourceId === f.source)) && (!f.statut || (statuts[o.id] ?? 'nouvelle') === f.statut) &&
       (!f.origine || o.origine === f.origine) && (!f.depuis || Boolean(o.datePublication && o.datePublication.slice(0, 10) >= f.depuis));
-  }).sort((a, b) => rangLieu(a) - rangLieu(b) || b.analyse.score - a.analyse.score || b.dateCollecte.localeCompare(a.dateCollecte) || a.id.localeCompare(b.id));
+  }).sort((a, b) => b.analyse.score - a.analyse.score || rangLieu(a) - rangLieu(b) || b.dateCollecte.localeCompare(a.dateCollecte) || a.id.localeCompare(b.id));
 }
