@@ -40,6 +40,7 @@ const TEAMTAILOR = [
     ['id' => 'goodgamestudios', 'nom' => 'Goodgame Studios — recrutement', 'flux' => 'https://goodgamestudios.teamtailor.com/jobs.rss', 'entreprise' => 'Goodgame Studios'],
     ['id' => 'starbreeze', 'nom' => 'Starbreeze — recrutement', 'flux' => 'https://starbreeze.teamtailor.com/jobs.rss', 'entreprise' => 'Starbreeze'],
     ['id' => 'hampa', 'nom' => 'Hampa Studio — recrutement', 'flux' => 'https://hampastudio.teamtailor.com/jobs.rss', 'entreprise' => 'Hampa Studio'],
+    ['id' => 'sybo', 'nom' => 'SYBO — recrutement', 'flux' => 'https://sybo.teamtailor.com/jobs.rss', 'entreprise' => 'SYBO'],
 ];
 const WERECRUIT = [
     ['id' => 'superprod', 'nom' => 'Superprod — recrutement', 'liste' => 'https://careers.werecruit.io/en/superprod', 'entreprise' => 'Superprod'],
@@ -48,6 +49,10 @@ const WERECRUIT = [
 const STUDIOS_ATS = [
     ['type'=>'lever', 'slug'=>'easybrain', 'entreprise'=>'Easybrain'],
     ['type'=>'greenhouse', 'slug'=>'disguisetechnologiesltd', 'entreprise'=>'Disguise'],
+    // Sonde du 30 oct. 2026 (flux officiels lus depuis GitHub Actions) : studios réels, postes artistiques présents.
+    ['type'=>'workable', 'slug'=>'moonbug-entertainment', 'entreprise'=>'Moonbug Entertainment'],
+    ['type'=>'workable', 'slug'=>'rebellion', 'entreprise'=>'Rebellion'],
+    ['type'=>'greenhouse', 'slug'=>'outfit7', 'entreprise'=>'Outfit7'],
     ['type' => 'ashby',           'slug' => 'voodoo',         'entreprise' => 'Voodoo'],
     ['type' => 'lever',           'slug' => 'larian',         'entreprise' => 'Larian Studios'],
     ['type' => 'lever',           'slug' => 'illumination',   'entreprise' => 'Illumination'],
@@ -105,7 +110,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
-    'www.stimstudio.com', 'forticheprod.com', 'job-boards.eu.greenhouse.io',
+    'www.stimstudio.com', 'forticheprod.com', 'outfit7.com', 'job-boards.eu.greenhouse.io',
     'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.workingnomads.com', 'www.themuse.com', 'www.jobindex.dk', 'www.coroflot.com', 'aproductions.co.uk', 'platige.com', 'studio100.com', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',

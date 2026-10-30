@@ -20,4 +20,7 @@ verifier(verdict_page_offre(['code'=>200,'url'=>$url,'corps'=>$html])['statut'] 
 verifier(memoriser_controle(['statut'=>'retiree','raison'=>'HTTP 404'],['statut'=>'indeterminee','raison'=>'HTTP 403'],$url)['statut'] === 'retiree', 'Une panne ne réactive pas un retrait');
 verifier(memoriser_controle(['statut'=>'retiree'],['statut'=>'accessible','raison'=>'réouverte'],$url)['statut'] === 'accessible', 'Réouverture permise');
 verifier(count(array_filter(STUDIOS_ATS,fn($s)=>in_array($s['slug'],['easybrain','disguisetechnologiesltd'],true)))===2,'Deux nouveaux ATS connectés');
-echo "17 contrôles diffuseurs et liens réussis\n";
+verifier(count(array_filter(STUDIOS_ATS,fn($s)=>in_array($s['slug'],['moonbug-entertainment','rebellion','outfit7'],true)))===3,'Trois diffuseurs de la sonde du 30 octobre connectés');
+verifier(count(array_filter(TEAMTAILOR,fn($s)=>$s['id']==='sybo'))===1 && hote_autorise('https://sybo.teamtailor.com/jobs/123-ui-artist'),'SYBO raccordé par son flux Teamtailor');
+verifier(hote_autorise('https://outfit7.com/careers/jobs?gh_jid=1'),'Les fiches Outfit7 restent lisibles par le contrôle des liens');
+echo "20 contrôles diffuseurs et liens réussis\n";

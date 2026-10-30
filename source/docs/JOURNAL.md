@@ -778,3 +778,15 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
   - Igloo : une offre vue récemment devient une brique ambrée (carte « VUE RÉCEMMENT », bord ambre, bulle ambre), rangée devant sur la face qu'on voit d'abord et en tête du manège en lévitation. Le rose reste réservé aux nouvelles ; une offre déjà vue n'est plus comptée comme nouvelle.
   - Étagère « Vues récemment » sous la scène : briques ambrées (studio, poste, « vue il y a 12 min ») qui rouvrent l'annonce d'un clic. Fond de nuit comme la scène (lisible dans les deux thèmes), cibles de 44 px, défilement horizontal, mouvement réduit respecté ; aussi présente quand la 3D passe en repli.
 - Tests : `utils/consultees.test.tsx` (ordre, limite, stockage abîmé, durées en français, étagère de l'igloo et mise à jour en direct).
+
+## 2026-10-30 2 h 30 — Claude — Quatre diffuseurs de plus (sonde des flux officiels)
+- Agent / modèle : Claude Opus 5.5 (Astra en pause jusqu'à 6 h 54 ; demande du propriétaire : « ajoute d'autres diffuseurs comme ceux d'Astra »).
+- Méthode : sonde temporaire sur la branche `sonde-diffuseurs` (GitHub Actions, sans publication) : environ 250 noms de studios essayés sur Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters, Personio et Teamtailor. On ne garde que les flux qui répondent ET dont l'entreprise est vérifiée (nom renvoyé par le flux, intitulés cohérents).
+- Ajoutés :
+  - Moonbug Entertainment (Workable, Londres, CoComelon) : « Graduate Animation Assistant », graphisme ;
+  - Rebellion (Workable, Royaume-Uni) : postes d'art et d'animation de jeu ;
+  - Outfit7 (Greenhouse, Talking Tom) : « Senior Game Artist » ; hôte `outfit7.com` ajouté pour lire ses fiches ;
+  - SYBO (Teamtailor, Copenhague, Subway Surfers) : « UI Artist ».
+- Écartés après vérification : homonymes sans rapport (GRID = paris e-sport, Jellyfish et Nexus = logiciels), Elastic (logiciel), Laika (États-Unis seulement), Duolingo (illustration aux États-Unis).
+- Le filtre de pertinence et de lieu européen existant s'applique : un poste hors métier ou hors Europe n'apparaîtra pas. Aucune annonce saisie à la main.
+- Tests : `tests/diffuseurs.php` 20/20 (3 contrôles ajoutés). `audit_reprise.php` dépend d'un chemin de déploiement (`/tmp/t/public_html`), non exécutable ici.

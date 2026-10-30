@@ -313,3 +313,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/v2/vivant/EtoilesPremierPlan.tsx, NexusPremierPlan.tsx | Étoile filante au clic et gerbe de signes du Nexus, au premier plan, sans clic intercepté | 29 oct. 2026 |
 | client/src/components/EdenSakuraCanvas.tsx (premierPlan), CosmosCanvas.tsx (clicAuPremierPlan), App.tsx | Koï, pétales proches et lucioles au premier plan ; craquements sur les fiches V2 | 29 oct. 2026 |
 | client/src/utils/consultees.ts, consultees.test.tsx | Offres vues récemment (navigateur) : briques ambrées et étagère « Vues récemment » de l'igloo | PR |
+| client/public/veille/veille.php, tests/diffuseurs.php | Diffuseurs Moonbug Entertainment, Rebellion, Outfit7 (ATS) et SYBO (Teamtailor) | 30 oct. 2026 |
