@@ -4,35 +4,6 @@
     "genereLe": "2026-10-25T21:45:00Z",
     "offres": [
         {
-            "id": "kami-fortiche-paris-layout",
-            "origine": "reelle",
-            "titre": "2D / 3D Layout & Posing Artist — Caméra & Mise en Scène",
-            "entreprise": "Fortiche Production",
-            "lieu": {
-                "ville": "Paris",
-                "pays": "France",
-                "codePays": "FR"
-            },
-            "teletravail": "hybride",
-            "contrat": "CDDU",
-            "dureeLibelle": "9 mois",
-            "experienceLibelle": "Confirmé",
-            "datePublication": "2026-10-24",
-            "dateCollecte": "2026-10-25T20:00:00Z",
-            "description": "ARCHIVE NON RECONFIRMÉE — Cette fiche provient de la version précédente du site. Le poste, les conditions et sa disponibilité doivent être vérifiés sur la source.\n\nFortiche Production recherche des artistes Layout & Posing capables de traduire le storyboard en plans cadrés dynamiques, avec un sens aigu de la focale, du posing dramatique des personnages et de la cinématographie.",
-            "urlOrigine": "https://www.forticheprod.com/join-us",
-            "sources": [
-                {
-                    "sourceId": "studios-directs",
-                    "nom": "Fortiche Production Careers",
-                    "url": "https://www.forticheprod.com/join-us",
-                    "vuLe": "2026-10-25"
-                }
-            ],
-            "contacts": [],
-            "contactsNote": "Archive ancienne : coordonnées non reconfirmées. Consulter la source."
-        },
-        {
             "id": "himalayas-3857854089",
             "origine": "reelle",
             "titre": "Mid-Level Graphic & Motion Designer",

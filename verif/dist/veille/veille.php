@@ -20,6 +20,8 @@
 // ─── Réglages ────────────────────────────────────────────────────────────────
 require_once __DIR__ . '/historique.php';
 require_once __DIR__ . '/reprise.php';
+require_once __DIR__ . '/diffuseurs.php';
+require_once __DIR__ . '/controle_liens.php';
 const VEILLE_VERSION     = '1.5';
 const INTERVALLE_FRAIS   = 21600;   // 6 h : en dessous, la veille est considérée comme fraîche
 const INTERVALLE_MANUEL  = 900;     // bouton « actualiser » : au plus toutes les 15 min
@@ -44,6 +46,8 @@ const WERECRUIT = [
 ];
 /** Studios dont la plateforme de recrutement publie les offres en accès libre. Une ligne = une île de plus. */
 const STUDIOS_ATS = [
+    ['type'=>'lever', 'slug'=>'easybrain', 'entreprise'=>'Easybrain'],
+    ['type'=>'greenhouse', 'slug'=>'disguisetechnologiesltd', 'entreprise'=>'Disguise'],
     ['type' => 'ashby',           'slug' => 'voodoo',         'entreprise' => 'Voodoo'],
     ['type' => 'lever',           'slug' => 'larian',         'entreprise' => 'Larian Studios'],
     ['type' => 'lever',           'slug' => 'illumination',   'entreprise' => 'Illumination'],
@@ -101,6 +105,7 @@ const FLUX_DISTANCE = [
     ['id' => 'wwr-design', 'nom' => 'We Work Remotely — design', 'flux' => 'https://weworkremotely.com/categories/remote-design-jobs.rss'],
 ];
 const HOTES_OK = [
+    'www.stimstudio.com', 'forticheprod.com', 'job-boards.eu.greenhouse.io',
     'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.workingnomads.com', 'www.themuse.com', 'www.jobindex.dk', 'www.coroflot.com', 'aproductions.co.uk', 'platige.com', 'studio100.com', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
@@ -351,6 +356,7 @@ function reponse_curl($ch, int $codeCurl, $corps): array
         'code'   => (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE),
         'url'    => (string)curl_getinfo($ch, CURLINFO_EFFECTIVE_URL),
         'corps'  => is_string($corps) ? $corps : '',
+        'redirection' => (string)curl_getinfo($ch, CURLINFO_REDIRECT_URL),
         'erreur' => $codeCurl !== 0 ? (string)curl_strerror($codeCurl) : '',
     ];
 }
@@ -369,7 +375,7 @@ function http_get(string $url, int $delai = 20): array
 }
 
 /** Plusieurs pages à la fois (au plus $simultanes en parallèle). Retourne url => réponse. */
-function http_multi(array $urls, int $simultanes = 5, int $delai = 20, array $entetes = []): array
+function http_multi(array $urls, int $simultanes = 5, int $delai = 20, array $entetes = [], bool $suivre = true): array
 {
     $urls = array_values(array_unique($urls));
     $resultats = [];
@@ -389,6 +395,7 @@ function http_multi(array $urls, int $simultanes = 5, int $delai = 20, array $en
             }
             $ch = curl_init();
             $o = options_curl($url, $delai);
+            $o[CURLOPT_FOLLOWLOCATION] = $suivre;
             if ($entetes !== []) {
                 $o[CURLOPT_HTTPHEADER] = array_merge(['Accept: application/json'], $entetes);
             }
@@ -1607,6 +1614,7 @@ function http_multi_post_json(string $url, array $corpsParCle, int $simultanes =
             unset($file[$cle]);
             $ch = curl_init();
             $o = options_curl($url, $delai);
+            $o[CURLOPT_FOLLOWLOCATION] = $suivre;
             $o[CURLOPT_POST] = true;
             $o[CURLOPT_POSTFIELDS] = json_encode($corps, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             $o[CURLOPT_HTTPHEADER] = ['Accept: application/json', 'Content-Type: application/json', 'Accept-Language: fr,en;q=0.7'];
@@ -2661,6 +2669,7 @@ function source_coroflot(): array
 // ─── Sites des studios eux-mêmes : flux de leur rubrique carrières, ou fiches de poste au format standard ─
 /** Une ligne = un studio. 'flux' : chaque article de la rubrique carrières est un poste ; 'page' : fiches JobPosting dans la page. */
 const PAGES_STUDIOS = [
+    ['id'=>'fortiche', 'nom'=>'Fortiche — recrutement', 'entreprise'=>'Fortiche', 'pays'=>'FR', 'flux'=>'https://forticheprod.com/job-offers/feed/'],
     ['id' => 'aproductions', 'nom' => 'A Productions — recrutement', 'entreprise' => 'A Productions', 'pays' => 'GB', 'flux' => 'https://aproductions.co.uk/careers/feed/'],
     ['id' => 'platige', 'nom' => 'Platige Image — recrutement', 'entreprise' => 'Platige Image', 'pays' => 'PL', 'flux' => 'https://platige.com/careers/feed/'],
     ['id' => 'studio100', 'nom' => 'Studio 100 — recrutement', 'entreprise' => 'Studio 100', 'pays' => 'BE', 'page' => 'https://studio100.com/be-nl/werken-bij-studio-100/vacatures'],
@@ -3974,6 +3983,7 @@ function relire(): array
     foreach (STUDIOS_ATS as $s) {
         $adaptateurs[] = [$s['type'] . '-' . $s['slug'], function () use ($s) { return source_ats($s); }];
     }
+    $adaptateurs[] = ['stim-studio', function () { return source_stim(); }];
     $adaptateurs[] = ['alertes-email', function () { return source_alertes_email(); }];
     $adaptateurs[] = ['comptes', function () { return source_comptes(); }];
     $adaptateurs[] = ['magelis', function () { return source_magelis(); }];
@@ -4194,6 +4204,10 @@ if (defined('KAMI_SANS_RUN')) {
     return; // audit : seulement les fonctions
 }
 $a = (string)($_GET['a'] ?? 'etat');
+
+if ($a === 'verifier') {
+    sortir(controler_liens_si_libre());
+}
 
 if ($a === 'ping') {
     $s = lire_json($SNAPSHOT, []);
