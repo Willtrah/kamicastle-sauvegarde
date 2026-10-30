@@ -34,3 +34,4 @@ jobs:
           php tests/sources_libres_2.php
           php tests/pages_studios.php
           php tests/orientation.php
+          php tests/authenticite.php

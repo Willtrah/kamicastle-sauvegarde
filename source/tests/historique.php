@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../client/public/veille/historique.php';
 function verifier($ok, $message) { if (!$ok) { fwrite(STDERR, $message . PHP_EOL); exit(1); } }
-$a = ['id'=>'a','origine'=>'reelle','titre'=>'ancien'];
-$b = ['id'=>'b','origine'=>'reelle','titre'=>'nouveau'];
+$a = ['id'=>'a','origine'=>'reelle','titre'=>'ancien','urlOrigine'=>'https://studio.fr/jobs/123'];
+$b = ['id'=>'b','origine'=>'reelle','titre'=>'nouveau','urlOrigine'=>'https://studio.fr/jobs/456'];
 $h = kami_historique([], [$a], [$b]);
 verifier(count($h) === 2, 'Une collecte ne doit pas effacer une ancienne offre');
 verifier(kami_archives($h, [$b]) === [$a], 'Les offres actuelles ne sont pas des archives');
