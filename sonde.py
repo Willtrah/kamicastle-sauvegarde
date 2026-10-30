@@ -1,13 +1,5 @@
 import json, re, urllib.request, concurrent.futures as cf
-C = {
- 'teamtailor': ['xilam','folimage','teamto','cybergroupstudios','tatproductions','bluespirit','mikros','gaumont','studiocanal','ilion','cartoonsaloon','brownbagfilms','salonfilms','submarine','tocaboca','sybo','king','rovio','mojang','avalanchestudios','paradox','platige','grid','studio100','ustwo','thatgamecompany','massive','remedy','frictionalgames','thunderful','stillfront','toonz','pinkparrot','wolfsburg','dupuis','dargaud','ellipse','madlab','ankama','supamonks','illogic','andarta','dwarfanimation','fortiche','moving-puppet','normaal','autourdeminuit','millimages','kazak','les-armateurs','vivement-lundi','miyu','hiroshima'],
- 'greenhouse': ['tocaboca','sybo','cartoonsaloon','brownbagfilms','mojang','unity3d','kingcom','jellyfish','jellyfishpictures','lupusfilms','karrotanimation','cloudco','blue-zoo','bluezoo','apro','kavaleer','piranhabar','tinygiant','studionos','grid','platige','trixter','risefx','mackevision','tritone','ambient','studiosoi','ulyssesfilms','motionworks','hiddenpeople','unit9','nexus','animade','ordinary-folk','ordinaryfolk','golden-wolf','andfriends','reveal','thirdeye'],
- 'workable': ['brown-bag-films','boulder-media','jam-media','salon-films','blue-zoo-animation-studio','a-productions','kavaleer','piranha-bar','cloudco','jellyfish-pictures','lupus-films','karrot-animation','tiny-giant','grid-animation','platige-image','studio-100-animation','trixter','unit9','animade','golden-wolf','ordinary-folk','hidden-people','nexus-studios','blinkink','studio-aka','sun-creature','tumblehead','m2-animation','dazzle','toonz','ilion-animation-studios'],
- 'recruitee': ['platige','grid','studio100','trixter','unit9','sybo','tocaboca','jellyfish','sun-creature','suncreature','tumblehead','dazzle','ilion','gunner','animade','studiosoi','mackevision','ambient','risefx'],
- 'personio': ['trixter','risefx','mackevision','tritone','ambient','studiosoi','ulyssesfilms','studio100','grid','platige','bigpoint','travian','innogames','kolibri','wooga','goodgame','gameforge','yager','mimimi','daedalic'],
- 'lever': ['tocaboca','sybo','jellyfish','unit9','animade','king','rovio','mojang','sun-creature','ilion','platige','grid'],
- 'ashby': ['tocaboca','sybo','unit9','animade','king','rovio','mojang','jellyfish'],
-}
+C = {'recruitee':['grid'],'ashby':['jellyfish'],'greenhouse':['nexus','outfit7'],'workable':['moonbug-entertainment','rebellion'],'teamtailor':['sybo']}
 U = {
  'lever': 'https://api.lever.co/v0/postings/{}?mode=json',
  'greenhouse': 'https://boards-api.greenhouse.io/v1/boards/{}/jobs',
@@ -34,8 +26,8 @@ def sonde(ts):
     try:
         r = urllib.request.urlopen(urllib.request.Request(U[t].format(s), headers={'User-Agent':'KamiVeille-Sonde/1.0'}), timeout=15)
         body = r.read().decode('utf-8','replace'); tt = titres(t, body) or []
-        bons = [x for x in tt if MOT.search(x)]
-        return (t, s, r.status, len(tt), bons[:6])
+        bons = tt
+        return (t, s, r.status, len(tt), bons[:12]+[body[:300].replace(chr(10),' ')])
     except Exception as e:
         return (t, s, getattr(e,'code','ERR'), 0, [])
 todo = [(t,s) for t,l in C.items() for s in l]
