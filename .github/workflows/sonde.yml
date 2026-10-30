@@ -1,0 +1,10 @@
+name: Sonde diffuseurs (temporaire, sans publication)
+on: { push: { branches: [sonde-diffuseurs] } }
+permissions: { contents: read }
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 sonde.py
