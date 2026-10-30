@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '23 */6 * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Publier le site']
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -10,6 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collecter:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
