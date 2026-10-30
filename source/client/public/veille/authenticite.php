@@ -27,7 +27,13 @@ function kami_raison_exclusion(array $o, bool $active = true): ?string
     if (preg_match('/\b(?:nanostructur\w*|heterostructur\w*|photovoltaic\w*|optoelectronic\w*|quantum|van der waals)\b/iu', $titre)) return 'recherche scientifique hors métier';
     if ($active && preg_match('/\b(?:talent pool|talent community|expression of interest|speculative application|open application|candidature spontanée|vivier de talents)\b/iu', $titre)) return 'vivier, pas un poste ouvert identifié';
     if ($active && !empty($o['_fin']) && strtotime($o['_fin']) !== false && strtotime($o['_fin']) < time()) return 'date de clôture dépassée';
-    global $STATIQUE;
+    global $STATIQUE, $PRIVE;
+    if ($active && isset($PRIVE)) {
+        // Relire le petit cache permet d'appliquer un contrôle dans la même requête.
+        $f = $PRIVE.'/controle-liens.json';
+        $controle = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
+        if (($controle['pages'][hash('sha256',$url)]['statut'] ?? '') === 'retiree') return 'Page retirée ou fermeture constatée';
+    }
     static $cache = [];
     $fichier = ($STATIQUE ?? __DIR__ . '/../data') . '/annonces_ecartees.json';
     if (!isset($cache[$fichier])) $cache[$fichier] = json_decode((string)@file_get_contents($fichier), true) ?: [];
