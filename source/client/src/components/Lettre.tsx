@@ -5,6 +5,7 @@ import { profil } from '../../../shared/profil-joanna';
 import { construireLettre, compterMots, LIBELLE_TON, nettoyerTitre, TONS_LETTRE, type TonLettre } from '../../../shared/lettres';
 import { enregistrerBrouillon, lireBrouillon, type StockageBrouillons } from '../../../shared/lettres-brouillons';
 import './lettre.css';
+import { EnvoiCandidature } from './Candidature';
 
 /** Export historique conservé pour les autres écrans et les reprises d'IA. */
 export function genererLettre(offre: OffreAnalysee): string { return construireLettre(offre, profil).texte; }
@@ -49,7 +50,7 @@ function EditeurLettre({ offre, onFermer }: { offre: OffreAnalysee; onFermer: ()
     const clavier = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); fermeRef.current(); return; }
       if (event.key !== 'Tab') return;
-      const actifs = Array.from(dialogue.current?.querySelectorAll<HTMLElement>('button:not([disabled]), textarea, summary, a[href], [tabindex="0"]') ?? [])
+      const actifs = Array.from(dialogue.current?.querySelectorAll<HTMLElement>('button:not([disabled]), textarea, summary, a[href], input:not([disabled]), select:not([disabled]), [tabindex="0"]') ?? [])
         .filter(element => element.getClientRects().length > 0);
       const premier = actifs[0]; const dernier = actifs.at(-1);
       if (event.shiftKey && (document.activeElement === premier || !dialogue.current?.contains(document.activeElement))) { event.preventDefault(); dernier?.focus(); }
@@ -153,6 +154,7 @@ function EditeurLettre({ offre, onFermer }: { offre: OffreAnalysee; onFermer: ()
           <ul>{proposition.preuves.map(preuve => <li key={preuve}>{preuve}</li>)}</ul>
           <p>Extraits du profil de Joanna. Vérifie tes ajouts et complète les informations utiles à ce poste avant de candidater.</p>
         </details>
+        <EnvoiCandidature offre={offre} texte={edition.texte} />
         <footer className="lettre-pied">
           <p className={sauvegarde === 'erreur' ? 'lettre-sauvegarde erreur' : 'lettre-sauvegarde'}>{sauvegarde === 'sauve' ? 'Brouillon conservé sur cet appareil.' : sauvegarde === 'erreur' ? 'Sauvegarde indisponible : copie ou télécharge ton texte avant de fermer.' : 'À relire et à personnaliser. Rien ne sera envoyé.'}</p>
           <div className="lettre-actions">
