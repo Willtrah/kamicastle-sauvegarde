@@ -71,7 +71,7 @@ export function FicheOffre({
               <span aria-hidden="true">{garde ? '★' : '☆'}</span> {garde ? 'Gardée' : 'Garder'}<span className="sr-only"> : {nettoyerTitre(o.titre)}</span>
             </button>
           )}
-          <button type="button" className="fiche-lettre" onClick={() => setLettre(true)}>Lettre<span className="sr-only"> de motivation pour {nettoyerTitre(o.titre)}</span></button>
+          <button type="button" className="fiche-lettre" onClick={() => setLettre(true)}>Personnaliser ma lettre<span className="sr-only"> de motivation pour {nettoyerTitre(o.titre)}</span></button>
         </div>
       </div>
       {lettre && <LettreDialogue offre={o} onFermer={() => setLettre(false)} />}

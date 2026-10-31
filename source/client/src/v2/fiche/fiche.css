@@ -44,7 +44,7 @@
 .fiche-ouvrir{background:var(--fiche-encre);color:var(--fiche-fond);border:1px solid var(--fiche-encre)}
 .fiche-garder,.fiche-lettre{background:none;color:var(--fiche-encre);border:1px solid var(--fiche-bord)}
 .fiche-garder.est-garde{border-color:var(--decor-lumiere,#f2d59b);color:var(--decor-lumiere,#f2d59b)}
-.fiche-lettre{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:0 10px}
+.fiche-lettre{border:1px solid var(--fiche-encre);background:color-mix(in srgb,var(--fiche-encre) 12%,transparent);text-decoration:none;padding:0 16px;font-weight:800}
 .fiche :focus-visible{outline:2px solid var(--fiche-encre);outline-offset:3px}
 
 /* Score : repère en tête de feuille, seulement en tri par score. */
