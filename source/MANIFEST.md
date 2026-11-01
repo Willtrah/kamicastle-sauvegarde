@@ -318,3 +318,6 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/src/components/Candidature.tsx et candidature.css : actions dans la fiche et envoi privé relu par Joanna.
 - client/public/chambre/candidature.php : validation, MIME PDF, antidoublons et transport local ; appelé après authentification.
 - App.tsx, Lettre.tsx, FicheOffre.tsx et fiche.css : accès et visibilité de la lettre.
+
+- client/src/studio/Courrier.tsx, courrier.css, Chambre.tsx : tiroir de courrier privé avec connexion et révocation.
+- client/public/chambre/api.php, boite.php : IMAP lecture seule après authentification, secret chiffré hors du Web, tentatives limitées.
