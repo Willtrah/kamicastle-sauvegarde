@@ -156,7 +156,7 @@ function EditeurLettre({ offre, onFermer }: { offre: OffreAnalysee; onFermer: ()
         </details>
         <EnvoiCandidature offre={offre} texte={edition.texte} />
         <footer className="lettre-pied">
-          <p className={sauvegarde === 'erreur' ? 'lettre-sauvegarde erreur' : 'lettre-sauvegarde'}>{sauvegarde === 'sauve' ? 'Brouillon conservé sur cet appareil.' : sauvegarde === 'erreur' ? 'Sauvegarde indisponible : copie ou télécharge ton texte avant de fermer.' : 'À relire et à personnaliser. Rien ne sera envoyé.'}</p>
+          <p className={sauvegarde === 'erreur' ? 'lettre-sauvegarde erreur' : 'lettre-sauvegarde'}>{sauvegarde === 'sauve' ? 'Brouillon conservé sur cet appareil.' : sauvegarde === 'erreur' ? 'Sauvegarde indisponible : copie ou télécharge ton texte avant de fermer.' : 'À relire et à personnaliser. Aucun envoi sans ta confirmation.'}</p>
           <div className="lettre-actions">
             <button type="button" className="lettre-copier" onClick={() => void copier()} disabled={!edition.texte.trim()}>Copier le message</button>
             <button type="button" onClick={telecharger} disabled={!edition.texte.trim()}>Fichier texte</button>

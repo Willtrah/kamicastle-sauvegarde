@@ -28,7 +28,7 @@ export function EnvoiCandidature({ offre, texte }: { offre: OffreAnalysee; texte
   const verrou = useRef(false);
   const identifiant = useRef(crypto.randomUUID());
   const envoyer = async () => {
-    if (!confirme || verrou.current || !texte.trim() || !email || !cle) return;
+    if (etat !== 'repos' || !confirme || verrou.current || !texte.trim() || !email || !cle) return;
     verrou.current = true; setEtat('envoi'); setMessage('');
     const data = new FormData();
     data.set('offre', offre.id); data.set('email', email); data.set('texte', texte);
@@ -51,10 +51,11 @@ export function EnvoiCandidature({ offre, texte }: { offre: OffreAnalysee; texte
         <label>Clé de ta chambre<input type="password" autoComplete="off" value={cle} onChange={e => setCle(e.target.value)} /></label>
         <p>Objet : Candidature — {offre.titre}</p>
         <label className="candidature-confirmation"><input type="checkbox" checked={confirme} onChange={e => confirmer(e.target.checked)} />J’ai relu le message, le destinataire et la pièce jointe. Je souhaite envoyer cette candidature.</label>
-        <button className="btn primary" disabled={!confirme || !texte.trim() || !cle || !!(cv && cv.size > 5 * 1024 * 1024)} onClick={() => void envoyer()}>Envoyer ma candidature</button>
+        <button className="btn primary" disabled={etat !== 'repos' || !confirme || !texte.trim() || !cle || !!(cv && cv.size > 5 * 1024 * 1024)} onClick={() => void envoyer()}>Envoyer ma candidature</button>
       </fieldset>
       <p role="status">{etat === 'envoi' ? 'Envoi en cours…' : message}</p>
     </>}
-    <a href="https://kamicastle.art:2096/" target="_blank" rel="noopener noreferrer">Ouvrir ma boîte Joanna ↗</a>
+    <a href="https://server702.web-hosting.com:2096/" target="_blank" rel="noopener noreferrer">Ouvrir ma boîte Joanna ↗</a>
   </details>;
 }
+
