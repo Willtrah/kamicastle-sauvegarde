@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 function candidature_preparer(array $p, array $offres): array
 {
+    foreach (['confirme', 'id', 'email', 'offre', 'texte'] as $champ) if (!isset($p[$champ]) || !is_string($p[$champ])) throw new RuntimeException('confirmation');
     if (($p['confirme'] ?? '') !== 'oui' || !preg_match('/^[a-f0-9-]{36}$/D', (string)($p['id'] ?? ''))) throw new RuntimeException('confirmation');
     $email = (string)($p['email'] ?? '');
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email)) throw new RuntimeException('destinataire');
@@ -40,7 +41,11 @@ function candidature_envoyer(): never
         $pdf = file_get_contents($f['tmp_name']);
         if ($pdf === false || !str_starts_with($pdf, '%PDF-') || (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']) !== 'application/pdf') sortir(['ok' => false, 'err' => 'cv'], 422);
     }
-    $resultat = avec_verrou(function () use ($m, $pdf, $PRIVE) {
+    preparer_dossier($PRIVE, 0750);
+    $verrou = @fopen($PRIVE . '/candidatures.lock', 'c');
+    if ($verrou === false || !flock($verrou, LOCK_EX)) sortir(['ok' => false, 'err' => 'verrou'], 503);
+    try {
+    $resultat = (function () use ($m, $pdf, $PRIVE) {
         $fichier = $PRIVE . '/candidatures.json';
         $journal = lire_json($fichier, []);
         $empreinte = hash('sha256', $m['offre'] . '|' . $m['to'] . '|' . $m['text'] . '|' . ($pdf ?? ''));
@@ -52,7 +57,7 @@ function candidature_envoyer(): never
         if (count(array_filter($journal, fn($e) => ($e['t'] ?? 0) > time() - 86400)) >= 20) return ['ok' => false, 'err' => 'patience'];
         $journal = array_values(array_filter($journal, fn($e) => ($e['t'] ?? 0) > time() - 90 * 86400));
         $journal[] = ['id' => $m['id'], 'empreinte' => $empreinte, 'offre' => $m['offre'], 't' => time(), 'etat' => 'en_cours'];
-        ecrire_json($fichier, $journal); // Réserver avant le transport : un arrêt ne doit pas doubler l'envoi.
+        candidature_ecrire($fichier, $journal); // Réserver avant le transport : un arrêt ne doit pas doubler l'envoi.
         $frontiere = 'kami_' . bin2hex(random_bytes(18));
         $headers = ['From' => 'Joanna Albert <joanna@kamicastle.art>', 'Reply-To' => 'joanna@kamicastle.art', 'MIME-Version' => '1.0', 'Content-Type' => 'multipart/mixed; boundary="' . $frontiere . '"'];
         $body = '--' . $frontiere . "\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($m['text']));
@@ -60,8 +65,20 @@ function candidature_envoyer(): never
         $body .= '--' . $frontiere . "--\r\n";
         $ok = mail($m['to'], '=?UTF-8?B?' . base64_encode($m['subject']) . '?=', $body, $headers, '-fjoanna@kamicastle.art');
         $journal[array_key_last($journal)]['etat'] = $ok ? 'accepte' : 'refuse';
-        ecrire_json($fichier, $journal);
+        candidature_ecrire($fichier, $journal);
         return ['ok' => $ok, 'err' => $ok ? null : 'transport'];
-    });
+    })();
+    } finally { flock($verrou, LOCK_UN); fclose($verrou); }
     sortir($resultat, $resultat['ok'] ? 200 : 409);
+}
+
+/** Aucun transport si la réservation ne peut pas être conservée atomiquement. */
+function candidature_ecrire(string $chemin, array $journal): void
+{
+    $tmp = $chemin . '.' . bin2hex(random_bytes(8)) . '.tmp';
+    $json = json_encode($journal, JSON_THROW_ON_ERROR);
+    if (@file_put_contents($tmp, $json, LOCK_EX) === false || !@rename($tmp, $chemin)) {
+        @unlink($tmp);
+        sortir(['ok' => false, 'err' => 'ecriture'], 503);
+    }
 }
