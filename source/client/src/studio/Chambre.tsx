@@ -8,6 +8,7 @@ import { FeuxDeFee, Sceau } from './Decors';
 import { TiroirIdees } from './BoiteIdees';
 import { MemoireKami, ReglageGithub, ReglageHiggsfield } from './Pouvoirs';
 import { TiroirComptes } from './Comptes';
+const Courrier = lazy(() => import('./Courrier'));
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
 const TiroirAssistante = lazy(() => import('./Assistante'));
 import { playPorteChambreSound } from '../utils/sound';
@@ -497,7 +498,7 @@ function EspaceTravail({ actuel, occupe, regler }: { actuel: string; occupe: boo
 // ─── La chambre ──────────────────────────────────────────────────────────────
 const TIROIRS = [
   ['assistante', 'Kami', ''], ['mur', 'Le mur', '❖'], ['idees', 'Boîte à idées', '☁'], ['mots', 'Mes mots', '✎'], ['dessin', 'Dessiner', '✐'], ['ambiance', 'L’ambiance', '☾'],
-  ['commissions', 'Commissions', '✦'], ['comptes', 'Mes comptes emploi', '✉'], ['carnet', 'Carnet', '❡'], ['cle', 'La clé', '⚷'],
+  ['courrier', 'Mon courrier', '✉'], ['commissions', 'Commissions', '✦'], ['comptes', 'Mes comptes emploi', '✉'], ['carnet', 'Carnet', '❡'], ['cle', 'La clé', '⚷'],
 ] as const;
 type TiroirId = (typeof TIROIRS)[number][0];
 
@@ -553,6 +554,7 @@ function Piece({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null
           {tiroir === 'commissions' && <TiroirCommissions />}
           {tiroir === 'carnet' && <TiroirCarnet />}
           {tiroir === 'cle' && <TiroirCle />}
+          {tiroir === 'courrier' && <Suspense fallback={<p>Ouverture du courrier…</p>}><Courrier /></Suspense>}
           {tiroir === 'comptes' && <TiroirComptes />}
         </div>
       </div>
