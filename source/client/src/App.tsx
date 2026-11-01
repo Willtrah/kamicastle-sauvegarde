@@ -13,6 +13,7 @@ import { etatVide, lireEtat, ecrireEtat, avecImport, avecStatut } from './state'
 import { Kami, KamiStatique } from './components/Kami';
 import { Planete } from './components/Planete';
 import { Hologramme999 } from './components/Hologramme999';
+import { ActionsCandidature } from './components/Candidature';
 import { OffreCarte, Score, dateLisible } from './components/Offre';
 import { Pellicule } from './components/Pellicule';
 import { ordrePublication } from './ordre-publication';
@@ -441,6 +442,7 @@ export default function App() {
       {page==='detail'&&(detail?<>
         {archives.some(o=>o.id===detail.id)&&<p className="archive-avertissement panel" role="status"><strong>Archive — disponibilité non confirmée.</strong> Cette fiche est conservée pour votre suivi. Vérifiez l’existence du poste et ses conditions sur la source avant de préparer une candidature.</p>}
         <a className="text-link back" href="#offres">Retour aux offres</a>
+        <ActionsCandidature key={detail.id} offre={detail} />
         <div className="detail-grid">
           <div className="detail-main">
             <section className="panel detail-summary"><Perforations/><div><p className="badge">{detail.analyse.poseCle?'✦ Pose Clé':LIBELLE_CONTRAT[detail.contrat]}</p><h2>{detail.entreprise.replace(/\s*\(fictif\)/gi,'')}</h2><p>{[detail.lieu.ville,detail.lieu.pays].filter(Boolean).join(', ')} / {LIBELLE_CONTRAT[detail.contrat]} / {LIBELLE_TELETRAVAIL[detail.teletravail]}</p><p className="muted">Publication : {dateLisible(detail.datePublication)}<br/>Analyse : {dateLisible(detail.dateCollecte)}</p></div><Score offre={detail}/></section>
