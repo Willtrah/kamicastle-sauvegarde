@@ -616,7 +616,7 @@ if ($methode !== 'POST' && $methode !== 'GET') {
 }
 
 // Tout le reste demande la clé.
-if (!in_array($action, ['ouvrir', 'sauver', 'mur_maj', 'televerser', 'supprimer', 'carnet_sauver', 'changer_cle', 'idees', 'idee_ajouter', 'idee_maj'], true)) {
+if (!in_array($action, ['candidature', 'ouvrir', 'sauver', 'mur_maj', 'televerser', 'supprimer', 'carnet_sauver', 'changer_cle', 'idees', 'idee_ajouter', 'idee_maj'], true)) {
     sortir(['ok' => false, 'err' => 'inconnu'], 404);
 }
 if ($methode !== 'POST') {
@@ -625,6 +625,10 @@ if ($methode !== 'POST') {
 exiger_cle();
 
 switch ($action) {
+    case 'candidature':
+        require_once __DIR__ . '/candidature.php';
+        candidature_envoyer();
+
     case 'ouvrir':
         sortir(['ok' => true, 'contenu' => lire_contenu(), 'carnet' => lire_json($PRIVE_FICHIER, ['notes' => []]), 'idees' => lire_json($IDEES_FICHIER, [])]);
 
