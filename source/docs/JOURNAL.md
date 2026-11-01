@@ -790,3 +790,12 @@ Complément : depuis l'hébergeur, animatedjobs.com dépasse le délai d'attente
 - Écartés après vérification : homonymes sans rapport (GRID = paris e-sport, Jellyfish et Nexus = logiciels), Elastic (logiciel), Laika (États-Unis seulement), Duolingo (illustration aux États-Unis).
 - Le filtre de pertinence et de lieu européen existant s'applique : un poste hors métier ou hors Europe n'apparaîtra pas. Aucune annonce saisie à la main.
 - Tests : `tests/diffuseurs.php` 20/20 (3 contrôles ajoutés). `audit_reprise.php` dépend d'un chemin de déploiement (`/tmp/t/public_html`), non exécutable ici.
+
+
+## 31 octobre 2026 — Codex — Candidature manuelle depuis la fiche
+Demande explicite du propriétaire : boîte secondaire et envoi volontaire de Joanna depuis le site, lettre visible dans le détail. Cette évolution remplace l’interdiction historique du bouton d’envoi ; aucun agent ne candidate. Réutilisation des brouillons et LettreDialogue, destinataire publié revérifié sur le catalogue serveur, authentification chambre, PDF contrôlé 5 Mo, réservation avant transport et plafond 20/24 h. Boîte joanna@kamicastle.art créée par le propriétaire et vérifiée dans cPanel. mail() signifie acceptation par le transport, jamais livraison garantie. Aucun email réel envoyé pendant les tests. Voir tests/candidature.php.
+
+### 1 novembre 2026 — finalisation candidatures (Codex)
+Demande explicite du propriétaire : Joanna peut envoyer elle-même depuis joanna@kamicastle.art, après relecture et confirmation. Cette demande remplace l'ancien interdit produit du bouton d'envoi ; les agents n'envoient aucune candidature.
+Ajouts : actions Postuler et Personnaliser ma lettre dans le détail ; bouton Lettre renforcé dans les cartes ; PDF facultatif (5 Mo) ; validation serveur du contact publié et de l'offre active ; authentification existante de la chambre ; verrou fail-closed, réservation atomique, idempotence et plafond 20/24 h.
+Tests : 175 existants précédemment au vert ; 2 tests ciblés du formulaire réussis (transport simulé), 9 contrôles PHP sans transport réussis. Contrôle complet final en cours. Envoi réel non testé : mail() accepté ne signifie pas livré. Les réponses arrivent dans la boîte Joanna ; pas de copie IMAP automatique dans Envoyés. Aucun secret ajouté au code. Publication via PR sur codex/candidatures-joanna, pas de modification du design.
