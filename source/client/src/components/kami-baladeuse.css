@@ -552,3 +552,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .kami-roaming-actor *, .kami-roaming-btn { animation: none !important; transition: none !important; } }
+
+/* La pause de scène et le réglage système arrêtent aussi les satellites décoratifs. */
+.kami-baladeuse-layer[data-anime="false"] * { animation: none !important; transition: none !important; }
+.kami-baladeuse-layer button:focus-visible { outline: 3px solid #fff1ba; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .kami-baladeuse-layer * { animation: none !important; transition: none !important; } }

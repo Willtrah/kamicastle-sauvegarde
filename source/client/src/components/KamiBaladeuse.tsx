@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { OffreAnalysee, Specialite } from '../../../shared/types';
-import type { TeinteNexus } from '../nexus';
+import { ecrireFusion, lireFusion, reinitialiserFusionZero, type TeinteNexus } from '../nexus';
+import { ouvrirTiroirChambre } from '../studio/Chambre';
 import { useStudio } from '../studio/Studio';
 import { playPlaneteBulleSound } from '../utils/sound';
 import {
-  arreterVoixKami,
   choisirCleVoixKami,
   jouerCarillonKawaii,
   parlerVoixKami,
@@ -13,6 +13,7 @@ import {
 import './kami-baladeuse.css';
 
 interface KamiBaladeuseProps {
+  pause?: boolean;
   nexus: boolean;
   ice: boolean;
   eden?: boolean;
@@ -77,7 +78,7 @@ const PHRASES_BALADE: Array<{ texte: string; cle: CleVoixKami }> = [
     cle: 'bienvenue',
   },
   {
-    texte: "J'ai accès au code source du site ! Dis-moi « palette sakura », « mode glace » ou « filtre cut-out » ✨",
+    texte: "Je peux changer les ambiances et les filtres. Dis-moi « palette sakura », « mode glace » ou « filtre cut-out » ✨",
     cle: 'balade-1',
   },
   {
@@ -89,7 +90,7 @@ const PHRASES_BALADE: Array<{ texte: string; cle: CleVoixKami }> = [
     cle: 'balade-3',
   },
   {
-    texte: 'Je veille sur les dernières offres vérifiées en animation 2D, layout et vidéo mapping 🪐',
+    texte: 'Je veille sur les dernières offres disponibles en animation 2D, layout et vidéo mapping 🪐',
     cle: 'balade-4',
   },
 ];
@@ -114,6 +115,7 @@ const WAYPOINTS_MOBILE: Array<{ x: number; y: number }> = [
 ];
 
 export function KamiBaladeuse({
+  pause = false,
   nexus,
   ice,
   eden = false,
@@ -132,13 +134,29 @@ export function KamiBaladeuse({
   onFilterMot,
 }: KamiBaladeuseProps) {
   const { admin } = useStudio();
-  const [hzInterne, setHzInterne] = useState(432);
+  const [hzInterne, setHzInterne] = useState(lireFusion);
   const hz = hzProp ?? hzInterne;
   const offresReelles = useRef<OffreAnalysee[]>([]);
   offresReelles.current = (offres ?? []).filter(o => o.origine !== 'exemple');
-  const offresCount = offresCountProp ?? (offresReelles.current.length || 70);
+  const offresCount = offresCountProp ?? offresReelles.current.length;
 
   const [ouvert, setOuvert] = useState(false);
+  const [anime, setAnime] = useState(false);
+  const [focusActeur, setFocusActeur] = useState(false);
+  const voixPropre = useRef<(() => void) | null>(null);
+  const boutonPlanete = useRef<HTMLButtonElement>(null);
+  const [afficherBulle, setAfficherBulle] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const synchro = () => setAnime(!pause && !document.hidden && !media.matches);
+    synchro(); media.addEventListener('change', synchro); document.addEventListener('visibilitychange', synchro);
+    return () => { media.removeEventListener('change', synchro); document.removeEventListener('visibilitychange', synchro); };
+  }, [pause]);
+  useEffect(() => {
+    const synchro = () => setHzInterne(lireFusion());
+    window.addEventListener('kami-nexus', synchro); window.addEventListener('storage', synchro);
+    return () => { window.removeEventListener('kami-nexus', synchro); window.removeEventListener('storage', synchro); };
+  }, []);
   const [voixActive, setVoixActive] = useState(true);
   const [enParole, setEnParole] = useState(false);
   const [enEcoute, setEnEcoute] = useState(false);
@@ -160,7 +178,7 @@ export function KamiBaladeuse({
       id: 'welcome',
       auteur: 'kami',
       texte:
-        "Konnichiwa~ ✨ Je suis Kami, ta petite planète vivante ! Je me balade partout sur le site (sur PC comme sur téléphone) et j'ai accès au code source en direct : demande-moi de changer la dimension (Sakura, Glace, Nexus), la palette, ou de filtrer tes offres !",
+        "Konnichiwa~ ✨ Je suis Kami, ta petite planète vivante ! Je me balade partout sur le site (sur PC comme sur téléphone) et je t'aide à explorer les offres : demande-moi de changer la dimension (Sakura, Glace, Nexus), la palette, ou de filtrer tes offres !",
       codePatch: '// Kami Live Core v5.0 — Accès DOM, CSS Variables & Dimensions actif',
       cleVoix: 'bienvenue',
     },
@@ -181,15 +199,13 @@ export function KamiBaladeuse({
 
   // Active automatiquement le look Super Kami quand la Chambre est déverrouillée
   useEffect(() => {
-    if (admin) {
-      setSuperSkin(true);
-      setHumeur('super');
-    }
+    setSuperSkin(admin);
+    setHumeur(admin ? 'super' : 'normal');
   }, [admin]);
 
   const parlerKawaii = (cleOuTexte: CleVoixKami | string, forcer = false) => {
     if (!voixActive && !forcer) return;
-    parlerVoixKami(cleOuTexte, {
+    voixPropre.current = parlerVoixKami(cleOuTexte, {
       forcer,
       carillon: true,
       onDebut: () => setEnParole(true),
@@ -210,13 +226,13 @@ export function KamiBaladeuse({
       'Kyaa~ merci pour les caresses ! Je brille à 24 images/seconde 🌟',
       studioAleatoire
         ? `Hihi ! Regarde l'offre chez ${studioAleatoire.entreprise.replace(/\s*\(fictif\)/gi, '')}, elle a l'air top ! 🪐`
-        : `J'ai ${offresCount} offres vérifiées sous mon aile aujourd'hui ! ✨`,
+        : `J'ai ${offresCount} offres disponibles sous mon aile aujourd'hui ! ✨`,
       superSkin
         ? 'Mode Super Kami activé 🕶️✨ Rien ne nous résiste dans le château !'
         : 'Tu veux que je change les couleurs du site ou qu’on aille sous les cerisiers Sakura ? 🌸',
     ];
     setBulleBalade(phrasesChatouille[Math.floor(Math.random() * phrasesChatouille.length)]!);
-    if (avecVoix) parlerKawaii('planete-chatouille', true);
+    if (avecVoix) parlerKawaii('planete-chatouille');
     window.setTimeout(() => {
       setHumeur(s => (s === 'joie' ? (superSkin ? 'super' : 'normal') : s));
     }, 2600);
@@ -243,20 +259,23 @@ export function KamiBaladeuse({
 
   // Clignement naturel des yeux toutes les 2.4 à 5.2 secondes
   useEffect(() => {
+    if (!anime) { setCligne(false); return; }
     let timer = 0;
+    let finClignement = 0;
     const programmerClignement = () => {
       timer = window.setTimeout(() => {
         setCligne(true);
-        window.setTimeout(() => setCligne(false), 150);
+        finClignement = window.setTimeout(() => setCligne(false), 150);
         programmerClignement();
       }, 2400 + Math.random() * 2800);
     };
     programmerClignement();
-    return () => window.clearTimeout(timer);
-  }, []);
+    return () => { window.clearTimeout(timer); window.clearTimeout(finClignement); };
+  }, [anime]);
 
   // Suivi du regard (souris / doigt / scroll) + curiosité sur les cartes d'offres survolées
   useEffect(() => {
+    if (!anime) { setRegard({ x: 0, y: 0 }); return; }
     let dernierCommentaireCarte = 0;
     const surPointerMove = (e: PointerEvent) => {
       const vw = Math.max(1, window.innerWidth);
@@ -286,11 +305,11 @@ export function KamiBaladeuse({
     };
     window.addEventListener('pointermove', surPointerMove, { passive: true });
     return () => window.removeEventListener('pointermove', surPointerMove);
-  }, [superSkin]);
+  }, [superSkin, anime]);
 
   // Rotation périodique des bulles de vie quand Kami se balade
   useEffect(() => {
-    if (ouvert) return;
+    if (ouvert || !anime) return;
     let idx = 0;
     const timer = window.setInterval(() => {
       idx = (idx + 1) % PHRASES_BALADE.length;
@@ -306,37 +325,30 @@ export function KamiBaladeuse({
       }
     }, 10500);
     return () => window.clearInterval(timer);
-  }, [ouvert]);
+  }, [ouvert, anime]);
 
   // Changement périodique de waypoint d'exploration (PC & Téléphone)
   useEffect(() => {
-    if (!baladeActive || ouvert) return;
+    if (!baladeActive || ouvert || !anime || focusActeur) return;
     const timer = window.setInterval(() => {
       const mobile = window.innerWidth < 640;
       const liste = mobile ? WAYPOINTS_MOBILE : WAYPOINTS_DESKTOP;
       waypointIdxRef.current = (waypointIdxRef.current + 1) % liste.length;
     }, 7500);
     return () => window.clearInterval(timer);
-  }, [baladeActive, ouvert]);
+  }, [baladeActive, ouvert, anime, focusActeur]);
 
   // Boucle d'animation organique : vraie balade fluide sur tout l'écran (PC & Mobile) + traînée d'étoiles
   useEffect(() => {
     if (!baladeActive || ouvert) {
-      setPos({ x: 86, y: 76 });
-      posRef.current = { x: 86, y: 76 };
+      const repos = { x: window.innerWidth < 640 ? 78 : 86, y: 76 };
+      setPos(repos);
+      posRef.current = repos;
       setInclinaison(0);
       setTrail([]);
       return;
     }
-    const reduit =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduit) {
-      setPos({ x: 86, y: 76 });
-      posRef.current = { x: 86, y: 76 };
-      return;
-    }
+    if (!anime || focusActeur) { setTrail([]); setInclinaison(0); return; }
 
     let raf = 0;
     const t0 = performance.now();
@@ -381,13 +393,23 @@ export function KamiBaladeuse({
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [baladeActive, ouvert]);
+  }, [baladeActive, ouvert, anime, focusActeur]);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (ouvert) chatEndRef.current?.scrollIntoView({ behavior: anime ? 'smooth' : 'instant', block: 'nearest' });
   }, [messages, ouvert]);
 
-  useEffect(() => () => arreterVoixKami(), []);
+  useEffect(() => {
+    const stopper = () => { voixPropre.current?.(); recognitionRef.current?.stop(); recognitionRef.current = null; };
+    const cacher = () => { if (document.hidden) stopper(); };
+    document.addEventListener('visibilitychange', cacher);
+    return () => { stopper(); document.removeEventListener('visibilitychange', cacher); };
+  }, []);
+  const basculerDiscussion = () => { const prochaine = !ouvert; setOuvert(prochaine); if (prochaine) parlerKawaii('bienvenue'); else voixPropre.current?.(); };
+  const basculerSuper = () => {
+    if (!admin) { ouvrirTiroirChambre('assistante'); return; }
+    setSuperSkin(v => !v);
+  };
 
   // Glisser-déposer (drag & drop) direct de la planète au doigt ou à la souris
   const surPointerDownPlanete = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -412,7 +434,8 @@ export function KamiBaladeuse({
     if (dragRef.current.bouge) {
       const vw = Math.max(1, window.innerWidth);
       const vh = Math.max(1, window.innerHeight);
-      const nx = Math.max(10, Math.min(90, (e.clientX / vw) * 100));
+      const marge = Math.min(24, 70 / vw * 100);
+      const nx = Math.max(marge, Math.min(100 - marge, (e.clientX / vw) * 100));
       const ny = Math.max(12, Math.min(84, (e.clientY / vh) * 100));
       const vx = nx - posRef.current.x;
       posRef.current = { x: nx, y: ny };
@@ -442,11 +465,7 @@ export function KamiBaladeuse({
       return;
     }
     // Simple clic / tap : ouvre ou ferme le dialogue avec Kami
-    const next = !ouvert;
-    setOuvert(next);
-    if (next) {
-      parlerKawaii('bienvenue');
-    }
+    basculerDiscussion();
   };
 
   /**
@@ -470,7 +489,7 @@ export function KamiBaladeuse({
       q.includes('stop')
     ) {
       if (onResetHz) onResetHz();
-      else setHzInterne(0);
+      else reinitialiserFusionZero();
       document.documentElement.style.setProperty('--kami-custom-glow', 'rgba(56, 189, 248, 0.35)');
       return {
         reponse:
@@ -491,7 +510,7 @@ export function KamiBaladeuse({
     ) {
       const delta = q.includes('million') ? 1_000_000 : 50_000;
       if (onBoostHz) onBoostHz(delta);
-      else setHzInterne(h => h + delta);
+      else ecrireFusion(lireFusion() + delta);
       return {
         reponse: `Kyaaa~! J'ai injecté +${delta.toLocaleString('fr-FR')} Hz dans le cœur du Nexus ! Sans aucune limite ! Accroche-toi ✨🔥`,
         codePatch: `setHz(h => h + ${delta}); // Sans plafond`,
@@ -523,6 +542,7 @@ export function KamiBaladeuse({
     }
 
     if (q.includes('super kami') || q.includes('lunette') || q.includes('couronne')) {
+      if (!admin) { ouvrirTiroirChambre('assistante'); return { reponse: 'Entre la clé de ta chambre pour faire évoluer Kami.', cleVoix: 'planete-site' }; }
       const prochain = !superSkin;
       setSuperSkin(prochain);
       setHumeur(prochain ? 'super' : 'joie');
@@ -536,7 +556,7 @@ export function KamiBaladeuse({
     }
 
     if (q.includes('courrier') || q.includes('boite mail') || q.includes('candidature') || q.includes('chambre')) {
-      window.location.hash = '#chambre';
+      ouvrirTiroirChambre(q.includes('candidature') ? 'candidatures' : q.includes('courrier') || q.includes('mail') ? 'courrier' : 'assistante');
       return {
         reponse:
           'Je t’ouvre les portes de la Chambre secrète pour gérer ton courrier et tes candidatures avec Super Kami ! 💌✨',
@@ -630,7 +650,7 @@ export function KamiBaladeuse({
       };
     }
 
-    if (q.includes('or') || q.includes('ambre') || q.includes('dore') || q.includes('soleil')) {
+    if (/\b(or|dore)\b/.test(q) || q.includes('ambre') || q.includes('dore') || q.includes('soleil')) {
       document.documentElement.style.setProperty('--kami-custom-accent', '#fbbf24');
       document.documentElement.style.setProperty('--pink', '#f59e0b');
       return {
@@ -686,7 +706,7 @@ export function KamiBaladeuse({
       onSelectSpecialite?.(null);
       onFilterMot?.('');
       return {
-        reponse: `J'ai retiré les filtres ! Tu vois maintenant l'intégralité des ${offresCount} offres vérifiées en orbite 🌍✨`,
+        reponse: `J'ai retiré les filtres ! Tu vois maintenant l'intégralité des ${offresCount} offres disponibles en orbite 🌍✨`,
         codePatch: "filtre('specialites', []); filtre('lieu', '');",
         cleVoix: 'planete-tout',
       };
@@ -704,19 +724,12 @@ export function KamiBaladeuse({
     }
 
     if (q.includes('titre') && q.includes(':')) {
-      const nouveauTitre = texteBrut.split(':').slice(1).join(':').trim();
-      const h1 = document.querySelector('header.masthead h1, .hero-copy h2');
-      if (h1 && nouveauTitre) {
-        h1.textContent = nouveauTitre;
-        return {
-          reponse: `J'ai modifié le titre de la page en direct dans le DOM : « ${nouveauTitre} » ! Magique non ? ✨`,
-          codePatch: `document.querySelector('h1').textContent = ${JSON.stringify(nouveauTitre)};`,
-          cleVoix: 'titre',
-        };
-      }
+      if (admin) window.dispatchEvent(new CustomEvent('kami:demande', { detail: texteBrut }));
+      else ouvrirTiroirChambre('assistante');
+      return { reponse: 'Super Kami prépare les modifications dans ta chambre, avec ta clé.', cleVoix: 'planete-site' };
     }
 
-    const reponseTexte = `Je t'écoute avec plaisir ! 🪐 J'ai ${offresCount} offres actives sous les yeux et nous sommes à ${hz.toLocaleString('fr-FR')} Hz. Comme j'ai accès au code du site, tu peux me dire : « dimension Sakura », « mode glace », « Super Kami », « palette émeraude », ou « filtre Cut-Out » !`;
+    const reponseTexte = `Je t'écoute avec plaisir ! 🪐 J'ai ${offresCount} offres actives sous les yeux et nous sommes à ${hz.toLocaleString('fr-FR')} Hz. Tu peux me dire : « dimension Sakura », « mode glace », « Super Kami », « palette émeraude », ou « filtre Cut-Out » !`;
     return {
       reponse: reponseTexte,
       codePatch:
@@ -741,7 +754,7 @@ export function KamiBaladeuse({
       codePatch,
       cleVoix,
     };
-    setMessages(prev => [...prev, msgUser, msgKami]);
+    setMessages(prev => [...prev.slice(-38), msgUser, msgKami]);
     setSaisie('');
     setBulleBalade(reponse);
     parlerKawaii(cleVoix);
@@ -798,7 +811,7 @@ export function KamiBaladeuse({
   const oeilY = Math.max(-2.6, Math.min(2.6, regard.y * 2.6));
 
   return (
-    <div className="kami-baladeuse-layer" aria-live="polite">
+    <div className="kami-baladeuse-layer" data-anime={anime}>
       {/* Traînée de poussière d'étoiles vivante derrière Kami quand elle se balade */}
       {baladeActive && !ouvert && trail.map((pt, i) => (
         <span
@@ -815,11 +828,15 @@ export function KamiBaladeuse({
       {/* La planète Kami qui se balade librement sur tout l'écran (PC + Mobile) */}
       <div
         className={`kami-roaming-actor ${baladeActive && !ouvert ? 'is-roaming' : 'is-docked'} ${enGlisse ? 'is-dragging' : ''} ${superSkin ? 'is-super-kami' : ''}`}
+        onPointerEnter={() => setAfficherBulle(true)}
+        onPointerLeave={() => setAfficherBulle(false)}
+        onFocusCapture={() => setFocusActeur(true)}
+        onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocusActeur(false); }}
         style={{
           transform: `translate3d(calc(${pos.x}vw - 50%), calc(${pos.y}vh - 50%), 0)`,
         }}
       >
-        {!ouvert && (
+        {!ouvert && (afficherBulle || focusActeur) && (
           <div
             className={`kami-speech-toast ${pos.x < 28 ? 'align-left' : pos.x > 72 ? 'align-right' : ''}`}
             onClick={() => {
@@ -835,6 +852,9 @@ export function KamiBaladeuse({
           <button
             type="button"
             className={`kami-roaming-btn ${enParole ? 'is-speaking' : ''} ${chatouilleBurst > 0 ? 'is-tickled' : ''}`}
+            ref={boutonPlanete}
+            onClick={e => { if (e.detail === 0) basculerDiscussion(); }}
+            onPointerCancel={() => { dragRef.current.actif = false; setEnGlisse(false); }}
             onPointerDown={surPointerDownPlanete}
             onPointerMove={surPointerMovePlanete}
             onPointerUp={surPointerUpPlanete}
@@ -1010,15 +1030,7 @@ export function KamiBaladeuse({
               className={`kami-mini-action-btn ${superSkin ? 'is-on' : ''}`}
               onClick={e => {
                 e.stopPropagation();
-                const next = !superSkin;
-                setSuperSkin(next);
-                setHumeur(next ? 'super' : 'joie');
-                playPlaneteBulleSound(true);
-                setBulleBalade(
-                  next
-                    ? 'Mode Super Kami 🕶️✨ Lunettes cosmiques en place !'
-                    : 'Mes grands yeux kawaii sont de retour 🌸💖',
-                );
+                basculerSuper();
               }}
               title="Basculer le look Super Kami 🕶️"
               aria-label="Basculer le look Super Kami"
@@ -1057,7 +1069,7 @@ export function KamiBaladeuse({
               <button
                 type="button"
                 className={`kami-icon-btn ${superSkin ? 'is-on' : ''}`}
-                onClick={() => setSuperSkin(s => !s)}
+                onClick={basculerSuper}
                 title="Activer / désactiver le look Super Kami"
               >
                 🕶️ Super
@@ -1068,7 +1080,7 @@ export function KamiBaladeuse({
                 onClick={() => {
                   const next = !voixActive;
                   setVoixActive(next);
-                  if (!next) arreterVoixKami();
+                  if (!next) voixPropre.current?.();
                 }}
                 title="Activer ou couper la voix kawaii de Kami"
               >
@@ -1085,7 +1097,7 @@ export function KamiBaladeuse({
               <button
                 type="button"
                 className="kami-icon-btn"
-                onClick={() => setOuvert(false)}
+                onClick={() => { setOuvert(false); voixPropre.current?.(); boutonPlanete.current?.focus(); }}
                 aria-label="Fermer la fenêtre de Kami"
               >
                 ✕
@@ -1095,7 +1107,7 @@ export function KamiBaladeuse({
 
           <div className="kami-code-banner">
             <span>
-              <i className="kami-code-dot" /> Accès Code &amp; DOM en direct
+              <i className="kami-code-dot" /> {admin ? 'Chambre déverrouillée · Super Kami' : 'Emploi · Ambiances · Chambre privée'}
             </span>
             <span>
               {offresCount} offres · {hz.toLocaleString('fr-FR')} Hz
@@ -1109,7 +1121,6 @@ export function KamiBaladeuse({
                 className={`kami-msg ${m.auteur === 'kami' ? 'kami-msg-kami' : 'kami-msg-user'}`}
               >
                 <div>{m.texte}</div>
-                {m.codePatch && <div className="kami-msg-code">{m.codePatch}</div>}
                 {m.auteur === 'kami' && (
                   <button
                     type="button"
@@ -1176,6 +1187,8 @@ export function KamiBaladeuse({
             <input
               type="text"
               className="kami-chat-input"
+              aria-label="Message pour Kami"
+              maxLength={1200}
               value={saisie}
               onChange={e => setSaisie(e.target.value)}
               placeholder={

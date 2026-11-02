@@ -79,16 +79,25 @@ export default function SuperKamiAvatar({ evolue = false, actif = false, parle =
     <div
       className={`sk-avatar${evolue ? ' is-evolue' : ''}${actif ? ' is-actif' : ''}${parle ? ' is-parle' : ''}${compact ? ' is-compact' : ''}${chatouille ? ' is-chatouille' : ''}`}
       data-anime={anime}
+      role={compact ? undefined : 'button'}
+      tabIndex={compact ? undefined : 0}
+      aria-label={compact ? undefined : `Chatouiller ${evolue ? 'Super Kami' : 'Kami'}`}
       onPointerMove={surPointerMove}
       onPointerLeave={surPointerLeave}
-      onClick={surClick}
+      onClick={compact ? undefined : surClick}
+      onKeyDown={compact ? undefined : e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          surClick();
+        }
+      }}
     >
       {!compact && chatouille && (
-        <span className="sk-bulle-vie" aria-hidden="true">
+        <span className="sk-bulle-vie" role="status">
           {PENSEES_SUPER_KAMI[indicePensee]}
         </span>
       )}
-      <svg className="sk-portrait" viewBox="0 0 240 240" role="img" aria-label={evolue ? 'Super Kami, lunettes de soleil et anneaux dorés' : 'Kami, petite planète violette'}>
+      <svg className="sk-portrait" viewBox="0 0 240 240" role="img" aria-hidden={compact ? undefined : true} aria-label={compact ? (evolue ? 'Super Kami, lunettes de soleil et anneaux dorés' : 'Kami, petite planète violette') : undefined}>
         <defs>
           <radialGradient id={`${identifiant}-sphere`} cx=".29" cy=".22" r=".86">
             <stop stopColor="#fff4ff" />
@@ -134,17 +143,19 @@ export default function SuperKamiAvatar({ evolue = false, actif = false, parle =
             <path d="M76 91Q83 78 98 72" stroke="#fff9ff" strokeWidth="3" strokeLinecap="round" opacity=".74" />
           </g>
           <circle cx="120" cy="119" r="60.5" fill="none" stroke="#f4dfff" strokeWidth="1" opacity=".26" />
-          <g className="sk-yeux" transform={`translate(${dx} ${dy})`}>
+          {/* Le suivi est porté par un parent : le clignement anime déjà transform sur .sk-yeux. */}
+          <g transform={`translate(${dx} ${dy})`}><g className="sk-yeux">
             <ellipse cx="101" cy="117" rx="5.1" ry="7" fill="#30203e" />
             <ellipse cx="140" cy="117" rx="5.1" ry="7" fill="#30203e" />
             <circle cx="99.4" cy="114.5" r="1.7" fill="#fff" />
             <circle cx="138.4" cy="114.5" r="1.7" fill="#fff" />
-          </g>
+          </g></g>
           <ellipse cx="86" cy="132" rx="8" ry="4" fill="#f3a4ce" opacity={chatouille ? '.82' : '.45'} />
           <ellipse cx="155" cy="132" rx="8" ry="4" fill="#f3a4ce" opacity={chatouille ? '.82' : '.45'} />
           <path className="sk-sourire" d="M111 135Q120 143 131 132" fill="none" stroke="#372044" strokeWidth="3" strokeLinecap="round" />
           <ellipse className="sk-bouche" cx="121" cy="137" rx="6" ry="5" fill="#372044" />
-          <g className="sk-lunettes" transform={`translate(${(regard.x * 2.4).toFixed(2)} ${(regard.y * 1.8).toFixed(2)})`}>
+          {/* Même séparation pour conserver la transition d'évolution des lunettes. */}
+          <g transform={`translate(${(regard.x * 2.4).toFixed(2)} ${(regard.y * 1.8).toFixed(2)})`}><g className="sk-lunettes">
             <path d="M76 107L87 112M154 111L165 104" fill="none" stroke="#f6d7a3" strokeWidth="4" strokeLinecap="round" />
             <path d="M119 113Q123 109 127 112" fill="none" stroke="#f6d7a3" strokeWidth="4" />
             <path d="M85 106Q102 102 118 108L116 123Q114 132 101 132Q88 130 87 120Z" fill={`url(#${identifiant}-verre)`} stroke="#eed4a7" strokeWidth="2.5" />
@@ -152,7 +163,7 @@ export default function SuperKamiAvatar({ evolue = false, actif = false, parle =
             <path d="M91 110L107 108L93 123Z M133 111L149 108L135 123Z" fill={`url(#${identifiant}-reflet)`} opacity=".65" />
             <path d="M105 110L111 110L99 123L96 123Z M148 111L152 111L140 123L137 123Z" fill="#d9c6ff" opacity=".3" />
             <path className="sk-reflet-lunette" d="M157 104v9M152.5 108.5h9" stroke="#fff8dc" strokeWidth="1.5" strokeLinecap="round" />
-          </g>
+          </g></g>
           <g className="sk-anneau-avant" transform="rotate(-19 120 130)">
             <path d="M20 131C20 167 220 167 220 131" fill="none" stroke={`url(#${identifiant}-anneau)`} strokeWidth="7" />
             <path d="M21 132C31 165 213 162 219 132" fill="none" stroke="#fff9e8" strokeWidth="1" opacity=".65" />
@@ -208,7 +219,7 @@ export function SuperKamiEvolution({ onTerminee }: { onTerminee: () => void }) {
     };
   }, []);
   return <div className="sk-evolution" role="status" aria-live="polite" aria-atomic="true">
-    <div className="sk-evolution-scene" aria-hidden="true"><i className="sk-onde sk-onde-a" /><i className="sk-onde sk-onde-b" /><SuperKamiAvatar evolue /><span className="sk-orbite" /></div>
+    <div className="sk-evolution-scene" aria-hidden="true" inert><i className="sk-onde sk-onde-a" /><i className="sk-onde sk-onde-b" /><SuperKamiAvatar evolue /><span className="sk-orbite" /></div>
     <div className="sk-evolution-legende"><span>Espace privé déverrouillé</span><strong>Super Kami</strong><p>On passe à la suite, ensemble.</p></div>
   </div>;
 }
