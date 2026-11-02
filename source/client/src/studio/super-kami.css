@@ -1,9 +1,15 @@
 /* Super Kami : dessin local, aucune vidéo ou ressource distante. L'authentification ne dépend pas du skin. */
-.sk-avatar { width: clamp(112px, 18vw, 204px); aspect-ratio: 1; flex: 0 0 auto; position: relative; isolation: isolate; }
-.sk-avatar.is-compact { width: 72px; }
+.sk-avatar { width: clamp(112px, 18vw, 204px); aspect-ratio: 1; flex: 0 0 auto; position: relative; isolation: isolate; cursor: pointer; }
+.sk-avatar.is-compact { width: 72px; cursor: inherit; }
+.sk-avatar[role="button"]:focus-visible { outline: 2px solid #f6d7a3; outline-offset: 3px; border-radius: 50%; }
 .dock-kami .sk-avatar { width: 28px; height: 28px; margin: -2px 0; }
 .porte-kami-apercu { display: flex; align-items: center; margin-bottom: -4px; }
 @media (max-width: 760px) { .porte-kami-apercu { justify-content: center; } }
+.sk-bulle-vie { position: absolute; left: 50%; top: -12px; transform: translate(-50%, -100%); z-index: 4; padding: 5px 11px; border-radius: 999px; background: rgba(24, 14, 38, .94); border: 1px solid rgba(246, 215, 163, .55); color: #fff6e8; font: 600 .72rem/1.3 'Plus Jakarta Sans', system-ui, sans-serif; white-space: nowrap; pointer-events: none; box-shadow: 0 8px 22px rgba(0, 0, 0, .42); animation: sk-legende .25s ease both; }
+.sk-avatar.is-chatouille .sk-portrait { animation: sk-chatouille-rebond .55s cubic-bezier(.34, 1.56, .64, 1); }
+.sk-coeurs-vie { animation: sk-coeurs-flottent 1.1s ease-out both; transform-origin: 120px 60px; }
+@keyframes sk-chatouille-rebond { 0%, 100% { transform: scale(1) rotate(0deg); } 30% { transform: scale(1.09) rotate(-6deg); } 65% { transform: scale(1.11) rotate(6deg); } }
+@keyframes sk-coeurs-flottent { 0% { opacity: 0; transform: translateY(10px) scale(.6); } 35% { opacity: 1; transform: translateY(-4px) scale(1.08); } 100% { opacity: 0; transform: translateY(-18px) scale(.9); } }
 .sk-portrait { display: block; width: 100%; height: 100%; overflow: visible; }
 .sk-flotte { transform-origin: 120px 120px; animation: sk-flotter 6.8s ease-in-out infinite; }
 .sk-ombre { transform-origin: 122px 205px; animation: sk-ombre 6.8s ease-in-out infinite; }

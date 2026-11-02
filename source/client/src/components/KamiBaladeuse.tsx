@@ -1,650 +1,1104 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { OffreAnalysee, Specialite } from '../../../shared/types';
-import {
-  ecrireFusion,
-  reinitialiserFusionZero,
-  type TeinteNexus,
-} from '../nexus';
-import { PALETTES } from '../studio/api';
+import { ecrireFusion, lireFusion, reinitialiserFusionZero, type TeinteNexus } from '../nexus';
+import { ouvrirTiroirChambre } from '../studio/Chambre';
 import { useStudio } from '../studio/Studio';
-import { arreterVoixKami, parlerVoixKami } from '../utils/voix-kami';
+import { playPlaneteBulleSound } from '../utils/sound';
+import {
+  choisirCleVoixKami,
+  jouerCarillonKawaii,
+  parlerVoixKami,
+  type CleVoixKami,
+} from '../utils/voix-kami';
 import './kami-baladeuse.css';
 
-interface MessageKami {
+interface KamiBaladeuseProps {
+  pause?: boolean;
+  nexus: boolean;
+  ice: boolean;
+  eden?: boolean;
+  dark: boolean;
+  teinte?: TeinteNexus;
+  hz?: number;
+  offresCount?: number;
+  offres?: OffreAnalysee[];
+  onToggleNexus: (actif: boolean) => void;
+  onToggleIce: (actif: boolean) => void;
+  onToggleEden?: (actif: boolean) => void;
+  onToggleDark: (dark: boolean) => void;
+  onChangeTeinte?: (teinte: TeinteNexus) => void;
+  onResetHz?: () => void;
+  onBoostHz?: (delta: number) => void;
+  onSelectSpecialite?: (s: Specialite | null) => void;
+  onFilterMot?: (mot: string) => void;
+}
+
+interface KamiMessage {
   id: string;
   auteur: 'kami' | 'user';
   texte: string;
-  audioKey: string;
   codePatch?: string;
+  cleVoix?: CleVoixKami;
 }
 
-const BULLES_BALADE = [
-  'Kyaa~ ✨ Je me balade sur ton écran ! Touche-moi sur ton téléphone pour me parler au micro 💖',
-  'Pssst 🌸 J’ai accès au code du site ! Demande-moi de changer les couleurs, le texte ou les modes ✨',
-  'Coucou 🪐 Je suis Kami, ta planète rose ! Touche-moi pour entendre ma vraie voix kawaii 🎶',
-  'Si le Nexus dépasse 1 000 000 Hz, dis-moi « remets à zéro » ou clique sur ⟲ 0 Hz ! ⚡',
+interface RecognitionAlternativeLike {
+  transcript: string;
+}
+
+interface RecognitionResultLike {
+  isFinal: boolean;
+  0: RecognitionAlternativeLike;
+}
+
+interface RecognitionEventLike {
+  results: ArrayLike<RecognitionResultLike>;
+}
+
+interface SpeechRecognitionLike {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  onresult: ((ev: RecognitionEventLike) => void) | null;
+  onerror: ((ev: { error?: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+type HumeurKami = 'normal' | 'joie' | 'curieuse' | 'super';
+
+interface PointTrail {
+  x: number;
+  y: number;
+}
+
+const PHRASES_BALADE: Array<{ texte: string; cle: CleVoixKami }> = [
+  {
+    texte: 'Coucou ! Je suis Kami~ Touche-moi pour discuter au micro ou me chatouiller 💖',
+    cle: 'bienvenue',
+  },
+  {
+    texte: "Je peux changer les ambiances et les filtres. Dis-moi « palette sakura », « mode glace » ou « filtre cut-out » ✨",
+    cle: 'balade-1',
+  },
+  {
+    texte: 'Je me balade en orbite autour des studios pour te porter chance dans tes candidatures 🌸',
+    cle: 'balade-2',
+  },
+  {
+    texte: 'Tu peux me glisser-déposer où tu veux sur ton écran ou me parler directement au téléphone 🎤',
+    cle: 'balade-3',
+  },
+  {
+    texte: 'Je veille sur les dernières offres disponibles en animation 2D, layout et vidéo mapping 🪐',
+    cle: 'balade-4',
+  },
 ];
 
-/** Avatar SVG 3D de la Planète Rose Kawaii Kami (anneau tournant, ruban rose, yeux brillants qui suivent le doigt) */
-function KamiRoseSvg({
-  eyeX,
-  eyeY,
-  parle,
-  cligne,
-}: {
-  eyeX: number;
-  eyeY: number;
-  parle: boolean;
-  cligne: boolean;
-}) {
-  return (
-    <svg className="kami-roaming-svg" viewBox="0 0 120 120" aria-hidden="true">
-      <defs>
-        <radialGradient id="kami-pink-sphere" cx="34%" cy="28%" r="70%">
-          <stop offset="0%" stopColor="#FFF0F8" />
-          <stop offset="26%" stopColor="#FF9ED2" />
-          <stop offset="62%" stopColor="#FF4D8D" />
-          <stop offset="88%" stopColor="#9D174D" />
-          <stop offset="100%" stopColor="#500724" />
-        </radialGradient>
-        <linearGradient id="kami-pink-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFFDF9" />
-          <stop offset="35%" stopColor="#FDE047" />
-          <stop offset="70%" stopColor="#FF8CC6" />
-          <stop offset="100%" stopColor="#38BDF8" />
-        </linearGradient>
-        <filter id="kami-kawaii-glow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="3.5" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
+const WAYPOINTS_DESKTOP: Array<{ x: number; y: number }> = [
+  { x: 84, y: 24 },
+  { x: 18, y: 30 },
+  { x: 16, y: 68 },
+  { x: 82, y: 72 },
+  { x: 52, y: 18 },
+  { x: 86, y: 48 },
+  { x: 20, y: 50 },
+];
 
-      {/* Halo cosmique rose */}
-      <circle cx="60" cy="62" r="46" fill="rgba(255, 77, 141, 0.22)" filter="url(#kami-kawaii-glow)" />
-
-      {/* Partie arrière de l'anneau planétaire */}
-      <g transform="translate(60, 62) rotate(-18)">
-        <path
-          d="M -52 0 A 52 16 0 0 1 52 0"
-          fill="none"
-          stroke="url(#kami-pink-ring)"
-          strokeWidth="4.5"
-          strokeOpacity="0.55"
-        />
-      </g>
-
-      {/* Corps de la Planète Rose 3D */}
-      <circle
-        cx="60"
-        cy="62"
-        r="34"
-        fill="url(#kami-pink-sphere)"
-        stroke="#FFD1E8"
-        strokeWidth="1.4"
-      />
-
-      {/* Reflet lacté en haut à gauche */}
-      <ellipse
-        cx="46"
-        cy="44"
-        rx="11"
-        ry="5.5"
-        transform="rotate(-28 46 44)"
-        fill="rgba(255, 255, 255, 0.55)"
-      />
-
-      {/* Petit ruban kawaii (noeud papillon rose & or) au sommet de la planète */}
-      <g transform="translate(60, 27) rotate(-8)">
-        <path
-          d="M 0 0 C -8 -9, -16 -5, -13 3 C -10 8, -4 4, 0 0 Z"
-          fill="#FF2E7E"
-          stroke="#FFF0F8"
-          strokeWidth="1.1"
-        />
-        <path
-          d="M 0 0 C 8 -9, 16 -5, 13 3 C 10 8, 4 4, 0 0 Z"
-          fill="#FF2E7E"
-          stroke="#FFF0F8"
-          strokeWidth="1.1"
-        />
-        <circle cx="0" cy="0" r="3.4" fill="#FDE047" stroke="#FFF0F8" strokeWidth="1" />
-      </g>
-
-      {/* Visage Kawaii (suit le regard + cligne + parle) */}
-      <g transform={`translate(${(eyeX * 3.5).toFixed(1)}, ${(eyeY * 2.8).toFixed(1)})`}>
-        {/* Joues rosées */}
-        <ellipse cx="41" cy="67" rx="5.8" ry="3.2" fill="#FF2E7E" opacity="0.62" />
-        <ellipse cx="79" cy="67" rx="5.8" ry="3.2" fill="#FF2E7E" opacity="0.62" />
-
-        {/* Yeux manga étoilés */}
-        {cligne ? (
-          <>
-            <path d="M 42 58 Q 47 53 52 58" fill="none" stroke="#2D061B" strokeWidth="2.6" strokeLinecap="round" />
-            <path d="M 68 58 Q 73 53 78 58" fill="none" stroke="#2D061B" strokeWidth="2.6" strokeLinecap="round" />
-          </>
-        ) : (
-          <>
-            {/* Œil gauche */}
-            <ellipse cx="47" cy="58" rx="5.2" ry="6.4" fill="#230517" />
-            <circle cx="45.2" cy="55.2" r="2.3" fill="#FFFFFF" />
-            <circle cx="49.1" cy="60.4" r="1.1" fill="#FF9ED2" />
-            {/* Œil droit */}
-            <ellipse cx="73" cy="58" rx="5.2" ry="6.4" fill="#230517" />
-            <circle cx="71.2" cy="55.2" r="2.3" fill="#FFFFFF" />
-            <circle cx="75.1" cy="60.4" r="1.1" fill="#FF9ED2" />
-          </>
-        )}
-
-        {/* Bouche kawaii (anime quand elle parle) */}
-        {parle ? (
-          <ellipse cx="60" cy="68" rx="4.6" ry="5.2" fill="#9D174D" stroke="#230517" strokeWidth="1.5" />
-        ) : (
-          <path
-            d="M 54.5 66.5 Q 57.2 70.2 60 67.2 Q 62.8 70.2 65.5 66.5"
-            fill="none"
-            stroke="#230517"
-            strokeWidth="2.1"
-            strokeLinecap="round"
-          />
-        )}
-      </g>
-
-      {/* Partie avant de l'anneau planétaire (passe devant la planète) */}
-      <g transform="translate(60, 62) rotate(-18)">
-        <path
-          d="M -52 0 A 52 16 0 0 0 52 0"
-          fill="none"
-          stroke="url(#kami-pink-ring)"
-          strokeWidth="5.2"
-          filter="url(#kami-kawaii-glow)"
-        />
-        <circle cx="-46" cy="6" r="2.8" fill="#FFFDF9" />
-        <circle cx="42" cy="9" r="2.4" fill="#38BDF8" />
-      </g>
-
-      {/* Petites étoiles kawaii en orbite */}
-      <text x="12" y="34" fill="#FDE047" fontSize="12" fontWeight="bold">✦</text>
-      <text x="98" y="38" fill="#FF9ED2" fontSize="10" fontWeight="bold">★</text>
-      <text x="95" y="96" fill="#38BDF8" fontSize="11" fontWeight="bold">✦</text>
-    </svg>
-  );
-}
+const WAYPOINTS_MOBILE: Array<{ x: number; y: number }> = [
+  { x: 80, y: 22 },
+  { x: 20, y: 26 },
+  { x: 22, y: 64 },
+  { x: 78, y: 68 },
+  { x: 50, y: 18 },
+  { x: 76, y: 44 },
+];
 
 export function KamiBaladeuse({
+  pause = false,
   nexus,
   ice,
+  eden = false,
   dark,
-  teinte,
+  hz: hzProp,
+  offresCount: offresCountProp,
   offres,
   onToggleNexus,
   onToggleIce,
+  onToggleEden,
   onToggleDark,
   onChangeTeinte,
+  onResetHz,
+  onBoostHz,
   onSelectSpecialite,
   onFilterMot,
-}: {
-  nexus: boolean;
-  ice: boolean;
-  dark: boolean;
-  teinte: TeinteNexus;
-  offres: OffreAnalysee[];
-  onToggleNexus: (actif: boolean) => void;
-  onToggleIce: (actif: boolean) => void;
-  onToggleDark: (actif: boolean) => void;
-  onChangeTeinte: (t: TeinteNexus) => void;
-  onSelectSpecialite: (s: Specialite | undefined) => void;
-  onFilterMot?: (q: string) => void;
-}) {
-  const { contenu, patcher, ecrireTexte } = useStudio();
+}: KamiBaladeuseProps) {
+  const { admin } = useStudio();
+  const [hzInterne, setHzInterne] = useState(lireFusion);
+  const hz = hzProp ?? hzInterne;
+  const offresReelles = useRef<OffreAnalysee[]>([]);
+  offresReelles.current = (offres ?? []).filter(o => o.origine !== 'exemple');
+  const offresCount = offresCountProp ?? offresReelles.current.length;
 
   const [ouvert, setOuvert] = useState(false);
-  const [baladeActive, setBaladeActive] = useState(false);
-  const [voixActive, setVoixActive] = useState(true);
-  const [parle, setParle] = useState(false);
-  const [ecoute, setEcoute] = useState(false);
-  const [cligne, setCligne] = useState(false);
-  const [bulleIdx, setBulleIdx] = useState(0);
+  const [anime, setAnime] = useState(false);
+  const [focusActeur, setFocusActeur] = useState(false);
+  const voixPropre = useRef<(() => void) | null>(null);
+  const boutonPlanete = useRef<HTMLButtonElement>(null);
   const [afficherBulle, setAfficherBulle] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const synchro = () => setAnime(!pause && !document.hidden && !media.matches);
+    synchro(); media.addEventListener('change', synchro); document.addEventListener('visibilitychange', synchro);
+    return () => { media.removeEventListener('change', synchro); document.removeEventListener('visibilitychange', synchro); };
+  }, [pause]);
+  useEffect(() => {
+    const synchro = () => setHzInterne(lireFusion());
+    window.addEventListener('kami-nexus', synchro); window.addEventListener('storage', synchro);
+    return () => { window.removeEventListener('kami-nexus', synchro); window.removeEventListener('storage', synchro); };
+  }, []);
+  const [voixActive, setVoixActive] = useState(true);
+  const [enParole, setEnParole] = useState(false);
+  const [enEcoute, setEnEcoute] = useState(false);
+  const [baladeActive, setBaladeActive] = useState(true);
+  const [superSkin, setSuperSkin] = useState(false);
+  const [humeur, setHumeur] = useState<HumeurKami>('normal');
+  const [cligne, setCligne] = useState(false);
+  const [regard, setRegard] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [inclinaison, setInclinaison] = useState(0);
+  const [chatouilleBurst, setChatouilleBurst] = useState(0);
   const [saisie, setSaisie] = useState('');
-  const [regard, setRegard] = useState({ x: 0, y: 0 });
-  const [pos, setPos] = useState({ x: 74, y: 28 }); // en % de l'écran (visible dès l'ouverture sur mobile et PC)
+  const [bulleBalade, setBulleBalade] = useState<string>(PHRASES_BALADE[0]!.texte);
+  const [pos, setPos] = useState<{ x: number; y: number }>({ x: 82, y: 68 });
+  const [trail, setTrail] = useState<PointTrail[]>([]);
+  const [enGlisse, setEnGlisse] = useState(false);
 
-  const [messages, setMessages] = useState<MessageKami[]>([
+  const [messages, setMessages] = useState<KamiMessage[]>([
     {
-      id: 'bvn-1',
+      id: 'welcome',
       auteur: 'kami',
-      audioKey: 'bienvenue',
       texte:
-        'Kyaa~ Coucou ! Je suis Kami, ta petite planète rose vivante ! Je me balade partout sur le site, sur ton téléphone comme sur ton ordinateur 🪐 Tu peux me parler au micro ou m’écrire : j’ai accès au code source du site et je peux changer les couleurs, la glace ou les offres en direct pour toi ! 💖',
-      codePatch: `// Accès direct de Kami au code & à l'état du site :\n• studio.patcher({ theme, hero, profil })\n• nexus.ecrireFusion(0..∞) | modeGlace | teinte`,
+        "Konnichiwa~ ✨ Je suis Kami, ta petite planète vivante ! Je me balade partout sur le site (sur PC comme sur téléphone) et je t'aide à explorer les offres : demande-moi de changer la dimension (Sakura, Glace, Nexus), la palette, ou de filtrer tes offres !",
+      codePatch: '// Kami Live Core v5.0 — Accès DOM, CSS Variables & Dimensions actif',
+      cleVoix: 'bienvenue',
     },
   ]);
 
-  const msgEndRef = useRef<HTMLDivElement | null>(null);
-  const recoRef = useRef<{ stop: () => void } | null>(null);
-  const arreterMaVoix = useRef<(() => void) | null>(null);
-  const montee = useRef(false);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const posRef = useRef<{ x: number; y: number }>({ x: 82, y: 68 });
+  const velRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const waypointIdxRef = useRef(0);
+  const pauseJusquaRef = useRef(0);
+  const dragRef = useRef<{ actif: boolean; bouge: boolean; startX: number; startY: number }>({
+    actif: false,
+    bouge: false,
+    startX: 0,
+    startY: 0,
+  });
+
+  // Active automatiquement le look Super Kami quand la Chambre est déverrouillée
   useEffect(() => {
-    montee.current = true;
-    return () => {
-      montee.current = false;
-      arreterMaVoix.current?.();
-      recoRef.current?.stop();
+    setSuperSkin(admin);
+    setHumeur(admin ? 'super' : 'normal');
+  }, [admin]);
+
+  const parlerKawaii = (cleOuTexte: CleVoixKami | string, forcer = false) => {
+    if (!voixActive && !forcer) return;
+    voixPropre.current = parlerVoixKami(cleOuTexte, {
+      forcer,
+      carillon: true,
+      onDebut: () => setEnParole(true),
+      onFin: () => setEnParole(false),
+    });
+  };
+
+  const declencherChatouille = (avecVoix = true) => {
+    setChatouilleBurst(b => b + 1);
+    setHumeur(superSkin ? 'super' : 'joie');
+    playPlaneteBulleSound(true);
+    jouerCarillonKawaii(4);
+    const studioAleatoire = offresReelles.current.length
+      ? offresReelles.current[Math.floor(Math.random() * offresReelles.current.length)]
+      : null;
+    const phrasesChatouille = [
+      'Hihi~ ça chatouille mes anneaux cosmiques ! 💖✨',
+      'Kyaa~ merci pour les caresses ! Je brille à 24 images/seconde 🌟',
+      studioAleatoire
+        ? `Hihi ! Regarde l'offre chez ${studioAleatoire.entreprise.replace(/\s*\(fictif\)/gi, '')}, elle a l'air top ! 🪐`
+        : `J'ai ${offresCount} offres disponibles sous mon aile aujourd'hui ! ✨`,
+      superSkin
+        ? 'Mode Super Kami activé 🕶️✨ Rien ne nous résiste dans le château !'
+        : 'Tu veux que je change les couleurs du site ou qu’on aille sous les cerisiers Sakura ? 🌸',
+    ];
+    setBulleBalade(phrasesChatouille[Math.floor(Math.random() * phrasesChatouille.length)]!);
+    if (avecVoix) parlerKawaii('planete-chatouille');
+    window.setTimeout(() => {
+      setHumeur(s => (s === 'joie' ? (superSkin ? 'super' : 'normal') : s));
+    }, 2600);
+  };
+
+  // Réaction spontanée quand l'utilisateur change de dimension (Sakura, Glace, Nexus, Nuit)
+  const dimPrecRef = useRef({ nexus, ice, eden, dark });
+  useEffect(() => {
+    const p = dimPrecRef.current;
+    if (p.eden !== eden && eden) {
+      setBulleBalade('Oh~ des pétales de cerisier Sakura partout ! Je flotte dans le jardin 🌿🌸');
+      setHumeur('joie');
+    } else if (p.ice !== ice && ice) {
+      setBulleBalade('Brrr~ la Citadelle de Glace ! Regarde les cristaux et les loups arctiques ❄️🐺');
+      setHumeur('curieuse');
+    } else if (p.nexus !== nexus && nexus) {
+      setBulleBalade('Dimension Nexus activée ! Je suis en pleine résonance stellaire ⚡🪐');
+      setHumeur(superSkin ? 'super' : 'joie');
+    } else if (p.dark !== dark) {
+      setBulleBalade(dark ? 'Retour sous la voûte étoilée du soir 🌙✨' : 'Mode Papier Clair activé, doux pour la lecture ☀️');
+    }
+    dimPrecRef.current = { nexus, ice, eden, dark };
+  }, [nexus, ice, eden, dark, superSkin]);
+
+  // Clignement naturel des yeux toutes les 2.4 à 5.2 secondes
+  useEffect(() => {
+    if (!anime) { setCligne(false); return; }
+    let timer = 0;
+    let finClignement = 0;
+    const programmerClignement = () => {
+      timer = window.setTimeout(() => {
+        setCligne(true);
+        finClignement = window.setTimeout(() => setCligne(false), 150);
+        programmerClignement();
+      }, 2400 + Math.random() * 2800);
     };
-  }, []);
-  useEffect(() => { if (!voixActive) arreterMaVoix.current?.(); }, [voixActive]);
+    programmerClignement();
+    return () => { window.clearTimeout(timer); window.clearTimeout(finClignement); };
+  }, [anime]);
 
-  const enBalade = nexus && baladeActive && !ouvert;
-
-  // Vraie voix neurale Kawaii (MP3 pré-générés par réseau neuronal EloiseNeural +24Hz +10%)
-  const parlerKawaii = useCallback(
-    (texte: string, audioKey = 'bienvenue', forcer = false) => {
-      if (!voixActive && !forcer) return;
-      // Même canal que la grande planète : nouvelle réplique = ancienne voix arrêtée.
-      arreterMaVoix.current = parlerVoixKami(audioKey || texte, {
-        onDebut: () => { if (montee.current) setParle(true); },
-        onFin: () => { if (montee.current) setParle(false); },
-      });
-    },
-    [voixActive],
-  );
-
-  // Clignement naturel des yeux de Kami
+  // Suivi du regard (souris / doigt / scroll) + curiosité sur les cartes d'offres survolées
   useEffect(() => {
-    const id = setInterval(() => {
-      setCligne(true);
-      setTimeout(() => setCligne(false), 160);
-    }, 3800);
-    return () => clearInterval(id);
-  }, []);
+    if (!anime) { setRegard({ x: 0, y: 0 }); return; }
+    let dernierCommentaireCarte = 0;
+    const surPointerMove = (e: PointerEvent) => {
+      const vw = Math.max(1, window.innerWidth);
+      const vh = Math.max(1, window.innerHeight);
+      const kamiX = (posRef.current.x / 100) * vw;
+      const kamiY = (posRef.current.y / 100) * vh;
+      const dx = (e.clientX - kamiX) / (vw * 0.35);
+      const dy = (e.clientY - kamiY) / (vh * 0.35);
+      const dist = Math.hypot(dx, dy) || 1;
+      const k = Math.min(1, dist);
+      setRegard({ x: (dx / dist) * k, y: (dy / dist) * k });
 
-  // Rotation des bulles quand Kami se balade
-  useEffect(() => {
-    if (!enBalade) return;
-    setAfficherBulle(true);
-    const id = setInterval(() => {
-      setBulleIdx((i) => (i + 1) % BULLES_BALADE.length);
-      setAfficherBulle(true);
-    }, 6500);
-    return () => clearInterval(id);
-  }, [enBalade]);
-
-  // Suivi du regard vers le curseur ou le doigt
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      setRegard({ x: Math.max(-1, Math.min(1, nx)), y: Math.max(-1, Math.min(1, ny)) });
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
-  }, []);
-
-  // Une balade volontaire, lente et périphérique. Jamais de traversée des annonces.
-  useEffect(() => {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let raf = 0;
-    const t0 = performance.now();
-    const animer = (now: number) => {
-      const t = (now - t0) * 0.00012;
-      setPos({ x: 86 + Math.sin(t) * 2, y: 76 + Math.sin(t * 0.8) * 2 });
-      raf = requestAnimationFrame(animer);
-    };
-    const actualiser = () => {
-      cancelAnimationFrame(raf);
-      setPos({ x: 86, y: 76 });
-      if (enBalade && !motion.matches && !document.hidden) raf = requestAnimationFrame(animer);
-    };
-    actualiser();
-    motion.addEventListener('change', actualiser);
-    document.addEventListener('visibilitychange', actualiser);
-    return () => {
-      cancelAnimationFrame(raf);
-      motion.removeEventListener('change', actualiser);
-      document.removeEventListener('visibilitychange', actualiser);
-    };
-  }, [enBalade]);
-
-  // Défilement automatique des messages
-  useEffect(() => {
-    msgEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, ouvert]);
-
-  // Moteur d'intelligence de Kami : comprend la voix/texte, modifie le site & le code en direct !
-  const repondreEtAgir = useCallback(
-    (questionBrute: string) => {
-      const q = questionBrute.trim();
-      if (!q) return;
-      const qMin = q.toLowerCase();
-
-      const msgUser: MessageKami = {
-        id: `u-${Date.now()}`,
-        auteur: 'user',
-        audioKey: 'bienvenue',
-        texte: q,
-      };
-
-      let reponse = '';
-      let audioKey = 'rappel_code';
-      let codePatch: string | undefined;
-
-      // 1. Remise à 0 Hz / Stopper la surcharge du Nexus
-      if (/(\b0\s*hz|\bz[eé]ro\b|reset|calme|arr[eê]te|stop|trop vite|cauchemar)/i.test(qMin)) {
-        reinitialiserFusionZero();
-        audioKey = 'zero_hz';
-        reponse =
-          'Ouf~ ✨ J’ai immédiatement coupé la surcharge dans le code et remis le compteur du Nexus à 0 Hz (0 %) ! Tout est redevenu calme et doux 🌸';
-        codePatch = `// Exécuté en direct par Kami :\nreinitialiserFusionZero(); // --nexus-fusion: 0 · 0 Hz`;
-      }
-      // 2. Pousser le Nexus sans limite (Infini / Max / Surcharge)
-      else if (/(infini|sans limite|million|milliard|fond|explose|max|surcharge|boost|100000)/i.test(qMin)) {
-        onToggleNexus(true);
-        ecrireFusion(1_250_000, true);
-        audioKey = 'boost_infini';
-        reponse =
-          'Kyaaa~ ⚡🚀 J’ai ouvert le Nexus et injecté 1 250 000 % (12 487 500 Hz) sans aucune limite dans le moteur ! Si ça devient trop fou, touche vite « ⟲ Remettre à 0 Hz » 💖';
-        codePatch = `// Exécuté en direct par Kami :\necrireNexus(true);\necrireFusion(1_250_000); // Plafond 99 999 % supprimé -> ∞`;
-      }
-      // 3. Mode Glace (Kaguya Ice)
-      else if (/(glace|kaguya|froid|neige|geler|gele|ice|hiver)/i.test(qMin)) {
-        const nouvelEtat = !/d[eé]sactive|enl[eè]ve|stop|sans/i.test(qMin);
-        onToggleIce(nouvelEtat);
-        audioKey = nouvelEtat ? 'mode_glace' : 'mode_sombre';
-        reponse = nouvelEtat
-          ? 'Brrr~ ❄️✨ J’ai activé la dimension de Glace de Kaguya dans le code ! Les cristaux 3D, la vidéo glacée et les dendrites enveloppent tout le site 💎'
-          : 'Hop 🌸 J’ai fait fondre la glace et ramené la chaleur cosmique sur le site ✨';
-        codePatch = `// Exécuté en direct par Kami :\ndocument.documentElement.dataset.ice = "${nouvelEtat}";`;
-      }
-      // 4. Teinte du Nexus (Bleu vs Rouge)
-      else if (/(nexus\s*bleu|en\s*bleu|couleur\s*bleue|mode\s*bleu)/i.test(qMin)) {
-        onToggleNexus(true);
-        onChangeTeinte('bleu');
-        audioKey = 'nexus_bleu';
-        reponse =
-          'Et voilà 💙✨ J’ai reprogrammé le Nexus en Bleu Électrique Men-in-Black ! Les faisceaux et l’hologramme brillent en cyan stellaire 🪐';
-        codePatch = `// Exécuté en direct par Kami :\necrireTeinteVisiteur('bleu'); // html[data-nexus-teinte="bleu"]`;
-      } else if (/(nexus\s*rouge|en\s*rouge|braise|mode\s*rouge)/i.test(qMin)) {
-        onToggleNexus(true);
-        onChangeTeinte('rouge');
-        audioKey = 'nexus_rouge';
-        reponse =
-          'Kyaa~ ❤️‍🔥 J’ai basculé le Nexus en Rouge Braise Impérial ! Le cœur chauffe vers l’or incandescent ✨';
-        codePatch = `// Exécuté en direct par Kami :\necrireTeinteVisiteur('rouge'); // html[data-nexus-teinte="rouge"]`;
-      }
-      // 5. Changement de Palette / Couleurs du site via useStudio().patcher
-      else if (/(sakura|rose|for[eê]t|elfique|aurore|lune|argent|nuit|palette|couleur)/i.test(qMin)) {
-        let cible: (typeof PALETTES)[number] = PALETTES[0];
-        if (/sakura|rose/i.test(qMin)) cible = PALETTES.find((p) => p.id === 'sakura') ?? PALETTES[1];
-        else if (/for[eê]t|elfique|vert/i.test(qMin)) cible = PALETTES.find((p) => p.id === 'elfique') ?? PALETTES[2];
-        else if (/aurore|violet/i.test(qMin)) cible = PALETTES.find((p) => p.id === 'aurore') ?? PALETTES[4];
-        else if (/lune|argent/i.test(qMin)) cible = PALETTES.find((p) => p.id === 'argent') ?? PALETTES[5];
-        else if (/braise|or/i.test(qMin)) cible = PALETTES.find((p) => p.id === 'braise') ?? PALETTES[3];
-        else {
-          const idx = (PALETTES.findIndex((p) => p.id === contenu.theme.palette) + 1) % PALETTES.length;
-          cible = PALETTES[idx] ?? PALETTES[0];
-        }
-        patcher({ theme: { palette: cible.id } }, true);
-        document.documentElement.dataset.palette = cible.id;
-        audioKey = `palette_${cible.id}`;
-        reponse = `Yay~ 🎨💖 J’ai modifié le thème dans le code du site et appliqué la palette « ${cible.nom} » (${cible.puces.join(' · ')}) ! Regarde comme tout le site vient de changer de couleur ✨`;
-        codePatch = `// Patch CSS/JSON appliqué en direct par Kami :\nstudio.patcher({ theme: { palette: "${cible.id}" } }, true);`;
-      }
-      // 6. Mode Clair / Sombre
-      else if (/(mode\s*clair|jour|lumineux|papier|soleil)/i.test(qMin)) {
-        onToggleDark(false);
-        audioKey = 'mode_clair';
-        reponse = 'Hop ☀️🌸 J’ai passé le site en mode Papier Clair d’atelier !';
-        codePatch = `document.documentElement.dataset.theme = "light";`;
-      } else if (/(mode\s*sombre|nuit|noir|dark)/i.test(qMin)) {
-        onToggleDark(true);
-        audioKey = 'mode_sombre';
-        reponse = 'Et voilà 🌙✨ J’ai activé le mode Nuit Étoilée Men-in-Black !';
-        codePatch = `document.documentElement.dataset.theme = "dark";`;
-      }
-      // 7. Changement de titre du site en direct ("change le titre en ...")
-      else if (/change\s+le\s+titre\s+(?:en|par)\s+(.+)/i.test(q)) {
-        const m = q.match(/change\s+le\s+titre\s+(?:en|par)\s+(.+)/i);
-        const nouveauTitre = m?.[1]?.trim() || 'Kami · Studio Céleste';
-        ecrireTexte('hero.titre', nouveauTitre, 'Opportunités du jour');
-        audioKey = 'titre_modifie';
-        reponse = `C’est fait dans le code ! ✨ J’ai changé le grand titre du site en « ${nouveauTitre} » 💖`;
-        codePatch = `studio.ecrireTexte("hero.titre", ${JSON.stringify(nouveauTitre)}, "Opportunités du jour");`;
-      }
-      // 8. Filtrer les offres (Cut-out 2D, Layout, Mapping, Poses clés, Villes)
-      else if (/(offre|annonce|stage|alternance|emploi|cut-out|layout|mapping|paris|lyon|angoul[eê]me|annecy|lille)/i.test(qMin)) {
-        if (/cut-?out/i.test(qMin)) {
-          onSelectSpecialite('cut_out_2d');
-          location.hash = 'offres';
-          audioKey = 'filtre_cutout';
-          reponse = `J’ai filtré les ${offres.length} annonces sur « Cut-out 2D » et je t’emmène directement aux offres ! 🎬✨`;
-          codePatch = `setSelected('cut_out_2d'); location.hash = '#offres';`;
-        } else if (/layout|posing/i.test(qMin)) {
-          onSelectSpecialite('layout_posing');
-          location.hash = 'offres';
-          audioKey = 'filtre_layout';
-          reponse = `J’ai activé le filtre « Layout & Posing » sur les ${offres.length} annonces du site ! 📐✨`;
-          codePatch = `setSelected('layout_posing'); location.hash = '#offres';`;
-        } else if (/mapping/i.test(qMin)) {
-          onSelectSpecialite('video_mapping');
-          location.hash = 'offres';
-          audioKey = 'filtre_mapping';
-          reponse = `Hop ! J’ai sélectionné les annonces de « Vidéo Mapping » parmi nos ${offres.length} offres vérifiées ! 🌟`;
-          codePatch = `setSelected('video_mapping'); location.hash = '#offres';`;
-        } else {
-          onSelectSpecialite(undefined);
-          if (onFilterMot && /(paris|lyon|angoul[eê]me|annecy|bordeaux|lille|nantes|montpellier)/i.test(qMin)) {
-            const ville = qMin.match(/(paris|lyon|angoul[eê]me|annecy|bordeaux|lille|nantes|montpellier)/i)?.[1] ?? '';
-            onFilterMot(ville);
-            audioKey = 'filtre_lille';
-          } else {
-            audioKey = 'filtre_tout';
+      // Si le visiteur survole une carte d'offre, Kami la regarde avec curiosité
+      const now = performance.now();
+      if (now - dernierCommentaireCarte > 14000 && e.target instanceof Element) {
+        const carte = e.target.closest('article.offer-card, .kami-carte');
+        if (carte) {
+          const titreStudio = carte.querySelector('h3, b')?.textContent?.trim();
+          if (titreStudio && titreStudio.length > 1) {
+            dernierCommentaireCarte = now;
+            setHumeur('curieuse');
+            setBulleBalade(`Ooh, tu regardes ${titreStudio} ? Belle piste à explorer ! 👀✨`);
+            window.setTimeout(() => setHumeur(superSkin ? 'super' : 'normal'), 2800);
           }
-          location.hash = 'offres';
-          reponse = `Nous avons maintenant ${offres.length} offres réelles en orbite (dont ${offres.filter((o) => o.analyse.poseCle).length} poses clés ★) ! Je t’ouvre le tableau des offres tout de suite 💖`;
-          codePatch = `// ${offres.length} offres chargées dans l'observatoire\nlocation.hash = '#offres';`;
         }
       }
-      // 9. Question sur son accès au code ou ses pouvoirs
-      else if (/(code|modifier|changer|pouvoir|capable|faire quoi|aide|qui es-tu)/i.test(qMin)) {
-        audioKey = 'aide';
-        reponse =
-          'Hehe~ 🌸 Je suis Kami, la gardienne vivante du site ! J’ai un accès direct au code et aux réglages (`useStudio`, `nexus.ts`, `immersion.css`, filtres d’offres). Tu peux me demander à la voix ou par écrit :\n• « Mets la palette Sakura / Forêt / Aurore »\n• « Active le mode Glace » ou « Mets le Nexus en bleu »\n• « Pousse le Nexus à l’infini » ou « Remets à 0 Hz »\n• « Change le titre en ... »\n• « Montre-moi les offres Cut-out 2D » ✨';
-        codePatch = `// Modules connectés à Kami :\n• client/src/studio/useStudio.tsx (patcher & sauver)\n• client/src/nexus.ts (fusion ∞ & 0 Hz)\n• client/src/App.tsx (Glace, Thème, ${offres.length} Offres)`;
+    };
+    window.addEventListener('pointermove', surPointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', surPointerMove);
+  }, [superSkin, anime]);
+
+  // Rotation périodique des bulles de vie quand Kami se balade
+  useEffect(() => {
+    if (ouvert || !anime) return;
+    let idx = 0;
+    const timer = window.setInterval(() => {
+      idx = (idx + 1) % PHRASES_BALADE.length;
+      const item = PHRASES_BALADE[idx]!;
+      // 40% du temps, mentionne une vraie annonce fraîche du site pour rendre Kami vivante et utile
+      if (idx % 2 === 1 && offresReelles.current.length > 0) {
+        const offre = offresReelles.current[(idx * 7) % offresReelles.current.length]!;
+        const studio = offre.entreprise.replace(/\s*\(fictif\)/gi, '');
+        const ville = offre.lieu.ville || offre.lieu.pays || 'Europe';
+        setBulleBalade(`💡 Piste studio : ${studio} (${ville}) — ${offre.analyse.score}% de concordance !`);
+      } else {
+        setBulleBalade(item.texte);
       }
-      // 10. Réponse kawaii conversationnelle par défaut (avec rappel qu'elle a accès au code)
-      else {
-        audioKey = 'rappel_code';
-        reponse = `Kyaa~ j’adore papoter avec toi ! 💖 (Tu as dit : « ${q} »). N’oublie pas que j’ai accès au code du site en direct : si tu veux que je change les couleurs, que j’active la Glace de Kaguya, que je règle les Hz du Nexus ou que je filtre les ${offres.length} offres, dis-le-moi au micro ou touche un bouton ci-dessous ! ✨🌸`;
-        codePatch = `// Kami écoute tes instructions pour modifier le site en temps réel ✨`;
-      }
+    }, 10500);
+    return () => window.clearInterval(timer);
+  }, [ouvert, anime]);
 
-      const msgKami: MessageKami = {
-        id: `k-${Date.now() + 1}`,
-        auteur: 'kami',
-        audioKey,
-        texte: reponse,
-        codePatch,
-      };
+  // Changement périodique de waypoint d'exploration (PC & Téléphone)
+  useEffect(() => {
+    if (!baladeActive || ouvert || !anime || focusActeur) return;
+    const timer = window.setInterval(() => {
+      const mobile = window.innerWidth < 640;
+      const liste = mobile ? WAYPOINTS_MOBILE : WAYPOINTS_DESKTOP;
+      waypointIdxRef.current = (waypointIdxRef.current + 1) % liste.length;
+    }, 7500);
+    return () => window.clearInterval(timer);
+  }, [baladeActive, ouvert, anime, focusActeur]);
 
-      setMessages((prev) => [...prev, msgUser, msgKami]);
-      parlerKawaii(reponse, audioKey);
-    },
-    [
-      contenu.theme.palette,
-      offres,
-      onChangeTeinte,
-      onFilterMot,
-      onSelectSpecialite,
-      onToggleDark,
-      onToggleIce,
-      onToggleNexus,
-      parlerKawaii,
-      patcher,
-      ecrireTexte,
-    ],
-  );
-
-  // Reconnaissance vocale au micro (Mobile & PC)
-  const basculerMicro = () => {
-    if (ecoute && recoRef.current) {
-      recoRef.current.stop();
-      setEcoute(false);
+  // Boucle d'animation organique : vraie balade fluide sur tout l'écran (PC & Mobile) + traînée d'étoiles
+  useEffect(() => {
+    if (!baladeActive || ouvert) {
+      const repos = { x: window.innerWidth < 640 ? 78 : 86, y: 76 };
+      setPos(repos);
+      posRef.current = repos;
+      setInclinaison(0);
+      setTrail([]);
       return;
     }
-    const SpeechRec =
-      (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown })
-        .SpeechRecognition ||
-      (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition;
+    if (!anime || focusActeur) { setTrail([]); setInclinaison(0); return; }
 
-    if (!SpeechRec) {
-      const msg: MessageKami = {
-        id: `k-mic-${Date.now()}`,
-        auteur: 'kami',
-        audioKey: 'rappel_code',
-        texte:
-          'Oups~ 🎙 Ton navigateur bloque la dictée vocale directe, mais tu peux utiliser le micro du clavier de ton téléphone dans la barre de texte juste en bas, et je te répondrai avec ma vraie voix kawaii ! 💖',
+    let raf = 0;
+    const t0 = performance.now();
+    let dernierTrail = 0;
+
+    const loop = (now: number) => {
+      if (!document.hidden && !dragRef.current.actif && now >= pauseJusquaRef.current) {
+        const t = (now - t0) * 0.001;
+        const mobile = window.innerWidth < 640;
+        const liste = mobile ? WAYPOINTS_MOBILE : WAYPOINTS_DESKTOP;
+        const wp = liste[waypointIdxRef.current % liste.length]!;
+
+        // Orbite de Lissajous combinée au waypoint d'exploration pour une balade naturelle et vivante
+        const ondeX = Math.sin(t * 0.55) * (mobile ? 14 : 18) + Math.cos(t * 1.15) * 6;
+        const ondeY = Math.cos(t * 0.42) * (mobile ? 11 : 15) + Math.sin(t * 0.95) * 5;
+        const minX = mobile ? 16 : 12;
+        const maxX = mobile ? 84 : 88;
+        const minY = mobile ? 15 : 14;
+        const maxY = mobile ? 74 : 82;
+
+        const cibleX = Math.max(minX, Math.min(maxX, wp.x * 0.65 + (50 + ondeX) * 0.35));
+        const cibleY = Math.max(minY, Math.min(maxY, wp.y * 0.65 + (46 + ondeY) * 0.35));
+
+        const courant = posRef.current;
+        const nx = courant.x + (cibleX - courant.x) * 0.018;
+        const ny = courant.y + (cibleY - courant.y) * 0.018;
+        const vx = nx - courant.x;
+        const vy = ny - courant.y;
+
+        posRef.current = { x: nx, y: ny };
+        velRef.current = { x: vx, y: vy };
+        setPos({ x: nx, y: ny });
+        setInclinaison(Math.max(-18, Math.min(18, vx * 28)));
+
+        // Mise à jour de la traînée de poussière d'étoiles toutes les 90ms
+        if (now - dernierTrail > 90) {
+          dernierTrail = now;
+          setTrail(prev => [{ x: nx, y: ny }, ...prev.slice(0, 5)]);
+        }
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [baladeActive, ouvert, anime, focusActeur]);
+
+  useEffect(() => {
+    if (ouvert) chatEndRef.current?.scrollIntoView({ behavior: anime ? 'smooth' : 'instant', block: 'nearest' });
+  }, [messages, ouvert]);
+
+  useEffect(() => {
+    const stopper = () => { voixPropre.current?.(); recognitionRef.current?.stop(); recognitionRef.current = null; };
+    const cacher = () => { if (document.hidden) stopper(); };
+    document.addEventListener('visibilitychange', cacher);
+    return () => { stopper(); document.removeEventListener('visibilitychange', cacher); };
+  }, []);
+  const basculerDiscussion = () => { const prochaine = !ouvert; setOuvert(prochaine); if (prochaine) parlerKawaii('bienvenue'); else voixPropre.current?.(); };
+  const basculerSuper = () => {
+    if (!admin) { ouvrirTiroirChambre('assistante'); return; }
+    setSuperSkin(v => !v);
+  };
+
+  // Glisser-déposer (drag & drop) direct de la planète au doigt ou à la souris
+  const surPointerDownPlanete = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = {
+      actif: true,
+      bouge: false,
+      startX: e.clientX,
+      startY: e.clientY,
+    };
+    setEnGlisse(true);
+  };
+
+  const surPointerMovePlanete = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!dragRef.current.actif) return;
+    const dx = e.clientX - dragRef.current.startX;
+    const dy = e.clientY - dragRef.current.startY;
+    if (Math.hypot(dx, dy) > 8) {
+      dragRef.current.bouge = true;
+    }
+    if (dragRef.current.bouge) {
+      const vw = Math.max(1, window.innerWidth);
+      const vh = Math.max(1, window.innerHeight);
+      const marge = Math.min(24, 70 / vw * 100);
+      const nx = Math.max(marge, Math.min(100 - marge, (e.clientX / vw) * 100));
+      const ny = Math.max(12, Math.min(84, (e.clientY / vh) * 100));
+      const vx = nx - posRef.current.x;
+      posRef.current = { x: nx, y: ny };
+      setPos({ x: nx, y: ny });
+      setInclinaison(Math.max(-22, Math.min(22, vx * 12)));
+      setTrail(prev => [{ x: nx, y: ny }, ...prev.slice(0, 5)]);
+    }
+  };
+
+  const surPointerUpPlanete = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!dragRef.current.actif) return;
+    const avaitBouge = dragRef.current.bouge;
+    dragRef.current.actif = false;
+    setEnGlisse(false);
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      /* ignore */
+    }
+    if (avaitBouge) {
+      // Garde la position où l'utilisateur l'a posée pendant 6 secondes avec une réaction joyeuse
+      pauseJusquaRef.current = performance.now() + 6000;
+      setInclinaison(0);
+      setHumeur(superSkin ? 'super' : 'joie');
+      setBulleBalade('Wouhou~ merci pour le vol plané ! Je reste posée ici un instant ✨🪐');
+      playPlaneteBulleSound(true);
+      return;
+    }
+    // Simple clic / tap : ouvre ou ferme le dialogue avec Kami
+    basculerDiscussion();
+  };
+
+  /**
+   * Moteur d'exécution de commandes sur le site :
+   * Kami comprend le langage naturel (voix ou texte) et modifie réellement le DOM, les CSS variables ou l'état React !
+   */
+  const executerCommandeKami = (
+    texteBrut: string,
+  ): { reponse: string; codePatch?: string; cleVoix: CleVoixKami } => {
+    const q = texteBrut
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+    if (
+      q.includes('0 hz') ||
+      q.includes('zero') ||
+      q.includes('remet') ||
+      q.includes('reset') ||
+      q.includes('calme') ||
+      q.includes('stop')
+    ) {
+      if (onResetHz) onResetHz();
+      else reinitialiserFusionZero();
+      document.documentElement.style.setProperty('--kami-custom-glow', 'rgba(56, 189, 248, 0.35)');
+      return {
+        reponse:
+          "Yatta ! J'ai coupé la surcharge et remis le compteur exactement à 0 Hz ! Tout le site est stabilisé~ 💖",
+        codePatch: 'setHz(0); // Reset d’urgence 0 Hz exécuté par Kami',
+        cleVoix: 'zero-hz',
       };
-      setMessages((p) => [...p, msg]);
-      parlerKawaii(msg.texte, 'rappel_code');
+    }
+
+    if (
+      q.includes('infini') ||
+      q.includes('explose') ||
+      q.includes('fond') ||
+      q.includes('boost') ||
+      q.includes('million') ||
+      q.includes('overclock') ||
+      q.includes('monte')
+    ) {
+      const delta = q.includes('million') ? 1_000_000 : 50_000;
+      if (onBoostHz) onBoostHz(delta);
+      else ecrireFusion(lireFusion() + delta);
+      return {
+        reponse: `Kyaaa~! J'ai injecté +${delta.toLocaleString('fr-FR')} Hz dans le cœur du Nexus ! Sans aucune limite ! Accroche-toi ✨🔥`,
+        codePatch: `setHz(h => h + ${delta}); // Sans plafond`,
+        cleVoix: 'max-hz',
+      };
+    }
+
+    if (
+      q.includes('sakura') &&
+      (q.includes('dimension') || q.includes('mode') || q.includes('jardin') || q.includes('sanctuaire') || q.includes('cerisier'))
+    ) {
+      onToggleEden?.(true);
+      return {
+        reponse:
+          'Bienvenue dans le Sanctuaire Sakura ! J’ai déployé les cerisiers en fleurs et la brise printanière sur tout le site 🌸✨',
+        codePatch: 'basculerEden(true); // Dimension Sanctuaire Sakura activée',
+        cleVoix: 'eden-bienvenue',
+      };
+    }
+
+    if (q.includes('cerisier') || q.includes('eden') || q.includes('jardin')) {
+      onToggleEden?.(true);
+      return {
+        reponse:
+          'Hop ! Je t’emmène sous les pétales de cerisier du Sanctuaire Sakura 🌸🍃',
+        codePatch: 'basculerEden(true); // Dimension Sanctuaire Sakura',
+        cleVoix: 'eden-bienvenue',
+      };
+    }
+
+    if (q.includes('super kami') || q.includes('lunette') || q.includes('couronne')) {
+      if (!admin) { ouvrirTiroirChambre('assistante'); return { reponse: 'Entre la clé de ta chambre pour faire évoluer Kami.', cleVoix: 'planete-site' }; }
+      const prochain = !superSkin;
+      setSuperSkin(prochain);
+      setHumeur(prochain ? 'super' : 'joie');
+      return {
+        reponse: prochain
+          ? 'Mode Super Kami activé ! Regarde mes lunettes cosmiques et mon anneau d’or 🕶️✨'
+          : 'J’ai posé mes lunettes Super Kami pour te montrer mes grands yeux étoilés 💖',
+        codePatch: `setSuperSkin(${prochain}); // Avatar Super Kami évolutif`,
+        cleVoix: 'planete-chatouille',
+      };
+    }
+
+    if (q.includes('courrier') || q.includes('boite mail') || q.includes('candidature') || q.includes('chambre')) {
+      ouvrirTiroirChambre(q.includes('candidature') ? 'candidatures' : q.includes('courrier') || q.includes('mail') ? 'courrier' : 'assistante');
+      return {
+        reponse:
+          'Je t’ouvre les portes de la Chambre secrète pour gérer ton courrier et tes candidatures avec Super Kami ! 💌✨',
+        codePatch: "window.location.hash = '#chambre';",
+        cleVoix: 'planete-site',
+      };
+    }
+
+    if (q.includes('glace') || q.includes('ice') || q.includes('neige') || q.includes('froid')) {
+      onToggleIce(true);
+      return {
+        reponse:
+          "J'ai réécrit le thème en mode Citadelle de Glace ! Regarde les cristaux et les loups arctiques autour de nous ❄️✨",
+        codePatch: "document.documentElement.dataset.ice = 'true';",
+        cleVoix: 'glace',
+      };
+    }
+
+    if (q.includes('nexus') || q.includes('etoile') || q.includes('cosmos')) {
+      onToggleNexus(true);
+      return {
+        reponse:
+          'Dimension Nexus 999 Hz enclenchée ! Le ciel cosmique et la table lumineuse brillent à pleine puissance 🪐✨',
+        codePatch: "document.documentElement.dataset.nexus = 'true';",
+        cleVoix: 'nexus',
+      };
+    }
+
+    if (q.includes('clair') || q.includes('jour') || q.includes('papier') || q.includes('lumiere')) {
+      onToggleDark(false);
+      return {
+        reponse:
+          "Hop ! J'ai basculé l'interface en mode Papier Clair d'atelier pour reposer tes yeux ☀️📄",
+        codePatch: "document.documentElement.dataset.theme = 'light';",
+        cleVoix: 'clair',
+      };
+    }
+
+    if (q.includes('sombre') || q.includes('nuit') || q.includes('dark')) {
+      onToggleDark(true);
+      return {
+        reponse: "Et voilà le mode Nuit Étoilée ! Les néons ressortent tellement mieux comme ça 🌙✨",
+        codePatch: "document.documentElement.dataset.theme = 'dark';",
+        cleVoix: 'sombre',
+      };
+    }
+
+    if (q.includes('bleu') || q.includes('cyan') || q.includes('ocean') || q.includes('turquoise')) {
+      onChangeTeinte?.('bleu');
+      document.documentElement.style.setProperty('--kami-custom-accent', '#38bdf8');
+      document.documentElement.style.setProperty('--pink', '#38bdf8');
+      return {
+        reponse:
+          "J'ai modifié les variables CSS du site en Bleu Cyan Stardust ! Dis-moi si tu aimes cette ambiance~ 💙✨",
+        codePatch: "ecrireTeinteVisiteur('bleu'); :root { --pink: #38bdf8; }",
+        cleVoix: 'bleu',
+      };
+    }
+
+    if (q.includes('rouge') || q.includes('crimson') || q.includes('feu') || q.includes('rubis')) {
+      onChangeTeinte?.('rouge');
+      document.documentElement.style.setProperty('--kami-custom-accent', '#fb7185');
+      document.documentElement.style.setProperty('--pink', '#f43f5e');
+      return {
+        reponse:
+          'Code CSS mis à jour ! Le site brille maintenant en Rouge Rubis incandescent ❤️‍🔥✨',
+        codePatch: "ecrireTeinteVisiteur('rouge'); :root { --pink: #f43f5e; }",
+        cleVoix: 'rouge',
+      };
+    }
+
+    if (q.includes('vert') || q.includes('emeraude') || q.includes('foret') || q.includes('elfe')) {
+      document.documentElement.style.setProperty('--kami-custom-accent', '#34d399');
+      document.documentElement.style.setProperty('--pink', '#10b981');
+      return {
+        reponse:
+          "J'ai injecté la palette Vert Émeraude Elfique dans les variables CSS du site ! 🌿✨",
+        codePatch: ":root { --pink: #10b981; --kami-custom-accent: #34d399; }",
+        cleVoix: 'palette-emeraude',
+      };
+    }
+
+    if (q.includes('violet') || q.includes('amethyste') || q.includes('pourpre') || q.includes('lilas')) {
+      document.documentElement.style.setProperty('--kami-custom-accent', '#c084fc');
+      document.documentElement.style.setProperty('--pink', '#a855f7');
+      return {
+        reponse:
+          'Et voici la palette Violet Améthyste Cosmique appliquée en direct sur tout le site ! 💜🔮',
+        codePatch: ":root { --pink: #a855f7; --kami-custom-accent: #c084fc; }",
+        cleVoix: 'palette-amethyste',
+      };
+    }
+
+    if (/\b(or|dore)\b/.test(q) || q.includes('ambre') || q.includes('dore') || q.includes('soleil')) {
+      document.documentElement.style.setProperty('--kami-custom-accent', '#fbbf24');
+      document.documentElement.style.setProperty('--pink', '#f59e0b');
+      return {
+        reponse:
+          "J'ai illuminé les variables CSS du site avec la palette Or Solaire & Ambre ! ✨👑",
+        codePatch: ":root { --pink: #f59e0b; --kami-custom-accent: #fbbf24; }",
+        cleVoix: 'palette-ambre',
+      };
+    }
+
+    if (q.includes('rose') || q.includes('kawaii') || q.includes('palette')) {
+      onChangeTeinte?.('rouge');
+      document.documentElement.style.setProperty('--kami-custom-accent', '#ff4d8d');
+      document.documentElement.style.setProperty('--pink', '#ff4d8d');
+      return {
+        reponse: 'Retour à mon Rose Sakura Kawaii préféré ! Tout est doux et scintillant 🌸💖',
+        codePatch: ":root { --pink: #ff4d8d; --kami-custom-accent: #ff4d8d; }",
+        cleVoix: 'palette-sakura',
+      };
+    }
+
+    if (q.includes('cut-out') || q.includes('cutout') || q.includes('harmony') || q.includes('2d')) {
+      onSelectSpecialite?.('cut_out_2d');
+      return {
+        reponse:
+          "J'ai filtré les annonces sur ta spécialité Animation 2D Cut-Out (Toon Boom Harmony) ! Regarde les offres~ 🎬",
+        codePatch: "filtre('specialites', ['cut_out_2d']);",
+        cleVoix: 'cutout',
+      };
+    }
+
+    if (q.includes('layout') || q.includes('posing') || q.includes('storyboard')) {
+      onSelectSpecialite?.('layout_posing');
+      return {
+        reponse:
+          "Hop ! J'ai activé le filtre Layout Posing & Storyboard sur la liste des offres 🎨✨",
+        codePatch: "filtre('specialites', ['layout_posing']);",
+        cleVoix: 'layout',
+      };
+    }
+
+    if (q.includes('mapping') || q.includes('projection') || q.includes('after effects') || q.includes('resolume')) {
+      onSelectSpecialite?.('video_mapping');
+      return {
+        reponse:
+          "J'ai sélectionné toutes les offres de Vidéo Mapping & Scénographie numérique pour toi 📽️🌟",
+        codePatch: "filtre('specialites', ['video_mapping']);",
+        cleVoix: 'mapping',
+      };
+    }
+
+    if (q.includes('toutes les offres') || q.includes('tout voir') || q.includes('enleve les filtres')) {
+      onSelectSpecialite?.(null);
+      onFilterMot?.('');
+      return {
+        reponse: `J'ai retiré les filtres ! Tu vois maintenant l'intégralité des ${offresCount} offres disponibles en orbite 🌍✨`,
+        codePatch: "filtre('specialites', []); filtre('lieu', '');",
+        cleVoix: 'planete-tout',
+      };
+    }
+
+    if (q.includes('paris') || q.includes('lille') || q.includes('lyon') || q.includes('angouleme') || q.includes('bordeaux')) {
+      const ville =
+        ['paris', 'lille', 'lyon', 'angouleme', 'bordeaux'].find(v => q.includes(v)) ?? '';
+      onFilterMot?.(ville);
+      return {
+        reponse: `J'ai filtré le radar d'offres sur la ville de ${ville.toUpperCase()} ! 🧭✨`,
+        codePatch: `filtre('lieu', '${ville}');`,
+        cleVoix: 'planete-france',
+      };
+    }
+
+    if (q.includes('titre') && q.includes(':')) {
+      if (admin) window.dispatchEvent(new CustomEvent('kami:demande', { detail: texteBrut }));
+      else ouvrirTiroirChambre('assistante');
+      return { reponse: 'Super Kami prépare les modifications dans ta chambre, avec ta clé.', cleVoix: 'planete-site' };
+    }
+
+    const reponseTexte = `Je t'écoute avec plaisir ! 🪐 J'ai ${offresCount} offres actives sous les yeux et nous sommes à ${hz.toLocaleString('fr-FR')} Hz. Tu peux me dire : « dimension Sakura », « mode glace », « Super Kami », « palette émeraude », ou « filtre Cut-Out » !`;
+    return {
+      reponse: reponseTexte,
+      codePatch:
+        '// Commandes : "dimension Sakura" | "mode glace" | "Super Kami" | "palette émeraude" | "filtre Cut-Out"',
+      cleVoix: choisirCleVoixKami(texteBrut, 'aide'),
+    };
+  };
+
+  const envoyerMessage = (texte: string) => {
+    const propre = texte.trim();
+    if (!propre) return;
+    const msgUser: KamiMessage = {
+      id: `u-${Date.now()}`,
+      auteur: 'user',
+      texte: propre,
+    };
+    const { reponse, codePatch, cleVoix } = executerCommandeKami(propre);
+    const msgKami: KamiMessage = {
+      id: `k-${Date.now() + 1}`,
+      auteur: 'kami',
+      texte: reponse,
+      codePatch,
+      cleVoix,
+    };
+    setMessages(prev => [...prev.slice(-38), msgUser, msgKami]);
+    setSaisie('');
+    setBulleBalade(reponse);
+    parlerKawaii(cleVoix);
+  };
+
+  const demarrerMicro = () => {
+    const w = window as unknown as {
+      SpeechRecognition?: new () => SpeechRecognitionLike;
+      webkitSpeechRecognition?: new () => SpeechRecognitionLike;
+    };
+    const SpeechRec = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      const msg: KamiMessage = {
+        id: `k-${Date.now()}`,
+        auteur: 'kami',
+        texte:
+          "Ton navigateur mobile bloque la reconnaissance vocale directe, mais tu peux utiliser le micro du clavier de ton téléphone dans le champ juste en bas et je te répondrai avec ma vraie voix kawaii ! 🎤💖",
+        cleVoix: 'aide',
+      };
+      setMessages(prev => [...prev, msg]);
+      parlerKawaii('aide');
+      return;
+    }
+
+    if (enEcoute && recognitionRef.current) {
+      recognitionRef.current.stop();
+      setEnEcoute(false);
       return;
     }
 
     try {
-      arreterVoixKami();
-      const recognition = new SpeechRec() as {
-        lang: string;
-        interimResults: boolean;
-        maxAlternatives: number;
-        start: () => void;
-        stop: () => void;
-        onresult: ((e: { results: { [k: number]: { [k: number]: { transcript: string } } } }) => void) | null;
-        onerror: (() => void) | null;
-        onend: (() => void) | null;
-      };
-      recognition.lang = 'fr-FR';
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-      recognition.onresult = (event) => {
-        const texteDicte = event.results?.[0]?.[0]?.transcript;
-        if (texteDicte) {
-          setSaisie('');
-          repondreEtAgir(texteDicte);
+      const rec = new SpeechRec();
+      rec.lang = 'fr-FR';
+      rec.continuous = false;
+      rec.interimResults = false;
+      rec.onresult = (ev: RecognitionEventLike) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript ?? '';
+        if (transcript.trim()) {
+          envoyerMessage(transcript);
         }
       };
-      recognition.onerror = () => setEcoute(false);
-      recognition.onend = () => setEcoute(false);
-      recoRef.current = recognition;
-      setEcoute(true);
-      recognition.start();
+      rec.onerror = () => setEnEcoute(false);
+      rec.onend = () => setEnEcoute(false);
+      recognitionRef.current = rec;
+      setEnEcoute(true);
+      rec.start();
     } catch {
-      setEcoute(false);
+      setEnEcoute(false);
     }
   };
 
-  const ouvrirConversation = () => {
-    setOuvert(true);
-    setAfficherBulle(false);
-    parlerKawaii(
-      'Coucou ! Je suis là ! Dis-moi au micro ou par écrit si tu veux que je change quelque chose dans le code du site !',
-      'bienvenue',
-    );
-  };
+  const dimensionLabel = eden ? '🌸 Sakura' : ice ? '❄️ Glace' : nexus ? '🪐 Nexus' : dark ? '🌙 Nuit' : '☀️ Papier';
+  const oeilX = Math.max(-3.2, Math.min(3.2, regard.x * 3.2));
+  const oeilY = Math.max(-2.6, Math.min(2.6, regard.y * 2.6));
 
   return (
-    <div className="kami-baladeuse-layer" aria-live="polite">
-      {/* La Planète Rose Kami qui se balade à travers le site (Mobile + PC) */}
-      {!ouvert && (
-        <div
-          className={`kami-roaming-actor ${enBalade ? 'is-roaming' : 'is-docked'}`}
+    <div className="kami-baladeuse-layer" data-anime={anime}>
+      {/* Traînée de poussière d'étoiles vivante derrière Kami quand elle se balade */}
+      {baladeActive && !ouvert && trail.map((pt, i) => (
+        <span
+          key={i}
+          className="kami-stardust-dot"
           style={{
-            transform: `translate3d(calc(${pos.x.toFixed(2)}vw - 43px), calc(${pos.y.toFixed(2)}vh - 43px), 0)`,
+            transform: `translate3d(calc(${pt.x}vw - 50%), calc(${pt.y}vh - 50%), 0) scale(${1 - i * 0.14})`,
+            opacity: Math.max(0.08, 0.55 - i * 0.09),
           }}
-        >
-          {afficherBulle && (
-            <div
-              className="kami-speech-toast"
-              style={{
-                transform: pos.x > 66 ? 'translateX(-58px)' : pos.x < 34 ? 'translateX(58px)' : undefined,
-              }}
-              onClick={ouvrirConversation}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') ouvrirConversation();
-              }}
-            >
-              {enBalade
-                ? BULLES_BALADE[bulleIdx % BULLES_BALADE.length]
-                : '🌸 Touche-moi pour parler à Kami ou me voir me balader !'}
-            </div>
-          )}
+          aria-hidden="true"
+        />
+      ))}
 
+      {/* La planète Kami qui se balade librement sur tout l'écran (PC + Mobile) */}
+      <div
+        className={`kami-roaming-actor ${baladeActive && !ouvert ? 'is-roaming' : 'is-docked'} ${enGlisse ? 'is-dragging' : ''} ${superSkin ? 'is-super-kami' : ''}`}
+        onPointerEnter={() => setAfficherBulle(true)}
+        onPointerLeave={() => setAfficherBulle(false)}
+        onFocusCapture={() => setFocusActeur(true)}
+        onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocusActeur(false); }}
+        style={{
+          transform: `translate3d(calc(${pos.x}vw - 50%), calc(${pos.y}vh - 50%), 0)`,
+        }}
+      >
+        {!ouvert && (afficherBulle || focusActeur) && (
+          <div
+            className={`kami-speech-toast ${pos.x < 28 ? 'align-left' : pos.x > 72 ? 'align-right' : ''}`}
+            onClick={() => {
+              setOuvert(true);
+              parlerKawaii('bienvenue');
+            }}
+          >
+            <span>{bulleBalade}</span>
+          </div>
+        )}
+
+        <div className="kami-roaming-controls-wrap">
           <button
             type="button"
-            className={`kami-roaming-btn ${parle ? 'is-speaking' : ''}`}
-            onClick={ouvrirConversation}
-            aria-label="Parler à Kami, la planète rose kawaii qui a accès au code du site"
-            title="Cliquer pour parler à Kami (vraie voix neurale kawaii + micro + modification du site en direct)"
+            className={`kami-roaming-btn ${enParole ? 'is-speaking' : ''} ${chatouilleBurst > 0 ? 'is-tickled' : ''}`}
+            ref={boutonPlanete}
+            onClick={e => { if (e.detail === 0) basculerDiscussion(); }}
+            onPointerCancel={() => { dragRef.current.actif = false; setEnGlisse(false); }}
+            onPointerDown={surPointerDownPlanete}
+            onPointerMove={surPointerMovePlanete}
+            onPointerUp={surPointerUpPlanete}
+            onDoubleClick={e => {
+              e.stopPropagation();
+              declencherChatouille(true);
+            }}
+            aria-label="Parler avec Kami, la planète kawaii vivante (glisser pour déplacer)"
+            title="Clique pour parler à Kami · Glisse pour me déplacer · Double-clique pour me chatouiller 💖"
           >
             <span className="kami-comet-halo" aria-hidden="true" />
-            <KamiRoseSvg eyeX={regard.x} eyeY={regard.y} parle={parle} cligne={cligne} />
+            {chatouilleBurst > 0 && (
+              <span key={chatouilleBurst} className="kami-hearts-burst" aria-hidden="true">
+                <i>💖</i>
+                <i>✨</i>
+                <i>🌸</i>
+                <i>⭐</i>
+              </span>
+            )}
+            <svg
+              viewBox="0 0 120 120"
+              className="kami-roaming-svg"
+              style={{ transform: `rotate(${inclinaison.toFixed(1)}deg)` }}
+            >
+              <defs>
+                <radialGradient id="kamiBodyGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stopColor="#fff0f8" />
+                  <stop offset="35%" stopColor="#ff8cc6" />
+                  <stop offset="75%" stopColor="#ec4899" />
+                  <stop offset="100%" stopColor="#831843" />
+                </radialGradient>
+                <linearGradient id="kamiRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor={superSkin ? '#fef08a' : '#fbcfe8'} stopOpacity="0.95" />
+                  <stop offset="50%" stopColor={superSkin ? '#f59e0b' : '#38bdf8'} stopOpacity="0.82" />
+                  <stop offset="100%" stopColor="#f472b6" stopOpacity="0.95" />
+                </linearGradient>
+                <linearGradient id="kamiSunglassesGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#311042" />
+                  <stop offset="55%" stopColor="#190d2c" />
+                  <stop offset="100%" stopColor="#4c1d95" />
+                </linearGradient>
+              </defs>
+
+              {/* Anneau arrière */}
+              <ellipse
+                cx="60"
+                cy="62"
+                rx="52"
+                ry="16"
+                fill="none"
+                stroke="url(#kamiRingGrad)"
+                strokeWidth={superSkin ? '5.2' : '4.5'}
+                strokeDasharray="160 180"
+                strokeDashoffset="25"
+                transform="rotate(-18 60 62)"
+              />
+
+              {/* Corps de la planète rose kawaii */}
+              <circle cx="60" cy="60" r="34" fill="url(#kamiBodyGrad)" />
+              <ellipse cx="48" cy="43" rx="12" ry="6" fill="rgba(255,255,255,0.55)" transform="rotate(-24 48 43)" />
+
+              {/* Couronne / étoile Super Kami au sommet quand évoluée */}
+              {superSkin && (
+                <g className="kami-super-crown" transform="translate(60 21)">
+                  <polygon
+                    points="0,-9 3,-2 10,-2 4.5,2.5 6.5,9.5 0,5 -6.5,9.5 -4.5,2.5 -10,-2 -3,-2"
+                    fill="#fde047"
+                    stroke="#f59e0b"
+                    strokeWidth="1.2"
+                  />
+                </g>
+              )}
+
+              {/* Joues blush kawaii */}
+              <ellipse cx="41" cy="65" rx="6" ry="3.4" fill="#ff2e93" opacity={humeur === 'joie' ? '0.85' : '0.62'} />
+              <ellipse cx="79" cy="65" rx="6" ry="3.4" fill="#ff2e93" opacity={humeur === 'joie' ? '0.85' : '0.62'} />
+
+              {/* Yeux vivants qui suivent le pointeur + clignement + lunettes Super Kami */}
+              {superSkin ? (
+                <g transform={`translate(${(oeilX * 0.65).toFixed(2)} ${(oeilY * 0.55).toFixed(2)})`}>
+                  <path
+                    d="M32 54 L56 54 L53 65 Q44 68 35 64 Z"
+                    fill="url(#kamiSunglassesGrad)"
+                    stroke="#fde047"
+                    strokeWidth="2"
+                     strokeLinejoin="round"
+                  />
+                  <path
+                    d="M64 54 L88 54 L85 64 Q76 68 67 65 Z"
+                    fill="url(#kamiSunglassesGrad)"
+                    stroke="#fde047"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <line x1="56" y1="56" x2="64" y2="56" stroke="#fde047" strokeWidth="2.2" />
+                  <line x1="38" y1="56" x2="44" y2="62" stroke="rgba(255,255,255,0.75)" strokeWidth="2" strokeLinecap="round" />
+                  <line x1="70" y1="56" x2="76" y2="62" stroke="rgba(255,255,255,0.75)" strokeWidth="2" strokeLinecap="round" />
+                </g>
+              ) : cligne || humeur === 'joie' ? (
+                <g stroke="#1f091d" strokeWidth="2.6" strokeLinecap="round" fill="none">
+                  <path d="M 42 58 Q 47 52 52 58" />
+                  <path d="M 68 58 Q 73 52 78 58" />
+                </g>
+              ) : (
+                <g transform={`translate(${oeilX.toFixed(2)} ${oeilY.toFixed(2)})`}>
+                  <ellipse cx="47" cy="57" rx="4.6" ry="5.8" fill="#1f091d" />
+                  <circle cx="45.3" cy="54.8" r="1.9" fill="#ffffff" />
+                  <circle cx="48.6" cy="58.6" r="1" fill="#fbcfe8" />
+
+                  <ellipse cx="73" cy="57" rx="4.6" ry="5.8" fill="#1f091d" />
+                  <circle cx="71.3" cy="54.8" r="1.9" fill="#ffffff" />
+                  <circle cx="74.6" cy="58.6" r="1" fill="#fbcfe8" />
+                </g>
+              )}
+
+              {/* Bouche dynamique (parle / joie / curieuse / kawaii w) */}
+              {enParole ? (
+                <ellipse cx="60" cy="68" rx="5.2" ry="6.2" fill="#9d174d" stroke="#1f091d" strokeWidth="1.8" />
+              ) : humeur === 'joie' ? (
+                <path
+                  d="M 53 65 Q 60 74 67 65 Z"
+                  fill="#9d174d"
+                  stroke="#1f091d"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+              ) : humeur === 'curieuse' ? (
+                <circle cx="60" cy="68" r="3.5" fill="#9d174d" stroke="#1f091d" strokeWidth="1.8" />
+              ) : (
+                <path
+                  d="M 54 66 Q 57 70 60 66 Q 63 70 66 66"
+                  fill="none"
+                  stroke="#1f091d"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                />
+              )}
+
+              {/* Anneau avant + lunes satellites */}
+              <ellipse
+                cx="60"
+                cy="62"
+                rx="52"
+                ry="16"
+                fill="none"
+                stroke="url(#kamiRingGrad)"
+                strokeWidth="4.8"
+                strokeDasharray="150 200"
+                strokeDashoffset="-125"
+                transform="rotate(-18 60 62)"
+              />
+              <circle cx="15" cy="76" r="4.2" fill="#fef08a" />
+              <circle cx="105" cy="46" r="3.4" fill="#38bdf8" />
+            </svg>
           </button>
 
-          <span className="kami-name-pill">
-            {enBalade ? '🌸 Kami en balade · Parle-moi' : '🌸 Kami · Voix & Code'}
-          </span>
+          {/* Mini boutons d'interaction directe en vol : Chatouiller 💖 & Lunettes Super Kami 🕶️ */}
+          <div className="kami-mini-actions">
+            <button
+              type="button"
+              className="kami-mini-action-btn"
+              onClick={e => {
+                e.stopPropagation();
+                declencherChatouille(true);
+              }}
+              title="Chatouiller Kami 💖"
+              aria-label="Chatouiller Kami"
+            >
+              💖
+            </button>
+            <button
+              type="button"
+              className={`kami-mini-action-btn ${superSkin ? 'is-on' : ''}`}
+              onClick={e => {
+                e.stopPropagation();
+                basculerSuper();
+              }}
+              title="Basculer le look Super Kami 🕶️"
+              aria-label="Basculer le look Super Kami"
+            >
+              🕶️
+            </button>
+          </div>
         </div>
-      )}
+        <span className="kami-name-pill">
+          {superSkin ? '🕶️ Super Kami' : '🪐 Kami'} · {dimensionLabel}
+        </span>
+      </div>
 
-      {/* Console de discussion vocale & modification du code en direct */}
+      {/* Console de discussion vocale & modification du code avec Kami */}
       {ouvert && (
-        <aside className="kami-chat-dialog" aria-label="Discussion directe avec Kami">
+        <aside className="kami-chat-dialog" role="dialog" aria-label="Discussion vocale et code avec Kami">
           <header className="kami-chat-header">
             <div className="kami-chat-id">
-              <div style={{ width: 46, height: 46, flex: 'none' }}>
-                <KamiRoseSvg eyeX={regard.x} eyeY={regard.y} parle={parle} cligne={cligne} />
-              </div>
+              <span style={{ fontSize: '1.45rem' }}>{superSkin ? '🕶️' : '🪐'}</span>
               <div>
-                <strong>Kami · Planète Rose ✨</strong>
+                <strong>{superSkin ? 'Super Kami · Gardienne du Code' : 'Kami · Planète Kawaii Vivante'}</strong>
                 <small>
-                  {parle
-                    ? '🎶 Te parle avec sa vraie voix kawaii…'
-                    : ecoute
-                      ? '🎙 Je t’écoute sur ton micro…'
-                      : 'Voix neurale Kawaii · Connectée au code'}
+                  Voix neurale {voixActive ? 'activée 🔊' : 'coupée 🔇'} · {dimensionLabel}
                 </small>
               </div>
             </div>
-
             <div className="kami-chat-header-actions">
               <button
                 type="button"
+                className="kami-icon-btn"
+                onClick={() => declencherChatouille(true)}
+                title="Chatouiller Kami"
+              >
+                💖
+              </button>
+              <button
+                type="button"
+                className={`kami-icon-btn ${superSkin ? 'is-on' : ''}`}
+                onClick={basculerSuper}
+                title="Activer / désactiver le look Super Kami"
+              >
+                🕶️ Super
+              </button>
+              <button
+                type="button"
                 className={`kami-icon-btn ${voixActive ? 'is-on' : ''}`}
-                onClick={() => setVoixActive((v) => !v)}
-                aria-label={voixActive ? 'Couper la voix kawaii de Kami' : 'Activer la voix kawaii de Kami'}
-                title="Activer ou couper la vraie voix neurale kawaii"
+                onClick={() => {
+                  const next = !voixActive;
+                  setVoixActive(next);
+                  if (!next) voixPropre.current?.();
+                }}
+                title="Activer ou couper la voix kawaii de Kami"
               >
                 {voixActive ? '🔊 Voix' : '🔇 Muet'}
               </button>
               <button
                 type="button"
                 className={`kami-icon-btn ${baladeActive ? 'is-on' : ''}`}
-                onClick={() => {
-                  setBaladeActive(true);
-                  setOuvert(false);
-                }}
-                title="Laisser Kami se balader partout sur ton écran"
+                onClick={() => setBaladeActive(b => !b)}
+                title="Laisser Kami se balader ou la poser dans le coin"
               >
-                🪐 Balade
+                {baladeActive ? '🪐 Balade' : '📌 Posée'}
               </button>
               <button
                 type="button"
                 className="kami-icon-btn"
-                onClick={() => setOuvert(false)}
-                aria-label="Refermer le panneau de Kami"
+                onClick={() => { setOuvert(false); voixPropre.current?.(); boutonPlanete.current?.focus(); }}
+                aria-label="Fermer la fenêtre de Kami"
               >
                 ✕
               </button>
@@ -653,115 +1107,95 @@ export function KamiBaladeuse({
 
           <div className="kami-code-banner">
             <span>
-              <i className="kami-code-dot" /> Accès direct au code actif (`useStudio` · `nexus` · `{offres.length}` offres)
+              <i className="kami-code-dot" /> {admin ? 'Chambre déverrouillée · Super Kami' : 'Emploi · Ambiances · Chambre privée'}
             </span>
-            <span>Voix Neurale 24 ips</span>
+            <span>
+              {offresCount} offres · {hz.toLocaleString('fr-FR')} Hz
+            </span>
           </div>
 
           <div className="kami-chat-messages">
-            {messages.map((m) => (
+            {messages.map(m => (
               <div
                 key={m.id}
                 className={`kami-msg ${m.auteur === 'kami' ? 'kami-msg-kami' : 'kami-msg-user'}`}
               >
                 <div>{m.texte}</div>
-                {m.codePatch && <pre className="kami-msg-code">{m.codePatch}</pre>}
                 {m.auteur === 'kami' && (
                   <button
                     type="button"
                     className="kami-msg-replay"
-                    onClick={() => parlerKawaii(m.texte, m.audioKey, true)}
+                    onClick={() => parlerKawaii(m.cleVoix ?? m.texte, true)}
                   >
-                    🔊 Écouter sa vraie voix kawaii
+                    🔊 Réécouter sa voix kawaii
                   </button>
                 )}
               </div>
             ))}
-            <div ref={msgEndRef} />
+            <div ref={chatEndRef} />
           </div>
 
-          {/* Boutons d'action rapide en 1 toucher (idéal sur téléphone) */}
-          <div className="kami-quick-chips" role="group" aria-label="Modifications rapides du site par Kami">
-            <button
-              type="button"
-              className="kami-chip"
-              onClick={() => repondreEtAgir('Mets la palette Sakura rose sur le site')}
-            >
+          <div className="kami-quick-chips" aria-label="Commandes rapides de Kami">
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Active la dimension Sakura')}>
+              🌸 Dimension Sakura
+            </button>
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Active le mode glace')}>
+              ❄️ Mode Glace
+            </button>
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Active le mode Nexus')}>
+              🪐 Mode Nexus
+            </button>
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Mode Super Kami')}>
+              🕶️ Super Kami
+            </button>
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Filtre Cut-Out 2D')}>
+              🎬 Cut-Out 2D
+            </button>
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Filtre Layout Posing')}>
+              🎨 Layout Posing
+            </button>
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Filtre Vidéo Mapping')}>
+              📽️ Vidéo Mapping
+            </button>
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Mets la palette rose sakura')}>
               🌸 Palette Sakura
             </button>
-            <button
-              type="button"
-              className="kami-chip"
-              onClick={() => repondreEtAgir(ice ? 'Désactive la glace' : 'Active le mode glace de Kaguya')}
-            >
-              ❄️ {ice ? 'Fondre la Glace' : 'Mode Glace'}
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Mets la palette émeraude')}>
+              🌿 Émeraude
             </button>
-            <button
-              type="button"
-              className="kami-chip"
-              onClick={() =>
-                repondreEtAgir(teinte === 'rouge' ? 'Mets le Nexus en bleu' : 'Mets le Nexus en rouge')
-              }
-            >
-              {teinte === 'rouge' ? '🔵 Nexus Bleu' : '🔴 Nexus Rouge'}
-            </button>
-            <button
-              type="button"
-              className="kami-chip"
-              onClick={() => repondreEtAgir('Remets le compteur à 0 Hz')}
-            >
-              ⟲ Remettre à 0 Hz
-            </button>
-            <button
-              type="button"
-              className="kami-chip"
-              onClick={() => repondreEtAgir('Pousse le Nexus à l’infini sans limite')}
-            >
-              ⚡ Fusion ∞
-            </button>
-            <button
-              type="button"
-              className="kami-chip"
-              onClick={() => repondreEtAgir(dark ? 'Passe en mode clair' : 'Passe en mode sombre')}
-            >
-              {dark ? '☀️ Mode Clair' : '🌙 Mode Sombre'}
-            </button>
-            <button
-              type="button"
-              className="kami-chip"
-              onClick={() => repondreEtAgir('Que peux-tu modifier dans le code du site ?')}
-            >
-              💻 Accès au code
+            <button type="button" className="kami-chip" onClick={() => envoyerMessage('Ouvre mes candidatures dans la Chambre')}>
+              💌 Courrier &amp; Chambre
             </button>
           </div>
 
-          {/* Barre de saisie + Micro direct pour téléphone */}
           <form
             className="kami-chat-input-bar"
-            onSubmit={(e) => {
+            onSubmit={e => {
               e.preventDefault();
-              if (!saisie.trim()) return;
-              const texte = saisie;
-              setSaisie('');
-              repondreEtAgir(texte);
+              envoyerMessage(saisie);
             }}
           >
             <button
               type="button"
-              className={`kami-mic-btn ${ecoute ? 'is-listening' : ''}`}
-              onClick={basculerMicro}
-              aria-label={ecoute ? 'Arrêter le micro' : 'Parler à Kami au micro'}
-              title="Parler directement à Kami au micro sur téléphone ou PC"
+              className={`kami-mic-btn ${enEcoute ? 'is-listening' : ''}`}
+              onClick={demarrerMicro}
+              title="Parler à Kami au micro (Téléphone & PC)"
+              aria-label="Parler à Kami au micro"
             >
-              🎙
+              🎤
             </button>
             <input
               type="text"
               className="kami-chat-input"
-              value={saisie}
-              onChange={(e) => setSaisie(e.target.value)}
-              placeholder={ecoute ? 'Parle dans ton micro…' : 'Parle à Kami ou demande un changement…'}
               aria-label="Message pour Kami"
+              maxLength={1200}
+              value={saisie}
+              onChange={e => setSaisie(e.target.value)}
+              placeholder={
+                enEcoute
+                  ? 'Écoute vocale en cours... Parle à Kami !'
+                  : 'Parle à Kami ou demande-lui de modifier le site...'
+              }
             />
             <button type="submit" className="kami-send-btn">
               Envoyer
