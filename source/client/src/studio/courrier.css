@@ -1,1 +1,61 @@
-.courrier{--courrier-accent:#e4c9ff}.courrier-entree{display:flex;align-items:center;gap:24px;padding:18px 0 24px}.courrier-kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--courrier-accent)}.courrier-entree h2{margin:4px 0;font-size:clamp(2rem,5vw,3.2rem)}.courrier-entree p{margin:5px 0}.courrier-embleme{position:relative;flex:0 0 90px;height:90px;border-radius:28px;background:radial-gradient(at 25% 20%,#f4d9ff,#6b4b94 65%,#241a39);box-shadow:inset 0 1px 2px #fff8,0 18px 45px #170b2b66;display:grid;place-items:center;transform:perspective(400px) rotateY(-12deg) rotateZ(-6deg)}.courrier-embleme span{font-size:48px;color:#fff4fa;text-shadow:0 3px 12px #290d4b}.courrier-embleme i{position:absolute;right:-9px;top:-5px;width:24px;height:24px;border-radius:50%;background:radial-gradient(at 30% 25%,#fff,#d6a6f1 45%,#7151a1);box-shadow:0 0 22px #c49aff55}.courrier-kami{display:flex;gap:14px;align-items:center;border:1px solid #dbc0ff40;border-radius:18px;padding:4px 18px;background:#30213be6;color:#f6edff}.courrier-kami>span{font-size:26px;color:#e4c9ff}.courrier-confidentialite,.courrier-note{font-size:.82rem;line-height:1.5}.courrier-connexion{background:#21192de8;color:#f7efff;border:1px solid #dbc0ff40;padding:22px;border-radius:20px;max-width:680px}.courrier-connexion label{display:grid;gap:8px;margin:18px 0}.courrier-connexion input[type=password]{min-height:46px;padding:10px;color:#fff;background:#100c18;border:1px solid #b6a6ca;border-radius:9px;max-width:100%}.courrier-connexion .courrier-accord{display:flex;align-items:flex-start;gap:10px;line-height:1.5}.courrier-accord input{flex:0 0 auto;margin-top:5px}.courrier-commandes{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.courrier-bureau{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.6fr);gap:18px}.courrier-liste{display:grid;align-content:start;gap:9px}.courrier-liste button{display:grid;text-align:left;gap:6px;padding:16px;border:1px solid #dbc0ff40;border-radius:14px;background:#21192df5;color:#f7efff;overflow-wrap:anywhere;cursor:pointer}.courrier-liste button[aria-current=true]{border-color:#e4c9ff;background:#403052}.courrier-expediteur{display:flex;align-items:center;gap:8px;font-size:.85rem}.courrier-expediteur i{width:7px;height:7px;border-radius:50%;background:#e5b2ff;flex:0 0 auto}.courrier-message{min-width:0;padding:24px;border-radius:18px;background:#f7f0fa;color:#251b30;overflow-wrap:anywhere}.courrier-message pre{font:inherit;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:24px}.courrier-message h3{font-size:1.3rem}.courrier button:focus-visible,.courrier a:focus-visible{outline:3px solid #e4c9ff;outline-offset:4px}.courrier button:disabled{opacity:.6;cursor:wait}@media(max-width:800px){.courrier-bureau{grid-template-columns:1fr}.courrier-liste{max-height:420px;overflow-y:auto}.courrier-entree{gap:16px}.courrier-embleme{flex-basis:68px;height:68px}.courrier-message{padding:18px}}@media(prefers-reduced-motion:no-preference){.courrier-embleme{animation:courrier-flotte 7s ease-in-out infinite}@keyframes courrier-flotte{50%{transform:perspective(400px) rotateY(4deg) rotateZ(-3deg) translateY(-5px)}}}@media print{.courrier{display:none}}
+.courrier{--courrier-accent:#e4c9ff}
+.courrier-entree{display:flex;align-items:center;gap:24px;padding:18px 0 24px}
+.courrier-kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--courrier-accent)}
+.courrier-entree h2{margin:4px 0;font-size:clamp(2rem,5vw,3.2rem)}
+.courrier-entree p{margin:5px 0}
+.courrier-embleme{position:relative;flex:0 0 90px;height:90px;border-radius:28px;background:radial-gradient(at 25% 20%,#f4d9ff,#6b4b94 65%,#241a39);box-shadow:inset 0 1px 2px #fff8,0 18px 45px #170b2b66;display:grid;place-items:center;transform:perspective(400px) rotateY(-12deg) rotateZ(-6deg)}
+.courrier-embleme span{font-size:48px;color:#fff4fa;text-shadow:0 3px 12px #290d4b}
+.courrier-embleme i{position:absolute;right:-9px;top:-5px;width:24px;height:24px;border-radius:50%;background:radial-gradient(at 30% 25%,#fff,#d6a6f1 45%,#7151a1);box-shadow:0 0 22px #c49aff55}
+.courrier-kami{display:flex;gap:16px;align-items:center;border:1px solid #f6d89e55;border-radius:22px;padding:14px 20px;background:linear-gradient(135deg,#2d1f3de6,#1f162ce6);color:#f6edff;box-shadow:0 16px 38px #11081f55}
+.courrier-kami-bulle{display:grid;gap:6px;min-width:0}
+.courrier-kami-bulle strong{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:#ffe4ad}
+.courrier-kami-bulle p{margin:0;line-height:1.55}
+.courrier-compteurs{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.courrier-compteurs span{font-size:.8rem;padding:4px 10px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff24}
+.courrier-compteurs strong{color:#ffe8ba}
+.courrier-confidentialite,.courrier-note{font-size:.82rem;line-height:1.5}
+.courrier-connexion{background:#21192de8;color:#f7efff;border:1px solid #dbc0ff40;padding:22px;border-radius:20px;max-width:680px}
+.courrier-connexion label{display:grid;gap:8px;margin:18px 0}
+.courrier-connexion input[type=password]{min-height:46px;padding:10px;color:#fff;background:#100c18;border:1px solid #b6a6ca;border-radius:9px;max-width:100%}
+.courrier-accord{display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.courrier-accord input{flex:0 0 auto;margin-top:5px}
+.courrier-commandes{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.courrier-ia{background:#221930eb;color:#f7efff;border:1px solid #e4c9ff42;border-radius:20px;padding:20px;margin:0 0 22px;display:grid;gap:14px}
+.courrier-ia-entete{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.courrier-ia-entete h3{margin:0 0 4px;font-size:1.15rem}
+.courrier-ia-entete p{margin:0;font-size:.9rem;opacity:.9}
+.courrier-ia-raccourcis,.courrier-ia-suggestions,.courrier-ia-sources{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.courrier-puce{padding:6px 12px;border-radius:999px;border:1px solid #e4c9ff55;background:#322447;color:#f8f0ff;font-size:.83rem;cursor:pointer}
+.courrier-puce:hover{border-color:#ffe4ad;background:#3e2d57}
+.courrier-ia-form{display:grid;gap:12px}
+.courrier-ia-champ{display:grid;gap:6px;font-size:.9rem}
+.courrier-ia-champ input{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid #b6a6ca;background:#120d1b;color:#fff}
+.courrier-ia-reponse{padding:16px;border-radius:14px;background:#171022;border:1px solid #ffe4ad55;display:grid;gap:10px}
+.courrier-ia-texte{margin:0;white-space:pre-wrap;line-height:1.65}
+.courrier-bureau{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.6fr);gap:18px}
+.courrier-liste{display:grid;align-content:start;gap:9px}
+.courrier-item{display:grid;grid-template-columns:auto 1fr;align-items:stretch;border:1px solid #dbc0ff40;border-radius:14px;background:#21192df5;color:#f7efff;overflow:hidden}
+.courrier-item.est-ouvert{border-color:#e4c9ff;background:#403052}
+.courrier-case{display:grid;place-items:center;padding:0 12px;border-right:1px solid #dbc0ff26;cursor:pointer}
+.courrier-item-lecture{display:grid;text-align:left;gap:6px;padding:14px 16px;border:0;background:transparent;color:inherit;overflow-wrap:anywhere;cursor:pointer}
+.courrier-expediteur{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.85rem}
+.courrier-expediteur i{width:7px;height:7px;border-radius:50%;background:#e5b2ff;flex:0 0 auto}
+.courrier-badge-technique{font-size:.7rem;font-weight:600;padding:2px 7px;border-radius:999px;background:#ffffff1a;color:#e4c9ff}
+.courrier-message{min-width:0;padding:24px;border-radius:18px;background:#f7f0fa;color:#251b30;overflow-wrap:anywhere}
+.courrier-message pre{font:inherit;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:24px}
+.courrier-message h3{font-size:1.3rem}
+.courrier button:focus-visible,.courrier a:focus-visible,.courrier input:focus-visible{outline:3px solid #e4c9ff;outline-offset:4px}
+.courrier button:disabled{opacity:.6;cursor:wait}
+@media(max-width:800px){
+  .courrier-bureau{grid-template-columns:1fr}
+  .courrier-liste{max-height:420px;overflow-y:auto}
+  .courrier-entree{gap:16px}
+  .courrier-embleme{flex-basis:68px;height:68px}
+  .courrier-kami{flex-direction:column;align-items:flex-start}
+  .courrier-message{padding:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .courrier-embleme{animation:courrier-flotte 7s ease-in-out infinite}
+  @keyframes courrier-flotte{50%{transform:perspective(400px) rotateY(4deg) rotateZ(-3deg) translateY(-5px)}}
+}
+@media print{.courrier{display:none}}

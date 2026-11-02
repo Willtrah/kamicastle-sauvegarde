@@ -26,6 +26,7 @@ import { TEINTES_NEXUS } from '../nexus';
 import { appliquerPalettePerso } from '../palette';
 import { useStudio, type Patch } from './Studio';
 import './assistante.css';
+import SuperKamiAvatar from './SuperKamiAvatar';
 
 type Humeur = 'ecoute' | 'reflechit' | 'contente' | 'surprise';
 type EtatCarte = 'propose' | 'applique' | 'annule' | 'ecarte';
@@ -76,6 +77,7 @@ const nouvelId = () => `${Date.now().toString(36)}-${Math.random().toString(36).
 const enPatch = (p: PatchSite) => p as unknown as Patch;
 
 const OUVRIR: Record<TiroirCible, string> = {
+  courrier: 'Ouvrir mon courrier', candidatures: 'Préparer mes candidatures',
   mur: 'Aller au mur', idees: 'Ouvrir la boîte à idées', mots: 'Ouvrir Mes mots', dessin: 'Ouvrir la table à dessin',
   ambiance: 'Ouvrir L’ambiance', commissions: 'Ouvrir Commissions', carnet: 'Ouvrir le carnet', cle: 'Ouvrir La clé', comptes: 'Ouvrir Mes comptes emploi',
 };
@@ -84,50 +86,6 @@ const RETOUCHABLES: Partial<Record<Champ, number>> = {
   'site.nom': 60, 'site.accroche': 160, 'site.bio': 3000, 'site.dispo': 200, texte: 400,
   'commissions.places': 60, 'commissions.intro': 800, 'commissions.conditions': 1500,
 };
-
-// ─── La petite planète ───────────────────────────────────────────────────────
-function Planete({ humeur }: { humeur: Humeur }) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
-  return (
-    <svg className={`assistante-planete est-${humeur}`} viewBox="0 0 120 120" aria-hidden="true">
-      <defs>
-        <radialGradient id={`${id}c`} cx="36%" cy="30%" r="76%">
-          <stop offset="0" stopColor="#fff" stopOpacity=".95" />
-          <stop offset=".2" style={{ stopColor: 'var(--pal-warm)' }} />
-          <stop offset=".68" style={{ stopColor: 'var(--pal-hot)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--pal-violet)' }} />
-        </radialGradient>
-        <linearGradient id={`${id}a`} x1="0" x2="1">
-          <stop offset="0" style={{ stopColor: 'var(--pal-cool)', stopOpacity: 0.15 }} />
-          <stop offset=".5" style={{ stopColor: 'var(--pal-cool-lt)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--pal-cool)', stopOpacity: 0.15 }} />
-        </linearGradient>
-      </defs>
-      <g className="ap-flotte">
-        <path d="M8 64a52 14 0 0 1 104 0" transform="rotate(-14 60 62)" fill="none" stroke={`url(#${id}a)`} strokeWidth="5" strokeLinecap="round" opacity=".65" />
-        <circle cx="60" cy="60" r="34" fill={`url(#${id}c)`} />
-        <circle cx="45" cy="42" r="4" fill="#fff" opacity=".28" />
-        <circle cx="76" cy="78" r="2.4" fill="#000" opacity=".08" />
-        <g className="ap-yeux">
-          <ellipse cx="48" cy="60" rx="3.6" ry="4.8" fill="#2b1236" />
-          <ellipse cx="72" cy="60" rx="3.6" ry="4.8" fill="#2b1236" />
-          <circle cx="46.8" cy="58.2" r="1.3" fill="#fff" />
-          <circle cx="70.8" cy="58.2" r="1.3" fill="#fff" />
-        </g>
-        <path className="ap-yeux-heureux" d="M44 61.5q4-5 8 0M68 61.5q4-5 8 0" fill="none" stroke="#2b1236" strokeWidth="2.4" strokeLinecap="round" />
-        <ellipse cx="40.5" cy="69" rx="5" ry="3" fill="#ff8fb5" opacity=".55" />
-        <ellipse cx="79.5" cy="69" rx="5" ry="3" fill="#ff8fb5" opacity=".55" />
-        <path className="ap-bouche ap-sourire" d="M55 69q5 4.5 10 0" fill="none" stroke="#2b1236" strokeWidth="2.2" strokeLinecap="round" />
-        <path className="ap-bouche ap-grand-sourire" d="M53.5 67.5q6.5 8.5 13 0z" fill="#2b1236" />
-        <ellipse className="ap-bouche ap-o" cx="60" cy="70.5" rx="2.6" ry="3.2" fill="#2b1236" />
-        <path d="M8 64a52 14 0 0 0 104 0" transform="rotate(-14 60 62)" fill="none" stroke={`url(#${id}a)`} strokeWidth="5" strokeLinecap="round" />
-      </g>
-      <g className="ap-pensees">
-        <circle cx="97" cy="30" r="3" /><circle cx="105" cy="21" r="4" /><circle cx="114" cy="10" r="5" />
-      </g>
-    </svg>
-  );
-}
 
 function Puces({ couleurs }: { couleurs: readonly string[] }) {
   return <span className="retouche-puces" aria-hidden="true">{couleurs.map((c, i) => <i key={`${c}-${i}`} style={{ background: c }} />)}</span>;
@@ -427,6 +385,10 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
     if (!texte || pense) return;
     dictee.arreter();
     setBrouillon('');
+    // Le courrier reste hors du fil enregistré et hors de l'IA qui modifie le code.
+    // Seul le tiroir privé dédié peut transmettre une sélection d'emails, après consentement.
+    if (/\b(mail|mails|email|emails|courrier|bo[iî]te|entretien|entretiens|refus|refusées?)\b/i.test(texte)) { ouvrirTiroir('courrier'); return; }
+    if (/candidatur|postul|lettre.*motivation/i.test(texte)) { ouvrirTiroir('candidatures'); return; }
     const passe = historique();
     ajouter({ de: 'toi', texte });
     const c = contenuRef.current;
@@ -490,11 +452,15 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
 
   return (
     <div className={`tiroir assistante${fil.length ? ' est-commencee' : ''}${flottante ? ' est-flottante' : ''}`}>
+      {!flottante && <div className="super-kami-missions" aria-label="Missions de Super Kami">
+        <button type="button" onClick={() => ouvrirTiroir('courrier')}><span>01 · Correspondance</span><strong>Mon courrier privé ↗</strong><small>Le bilan du jour et tes réponses d’entreprises.</small></button>
+        <button type="button" onClick={() => ouvrirTiroir('candidatures')}><span>02 · Prochain chapitre</span><strong>Préparer mes candidatures ↗</strong><small>Lettres personnalisées, revue et envoi de ta sélection.</small></button>
+      </div>}
       <header className="assistante-tete">
-        <Planete humeur={pense ? 'reflechit' : humeur} />
+        <SuperKamiAvatar evolue parle={pense} />
         <div className="assistante-titre">
-          <h2>Kami</h2>
-          {!flottante && <p className="assistante-intro">Dis-moi ce que tu veux changer sur ton site : couleurs, mots, mise en page, nouvelles fonctions. Je te montre chaque changement avant de le poser, et tout s’annule.</p>}
+          <h2>Super Kami</h2>
+          {!flottante && <p className="assistante-intro">Je retrouve ton courrier, je prépare tes candidatures et je façonne ton site avec toi. Choisis une mission pour commencer.</p>}
           <p className={`assistante-moteur${avance ? ' est-avance' : ''}`}>
             {avance === null ? 'Je me prépare…' : avance
               ? (evos.github?.actif ? 'Raisonnement avancé et accès au code : je change tout le site avec toi.' : 'Raisonnement avancé actif : je comprends les demandes libres et j’écris pour toi.')

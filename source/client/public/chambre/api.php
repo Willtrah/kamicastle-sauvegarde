@@ -616,7 +616,7 @@ if ($methode !== 'POST' && $methode !== 'GET') {
 }
 
 // Tout le reste demande la clé.
-if (!in_array($action, ['boite_etat', 'boite_connecter', 'boite_deconnecter', 'boite_lister', 'boite_lire', 'candidature', 'ouvrir', 'sauver', 'mur_maj', 'televerser', 'supprimer', 'carnet_sauver', 'changer_cle', 'idees', 'idee_ajouter', 'idee_maj'], true)) {
+if (!in_array($action, ['boite_bilan', 'boite_question', 'boite_etat', 'boite_connecter', 'boite_deconnecter', 'boite_lister', 'boite_lire', 'candidature', 'ouvrir', 'sauver', 'mur_maj', 'televerser', 'supprimer', 'carnet_sauver', 'changer_cle', 'idees', 'idee_ajouter', 'idee_maj'], true)) {
     sortir(['ok' => false, 'err' => 'inconnu'], 404);
 }
 if ($methode !== 'POST') {
@@ -625,6 +625,8 @@ if ($methode !== 'POST') {
 exiger_cle();
 
 switch ($action) {
+    case 'boite_bilan':
+    case 'boite_question':
     case 'boite_etat':
     case 'boite_connecter':
     case 'boite_deconnecter':

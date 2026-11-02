@@ -223,7 +223,12 @@ function boite_action(string $action): never
         boite_conserver($secret);
         sortir(['ok' => true, 'connectee' => true, 'adresse' => BOITE_ADRESSE]);
     }
-    if (!in_array($action, ['boite_lister', 'boite_lire'], true)) boite_erreur('inconnu', 404);
+    if (!in_array($action, ['boite_lister', 'boite_lire', 'boite_bilan', 'boite_question'], true)) boite_erreur('inconnu', 404);
+    if (in_array($action, ['boite_bilan', 'boite_question'], true)) {
+        require_once __DIR__ . '/boite-assistante.php';
+        // Le consentement précède même la lecture des corps des messages sélectionnés.
+        if ($action === 'boite_question') boite_question_valider($corps);
+    }
     $secret = boite_secret();
     if ($secret === null) boite_erreur('boite_non_connectee', 409);
     $imap = boite_connecter_imap($secret);
@@ -231,7 +236,11 @@ function boite_action(string $action): never
         $statut = @imap_status($imap, BOITE_SERVEUR, SA_UIDVALIDITY | SA_MESSAGES);
         if (!$statut || !isset($statut->uidvalidity)) boite_erreur('boite_lecture', 502);
         $validite = (int)$statut->uidvalidity;
-        if ($action === 'boite_lister') {
+        if ($action === 'boite_bilan') {
+            $reponse = boite_bilan($imap, $validite, (int)$statut->messages);
+        } elseif ($action === 'boite_question') {
+            $reponse = boite_question($imap, $validite, $corps);
+        } elseif ($action === 'boite_lister') {
             $total = (int)$statut->messages;
             $apercus = $total > 0 ? @imap_fetch_overview($imap, max(1, $total - 19) . ':' . $total, 0) : [];
             if ($apercus === false) boite_erreur('boite_lecture', 502);

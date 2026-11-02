@@ -1,6 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type DragEvent, type FormEvent, type RefObject } from 'react';
 import { CATEGORIES, PALETTES, apercuVideo, nomCategorie, preparerImage, urlMedia, type CatId, type EtatPlanete, type MurItem, type Note } from './api';
 import { useStudio } from './Studio';
+import type { OffreAnalysee } from '../../../shared/types';
+import SuperKamiAvatar, { SuperKamiEvolution } from './SuperKamiAvatar';
+const CandidaturesGroupe = lazy(() => import('./CandidaturesGroupe').then(m => ({ default: m.CandidaturesGroupe })));
 import { CLES_PERSO, ROLES_PERSO, type PalettePerso } from '../../../shared/palette-perso';
 import { TEINTES_NEXUS } from '../nexus';
 import { DECORS } from '../../../shared/decors';
@@ -55,9 +58,10 @@ function Porte({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null
         <Sceau className="porte-serrure" />
       </div>
       <form className="porte-formulaire" onSubmit={tourner}>
+        <div className="porte-kami-apercu"><SuperKamiAvatar evolue={false} actif={etat === 'essai'} compact /></div>
         <p className="porte-kicker">Entrée privée</p>
-        <h1 tabIndex={-1} ref={headingRef}>Cette porte n’est sur aucun plan.</h1>
-        <p className="porte-texte">Murmure la clé pour entrer dans ta chambre.</p>
+        <h1 tabIndex={-1} ref={headingRef}>Et si Kami évoluait ?</h1>
+        <p className="porte-texte">Entre la clé de ta chambre. Super Kami retrouve ton courrier, prépare tes lettres et t’accompagne pour candidater.</p>
         <label className="porte-champ">
           <span className="sr-only">La clé</span>
           <input ref={champ} type={voir ? 'text' : 'password'} value={cle} onChange={e => { setCle(e.target.value); if (etat !== 'essai') setEtat('attente'); }}
@@ -65,7 +69,7 @@ function Porte({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null
           <button type="button" onClick={() => setVoir(v => !v)} aria-pressed={voir} aria-label={voir ? 'Cacher la clé' : 'Montrer la clé'}>{voir ? '◉' : '○'}</button>
         </label>
         <label className="porte-souvenir"><input type="checkbox" checked={durable} onChange={e => setDurable(e.target.checked)} /> Rester ouverte sur cet appareil</label>
-        <button type="submit" className="btn primary porte-bouton" disabled={etat === 'essai' || !cle.trim()}>{etat === 'essai' ? 'La serrure tourne…' : 'Ouvrir la porte'}</button>
+        <button type="submit" className="btn primary porte-bouton" disabled={etat === 'essai' || !cle.trim()}>{etat === 'essai' ? 'La serrure tourne…' : 'Faire évoluer Kami'}</button>
         <p className={`porte-message${etat === 'attente' ? '' : ' visible'}`} role="alert">
           {etat === 'refus' && 'Cette clé n’ouvre rien. Essaie encore — les majuscules et les accents ne comptent pas.'}
           {etat === 'patience' && `Trop d’essais. Reprends dans ${attente} minute${attente > 1 ? 's' : ''}.`}
@@ -497,8 +501,8 @@ function EspaceTravail({ actuel, occupe, regler }: { actuel: string; occupe: boo
 
 // ─── La chambre ──────────────────────────────────────────────────────────────
 const TIROIRS = [
-  ['assistante', 'Kami', ''], ['mur', 'Le mur', '❖'], ['idees', 'Boîte à idées', '☁'], ['mots', 'Mes mots', '✎'], ['dessin', 'Dessiner', '✐'], ['ambiance', 'L’ambiance', '☾'],
-  ['courrier', 'Mon courrier', '✉'], ['commissions', 'Commissions', '✦'], ['comptes', 'Mes comptes emploi', '✉'], ['carnet', 'Carnet', '❡'], ['cle', 'La clé', '⚷'],
+  ['assistante', 'Super Kami', ''], ['mur', 'Le mur', '❖'], ['idees', 'Boîte à idées', '☁'], ['mots', 'Mes mots', '✎'], ['dessin', 'Dessiner', '✐'], ['ambiance', 'L’ambiance', '☾'],
+  ['courrier', 'Mon courrier', '✉'], ['candidatures', 'Mes candidatures', '↗'], ['commissions', 'Commissions', '✦'], ['comptes', 'Mes comptes emploi', '✉'], ['carnet', 'Carnet', '❡'], ['cle', 'La clé', '⚷'],
 ] as const;
 type TiroirId = (typeof TIROIRS)[number][0];
 
@@ -507,6 +511,7 @@ let tiroirDemande: TiroirId | null = null;
 export function ouvrirTiroirChambre(t: TiroirId) {
   tiroirDemande = t;
   location.hash = 'chambre';
+  window.dispatchEvent(new CustomEvent('kami:tiroir', { detail: t }));
 }
 
 /** La petite planète de l'assistante, à la taille des signes du menu. */
@@ -520,19 +525,27 @@ function SignePlanete() {
   );
 }
 
-function Piece({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
+function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingElement | null>; offres?: readonly OffreAnalysee[] }) {
   const { contenu, setEdition, idees } = useStudio();
   const [tiroir, setTiroir] = useState<TiroirId>(() => { const t = tiroirDemande ?? 'assistante'; tiroirDemande = null; return t; });
   useEffect(() => { playPorteChambreSound(); }, []);
+  useEffect(() => {
+    const recevoir = (event: Event) => {
+      const cible: unknown = (event as CustomEvent<unknown>).detail;
+      if (TIROIRS.some(([id]) => id === cible)) { setTiroir(cible as TiroirId); tiroirDemande = null; }
+    };
+    window.addEventListener('kami:tiroir', recevoir);
+    return () => window.removeEventListener('kami:tiroir', recevoir);
+  }, []);
   const nbPublic = contenu.mur.filter(m => m.public).length;
   return (
     <section className="piece" aria-label="Chambre de Kami">
       <FeuxDeFee className="piece-guirlande" />
       <header className="piece-tete">
         <div>
-          <p className="piece-kicker">Pièce privée · ouverte rien que pour toi</p>
+          <p className="piece-kicker">Super Kami · accès privé déverrouillé</p>
           <h1 tabIndex={-1} ref={headingRef}>Ta chambre, {contenu.site.nom || 'Kami'}</h1>
-          <p className="piece-texte">Ce site est à toi. Tout ce que tu poses ici — images, mots, couleurs — devient l’atelier que tout le monde voit.</p>
+          <p className="piece-texte">Ton courrier, tes lettres, tes prochaines rencontres. Kami se met à tes côtés ; tu gardes le dernier mot.</p>
         </div>
         <div className="piece-actions">
           <a className="btn primary" href="#atelier">Voir mon atelier{nbPublic ? ` (${nbPublic})` : ''}</a>
@@ -555,6 +568,7 @@ function Piece({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null
           {tiroir === 'carnet' && <TiroirCarnet />}
           {tiroir === 'cle' && <TiroirCle />}
           {tiroir === 'courrier' && <Suspense fallback={<p>Ouverture du courrier…</p>}><Courrier /></Suspense>}
+          {tiroir === 'candidatures' && <Suspense fallback={<p>Préparation des candidatures…</p>}><CandidaturesGroupe offres={offres} /></Suspense>}
           {tiroir === 'comptes' && <TiroirComptes />}
         </div>
       </div>
@@ -562,9 +576,14 @@ function Piece({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null
   );
 }
 
-export function Chambre({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
+export function Chambre({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingElement | null>; offres?: readonly OffreAnalysee[] }) {
   const { admin } = useStudio();
-  return admin ? <Piece headingRef={headingRef} /> : <Porte headingRef={headingRef} />;
+  const avant = useRef(admin);
+  const [evolution, setEvolution] = useState(false);
+  // L'effet accompagne une authentification réussie ; il ne confère aucun droit au navigateur.
+  useEffect(() => { if (admin && !avant.current) setEvolution(true); if (!admin) setEvolution(false); avant.current = admin; }, [admin]);
+  return <>{admin ? <Piece headingRef={headingRef} offres={offres} /> : <Porte headingRef={headingRef} />}
+    {admin && evolution && <SuperKamiEvolution onTerminee={() => setEvolution(false)} />}</>;
 }
 
 /**
@@ -607,7 +626,7 @@ export function Dock() {
         </div>
       )}
       <aside className={`dock${edition ? ' est-edition' : ''}`} aria-label="Outils de Kami">
-        <button type="button" ref={bouton} className="dock-bouton dock-kami" aria-expanded={kami} onClick={() => setKami(!kami)}><SignePlanete />Kami</button>
+        <button type="button" ref={bouton} className="dock-bouton dock-kami" aria-expanded={kami} onClick={() => setKami(!kami)}><SuperKamiAvatar evolue compact />Super Kami</button>
         <a href="#chambre" className="dock-bouton">Ma chambre</a>
         <button type="button" className="dock-bouton" aria-pressed={edition} aria-label={edition ? undefined : 'Écrire sur le site'} onClick={() => setEdition(!edition)}>{edition ? 'Terminer' : <>Écrire<span className="dock-long"> sur le site</span></>}</button>
         <EtatSauvegarde compact />

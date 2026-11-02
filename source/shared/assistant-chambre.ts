@@ -58,7 +58,7 @@ export interface PatchSite {
   commissions?: { ouvert?: boolean; intro?: string; conditions?: string; places?: string; tarifs?: Tarif[] };
 }
 
-export const TIROIRS_ASSISTANTE = ['mur', 'idees', 'mots', 'dessin', 'ambiance', 'commissions', 'carnet', 'cle', 'comptes'] as const;
+export const TIROIRS_ASSISTANTE = ['mur', 'idees', 'mots', 'dessin', 'ambiance', 'commissions', 'carnet', 'cle', 'comptes', 'courrier', 'candidatures'] as const;
 export type TiroirCible = (typeof TIROIRS_ASSISTANTE)[number];
 
 /** Les six lumières du site. `noms` suffisent seuls ; `mots` ne comptent qu'à côté de « palette », « couleurs »… */
