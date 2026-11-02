@@ -819,3 +819,13 @@ Vitest local bloqué avant exécution des tests par EPERM sur les renommages de 
 - Candidatures groupées (`client/src/studio/CandidaturesGroupe.tsx`, `candidatures-groupe.css`, `CandidaturesGroupe.test.tsx`, `shared/assistant-chambre.ts`, `App.tsx`) :
   - Nouveau tiroir **« Mes candidatures »** dans la chambre : filtre automatique des offres réelles disposant d'un email de recrutement valide, génération et édition individuelle de chaque lettre de motivation (`construireLettre`), ajout facultatif d'un CV PDF (≤ 5 Mo), sélection/désélection par offre, case de confirmation explicite par Joanna et envoi séquentiel via `chambre/api.php?a=candidature` (plafond serveur 20/24 h conservé).
 - Contrôles & publication : TypeScript (`npm run check`) 0 erreur, Vitest 25 fichiers / 184 tests réussis, PHP 9/9 (`tests/candidature.php`) et 12/12 (`tests/boite_assistante.php`), build Vite réussi et publié sur `https://kamicastle.art/` via `main` (`Publier le site` vert).
+
+## 2 novembre 2026 (suite) — Antigravity — Planète Kami vivante sur toutes les dimensions
+- Demande du propriétaire : rendre la Planète Kami véritablement vivante, autonome et expressive sur l'ensemble du site (téléphone et ordinateur).
+- `client/src/App.tsx`, `client/src/components/KamiBaladeuse.tsx`, `client/src/components/kami-baladeuse.css` :
+  - Présence de `<KamiBaladeuse>` dans toutes les dimensions immersives (`Nuit`, `Glace`, `Sakura / Éden`, `Nexus`) avec `baladeActive` activé par défaut.
+  - Balade organique multi-harmonique (Lissajous + waypoints périphériques adaptés aux écrans mobiles et bureau), inclinaison selon la vitesse, traînée de poussière d'étoiles (`.kami-stardust-dot`), glisser-déposer direct au doigt ou à la souris, suivi du regard et clignements naturels.
+  - Boutons rapides en vol (`💖` chatouilles avec gerbe de cœurs et voix neurale kawaii ; `🕶️` bascule du look Super Kami avec lunettes cosmiques et couronne dorée, activé automatiquement quand la Chambre est ouverte).
+  - Réactions spontanées aux changements de dimension, au survol des cartes d'offres et nouvelles commandes vocales/texte (`dimension Sakura`, `mode Super Kami`, `ouvre mon courrier`).
+- `client/src/studio/SuperKamiAvatar.tsx`, `client/src/studio/super-kami.css` : suivi parallaxe du regard et des reflets de lunettes, rebond et cœurs flottants au clic avec pensée vivante et voix kawaii.
+- `client/src/components/PlaneteKami.tsx`, `client/src/utils/voix-kami.ts` : gerbe d'étincelles et de cœurs colorés dans le canvas 2D et répliques vivantes quand on chatouille la planète centrale ; raccordement complet des alias vocaux (`balade-1..4`, `nexus`, palettes) vers les MP3 neuraux.

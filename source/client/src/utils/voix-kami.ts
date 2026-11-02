@@ -259,8 +259,12 @@ export const FICHIERS_VOIX_KAMI = [
 const fichiers = new Set<string>(FICHIERS_VOIX_KAMI);
 const alias: Readonly<Record<string, string>> = {
   'zero-hz': 'zero_hz', 'max-hz': 'boost_infini', glace: 'mode_glace', clair: 'mode_clair',
-  sombre: 'mode_sombre', bleu: 'nexus_bleu', rouge: 'nexus_rouge',
-  'palette-sakura': 'palette_sakura', cutout: 'filtre_cutout', layout: 'filtre_layout',
+  sombre: 'mode_sombre', bleu: 'nexus_bleu', rouge: 'nexus_rouge', nexus: 'nexus_bleu',
+  'palette-sakura': 'palette_sakura', 'palette-emeraude': 'palette_elfique',
+  'palette-amethyste': 'palette_nuit', 'palette-ambre': 'palette_braise',
+  'balade-1': 'rappel_code', 'balade-2': 'planete-bonjour',
+  'balade-3': 'aide', 'balade-4': 'planete-recentes',
+  cutout: 'filtre_cutout', layout: 'filtre_layout',
   mapping: 'filtre_mapping', titre: 'titre_modifie',
 };
 export function fichierVoixKami(cleOuTexte: string): string | null {

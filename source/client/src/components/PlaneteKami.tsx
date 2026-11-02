@@ -601,6 +601,8 @@ function Planete({ offres, depuisVisite }: Props) {
     let survol = -1, pointeur: { x: number; y: number } | null = null;
     let cligne = 0, prochainCligne = 2.5, joie = 0, rebond = 0, pense = false, souci = 0, tourneeActive = true;
     let filante: Filante | null = null, prochaineFilante = 3 + Math.random() * 4;
+    let coeurs: Array<{ x: number; y: number; vx: number; vy: number; t0: number; c: string }> = [];
+    let nbChatouilles = 0;
     let iCourant = -1;
     let cibles: Cible[] = [];
 
@@ -648,7 +650,28 @@ function Planete({ offres, depuisVisite }: Props) {
           return;
         }
       }
-      if (Math.hypot(x - cx, y - cy) < R) { joie = 1.4; rebond = 1; playPlaneteBulleSound(true); parlerVoixKami('planete-chatouille'); dernierGeste = horloge(); }
+      if (Math.hypot(x - cx, y - cy) < R) {
+        joie = 1.6; rebond = 1.15; playPlaneteBulleSound(true); parlerVoixKami('planete-chatouille'); dernierGeste = horloge();
+        const tNow = horloge();
+        const teintesCoeur = ['#ff7ab8', '#fde047', '#f9a8d4', '#7dd3fc'];
+        for (let i = 0; i < 6; i++) {
+          const ang = -Math.PI * 0.85 + (i / 5) * Math.PI * 0.7 + (Math.random() - 0.5) * 0.2;
+          coeurs.push({
+            x: cx + Math.cos(ang) * R * 0.65,
+            y: cy + Math.sin(ang) * R * 0.55,
+            vx: Math.cos(ang) * (18 + Math.random() * 22),
+            vy: -36 - Math.random() * 28,
+            t0: tNow,
+            c: teintesCoeur[i % teintesCoeur.length]!,
+          });
+        }
+        const repliques = [
+          'Hihi, ça chatouille ! Dis-moi quel studio ou quelle ville te fait rêver ✨',
+          'Je brille à 24 images par seconde ! Fais tourner mes îles ou parle-moi au micro 💖',
+          `J’ai ${ilesRef.current.length} offres vérifiées en orbite autour de moi aujourd’hui 🪐`,
+        ];
+        setParole(typo(repliques[nbChatouilles++ % repliques.length]!));
+      }
     };
     const local = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     const dansScene = (e: Event) => e.target instanceof Node && el.contains(e.target) && !(e.target instanceof Element && e.target.closest('a, button, input, form, .kami-bas, .kami-fil, .kami-fil-actions'));
@@ -867,6 +890,22 @@ function Planete({ offres, depuisVisite }: Props) {
 
       anneau(true);
       for (const v of visibles) if (Math.cos(v.phi) >= 0) ile(v);
+
+      // Cœurs et étincelles quand on chatouille la planète
+      if (coeurs.length > 0) {
+        coeurs = coeurs.filter(c => t - c.t0 < 1.15);
+        for (const c of coeurs) {
+          const age = (t - c.t0) / 1.15;
+          const hx = c.x + c.vx * age;
+          const hy = c.y + c.vy * age;
+          g.save();
+          g.globalAlpha = Math.max(0, 1 - age);
+          g.fillStyle = c.c;
+          etincelle(g, hx, hy, R * 0.085 * (1 - age * 0.3));
+          g.fill();
+          g.restore();
+        }
+      }
     };
     raf = requestAnimationFrame(image);
 
