@@ -290,6 +290,7 @@
 
 .kami-chat-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -300,6 +301,7 @@
 
 .kami-chat-id {
   display: flex;
+  flex-basis: 100%;
   align-items: center;
   gap: 10px;
   min-width: 0;
@@ -319,9 +321,13 @@
 
 .kami-chat-header-actions {
   display: flex;
+  width: 100%;
   align-items: center;
   gap: 6px;
 }
+
+/* Une ligne pour l'identité, une pour les commandes, même à 320 px. */
+.kami-chat-header-actions > :last-child { margin-left: auto; }
 
 .kami-icon-btn {
   display: inline-flex;
