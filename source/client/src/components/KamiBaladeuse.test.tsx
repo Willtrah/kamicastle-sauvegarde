@@ -45,7 +45,7 @@ it('demande la clé pour évoluer et rejoint le tiroir courrier exact', () => {
   expect(r.container.querySelector('.is-super-kami')).toBeNull();
   fireEvent.click(r.getByRole('button', {name:/Parler avec Kami/}), {detail:0});
   fireEvent.change(r.getByLabelText('Message pour Kami'), {target:{value:'Ouvre mon courrier'}});
-  fireEvent.click(r.getByRole('button', {name:'Envoyer', exact:true}));
+  fireEvent.click(r.getByRole('button', {name:'Envoyer'}));
   expect(prive.ouvrir).toHaveBeenLastCalledWith('courrier');
 });
 it('retire le look privé au verrouillage et agit sur la vraie fusion du Nexus', () => {
@@ -55,5 +55,6 @@ it('retire le look privé au verrouillage et agit sur la vraie fusion du Nexus',
   expect(r.container.querySelector('.is-super-kami')).toBeNull();
   fireEvent.click(r.getByRole('button', {name:/Parler avec Kami/}), {detail:0});
   fireEvent.change(r.getByLabelText('Message pour Kami'), {target:{value:'Remets à zéro'}});
-  fireEvent.click(r.getByRole('button', {name:'Envoyer', exact:true})); expect(lireFusion()).toBe(0);
+  fireEvent.click(r.getByRole('button', {name:'Envoyer'})); expect(lireFusion()).toBe(0);
 });
+
