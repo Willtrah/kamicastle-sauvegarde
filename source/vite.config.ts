@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { yamlPlugin } from "./yaml-plugin";
+import { profilLettresPlugin } from './profil-lettres-plugin';
 
 const root = import.meta.dirname;
 
@@ -20,7 +21,7 @@ export default defineConfig({
         return nettoye === code ? undefined : { code: nettoye, map: null };
       },
     },
-    yamlPlugin(), react(), tailwindcss(),
+    yamlPlugin(), profilLettresPlugin(), react(), tailwindcss(),
   ],
   root: path.resolve(root, "client"),
   base: "./",
