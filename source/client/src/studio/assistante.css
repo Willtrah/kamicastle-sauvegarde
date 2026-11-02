@@ -5,7 +5,52 @@
 
 .assistante { display: grid; gap: 18px; }
 
+.super-kami-missions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.super-kami-missions button {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(198, 167, 255, 0.34);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(198, 167, 255, 0.16), transparent 62%),
+    color-mix(in srgb, var(--paper) 62%, transparent);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.super-kami-missions button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(252, 224, 165, 0.68);
+  box-shadow: 0 12px 26px rgba(24, 14, 42, 0.28);
+}
+.super-kami-missions button span {
+  font: 700 0.72rem 'Space Grotesk', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pal-warm);
+}
+.super-kami-missions button strong {
+  font: 700 1.02rem 'Space Grotesk', sans-serif;
+  color: var(--ink);
+}
+.super-kami-missions button small {
+  color: var(--graphite);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+html[data-theme="light"] .super-kami-missions button {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(243, 235, 255, 0.86));
+  border-color: rgba(128, 92, 196, 0.28);
+}
+
 .assistante-tete { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 18px; align-items: start; }
+.assistante-tete .sk-avatar { width: 96px; }
 .assistante-tete h2 { margin: 6px 0 0; font: italic 400 clamp(1.9rem, 3.4vw, 2.5rem)/1.05 'Instrument Serif', serif; }
 .assistante-intro { margin: 6px 0 0; max-width: 560px; color: var(--graphite); }
 .assistante-moteur { margin: 10px 0 0; font-size: 0.84rem; color: var(--graphite); }
@@ -153,7 +198,7 @@ html[data-theme="light"] .retouche-champ { color: color-mix(in srgb, var(--kraft
 @media (max-width: 699px) {
   .assistante.est-commencee .assistante-intro { display: none; }
   .assistante-tete { grid-template-columns: auto minmax(0, 1fr); }
-  .assistante-planete { width: 68px; height: 68px; }
+  .assistante-planete, .assistante-tete .sk-avatar { width: 68px; height: 68px; }
   .assistante-nouvelle { grid-column: 1 / -1; justify-self: start; }
   .bulle { max-width: 100%; }
   .bulle.de-toi { max-width: 88%; }
@@ -163,7 +208,7 @@ html[data-theme="light"] .retouche-champ { color: color-mix(in srgb, var(--kraft
 /* ── Dans le panneau Kami (toutes les pages) : une seule zone qui défile, la saisie toujours en bas ── */
 .assistante.est-flottante { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 12px; }
 .assistante.est-flottante .assistante-tete { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
-.assistante.est-flottante .assistante-planete { width: 56px; height: 56px; }
+.assistante.est-flottante .assistante-planete, .assistante.est-flottante .assistante-tete .sk-avatar { width: 56px; height: 56px; }
 .assistante.est-flottante .assistante-tete h2 { margin: 0; font-size: 1.7rem; }
 .assistante.est-flottante .assistante-moteur { margin: 2px 0 0; font-size: 0.78rem; line-height: 1.35; }
 .assistante.est-flottante .assistante-nouvelle { width: 44px; padding: 0; justify-content: center; grid-column: auto; }

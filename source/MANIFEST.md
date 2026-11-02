@@ -321,3 +321,7 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 
 - client/src/studio/Courrier.tsx, courrier.css, Chambre.tsx : tiroir de courrier privé avec connexion et révocation.
 - client/public/chambre/api.php, boite.php : IMAP lecture seule après authentification, secret chiffré hors du Web, tentatives limitées.
+- client/src/studio/SuperKamiAvatar.tsx, super-kami.css : identité visuelle Super Kami (lunettes, anneaux dorés, expressions) et séquence d'évolution à l'ouverture de la chambre (2 nov. 2026).
+- client/public/chambre/boite-assistante.php, tests/boite_assistante.php, scripts/test-superkami-courrier.php : bilan IMAP quotidien (Europe/Paris, notices techniques distinguées) et questions consenties sur sélection (1 à 8 emails) via Anthropic en lecture seule (2 nov. 2026).
+- client/src/studio/Courrier.tsx, Courrier.test.tsx, courrier.css : bilan quotidien automatique sans ressaisie du mot de passe et discussion sourcée sur les emails sélectionnés (2 nov. 2026).
+- client/src/studio/CandidaturesGroupe.tsx, CandidaturesGroupe.test.tsx, candidatures-groupe.css, Chambre.tsx, Assistante.tsx, assistante.css, App.tsx, shared/assistant-chambre.ts : tiroir « Mes candidatures » (préparation, revue, CV PDF facultatif et envoi groupé confirmé par Joanna) et missions Super Kami (2 nov. 2026).

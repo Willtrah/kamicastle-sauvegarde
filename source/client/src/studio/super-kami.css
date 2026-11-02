@@ -1,6 +1,9 @@
 /* Super Kami : dessin local, aucune vidéo ou ressource distante. L'authentification ne dépend pas du skin. */
 .sk-avatar { width: clamp(112px, 18vw, 204px); aspect-ratio: 1; flex: 0 0 auto; position: relative; isolation: isolate; }
 .sk-avatar.is-compact { width: 72px; }
+.dock-kami .sk-avatar { width: 28px; height: 28px; margin: -2px 0; }
+.porte-kami-apercu { display: flex; align-items: center; margin-bottom: -4px; }
+@media (max-width: 760px) { .porte-kami-apercu { justify-content: center; } }
 .sk-portrait { display: block; width: 100%; height: 100%; overflow: visible; }
 .sk-flotte { transform-origin: 120px 120px; animation: sk-flotter 6.8s ease-in-out infinite; }
 .sk-ombre { transform-origin: 122px 205px; animation: sk-ombre 6.8s ease-in-out infinite; }
