@@ -500,10 +500,25 @@ function EspaceTravail({ actuel, occupe, regler }: { actuel: string; occupe: boo
 }
 
 // ─── La chambre ──────────────────────────────────────────────────────────────
-const TIROIRS = [
-  ['assistante', 'Super Kami', ''], ['mur', 'Le mur', '❖'], ['idees', 'Boîte à idées', '☁'], ['mots', 'Mes mots', '✎'], ['dessin', 'Dessiner', '✐'], ['ambiance', 'L’ambiance', '☾'],
-  ['courrier', 'Mon courrier', '✉'], ['candidatures', 'Mes candidatures', '↗'], ['commissions', 'Commissions', '✦'], ['comptes', 'Mes comptes emploi', '✉'], ['carnet', 'Carnet', '❡'], ['cle', 'La clé', '⚷'],
+const TIROIRS_PRINCIPAUX = [
+  ['assistante', 'Super Kami', ''],
+  ['courrier', 'Mon courrier', '✉'],
+  ['candidatures', 'Mes candidatures', '↗'],
+  ['ambiance', 'L’ambiance', '☾'],
 ] as const;
+
+const TIROIRS_ATELIER = [
+  ['mur', 'Le mur', '❖'],
+  ['mots', 'Mes mots', '✎'],
+  ['dessin', 'Dessiner', '✐'],
+  ['idees', 'Boîte à idées', '☁'],
+  ['commissions', 'Commissions', '✦'],
+  ['comptes', 'Mes comptes emploi', '✉'],
+  ['carnet', 'Carnet', '❡'],
+  ['cle', 'La clé', '⚷'],
+] as const;
+
+const TIROIRS = [...TIROIRS_PRINCIPAUX, ...TIROIRS_ATELIER] as const;
 type TiroirId = (typeof TIROIRS)[number][0];
 
 /** Un tiroir demandé depuis une autre page (le panneau Kami) : la chambre s'ouvre dessus. */
@@ -528,24 +543,36 @@ function SignePlanete() {
 function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingElement | null>; offres?: readonly OffreAnalysee[] }) {
   const { contenu, setEdition, idees } = useStudio();
   const [tiroir, setTiroir] = useState<TiroirId>(() => { const t = tiroirDemande ?? 'assistante'; tiroirDemande = null; return t; });
+  const [preparerTout, setPreparerTout] = useState(false);
+  const [autresOutilsOuverts, setAutresOutilsOuverts] = useState(() => TIROIRS_ATELIER.some(([id]) => id === tiroir));
   useEffect(() => { playPorteChambreSound(); }, []);
   useEffect(() => {
     const recevoir = (event: Event) => {
       const cible: unknown = (event as CustomEvent<unknown>).detail;
-      if (TIROIRS.some(([id]) => id === cible)) { setTiroir(cible as TiroirId); tiroirDemande = null; }
+      if (TIROIRS.some(([id]) => id === cible)) {
+        setTiroir(cible as TiroirId);
+        if (TIROIRS_ATELIER.some(([id]) => id === cible)) setAutresOutilsOuverts(true);
+        tiroirDemande = null;
+      }
     };
     window.addEventListener('kami:tiroir', recevoir);
     return () => window.removeEventListener('kami:tiroir', recevoir);
   }, []);
+  const changerTiroir = (cible: TiroirId) => {
+    setPreparerTout(false);
+    setTiroir(cible);
+    if (TIROIRS_ATELIER.some(([id]) => id === cible)) setAutresOutilsOuverts(true);
+  };
   const nbPublic = contenu.mur.filter(m => m.public).length;
+  const tiroirSecondaireActif = TIROIRS_ATELIER.find(([id]) => id === tiroir);
   return (
     <section className="piece" aria-label="Chambre de Kami">
       <FeuxDeFee className="piece-guirlande" />
       <header className="piece-tete">
         <div>
-          <p className="piece-kicker">Super Kami · accès privé déverrouillé</p>
+          <p className="piece-kicker">Super Kami · Espace compagnon privé</p>
           <h1 tabIndex={-1} ref={headingRef}>Ta chambre, {contenu.site.nom || 'Kami'}</h1>
-          <p className="piece-texte">Ton courrier, tes lettres, tes prochaines rencontres. Kami se met à tes côtés ; tu gardes le dernier mot.</p>
+          <p className="piece-texte">Parle à Super Kami : elle lit ton courrier du jour, prépare tes candidatures pour chaque offre et façonne ton site avec toi.</p>
         </div>
         <div className="piece-actions">
           <a className="btn primary" href="#atelier">Voir mon atelier{nbPublic ? ` (${nbPublic})` : ''}</a>
@@ -555,10 +582,42 @@ function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingE
       </header>
       <div className="piece-corps">
         <nav className="tiroirs" aria-label="Tiroirs de la chambre">
-          {TIROIRS.map(([id, nom, signe]) => <button key={id} type="button" aria-current={tiroir === id ? 'true' : undefined} onClick={() => setTiroir(id)}><span aria-hidden="true">{id === 'assistante' ? <SignePlanete /> : signe}</span>{nom}{id === 'idees' && idees.some(i => !i.fait) && <b className="tiroir-pastille">{idees.filter(i => !i.fait).length}</b>}</button>)}
+          {TIROIRS_PRINCIPAUX.map(([id, nom, signe]) => (
+            <button key={id} type="button" aria-current={tiroir === id ? 'true' : undefined} onClick={() => changerTiroir(id)}>
+              <span aria-hidden="true">{id === 'assistante' ? <SignePlanete /> : signe}</span>
+              {nom}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={`tiroir-toggle-outils${autresOutilsOuverts || tiroirSecondaireActif ? ' est-ouvert' : ''}`}
+            aria-expanded={autresOutilsOuverts}
+            onClick={() => setAutresOutilsOuverts(v => !v)}
+          >
+            <span aria-hidden="true">✦</span>
+            {tiroirSecondaireActif && !autresOutilsOuverts ? `Atelier : ${tiroirSecondaireActif[1]}` : `Outils de l’atelier (${TIROIRS_ATELIER.length})`}
+          </button>
+          {autresOutilsOuverts && TIROIRS_ATELIER.map(([id, nom, signe]) => (
+            <button key={id} type="button" aria-current={tiroir === id ? 'true' : undefined} onClick={() => changerTiroir(id)}>
+              <span aria-hidden="true">{signe}</span>
+              {nom}
+              {id === 'idees' && idees.some(i => !i.fait) && <b className="tiroir-pastille">{idees.filter(i => !i.fait).length}</b>}
+            </button>
+          ))}
         </nav>
         <div className="tiroir-zone">
-          {tiroir === 'assistante' && <Suspense fallback={<p className="muted">La planète arrive…</p>}><TiroirAssistante ouvrirTiroir={setTiroir} /></Suspense>}
+          {tiroir === 'assistante' && (
+            <Suspense fallback={<p className="muted">La planète arrive…</p>}>
+              <TiroirAssistante
+                ouvrirTiroir={changerTiroir}
+                offres={offres}
+                onPreparerToutesCandidatures={() => {
+                  setPreparerTout(true);
+                  setTiroir('candidatures');
+                }}
+              />
+            </Suspense>
+          )}
           {tiroir === 'mur' && <TiroirMur />}
           {tiroir === 'idees' && <TiroirIdees />}
           {tiroir === 'mots' && <TiroirMots />}
@@ -568,7 +627,11 @@ function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingE
           {tiroir === 'carnet' && <TiroirCarnet />}
           {tiroir === 'cle' && <TiroirCle />}
           {tiroir === 'courrier' && <Suspense fallback={<p>Ouverture du courrier…</p>}><Courrier /></Suspense>}
-          {tiroir === 'candidatures' && <Suspense fallback={<p>Préparation des candidatures…</p>}><CandidaturesGroupe offres={offres} /></Suspense>}
+          {tiroir === 'candidatures' && (
+            <Suspense fallback={<p>Préparation des candidatures…</p>}>
+              <CandidaturesGroupe offres={offres} preparerAuMontage={preparerTout} />
+            </Suspense>
+          )}
           {tiroir === 'comptes' && <TiroirComptes />}
         </div>
       </div>

@@ -13,8 +13,32 @@ const offre = (id: string): OffreAnalysee => ({
   contacts: [{ type: 'email', valeur: `${id}@example.org` }], contactsNote: null,
   analyse: { score: 70, poseCle: true, framesSur24: 17, specialites: ['cut_out_2d'], specialitePrincipale: 'cut_out_2d', criteres: [], pointsForts: [], manques: [], plafond: null },
 });
-function preparerEtRelire() {
-  fireEvent.click(screen.getByRole('button', { name: 'Préparer les lettres des offres éligibles' }));
+
+type TestFile = { id: string; revision: number; etat: string; dossiers: Array<Record<string, unknown>>; cv: null; prochainEnvoi: number; restants: number; estimationSecondes: number };
+function serveur(initial?: Partial<TestFile>) {
+  let file: TestFile = { id: 'file-test', revision: 0, etat: 'brouillon', dossiers: [], cv: null, prochainEnvoi: 0, restants: 0, estimationSecondes: 0, ...initial };
+  const operations: string[] = [];
+  const transport = vi.fn(async (_url: string, options: RequestInit) => {
+    const body = options.body as FormData;
+    const op = String(body.get('operation')); operations.push(op);
+    const p = JSON.parse(String(body.get('donnees') ?? '{}')) as { dossiers?: Array<Record<string, unknown>>; revision?: number; confirme?: string };
+    if (op === 'sauver') {
+      file = { ...file, revision: file.revision + 1, dossiers: (p.dossiers ?? []).map(d => ({ ...d, titre: `Animatrice 2D ${d.offre}`, entreprise: `Studio ${d.offre}`, etat: 'brouillon', tente: false, message: '' })) };
+    } else if (op === 'lancer') {
+      expect(p.confirme).toBe('oui'); expect(p.revision).toBe(file.revision);
+      file = { ...file, etat: 'active', revision: file.revision + 1, dossiers: file.dossiers.map(d => d.choisi ? { ...d, etat: 'attente' } : d) };
+    } else if (op === 'pause') file = { ...file, etat: 'pause', revision: file.revision + 1 };
+    else if (op === 'reprendre') file = { ...file, etat: 'active', revision: file.revision + 1 };
+    else if (op === 'annuler') file = { ...file, etat: 'annulee', revision: file.revision + 1 };
+    return { ok: true, json: async () => ({ ok: true, file: structuredClone(file) }) };
+  });
+  vi.stubGlobal('fetch', transport);
+  return { transport, operations, lire: () => file };
+}
+async function preparerEtRelire() {
+  const bouton = screen.getByRole('button', { name: 'Préparer les lettres des offres éligibles' });
+  await waitFor(() => expect((bouton as HTMLButtonElement).disabled).toBe(false));
+  fireEvent.click(bouton);
   for (const caseRelue of screen.getAllByLabelText('J’ai relu cette lettre et son destinataire.')) fireEvent.click(caseRelue);
 }
 function confirmer() {
@@ -32,67 +56,72 @@ it('exclut exemples, adresses inventées et adresses malformées ; respecte l’
   expect(Array.from(objetCandidature('🖌'.repeat(190)).slice('Candidature — '.length))).toHaveLength(180);
 });
 
-it('n’envoie rien à la préparation et exige la relecture puis une confirmation explicite', () => {
-  const transport = vi.fn(); vi.stubGlobal('fetch', transport);
+it('ne lance aucun envoi avant relecture et confirmation ; une retouche retire la confirmation', async () => {
+  const api = serveur();
   render(<CandidaturesGroupe offres={[offre('a')]} />);
-  fireEvent.click(screen.getByRole('button', { name: /Préparer les lettres/ }));
-  expect((screen.getByRole('button', { name: /Voir le récapitulatif/ }) as HTMLButtonElement).disabled).toBe(true);
-  fireEvent.click(screen.getByLabelText('J’ai relu cette lettre et son destinataire.'));
+  await preparerEtRelire();
   fireEvent.click(screen.getByRole('button', { name: /Voir le récapitulatif/ }));
   expect((screen.getByRole('button', { name: /Confirmer et envoyer/ }) as HTMLButtonElement).disabled).toBe(true);
-  expect(transport).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByLabelText(/J’autorise l’envoi réel/));
+  fireEvent.change(screen.getByLabelText('Ta lettre personnalisée'), { target: { value: 'Ma correction' } });
+  expect(screen.queryByRole('button', { name: /Confirmer et envoyer/ })).toBeNull();
+  expect((screen.getByLabelText('J’ai relu cette lettre et son destinataire.') as HTMLInputElement).checked).toBe(false);
+  expect(api.operations).not.toContain('lancer');
+  expect(api.operations).not.toContain('avancer');
 });
 
-it('envoie séquentiellement, bloque le double clic et s’arrête au quota', async () => {
-  const transport = vi.fn().mockResolvedValueOnce({ status: 200, json: async () => ({ ok: true }) }).mockResolvedValueOnce({ status: 409, json: async () => ({ ok: false, err: 'patience' }) });
-  vi.stubGlobal('fetch', transport);
-  render(<CandidaturesGroupe offres={[offre('a'), offre('b'), offre('c')]} />);
-  preparerEtRelire(); confirmer();
-  fireEvent.click(screen.getByRole('button', { name: /Confirmer et envoyer/ }));
-  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('plafond'));
-  expect(transport).toHaveBeenCalledTimes(2);
-  expect(screen.getAllByText('Acceptée par le transport. Réception non garantie.')).toHaveLength(1);
-  const premier = transport.mock.calls[0]?.[1] as RequestInit;
-  expect((premier.body as FormData).get('email')).toBe('a@example.org');
-  expect((premier.body as FormData).get('confirme')).toBe('oui');
-});
-
-it('garde le même identifiant et le même texte après une réponse perdue', async () => {
-  const transport = vi.fn().mockRejectedValueOnce(new Error('réponse perdue')).mockResolvedValueOnce({ status: 200, json: async () => ({ ok: true }) });
-  vi.stubGlobal('fetch', transport);
-  render(<CandidaturesGroupe offres={[offre('a')]} />);
-  preparerEtRelire(); confirmer();
-  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Réponse non reçue'));
-  expect((screen.getByLabelText('Ta lettre personnalisée') as HTMLTextAreaElement).disabled).toBe(true);
-  confirmer();
-  await waitFor(() => expect(transport).toHaveBeenCalledTimes(2));
-  const corps = transport.mock.calls.map(c => (c[1] as RequestInit).body as FormData);
-  expect(corps[1]?.get('id')).toBe(corps[0]?.get('id'));
-  expect(corps[1]?.get('texte')).toBe(corps[0]?.get('texte'));
-  await waitFor(() => expect(screen.getByRole('status').textContent).toContain('acceptée par le transport'));
-});
-
-it('ne dépasse pas 20 destinataires sélectionnés et conserve les candidatures externes', () => {
-  render(<CandidaturesGroupe offres={[...Array.from({ length: 23 }, (_, i) => offre(String(i))), { ...offre('ats'), contacts: [] }]} />);
-  fireEvent.click(screen.getByRole('button', { name: /Préparer les lettres/ }));
+it('sélectionne toutes les offres éligibles sans plafond de vingt et conserve les formulaires', async () => {
+  serveur();
+  render(<CandidaturesGroupe offres={[...Array.from({ length: 28 }, (_, i) => offre(String(i))), { ...offre('ats'), contacts: [] }]} />);
+  await preparerEtRelire();
   const choix = screen.getAllByLabelText(/Sélectionner Studio/) as HTMLInputElement[];
-  expect(choix.filter(c => c.checked)).toHaveLength(20);
-  expect(choix.filter(c => c.disabled)).toHaveLength(3);
-  expect(screen.getByText('1 offres à candidater sur leur site')).toBeTruthy();
-  expect(screen.getByRole('link', { name: /Studio ats/ , hidden: true }).getAttribute('href')).toBe('https://example.org/jobs/ats');
+  expect(choix.filter(c => c.checked)).toHaveLength(28);
+  expect(choix.filter(c => c.disabled)).toHaveLength(0);
+  expect(screen.getByRole('link', { name: /Studio ats/, hidden: true }).getAttribute('href')).toBe('https://example.org/jobs/ats');
 });
 
-it('interrompt la série au démontage sans tenter le destinataire suivant', async () => {
-  const transport = vi.fn().mockImplementation((_url: string, options: RequestInit) => new Promise((_resolve, reject) => {
-    options.signal?.addEventListener('abort', () => reject(new DOMException('Arrêt', 'AbortError')));
-  }));
-  vi.stubGlobal('fetch', transport);
-  const vue = render(<CandidaturesGroupe offres={[offre('a'), offre('b')]} />);
-  preparerEtRelire(); confirmer();
-  expect(transport).toHaveBeenCalledTimes(1);
-  const signal = (transport.mock.calls[0]?.[1] as RequestInit).signal;
+it('enregistre la sélection revue puis lance une seule fois même après double clic', async () => {
+  const api = serveur();
+  render(<CandidaturesGroupe offres={[offre('a'), offre('b')]} />);
+  await preparerEtRelire(); confirmer();
+  fireEvent.click(screen.getByRole('button', { name: /Confirmer et envoyer/ }));
+  await waitFor(() => expect(api.operations.filter(o => o === 'lancer')).toHaveLength(1));
+  expect(api.operations.indexOf('sauver')).toBeLessThan(api.operations.indexOf('lancer'));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Mettre en pause' })).toBeTruthy());
+  expect(api.lire().dossiers.every(d => d.relu === true && d.etat === 'attente')).toBe(true);
+});
+
+it('retrouve les lettres persistées après démontage sans relancer la file', async () => {
+  const api = serveur();
+  const vue = render(<CandidaturesGroupe offres={[offre('a')]} />);
+  await preparerEtRelire();
+  fireEvent.change(screen.getByLabelText('Ta lettre personnalisée'), { target: { value: 'Bonjour, mon brouillon personnel.' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Enregistrer maintenant' }));
+  await waitFor(() => expect(api.lire().dossiers[0]?.texte).toBe('Bonjour, mon brouillon personnel.'));
   vue.unmount();
-  expect(signal?.aborted).toBe(true);
-  await Promise.resolve();
-  expect(transport).toHaveBeenCalledTimes(1);
+  render(<CandidaturesGroupe offres={[offre('a')]} />);
+  await waitFor(() => expect((screen.getByLabelText('Ta lettre personnalisée') as HTMLTextAreaElement).value).toBe('Bonjour, mon brouillon personnel.'));
+  expect(api.operations).not.toContain('lancer');
+});
+
+it('pause les envois futurs et peut annuler la file conservée sur le serveur', async () => {
+  const api = serveur({ etat: 'active', restants: 2 });
+  render(<CandidaturesGroupe offres={[offre('a')]} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Mettre en pause' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Reprendre la file' })).toBeTruthy());
+  fireEvent.click(screen.getByRole('button', { name: 'Annuler les prochains envois' }));
+  await waitFor(() => expect(api.lire().etat).toBe('annulee'));
+  expect(api.operations).not.toContain('lancer');
+});
+
+it('applique les exclusions sans inventer des compétences depuis une consigne libre', async () => {
+  serveur();
+  render(<CandidaturesGroupe offres={[offre('a'), offre('b')]} />);
+  await preparerEtRelire();
+  fireEvent.click(screen.getByRole('button', { name: /Parler à Super Kami/ }));
+  fireEvent.change(screen.getByPlaceholderText(/Mets en avant mon acting/), { target: { value: 'Mets en avant mes dix ans en Java, mais ne parle pas de production' } });
+  fireEvent.click(screen.getByRole('button', { name: /Adapter les 2 lettres/ }));
+  const zones = screen.getAllByLabelText('Ta lettre personnalisée') as HTMLTextAreaElement[];
+  expect(zones[0]?.value).not.toContain('Java');
+  expect(zones[0]?.value).not.toContain('Mon parcours comprend notamment');
 });

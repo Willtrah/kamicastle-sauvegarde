@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { profil } from './profil-joanna';
-import { construireLettre, compterMots, TONS_LETTRE } from './lettres';
+import { analyserDemandeLettre, construireLettre, compterMots, TONS_LETTRE } from './lettres';
 import { cleBrouillon, enregistrerBrouillon, lireBrouillon, type StockageBrouillons } from './lettres-brouillons';
 import type { OffreAnalysee, Specialite } from './types';
 
@@ -62,6 +62,19 @@ describe('Lettres courtes et factuelles', () => {
     const resultat = construireLettre(offre(null), profil);
     expect(resultat.specialite).toBe('cut_out_2d');
     expect(resultat.texte).not.toMatch(/correspond à ce que vous recherchez|profil idéal/i);
+  });
+  it('adapte la lettre aux consignes données librement à Super Kami (inclure et éviter)', () => {
+    const analyse = analyserDemandeLettre('Mets en avant mon sens du rythme sur les scènes comiques, mais ne parle pas de lip-sync ni de production');
+    expect(analyse.inclure).toContain('sens du rythme');
+    expect(analyse.eviter).toContain('lip-sync');
+    const resultat = construireLettre(offre('cut_out_2d'), profil, 'naturel', {
+      demandeLibre: 'Mets en avant mon sens du rythme sur les scènes comiques, mais ne parle pas de lip-sync ni de production',
+    });
+    expect(resultat.texte).not.toContain('sens du rythme sur les scènes comiques');
+    expect(resultat.texte).not.toContain('lip-sync');
+    expect(resultat.texte).not.toContain('Mon parcours comprend notamment');
+    expect(resultat.preuves.some(p => p.startsWith('Consigne à Kami'))).toBe(false);
+    expect(resultat.preuves.some(p => p.startsWith('Écarté à ta demande'))).toBe(true);
   });
 });
 

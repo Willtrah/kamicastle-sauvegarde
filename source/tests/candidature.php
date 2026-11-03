@@ -14,4 +14,28 @@ refuse(array_replace($p,['texte'=>'']),[$o],'texte');
 refuse(array_replace($p,['texte'=>str_repeat('x',30001)]),[$o],'texte');
 refuse($p,[],'destinataire');
 refuse($p,[array_replace($o,['origine'=>'exemple'])],'destinataire');
-echo "$n contrôles candidature réussis, aucun transport appelé.\n";
+
+// Contrôle de la file progressive (cadence 90s + prochainEnvoi) sans envoi réseau
+$tmp = sys_get_temp_dir() . '/kami-test-cand-' . bin2hex(random_bytes(4));
+mkdir($tmp, 0700, true);
+try {
+    $m1 = candidature_preparer($p, [$o]);
+    $m2 = candidature_preparer([
+        'id' => '22345678-1234-1234-1234-123456789abc',
+        'offre' => 'test-offre-2',
+        'email' => 'studio2@example.org',
+        'confirme' => 'oui',
+        'texte' => 'Deuxième lettre personnalisée.',
+    ], [['id'=>'test-offre-2','origine'=>'reelle','titre'=>'Layout 2D','contacts'=>[['type'=>'email','valeur'=>'studio2@example.org']]]]);
+    $transportSimule = fn() => true;
+    $r1 = candidature_transmettre($tmp, $m1, null, $transportSimule, 1000);
+    ok($r1['ok'] === true);
+    $rTropTot = candidature_transmettre($tmp, $m2, null, $transportSimule, 1030);
+    ok($rTropTot['ok'] === false && $rTropTot['err'] === 'patience' && $rTropTot['prochainEnvoi'] === 1000 + CANDIDATURE_INTERVALLE);
+    $rApresCadence = candidature_transmettre($tmp, $m2, null, $transportSimule, 1000 + CANDIDATURE_INTERVALLE);
+    ok($rApresCadence['ok'] === true);
+} finally {
+    foreach (glob($tmp . '/*') ?: [] as $f) @unlink($f);
+    @rmdir($tmp);
+}
+echo "$n contrôles candidature réussis, transport simulé uniquement, aucun email réel.\n";

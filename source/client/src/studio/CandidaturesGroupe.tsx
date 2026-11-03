@@ -1,20 +1,40 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { OffreAnalysee } from '../../../shared/types';
-import { construireLettre, compterMots } from '../../../shared/lettres';
+import {
+  construireLettre,
+  compterMots,
+  LIBELLE_TON,
+  TONS_LETTRE,
+  type ConsignesLettre,
+  type TonLettre,
+} from '../../../shared/lettres';
 import { profil } from '../../../shared/profil-joanna';
 import { normaliserCle } from './api';
+import { ajouterSegment, IconeMicro, MESSAGES_DICTEE, useDictee } from './BoiteIdees';
 import { useStudio } from './Studio';
 import './candidatures-groupe.css';
 
-const MAX_LOT = 20;
-type Etat = 'brouillon' | 'envoi' | 'accepte' | 'incertain' | 'refuse' | 'doublon';
+const INTERVALLE_SERVEUR_SEC = 90;
+
+type Etat = 'brouillon' | 'attente' | 'envoi' | 'accepte' | 'incertain' | 'refuse' | 'doublon' | 'annule';
 type Dossier = {
-  offre: OffreAnalysee; emails: string[]; email: string; texte: string; preuves: string[];
-  choisi: boolean; relu: boolean; id: string; etat: Etat; tente: boolean; message: string;
+  offre: OffreAnalysee;
+  emails: string[];
+  email: string;
+  texte: string;
+  preuves: string[];
+  choisi: boolean;
+  relu: boolean;
+  id: string;
+  etat: Etat;
+  tente: boolean;
+  message: string;
   /** Figé avant le premier POST : un nouvel essai garde exactement le même contenu et identifiant. */
-  piece?: File | null;
+  piece?: { nom: string; taille: number } | null;
 };
-type Reponse = { ok?: boolean; err?: string };
+type DossierServeur = Omit<Dossier, 'offre' | 'emails' | 'preuves'> & { offre: string; titre: string; entreprise: string };
+type FileServeur = { id: string; revision: number; etat: 'brouillon' | 'active' | 'pause' | 'annulee' | 'terminee'; dossiers: DossierServeur[]; cv: { nom: string; taille: number } | null; prochainEnvoi: number; restants: number; estimationSecondes: number; cronActif?: boolean };
+type Reponse = { ok?: boolean; err?: string; file?: FileServeur };
 
 export function emailsCandidature(offre: OffreAnalysee): string[] {
   if (offre.origine !== 'reelle') return [];
@@ -28,29 +48,44 @@ function lienCandidature(offre: OffreAnalysee): string | null {
 export function objetCandidature(titre: string): string {
   return `Candidature — ${Array.from(titre.replace(/[\r\n\x00-\x1f]/g, ' ')).slice(0, 180).join('')}`;
 }
+export function estimerDureeFile(nombre: number): string {
+  if (nombre <= 1) return 'au prochain créneau disponible';
+  const secondes = (nombre - 1) * INTERVALLE_SERVEUR_SEC;
+  const minutes = Math.ceil(secondes / 60);
+  return `au moins ${minutes} minutes`;
+}
 function erreurCandidature(code: string | undefined): string {
   const messages: Record<string, string> = {
     cle: 'Rouvre ta chambre avant de continuer.',
-    patience: 'Le plafond de 20 tentatives sur 24 heures est atteint. Aucun autre envoi n’a été lancé.',
+    patience: 'Le plafond de cadence serveur est atteint. Aucun autre envoi n’a été lancé.',
     destinataire: 'Cette offre ou ce contact n’est plus autorisé dans le catalogue. Consulte son annonce d’origine.',
-    doublon: 'Une candidature identique a déjà été enregistrée aujourd’hui. Aucun doublon envoyé.',
+    doublon: 'Une candidature est déjà enregistrée pour cette offre. Aucun doublon envoyé.',
     verification_requise: 'Une tentative existe déjà. Vérifie ton courrier avant toute autre candidature à cette offre.',
     transport: 'Le transport n’a pas accepté cet email. La tentative reste enregistrée ; vérifie ton courrier.',
     cv: 'Le CV doit être un PDF de 5 Mo maximum.',
     texte: 'La lettre est vide ou trop longue.',
     bac: 'Cette version de test ne peut pas envoyer de candidature.',
     confirmation: 'La confirmation de cette candidature est incomplète.',
+    conflit: 'La file a changé dans une autre fenêtre. Actualise son état avant de poursuivre.',
+    file_active: 'Mets fin à la file en cours avant de modifier ses lettres.',
+    relecture: 'Relis les lettres et leurs destinataires avant de lancer la file.',
   };
   return messages[code || ''] || 'L’envoi n’est pas confirmé. La série s’est arrêtée ; vérifie ton courrier avant de réessayer.';
 }
 
 /**
  * Point d'entrée privé : passer le catalogue ACTIF analysé, jamais les archives.
- * Aucun envoi à l'ouverture ni depuis un message de l'assistante. Joanna relit les
- * destinataires et les lettres puis clique elle-même sur la confirmation finale.
- * Le serveur reste l'autorité sur l'offre, son contact publié et le quota 20/24 h.
+ * Aucun envoi à l'ouverture ni depuis un message de l'assistante. Joanna peut sélectionner
+ * 100 % des offres éligibles sans plafond artificiel, personnaliser ses lettres avec Super Kami,
+ * relire puis confirmer l'envoi dans une file progressive respectant la cadence Namecheap (90 s).
  */
-export function CandidaturesGroupe({ offres }: { offres: readonly OffreAnalysee[] }) {
+export function CandidaturesGroupe({
+  offres,
+  preparerAuMontage = false,
+}: {
+  offres: readonly OffreAnalysee[];
+  preparerAuMontage?: boolean;
+}) {
   const { admin, avecCle } = useStudio();
   const uid = useId();
   const catalogue = useMemo(() => [...new Map(offres.filter(o => o.origine === 'reelle').map(o => [o.id, o])).values()], [offres]);
@@ -63,51 +98,183 @@ export function CandidaturesGroupe({ offres }: { offres: readonly OffreAnalysee[
   const [confirme, setConfirme] = useState(false);
   const [occupe, setOccupe] = useState(false);
   const [message, setMessage] = useState('');
+  const [fileServeur, setFileServeur] = useState<FileServeur | null>(null);
+  const [charge, setCharge] = useState(false);
+  const [sale, setSale] = useState(false);
+  const [cvModifie, setCvModifie] = useState(false);
+
+  // Studio Super Kami intégré pour personnaliser toutes les lettres d'un coup
+  const [tonGlobal, setTonGlobal] = useState<TonLettre>('naturel');
+  const [demandeLibre, setDemandeLibre] = useState('');
+  const [inclure, setInclure] = useState('');
+  const [eviter, setEviter] = useState('');
+  const [studioKamiOuvert, setStudioKamiOuvert] = useState(false);
+
+  const dictee = useDictee(segment => {
+    setDemandeLibre(actuel => ajouterSegment(actuel, segment));
+  });
+
   const vivant = useRef(true);
   const verrou = useRef(false);
-  const arret = useRef(false);
   const requete = useRef<AbortController | null>(null);
   const lectureCv = useRef(0);
   const fichier = useRef<HTMLInputElement>(null);
   const annonce = useRef<HTMLDivElement>(null);
+  const autoPrepareFait = useRef(false);
+  const avecCleRef = useRef(avecCle); avecCleRef.current = avecCle;
+  const catalogueRef = useRef(catalogue); catalogueRef.current = catalogue;
+  const derniereVersion = useRef(0);
+  const sauvegarde = useRef<Promise<FileServeur | null> | null>(null);
+  const donneesCourantes = useRef({ dossiers, cv, cvModifie }); donneesCourantes.current = { dossiers, cv, cvModifie };
+
+  const appliquerFile = (file: FileServeur) => {
+    derniereVersion.current = file.revision;
+    setFileServeur(file);
+    setDossiers(file.dossiers.map(d => {
+      const offre = catalogueRef.current.find(o => o.id === d.offre) ?? { id: d.offre, titre: d.titre, entreprise: d.entreprise, origine: 'reelle', contacts: [{ type: 'email', valeur: d.email }], urlOrigine: '' } as OffreAnalysee;
+      return { ...d, offre, emails: emailsCandidature(offre), preuves: ['Profil de Joanna'] };
+    }));
+  };
+  const appeler = async (operation: string, donnees?: unknown, piece?: File | null): Promise<FileServeur> => {
+    const resultat = await avecCleRef.current(async cle => {
+      const corps = new FormData(); corps.set('operation', operation);
+      if (donnees !== undefined) corps.set('donnees', JSON.stringify(donnees));
+      if (piece) corps.set('cv', piece);
+      const r = await fetch('/chambre/api.php?a=candidatures_file', { method: 'POST', headers: { 'X-Kami-Cle': normaliserCle(cle) }, body: corps, cache: 'no-store' });
+      return await r.json() as Reponse;
+    });
+    if (!resultat.ok || !('file' in resultat) || !resultat.file) throw new Error(erreurCandidature(resultat.err));
+    return resultat.file;
+  };
+  const enregistrer = async (): Promise<FileServeur | null> => {
+    if (sauvegarde.current) { await sauvegarde.current; }
+    const courant = donneesCourantes.current;
+    const travail = appeler('sauver', { revision: derniereVersion.current, dossiers: courant.dossiers.map(d => ({ id: d.id, offre: d.offre.id, email: d.email, texte: d.texte, choisi: d.choisi, relu: d.relu })), retirerCv: courant.cvModifie && !courant.cv }, courant.cvModifie ? courant.cv : null)
+      .then(file => {
+        derniereVersion.current = file.revision;
+        if (vivant.current) { setFileServeur(file); if (donneesCourantes.current.dossiers === courant.dossiers && donneesCourantes.current.cv === courant.cv) { setSale(false); setCvModifie(false); } }
+        return file;
+      }).catch((e: unknown) => { if (vivant.current) setMessage(e instanceof Error ? e.message : 'Enregistrement impossible.'); return null; })
+      .finally(() => { if (sauvegarde.current === travail) sauvegarde.current = null; });
+    sauvegarde.current = travail; return travail;
+  };
+  const enregistrerRef = useRef(enregistrer); enregistrerRef.current = enregistrer;
 
   useEffect(() => {
     vivant.current = true;
     return () => {
-      vivant.current = false; arret.current = true; lectureCv.current += 1; requete.current?.abort();
+      vivant.current = false; lectureCv.current += 1; requete.current?.abort();
     };
   }, []);
   useEffect(() => {
     if (admin) return;
-    arret.current = true; requete.current?.abort(); lectureCv.current += 1;
+    requete.current?.abort(); lectureCv.current += 1;
     setDossiers([]); setCv(null); setApercu(false); setConfirme(false);
     if (fichier.current) fichier.current.value = '';
   }, [admin]);
+  useEffect(() => {
+    if (!admin) return;
+    let present = true;
+    void appeler('etat').then(file => { if (present) { appliquerFile(file); setCharge(true); } }).catch((e: unknown) => { if (present) setMessage(e instanceof Error ? e.message : 'La file est indisponible.'); });
+    return () => { present = false; };
+  }, [admin]);
+  useEffect(() => {
+    if (!sale || !charge || !admin || occupe) return;
+    const timer = window.setTimeout(() => { void enregistrerRef.current(); }, 600);
+    return () => window.clearTimeout(timer);
+  }, [dossiers, cv, sale, charge, admin, occupe]);
+  useEffect(() => {
+    if (!admin || fileServeur?.etat !== 'active') return;
+    let present = true; let enCours = false;
+    const avancer = async () => {
+      if (enCours || document.hidden) return;
+      enCours = true;
+      try { const file = await appeler('avancer'); if (present) appliquerFile(file); }
+      catch (e: unknown) { if (present) setMessage(e instanceof Error ? e.message : 'Suivi interrompu. Actualise la file avant toute nouvelle action.'); }
+      finally { enCours = false; }
+    };
+    void avancer();
+    const timer = window.setInterval(() => void avancer(), 15000);
+    return () => { present = false; window.clearInterval(timer); };
+  }, [admin, fileServeur?.etat]);
 
-  const selection = dossiers.filter(d => d.choisi && d.etat !== 'accepte' && d.etat !== 'doublon');
-  const nombre = selection.length;
-  const prets = nombre > 0 && nombre <= MAX_LOT && selection.every(d => d.relu && d.texte.trim().length > 0);
-  const acceptes = dossiers.filter(d => d.etat === 'accepte').length;
+  const consignesCourantes = (): ConsignesLettre | undefined => {
+    const net: ConsignesLettre = {
+      ...(inclure.trim() ? { inclure: inclure.trim() } : {}),
+      ...(eviter.trim() ? { eviter: eviter.trim() } : {}),
+      ...(demandeLibre.trim() ? { demandeLibre: demandeLibre.trim() } : {}),
+    };
+    return net.inclure || net.eviter || net.demandeLibre ? net : undefined;
+  };
 
   const preparer = () => {
-    if (verrou.current || !admin) return;
-    // Fusion par offre : une nouvelle préparation ne remplace jamais un brouillon relu ni une tentative.
+    if (verrou.current || !admin || !charge || fileServeur?.etat === 'active' || fileServeur?.etat === 'pause') return;
+    const consignes = consignesCourantes();
+    setSale(true);
+    // Fusion par offre : toutes les offres éligibles sont préparées et sélectionnées sans plafond.
     setDossiers(anciens => {
       const presents = new Set(anciens.map(d => d.offre.id));
-      const ajouts = eligibles.filter(o => !presents.has(o.id)).map((offre, i): Dossier => {
+      const ajouts = eligibles.filter(o => !presents.has(o.id)).map((offre): Dossier => {
         const emails = emailsCandidature(offre);
-        const lettre = construireLettre(offre, profil, 'naturel');
-        return { offre, emails, email: emails[0]!, texte: lettre.texte, preuves: lettre.preuves,
-          choisi: anciens.length + i < MAX_LOT, relu: false, id: crypto.randomUUID(), etat: 'brouillon', tente: false, message: '' };
+        const lettre = construireLettre(offre, profil, tonGlobal, consignes);
+        return {
+          offre,
+          emails,
+          email: emails[0]!,
+          texte: lettre.texte,
+          preuves: lettre.preuves,
+          choisi: true,
+          relu: false,
+          id: crypto.randomUUID(),
+          etat: 'brouillon',
+          tente: false,
+          message: '',
+        };
       });
       return [...anciens, ...ajouts];
     });
     setApercu(false); setConfirme(false);
-    setMessage('Les lettres sont préparées. Relis chaque destinataire et chaque texte avant l’aperçu final.');
+    setMessage(
+      `Les ${eligibles.length} lettres personnalisées sont prêtes. Relis ou ajuste avec Super Kami avant l’aperçu final.`,
+    );
   };
 
+  useEffect(() => {
+    if (preparerAuMontage && charge && admin && eligibles.length > 0 && !autoPrepareFait.current && dossiers.length === 0) {
+      autoPrepareFait.current = true;
+      preparer();
+    }
+  });
+
+  const recomposerSelectionAvecKami = () => {
+    if (verrou.current || occupe || fileServeur?.etat === 'active' || fileServeur?.etat === 'pause') return;
+    setSale(true);
+    if (dictee.ecoute) dictee.arreter();
+    const consignes = consignesCourantes();
+    const modifiees = dossiers.filter(d => d.choisi && d.etat === 'brouillon').length;
+    setDossiers(anciens =>
+      anciens.map(d => {
+        if (!d.choisi || d.etat !== 'brouillon') return d;
+        const lettre = construireLettre(d.offre, profil, tonGlobal, consignes);
+        return { ...d, texte: lettre.texte, preuves: lettre.preuves, relu: false };
+      }),
+    );
+    setApercu(false); setConfirme(false);
+    setMessage(
+      modifiees > 0
+        ? `Super Kami a recomposé ${modifiees} lettre${modifiees > 1 ? 's' : ''} selon ton ton « ${LIBELLE_TON[tonGlobal]} »${consignes ? ' et les éléments attestés de ton profil' : ''}.`
+        : 'Sélectionne au moins un brouillon non envoyé pour que Super Kami le recompose.',
+    );
+  };
+
+  const selection = dossiers.filter(d => d.choisi && d.etat === 'brouillon');
+  const nombre = selection.length;
+  const prets = nombre > 0 && selection.every(d => d.relu && d.texte.trim().length > 0);
+  const acceptes = dossiers.filter(d => d.etat === 'accepte').length;
+
   const modifier = (id: string, patch: Partial<Pick<Dossier, 'choisi' | 'email' | 'texte' | 'relu'>>) => {
-    if (verrou.current) return;
+    if (verrou.current || fileServeur?.etat === 'active' || fileServeur?.etat === 'pause') return;
+    setSale(true);
     setDossiers(ds => ds.map(d => d.id !== id ? d : {
       ...d, ...patch, ...(patch.email !== undefined || patch.texte !== undefined ? { relu: false } : {}),
     }));
@@ -115,6 +282,7 @@ export function CandidaturesGroupe({ offres }: { offres: readonly OffreAnalysee[
   };
   const choisirCv = async (piece: File | undefined) => {
     const generation = ++lectureCv.current;
+    setSale(true); setCvModifie(true);
     setCv(null); setApercu(false); setConfirme(false); setCvEnCours(!!piece);
     if (!piece) { setCvEnCours(false); return; }
     try {
@@ -130,86 +298,196 @@ export function CandidaturesGroupe({ offres }: { offres: readonly OffreAnalysee[
 
   const envoyer = async () => {
     if (!admin || verrou.current || !confirme || !apercu || !prets || cvEnCours) return;
-    verrou.current = true; arret.current = false; setOccupe(true); setConfirme(false);
-    // Capture immuable : un changement de catalogue pendant la série ne modifie pas le lot approuvé.
-    const lot = selection.map(d => ({ ...d, piece: d.tente ? d.piece ?? null : cv, tente: true }));
-    const maj = (id: string, patch: Partial<Dossier>) => {
-      if (vivant.current) setDossiers(ds => ds.map(d => d.id === id ? { ...d, ...patch } : d));
-    };
-    let termines = 0;
-    let interrompu = false;
+    verrou.current = true; setOccupe(true); setConfirme(false);
     try {
-      for (const d of lot) {
-        if (arret.current || !vivant.current) { interrompu = true; break; }
-        const controle = new AbortController(); requete.current = controle;
-        maj(d.id, { tente: true, piece: d.piece, etat: 'envoi', message: 'Transmission en cours…' });
-        setMessage(`Candidature ${termines + 1}/${lot.length} : ${d.offre.entreprise}.`);
-        // Une réponse perdue n'autorise jamais un second identifiant pour la même tentative.
-        const timer = window.setTimeout(() => controle.abort(), 45000);
-        try {
-          const resultat = await avecCle(async cle => {
-            const corps = new FormData();
-            corps.set('offre', d.offre.id); corps.set('email', d.email); corps.set('texte', d.texte);
-            corps.set('id', d.id); corps.set('confirme', 'oui');
-            if (d.piece) corps.set('cv', d.piece);
-            const r = await fetch('/chambre/api.php?a=candidature', {
-              method: 'POST', headers: { 'X-Kami-Cle': normaliserCle(cle) }, body: corps,
-              signal: controle.signal, cache: 'no-store',
-            });
-            if (r.status === 429) return { ok: false, err: 'patience' };
-            const json: unknown = await r.json();
-            if (!json || typeof json !== 'object' || !('ok' in json) || typeof json.ok !== 'boolean') throw new Error('reponse_invalide');
-            return json as Reponse;
-          });
-          if (!vivant.current) break;
-          if (resultat.ok) {
-            termines += 1;
-            maj(d.id, { etat: 'accepte', choisi: false, message: 'Acceptée par le transport. Réception non garantie.' });
-          } else {
-            interrompu = true;
-            const explication = erreurCandidature(resultat.err);
-            maj(d.id, { etat: resultat.err === 'doublon' ? 'doublon' : 'refuse', message: explication });
-            setMessage(explication); break;
-          }
-        } catch {
-          interrompu = true;
-          const explication = 'Réponse non reçue. Cet email peut avoir été accepté. Aucun autre envoi lancé : vérifie ton courrier. Un nouvel essai gardera le même identifiant.';
-          maj(d.id, { etat: 'incertain', message: explication });
-          if (vivant.current) setMessage(explication);
-          break;
-        } finally { window.clearTimeout(timer); if (requete.current === controle) requete.current = null; }
-      }
-      if (vivant.current && !interrompu) setMessage(`${termines} candidature${termines > 1 ? 's' : ''} acceptée${termines > 1 ? 's' : ''} par le transport. Surveille les réponses et les éventuels retours dans Mon courrier.`);
-    } finally {
-      verrou.current = false;
-      if (vivant.current) { setOccupe(false); setApercu(false); annonce.current?.focus(); }
-    }
+      const sauvegardee = await enregistrer();
+      if (!sauvegardee) return;
+      const file = await appeler('lancer', { revision: sauvegardee.revision, confirme: 'oui' });
+      if (vivant.current) { appliquerFile(file); setApercu(false); setSale(false); setMessage('Ta sélection est enregistrée et autorisée. Les candidatures partent une par une, au rythme disponible.'); }
+    } catch (e: unknown) { if (vivant.current) setMessage(e instanceof Error ? e.message : 'Le lancement n’est pas confirmé. Actualise la file avant de recommencer.'); }
+    finally { verrou.current = false; if (vivant.current) setOccupe(false); }
   };
+  const commanderFile = async (operation: 'pause' | 'reprendre' | 'annuler' | 'etat') => {
+    if (verrou.current) return;
+    verrou.current = true; setOccupe(true);
+    try {
+      const file = await appeler(operation);
+      if (vivant.current) { appliquerFile(file); setSale(false); setMessage(operation === 'annuler' ? 'Les prochains envois sont annulés. Un message déjà transmis ne peut pas être rappelé.' : operation === 'pause' ? 'Pause enregistrée. Aucun nouveau message ne partira après celui déjà commencé.' : operation === 'reprendre' ? 'La file reprend avec les candidatures déjà autorisées.' : 'État de la file actualisé.'); }
+    } catch (e: unknown) { if (vivant.current) setMessage(e instanceof Error ? e.message : 'Action non confirmée.'); }
+    finally { verrou.current = false; if (vivant.current) setOccupe(false); }
+  };
+  const fileFigee = fileServeur?.etat === 'active' || fileServeur?.etat === 'pause';
+  const bloque = occupe || fileFigee || !charge;
 
   if (!admin) return <p className="candidatures-groupe-verrou">Ouvre ta chambre pour préparer tes candidatures avec Super Kami.</p>;
 
   return <section className="candidatures-groupe" aria-labelledby={`${uid}-titre`}>
     <header className="cg-entete">
-      <span className="cg-surtitre">Super Kami · Bureau de candidatures</span>
+      <span className="cg-surtitre">Super Kami · Mes candidatures</span>
       <h2 id={`${uid}-titre`}>Tes prochains départs</h2>
-      <p>Je prépare les lettres à partir de ton profil. Tu choisis les offres, tu relis, puis tu confirmes l’envoi depuis <strong>joanna@kamicastle.art</strong>.</p>
-      <div className="cg-chiffres"><span><strong>{eligibles.length}</strong> avec email publié</span><span><strong>{externes.length}</strong> via leur site</span><span><strong>{acceptes}</strong> acceptées par le transport</span></div>
-      <button type="button" className="cg-principal" disabled={occupe || !eligibles.length} onClick={preparer}>{dossiers.length ? 'Ajouter les nouvelles offres éligibles' : 'Préparer les lettres des offres éligibles'}</button>
+      <p>Je prépare une lettre personnalisée pour <strong>chaque offre éligible</strong> à partir de ton profil. Tu choisis, tu relis, puis tu confirmes la sélection. Chaque candidature partira séparément depuis <strong>joanna@kamicastle.art</strong>.</p>
+      <ol className="cg-etapes" aria-label="Étapes"><li>Préparer</li><li>Relire</li><li>Lancer</li></ol>
+      <div className="cg-chiffres">
+        <span><strong>{eligibles.length}</strong> avec email publié</span>
+        <span><strong>{externes.length}</strong> via leur site</span>
+        <span><strong>{acceptes}</strong> acceptées par le transport</span>
+      </div>
+      <div className="cg-entete-actions">
+        <button type="button" className="cg-principal" disabled={bloque || !eligibles.length} onClick={preparer}>
+          {dossiers.length ? 'Ajouter les nouvelles offres éligibles' : `Préparer les lettres des offres éligibles`}
+        </button>
+        {dossiers.length > 0 && (
+          <button
+            type="button"
+            className="cg-bouton-kami"
+            disabled={bloque}
+            aria-expanded={studioKamiOuvert}
+            onClick={() => setStudioKamiOuvert(v => !v)}
+          >
+            ✦ Parler à Super Kami pour personnaliser mes lettres
+          </button>
+        )}
+      </div>
     </header>
 
     <div ref={annonce} tabIndex={-1} className="cg-retour" role="status" aria-live="polite">{message}</div>
+    {!charge && <p>Je retrouve tes candidatures enregistrées… <button type="button" onClick={() => void appeler('etat').then(file => { appliquerFile(file); setCharge(true); setMessage('État retrouvé.'); }).catch((e: unknown) => setMessage(e instanceof Error ? e.message : 'La file reste indisponible.'))}>Réessayer</button></p>}
+    {fileServeur && <div className="cg-suivi">
+      <p>{sale ? 'Modifications en cours d’enregistrement…' : 'Enregistré dans ta chambre privée.'} {fileServeur.etat === 'terminee' && 'La file est terminée.'}{fileServeur.etat === 'annulee' && 'Les prochains envois ont été annulés.'}</p>
+      {sale && <button type="button" disabled={occupe} onClick={() => void enregistrer()}>Enregistrer maintenant</button>}
+      <button type="button" disabled={occupe || sale} onClick={() => void commanderFile('etat')}>Actualiser le suivi</button>
+      {fileFigee && <>
+        <p><strong>{fileServeur.restants} candidature{fileServeur.restants > 1 ? 's' : ''} en attente</strong> · {fileServeur.etat === 'pause' ? 'en pause' : `durée minimale estimée : ${Math.max(1, Math.ceil(fileServeur.estimationSecondes / 60))} min`}. La cadence tient compte des autres envois depuis le site ; elle ne garantit pas la réception.</p>
+        <p>{fileServeur.cronActif ? 'Le suivi serveur est actif : après fermeture de cette page, la file est traitée toutes les cinq minutes.' : 'Garde cette page ouverte et visible pour faire avancer la file. En la quittant, tu conserves toute la sélection ; elle reprendra à ta prochaine ouverture.'}</p>
+        <div className="cg-outils-boutons">
+          <button type="button" disabled={occupe} onClick={() => void commanderFile(fileServeur.etat === 'active' ? 'pause' : 'reprendre')}>{fileServeur.etat === 'active' ? 'Mettre en pause' : 'Reprendre la file'}</button>
+          <button type="button" disabled={occupe} onClick={() => void commanderFile('annuler')}>Annuler les prochains envois</button>
+        </div>
+        <p>Une transmission déjà commencée peut se terminer ; elle ne peut pas être rappelée.</p>
+      </>}
+    </div>}
     {dossiers.length > 0 && <>
+      {studioKamiOuvert && (
+        <section className="cg-kami-studio" aria-label="Personnaliser les lettres avec Super Kami">
+          <div className="cg-kami-entete">
+            <div>
+              <h3>✦ Dis à Super Kami comment rédiger tes lettres</h3>
+              <p>Indique les compétences ou productions à mettre en avant et celles à retirer. Je prépare des brouillons factuels à partir de ton CV ; aucune compétence inconnue n’est ajoutée. Pour une réécriture libre par IA, utilise le bouton Lettre de l’offre.</p>
+            </div>
+            <div className="cg-kami-tons" role="group" aria-label="Ton des lettres">
+              {TONS_LETTRE.map(ton => (
+                <button
+                  type="button"
+                  key={ton}
+                  aria-pressed={tonGlobal === ton}
+                  onClick={() => setTonGlobal(ton)}
+                >
+                  {LIBELLE_TON[ton]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="cg-kami-champs">
+            <label className="cg-kami-label">
+              <span>Ta consigne libre à Super Kami (clavier ou micro)</span>
+              <div className="cg-kami-micro-ligne">
+                <input
+                  type="text"
+                  value={demandeLibre}
+                  onChange={e => setDemandeLibre(e.target.value)}
+                  placeholder="Ex. : Mets en avant mon acting et Harmony, mais ne parle pas de ma production en cours…"
+                />
+                <button
+                  type="button"
+                  className={dictee.ecoute ? 'cg-micro ecoute' : 'cg-micro'}
+                  onClick={dictee.ecoute ? dictee.arreter : dictee.demarrer}
+                  disabled={!dictee.disponible}
+                  aria-pressed={dictee.ecoute}
+                >
+                  <IconeMicro />
+                  <span>{dictee.ecoute ? 'Écoute…' : 'Dicter'}</span>
+                </button>
+              </div>
+            </label>
+            {dictee.provisoire && <p className="cg-kami-note">{dictee.provisoire}</p>}
+            {dictee.erreur && <p className="cg-kami-note" role="alert">{MESSAGES_DICTEE[dictee.erreur]}</p>}
+
+            <div className="cg-kami-duo">
+              <label className="cg-kami-label">
+                <span>Ce que je veux voir dans mes lettres</span>
+                <input
+                  type="text"
+                  value={inclure}
+                  onChange={e => setInclure(e.target.value)}
+                  placeholder="Ex. : acting, Toon Boom Harmony, Wakfu…"
+                />
+              </label>
+              <label className="cg-kami-label">
+                <span>Ce que je ne veux pas voir</span>
+                <input
+                  type="text"
+                  value={eviter}
+                  onChange={e => setEviter(e.target.value)}
+                  placeholder="Ex. : lip-sync, production en cours…"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="cg-kami-actions">
+            <button type="button" className="cg-principal" disabled={bloque} onClick={recomposerSelectionAvecKami}>
+              ✦ Adapter les {nombre} lettre{nombre > 1 ? 's' : ''} sélectionnée{nombre > 1 ? 's' : ''}
+            </button>
+          </div>
+        </section>
+      )}
+
       <div className="cg-outils">
         <label htmlFor={`${uid}-cv`}>CV commun, facultatif · PDF, 5 Mo maximum</label>
-        <input ref={fichier} id={`${uid}-cv`} type="file" accept="application/pdf,.pdf" disabled={occupe} onChange={e => void choisirCv(e.target.files?.[0])} />
-        <p>{cv ? `${cv.name} · ${Math.ceil(cv.size / 1024)} Ko` : 'Sans pièce jointe.'} Le CV et les brouillons restent en mémoire sur cette page. Quitter cette section efface les brouillons.</p>
-        <p><strong>{nombre}/{MAX_LOT}</strong> sélectionnées pour ce lot. Le serveur compte aussi les tentatives effectuées ailleurs sur les dernières 24 heures et arrête la série dès que le plafond est atteint.</p>
-        <button type="button" disabled={occupe} onClick={() => { setDossiers(ds => ds.map(d => ({ ...d, choisi: false }))); setApercu(false); setConfirme(false); }}>Tout désélectionner</button>
+        <input ref={fichier} id={`${uid}-cv`} type="file" accept="application/pdf,.pdf" disabled={bloque} onChange={e => void choisirCv(e.target.files?.[0])} />
+        <p>{cv ? `${cv.name} · ${Math.ceil(cv.size / 1024)} Ko` : fileServeur?.cv ? `${fileServeur.cv.nom} · enregistré` : 'Sans pièce jointe.'} Les lettres, les choix et le CV sont conservés dans ta chambre privée après enregistrement.</p>
+        <p>
+          <strong>{nombre}/{dossiers.length}</strong> sélectionnées pour l’envoi (aucun plafond de sélection — durée estimée de la file progressive : <strong>{estimerDureeFile(nombre)}</strong> à raison d’un départ toutes les {INTERVALLE_SERVEUR_SEC} s).
+        </p>
+        <div className="cg-outils-boutons">
+          <button
+            type="button"
+            disabled={bloque}
+            onClick={() => {
+              setSale(true); setDossiers(ds => ds.map(d => (d.etat !== 'brouillon' ? d : { ...d, choisi: true })));
+              setApercu(false); setConfirme(false);
+            }}
+          >
+            Tout sélectionner ({dossiers.filter(d => d.etat === 'brouillon').length})
+          </button>
+          <button
+            type="button"
+            disabled={bloque}
+            onClick={() => {
+              setSale(true); setDossiers(ds => ds.map(d => ({ ...d, choisi: false })));
+              setApercu(false); setConfirme(false);
+            }}
+          >
+            Tout désélectionner
+          </button>
+          <button
+            type="button"
+            disabled={bloque || nombre === 0}
+            onClick={() => {
+              setSale(true); setDossiers(ds => ds.map(d => (d.choisi && d.etat === 'brouillon' && d.texte.trim() ? { ...d, relu: true } : d)));
+              setApercu(false); setConfirme(false);
+              setMessage(`Les ${nombre} lettres sélectionnées sont marquées comme relues. Tu peux ouvrir le récapitulatif final.`);
+            }}
+          >
+            Valider les {nombre} lettres sélectionnées comme relues
+          </button>
+        </div>
       </div>
       <ol className="cg-liste">
         {dossiers.map((d, index) => <li key={d.id} className={`cg-dossier cg-etat-${d.etat}`}>
           <div className="cg-ligne-titre">
-            <label className="cg-selection"><input type="checkbox" checked={d.choisi && d.etat !== 'accepte' && d.etat !== 'doublon'} disabled={occupe || d.etat === 'accepte' || d.etat === 'doublon' || (!d.choisi && nombre >= MAX_LOT)} onChange={e => modifier(d.id, { choisi: e.target.checked })} /><span>Sélectionner <strong>{d.offre.entreprise}</strong></span></label>
+            <label className="cg-selection"><input type="checkbox" checked={d.choisi && d.etat !== 'accepte' && d.etat !== 'doublon'} disabled={bloque || d.etat !== 'brouillon'} onChange={e => modifier(d.id, { choisi: e.target.checked })} /><span>Sélectionner <strong>{d.offre.entreprise}</strong></span></label>
             <span className="cg-numero">{String(index + 1).padStart(2, '0')}</span>
           </div>
           <h3>{d.offre.titre}</h3>
@@ -217,33 +495,33 @@ export function CandidaturesGroupe({ offres }: { offres: readonly OffreAnalysee[
           <details>
             <summary>Relire le destinataire et la lettre · {compterMots(d.texte)} mots{d.relu ? ' · relue' : ''}</summary>
             <label htmlFor={`${uid}-email-${index}`}>À · email publié dans cette annonce</label>
-            <select id={`${uid}-email-${index}`} value={d.email} disabled={occupe || d.tente} onChange={e => modifier(d.id, { email: e.target.value })}>{d.emails.map(email => <option key={email} value={email}>{email}</option>)}</select>
+            <select id={`${uid}-email-${index}`} value={d.email} disabled={bloque || d.etat !== 'brouillon'} onChange={e => modifier(d.id, { email: e.target.value })}>{d.emails.map(email => <option key={email} value={email}>{email}</option>)}</select>
             <p className="cg-objet"><strong>Objet :</strong> {objetCandidature(d.offre.titre)}</p>
             <label htmlFor={`${uid}-texte-${index}`}>Ta lettre personnalisée</label>
-            <textarea id={`${uid}-texte-${index}`} rows={10} maxLength={7000} value={d.texte} disabled={occupe || d.tente} onChange={e => modifier(d.id, { texte: e.target.value })} />
+            <textarea id={`${uid}-texte-${index}`} rows={10} maxLength={7000} value={d.texte} disabled={bloque || d.etat !== 'brouillon'} onChange={e => modifier(d.id, { texte: e.target.value })} />
             <p className="cg-preuves">D’après ton profil : {d.preuves.join(' · ')}</p>
-            {d.tente && <p>Cette tentative garde son texte, son destinataire, son identifiant et {d.piece ? `son CV (${d.piece.name})` : 'son absence de pièce jointe'} pour éviter un double envoi.</p>}
-            <label className="cg-selection"><input type="checkbox" checked={d.relu} disabled={occupe || !d.texte.trim() || d.tente} onChange={e => modifier(d.id, { relu: e.target.checked })} /><span>J’ai relu cette lettre et son destinataire.</span></label>
+            {d.tente && <p>Cette tentative garde son texte, son destinataire, son identifiant et {d.piece ? `son CV (${d.piece.nom})` : 'son absence de pièce jointe'} pour éviter un double envoi.</p>}
+            <label className="cg-selection"><input type="checkbox" checked={d.relu} disabled={bloque || !d.texte.trim() || d.etat !== 'brouillon'} onChange={e => modifier(d.id, { relu: e.target.checked })} /><span>J’ai relu cette lettre et son destinataire.</span></label>
             {lienCandidature(d.offre) && <a href={lienCandidature(d.offre)!} target="_blank" rel="noopener noreferrer">Consulter l’annonce d’origine ↗</a>}
           </details>
         </li>)}
       </ol>
-      {!occupe && <button type="button" className="cg-principal" disabled={!prets || cvEnCours} onClick={() => { setApercu(true); setConfirme(false); }}>Voir le récapitulatif de {nombre} candidature{nombre > 1 ? 's' : ''}</button>}
+      {!fileFigee && <button type="button" className="cg-principal" disabled={bloque || !prets || cvEnCours} onClick={() => { setApercu(true); setConfirme(false); }}>Voir le récapitulatif de {nombre} candidature{nombre > 1 ? 's' : ''}</button>}
       {!prets && nombre > 0 && <p>Relis et valide chaque lettre sélectionnée pour ouvrir le récapitulatif.</p>}
       {apercu && <div className="cg-confirmation">
         <h3>Dernière relecture avant le départ</h3>
         <p><strong>Expéditrice :</strong> Joanna Albert &lt;joanna@kamicastle.art&gt;</p>
-        <p>Un email distinct sera envoyé à chacun des destinataires ci-dessous, sans copie aux autres entreprises.</p>
+        <p>Un email distinct sera envoyé à chacun des {nombre} destinataires ci-dessous, sans copie aux autres entreprises ({estimerDureeFile(nombre)}).</p>
         {selection.map(d => <details key={d.id} open>
           <summary>{d.offre.entreprise} · {d.email}</summary>
           <p><strong>Objet :</strong> {objetCandidature(d.offre.titre)}</p>
-          <p><strong>CV :</strong> {(d.tente ? d.piece : cv)?.name || 'Aucune pièce jointe'}</p>
+          <p><strong>CV :</strong> {cv?.name || fileServeur?.cv?.nom || 'Aucune pièce jointe'}</p>
           <p className="cg-lettre-apercu">{d.texte}</p>
         </details>)}
-        <label className="cg-selection"><input type="checkbox" checked={confirme} disabled={occupe} onChange={e => setConfirme(e.target.checked)} /><span>J’autorise l’envoi réel des {nombre} candidatures ci-dessus, avec ces destinataires, ces lettres et ces pièces jointes.</span></label>
+        <label className="cg-selection"><input type="checkbox" checked={confirme} disabled={bloque} onChange={e => setConfirme(e.target.checked)} /><span>J’autorise l’envoi réel des {nombre} candidatures ci-dessus, avec ces destinataires, ces lettres et ces pièces jointes.</span></label>
         <button type="button" className="cg-principal" disabled={!confirme || occupe || !prets || cvEnCours} onClick={() => void envoyer()}>Confirmer et envoyer {nombre} candidature{nombre > 1 ? 's' : ''}</button>
       </div>}
-      {occupe && <div className="cg-arret"><button type="button" onClick={() => { arret.current = true; requete.current?.abort(); setMessage('Arrêt demandé. L’email déjà transmis ne peut pas être rappelé ; les suivants ne partiront pas.'); }}>Arrêter les prochains envois</button><p>Une transmission déjà commencée peut être acceptée par le serveur, même après l’arrêt.</p></div>}
+
     </>}
     {externes.length > 0 && <details className="cg-externes"><summary>{externes.length} offres à candidater sur leur site</summary><p>Aucun email de candidature n’est publié pour ces offres. Super Kami n’invente aucune adresse et ne remplit pas les formulaires externes.</p><ul>{externes.map(o => <li key={o.id}>{lienCandidature(o) ? <a href={lienCandidature(o)!} target="_blank" rel="noopener noreferrer">{o.entreprise} · {o.titre} ↗</a> : <span>{o.entreprise} · {o.titre}</span>}</li>)}</ul></details>}
     {catalogue.length === 0 && <p>Aucune offre active disponible pour le moment. Actualise la veille depuis la page Offres.</p>}

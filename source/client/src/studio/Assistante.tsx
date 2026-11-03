@@ -1,25 +1,22 @@
 /**
- * Kami dans la chambre (tiroir « Kami », et le panneau flottant sur toutes les pages quand la chambre est ouverte) :
- * la Planète Kami change le site avec Joanna.
- *
- * Elle écrit ou dicte ; le moteur local (shared/assistant-chambre.ts) comprend les demandes nettes, le
- * raisonnement avancé (planete/api.php?a=chambre) les autres quand une clé Anthropic est réglée. Chaque
- * changement s'affiche en avant / après : les changements sans risque (palette, palette sur mesure, teinte du
- * Nexus, affichage, commissions) sont posés tout de suite, les textes attendent « Appliquer ». Tout s'annule.
- * Ce que les réglages ne couvrent pas devient une évolution du code, confiée à Claude Code (Pouvoirs.tsx).
- * La conversation est gardée le temps de la session de l'onglet ; « Nouvelle discussion » repart de zéro.
+ * Kami dans la chambre (tiroir « Super Kami », et panneau flottant sur toutes les pages quand la chambre est ouverte) :
+ * l'expérience compagnon « Nintendo DS » où Super Kami accueille Joanna avec le bilan vivant de son courrier
+ * et de ses offres, dialogue naturellement avec elle, prépare toutes ses candidatures sans limite et façonne son site.
  */
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import {
   TIROIRS_ASSISTANTE, comprendreChambre, contexteAssistante, decrire, estDirect, inverse, nettoyerOperations, pageDuChangement,
   resumeOperations, sansEffet, suggestions, versPatch,
   type Champ, type Comprehension, type Description, type Operation, type PatchSite, type TiroirCible,
 } from '../../../shared/assistant-chambre';
+import type { OffreAnalysee } from '../../../shared/types';
+import { lireBilanCompagnon, resumeBilanCompagnon, type BilanCompagnon } from '../../../shared/compagnon';
 import { profil } from '../../../shared/profil-joanna';
 import { typo } from '../../../shared/texte-fr';
 import { modeAvanceDisponible, resumeProfil } from '../components/planete-avancee';
 import { IconeMicro, MESSAGES_DICTEE, ajouterSegment, useDictee } from './BoiteIdees';
-import { PALETTES, type Contenu, type ReponseAssistante } from './api';
+import { PALETTES, normaliserCle, type Contenu, type ReponseAssistante } from './api';
+import { emailsCandidature, estimerDureeFile } from './CandidaturesGroupe';
 import { CarteImage, type BulleImage, PropositionEvolution, SuiviEvolution, messageErreur, useEvolutions } from './Pouvoirs';
 import { paletteDepuisTexte } from '../../../shared/palette-perso';
 import { TEINTES_NEXUS } from '../nexus';
@@ -46,6 +43,8 @@ interface Bulle {
   quand?: string;
   edition?: boolean;
   tiroir?: TiroirCible;
+  preparerTout?: boolean;
+  privee?: boolean;
   lien?: string;
   ecrire?: boolean;
   idee?: string;
@@ -67,17 +66,18 @@ function lireFil(): Bulle[] {
     return Array.isArray(j) ? j.filter((b): b is Bulle => Boolean(b) && typeof b.id === 'string' && typeof b.texte === 'string' && (b.de === 'toi' || b.de === 'kami')) : [];
   } catch { return []; }
 }
-function ecrireFil(f: Bulle[]) {
+function ecrireFil(fil: Bulle[]) {
+  const f = fil.filter(b => !b.privee);
   try { if (f.length) sessionStorage.setItem(FIL, JSON.stringify(f.slice(-MAX_BULLES))); else sessionStorage.removeItem(FIL); } catch { /* le fil reste en mémoire */ }
 }
 const heureCourte = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 /** Le nom du site dans le bonjour, sauf quand c'est « Kami » : Kami ne se salue pas elle-même. */
-const nomSalut = (nom: string) => (nom.trim() && nom.trim().toLowerCase() !== 'kami' ? ` ${nom.trim()}` : '');
+const nomSalut = (nom: string) => (nom.trim() && nom.trim().toLowerCase() !== 'kami' ? ` ${nom.trim()}` : ' Joanna');
 const nouvelId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 const enPatch = (p: PatchSite) => p as unknown as Patch;
 
 const OUVRIR: Record<TiroirCible, string> = {
-  courrier: 'Ouvrir mon courrier', candidatures: 'Préparer mes candidatures',
+  courrier: '✉ Ouvrir mon courrier', candidatures: '🚀 Ouvrir mes candidatures',
   mur: 'Aller au mur', idees: 'Ouvrir la boîte à idées', mots: 'Ouvrir Mes mots', dessin: 'Ouvrir la table à dessin',
   ambiance: 'Ouvrir L’ambiance', commissions: 'Ouvrir Commissions', carnet: 'Ouvrir le carnet', cle: 'Ouvrir La clé', comptes: 'Ouvrir Mes comptes emploi',
 };
@@ -86,6 +86,11 @@ const RETOUCHABLES: Partial<Record<Champ, number>> = {
   'site.nom': 60, 'site.accroche': 160, 'site.bio': 3000, 'site.dispo': 200, texte: 400,
   'commissions.places': 60, 'commissions.intro': 800, 'commissions.conditions': 1500,
 };
+
+function nomCourtExpediteur(de: string): string {
+  const propre = de.replace(/<[^>]*>/g, '').replace(/["']/g, '').trim();
+  return propre || de.trim() || 'un expéditeur';
+}
 
 function Puces({ couleurs }: { couleurs: readonly string[] }) {
   return <span className="retouche-puces" aria-hidden="true">{couleurs.map((c, i) => <i key={`${c}-${i}`} style={{ background: c }} />)}</span>;
@@ -173,22 +178,39 @@ function Retouche({ b, contenu, apercu, onAppliquer, onAnnuler, onEcarter, onApe
 /** Le titre d'une évolution : la première phrase de la consigne (90 caractères au plus). */
 const titreEvolution = (consigne: string) => { const p = consigne.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s/)[0] ?? ''; return p.length > 90 ? `${p.slice(0, 89)}…` : p; };
 
-export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flottante = false }: {
+export default function TiroirAssistante({
+  ouvrirTiroir,
+  onPreparerToutesCandidatures,
+  offres = [],
+  demandeInitiale,
+  flottante = false,
+}: {
   ouvrirTiroir: (t: TiroirCible) => void;
+  onPreparerToutesCandidatures?: () => void;
+  offres?: readonly OffreAnalysee[];
   /** Une demande à envoyer tout de suite (venue de la planète de l'accueil, par exemple). */
   demandeInitiale?: { texte: string; n: number } | null;
   /** Dans le panneau flottant : plus compact, sans le grand en-tête. */
   flottante?: boolean;
 }) {
-  const { contenu, patcher, envoyerIdee, setEdition, assistante } = useStudio();
+  const { contenu, patcher, envoyerIdee, setEdition, assistante, avecCle } = useStudio();
   const evos = useEvolutions();
   const [lancement, setLancement] = useState<string | null>(null);
   const [fil, setFil] = useState<Bulle[]>(lireFil);
   const [brouillon, setBrouillon] = useState('');
   const [pense, setPense] = useState(false);
   const [avance, setAvance] = useState<boolean | null>(null);
-  const [humeur, setHumeur] = useState<Humeur>('ecoute');
+  const [, setHumeur] = useState<Humeur>('ecoute');
   const [apercu, setApercu] = useState<string | null>(null);
+  const [bilanCourrier, setBilanCourrier] = useState<BilanCompagnon | null>(null);
+
+  const eligibles = useMemo(
+    () => [...new Map(offres.filter(o => o.origine === 'reelle' && emailsCandidature(o).length > 0).map(o => [o.id, o])).values()],
+    [offres],
+  );
+  const nbEligibles = eligibles.length;
+  const dureeEstimee = estimerDureeFile(nbEligibles);
+
   const contenuRef = useRef(contenu);
   contenuRef.current = contenu;
   const filRef = useRef(fil);
@@ -207,6 +229,31 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
     void modeAvanceDisponible(ctrl.signal).then(ok => { if (!ctrl.signal.aborted) setAvance(ok); });
     return () => ctrl.abort();
   }, []);
+
+  // Lecture silencieuse du bilan de la boîte mail pour que Super Kami annonce les nouvelles dès l'entrée dans la chambre
+  useEffect(() => {
+    let actif = true;
+    const ctrl = new AbortController();
+    void avecCle(async cle => {
+      try {
+        const r = await fetch('/chambre/api.php?a=boite_bilan', {
+          method: 'POST',
+          headers: { 'X-Kami-Cle': normaliserCle(cle) },
+          signal: ctrl.signal,
+          cache: 'no-store',
+        });
+        if (!r.ok) return null;
+        const j: unknown = await r.json();
+        return lireBilanCompagnon(j);
+      } catch {
+        return null;
+      }
+    }).then(res => {
+      if (actif && res && 'aujourdHui' in res) setBilanCourrier(res);
+    });
+    return () => { actif = false; ctrl.abort(); };
+  }, [avecCle]);
+
   // Nouvelle bulle : la conversation défile jusqu'à elle (dans sa propre zone sur grand écran, avec la page sur téléphone).
   const monte = useRef(false);
   useEffect(() => {
@@ -216,7 +263,6 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
     const zone = getComputedStyle(l).overflowY;
     if (zone === 'auto' || zone === 'scroll') l.scrollTo({ top: l.scrollHeight, behavior: monte.current && doux ? 'smooth' : 'auto' });
     else if (monte.current) {
-      // Le bas de la nouvelle bulle (ses boutons) au-dessus de la saisie ; une très longue bulle se lit depuis son début.
       const dernier = l.lastElementChild as HTMLElement | null;
       if (dernier) dernier.scrollIntoView({ block: dernier.getBoundingClientRect().height > window.innerHeight - 300 ? 'start' : 'end', behavior: doux ? 'smooth' : 'auto' });
     }
@@ -308,7 +354,6 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
   };
 
   // ─── Les évolutions du code ───
-  /** « Le faire en profondeur » : une demande que les réglages ne couvrent pas devient une évolution à relire. */
   const enProfondeur = (b: Bulle) => { if (b.idee) maj(b.id, { evo: { consigne: b.idee } }); };
   const lancerEvo = async (b: Bulle) => {
     if (!b.evo || lancement) return;
@@ -324,13 +369,12 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
     else humer('contente');
   };
 
-  /** Les seize derniers échanges : Kami se souvient de toute la discussion en cours (« construis celle que je t’ai dite »). */
   const historique = () => {
     const f = filRef.current;
     const r: Array<{ demande: string; reponse: string; changements: string }> = [];
     for (let i = 0; i + 1 < f.length; i++) {
       const a = f[i]!, b = f[i + 1]!;
-      if (a.de !== 'toi' || b.de !== 'kami') continue;
+      if (a.de !== 'toi' || b.de !== 'kami' || a.privee || b.privee) continue;
       const etat = b.etat === 'applique' ? 'appliqué' : b.etat === 'annule' ? 'annulé' : b.etat === 'ecarte' ? 'écarté' : 'proposé';
       r.push({ demande: a.texte, reponse: b.texte, changements: b.ops?.length ? `${resumeOperations(b.ops)} (${etat})` : '' });
     }
@@ -380,21 +424,55 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
     }
   };
 
+  const lancerPreparationTotale = () => {
+    if (onPreparerToutesCandidatures) {
+      onPreparerToutesCandidatures();
+    } else {
+      ouvrirTiroir('candidatures');
+    }
+  };
+
   const envoyer = async (brut: string) => {
     const texte = brut.trim();
     if (!texte || pense) return;
     dictee.arreter();
     setBrouillon('');
-    // Le courrier reste hors du fil enregistré et hors de l'IA qui modifie le code.
-    // Seul le tiroir privé dédié peut transmettre une sélection d'emails, après consentement.
-    if (/\b(mail|mails|email|emails|courrier|bo[iî]te|entretien|entretiens|refus|refusées?)\b/i.test(texte)) { ouvrirTiroir('courrier'); return; }
-    if (/candidatur|postul|lettre.*motivation/i.test(texte)) { ouvrirTiroir('candidatures'); return; }
+
+    // 1. Demande d'envoi de candidatures à chaque offre / toutes les offres (style compagnon Nintendo DS)
+    const demandeCandidatures = /\b(candidatur\w*|postul\w*|lettre.*motivation|chaque\s+(?:nouvelle\s+)?offre|toutes?\s+les\s+offres|envoyer\s+un\s+(?:e-?)?mail\s+[àa]\s+(?:chaque|tout))\b/i.test(texte);
+    if (demandeCandidatures) {
+      ajouter({ de: 'toi', texte });
+      const total = nbEligibles;
+      const duree = estimerDureeFile(total);
+      ajouter({
+        de: 'kami',
+        texte: typo(
+          total ? `Oui, on peut préparer les ${total} candidatures avec email publié, chacune adaptée à l’offre. Tu relis, tu confirmes, puis je les envoie progressivement. Compte au moins ${duree} pour l’envoi ; les formulaires externes restent accessibles séparément.` : 'Aucune offre avec un email de recrutement publié pour le moment. Je te montre les offres à candidature par formulaire et je peux t’aider à préparer leurs lettres.',
+        ),
+        tiroir: 'candidatures',
+        preparerTout: true,
+      });
+      humer('contente');
+      return;
+    }
+
+    // 2. Demande sur le courrier / les réponses de studios
+    if (/\b(mail|mails|email|emails|courrier|bo[iî]te|entretien|entretiens|refus|refusées?|r[eé]pondu|dit)\b/i.test(texte)) {
+      ajouter({ de: 'toi', texte, privee: true });
+      const msgRecent = bilanCourrier?.messages.find(m => !m.technique);
+      const resumeCourrier = `${resumeBilanCompagnon(bilanCourrier)} ${msgRecent
+        ? `Le dernier message non technique est « ${msgRecent.sujet} », de ${nomCourtExpediteur(msgRecent.expediteur)}. Lisons l’original ensemble.`
+        : 'Je peux t’aider à comprendre les messages que tu choisis.'}`;
+      ajouter({ de: 'kami', texte: typo(resumeCourrier), tiroir: 'courrier', privee: true });
+      humer('contente');
+      return;
+    }
+
     const passe = historique();
     ajouter({ de: 'toi', texte });
     const c = contenuRef.current;
     const local = comprendreChambre(texte, c);
     if (local.genre === 'annuler') { annulerDernier(); return; }
-    // Avec le raisonnement avancé, tout ce qui n'est pas un ordre net (conversation, question, conseil) part vers Claude.
     const conversation = ['salut', 'merci', 'aide', 'question', 'inconnu', 'idee', 'composer'].includes(local.genre);
     if ((local.confiance === 'basse' || conversation) && avance) {
       setPense(true);
@@ -407,7 +485,7 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
         contenu: contexteAssistante(c, { oeuvres: c.mur.length, publiques: c.mur.filter(m => m.public).length }),
       }, ctrl.signal);
       window.clearTimeout(delai);
-      if (controleur.current !== ctrl) return; // « Nouvelle discussion » entre-temps
+      if (controleur.current !== ctrl) return;
       controleur.current = null;
       setPense(false);
       if (r.ok) { repondreAvance(r); return; }
@@ -447,24 +525,83 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
   };
 
   const heure = new Date().getHours();
-  const depart = [...suggestions(contenu), ...(avance ? ['Invente-moi une palette rien qu’à moi'] : [])];
+  const salutation = heure >= 18 || heure < 5 ? 'Bonsoir' : 'Salut';
+  const msgPhare = bilanCourrier?.messages.find(m => !m.technique);
+  const texteAccueilCompagnon = `${salutation}${nomSalut(contenu.site.nom)}. On s’occupe de la suite ensemble ? ${resumeBilanCompagnon(bilanCourrier)} Je peux t’aider à lire les réponses, écrire tes lettres et préparer tes candidatures.`;
+
+  const repliquesCompagnon = [
+    'Est-ce que tu peux envoyer un mail à chaque nouvelle offre ?',
+    msgPhare ? `Montre-moi ce que ${nomCourtExpediteur(msgPhare.expediteur)} m’a dit !` : 'Est-ce que j’ai reçu de nouveaux mails aujourd’hui ?',
+    ...suggestions(contenu).slice(0, 2),
+    ...(avance ? ['Invente-moi une palette rien qu’à moi'] : []),
+  ];
   const dernierKami = [...fil].reverse().find(b => b.de === 'kami')?.id;
 
   return (
     <div className={`tiroir assistante${fil.length ? ' est-commencee' : ''}${flottante ? ' est-flottante' : ''}`}>
-      {!flottante && <div className="super-kami-missions" aria-label="Missions de Super Kami">
-        <button type="button" onClick={() => ouvrirTiroir('courrier')}><span>01 · Correspondance</span><strong>Mon courrier privé ↗</strong><small>Le bilan du jour et tes réponses d’entreprises.</small></button>
-        <button type="button" onClick={() => ouvrirTiroir('candidatures')}><span>02 · Prochain chapitre</span><strong>Préparer mes candidatures ↗</strong><small>Lettres personnalisées, revue et envoi de ta sélection.</small></button>
-      </div>}
+      {!flottante && (
+        <section className="ds-compagnon" aria-label="Dialogue compagnon avec Super Kami">
+          <div className="ds-ecran-haut">
+            <div className="ds-avatar-cadre">
+              <SuperKamiAvatar evolue parle={pense} />
+              <span className="ds-statut-pilule">● En ligne avec toi</span>
+            </div>
+            <div className="ds-dialogue">
+              <div className="ds-dialogue-entete">
+                <span className="ds-badge">Super Kami · Ta planète compagnon</span>
+                <div className="ds-compteurs">
+                  <span>✉ {bilanCourrier ? `${bilanCourrier.aujourdHui} mail${bilanCourrier.aujourdHui > 1 ? 's' : ''} aujourd’hui` : 'Ouvrir mon courrier'}</span>
+                  <span>🚀 {nbEligibles} offres éligibles</span>
+                </div>
+              </div>
+              <p className="ds-parole">{typo(texteAccueilCompagnon)}</p>
+              <div className="ds-repliques" role="group" aria-label="Réponses rapides à Super Kami">
+                <button
+                  type="button"
+                  className="ds-replique principale"
+                  onClick={() => void envoyer('Est-ce que tu peux envoyer un mail à chaque nouvelle offre ?')}
+                >
+                  💬 « Est-ce que tu peux envoyer un mail à chaque nouvelle offre ? »
+                </button>
+                <button
+                  type="button"
+                  className="ds-replique"
+                  onClick={() => void envoyer(msgPhare ? `Montre-moi ce que ${nomCourtExpediteur(msgPhare.expediteur)} m’a dit !` : 'Montre-moi mon courrier du jour !')}
+                >
+                  ✉ « {msgPhare ? 'Oui, je veux savoir ce qu’ils m’ont dit !' : 'Montre-moi mes mails du jour !'} »
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="super-kami-missions" aria-label="Missions principales de Super Kami">
+            <button type="button" onClick={lancerPreparationTotale}>
+              <span>01 · Candidatures sans limite</span>
+              <strong>Préparer mes candidatures ({nbEligibles}) ↗</strong>
+              <small>Toutes les offres avec email publié. Envoi progressif après ta relecture : au moins {dureeEstimee}.</small>
+            </button>
+            <button type="button" onClick={() => ouvrirTiroir('courrier')}>
+              <span>02 · Boîte mail & studios</span>
+              <strong>Lire mon courrier du jour ↗</strong>
+              <small>{msgPhare ? `Dernier : ${nomCourtExpediteur(msgPhare.expediteur)}` : 'Bilan de tes mails et réponses de studios.'}</small>
+            </button>
+            <button type="button" onClick={() => ouvrirTiroir('ambiance')}>
+              <span>03 · Atelier & ambiance</span>
+              <strong>Personnaliser mon site ↗</strong>
+              <small>Couleurs, décors, œuvres du mur et textes en direct.</small>
+            </button>
+          </div>
+        </section>
+      )}
+
       <header className="assistante-tete">
-        <SuperKamiAvatar evolue parle={pense} />
+        {flottante && <SuperKamiAvatar evolue parle={pense} />}
         <div className="assistante-titre">
-          <h2>Super Kami</h2>
-          {!flottante && <p className="assistante-intro">Je retrouve ton courrier, je prépare tes candidatures et je façonne ton site avec toi. Choisis une mission pour commencer.</p>}
+          <h2>{flottante ? 'Super Kami' : 'Discuter avec la planète'}</h2>
           <p className={`assistante-moteur${avance ? ' est-avance' : ''}`}>
             {avance === null ? 'Je me prépare…' : avance
-              ? (evos.github?.actif ? 'Raisonnement avancé et accès au code : je change tout le site avec toi.' : 'Raisonnement avancé actif : je comprends les demandes libres et j’écris pour toi.')
-              : <>Moteur local : je comprends les demandes nettes. <button type="button" className="lien-bouton" onClick={() => ouvrirTiroir('cle')}>Activer le raisonnement avancé</button></>}
+              ? (evos.github?.actif ? 'Je suis prête. Dis-moi ce que tu veux faire.' : 'Je suis prête. Parle-moi librement.')
+              : <>Moteur local actif. <button type="button" className="lien-bouton" onClick={() => ouvrirTiroir('cle')}>Activer le raisonnement avancé</button></>}
           </p>
         </div>
         <button type="button" className="assistante-nouvelle" onClick={nouvelleDiscussion}>
@@ -474,12 +611,12 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
       </header>
 
       <ol className="assistante-fil" ref={liste} aria-live="polite" aria-label="Conversation avec Kami">
-        <li className="bulle de-kami est-accueil">
+        <li className={`bulle de-kami est-accueil${!flottante ? ' compagnon-doublon' : ''}`}>
           <span className="sr-only">Kami : </span>
-          <p className="bulle-texte">{typo(`${heure >= 18 || heure < 5 ? 'Bonsoir' : 'Bonjour'}${nomSalut(contenu.site.nom)}. Que veux-tu changer sur ton site ? Ta palette, tes mots, tes liens, tes commissions…`)}</p>
+          <p className="bulle-texte">{typo(texteAccueilCompagnon)}</p>
           {!fil.length && (
             <div className="bulle-choix">
-              {depart.map(c => <button key={c} type="button" onClick={() => void envoyer(c)} disabled={pense}>{c}</button>)}
+              {repliquesCompagnon.map(c => <button key={c} type="button" onClick={() => void envoyer(c)} disabled={pense}>{c}</button>)}
             </div>
           )}
         </li>
@@ -510,9 +647,14 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
             ))}
             {b.img && <CarteImage img={b.img} onChange={i => maj(b.id, { img: i })} onRegler={() => ouvrirTiroir('cle')} />}
             {(b.retenu || b.oublie) && <p className="bulle-note bulle-memoire">{b.retenu ? `Retenu : « ${b.retenu} »` : 'Souvenir effacé.'}</p>}
-            {(b.tiroir || b.lien || b.ecrire || (b.idee && !b.evo)) && (
+            {(b.preparerTout || b.tiroir || b.lien || b.ecrire || (b.idee && !b.evo)) && (
               <div className="bulle-actions">
-                {b.tiroir && <button type="button" className="btn" onClick={() => ouvrirTiroir(b.tiroir!)}>{OUVRIR[b.tiroir]}</button>}
+                {b.preparerTout && (
+                  <button type="button" className="btn primary" onClick={lancerPreparationTotale}>
+                    🚀 Préparer et ouvrir les {nbEligibles || 'nouvelles'} candidatures maintenant
+                  </button>
+                )}
+                {b.tiroir && !b.preparerTout && <button type="button" className="btn primary" onClick={() => ouvrirTiroir(b.tiroir!)}>{OUVRIR[b.tiroir]}</button>}
                 {b.lien && <a className="btn" href={b.lien}>{b.lien === '#atelier' ? 'Voir mon atelier' : 'Voir mon site'}</a>}
                 {b.ecrire && <button type="button" className="btn" onClick={() => { setEdition(true); location.hash = 'today'; }}>Écrire sur le site</button>}
                 {b.idee && !b.evo && evos.github?.actif && !b.ideeEnvoyee && <button type="button" className="btn primary" onClick={() => enProfondeur(b)}>Le faire en profondeur</button>}
@@ -552,7 +694,7 @@ export default function TiroirAssistante({ ouvrirTiroir, demandeInitiale, flotta
         <label className="sr-only" htmlFor={idChamp}>Ta demande</label>
         <textarea
           id={idChamp} ref={champ} rows={1} value={brouillon} maxLength={1500} enterKeyHint="send"
-          placeholder={dictee.ecoute ? 'Je t’écoute…' : 'Écris ou dicte ta demande…'}
+          placeholder={dictee.ecoute ? 'Je t’écoute…' : 'Parle à Super Kami (« Envoie un mail à chaque nouvelle offre », « Montre mes mails »…)'}
           onChange={e => setBrouillon(e.target.value)} onKeyDown={touche}
         />
         <button type="submit" className="btn primary" disabled={!brouillon.trim() || pense}>Envoyer</button>
