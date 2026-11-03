@@ -1,1 +1,3 @@
-CRON_SUPER_KAMI_OK: déjà installé, aucun doublon ajouté. Fréquence: cinq minutes.
+CRON_HEARTBEAT_OK
+Dernier passage UTC: 2026-11-03T03:35:47Z
+Age du marqueur en secondes: 234
