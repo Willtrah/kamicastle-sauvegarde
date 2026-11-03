@@ -1,2 +1,1 @@
-CRON_SUPER_KAMI_OK: installé et relu. Une candidature autorisée maximum par passage de cinq minutes.
-Le script ne sélectionne et ne confirme aucune candidature. Vérifier le marqueur privé dans la chambre après le prochain passage.
+CRON_SUPER_KAMI_OK: déjà installé, aucun doublon ajouté. Fréquence: cinq minutes.
