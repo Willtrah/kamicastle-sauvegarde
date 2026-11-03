@@ -1,0 +1,17 @@
+name: Film Super Kami — voix et données publiques (temporaire, sans publication)
+on: { push: { branches: [film-voix-superkami], paths: [film/voix.py, .github/workflows/film-voix.yml] } }
+permissions: { contents: write }
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q edge-tts==7.3.1
+      - run: python3 film/voix.py
+      - name: Catalogue public de la veille (lecture seule)
+        run: curl -fsS -A 'KamiFilm/1.0' 'https://kamicastle.art/veille/veille.php?a=etat' -o film/sortie/veille-etat.json && ls -la film/sortie
+      - run: |
+          git config user.name kami-film; git config user.email film@users.noreply.github.com
+          git add film/sortie; git commit -m "voix et catalogue public pour le film [skip ci]"; git push
