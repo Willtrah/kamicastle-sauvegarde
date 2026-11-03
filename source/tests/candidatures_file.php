@@ -14,6 +14,8 @@ function erreur_attendue(callable $action, string $message): void {
 }
 $racine = sys_get_temp_dir() . '/kami-file-' . bin2hex(random_bytes(8));
 mkdir($racine, 0700, true);
+$racineRetrait = sys_get_temp_dir() . '/kami-file-retrait-' . bin2hex(random_bytes(8));
+mkdir($racineRetrait, 0700, true);
 $offres = []; $dossiers = [];
 for ($i = 1; $i <= 28; $i++) {
     $offres[] = ['id' => 'test-' . $i, 'origine' => 'reelle', 'titre' => 'Animation ' . $i, 'entreprise' => 'Studio fictif de test', 'contacts' => [['type' => 'email', 'valeur' => 'studio' . $i . '@example.org']]];
@@ -22,6 +24,36 @@ for ($i = 1; $i <= 28; $i++) {
 $appels = [];
 $transport = function (array $m) use (&$appels): bool { $appels[] = $m['id']; return true; };
 try {
+    // Une offre retirée, gardée hors sélection, ne doit pas bloquer les autres éditions.
+    $lotRetrait = array_slice($dossiers, 0, 2);
+    $lotRetrait[0]['choisi'] = false;
+    $cvRetrait = ['nom' => 'cv-test.pdf', 'taille' => 9, 'donnees' => base64_encode('%PDF-test')];
+    $avantRetrait = candidature_file_modifier($racineRetrait, 'sauver', ['revision' => 0, 'dossiers' => $lotRetrait], $offres, $cvRetrait, 9000);
+    $catalogueRetrait = array_values(array_filter($offres, fn($o) => $o['id'] !== 'test-1'));
+    $lotRetrait[0]['texte'] = 'Modification à ne pas substituer au brouillon retiré';
+    $lotRetrait[1]['texte'] = 'Lettre valide corrigée et sauvegardée';
+    $apresRetrait = candidature_file_modifier($racineRetrait, 'sauver', ['revision' => $avantRetrait['revision'], 'dossiers' => $lotRetrait], $catalogueRetrait, null, 9010);
+    $retire = $apresRetrait['dossiers'][0];
+    verifier($retire['texte'] === $avantRetrait['dossiers'][0]['texte'] && $retire['id'] === $lotRetrait[0]['id'] && $retire['offre'] === $lotRetrait[0]['offre'] && $retire['email'] === $lotRetrait[0]['email'], 'Le brouillon retiré conserve son texte et son identité enregistrés.');
+    verifier(!$retire['choisi'] && !$retire['relu'] && $retire['etat'] === 'brouillon' && !$retire['tente'] && str_contains($retire['message'], 'hors sélection'), 'Le brouillon retiré reste explicitement exclu et non relu.');
+    verifier($apresRetrait['dossiers'][1]['texte'] === $lotRetrait[1]['texte'], 'Les corrections des autres lettres sont enregistrées.');
+    verifier($apresRetrait['cv'] === $avantRetrait['cv'] && candidature_file_lire($racineRetrait)['pieces'][$avantRetrait['cv']['id']] === $cvRetrait, 'Le CV existant et son contenu restent inchangés.');
+    candidature_file_worker($racineRetrait, $catalogueRetrait, $transport, 9020);
+    verifier(!$appels && !is_file($racineRetrait . '/candidatures.json') && $apresRetrait['consentement'] === null, 'Sauvegarder le retrait ne confirme ni ne tente aucun envoi.');
+    $selectionRetiree = $lotRetrait; $selectionRetiree[0]['choisi'] = true;
+    erreur_attendue(fn() => candidature_file_modifier($racineRetrait, 'sauver', ['revision' => $apresRetrait['revision'], 'dossiers' => $selectionRetiree], $catalogueRetrait), 'destinataire');
+    $contactModifie = $lotRetrait; $contactModifie[0]['email'] = 'autre@example.org';
+    erreur_attendue(fn() => candidature_file_modifier($racineRetrait, 'sauver', ['revision' => $apresRetrait['revision'], 'dossiers' => $contactModifie], $catalogueRetrait), 'destinataire');
+    $offreModifiee = $lotRetrait; $offreModifiee[0]['offre'] = 'autre-offre';
+    erreur_attendue(fn() => candidature_file_modifier($racineRetrait, 'sauver', ['revision' => $apresRetrait['revision'], 'dossiers' => $offreModifiee], $catalogueRetrait), 'destinataire');
+    $nouvelId = $lotRetrait; $nouvelId[0]['id'] = 'abcdefab-1234-1234-1234-123456789abc';
+    erreur_attendue(fn() => candidature_file_modifier($racineRetrait, 'sauver', ['revision' => $apresRetrait['revision'], 'dossiers' => $nouvelId], $catalogueRetrait), 'destinataire');
+    verifier(candidature_file_lire($racineRetrait)['revision'] === $apresRetrait['revision'], 'Les sauvegardes refusées ne changent pas la file.');
+    // Le même cas s'applique si l'offre existe encore mais a changé de contact publié.
+    $contactCatalogue = $offres; $contactCatalogue[0]['contacts'][0]['valeur'] = 'nouveau@example.org';
+    $contactRetire = candidature_file_modifier($racineRetrait, 'sauver', ['revision' => $apresRetrait['revision'], 'dossiers' => $lotRetrait], $contactCatalogue);
+    verifier($contactRetire['dossiers'][0]['email'] === $lotRetrait[0]['email'] && !$contactRetire['dossiers'][0]['choisi'], 'Un ancien contact est conservé uniquement hors sélection.');
+    erreur_attendue(fn() => candidature_file_modifier($racineRetrait, 'sauver', ['revision' => $contactRetire['revision'], 'dossiers' => $selectionRetiree], $contactCatalogue), 'destinataire');
     $file = candidature_file_modifier($racine, 'sauver', ['revision' => 0, 'dossiers' => $dossiers], $offres, null, 10000);
     verifier(count($file['dossiers']) === 28, 'La sélection entière doit être conservée.');
     candidature_file_worker($racine, $offres, $transport, 10000);
@@ -69,6 +101,8 @@ try {
     echo "$n contrôles de file réussis ; transport simulé uniquement.\n";
 } finally {
     // Uniquement les fichiers du répertoire temporaire créé par ce test.
-    foreach (glob($racine . '/*') ?: [] as $f) if (is_file($f)) unlink($f);
-    rmdir($racine);
+    foreach ([$racine, $racineRetrait] as $dossierTemporaire) {
+        foreach (glob($dossierTemporaire . '/*') ?: [] as $f) if (is_file($f)) unlink($f);
+        rmdir($dossierTemporaire);
+    }
 }

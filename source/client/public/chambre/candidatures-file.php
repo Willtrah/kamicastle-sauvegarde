@@ -50,7 +50,22 @@ function candidature_file_modifier(string $prive, string $operation, array $p, a
                     $offresVues[$anciens[$id]['offre']] = true;
                     continue;
                 }
-                $m = candidature_preparer(array_replace($d, ['confirme' => 'oui']), $offres);
+                try {
+                    $m = candidature_preparer(array_replace($d, ['confirme' => 'oui']), $offres);
+                } catch (RuntimeException $e) {
+                    $ancien = $anciens[$id] ?? null;
+                    // Une offre retirée ne bloque pas les autres brouillons. Seule sa copie
+                    // déjà enregistrée peut rester hors sélection, sans nouveau texte/contact.
+                    if ($e->getMessage() !== 'destinataire' || $ancien === null
+                        || ($d['choisi'] ?? null) !== false
+                        || ($d['offre'] ?? null) !== $ancien['offre']
+                        || ($d['email'] ?? null) !== $ancien['email']) throw $e;
+                    if (isset($offresVues[$ancien['offre']])) throw new RuntimeException('doublon');
+                    $offresVues[$ancien['offre']] = true;
+                    $nouveaux[] = array_replace($ancien, ['choisi' => false, 'relu' => false,
+                        'message' => 'Offre ou contact absent du catalogue actif. Ancien brouillon conservé hors sélection ; aucun envoi autorisé.']);
+                    continue;
+                }
                 if (isset($offresVues[$m['offre']])) throw new RuntimeException('doublon');
                 $offresVues[$m['offre']] = true;
                 $o = null; foreach ($offres as $item) if ($item['id'] === $m['offre']) { $o = $item; break; }

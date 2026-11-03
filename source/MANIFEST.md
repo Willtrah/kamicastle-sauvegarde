@@ -332,3 +332,4 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - Rédaction serveur : chambre/lettre-assistante.php, tests/lettre_assistante.php, profil-lettres-plugin.ts, vite.config.ts, chambre/api.php — endpoint privé et profil YAML validé au build.
 - Candidatures persistantes : CandidaturesGroupe.tsx, candidatures-groupe.css, tests associés, chambre/candidatures-file.php, candidatures-cron.php, candidature.php, Candidature.tsx — lot complet confirmé, cadence, reprise et anti-doublons. Tests PHP candidature.php et candidatures_file.php.
 - docs/PASSATION_SUPER_KAMI_COMPAGNON.md — état exact, publication, cron, limites et démonstration réelle restant à filmer.
+| client/public/chambre/candidatures-file.php, lettre-assistante.php, client/src/components/Lettre.tsx | Brouillon périmé hors sélection, diagnostic borné de la rédaction IA, budget et délais de rédaction | 3 nov. 2026 |

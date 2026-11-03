@@ -2,7 +2,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { OffreAnalysee } from '../../../shared/types';
-import { LettreDialogue } from './Lettre';
+import { LettreDialogue, raisonFournisseur } from './Lettre';
 
 const etat = vi.hoisted(() => ({ admin: true }));
 vi.mock('../studio/Studio', () => ({ useStudio: () => ({ admin: etat.admin, avecCle: async (fn: (cle: string) => Promise<unknown>) => fn('cle-de-test') }) }));
@@ -65,4 +65,13 @@ it('sans chambre ouverte, la lettre reste éditable et aucun appel IA n’est pr
   expect(screen.queryByRole('button', { name: 'Préparer ma lettre avec Kami' })).toBeNull();
   expect(screen.getByLabelText('Feuille de candidature — prête à relire et modifier')).toBeTruthy();
   expect(transport).not.toHaveBeenCalled();
+});
+
+it('donne une cause lisible sans jamais afficher le texte du fournisseur', () => {
+  expect(raisonFournisseur(undefined)).toBe('');
+  expect(raisonFournisseur({ http: 401, curl: 0, type: 'authentication_error' })).toContain('clé Anthropic');
+  expect(raisonFournisseur({ http: 400, curl: 0, type: 'invalid_request_error' })).toContain('crédit du compte');
+  expect(raisonFournisseur({ http: 0, curl: 28 })).toContain('trop de temps');
+  expect(raisonFournisseur({ http: 529, curl: 0 })).toContain('surchargé');
+  expect(raisonFournisseur({ http: 200, curl: 0, message: 'texte privé' })).toBe('');
 });

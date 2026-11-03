@@ -850,3 +850,11 @@ PR56 fusionnée 4b1a7f51224c97626862dc48841c5e1c42566b69 ; workflow41571201302 r
 PR57 fusionnée 1c6782cc3d08a009aa6a49ffa5717929a8b36cdc : cron cinq minutes installé et relu via API cPanel, journal CRON_SUPER_KAMI_OK. Fonctionnement PHP/heartbeat à constater dans la chambre ; installation seule ne vaut pas exécution.
 Correction du double « au moins » dans la mission et la réponse conversationnelle ; état zéro email explicite. Types, 195 tests et build de ce correctif passent. Contrôle navigateur désactivé dans Work pendant recette : réactivation demandée. Film104s préparé, preuves réelles et rendu final encore en attente. Les exports stable80s restent disponibles sur D:.
 Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des candidatures pour filmer, limiter la démonstration autorisée à2–3 candidatures pertinentes réelles.
+
+## 2026-11-03 15 h 30 — Claude — Super Kami : sauvegarde des lettres débloquée, rédaction IA diagnostiquée
+- Agent / modèle : Claude Opus 5.5 (reprise de Codex, limite atteinte à 14 h 57 ; correctifs préparés par Codex dans `work/correctifs`, relus et publiés ici).
+- Fait :
+  - `candidatures-file.php` (Codex) : un ancien brouillon dont l'offre ou le contact a quitté le catalogue ne bloque plus la sauvegarde des autres lettres. Il reste conservé hors sélection, sans envoi possible. Une sélection invalide reste refusée.
+  - `lettre-assistante.php` (Codex) : l'erreur 502 `lettre_indisponible` renvoie un diagnostic borné (statut HTTP du fournisseur, numéro cURL, type d'erreur et paramètre pris dans des listes fermées). Aucun texte du fournisseur, prompt, lettre ou secret.
+  - Claude : budget de la rédaction porté à 3 000 jetons avec un effort `low` (la réflexion compte dans `max_tokens`), délai serveur 85 s et délai de la page 95 s. La page affiche une cause lisible (clé refusée, débit, surcharge, délai, demande refusée).
+- Tests : `tests/candidatures_file.php` 30/30, `tests/lettre_assistante.php` 22/22, `tests/candidature.php` 12/12, `tests/boite_assistante.php` 12/12 ; test Vitest ajouté pour la cause lisible.
