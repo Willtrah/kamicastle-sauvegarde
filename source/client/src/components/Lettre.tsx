@@ -43,6 +43,21 @@ const SUGGESTIONS_EVITER = [
   'rigging 2D',
 ];
 
+/** Raison lisible d'un refus du service de rédaction (catégories fermées renvoyées par le serveur, jamais son texte). */
+export function raisonFournisseur(diagnostic: unknown): string {
+  if (!diagnostic || typeof diagnostic !== 'object') return '';
+  const d = diagnostic as { http?: unknown; curl?: unknown; type?: unknown };
+  const http = typeof d.http === 'number' ? d.http : 0;
+  const type = typeof d.type === 'string' ? d.type : '';
+  if (http === 401 || http === 403 || type === 'authentication_error' || type === 'permission_error') return ' Cause : la clé Anthropic de Planète Kami est refusée.';
+  if (http === 429 || type === 'rate_limit_error') return ' Cause : trop de demandes en peu de temps chez Anthropic. Réessaie dans une minute.';
+  if (http === 529 || type === 'overloaded_error') return ' Cause : le service Anthropic est surchargé. Réessaie dans un moment.';
+  if (d.curl === 28) return ' Cause : Anthropic a mis trop de temps à répondre.';
+  if (http === 400 || type === 'invalid_request_error') return ' Cause : Anthropic a refusé la demande (crédit du compte ou réglage à vérifier).';
+  if (http >= 500) return ' Cause : incident temporaire chez Anthropic.';
+  return '';
+}
+
 export function LettreDialogue({ offre, onFermer }: { offre: OffreAnalysee; onFermer: () => void }) {
   // Changer d'offre monte une session distincte, jamais le texte de l'offre précédente.
   return <EditeurLettre key={offre.id} offre={offre} onFermer={onFermer} />;
@@ -176,7 +191,8 @@ function EditeurLettre({ offre, onFermer }: { offre: OffreAnalysee; onFermer: ()
     if (!consigne.trim()) { consigneZone.current?.focus(); return; }
     const controle = new AbortController();
     const editionDemandee = editionRef.current;
-    const delai = window.setTimeout(() => controle.abort(), 55_000);
+    // Le serveur abandonne à 85 s : la page attend un peu plus pour recevoir sa réponse.
+    const delai = window.setTimeout(() => controle.abort(), 95_000);
     requete.current = controle;
     setComposition(true); setRetourKami(null); setApercuKami(null);
     // Mémoriser la demande ne remplace jamais le texte en cours.
@@ -196,7 +212,7 @@ function EditeurLettre({ offre, onFermer }: { offre: OffreAnalysee; onFermer: ()
       const contenu = resultat && typeof resultat === 'object' ? resultat as Record<string, unknown> : {};
       if (contenu.ok !== true) {
         const erreur = contenu.err;
-        setRetourKami(erreur === 'cle' ? 'Ouvre ta chambre avec ta clé pour retrouver Super Kami.' : erreur === 'lettre_quota' ? 'La pause du jour est atteinte. Ta lettre reste ici, tu peux la modifier à la main.' : erreur === 'lettre_offre_absente' ? 'Cette annonce n’est plus dans le catalogue. Tu peux conserver et modifier ta lettre.' : 'La rédaction avec Super Kami est indisponible pour le moment. Ta lettre reste intacte ; la proposition classique est toujours disponible.');
+        setRetourKami(erreur === 'cle' ? 'Ouvre ta chambre avec ta clé pour retrouver Super Kami.' : erreur === 'lettre_quota' ? 'La pause du jour est atteinte. Ta lettre reste ici, tu peux la modifier à la main.' : erreur === 'lettre_offre_absente' ? 'Cette annonce n’est plus dans le catalogue. Tu peux conserver et modifier ta lettre.' : `La rédaction avec Super Kami est indisponible pour le moment. Ta lettre reste intacte ; la proposition classique est toujours disponible.${raisonFournisseur(contenu.diagnostic)}`);
         return;
       }
       if (typeof contenu.texte !== 'string' || !contenu.texte.trim() || contenu.texte.length > 2500 || typeof contenu.conseil !== 'string' || !Array.isArray(contenu.sources) || !contenu.sources.every((s: unknown) => typeof s === 'string')) throw new Error('reponse');
