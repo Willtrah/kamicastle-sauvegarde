@@ -447,7 +447,7 @@ export default function TiroirAssistante({
       ajouter({
         de: 'kami',
         texte: typo(
-          total ? `Oui, on peut préparer les ${total} candidatures avec email publié, chacune adaptée à l’offre. Tu relis, tu confirmes, puis je les envoie progressivement. Compte au moins ${duree} pour l’envoi ; les formulaires externes restent accessibles séparément.` : 'Aucune offre avec un email de recrutement publié pour le moment. Je te montre les offres à candidature par formulaire et je peux t’aider à préparer leurs lettres.',
+          total ? `Oui, on peut préparer les ${total} candidatures avec email publié, chacune adaptée à l’offre. Tu relis, tu confirmes, puis je les envoie progressivement. Délai estimé : ${duree}. Les formulaires externes restent accessibles séparément.` : 'Aucune offre avec un email de recrutement publié pour le moment. Je te montre les offres à candidature par formulaire et je peux t’aider à préparer leurs lettres.',
         ),
         tiroir: 'candidatures',
         preparerTout: true,
@@ -578,7 +578,7 @@ export default function TiroirAssistante({
             <button type="button" onClick={lancerPreparationTotale}>
               <span>01 · Candidatures sans limite</span>
               <strong>Préparer mes candidatures ({nbEligibles}) ↗</strong>
-              <small>Toutes les offres avec email publié. Envoi progressif après ta relecture : au moins {dureeEstimee}.</small>
+              <small>{nbEligibles > 0 ? `Toutes les offres avec email publié. Envoi progressif après ta relecture : ${dureeEstimee}.` : 'Aucun email de recrutement publié pour le moment. Les candidatures par formulaire restent accessibles.'}</small>
             </button>
             <button type="button" onClick={() => ouvrirTiroir('courrier')}>
               <span>02 · Boîte mail & studios</span>
