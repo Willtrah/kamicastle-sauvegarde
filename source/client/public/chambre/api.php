@@ -616,7 +616,7 @@ if ($methode !== 'POST' && $methode !== 'GET') {
 }
 
 // Tout le reste demande la clé.
-if (!in_array($action, ['boite_bilan', 'boite_question', 'boite_etat', 'boite_connecter', 'boite_deconnecter', 'boite_lister', 'boite_lire', 'candidature', 'ouvrir', 'sauver', 'mur_maj', 'televerser', 'supprimer', 'carnet_sauver', 'changer_cle', 'idees', 'idee_ajouter', 'idee_maj'], true)) {
+if (!in_array($action, ['lettre-proposer', 'candidatures_file', 'boite_bilan', 'boite_question', 'boite_etat', 'boite_connecter', 'boite_deconnecter', 'boite_lister', 'boite_lire', 'candidature', 'ouvrir', 'sauver', 'mur_maj', 'televerser', 'supprimer', 'carnet_sauver', 'changer_cle', 'idees', 'idee_ajouter', 'idee_maj'], true)) {
     sortir(['ok' => false, 'err' => 'inconnu'], 404);
 }
 if ($methode !== 'POST') {
@@ -625,6 +625,14 @@ if ($methode !== 'POST') {
 exiger_cle();
 
 switch ($action) {
+    case 'lettre-proposer':
+        require_once __DIR__ . '/lettre-assistante.php';
+        sortir(lettre_proposer(corps_json()));
+
+    case 'candidatures_file':
+        require_once __DIR__ . '/candidatures-file.php';
+        candidature_file_action();
+
     case 'boite_bilan':
     case 'boite_question':
     case 'boite_etat':

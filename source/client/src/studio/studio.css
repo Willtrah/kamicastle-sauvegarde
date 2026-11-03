@@ -356,6 +356,8 @@ div.polaroid-bouton { cursor: default; }
 .tiroirs button span { width: 22px; text-align: center; color: var(--pal-warm); font-size: 1.05rem; }
 .tiroirs button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
 .tiroirs button[aria-current="true"] { color: var(--ink); border-color: rgba(var(--pal-warm-rgb), 0.45); background: linear-gradient(90deg, rgba(var(--pal-warm-rgb), 0.16), rgba(var(--pal-warm-rgb), 0.04)); }
+.tiroirs button.tiroir-toggle-outils { margin-top: 4px; padding-top: 12px; border-top: 1px dashed var(--glass-border); border-radius: 12px; font-size: 0.84rem; color: var(--pal-warm); }
+.tiroirs button.tiroir-toggle-outils.est-ouvert { color: var(--ink); }
 .tiroir-pastille { margin-left: auto; padding: 1px 8px; border-radius: 999px; background: var(--pal-hot); color: #fff; font-size: 0.68rem; }
 .tiroir-zone { min-width: 0; padding: clamp(18px, 3vw, 30px); border-radius: 26px; border: 1px solid var(--glass-border); background: var(--glass); backdrop-filter: blur(16px); box-shadow: var(--plane-1); }
 .tiroir > h2 { font: italic 400 clamp(1.9rem, 3.4vw, 2.5rem)/1.05 'Instrument Serif', serif; }
