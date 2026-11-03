@@ -858,3 +858,4 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
   - `lettre-assistante.php` (Codex) : l'erreur 502 `lettre_indisponible` renvoie un diagnostic borné (statut HTTP du fournisseur, numéro cURL, type d'erreur et paramètre pris dans des listes fermées). Aucun texte du fournisseur, prompt, lettre ou secret.
   - Claude : budget de la rédaction porté à 3 000 jetons avec un effort `low` (la réflexion compte dans `max_tokens`), délai serveur 85 s et délai de la page 95 s. La page affiche une cause lisible (clé refusée, débit, surcharge, délai, demande refusée).
 - Tests : `tests/candidatures_file.php` 30/30, `tests/lettre_assistante.php` 22/22, `tests/candidature.php` 12/12, `tests/boite_assistante.php` 12/12 ; test Vitest ajouté pour la cause lisible.
+
