@@ -1,0 +1,26 @@
+{
+  "voice": "fr-FR-EloiseNeural",
+  "rate": "+5%",
+  "pitch": "+8Hz",
+  "service": "Microsoft Edge text-to-speech via edge-tts 7.3.1",
+  "segments": [
+    {
+      "id": "voix_p00",
+      "file": "voix_p00.mp3",
+      "text": "Chaque jour, une petite planète veillait sur tes offres.",
+      "duration_seconds": 3.864
+    },
+    {
+      "id": "voix_p_sync",
+      "file": "voix_p_sync.mp3",
+      "text": "Et si tu veux, Super Kami peut envoyer un mail synchronisé à toutes ces annonces.",
+      "duration_seconds": 5.304
+    },
+    {
+      "id": "voix_p_main",
+      "file": "voix_p_main.mp3",
+      "text": "Un départ à la fois, et seulement après ta confirmation. Pour les autres offres, leur formulaire officiel. Tu gardes toujours la main.",
+      "duration_seconds": 9.456
+    }
+  ]
+}
