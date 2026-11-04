@@ -52,9 +52,9 @@ describe('Salaires', () => {
     expect(within(sans).queryByText(/Animatrice/)).toBeNull();
   });
 
-  it('se limite aux trois métiers sur demande', () => {
+  it('se limite aux spécialités de Joanna sur demande', () => {
     const { container } = render(<Salaires offres={offres} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Mes trois métiers' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mes spécialités' }));
     expect(ordre(container)).toEqual(['Junior 2D Animator', 'Animator, 2D']);
   });
 });

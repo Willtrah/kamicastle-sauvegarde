@@ -24,7 +24,7 @@ const nettoyerStudio = (s: string) => s.replace(/\s*\(fictif\)/gi, '');
 const lieuDe = (o: OffreAnalysee) => [o.lieu.ville, o.lieu.pays].filter(Boolean).join(', ');
 const studioEtLieu = (o: OffreAnalysee) => [nettoyerStudio(o.entreprise), lieuDe(o)].filter(Boolean).join(', ');
 const langueDe = (o: OffreAnalysee) => { const l = detecterLangueAnnonce(o.description); return l === 'autre' ? undefined : l; };
-const pluriel = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;
+const pluriel = (n: number, un: string, plusieurs: string) => `${n}\u00a0${n > 1 ? plusieurs : un}`;
 
 /** Barre de 24 images, comme le score : le salaire rapporté au plus élevé de la liste
  *  (bas de fourchette en plein, haut de fourchette en demi-teinte). */
@@ -76,7 +76,7 @@ export function Salaires({ offres }: { offres: OffreAnalysee[] }) {
 
       <div className="tri-bascule salaires-perimetre" role="group" aria-label="Annonces prises en compte">
         <button type="button" aria-pressed={perimetre === 'toutes'} onClick={() => setPerimetre('toutes')}>Toutes les annonces</button>
-        <button type="button" aria-pressed={perimetre === 'metiers'} onClick={() => setPerimetre('metiers')}>Mes trois métiers</button>
+        <button type="button" aria-pressed={perimetre === 'metiers'} onClick={() => setPerimetre('metiers')}>Mes spécialités</button>
       </div>
 
       <section className="panel salaires-feuille" aria-labelledby="salaires-indiques">
@@ -92,7 +92,7 @@ export function Salaires({ offres }: { offres: OffreAnalysee[] }) {
         {lignes.length > 0
           ? <>
               <p className="salaires-convention">
-                {ordre === 'decroissant' ? 'Du plus élevé au moins élevé' : 'Du moins élevé au plus élevé'}, d’après un équivalent annuel indicatif en euros{' '}: 12 mois, 52 semaines, 218 jours ou 1 607 heures par an, taux de la BCE du {DATE_TAUX}.
+                {ordre === 'decroissant' ? 'Du plus élevé au moins élevé' : 'Du moins élevé au plus élevé'}, d’après un équivalent annuel indicatif en euros{'\u202f'}: 12 mois, 52 semaines, 218 jours ou 1 607 heures par an, taux de la BCE du {DATE_TAUX}.
               </p>
               <ol className="salaires-liste">
                 {lignes.map(({ o, s, rang }) => (
@@ -118,7 +118,7 @@ export function Salaires({ offres }: { offres: OffreAnalysee[] }) {
             </>
           : <p className="salaires-vide">
               {perimetre === 'metiers' && reelles.some(o => salaireDeOffre(o))
-                ? <>Aucune annonce de tes trois métiers ne publie de salaire pour l’instant. <button type="button" className="text-btn" onClick={() => setPerimetre('toutes')}>Voir toutes les annonces</button></>
+                ? <>Aucune annonce de tes spécialités ne publie de salaire pour l’instant. <button type="button" className="text-btn" onClick={() => setPerimetre('toutes')}>Voir toutes les annonces</button></>
                 : 'Aucun salaire publié pour l’instant. La veille relit les annonces toutes les six heures.'}
             </p>}
       </section>
@@ -137,7 +137,7 @@ export function Salaires({ offres }: { offres: OffreAnalysee[] }) {
                   </li>
                 ))}
               </ul>
-              {reste > 0 && <button type="button" className="btn salaires-plus" onClick={() => setToutVoir(true)}>{reste === 1 ? 'Afficher la dernière annonce' : `Afficher les ${reste} autres annonces`}</button>}
+              {reste > 0 && <button type="button" className="btn salaires-plus" onClick={() => setToutVoir(true)}>{reste === 1 ? 'Afficher la dernière annonce' : `Afficher les ${reste}\u00a0autres annonces`}</button>}
             </>
           : <p className="salaires-vide">Toutes les annonces de cette sélection publient un salaire.</p>}
       </section>
