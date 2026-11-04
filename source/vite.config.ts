@@ -22,6 +22,15 @@ export default defineConfig({
       },
     },
     yamlPlugin(), profilLettresPlugin(), react(), tailwindcss(),
+    // Liste des fichiers du build pour le mode hors-ligne : sw.js les met en cache dès l'installation.
+    {
+      name: 'liste-hors-ligne',
+      apply: 'build',
+      generateBundle(_o, bundle) {
+        const fichiers = Object.keys(bundle).filter(f => /\.(js|css|woff2?|svg|png|webp|jpg)$/.test(f));
+        this.emitFile({ type: 'asset', fileName: 'hors-ligne.json', source: JSON.stringify(['./', './index.html', ...fichiers.map(f => './' + f)]) });
+      },
+    },
   ],
   root: path.resolve(root, "client"),
   base: "./",
