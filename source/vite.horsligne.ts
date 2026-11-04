@@ -1,0 +1,11 @@
+import base from './vite.config';
+import { defineConfig, mergeConfig } from 'vite';
+import path from 'node:path';
+const c: any = base;
+c.plugins = c.plugins.filter((p: any) => p?.name !== 'liste-hors-ligne');
+c.build.rollupOptions = { input: path.resolve(import.meta.dirname, 'client', 'index.html'), output: { format: 'iife', inlineDynamicImports: true } };
+c.build.assetsInlineLimit = 100_000_000;
+c.build.cssCodeSplit = false;
+c.build.modulePreload = false;
+c.build.outDir = path.resolve(import.meta.dirname, 'dist');
+export default defineConfig(c);
