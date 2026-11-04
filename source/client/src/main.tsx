@@ -14,3 +14,7 @@ document.documentElement.dataset.presentation=lirePresentation();
 // Préférence avant le premier rendu : identique à App, aucun flash de thème.
 try{document.documentElement.dataset.theme=localStorage.getItem('kami-cosmos-v5')==='light'?'light':'dark';}catch{document.documentElement.dataset.theme='dark';}
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><ErreurApplication><StudioProvider><App/></StudioProvider></ErreurApplication></React.StrictMode>);
+
+// Mode hors-ligne : le site s'installe sur le téléphone et reste consultable sans réseau
+// (dernières annonces reçues comprises). La chambre et les envois restent en ligne uniquement.
+if('serviceWorker' in navigator&&import.meta.env.PROD){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
