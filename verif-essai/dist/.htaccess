@@ -1,0 +1,10 @@
+# Kami — cache du navigateur (29 oct. 2026).
+# Le serveur (LiteSpeed) n'envoyait aucun Cache-Control : les navigateurs gardaient l'ancienne page
+# d'accueil et chargeaient l'ancien code après une publication.
+# Pages HTML : le navigateur peut les garder, mais doit vérifier auprès du serveur à chaque visite (no-cache).
+# Les données de veille, le PHP et les médias ne sont pas touchés ici.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
