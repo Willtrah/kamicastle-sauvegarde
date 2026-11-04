@@ -43,12 +43,14 @@ function lireRetenu(): { v: NiveauGraphique; manuel: boolean } | null {
   } catch { return null; }
 }
 
+let manuel = false;
 function calculer(): NiveauGraphique {
   const base: NiveauGraphique = tactile() ? 'fluide' : 'riche';
   const retenu = lireRetenu();
   if (!retenu) return base;
-  // Un choix manuel l'emporte toujours ; un niveau mesuré ne remonte jamais au-dessus de la base de l'appareil.
-  if (retenu.manuel) return retenu.v;
+  // Un choix manuel l'emporte toujours (et n'est plus remesuré) ; un niveau mesuré ne remonte jamais au-dessus
+  // de la base de l'appareil.
+  if (retenu.manuel) { manuel = true; return retenu.v; }
   return ORDRE.indexOf(retenu.v) > ORDRE.indexOf(base) ? retenu.v : base;
 }
 
@@ -128,7 +130,7 @@ export function demarrerSobriete(): void {
 
   let reduit = false;
   try { reduit = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* sans media */ }
-  if (reduit || typeof requestAnimationFrame !== 'function') return;
+  if (reduit || manuel || typeof requestAnimationFrame !== 'function') return;
 
   // Deux mesures au plus par visite : à 3,5 s puis, si l'on est descendu, de nouveau 4 s plus tard.
   let mesures = 0;
