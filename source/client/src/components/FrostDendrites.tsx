@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { dprDecor } from '../utils/sobriete';
 
 /** JOA-014 — Glace sur verre, Canvas 2D uniquement.
  * Matière en 3 couches, flocons et barbes précalculés dans un atlas de poses.
@@ -121,7 +122,7 @@ export function FrostDendrites({freezing, ice = false}:{freezing:boolean; ice?:b
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     let w=0,h=0,dpr=1,raf=0,frost:Frost|null=null,started=0,fade=-1,lastDraw=-1,previous=false,active=false,openedAt=-1,figee=false;
     const clear=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,el.width,el.height);};
-    const resize=()=>{if(frost&&w&&innerWidth===w&&innerHeight<=h)return;/* barre d'adresse du téléphone : ne pas tout reconstruire */h=innerWidth===w?Math.max(h,innerHeight):innerHeight;w=innerWidth;dpr=Math.min(devicePixelRatio||1,1.5);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=`${w}px`;el.style.height=`${h}px`;frost=reduced.matches?null:buildDendrites(w,h,ctx);el.dataset.branches=String(frost?.branches.length??0);lastDraw=-1;};
+    const resize=()=>{if(frost&&w&&innerWidth===w&&innerHeight<=h)return;/* barre d'adresse du téléphone : ne pas tout reconstruire */h=innerWidth===w?Math.max(h,innerHeight):innerHeight;w=innerWidth;dpr=dprDecor(1.5);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=`${w}px`;el.style.height=`${h}px`;frost=reduced.matches?null:buildDendrites(w,h,ctx);el.dataset.branches=String(frost?.branches.length??0);lastDraw=-1;};
     const drawAll=(elapsed:number,alpha:number,open:number)=>{
       if(!frost)return;clear();ctx.setTransform(dpr,0,0,dpr,0,0);
       ctx.globalAlpha=alpha*Math.pow(Math.min(1,elapsed/COMPLETE),1.8);ctx.drawImage(frost.veil,0,0,w,h);ctx.globalAlpha=alpha;

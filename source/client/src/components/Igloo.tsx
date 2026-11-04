@@ -2,6 +2,7 @@ import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { dprScene } from '../utils/sobriete';
 import type { OffreAnalysee } from '../../../shared/types';
 import { playIceCrackClickSound, playIceCrackHoverSound } from '../utils/sound';
 import { EVENEMENT_CONSULTEES, depuisQuand, lireConsultees, type Consultee } from '../utils/consultees';
@@ -235,7 +236,7 @@ function Igloo({ offres, depuisVisite }: Props) {
       setRepli(true);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, petit ? 1.5 : 1.75));
+    renderer.setPixelRatio(dprScene(petit ? 1.5 : 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;

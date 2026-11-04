@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { dprScene } from '../utils/sobriete';
 import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
 
 const vertex = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
@@ -111,7 +112,7 @@ export function Observatoire({ offres, dark, ice = false, selected, onSelect }: 
     };
     const start=()=>{cancelAnimationFrame(raf);raf=0;last=0;if(inside&&!document.hidden&&!lost)raf=requestAnimationFrame(draw);};
     redraw.current=start;
-    const resize=()=>{rect=null;const dpr=Math.min(devicePixelRatio||1,1.5);el.width=Math.round(zone.clientWidth*dpr);el.height=Math.round(zone.clientHeight*dpr);start();};
+    const resize=()=>{rect=null;const dpr=dprScene(1.5);el.width=Math.round(zone.clientWidth*dpr);el.height=Math.round(zone.clientHeight*dpr);start();};
     const move=(e:PointerEvent)=>{if(!fine.matches||reduce.matches||paused||e.pointerType==='touch')return;rect??=zone.getBoundingClientRect();tx=(e.clientX-rect.left)/rect.width*2-1;ty=1-(e.clientY-rect.top)/rect.height*2;};
     const leave=()=>{tx=ty=0;rect=null;};
     const scroll=()=>{rect=null;};

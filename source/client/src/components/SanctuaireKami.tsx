@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import './planete-kami.css';
 import { cadenceToile } from '../utils/cadence-toile';
+import { dprScene } from '../utils/sobriete';
 import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, type OffreAnalysee, type Specialite } from '../../../shared/types';
 import { casseTitre } from '../../../shared/texte-fr';
 import { playPlaneteBulleSound } from '../utils/sound';
@@ -72,12 +73,12 @@ export default function SanctuaireKami({ offres }: Props) {
 
     let W = 0;
     let H = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = dprScene(2);
 
     const mesurer = () => {
       const w = Math.min(el.clientWidth || 600, 2400);
       const h = Math.min(el.clientHeight || 420, 1600);
-      const d = Math.min(window.devicePixelRatio || 1, 2);
+      const d = dprScene(2);
       // Ne rien refaire si la taille n'a pas changé (évite de vider la toile pour rien).
       if (w === W && h === H && d === dpr && cv.width > 0) return;
       W = w;

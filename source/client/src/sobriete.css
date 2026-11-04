@@ -1,0 +1,19 @@
+/* Les sélecteurs portent :not(#kami-sobre) pour l'emporter sur les densités propres à chaque dimension. */
+/* Sobriété graphique (4 novembre 2026, utils/sobriete.ts). Le verre dépoli posé sur un ciel animé oblige
+   la puce graphique à reflouter toute la surface à chaque image : c'est ce qui coûte le plus sur téléphone.
+   « fluide » (téléphone) : les fiches, nombreuses, gardent leur teinte et leur liseré mais remplacent le flou par
+   un fond plus dense, aussi lisible ; la barre du haut et les en-têtes gardent leur verre.
+   « sobre » (appareil encore lent) : plus aucun flou d'arrière-plan, panneaux à densité équivalente. */
+html[data-fluidite="fluide"] .fiche:not(#kami-sobre),
+html[data-fluidite="sobre"] :not(#kami-sobre),
+html[data-fluidite="sobre"] :not(#kami-sobre)::before,
+html[data-fluidite="sobre"] :not(#kami-sobre)::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+html[data-fluidite="fluide"][data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):not([data-theme="light"]) .fiche:not(#kami-sobre),
+html[data-fluidite="sobre"][data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):not([data-theme="light"]) .fiche:not(#kami-sobre){
+  background:color-mix(in srgb,var(--lecture-fond) 86%,transparent)!important}
+
+html[data-fluidite="sobre"][data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):not([data-theme="light"]) :is(.panel,.offer-panel,.filters .filter-fields,.filter-toggle,.page-heading,.results-heading,.topbar):not(#kami-sobre){
+  background:color-mix(in srgb,var(--lecture-fond) 88%,transparent)!important}
+html[data-fluidite="sobre"][data-presentation="immersif"][data-decor]:not([data-decor="bureau"]):not([data-theme="light"]) .astral-deck-unified:not(#kami-sobre){
+  background:color-mix(in srgb,var(--lecture-fond) 78%,transparent)!important}

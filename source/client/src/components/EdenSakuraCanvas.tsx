@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { cadenceToile } from '../utils/cadence-toile';
+import { dprDecor, partDecor } from '../utils/sobriete';
 
 interface SakuraPetal {
   x: number;
@@ -108,7 +109,7 @@ export function EdenSakuraCanvas({
     let ciel: HTMLCanvasElement | null = null;
     const resize = () => {
       if (ciel && W === window.innerWidth && Math.abs(H - window.innerHeight) < 120) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = dprDecor(2);
       W = window.innerWidth;
       H = window.innerHeight;
       cv.width = W * dpr;
@@ -130,7 +131,7 @@ export function EdenSakuraCanvas({
     window.addEventListener('resize', resize);
 
     // 1. Pétales de Sakura 3D
-    const PETAL_COUNT = 128;
+    const PETAL_COUNT = partDecor(128);
     const petals: SakuraPetal[] = Array.from({ length: PETAL_COUNT }, (_, i) => {
       const z = i < 28 ? 0.9 + Math.random() * 0.45 : 0.35 + Math.random() * 0.65;
       return {
@@ -150,7 +151,7 @@ export function EdenSakuraCanvas({
     });
 
     // 2. Lucioles d'Or & Spores de Wakfu Émeraude
-    const FIREFLY_COUNT = 64;
+    const FIREFLY_COUNT = partDecor(64);
     const fireflies: Firefly[] = Array.from({ length: FIREFLY_COUNT }, (_, i) => ({
       x: Math.random() * W,
       y: H * (0.25 + Math.random() * 0.72),
@@ -190,7 +191,7 @@ export function EdenSakuraCanvas({
     const ripples: WaterRipple[] = [];
 
     // Éléments lourds dessinés une seule fois (dégradés), puis simplement posés à chaque image.
-    const dprS = Math.min(window.devicePixelRatio || 1, 2);
+    const dprS = dprDecor(2);
     const fabrique = (w: number, h: number, peindre: (c: CanvasRenderingContext2D) => void) => {
       const o = document.createElement('canvas');
       o.width = Math.ceil(w * dprS);

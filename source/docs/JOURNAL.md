@@ -858,3 +858,16 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
   - `lettre-assistante.php` (Codex) : l'erreur 502 `lettre_indisponible` renvoie un diagnostic borné (statut HTTP du fournisseur, numéro cURL, type d'erreur et paramètre pris dans des listes fermées). Aucun texte du fournisseur, prompt, lettre ou secret.
   - Claude : budget de la rédaction porté à 3 000 jetons avec un effort `low` (la réflexion compte dans `max_tokens`), délai serveur 85 s et délai de la page 95 s. La page affiche une cause lisible (clé refusée, débit, surcharge, délai, demande refusée).
 - Tests : `tests/candidatures_file.php` 30/30, `tests/lettre_assistante.php` 22/22, `tests/candidature.php` 12/12, `tests/boite_assistante.php` 12/12 ; test Vitest ajouté pour la cause lisible.
+
+## 2026-11-04 14 h 30 — Claude — Sobriété graphique : le site fluide sur téléphone sans perdre son rendu
+- Agent / modèle : Claude Opus 5.5. Demande du propriétaire : « ça rame de ouf sur mon Redmi Note 11, allège intelligemment » (sans détruire la qualité).
+- Diagnostic (Chromium, écran 393 × 873 à 2,75 comme le Redmi, 5 s par scène) : le JavaScript restait minoritaire ; la toile du ciel en plein écran à 2 pixels par point et le verre dépoli des fiches posé sur ce ciel animé coûtaient l'essentiel de chaque image (masquer la seule toile du ciel faisait passer l'occupation de 72 % à 25 %).
+- Fait (`utils/sobriete.ts`, `sobriete.css`, `utils/cadence-toile.ts` et les toiles) :
+  - trois niveaux : riche (ordinateur, réglages d'origine), fluide (pointeur tactile), sobre (appareil encore lent, mesuré) ;
+  - fluide : toiles décoratives à 1,25 pixel par point, scènes (planète Kami, sanctuaire, igloo, astrolabe, hologramme) à 1,5 ; décor à 24 images/s, scènes à 30 ; figurants (étoiles, pétales, lucioles, rayons, cubes) à 60 % ; décor figé pendant le défilement du doigt ; fiches sans flou d'arrière-plan avec un fond plus dense (86 %), barre du haut et en-têtes inchangés ;
+  - sobre : plus aucun flou d'arrière-plan (panneaux à densité équivalente), toiles à 1 pixel par point, figurants à 45 %, décor à 20 images/s ;
+  - mesure réelle 3,5 s après l'ouverture (médiane des images au-delà de 24 ms : un niveau plus bas), retenue 15 jours ; `?fluidite=riche|fluide|sobre` force un niveau et coupe la mesure.
+- Mesures avant → après (niveau fluide, images par seconde) : Étoiles filantes 47,6 → 60,2 ; Sakura 27,2 → 59,8 ; Nexus 19,0 → 47,2 (sobre 59,4) ; Glace 12,6 → 42,6 (sobre 56,4) ; Offres 41,0 → 60,0 ; défilement 36,6 → 58,6, saccades de plus de 50 ms 8 → 0. Ordinateur (riche forcé) : identique à l'origine.
+- Tests : construction d'essai, `tsc --noEmit` sans erreur, 196 tests Vitest passent (branche essai-sobriete). Comparaison visuelle téléphone avant/après en Étoiles filantes et Sakura : fiches un peu plus denses, décor et personnages inchangés.
+- Reste : le chargement initial de Glace (igloo 3D) reste le plus lourd ; à surveiller sur le Redmi.
+

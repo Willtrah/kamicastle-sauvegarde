@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { cadenceToile } from '../utils/cadence-toile';
+import { niveauGraphique } from '../utils/sobriete';
 import type { OffreAnalysee } from '../../../shared/types';
+
+/** Définition de la toile de l'astrolabe : 2 pixels par point sur ordinateur, 1,5 sur téléphone (sobriété). */
+const ECHELLE_ASTROLABE = niveauGraphique() === 'riche' ? 2 : 1.5;
 
 const ETOILES_ORBITALES = [
   { x: 16, y: 14, z: 28, angle: -38 },
@@ -531,8 +535,8 @@ function AstrolabeCeleste3D({
     <div style={{ position: 'relative', width: '100%', aspectRatio: '540 / 248' }}>
       <canvas
         ref={canvasRef}
-        width={1080}
-        height={496}
+        width={Math.round(540 * ECHELLE_ASTROLABE)}
+        height={Math.round(248 * ECHELLE_ASTROLABE)}
         aria-hidden="true"
         style={{
           position: 'absolute',

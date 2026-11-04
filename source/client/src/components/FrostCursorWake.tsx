@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { dprDecor } from '../utils/sobriete';
 
 /** JOA-014 — atlas local de facettes et brume, pool borné, physique en delta temps.
  * Aucun canvas/gradient/objet particule créé dans RAF. Montage unique ; la prop
@@ -60,7 +61,7 @@ export function FrostCursorWake({active}:{active:boolean}){
     let dpr=1,w=0,h=0,raf=0,previousTime=0,cursor=0,lastX=-999,lastY=-999,lastSpawn=0;
     const clear=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,el.width,el.height);};
     const stop=()=>{cancelAnimationFrame(raf);raf=0;previousTime=0;for(let i=0;i<CAPACITY;i++)pool[i]!.alive=false;clear();el.dataset.particles='0';};
-    const resize=()=>{if(w&&innerWidth===w&&innerHeight<=h)return;dpr=Math.min(devicePixelRatio||1,1.5);h=innerWidth===w?Math.max(h,innerHeight):innerHeight;w=innerWidth;el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=`${w}px`;el.style.height=`${h}px`;stop();};
+    const resize=()=>{if(w&&innerWidth===w&&innerHeight<=h)return;dpr=dprDecor(1.5);h=innerWidth===w?Math.max(h,innerHeight):innerHeight;w=innerWidth;el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=`${w}px`;el.style.height=`${h}px`;stop();};
     const tick=(now:number)=>{
       raf=0;if(!activeRef.current||reduced.matches||document.hidden){stop();return;}
       const step=previousTime?Math.min(2.4,(now-previousTime)/16.667):1;previousTime=now;clear();

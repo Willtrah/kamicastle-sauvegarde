@@ -1,3 +1,4 @@
+import { dprDecor, enDefilement, partDecor, pasDecor } from '../utils/sobriete';
 import { useEffect, useRef } from 'react';
 
 interface Star {
@@ -159,7 +160,8 @@ export function CosmosCanvas({
     // Sur téléphone, la barre d'adresse qui se replie au défilement déclenche « resize » : on ne
     // réalloue la toile que si la largeur change ou si la hauteur grandit (elle garde la plus grande).
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Sobriété : 1,25 pixel par point sur téléphone (le ciel est flou par nature), 2 sur ordinateur.
+      const dpr = dprDecor(2);
       if (W && window.innerWidth === W && window.innerHeight <= H && cv.width && cv.width === Math.floor(W * dpr)) return;
       H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight;
       W = window.innerWidth;
@@ -777,7 +779,7 @@ export function CosmosCanvas({
     };
 
     // Stars
-    const STAR_COUNT = 260;
+    const STAR_COUNT = partDecor(260);
     const stars: Star[] = Array.from({ length: STAR_COUNT }, (_, i) => {
       const z =
         i < 52
@@ -803,7 +805,7 @@ export function CosmosCanvas({
 
     // Ice Crystals (Snowflakes + Hexagonal H2O Molecules + Diamond Shards + 999Hz Quantum Cubes)
     // Sur téléphone, moins de cristaux (chacun a son halo dégradé à chaque image) : l'écran est aussi plus petit.
-    const ICE_COUNT = 176;
+    const ICE_COUNT = partDecor(176);
     const iceCrystals: IceCrystal[] = Array.from({ length: ICE_COUNT }, (_, i) => {
       const z = i < 18 ? 0.95 + Math.random() * 0.45 : 0.35 + Math.random() * 0.75;
       const type: IceCrystal['type'] =
@@ -837,7 +839,7 @@ export function CosmosCanvas({
     });
 
     // Floating organic luminous spores (standard mode)
-    const SPORE_COUNT = 24;
+    const SPORE_COUNT = partDecor(24);
     const spores: Spore[] = Array.from({ length: SPORE_COUNT }, (_, i) => {
       const hues = [206, 342, 268, 38];
       return {
@@ -1026,7 +1028,7 @@ export function CosmosCanvas({
 
     let precedent = 0;
     const sprites = new Map<string, { cv: HTMLCanvasElement; demi: number } | null>();
-    const dprSprite = Math.min(window.devicePixelRatio || 1, 2);
+    const dprSprite = dprDecor(2);
     const spriteDe = (type: string, rayon: number) => {
       const r = Math.round(rayon * 2) / 2;
       const cle = `${type}:${r}`;
@@ -1059,8 +1061,9 @@ export function CosmosCanvas({
     const draw = (now: number) => {
       raf = 0;
       if (reduced.matches || document.hidden) return;
-      // 30 images par seconde au plus ; le temps suit l'horloge, pas le nombre d'images.
-      if (precedent && now - precedent < 31) { raf = requestAnimationFrame(draw); return; }
+      // 30 images par seconde au plus (24 sur téléphone) ; le temps suit l'horloge, pas le nombre d'images.
+      // Pendant le défilement du doigt, le ciel garde son image : le défilement passe en premier.
+      if (precedent && (now - precedent < pasDecor(30) || enDefilement(now))) { raf = requestAnimationFrame(draw); return; }
       // k : vitesse d'origine (pensée pour 60 i/s) quelle que soit la cadence.
       const k = precedent ? Math.min(3, (now - precedent) / 16.7) : 1;
       t += 0.016 * k;
@@ -1224,7 +1227,7 @@ export function CosmosCanvas({
       if (ice) {
         // 5a–5d. Le paysage (aurores, montagnes, lac, grands cristaux) bouge lentement : il est peint sur
         // son propre calque, 15 fois par seconde, à la définition de l'écran (aussi net qu'avant), puis recopié.
-        const echelle = Math.min(window.devicePixelRatio || 1, 2);
+        const echelle = dprDecor(2);
         if (paysageCtx && (now - paysageMaj > 66 || paysageW !== W || paysageH !== H || paysageE !== echelle)) {
           paysageMaj = now;
           if (paysageW !== W || paysageH !== H || paysageE !== echelle) {

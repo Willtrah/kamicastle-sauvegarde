@@ -24,6 +24,7 @@ import {
 } from '../nexus';
 import { InterrupteurMode } from './Modes';
 import { BoutonTeinte } from './BoutonTeinte';
+import { dprScene, enDefilement, pasScene } from '../utils/sobriete';
 
 interface CubeOffre {
   x: number; y: number; z: number; vx: number; vy: number; vz: number;
@@ -152,7 +153,7 @@ export function Hologramme999({
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, px: -1, py: -1 };
     const resize = () => {
       const parent = cv.parentElement;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = dprScene(2);
       W = Math.max(280, Math.round(parent?.clientWidth || 500));
       H = Math.max(240, Math.round(parent?.clientHeight || 286));
       cv.width = W * dpr; cv.height = H * dpr;
@@ -228,7 +229,11 @@ export function Hologramme999({
 
     let t = 0;
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const render = () => {
+    let derniereImage = 0;
+    const render = (maintenantMs: number = performance.now()) => {
+      // Sobriété : 30 images par seconde au plus sur téléphone ; image gardée pendant le défilement.
+      if (maintenantMs - derniereImage < pasScene(60) || (derniereImage > 0 && enDefilement(maintenantMs))) { raf = requestAnimationFrame(render); return; }
+      derniereImage = maintenantMs;
       const curFusion = fusionRef.current;
       const chaos = Math.min(1, Math.max(0, (curFusion - 100) / 899));
       const overdrive = curFusion > 1000 ? Math.log10(curFusion / 1000) : 0;
