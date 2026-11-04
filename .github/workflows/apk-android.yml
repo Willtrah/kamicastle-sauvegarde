@@ -1,0 +1,22 @@
+name: Application Android hors-ligne
+# Construit Kami.apk (site complet embarqué) depuis la branche apk-android. Ne publie rien sur le serveur.
+on:
+  push:
+    branches: ['apk-android']
+    paths: ['android/**', '.github/workflows/apk-android.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Construire
+        working-directory: android
+        run: gradle --no-daemon assembleRelease
+      - uses: actions/upload-artifact@v4
+        with: { name: kami-apk, path: android/app/build/outputs/apk/release/*.apk }
