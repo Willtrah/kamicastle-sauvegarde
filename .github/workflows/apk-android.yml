@@ -35,9 +35,20 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
+      - name: Clé de signature (cache des Actions, jamais dans Git)
+        uses: actions/cache@v4
+        with: { path: ~/.kami-signature, key: kami-apk-signature-v1 }
+      - name: Créer la clé si elle n'existe pas encore
+        run: |
+          mkdir -p ~/.kami-signature && chmod 700 ~/.kami-signature
+          if [ ! -f ~/.kami-signature/kami.p12 ]; then
+            head -c 32 /dev/urandom | base64 | tr -d '/+=' > ~/.kami-signature/mdp
+            keytool -genkeypair -storetype PKCS12 -keystore ~/.kami-signature/kami.p12 -alias kami -keyalg RSA -keysize 3072 -validity 18250 \
+              -storepass "$(cat ~/.kami-signature/mdp)" -keypass "$(cat ~/.kami-signature/mdp)" -dname "CN=Kami, O=Kami Castle, C=FR" > /dev/null
+          fi
       - name: Construire l'APK
         working-directory: android
-        run: gradle --no-daemon assembleRelease
+        run: KAMI_KEYSTORE="$HOME/.kami-signature/kami.p12" KAMI_MDP="$(cat ~/.kami-signature/mdp)" gradle --no-daemon assembleRelease
       - name: Ranger l'APK sur la branche
         run: |
           mkdir -p apk && cp android/app/build/outputs/apk/release/*.apk apk/Kami.apk
