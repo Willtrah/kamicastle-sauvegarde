@@ -51,8 +51,14 @@ export const MOTS_SPECIALITE: Record<Specialite, MotsSpecialite> = {
   },
 };
 
-/** Expressions qui contiennent un mot-clé sans parler du métier (retirées avant l'analyse). */
-export const FAUX_AMIS = ["uv mapping", "mapping uv", "texture mapping", "tone mapping", "data mapping", "mapping de donnees"];
+/** Expressions qui contiennent un mot-clé sans parler du métier (retirées avant l'analyse).
+ *  Les poseurs du bâtiment (« métreur poseur », « poseur de menuiseries »…) ne sont pas des poseurs d'animation. */
+export const FAUX_AMIS = [
+  "uv mapping", "mapping uv", "texture mapping", "tone mapping", "data mapping", "mapping de donnees",
+  "metreur poseur", "monteur poseur", "menuisier poseur", "poseur menuisier", "poseur installateur",
+  "poseur de menuiserie*", "poseur menuiserie*", "poseur en menuiserie*", "poseur de fenetre*", "poseur de cuisine*",
+  "poseur de sol*", "poseur de carrelage", "poseur de parquet*", "poseur de canalisation*",
+];
 
 /* ------------------------------------------------------------------ */
 /* Logiciels                                                           */

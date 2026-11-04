@@ -3,6 +3,7 @@ import { useMatiereCarte } from './useMatiereCarte';
 import { LettreDialogue } from './Lettre';
 import type { OffreAnalysee, Statut } from '../../../shared/types';
 import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_TELETRAVAIL } from '../../../shared/types';
+import { formaterSalaire, salaireDeOffre } from '../../../shared/salaires';
 
 export const dateLisible = (s: string | null) =>
   s ? new Date(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Non précisée';
@@ -98,6 +99,7 @@ export function OffreCarte({
   const { elRef, glRef } = useMatiereCarte(vedette ? 1.4 : 2);
   const [lettre, setLettre] = useState(false);
   const reelle = o.origine !== 'exemple' && Boolean(o.urlOrigine);
+  const salaire = salaireDeOffre(o);
 
   return (
     <article
@@ -142,6 +144,7 @@ export function OffreCarte({
             <span>
               {LIBELLE_CONTRAT[o.contrat]} · {LIBELLE_TELETRAVAIL[o.teletravail]}
             </span>
+            {salaire && <span className="metadata-salaire">Salaire publié{'\u202f'}: {formaterSalaire(salaire)}</span>}
           </div>
         </div>
         {afficherScore ? <Score offre={o} /> : <p className="muted">{o.datePublication ? 'Publiée le ' : 'Repérée le '}{dateLisible(o.datePublication ?? o.dateCollecte)}</p>}

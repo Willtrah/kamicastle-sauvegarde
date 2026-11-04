@@ -96,7 +96,7 @@
 .offer-panel .fit dd { font-size:.95rem; line-height:1.6; }
 .offer-panel .badge { font-size:.7rem; }
 .tri-bascule button { min-height:44px; padding-inline:12px; }
-.tri-bascule button[aria-pressed="true"] { color:var(--paper); background:var(--ink); box-shadow:none; }
+.tri-bascule button[aria-pressed="true"] { color:var(--sheet); background:var(--ink); box-shadow:none; }
 .tabs a.add .plus { color:#24152f; }
 .offer-panel .card-botanical-watermark { opacity:.08; }
 .offer-panel .score-block { background:transparent; border-color:transparent; }

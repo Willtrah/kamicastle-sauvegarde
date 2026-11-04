@@ -46,9 +46,11 @@ import { Chambre, Dock } from './studio/Chambre';
 import { useVeille } from './useVeille';
 import { VeilleLigne } from './components/VeilleLigne';
 import { noterConsultee } from './utils/consultees';
+import { Salaires } from './components/Salaires';
+import { formaterEquivalent, formaterSalaire, noteSalaireDeOffre, salaireDeOffre, trierParSalaire } from '../../shared/salaires';
 
 function Icon({ nom }: { nom:string }) {
-  const paths:Record<string,string>={atelier:'M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-1-1.5-1-2.6 0-1 .8-1.6 1.9-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8ZM7.5 11.2h.01M10 7.4h.01M14.5 7.4h.01',today:'M3 18h18M7 18a5 5 0 0 1 10 0M12 4v3M4 8l2 2M20 8l-2 2',offres:'M4 7h13v14H4zM8 3h13v14',ajouter:'M12 5v14M5 12h14',contacts:'M3 5h18v14H3zM3 6l9 7 9-7',profil:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M5 21a7 7 0 0 1 14 0',theme:'M3 8h11v8H3zM14 10l7-3v10l-7-3M7 12h1'};
+  const paths:Record<string,string>={atelier:'M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-1-1.5-1-2.6 0-1 .8-1.6 1.9-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8ZM7.5 11.2h.01M10 7.4h.01M14.5 7.4h.01',today:'M3 18h18M7 18a5 5 0 0 1 10 0M12 4v3M4 8l2 2M20 8l-2 2',offres:'M4 7h13v14H4zM8 3h13v14',ajouter:'M12 5v14M5 12h14',contacts:'M3 5h18v14H3zM3 6l9 7 9-7',profil:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M5 21a7 7 0 0 1 14 0',salaires:'M3 6.5h18v11H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5M6.5 9.5v5M17.5 9.5v5',theme:'M3 8h11v8H3zM14 10l7-3v10l-7-3M7 12h1'};
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[nom]??paths.offres}/></svg>;
 }
 /** Icône Nexus — hexagone quantique */
@@ -86,7 +88,10 @@ function SakuraIcon() {
     </svg>
   );
 }
-const navigation=[['today','Aujourd’hui'],['offres','Offres'],['ajouter','Ajouter'],['atelier','Atelier'],['contacts','Contacts'],['profil','Profil']] as const;
+// « Salaires » et « Contacts » : colonne latérale sur ordinateur ; au téléphone, on y entre depuis la liste des offres.
+const navigation=[['today','Aujourd’hui'],['offres','Offres'],['salaires','Salaires'],['ajouter','Ajouter'],['atelier','Atelier'],['contacts','Contacts'],['profil','Profil']] as const;
+/** « Selon profil ou expérience » → « selon profil ou expérience », pour une parenthèse. */
+const minuscule=(s:string)=>s.charAt(0).toLocaleLowerCase('fr-FR')+s.slice(1);
 function ContactsPublies({offre,copier}:{offre:Offre;copier:(s:string)=>void}) {
   if(offre.origine==='exemple') return <p>Aucun contact réel : offre EXEMPLE.</p>;
   return <><p className="muted">{offre.contactsNote||'Uniquement les coordonnées présentes dans l’annonce.'}</p>{!offre.contacts.length?<p>Aucune coordonnée publiée dans le texte disponible. Consultez l’annonce.</p>:<ul className="contacts-list">{offre.contacts.map((c,i)=><li key={i}><span>{c.type==='email'?'E-mail publié':c.type==='telephone'?'Téléphone publié':c.type==='nom'?'Nom publié':'Lien publié'}<strong>{c.valeur}</strong></span>{c.type==='lien_candidature'?<a className="btn" href={c.valeur} target="_blank" rel="noopener noreferrer">Ouvrir le lien</a>:<button className="btn" onClick={()=>copier(c.valeur)}>Copier<span className="sr-only"> {c.valeur}</span></button>}</li>)}</ul>}</>;
@@ -107,7 +112,7 @@ export default function App() {
   const [local,setLocal]=useState(lecture.etat), [storageError,setStorageError]=useState(lecture.erreur);
   const visitePrecedente=useRef(lecture.etat.derniereVisite);
   const [donnees,setDonnees]=useState<OffresFichier|null>(null), [sources,setSources]=useState<SourcesFichier|null>(null);
-  const [dataError,setDataError]=useState(''), [demo,setDemo]=useState(false), [tri,setTri]=useState<'score'|'recent'>('recent');
+  const [dataError,setDataError]=useState(''), [demo,setDemo]=useState(false), [tri,setTri]=useState<'score'|'recent'|'salaire'>('recent');
   const [f,setF]=useState<Filtres>(filtresInitiaux), [notice,setNotice]=useState('');
   const [selection,setSelection]=useState(false);
   const [filtersOpen,setFiltersOpen]=useState(false);
@@ -242,7 +247,8 @@ export default function App() {
   const copier=async(s:string)=>{try{await navigator.clipboard.writeText(s);setNotice('Coordonnée copiée.');}catch{setNotice('Copie indisponible : sélectionnez le texte pour le copier.');}};
   const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...(offresVeille??reelles).filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyserOffre(o,profil)}));},[donnees,offresVeille,local.imports,demo]);
   const archives=useMemo(()=>dedoublonner(historique).filter(o=>!toutes.some(a=>memeOffre(a,o))).map(o=>({...o,analyse:analyserOffre(o,profil)})).sort(ordrePublication),[historique,toutes]);
-  const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordrePublication):l;},[toutes,f,local.statuts,selection,tri]);
+  const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordrePublication):tri==='salaire'?trierParSalaire(l,ordrePublication):l;},[toutes,f,local.statuts,selection,tri]);
+  const visiblesChiffrees=tri==='salaire'?visibles.filter(o=>salaireDeOffre(o)).length:0;
   const nouvelles=toutes.filter(o=>o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)).length, pertinentes=toutes.filter(o=>o.analyse.poseCle).length, sauvees=toutes.filter(o=>local.statuts[o.id]==='a_regarder').length;
   const filtre=<K extends keyof Filtres>(k:K,v:Filtres[K])=>setF(current=>({...current,[k]:v}));
   const detailId=route.startsWith('offre/')?route.slice(6):null, detail=detailId?[...toutes,...archives].find(o=>o.id===detailId):null;
@@ -250,7 +256,7 @@ export default function App() {
   useEffect(()=>{if(detail&&detail.origine!=='exemple')noterConsultee(detail.id);},[detail?.id]);
   const [routeBase='',sousRoute='']=route.split('/');
   const page=detailId?'detail':routeBase==='atelier'||routeBase==='chambre'?routeBase:navigation.some(([id])=>id===route)||route==='sources'?route:'inconnue';
-  const titres:Record<string,string>={atelier:'L’atelier de Kami',chambre:'La chambre de Kami',today:'Opportunités du jour',offres:'Toutes les offres',contacts:'Les contacts publiés',profil:'Le profil & le CV',ajouter:'Ajouter une annonce',sources:'État des sources',detail:detail?.titre.replace(/^\[EXEMPLE\] /,'')??'Offre introuvable',inconnue:'Page introuvable'};
+  const titres:Record<string,string>={atelier:'L’atelier de Kami',chambre:'La chambre de Kami',today:'Opportunités du jour',offres:'Toutes les offres',contacts:'Les contacts publiés',salaires:'Les salaires publiés',profil:'Le profil & le CV',ajouter:'Ajouter une annonce',sources:'État des sources',detail:detail?.titre.replace(/^\[EXEMPLE\] /,'')??'Offre introuvable',inconnue:'Page introuvable'};
   const analyser=(e:FormEvent)=>{e.preventDefault();setImportError('');try{setApercu(preparerImport(saisie,new Date().toISOString()));}catch(e){setApercu(null);setImportError(e instanceof Error&&!e.message.startsWith('[')?e.message:'Vérifiez le lien HTTP(S), le titre et le texte.');}};
   const importer=()=>{if(!apercu)return;if(toutes.some(o=>memeOffre(o,apercu))){setImportError('Cette annonce est déjà présente. Aucun doublon ajouté.');return;}if(enregistrer(avecImport(local,apercu))){location.hash=`offre/${apercu.id}`;setApercu(null);setSaisie({titre:'',entreprise:'',url:'',texte:''});setNotice('Annonce enregistrée localement, non vérifiée. Aucun envoi.');}};
   const saisir=(k:keyof ImportSaisie,v:string)=>{setSaisie(s=>({...s,[k]:v}));setApercu(null);};
@@ -294,7 +300,7 @@ export default function App() {
     <a className="skip" href="#contenu" onClick={e=>{e.preventDefault();heading.current?.focus();}}>Aller au contenu</a>
     <nav className="tabs" aria-label="Navigation principale">
       <a className="nav-brand" href="#today" aria-label="Kami, accueil" onClick={sceauKami}><SignatureKami poseCle={pertinentes>0} animation={false}/><span>Veille emploi</span></a>
-      {navigation.map(([id,label])=><a key={id} aria-label={label} className={id==='ajouter'?'add':id==='contacts'?'nav-secondary':''} href={`#${id}`} aria-current={page===id||(id==='offres'&&page==='detail')||(id==='profil'&&page==='sources')?'page':undefined}><span className={id==='ajouter'?'plus':''}><Icon nom={id}/></span><span>{label}</span></a>)}
+      {navigation.map(([id,label])=><a key={id} aria-label={label} className={id==='ajouter'?'add':id==='contacts'||id==='salaires'?'nav-secondary':''} href={`#${id}`} aria-current={page===id||(id==='offres'&&page==='detail')||(id==='profil'&&page==='sources')?'page':undefined}><span className={id==='ajouter'?'plus':''}><Icon nom={id}/></span><span>{label}</span></a>)}
       <ul className="nav-note" aria-label="Spécialités suivies">{SPECIALITES.map(s=><li key={s}><i className={`dot ${s}`}/>{LIBELLE_SPECIALITE[s]}</li>)}</ul>
     </nav>
     <main id="contenu" data-page={page} data-dock={admin ? 'true' : 'false'} className={`shell${freezing&&!decorPause?' is-shaking':''}${edition?' est-edition':''}`}>
@@ -401,7 +407,7 @@ export default function App() {
         </section>}
       </div>
       {presentation!=='lecture'&&!enBureau&&<Pellicule offres={toutes} depuisVisite={visitePrecedente.current??null} onToutVoir={()=>{setTri('recent');setF(filtresInitiaux);setSelection(false);location.hash='#offres';}}/>}
-      </>:(page==='atelier'||page==='chambre')?null:<section className="page-heading"><p className="page-context">{page==='offres'?`${visibles.length} résultat(s) dans la sélection`:page==='detail'?'Feuille d’exposition 24 ips':'Atelier Studio'}</p><h1 tabIndex={-1} ref={heading}>{titres[page]}</h1>{page==='offres'&&<VeilleLigne vue={veille} actualiser={actualiserVeille}/>}</section>}
+      </>:(page==='atelier'||page==='chambre')?null:<section className="page-heading"><p className="page-context">{page==='offres'?`${visibles.length} résultat(s) dans la sélection`:page==='detail'?'Feuille d’exposition 24 ips':page==='salaires'?'Rémunérations publiées':'Atelier Studio'}</p><h1 tabIndex={-1} ref={heading}>{titres[page]}</h1>{page==='offres'&&<VeilleLigne vue={veille} actualiser={actualiserVeille}/>}</section>}
       {page==='atelier'&&<Atelier sous={sousRoute} headingRef={heading}/>}
       {page==='chambre'&&<Chambre headingRef={heading} offres={toutes}/>}
       {(page==='today'||page==='offres')&&<div className="board">
@@ -423,16 +429,18 @@ export default function App() {
           </details>
           <div className="results-heading">
             <h2>{selection?'Ma sélection':accueil?'À l’affiche':'Les résultats'} <span>{visibles.length}</span></h2>
-            <p className="results-ordre">{tri==='recent'?(accueil&&immersif&&visibles.length>nbAccueil?`Les ${nbAccueil} plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):(accueil&&immersif&&visibles.length>nbAccueil?`Les ${nbAccueil} meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
+            <p className="results-ordre">{tri==='recent'?(accueil&&immersif&&visibles.length>nbAccueil?`Les ${nbAccueil} plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):tri==='salaire'?(visiblesChiffrees?`${pluriel(visiblesChiffrees,'salaire publié','salaires publiés')} sur ${visibles.length}, du plus élevé au moins élevé`:'Aucune de ces annonces ne publie de salaire'):(accueil&&immersif&&visibles.length>nbAccueil?`Les ${nbAccueil} meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
             <div className="results-heading-actions">
               <div className="tri-bascule" role="group" aria-label="Ordre des annonces">
                 <button type="button" aria-pressed={tri==='score'} onClick={()=>setTri('score')}>Meilleur score</button>
                 <button type="button" aria-pressed={tri==='recent'} onClick={()=>setTri('recent')}>Plus récentes</button>
+                <button type="button" aria-pressed={tri==='salaire'} onClick={()=>setTri('salaire')}>Salaire</button>
               </div>
               <button type="button" className={`selection-filter-pill ${selection?'is-active':''}`} aria-pressed={selection} onClick={()=>setSelection(v=>!v)}>
                 <span aria-hidden="true">★</span> <span className="selection-texte">Ma sélection</span> <strong>{sauvees}</strong>
               </button>
               {accueil&&<a className="text-link" href="#offres">Toutes les offres</a>}
+              <a className="text-link" href="#salaires">Salaires publiés</a>
             </div>
           </div>
           {!visibles.length?<section className="empty panel"><KamiStatique poseCle={false} className="empty-kami"/><h2>{toutes.length===0?'Aucune annonce vérifiée pour le moment':'Aucune offre dans cette sélection'}</h2><p>{toutes.length===0?'La veille relit les sources toutes les six heures et n’affiche que des annonces dont le lien répond encore. Revenez bientôt, ou ajoutez une annonce à la main.':'Ajustez vos filtres ou élargissez la recherche pour explorer toutes les opportunités.'}</p><button className="btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Effacer les filtres</button><a className="btn primary" href="#ajouter">Ajouter une annonce</a></section>:<div className="offers" onPointerOver={event=>{if(!ice||event.pointerType!=='mouse')return;const card=event.target instanceof Element?event.target.closest('.offer-panel, .fiche'):null;const from=event.relatedTarget instanceof Node?event.relatedTarget:null;if(card&&event.currentTarget.contains(card)&&(!from||!card.contains(from)))playIceCrackHoverSound();}}>{(accueil&&immersif?visibles.slice(0,nbAccueil):visibles).map((o,i)=>immersif?<FicheOffre key={o.id} offre={o} afficherScore={tri==='score'} statut={local.statuts[o.id]??'nouvelle'} nouveau={o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)} onStatut={s=>statut(o.id,s)}/>:<OffreCarte key={o.id} offre={o} afficherScore={tri==='score'} vedette={accueil&&i===0} statut={local.statuts[o.id]??'nouvelle'} nouveau={o.origine!=='exemple'&&(!visitePrecedente.current||o.dateCollecte>visitePrecedente.current)} onStatut={s=>statut(o.id,s)}/>)}</div>}
@@ -445,7 +453,7 @@ export default function App() {
         <ActionsCandidature key={detail.id} offre={detail} />
         <div className="detail-grid">
           <div className="detail-main">
-            <section className="panel detail-summary"><Perforations/><div><p className="badge">{detail.analyse.poseCle?'✦ Pose Clé':LIBELLE_CONTRAT[detail.contrat]}</p><h2>{detail.entreprise.replace(/\s*\(fictif\)/gi,'')}</h2><p>{[detail.lieu.ville,detail.lieu.pays].filter(Boolean).join(', ')} / {LIBELLE_CONTRAT[detail.contrat]} / {LIBELLE_TELETRAVAIL[detail.teletravail]}</p><p className="muted">Publication : {dateLisible(detail.datePublication)}<br/>Analyse : {dateLisible(detail.dateCollecte)}</p></div><Score offre={detail}/></section>
+            <section className="panel detail-summary"><Perforations/><div><p className="badge">{detail.analyse.poseCle?'✦ Pose Clé':LIBELLE_CONTRAT[detail.contrat]}</p><h2>{detail.entreprise.replace(/\s*\(fictif\)/gi,'')}</h2><p>{[detail.lieu.ville,detail.lieu.pays].filter(Boolean).join(', ')} / {LIBELLE_CONTRAT[detail.contrat]} / {LIBELLE_TELETRAVAIL[detail.teletravail]}</p>{(()=>{const s=salaireDeOffre(detail),n=s?null:noteSalaireDeOffre(detail);return <p className="detail-salaire">{s?<><strong>Salaire publié</strong>{'\u202f'}: {formaterSalaire(s)}{(s.devise!=='EUR'||s.periode!=='an')&&<>, soit {formaterEquivalent(s)}</>}.</>:<>Salaire non indiqué dans l’annonce{n&&<> ({minuscule(n)})</>}.</>} <a className="text-link" href="#salaires">Comparer les salaires</a></p>;})()}<p className="muted">Publication : {dateLisible(detail.datePublication)}<br/>Analyse : {dateLisible(detail.dateCollecte)}</p></div><Score offre={detail}/></section>
             <section className="panel sheet"><h2>Pourquoi ce score ?</h2><p className="muted">Cinq critères issus de l’annonce et du profil studio de Joanna Albert.</p>
               <div className="exposure"><div className="exposure-head" aria-hidden="true"><span>Critère</span><span>L’annonce demande</span><span>Le CV indique</span></div>
                 {detail.analyse.criteres.map(c=><article key={c.cle}><div className="criterion-title"><h3>{c.nom}</h3><strong>{c.points} / {c.max}</strong><span className="cells" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} className={i<Math.round(c.points/Math.max(c.max,1)*12)?'on':''}/>)}</span></div><dl><div><dt>L’annonce demande</dt><dd>{c.demande}</dd></div><div><dt>Le CV indique</dt><dd>{c.possede}</dd></div></dl>{c.notes.length>0&&<div className="notes">{c.notes.map((n,i)=><p className="calculation" key={i}>{n}</p>)}</div>}</article>)}
@@ -459,6 +467,7 @@ export default function App() {
           </aside>
         </div>
       </>:<section className="empty panel"><p>Offre introuvable dans la sélection actuelle.</p><a className="btn" href="#offres">Retour aux offres</a></section>)}
+      {page==='salaires'&&<Salaires offres={toutes}/>}
       {page==='contacts'&&<><p className="intro">Coordonnées publiées dans les annonces.</p>{toutes.filter(o=>o.origine!=='exemple'&&o.contacts.length).map(o=><section className="panel" key={o.id}><h2>{o.entreprise.replace(/\s*\(fictif\)/gi,'')}</h2><a className="text-link" href={`#offre/${o.id}`}>{o.titre.replace(/^\[EXEMPLE\]\s*/i,'')}</a><ContactsPublies offre={o} copier={s=>void copier(s)}/></section>)}{!toutes.some(o=>o.origine!=='exemple'&&o.contacts.length)&&<section className="empty panel"><KamiStatique poseCle={false} className="empty-kami"/><h2>Aucun contact direct enregistré</h2><p>Ajoutez une annonce contenant les coordonnées d’un studio ou d’un recruteur pour les retrouver ici.</p><a className="btn primary" href="#ajouter">Ajouter une annonce</a></section>}</>}
       {page==='profil'&&<>
         <section className="panel profile-intro"><Perforations/><h2>{profil.identite.prenom_nom}</h2><p className="profile-title">{profil.identite.titre_cv}</p><p className="muted">Profil artistique &amp; technique — Animation 2D, Layout Posing &amp; Vidéo Mapping.</p><p>{profil.identite.disponibilite}</p><p>{profil.identite.modalites}</p><a className="btn" href="#sources">Voir l’état des sources</a></section>

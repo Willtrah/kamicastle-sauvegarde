@@ -45,6 +45,14 @@ describe('FicheOffre', () => {
     expect(screen.queryByText('À vérifier')).toBeNull();
   });
 
+  it('affiche le salaire publié dans l’annonce, et rien quand il n’y en a pas', () => {
+    const { rerender } = render(<FicheOffre offre={{ ...offre(), id: 'fiche-avec-salaire', description: 'Salaire : 2 200 € brut par mois.' }} statut="nouvelle" nouveau={false} />);
+    expect(screen.getByText('Salaire')).toBeTruthy();
+    expect(document.querySelector('.fiche-salaire dd')?.textContent?.replace(/[  ]/g, ' ')).toBe('2 200 € brut par mois');
+    rerender(<FicheOffre offre={offre()} statut="nouvelle" nouveau={false} />);
+    expect(screen.queryByText('Salaire')).toBeNull();
+  });
+
   it('ouvre la fiche complète et garde la sélection', () => {
     const onStatut = vi.fn();
     render(<FicheOffre offre={offre()} statut="nouvelle" nouveau={false} onStatut={onStatut} />);
