@@ -880,6 +880,7 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
   - Correctif de score (zone Codex, bug bloquant pour le classement) : « métreur poseur » et autres poseurs du bâtiment ajoutés aux faux amis ; trois annonces de menuiserie (UNAFERM) comptaient comme layout posing à 71 %. Seules ces trois annonces changent sur la collecte du jour.
   - Correctif de lisibilité : en Lecture avec le thème sombre, le bouton choisi du tri (« Plus récentes ») était écrit presque noir sur encre (contraste 1,3:1) ; il prend la couleur de la feuille.
 - Données du jour : 8 annonces sur 168 publient un salaire (Disney 79 400 à 113 300 $ par an, A Productions 28 080 à 31 200 £ par an, Caribara 150 à 160 € brut par jour…), 14 des 160 autres en disent un mot.
-- Tests : `shared/salaires.test.ts` (35 cas : montants, exclusions, notes, équivalents, classement, tri), `Salaires.test.tsx`, cas ajoutés à `FicheOffre.test.tsx` et `score.test.ts`.
+- Tests : `shared/salaires.test.ts` (35 cas : montants, exclusions, notes, équivalents, classement, tri), `Salaires.test.tsx`, cas ajoutés à `FicheOffre.test.tsx` et `score.test.ts`. Branches d'essai : construction réussie, `tsc --noEmit` sans erreur, 237 tests Vitest (30 fichiers). Captures du site construit avec la veille du jour (393 px et 1440 px, Lecture et Immersion, clair et sombre) : aucun débordement horizontal.
+- Constat hors périmètre : en Lecture avec le thème sombre, d'autres commandes restent sombres sur fond sombre (champ de recherche, « Annonce d'origine », « Garder », pastille de sélection) ; à reprendre à part.
 - Reste : la détection ne lit que le texte collecté ; une annonce qui ne publie son salaire que sur une page liée reste « non indiquée ».
 
