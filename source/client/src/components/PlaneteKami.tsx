@@ -10,6 +10,7 @@ import { useStudio } from '../studio/Studio';
 import { commenter } from '../../../shared/commentaires-planete';
 import { casseTitre } from '../../../shared/texte-fr';
 import './planete-kami.css';
+import { dprScene, enDefilement, pasScene } from '../utils/sobriete';
 
 /**
  * Planète Kami — la scène du mode Nexus.
@@ -572,7 +573,7 @@ function Planete({ offres, depuisVisite }: Props) {
 
     const mesurer = () => {
       W = el.clientWidth || 1; H = el.clientHeight || 1;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = dprScene(2);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       const reserve = (bas.current?.offsetHeight ?? 150) + 22, haut = 72;
       const dispo = H - haut - reserve;
@@ -723,10 +724,14 @@ function Planete({ offres, depuisVisite }: Props) {
     const io = new IntersectionObserver(([e]) => { visible = Boolean(e?.isIntersecting); }, { threshold: 0.01 });
     io.observe(el);
 
-    let raf = 0, tAvant = 0;
-    const image = () => {
+    let raf = 0, tAvant = 0, derniereImage = 0;
+    const image = (maintenantMs: number = performance.now()) => {
       raf = requestAnimationFrame(image);
       if (!visible || document.hidden || !fond || !corps) return;
+      // Sobriété : 30 images par seconde au plus sur téléphone (60 sur ordinateur), et la planète garde
+      // son image pendant le défilement du doigt ; le temps de l'animation suit l'horloge.
+      if (maintenantMs - derniereImage < pasScene(60) || (derniereImage > 0 && enDefilement(maintenantMs))) return;
+      derniereImage = maintenantMs;
       const t = horloge();
       const dt = Math.min(0.05, Math.max(0, t - tAvant)); tAvant = t;
       // Ce qui est dessiné (fanions, ballons, nuages, scintillements) avance par paliers, à 12 images/s, comme en animation.

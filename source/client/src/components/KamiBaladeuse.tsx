@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { enDefilement, pasScene } from '../utils/sobriete';
 import type { OffreAnalysee, Specialite } from '../../../shared/types';
 import { ecrireFusion, lireFusion, reinitialiserFusionZero, type TeinteNexus } from '../nexus';
 import { ouvrirTiroirChambre } from '../studio/Chambre';
@@ -353,8 +354,12 @@ export function KamiBaladeuse({
     let raf = 0;
     const t0 = performance.now();
     let dernierTrail = 0;
+    let derniereImage = 0;
 
     const loop = (now: number) => {
+      // Sobriété : 30 images par seconde au plus sur téléphone ; Kami garde sa pose pendant le défilement.
+      if (now - derniereImage < pasScene(60) || (derniereImage > 0 && enDefilement(now))) { raf = requestAnimationFrame(loop); return; }
+      derniereImage = now;
       if (!document.hidden && !dragRef.current.actif && now >= pauseJusquaRef.current) {
         const t = (now - t0) * 0.001;
         const mobile = window.innerWidth < 640;

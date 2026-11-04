@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { dprDecor } from '../../utils/sobriete';
 
 /**
  * Nexus au premier plan (29 octobre 2026) : comme la Glace (cristaux) et Sakura (pétales), le Nexus répond au geste
@@ -27,7 +28,7 @@ export function NexusPremierPlan() {
     };
     const redimensionner = () => {
       if (W && window.innerWidth === W && window.innerHeight <= H) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = dprDecor(1.5);
       H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight; W = window.innerWidth;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = `${W}px`; cv.style.height = `${H}px`;

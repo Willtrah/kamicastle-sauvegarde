@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { dprDecor } from '../../utils/sobriete';
 
 /**
  * Étoiles filantes au premier plan (29 octobre 2026, demande du propriétaire : « tu faisais un clic… »).
@@ -30,7 +31,7 @@ export function EtoilesPremierPlan({ dark = true }: { dark?: boolean }) {
 
     const redimensionner = () => {
       if (W && window.innerWidth === W && window.innerHeight <= H) return; // barre d'adresse du téléphone
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = dprDecor(1.5);
       H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight; W = window.innerWidth;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = `${W}px`; cv.style.height = `${H}px`;

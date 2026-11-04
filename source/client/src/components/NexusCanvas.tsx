@@ -1,4 +1,5 @@
 import { cadenceToile } from '../utils/cadence-toile';
+import { dprDecor, partDecor } from '../utils/sobriete';
 import { useEffect, useRef } from 'react';
 import { encresNexus } from '../nexus';
 
@@ -42,7 +43,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
 
     // Netteté d'origine ; pas de réallocation quand la barre d'adresse du téléphone bouge.
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = dprDecor(2);
       if (W && window.innerWidth === W && window.innerHeight <= H && cv.width) return;
       H = window.innerWidth === W ? Math.max(H, window.innerHeight) : window.innerHeight; W = window.innerWidth;
       cv.width = W * dpr; cv.height = H * dpr;
@@ -67,7 +68,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
     let matrixCols = initCols();
 
     // ── 220 rayons vortex ─────────────────────────────────────────────────
-    const RAY_COUNT = 220;
+    const RAY_COUNT = partDecor(220);
     const rays: NRay[] = Array.from({ length: RAY_COUNT }, (_, i) => ({
       angle: (i / RAY_COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.06,
       speed: (0.14 + Math.random() * 0.48) * (i % 2 === 0 ? 1 : -0.72),
@@ -82,7 +83,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
     }));
 
     // ── 60 cubes quantiques ───────────────────────────────────────────────
-    const CUBE_COUNT = 60;
+    const CUBE_COUNT = partDecor(60);
     const cubes: NCube[] = Array.from({ length: CUBE_COUNT }, (_, i) => ({
       x: (Math.random() - 0.5) * 2.2,
       y: (Math.random() - 0.5) * 1.8,
@@ -97,7 +98,7 @@ export function NexusCanvas({ active, etiquettes }: { active: boolean; etiquette
     }));
 
     // ── 140 particules ────────────────────────────────────────────────────
-    const PARTICLE_COUNT = 140;
+    const PARTICLE_COUNT = partDecor(140);
     const particles: NParticle[] = Array.from({ length: PARTICLE_COUNT }, () => ({
       x: Math.random() * 1600,
       y: Math.random() * 1000,

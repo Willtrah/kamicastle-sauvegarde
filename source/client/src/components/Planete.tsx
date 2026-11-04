@@ -4,6 +4,7 @@ import { FRAGMENT, SOMMET } from './planete-shader';
 import { R_ANNEAU, R_ORBITE_EXTERNE, cibleVue, pointAnneau, projeter } from './planete-geometrie';
 import { InterrupteurMode } from './Modes';
 import './planete.css';
+import { dprScene } from '../utils/sobriete';
 
 const LIBELLES = ['Cut-out 2D', 'Layout & Posing', 'Vidéo Mapping'] as const;
 const COULEURS = ['#f2d49c', '#38bdf9', '#f55c94'] as const;
@@ -175,7 +176,7 @@ export function Planete({ offres, ice = false, selected, onSelect, variante = 'g
     relancer.current = demarrer;
     const redimensionner = () => {
       rect = null;
-      const dpr = Math.min(devicePixelRatio || 1, 1.75);
+      const dpr = dprScene(1.75);
       W = Math.max(1, z.clientWidth);
       z.classList.toggle('est-petit', variante === 'grand' && W < 560);
       H = Math.max(1, z.clientHeight);
