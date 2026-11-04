@@ -5,7 +5,7 @@ on:
     branches: ['apk-android']
     paths: ['android/**', '.github/workflows/apk-android.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -18,5 +18,8 @@ jobs:
       - name: Construire
         working-directory: android
         run: gradle --no-daemon assembleRelease
-      - uses: actions/upload-artifact@v4
-        with: { name: kami-apk, path: android/app/build/outputs/apk/release/*.apk }
+      - name: Ranger l'APK sur la branche
+        run: |
+          mkdir -p apk && cp android/app/build/outputs/apk/release/*.apk apk/Kami.apk
+          git config user.name claude-bot; git config user.email noreply@anthropic.com
+          git add apk/Kami.apk && git commit -m "apk construit" && git pull --rebase && git push
