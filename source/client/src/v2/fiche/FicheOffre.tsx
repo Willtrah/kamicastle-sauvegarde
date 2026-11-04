@@ -3,12 +3,14 @@ import { LettreDialogue } from '../../components/Lettre';
 import { dateLisible } from '../../components/Offre';
 import type { OffreAnalysee, Statut } from '../../../../shared/types';
 import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_TELETRAVAIL } from '../../../../shared/types';
+import { formaterSalaire, salaireDeOffre } from '../../../../shared/salaires';
 import './fiche.css';
 
 /**
  * Lot L2/L3 de la V2 : la fiche d'offre, version « feuille d'exposition ».
  * Lecture d'abord : spécialité, titre entier, studio, puis lieu · contrat · télétravail · date · source.
- * Une seule ligne d'atout et une seule ligne à vérifier, tirées de l'analyse (jamais de texte de remplissage).
+ * Une seule ligne d'atout et une seule ligne à vérifier, tirées de l'analyse (jamais de texte de remplissage),
+ * précédées du salaire quand l'annonce en publie un (shared/salaires.ts : rien n'est deviné).
  * Le score n'apparaît qu'en tri par score (demande du propriétaire) : repère latéral contenu et feuille de 24 images.
  * L'action principale ouvre la fiche complète ; « Garder » et la lettre restent accessibles.
  */
@@ -34,6 +36,7 @@ export function FicheOffre({
   const source = o.sources[0]?.nom;
   const atout = a.pointsForts[0];
   const aVerifier = a.manques[0]?.message;
+  const salaire = salaireDeOffre(o);
   const titreId = `fiche-${o.id}`;
 
   return (
@@ -57,8 +60,9 @@ export function FicheOffre({
         <h3 id={titreId} className="fiche-titre"><a href={lien}>{nettoyerTitre(o.titre)}</a></h3>
         <p className="fiche-studio">{nettoyerStudio(o.entreprise)}</p>
         <p className="fiche-meta">{[lieu, LIBELLE_CONTRAT[o.contrat], LIBELLE_TELETRAVAIL[o.teletravail], date, source].filter(Boolean).join(' · ')}</p>
-        {(atout || aVerifier) && (
+        {(salaire || atout || aVerifier) && (
           <dl className="fiche-raisons">
+            {salaire && <div className="fiche-salaire"><dt>Salaire</dt><dd>{formaterSalaire(salaire)}</dd></div>}
             {atout && <div><dt>Atout</dt><dd>{atout}</dd></div>}
             {aVerifier && <div><dt>À vérifier</dt><dd>{aVerifier}</dd></div>}
           </dl>

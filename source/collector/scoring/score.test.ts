@@ -26,6 +26,13 @@ describe('score explicable fondé sur le CV', () => {
     const a = analyserOffre(exemples.offres[11]!, profil);
     expect(a.specialites).not.toContain('video_mapping'); expect(a.score).toBeLessThanOrEqual(25);
   });
+  it('un métreur poseur du bâtiment n’est pas un poseur d’animation', () => {
+    const batiment = analyserOffre({ ...exemples.offres[0]!, titre: 'Métreur Poseur futur Chef d’équipe H/F (67)',
+      description: 'Métreur Poseur futur Chef d’équipe de Menuiseries en Rénovation. Installer les produits : fenêtres, volets, portes de garage.' }, profil);
+    expect(batiment.specialites).not.toContain('layout_posing'); expect(batiment.poseCle).toBe(false);
+    const animation = analyserOffre({ ...exemples.offres[0]!, titre: 'Poseur / Poseuse (H/F)', description: 'Poses de personnages pour une série 2D.' }, profil);
+    expect(animation.specialites).toContain('layout_posing');
+  });
   it('ne déduit pas de niveau courant ni de durée future', () => {
     const a = analyserOffre(exemples.offres[5]!, profil);
     expect(a.manques.some(m => m.categorie === 'experience')).toBe(true);
