@@ -1,21 +1,41 @@
 name: Application Android hors-ligne
-# Construit Kami.apk (site complet embarqué) depuis la branche apk-android. Ne publie rien sur le serveur.
+# Construit Kami.apk : le site de main (médias compris) et les annonces du jour, embarqués dans une appli
+# qui fonctionne sans réseau. Ne publie rien sur le serveur. Le fichier est rangé dans apk/ sur cette branche.
 on:
+  workflow_dispatch:
   push:
     branches: ['apk-android']
     paths: ['android/**', '.github/workflows/apk-android.yml']
 permissions:
   contents: write
+concurrency: apk-android
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site-main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Construire le site de main
+        working-directory: site-main/source
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Embarquer le site et les annonces du jour
+        run: |
+          A=android/app/src/main/assets
+          rm -rf "$A/site" && mkdir -p "$A/site"
+          cp -r site-main/source/dist/. "$A/site/"
+          # Pages serveur (PHP) inutiles dans l'appli : la chambre et la planète restent en ligne.
+          find "$A/site" -name '*.php' -delete
+          find "$A/site" -name '.htaccess' -delete
+          curl -fsS --max-time 40 "https://kamicastle.art/veille/veille.php?a=etat" -o "$A/veille-du-jour.json" || echo "veille du jour indisponible : repli sur data/offres.json"
+          du -sh "$A"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - name: Construire
+      - name: Construire l'APK
         working-directory: android
         run: gradle --no-daemon assembleRelease
       - name: Ranger l'APK sur la branche
