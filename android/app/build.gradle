@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
   namespace 'art.kamicastle.kami'
   compileSdk 34
-  defaultConfig { applicationId 'art.kamicastle.kami'; minSdk 24; targetSdk 34; versionCode 2; versionName '2.0' }
+  defaultConfig { applicationId 'art.kamicastle.kami'; minSdk 24; targetSdk 34; versionCode 3; versionName '3.0' }
   // Clé de signature stable, gardée dans le cache des Actions (jamais dans Git) : une nouvelle version
   // s'installe par-dessus l'ancienne sans perdre les réglages.
   signingConfigs {
