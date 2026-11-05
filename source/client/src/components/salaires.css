@@ -29,7 +29,7 @@
   font:800 1.5rem/1.1 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:75%;font-variant-numeric:tabular-nums}
 .salaire-annonce,.salaire-chiffres,.salaire-source{grid-column:2;min-width:0}
 .salaire-titre{margin:0;font:700 1.06rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:90%;text-wrap:balance;overflow-wrap:anywhere}
-.salaire-titre a{color:var(--ink);text-decoration:none}
+.salaire-titre a{display:inline-block;padding-block:12px;margin-block:-12px;color:var(--ink);text-decoration:none}
 .salaire-titre a:hover{text-decoration:underline;text-underline-offset:3px}
 .salaire-studio{margin:2px 0 0;color:var(--graphite);font-size:.9rem;line-height:1.45}
 .salaire-chiffres{margin-top:8px}
@@ -64,7 +64,8 @@
 .salaires-repere-nom{color:var(--ink);font-weight:600;line-height:1.4}
 .salaires-repere-montant{color:var(--ink);font:700 1.1rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:85%}
 .salaires-repere-source{color:var(--graphite);font-size:.82rem;line-height:1.45}
-.salaires-repere-source a{color:inherit;text-underline-offset:2px}
+/* Lien dans une phrase : zone de toucher agrandie sans changer la ligne. */
+.salaires-repere-source a{padding-block:13px;color:inherit;text-underline-offset:2px}
 .salaires-reperes-sous-titre{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--ink);font:700 1.1rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:90%}
 .salaires .salaires-plus{margin-top:14px}
 
@@ -93,7 +94,9 @@
 .fiche-salaire-chiffres{display:grid;gap:2px;min-width:0}
 .fiche-salaire-chiffres strong{color:var(--fiche-encre);font:800 1.35rem/1.15 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:80%;overflow-wrap:anywhere}
 .fiche-salaire-equivalent{color:var(--fiche-douce);font-size:.84rem;line-height:1.35}
-.carte-salaire{display:flex;align-items:center;gap:12px;min-width:0}
+.carte-salaire{display:flex;align-items:center;gap:12px;min-width:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+/* Tri par salaire : le montant prend toute la largeur de la carte, au-dessus du titre (la colonne du score est trop étroite). */
+.offer-panel .offer-body.avec-salaire,.offer-panel.featured .offer-body.avec-salaire{grid-template-columns:minmax(0,1fr)}
 .carte-salaire-rang{border:1px solid var(--line);color:var(--ink)}
 .carte-salaire strong{display:block;color:var(--ink);font:800 1.35rem/1.15 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:80%;overflow-wrap:anywhere}
 .carte-salaire-equivalent{display:block;margin-top:2px;color:var(--graphite);font-size:.84rem;line-height:1.35}

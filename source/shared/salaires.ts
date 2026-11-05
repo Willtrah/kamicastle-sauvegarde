@@ -197,7 +197,8 @@ function candidats(segment: string, pays: string | null, ordreSegment: number): 
     if (b && b.k && !a.k && vMin < 1000) vMin *= 1000;
     if (vMin > vMax) [vMin, vMax] = [vMax, vMin];
     const debut = a.debut, fin = (b ?? a).fin;
-    const local = segment.slice(Math.max(0, debut - 36), Math.min(segment.length, fin + 30));
+    // Brut ou net : dans la même phrase, jusqu'à « Jahres-Bruttogehalt zum Start (bei Vollzeit): zwischen 33.000 ».
+    const local = segment.slice(Math.max(0, debut - 60), Math.min(segment.length, fin + 30));
     if (EXCLUSION_AVANT.test(segment.slice(Math.max(0, debut - 60), debut)) || EXCLUSION_APRES.test(segment.slice(fin, fin + 40))) continue;
     let periode = periodeProche(segment, debut, fin);
     const enEuros = vMax / TAUX_EUR[dev];

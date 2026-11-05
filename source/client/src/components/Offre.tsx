@@ -135,7 +135,17 @@ export function OffreCarte({
                 : LIBELLE_CONTRAT[o.contrat]}
         </span>
       </div>
-      <div className="offer-body">
+      <div className={`offer-body${salaireEnAvant && salaire ? ' avec-salaire' : ''}`}>
+        {/* Tri par salaire : le montant et son rang d'abord, sur toute la largeur de la carte. */}
+        {salaireEnAvant && salaire && (
+          <div className="carte-salaire">
+            {rang !== undefined && <span className="carte-salaire-rang"><span className="sr-only">Rang </span>{rang}</span>}
+            <span>
+              <strong>{formaterSalaire(salaire)}</strong>
+              {(salaire.devise !== 'EUR' || salaire.periode !== 'an') && <span className="carte-salaire-equivalent">soit {formaterEquivalent(salaire)}</span>}
+            </span>
+          </div>
+        )}
         <div className="offer-ident">
           <h3>
             <a href={lien}>{o.titre.replace(/^\[EXEMPLE\]\s*/i, '')}</a>
@@ -152,15 +162,7 @@ export function OffreCarte({
             {salaire && !salaireEnAvant && <span className="metadata-salaire">Salaire publié{'\u202f'}: {formaterSalaire(salaire)}</span>}
           </div>
         </div>
-        {salaireEnAvant && salaire ? (
-          <div className="carte-salaire">
-            {rang !== undefined && <span className="carte-salaire-rang"><span className="sr-only">Rang </span>{rang}</span>}
-            <span>
-              <strong>{formaterSalaire(salaire)}</strong>
-              {(salaire.devise !== 'EUR' || salaire.periode !== 'an') && <span className="carte-salaire-equivalent">soit {formaterEquivalent(salaire)}</span>}
-            </span>
-          </div>
-        ) : afficherScore ? <Score offre={o} /> : <p className="muted">{o.datePublication ? 'Publiée le ' : 'Repérée le '}{dateLisible(o.datePublication ?? o.dateCollecte)}</p>}
+        {salaireEnAvant && salaire ? null : afficherScore ? <Score offre={o} /> : <p className="muted">{o.datePublication ? 'Publiée le ' : 'Repérée le '}{dateLisible(o.datePublication ?? o.dateCollecte)}</p>}
       </div>
       <dl className="fit">
         <div>

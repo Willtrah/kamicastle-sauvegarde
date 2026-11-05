@@ -44,6 +44,14 @@ function phraseEcart(s: SalaireDetecte, r: Repere): string | null {
   return e === 0 ? `au niveau du ${r.court}` : e > 0 ? `${e}\u00a0% au-dessus du ${r.court}` : `${-e}\u00a0% sous le ${r.court}`;
 }
 
+/** D'où vient le montant : « Phrase de l’annonce », « Champ salaire d’Adzuna », « Champ salaire de la fiche de l’annonce ». */
+function origineMontant(s: SalaireDetecte): string {
+  if (s.origine !== 'champ') return 'Phrase de l’annonce';
+  if (!s.champ) return 'Champ salaire du site d’annonces';
+  if (/^fiche\b/i.test(s.champ)) return `Champ salaire de la ${s.champ}`;
+  return `Champ salaire ${/^[aeiouyàâéèêîïôûh]/i.test(s.champ) ? 'd’' : 'de '}${s.champ}`;
+}
+
 interface Ligne { o: OffreAnalysee; s: SalaireDetecte; passee: boolean; repere: Repere | null; rang: number }
 
 /** Sur la fiche détaillée d'une annonce française : son minimum officiel, et l'écart du salaire publié s'il y en a un. */
@@ -178,10 +186,10 @@ export function Salaires({ offres, archives = [] }: { offres: OffreAnalysee[]; a
                       </span>
                     </div>
                     <details className="salaire-source">
-                      <summary>{s.origine === 'champ' ? `Champ salaire${s.champ ? ` de ${s.champ}` : ''}` : 'Phrase de l’annonce'}</summary>
+                      <summary>{origineMontant(s)}</summary>
                       {s.extrait
                         ? <blockquote lang={langueDe(o)}>{s.extrait}</blockquote>
-                        : <p className="salaire-champ-note">Montant rempli par l’employeur sur le site d’annonces, sans phrase à citer.</p>}
+                        : <p className="salaire-champ-note">Montant rempli par l’employeur dans les champs de l’annonce, sans phrase à citer.</p>}
                     </details>
                   </li>
                 ))}

@@ -74,8 +74,17 @@ describe('Salaires', () => {
     expect(ordre(container)).toEqual(['Illustrator', '2D Rigger', 'Junior 2D Animator', 'Animator, 2D']);
     const ligne = ligneDe(container, '2D Rigger');
     expect(plat(ligne.querySelector('.salaire-montant')?.textContent)).toBe('45 000 à 60 000 € par an');
-    expect(ligne.querySelector('summary')?.textContent).toBe('Champ salaire de Ashby');
+    expect(ligne.querySelector('summary')?.textContent).toBe('Champ salaire d’Ashby');
     expect(ligne.querySelector('.salaire-champ-note')).toBeTruthy();
+  });
+
+  it('nomme la fiche de l’annonce quand le montant vient de ses données, et le situe par rapport au minimum mensuel', () => {
+    const fiche = offre('fiche', 'Layout Artist', 'Studio à Lyon.', ['cut_out_2d'], 'reelle', PARIS,
+      { salairePublie: { min: 2300, max: 2300, devise: 'EUR', periode: 'mois', texte: null, source: 'fiche de l’annonce' } });
+    const { container } = render(<Salaires offres={[fiche]} />);
+    const ligne = ligneDe(container, 'Layout Artist');
+    expect(ligne.querySelector('summary')?.textContent).toBe('Champ salaire de la fiche de l’annonce');
+    expect(plat(ligne.querySelector('.salaire-repere-texte')?.textContent)).toBe('2 % au-dessus du minimum conventionnel de dessinateur layout');
   });
 
   it('liste les salaires non indiqués avec ce que l’annonce en dit et le minimum officiel du poste', () => {

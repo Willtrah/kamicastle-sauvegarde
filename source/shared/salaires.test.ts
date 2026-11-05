@@ -121,6 +121,9 @@ describe('enquête du 4 novembre : formats relevés dans les annonces d’origin
     ['Salaire : à partir de 2 000 € brut mensuel', 'à partir de 2 000 € brut par mois'],
     ['Salary: up to £40k', 'jusqu’à 40 000 £ par an'],
     ['The annual salary range for this role in the primary location is €74,800 - €112,200.', '74 800 à 112 200 € par an'],
+    ['Jahres-Bruttogehalt zum Start (bei Vollzeit): zwischen 33.000 – 43.000 EUR, je nach Erfahrung', '33 000 à 43 000 € brut par an'],
+    ['Rate: EUR 250 - 400/day (depending on experience.', '250 à 400 € par jour'],
+    ['Hourly rate starting from 20 EUR/h, depending on experience.', 'à partir de 20 € de l’heure'],
   ])('%s', (texte, affichage) => {
     expect(plat(formaterSalaire(detecterSalaire(texte)!))).toBe(affichage);
   });
@@ -157,11 +160,16 @@ describe('champ salaire du site d’annonces (salairePublie)', () => {
       expect(salaireDepuisChamp(c)).toBeNull();
     }
   });
-  it('le champ passe avant le texte tronqué, et le filtre « Salaire » s’en sert', () => {
+  it('sans montant dans le texte, le champ est lu, et le filtre « Salaire » s’en sert', () => {
     const o = { id: 'champ-1', titre: 'Animator', description: 'Une belle équipe.', salairePublie: { min: 30000, max: 35000, devise: 'GBP', periode: 'an', source: 'Reed' } };
     expect(salaireDeOffre(o)).toMatchObject({ origine: 'champ', champ: 'Reed', annuelMax: 42000 });
     expect([passeFiltreSalaire(o, ''), passeFiltreSalaire(o, 'publie'), passeFiltreSalaire(o, '40000'), passeFiltreSalaire(o, '50000')]).toEqual([true, true, true, false]);
     expect(passeFiltreSalaire({ id: 'champ-2', titre: 'Animator', description: 'Rien.' }, 'publie')).toBe(false);
+  });
+  it('l’annonce écrite passe avant un champ moins complet (fiche qui ne donne que le bas de fourchette)', () => {
+    const o = { id: 'champ-3', titre: 'Digital Visuals Editor', description: 'The salary range for this position is $79,400 - $113,300 per year.',
+      salairePublie: { min: 79400, max: 79400, devise: 'USD', periode: 'an', texte: null, source: 'fiche de l’annonce' } };
+    expect(salaireDeOffre(o)).toMatchObject({ origine: 'texte', min: 79400, max: 113300 });
   });
   it('tri « Salaire » dans les deux sens, les annonces sans montant toujours après', () => {
     const offres = [
