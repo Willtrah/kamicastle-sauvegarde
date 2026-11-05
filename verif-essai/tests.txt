@@ -2,21 +2,40 @@
 [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/home/runner/work/kamicastle-site/kamicastle-site/source[39m
 
  [32m✓[39m shared/assistant-chambre.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 43[2mms[22m[39m
- [32m✓[39m shared/dialogue-planete.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 62[2mms[22m[39m
- [32m✓[39m client/src/components/immersion.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 78[2mms[22m[39m
- [32m✓[39m shared/lettres.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m shared/salaires.test.ts [2m([22m[2m61 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m client/src/components/Salaires.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 596[2mms[22m[39m
+ [32m✓[39m shared/dialogue-planete.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m client/src/studio/CandidaturesGroupe.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1648[2mms[22m[39m
+   [33m[2m✓[22m[39m sélectionne toutes les offres éligibles sans plafond de vingt et conserve les formulaires [33m 1185[2mms[22m[39m
+ [32m✓[39m client/src/v2/ambiance/TiroirAmbiance.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 816[2mms[22m[39m
+ [32m✓[39m client/src/v2/decor/DecorPeint.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m shared/lettres.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m client/src/components/immersion.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 76[2mms[22m[39m
  [32m✓[39m collector/connectors/connectors.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 24[2mms[22m[39m
- [32m✓[39m client/src/utils/voix-kami.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m client/src/studio/PoseCle.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 249[2mms[22m[39m
+ [32m✓[39m client/src/components/Lettre.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 428[2mms[22m[39m
+   [33m[2m✓[22m[39m réécrit via IA sans remplacer le brouillon avant acceptation, puis permet annuler [33m 325[2mms[22m[39m
+ [32m✓[39m client/src/v2/fiche/FicheOffre.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 202[2mms[22m[39m
+ [32m✓[39m collector/scoring/score.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m client/src/v2/vivant/CouchesVivantes.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+ [32m✓[39m client/src/utils/voix-kami.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m client/src/components/KamiBaladeuse.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 339[2mms[22m[39m
+ [32m✓[39m client/src/utils/consultees.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 51[2mms[22m[39m
  [32m✓[39m shared/offres.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 28[2mms[22m[39m
- [32m✓[39m collector/scoring/score.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m client/src/studio/Courrier.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 224[2mms[22m[39m
+ [32m✓[39m client/src/components/Candidature.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+ [32m✓[39m client/src/v2/ambiance/RaccourcisDimensions.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 181[2mms[22m[39m
  [32m✓[39m client/src/nexus.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
- [32m✓[39m shared/palette-perso.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
- [32m✓[39m client/src/state.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
- [32m✓[39m client/src/veille.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m client/src/studio/pose-cle/rig.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m shared/palette-perso.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m client/src/state.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m client/src/v2/bureau/IndicateursBureau.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 143[2mms[22m[39m
+ [32m✓[39m shared/compagnon.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m client/src/veille.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
  [32m✓[39m client/src/ordre-publication.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
 
-[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
-[2m      Tests [22m [1m[32m117 passed[39m[22m[90m (117)[39m
-[2m   Start at [22m 16:12:07
-[2m   Duration [22m 4.21s[2m (transform 611ms, setup 0ms, import 1.34s, tests 340ms, environment 1.20s)[22m
+[2m Test Files [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m      Tests [22m [1m[32m275 passed[39m[22m[90m (275)[39m
+[2m   Start at [22m 15:24:37
+[2m   Duration [22m 23.09s[2m (transform 1.72s, setup 0ms, import 4.90s, tests 5.63s, environment 9.39s)[22m
 
