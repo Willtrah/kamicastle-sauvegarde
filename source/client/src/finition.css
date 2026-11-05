@@ -52,6 +52,7 @@
 .results-heading { margin-bottom:20px; }
 .results-heading h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:2rem; letter-spacing:-.025em; }
 .results-heading h2 span { font:500 .8rem 'Space Grotesk',sans-serif; }
+html[data-theme="light"] .results-heading h2 span { color:#0369a1; } /* compte lisible en clair (5:1) */
 .offers { gap:20px; align-items:start; }
 .offers .offer-panel { padding:24px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.04); }
 .offers .offer-panel.featured { box-shadow:0 12px 40px rgba(var(--pal-cool-rgb),.06),inset 0 1px 0 rgba(var(--pal-cool-rgb),.3); }
