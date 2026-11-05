@@ -941,3 +941,6 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - Cause : les cartes du fond tournaient le dos (on ne voyait que la glace, grisée par la brume) ; le toucher visait le cube de glace le plus proche, pas la carte vue à travers la glace.
 - Fait (`Igloo.tsx`) : chaque carte reste tournée vers soi (manège conservé) ; on touche d'abord la carte visible ; brume allégée pendant la lévitation.
 - Vérifié : branche d'essai (types, 275 tests, construction), capture de l'anneau ouvert : les cartes du fond se lisent.
+
+## 2026-11-05 15 h 40 — Claude — Google Jobs : diagnostic dans l’état des sources
+- Premier passage réel : SerpApi a lu 4 recherches, 12 annonces, aucune gardée ; DataForSEO refuse tant que le compte n’est pas vérifié. L’état de la source dit désormais quelles recherches ont été lues (et combien d’annonces chacune) et pourquoi des annonces sont écartées (sans lien, sans date, hors métier, lieu ou âge).

@@ -2260,10 +2260,15 @@ function gj_brute(string $titre, string $entreprise, string $lieu, string $pays,
 }
 
 /** Garde les annonces utiles et dit d'où elles viennent (« Google Jobs, via HelloWork »). */
-function gj_retenir(array $brutes, string $id, string $nom): array
+function gj_retenir(array $brutes, string $id, string $nom, array &$ecarts = []): array
 {
     $retenues = [];
+    $ecarts = ['sans lien' => 0, 'sans date' => 0, 'hors métier' => 0, 'lieu ou âge' => 0];
     foreach ($brutes as $x) {
+        if ($x['lien'] === '') { $ecarts['sans lien']++; continue; }
+        if ($x['pub'] === null) { $ecarts['sans date']++; continue; }
+        if (!pertinence($x['titre'], $x['desc'])['ok']) { $ecarts['hors métier']++; continue; }
+        $avant = count($retenues);
         $via = $x['via'] !== '' ? $x['via'] : 'site non précisé';
         $note = $x['nonControle']
             ? 'Annonce vue sur Google Jobs (via ' . $via . '). La veille ne visite jamais ' . $via . ' : ouvre le lien pour vérifier qu’elle est toujours en ligne.'
@@ -2276,8 +2281,23 @@ function gj_retenir(array $brutes, string $id, string $nom): array
             }
             $retenues[] = $o;
         }
+        if (count($retenues) === $avant) {
+            $ecarts['lieu ou âge']++;
+        }
     }
     return $retenues;
+}
+
+/** « écartées : 5 hors métier, 2 sans date » : pourquoi des annonces de Google Jobs ne sont pas gardées. */
+function gj_ecarts(array $ecarts): string
+{
+    $t = [];
+    foreach ($ecarts as $raison => $n) {
+        if ($n > 0) {
+            $t[] = $n . ' ' . $raison;
+        }
+    }
+    return $t ? ' Écartées : ' . implode(', ', $t) . '.' : '';
 }
 
 /** Les recherches de ce passage : toute la France, puis quelques recherches européennes à tour de rôle. */
@@ -2336,6 +2356,7 @@ function source_google_jobs_serpapi(): array
     $brutes = [];
     $lues = 0;
     $erreur = '';
+    $lus = [];
     foreach ($urls as $cle => $u) {
         $pays = explode('|', $cle)[0];
         $r = $pages[$u] ?? null;
@@ -2348,6 +2369,7 @@ function source_google_jobs_serpapi(): array
             continue;
         }
         $lues++;
+        $lus[] = explode('|', $cle)[1] . ' (' . $pays . ', ' . count(is_array($d['jobs_results'] ?? null) ? $d['jobs_results'] : []) . ')';
         foreach ((is_array($d['jobs_results'] ?? null) ? $d['jobs_results'] : []) as $j) {
             if (!is_array($j)) {
                 continue;
@@ -2362,8 +2384,9 @@ function source_google_jobs_serpapi(): array
     if ($lues === 0) {
         return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche refusée (' . $erreur . ')')];
     }
-    $retenues = gj_retenir($brutes, $id, 'Google Jobs');
-    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) ; ' . (int)gj_budget('serpapi') . ' sur ' . (int)$plafond . ' ce mois-ci.')];
+    $ecarts = [];
+    $retenues = gj_retenir($brutes, $id, 'Google Jobs', $ecarts);
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) : ' . implode(', ', $lus) . ' ; ' . (int)gj_budget('serpapi') . ' sur ' . (int)$plafond . ' ce mois-ci.' . gj_ecarts($ecarts))];
 }
 
 /** Appel DataForSEO (authentification Basic). */
@@ -2463,10 +2486,12 @@ function source_google_jobs_dataforseo(): array
             }
         }
     }
-    $retenues = gj_retenir($brutes, $id, 'Google Jobs');
+    $ecarts = [];
+    $retenues = gj_retenir($brutes, $id, 'Google Jobs', $ecarts);
     $detail = $releves . ' recherche(s) relevée(s), ' . $envoyees . ' envoyée(s) pour le prochain passage ; '
         . number_format(gj_budget('dataforseo'), 2, ',', ' ') . ' $ sur ' . number_format($plafond, 2, ',', ' ') . ' $ ce mois-ci'
-        . ($pause ? ' (en pause à 90 % du plafond).' : '.');
+        . ($pause ? ' (en pause à 90 % du plafond).' : '.')
+        . gj_ecarts($ecarts);
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $detail)];
 }
 
