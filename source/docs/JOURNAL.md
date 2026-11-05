@@ -944,3 +944,5 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 
 ## 2026-11-05 15 h 40 — Claude — Google Jobs : diagnostic dans l’état des sources
 - Premier passage réel : SerpApi a lu 4 recherches, 12 annonces, aucune gardée ; DataForSEO refuse tant que le compte n’est pas vérifié. L’état de la source dit désormais quelles recherches ont été lues (et combien d’annonces chacune) et pourquoi des annonces sont écartées (sans lien, sans date, hors métier, lieu ou âge).
+
+- Complément (15 h 50) : les 11 annonces lues par SerpApi étaient écartées « sans date » : SerpApi ne relève la date qu’en anglais. Recherches en interface anglaise (les annonces restent celles du pays) et date cherchée aussi dans les mentions de Google. DataForSEO refuse tant que le compte n’est pas vérifié.
