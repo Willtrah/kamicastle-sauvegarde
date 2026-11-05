@@ -221,9 +221,11 @@ export const listerEvolutions = (cle: string) => appelerPlanete<{ github: EtatGi
 export const lancerEvolution = (cle: string, demande: string, titre: string) => appelerPlanete<{ evolution: Evolution }>('evoluer', cle, { demande, titre });
 export const annulerEvolution = (cle: string, ref: string) => appelerPlanete<{ evolution: Evolution }>('annuler_evolution', cle, { ref });
 
+/** Services dont la veille garde une clé (Google Jobs passe par DataForSEO ou SerpApi, payants). */
+export type ServiceVeille = 'francetravail' | 'adzuna' | 'careerjet' | 'jooble' | 'reed' | 'dataforseo' | 'serpapi';
 /** Mes comptes emploi : alertes reçues sur alertes@kamicastle.art, clés des API officielles de la veille. */
 export interface EtatComptes {
-  api: Record<'francetravail' | 'adzuna' | 'careerjet' | 'jooble' | 'reed', { nom: string; actif: boolean; fin: string; message: string; maj: string }>;
+  api: Record<ServiceVeille, { nom: string; actif: boolean; fin: string; message: string; maj: string }>;
   confirmations: { date: string; de: string; sujet: string; code: string; lien: string }[];
   plateformes: Record<string, { nbEmails: number; dernierEmail: string }>;
   stock: number; maj: string;
@@ -234,7 +236,7 @@ export interface EtatRobot { jeton: boolean; fin: string; cree: string; sites: R
 export const creerJetonRobot = (cle: string) => appelerPlanete<{ jeton: string; comptes: EtatComptes }>('robot_jeton', cle, {});
 export const retirerJetonRobot = (cle: string) => appelerPlanete<{ comptes: EtatComptes }>('robot_jeton', cle, { retirer: true });
 export const lireComptes = (cle: string) => appelerPlanete<{ comptes: EtatComptes }>('comptes', cle);
-export const reglerComptes = (cle: string, corps: { service: 'francetravail' | 'adzuna' | 'careerjet' | 'jooble' | 'reed'; id: string; secret: string } | { service: 'francetravail' | 'adzuna' | 'careerjet' | 'jooble' | 'reed'; retirer: true }) =>
+export const reglerComptes = (cle: string, corps: { service: ServiceVeille; id: string; secret: string } | { service: ServiceVeille; retirer: true }) =>
   appelerPlanete<{ comptes: EtatComptes }>('comptes_regler', cle, corps);
 
 /** Les images créées par Kami avec Higgsfield (Claude ne génère pas d'image). */

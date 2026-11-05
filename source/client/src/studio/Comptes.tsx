@@ -6,7 +6,7 @@
  * Joanna (comptes déjà connectés à la main, lecture seule) envoie ce qu'il y voit à veille.php?a=importer, avec un jeton.
  */
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { creerJetonRobot, lireComptes, reglerComptes, retirerJetonRobot, type EtatComptes } from './api';
+import { creerJetonRobot, lireComptes, reglerComptes, retirerJetonRobot, type EtatComptes, type ServiceVeille } from './api';
 import { useStudio } from './Studio';
 
 const ADRESSE = 'alertes@kamicastle.art';
@@ -142,21 +142,29 @@ export function TiroirComptes() {
       <CleService service="reed" etat={etat} onEtat={setEtat}
         aide={<ol><li>Sur <a href="https://www.reed.co.uk/developers/jobseeker" target="_blank" rel="noopener noreferrer">reed.co.uk/developers/jobseeker</a>, inscris-toi avec ton prénom, ton nom et ton e-mail.</li><li>La clé arrive par mail : colle-la ici.</li></ol>} />
 
+      <h3 className="tiroir-sous">Google Jobs (payant)</h3>
+      <p className="tiroir-intro">Google Jobs rassemble en quelques heures les annonces de HelloWork, Welcome to the Jungle, Indeed, LinkedIn, France Travail et des sites des studios. Google ne vend pas d’accès : DataForSEO ou SerpApi l’interrogent pour la veille. Chaque service a un plafond de dépense par mois et se met en pause à 90 %. Les liens LinkedIn, Indeed et Glassdoor sont gardés sans être visités par le serveur.</p>
+      <CleService service="dataforseo" etat={etat} onEtat={setEtat}
+        aide={<ol><li>Sur <a href="https://app.dataforseo.com" target="_blank" rel="noopener noreferrer">app.dataforseo.com</a>, valide ton compte (bandeau « Verify your account ») puis crédite-le : une recherche de 30 annonces coûte environ 0,2 centime, plafond de la veille 5 $ par mois.</li><li>Page « API Access » : copie l’« API login » et l’« API password » (pas le mot de passe de ton compte), et colle-les ici.</li><li>Les annonces arrivent au deuxième passage de la veille : DataForSEO travaille en file d’attente.</li></ol>} />
+      <CleService service="serpapi" etat={etat} onEtat={setEtat}
+        aide={<ol><li>Sur <a href="https://serpapi.com/manage-api-key" target="_blank" rel="noopener noreferrer">serpapi.com</a>, page « Api Key » : copie ta clé et colle-la ici.</li><li>L’offre gratuite donne 250 recherches par mois : la veille en utilise au plus 4 par passage et s’arrête à 90 % de 240.</li></ol>} />
+
       <h3 className="tiroir-sous">4. Le robot de ton ordinateur</h3>
       <Robot etat={etat} onEtat={setEtat} />
     </div>
   );
 }
 
-function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' | 'adzuna' | 'careerjet' | 'jooble' | 'reed'; etat: EtatComptes | null; onEtat: (e: EtatComptes) => void; aide: React.ReactNode }) {
+function CleService({ service, etat, onEtat, aide }: { service: ServiceVeille; etat: EtatComptes | null; onEtat: (e: EtatComptes) => void; aide: React.ReactNode }) {
   const { avecCle } = useStudio();
   const [id, setId] = useState('');
   const [secret, setSecret] = useState('');
   const [occupe, setOccupe] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; texte: string } | null>(null);
   const info = etat?.api[service];
-  const nom = service === 'francetravail' ? 'France Travail' : service === 'careerjet' ? 'Careerjet' : service === 'jooble' ? 'Jooble' : service === 'reed' ? 'Reed.co.uk' : 'Adzuna';
-  const uneCle = service === 'careerjet' || service === 'jooble' || service === 'reed';
+  const nom = service === 'francetravail' ? 'France Travail' : service === 'careerjet' ? 'Careerjet' : service === 'jooble' ? 'Jooble' : service === 'reed' ? 'Reed.co.uk'
+    : service === 'dataforseo' ? 'DataForSEO' : service === 'serpapi' ? 'SerpApi' : 'Adzuna';
+  const uneCle = service === 'careerjet' || service === 'jooble' || service === 'reed' || service === 'serpapi';
   const envoyer = async (corps: Parameters<typeof reglerComptes>[1]) => {
     setOccupe(true); setMsg(null);
     const r = await avecCle(c => reglerComptes(c, corps));
@@ -171,8 +179,8 @@ function CleService({ service, etat, onEtat, aide }: { service: 'francetravail' 
       <p className="message" role="status">{info?.actif ? `Actif : ${uneCle ? 'clé enregistrée' : `identifiant terminant par ${info.fin}`}. ${info.message}` : 'Inactif.'}</p>
       <details className="evolution-aide"><summary>Obtenir les clés {nom}</summary>{aide}</details>
       <form className="champs" onSubmit={poser}>
-        {!uneCle && <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Identifiant client' : 'Application ID'}</span><input value={id} onChange={e => setId(e.target.value)} autoComplete="off" spellCheck={false} /></label>}
-        <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Clé secrète' : uneCle ? 'Clé API' : 'Application Key'}</span><input type="password" value={secret} onChange={e => setSecret(e.target.value)} autoComplete="off" spellCheck={false} /></label>
+        {!uneCle && <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Identifiant client' : service === 'dataforseo' ? 'API login' : 'Application ID'}</span><input value={id} onChange={e => setId(e.target.value)} autoComplete="off" spellCheck={false} /></label>}
+        <label className="champ"><span className="champ-nom">{service === 'francetravail' ? 'Clé secrète' : service === 'dataforseo' ? 'API password' : uneCle ? 'Clé API' : 'Application Key'}</span><input type="password" value={secret} onChange={e => setSecret(e.target.value)} autoComplete="off" spellCheck={false} /></label>
         <div className="evolution-actions">
           <button type="submit" className="btn primary" disabled={(!uneCle && !id.trim()) || !secret.trim() || occupe}>{occupe ? 'Vérification…' : info?.actif ? 'Remplacer les clés' : `Brancher ${nom}`}</button>
           {info?.actif && <button type="button" className="btn" disabled={occupe} onClick={() => void envoyer({ service, retirer: true })}>Retirer</button>}
