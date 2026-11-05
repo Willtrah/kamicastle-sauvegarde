@@ -2046,8 +2046,28 @@ const ADZUNA_RECHERCHES = [
     'it' => ['animatore 2D', 'motion designer'],
 ];
 
+/** Devise des salaires Adzuna selon le pays interrogé. */
+const ADZUNA_DEVISES = ['gb' => 'GBP', 'ch' => 'CHF', 'pl' => 'PLN'];
+
 /** Nombre de recherches Adzuna par relecture : tient dans les 25 appels d'essai et dans les 500 par jour de l'offre payante. */
 const ADZUNA_PAR_PASSAGE = 16;
+
+/** Une annonce Adzuna au format commun des agrégateurs. */
+function adzuna_brute(array $o, string $pays): array
+{
+    return [
+        'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['redirect_url'] ?? ''),
+        'desc' => html_vers_texte((string)($o['description'] ?? ''), 3000),
+        'entreprise' => (string)($o['company']['display_name'] ?? ''),
+        'ville' => (string)($o['location']['display_name'] ?? ''), 'pays' => strtoupper($pays === 'gb' ? 'GB' : $pays), 'texteLieu' => (string)($o['location']['display_name'] ?? ''), 'distance' => false,
+        'pub' => date_souple($o['created'] ?? ''), 'fin' => null,
+        'type' => (string)($o['contract_type'] ?? ''),
+        // Adzuna estime parfois le salaire (salary_is_predicted = 1) : seule la valeur publiée est gardée.
+        'salaire' => (string)($o['salary_is_predicted'] ?? '1') === '0'
+            ? salaire_champ($o['salary_min'] ?? null, $o['salary_max'] ?? null, ADZUNA_DEVISES[$pays] ?? 'EUR', 'an', 'Adzuna')
+            : null,
+    ];
+}
 
 function source_adzuna(): array
 {
@@ -2101,17 +2121,9 @@ function source_adzuna(): array
         }
         $lues++;
         foreach ($d['results'] as $o) {
-            if (!is_array($o)) {
-                continue;
+            if (is_array($o)) {
+                $brutes[] = adzuna_brute($o, $pays);
             }
-            $brutes[] = [
-                'titre' => html_vers_texte((string)($o['title'] ?? ''), 300), 'lien' => (string)($o['redirect_url'] ?? ''),
-                'desc' => html_vers_texte((string)($o['description'] ?? ''), 3000),
-                'entreprise' => (string)($o['company']['display_name'] ?? ''),
-                'ville' => (string)($o['location']['display_name'] ?? ''), 'pays' => strtoupper($pays === 'gb' ? 'GB' : $pays), 'texteLieu' => (string)($o['location']['display_name'] ?? ''), 'distance' => false,
-                'pub' => date_souple($o['created'] ?? ''), 'fin' => null,
-                'type' => (string)($o['contract_type'] ?? ''),
-            ];
         }
     }
     if ($lues === 0) {
@@ -2150,6 +2162,7 @@ function careerjet_brutes(array $d, string $loc): array
             'entreprise' => (string)($o['company'] ?? ''),
             'ville' => (string)($o['locations'] ?? ''), 'pays' => $pays, 'texteLieu' => (string)($o['locations'] ?? ''), 'distance' => false,
             'pub' => date_souple($o['date'] ?? ''), 'fin' => null, 'type' => '',
+            'salaire' => salaire_champ($o['salary_min'] ?? null, $o['salary_max'] ?? null, (string)($o['salary_currency_code'] ?? ''), periode_salaire((string)($o['salary_type'] ?? '')), 'Careerjet', (string)($o['salary'] ?? '')),
         ];
     }
     return $brutes;
@@ -2217,6 +2230,7 @@ function jooble_brutes(array $d, string $lieu): array
             'entreprise' => (string)($o['company'] ?? ''),
             'ville' => (string)($o['location'] ?? ''), 'pays' => $pays, 'texteLieu' => (string)($o['location'] ?? ''), 'distance' => false,
             'pub' => date_souple($o['updated'] ?? ''), 'fin' => null, 'type' => (string)($o['type'] ?? ''),
+            'salaire' => salaire_texte((string)($o['salary'] ?? ''), 'Jooble'),
         ];
     }
     return $brutes;
@@ -2310,6 +2324,7 @@ function reed_brutes(array $d): array
             'entreprise' => (string)($o['employerName'] ?? ''),
             'ville' => (string)($o['locationName'] ?? ''), 'pays' => 'GB', 'texteLieu' => (string)($o['locationName'] ?? ''), 'distance' => false,
             'pub' => date_reed($o['date'] ?? ''), 'fin' => date_reed($o['expirationDate'] ?? ''), 'type' => '',
+            'salaire' => salaire_champ($o['minimumSalary'] ?? null, $o['maximumSalary'] ?? null, (string)($o['currency'] ?? 'GBP'), null, 'Reed'),
         ];
     }
     return $brutes;

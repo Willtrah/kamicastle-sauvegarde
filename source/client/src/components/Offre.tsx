@@ -154,7 +154,7 @@ export function OffreCarte({
         </div>
         {salaireEnAvant && salaire ? (
           <div className="carte-salaire">
-            {rang !== undefined && <span className="carte-salaire-rang" aria-label={`Rang ${rang}`}>{rang}</span>}
+            {rang !== undefined && <span className="carte-salaire-rang"><span className="sr-only">Rang </span>{rang}</span>}
             <span>
               <strong>{formaterSalaire(salaire)}</strong>
               {(salaire.devise !== 'EUR' || salaire.periode !== 'an') && <span className="carte-salaire-equivalent">soit {formaterEquivalent(salaire)}</span>}

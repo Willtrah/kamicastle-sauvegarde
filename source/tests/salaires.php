@@ -58,4 +58,17 @@ $d = dedoublonner_offres([$base + ['salairePublie' => ['texte' => 'Salary: compe
 egal(count($d), 1, 'doublon fusionné');
 egal($d[0]['salairePublie']['source'], 'Reed', 'le champ chiffré complète la version gardée');
 
+// Agrégateurs : Adzuna seulement quand le salaire n'est pas prédit ; Reed sans période ; Careerjet et Jooble.
+$a1 = adzuna_brute(['title' => '2D Animator', 'redirect_url' => 'https://www.adzuna.co.uk/jobs/land/ad/1', 'salary_min' => 28000, 'salary_max' => 32000, 'salary_is_predicted' => '0'], 'gb');
+egal([$a1['salaire']['min'], $a1['salaire']['devise'], $a1['salaire']['periode'], $a1['salaire']['source']], [28000.0, 'GBP', 'an', 'Adzuna'], 'Adzuna publié');
+$a2 = adzuna_brute(['title' => 'Layout Artist', 'redirect_url' => 'https://www.adzuna.co.uk/jobs/land/ad/2', 'salary_min' => 38114, 'salary_max' => 38114, 'salary_is_predicted' => '1'], 'gb');
+egal($a2['salaire'], null, 'Adzuna prédit écarté');
+egal(adzuna_brute(['title' => 'X', 'salary_min' => 30000], 'fr')['salaire'], null, 'Adzuna sans indication : écarté');
+$rb = reed_brutes(['results' => [['jobTitle' => 'Motion Designer', 'jobUrl' => 'https://www.reed.co.uk/jobs/x/1', 'minimumSalary' => 35000, 'maximumSalary' => 37000, 'currency' => 'GBP']]]);
+egal([$rb[0]['salaire']['min'], $rb[0]['salaire']['max'], $rb[0]['salaire']['periode']], [35000.0, 37000.0, null], 'Reed sans période');
+$cj = careerjet_brutes(['jobs' => [['title' => '2D Animator', 'url' => 'https://jobviewtrack.com/x', 'salary' => '£400 - £450 per day', 'salary_min' => 400, 'salary_max' => 450, 'salary_currency_code' => 'GBP', 'salary_type' => 'D']]], 'en_GB');
+egal([$cj[0]['salaire']['periode'], $cj[0]['salaire']['texte']], ['jour', '£400 - £450 per day'], 'Careerjet par jour');
+$jb = jooble_brutes(['jobs' => [['title' => '2D Animator', 'link' => 'https://jooble.org/desc/1', 'salary' => '£30,000 - £35,000 a year']]], 'United Kingdom');
+egal($jb[0]['salaire'], ['texte' => '£30,000 - £35,000 a year', 'source' => 'Jooble'], 'Jooble libellé');
+
 echo $n . " contrôles salaires PHP réussis\n";

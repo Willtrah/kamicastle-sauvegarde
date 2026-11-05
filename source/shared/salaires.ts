@@ -325,9 +325,13 @@ function lire(o: OffreTexte) {
   if (deja && deja.cle === cle) return deja;
   const texte = `${o.titre}\n${o.description}`;
   const pays = o.lieu?.pays ?? null;
-  // Le champ du site d'annonces passe d'abord : il n'est pas tronqué comme le texte collecté.
-  const salaire = salaireDepuisChamp(champ, pays) ?? detecterSalaire(texte, pays);
-  const res = { cle, salaire, note: salaire ? null : noteSalaire(`${texte}\n${champ && typeof (champ as { texte?: unknown }).texte === 'string' ? (champ as { texte: string }).texte : ''}`) };
+  const c = champ && typeof champ === 'object' ? champ as { source?: unknown; texte?: unknown } : null;
+  // Phrases relevées par la veille dans le texte complet (avant que la description soit raccourcie).
+  const phrases = c?.source === 'texte' && typeof c.texte === 'string' ? c.texte : '';
+  // L'annonce elle-même d'abord (ses phrases complètes, puis la description), le champ du site d'annonces ensuite :
+  // un montant écrit garde sa période d'origine, qu'un champ ramène parfois à l'année.
+  const salaire = (phrases ? detecterSalaire(phrases, pays) : null) ?? detecterSalaire(texte, pays) ?? (phrases ? null : salaireDepuisChamp(champ, pays));
+  const res = { cle, salaire, note: salaire ? null : noteSalaire(`${texte}\n${typeof c?.texte === 'string' ? c.texte : ''}`) };
   memoire.set(o.id, res);
   return res;
 }
@@ -360,7 +364,7 @@ export function formaterEquivalent(s: Pick<SalaireDetecte, 'annuelMin' | 'annuel
 }
 
 /** « 35 000 € » (ou « 11,88 € » pour un taux horaire) : un montant en euros, pour les repères et les statistiques. */
-export const formaterEuros = (n: number) => n >= 1000 || Number.isInteger(n) ? `${nombreFr(Math.round(n), 0)}\u00a0€` : `${nombreFr(n, 2)}\u00a0€`;
+export const formaterEuros = (n: number) => n >= 10000 || Number.isInteger(n) ? `${nombreFr(Math.round(n), 0)}\u00a0€` : `${nombreFr(n, 2)}\u00a0€`;
 
 /** Ordre « du plus élevé au moins élevé » : le haut de fourchette annuel, puis le bas de fourchette. */
 export function comparerSalaires(a: SalaireDetecte, b: SalaireDetecte): number {

@@ -58,7 +58,7 @@ export function RepereOffre({ offre: o }: { offre: OffreAnalysee }) {
     <p className="detail-repere">
       {s && phrase && ref !== null
         ? <>{phrase.charAt(0).toUpperCase() + phrase.slice(1)} ({formaterEuros(ref)} brut {libelleUnite(s.periode)}).</>
-        : <>Repère{'\u202f'}: {r.court}, {formaterEuros(r.montant)} brut {libelleUnite(r.unite)}.</>}
+        : <>Repère{'\u202f'}: {r.court}, {formaterEuros(r.montant)}{r.brut === false ? '' : ' brut'} {libelleUnite(r.unite)}.</>}
       {' '}<a className="text-link" href="#salaires">Voir les repères</a>
     </p>
   );
@@ -207,7 +207,7 @@ export function Salaires({ offres, archives = [] }: { offres: OffreAnalysee[]; a
                     {(note || repere) && (
                       <span className="salaires-sans-notes">
                         {note && <span className="salaires-note">{note}</span>}
-                        {repere && <span className="salaires-note salaires-note-repere">Minimum{'\u202f'}: {formaterEuros(repere.montant)} brut {libelleUnite(repere.unite)}</span>}
+                        {repere && <span className="salaires-note salaires-note-repere">{repere.court.charAt(0).toUpperCase() + repere.court.slice(1)}{'\u202f'}: {formaterEuros(repere.montant)}{repere.brut === false ? '' : ' brut'} {libelleUnite(repere.unite)}</span>}
                       </span>
                     )}
                   </li>
@@ -225,7 +225,7 @@ export function Salaires({ offres, archives = [] }: { offres: OffreAnalysee[]; a
           {REPERES_FRANCE.tous.filter(r => Number.isFinite(r.montant)).map(r => (
             <li key={r.id}>
               <span className="salaires-repere-nom">{r.libelle}</span>
-              <strong className="salaires-repere-montant">{formaterEuros(r.montant)} brut {libelleUnite(r.unite)}</strong>
+              <strong className="salaires-repere-montant">{formaterEuros(r.montant)}{r.brut === false ? '' : ' brut'} {libelleUnite(r.unite)}</strong>
               <span className="salaires-repere-source">{r.note ? `${r.note} ` : ''}Source{'\u202f'}: <a href={r.url} target="_blank" rel="noopener noreferrer">{r.source}</a>, {r.date}.</span>
             </li>
           ))}

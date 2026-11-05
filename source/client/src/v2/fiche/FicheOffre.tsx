@@ -49,7 +49,7 @@ export function FicheOffre({
       <div className="fiche-corps">
         {salaireEnAvant && salaire && (
           <div className="fiche-salaire-tete">
-            {rang !== undefined && <span className="fiche-salaire-rang" aria-label={`Rang ${rang}`}>{rang}</span>}
+            {rang !== undefined && <span className="fiche-salaire-rang"><span className="sr-only">Rang </span>{rang}</span>}
             <span className="fiche-salaire-chiffres">
               <strong>{formaterSalaire(salaire)}</strong>
               {(salaire.devise !== 'EUR' || salaire.periode !== 'an') && <span className="fiche-salaire-equivalent">soit {formaterEquivalent(salaire)}</span>}
