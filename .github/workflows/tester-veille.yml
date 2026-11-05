@@ -20,6 +20,7 @@ jobs:
       - name: Resume
         run: |
           mkdir -p verif
+          cp /tmp/t/kami_prive/veille/snapshot.json verif/snapshot.json || true
           python3 - <<'PY' > verif/veille_test.txt
           import json, collections
           print(open('/tmp/sortie.txt').read()[-600:])
@@ -53,5 +54,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: veille-${{ github.run_id }}
-          path: verif/*.txt
+          path: verif/*
           retention-days: 14
