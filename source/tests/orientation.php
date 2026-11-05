@@ -12,5 +12,7 @@ verifier(pertinence('2D Animator', 'Toon Boom Harmony cut-out')['ok'], '2D Anima
 verifier(!pertinence('Senior IC Layout Lead — Floorplan to Tape-out', 'Lead analog layout for power management ICs.')['ok'], 'Layout de circuits intégrés (intitulé) : écarté');
 verifier(!pertinence('Lead Designer, Layout', 'Own analog and mixed-signal IC layout from floorplan to tape-out, DRC and LVS clean, Cadence Virtuoso.')['ok'], 'Layout de circuits intégrés (texte) : écarté');
 verifier(pertinence('Layout Artist', 'Character layout and posing for a 2D animated series in Toon Boom Harmony.')['ok'], 'Layout d’animation : retenu');
+verifier(!pertinence('Layout Designer Intern', 'About Analog Devices: a global semiconductor leader that bridges the physical and digital worlds.')['ok'], 'Layout chez un fabricant de semi-conducteurs : écarté');
+verifier(pertinence('Layout Artist', 'Create floor plans and camera layouts for our 2D animated feature in Toon Boom Harmony, Silicon Valley studio.')['ok'], 'Layout d’animation qui parle de plans au sol : retenu');
 verifier(count(CAREERJET_RECHERCHES) >= 30 && count(REED_RECHERCHES) >= 10, 'Recherches élargies');
-echo "9 contrôles d’orientation PHP réussis\n";
+echo "11 contrôles d’orientation PHP réussis\n";
