@@ -252,7 +252,10 @@ export default function App() {
   const copier=async(s:string)=>{try{await navigator.clipboard.writeText(s);setNotice('Coordonnée copiée.');}catch{setNotice('Copie indisponible : sélectionnez le texte pour le copier.');}};
   const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...(offresVeille??reelles).filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyseMemo(o)}));},[donnees,offresVeille,local.imports,demo]);
   // Historique : index des offres actuelles (au lieu de comparer chaque fiche à chacune) et analyses gardées en mémoire.
-  const archives=useMemo(()=>{const actuelle=indexOffres(toutes);return dedoublonner(historique).filter(o=>!actuelle(o)).map(o=>({...o,analyse:analyseMemo(o)})).sort(ordrePublication);},[historique,toutes]);
+  // L'historique n'est préparé qu'une fois la page affichée et le téléphone au repos (ou tout de suite pour une fiche ou les salaires).
+  const [archivesPretes,setArchivesPretes]=useState(()=>/^(offre\/|salaires)/.test(route));
+  useEffect(()=>{if(archivesPretes)return;if(/^(offre\/|salaires)/.test(route)){setArchivesPretes(true);return;}const ric=(window as Window&{requestIdleCallback?:(f:()=>void,o?:{timeout:number})=>number}).requestIdleCallback;const id=ric?ric(()=>setArchivesPretes(true),{timeout:4000}):window.setTimeout(()=>setArchivesPretes(true),2500);return()=>{const cic=(window as Window&{cancelIdleCallback?:(n:number)=>void}).cancelIdleCallback;if(ric&&cic)cic(id);else clearTimeout(id);};},[archivesPretes,route]);
+  const archives=useMemo(()=>{if(!archivesPretes)return [];const actuelle=indexOffres(toutes);return dedoublonner(historique).filter(o=>!actuelle(o)).map(o=>({...o,analyse:analyseMemo(o)})).sort(ordrePublication);},[historique,toutes,archivesPretes]);
   const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordrePublication):tri==='salaire'?trierParSalaire(l,ordrePublication,salaireCroissant):l;},[toutes,f,local.statuts,selection,tri,salaireCroissant]);
   const visiblesChiffrees=tri==='salaire'?visibles.filter(o=>salaireDeOffre(o)).length:0;
   // Rang de chaque salaire (du plus élevé au moins élevé, ex aequo compris), le même dans les deux sens d'affichage.

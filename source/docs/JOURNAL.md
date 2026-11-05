@@ -953,5 +953,6 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - Mesure (téléphone simulé, processeur ralenti 4 fois) : au chargement, une tâche de 2,9 s bloquait la page en mode normal, 8,5 s en Glace. Cause principale : `dedoublonner()` comparait chaque fiche à toutes les autres (1 324 fiches avec l'historique : 3 s sur ordinateur) puis l'historique était recomparé à chaque offre actuelle ; et chaque fiche était réanalysée à chaque recalcul.
 - Fait :
   - `shared/offres.ts` : `dedoublonner()` et `indexOffres()` rangent les clés (adresse, signature) une fois ; résultats identiques sur les données réelles (391 fiches, 209 archives), 3 061 ms → 156 ms et 699 ms → 7 ms.
-  - `App.tsx` : analyses gardées en mémoire tant qu'une offre ne change pas.
+  - `App.tsx` : analyses gardées en mémoire tant qu'une offre ne change pas ; l'historique n'est préparé qu'au repos du téléphone (tout de suite pour une fiche ou la page Salaires).
+  - `collector/scoring/normaliser.ts` : motifs normalisés et expressions régulières compilés une seule fois ; analyses identiques sur les 1 324 fiches réelles, 2 445 ms → 1 115 ms.
   - `Igloo.tsx` : sur téléphone (niveaux fluide et sobre), glace translucide simple au lieu du verre à transmission (qui redessine toute la scène deux fois par image) ; 30 images/s au plus et scène figée pendant le défilement, comme les autres scènes.
