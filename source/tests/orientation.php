@@ -9,5 +9,8 @@ verifier(!pertinence('Animator', 'Animate characters in Maya for our 3D feature.
 verifier(!pertinence('Animateur référent H/F', 'Accueil périscolaire, encadrement des enfants.')['ok'], '« Animateur » de loisirs : écarté');
 verifier(!pertinence('Senior Gameplay Animator', 'Unreal Engine, motion capture.')['ok'], 'Animateur de jeu 3D : écarté');
 verifier(pertinence('2D Animator', 'Toon Boom Harmony cut-out')['ok'], '2D Animator : retenu');
+verifier(!pertinence('Senior IC Layout Lead — Floorplan to Tape-out', 'Lead analog layout for power management ICs.')['ok'], 'Layout de circuits intégrés (intitulé) : écarté');
+verifier(!pertinence('Lead Designer, Layout', 'Own analog and mixed-signal IC layout from floorplan to tape-out, DRC and LVS clean, Cadence Virtuoso.')['ok'], 'Layout de circuits intégrés (texte) : écarté');
+verifier(pertinence('Layout Artist', 'Character layout and posing for a 2D animated series in Toon Boom Harmony.')['ok'], 'Layout d’animation : retenu');
 verifier(count(CAREERJET_RECHERCHES) >= 30 && count(REED_RECHERCHES) >= 10, 'Recherches élargies');
-echo "6 contrôles d’orientation PHP réussis\n";
+echo "9 contrôles d’orientation PHP réussis\n";

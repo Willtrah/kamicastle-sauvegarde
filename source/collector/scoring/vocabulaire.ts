@@ -58,6 +58,8 @@ export const FAUX_AMIS = [
   "metreur poseur", "monteur poseur", "menuisier poseur", "poseur menuisier", "poseur installateur",
   "poseur de menuiserie*", "poseur menuiserie*", "poseur en menuiserie*", "poseur de fenetre*", "poseur de cuisine*",
   "poseur de sol*", "poseur de carrelage", "poseur de parquet*", "poseur de canalisation*",
+  // Mise en page de circuits intégrés ou de cartes électroniques : pas du layout d'animation.
+  "ic layout*", "layout ic", "analog layout*", "mask layout*", "pcb layout*", "layout pcb",
 ];
 
 /* ------------------------------------------------------------------ */
