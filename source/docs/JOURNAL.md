@@ -961,3 +961,9 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - Constat du propriétaire : de 200 à 180 annonces d’une collecte à l’autre. Cause : chaque passage refaisait la liste avec ce que les sources rendaient ce jour-là ; or Adzuna (16 recherches sur 30), Google Jobs (4 sur 21), Careerjet ou Jooble ne rendent qu’une partie à chaque passage, et les sources lues en fin de tour sautent quand le temps manque. Seules les sources en panne gardaient leurs annonces (72 h).
 - Fait : une annonce vue depuis moins de 7 jours reste affichée même absente d’un passage ; elle part si sa page est constatée fermée, si elle dépasse 75 jours, ou après 7 jours sans être revue (`JOURS_GARDE`). Sa date de dernière vue ne bouge pas tant qu’elle n’est pas revue (`kami_dernier_ok`).
 - Tests : `tests/google_jobs.php` (28 contrôles), tous les tests PHP du vérificateur.
+
+## 2026-11-05 19 h 10 — Claude — TheirStack branché (Indeed, LinkedIn, WTTJ, HelloWork)
+- Source `theirstack` : recherche par intitulés (animation 2D, layout, storyboard, character design, motion design, mapping…) dans 18 pays européens, annonces de moins de 30 jours ; 40 au plus par passage, annonces déjà rendues jamais redemandées (chaque annonce coûte un crédit), plafond 1 500 par mois avec pause à 90 
+## 2026-11-05 19 h 10 — Claude — TheirStack branché (Indeed, LinkedIn, WTTJ, HelloWork)
+- Source `theirstack` : intitulés d'animation 2D, layout, storyboard, character design, motion design, mapping… dans 18 pays européens, annonces de moins de 30 jours ; 40 au plus par passage, jamais redemandées (une annonce = un crédit), plafond 1 500 par mois avec pause à 90 %. Mêmes filtres que les autres agrégateurs ; LinkedIn et Indeed jamais visités par le serveur ; salaire capté.
+- Chambre : champ TheirStack (clé gardée sans appel d'essai, jusqu'à 2 000 caractères).

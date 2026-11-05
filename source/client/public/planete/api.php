@@ -962,7 +962,7 @@ function suivre_images(): array
 
 // ─── Mes comptes emploi : alertes reçues, clés des API officielles ──────────
 const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna', 'careerjet' => 'Careerjet', 'jooble' => 'Jooble', 'reed' => 'Reed.co.uk',
-    'dataforseo' => 'DataForSEO (Google Jobs)', 'serpapi' => 'SerpApi (Google Jobs)'];
+    'dataforseo' => 'DataForSEO (Google Jobs)', 'serpapi' => 'SerpApi (Google Jobs)', 'theirstack' => 'TheirStack'];
 
 function etat_comptes(): array
 {
@@ -1012,6 +1012,12 @@ function etat_robot(): array
 /** Vérifie des clés auprès du service, avant de les garder. Renvoie [bool|null, message]. */
 function verifier_cles_veille(string $service, string $id, string $secret): array
 {
+    if ($service === 'theirstack') {
+        // Chaque annonce rendue coûte un crédit : pas d'appel d'essai, la forme suffit ; la veille dira si la clé répond.
+        return strlen($secret) >= 20
+            ? [true, 'Clé gardée sans appel d’essai (chaque annonce coûte un crédit) : les annonces arrivent à la prochaine collecte, 40 au plus par passage, pause à 90 % du plafond du mois.']
+            : [false, 'Cette clé TheirStack semble incomplète : copie-la en entier depuis Settings, API Key.'];
+    }
     if ($service === 'serpapi' || $service === 'dataforseo') {
         return verifier_google_jobs($service, $id, $secret);
     }
@@ -1801,7 +1807,7 @@ if ($action === 'comptes_regler') {
     } else {
         $id = preg_replace('/\s+/', '', (string)($p['id'] ?? '')) ?? '';
         $secret = preg_replace('/\s+/', '', (string)($p['secret'] ?? '')) ?? '';
-        if (!preg_match('/^[A-Za-z0-9_.\-]{4,200}$/', $id) || !preg_match('/^[A-Za-z0-9_.\-]{8,200}$/', $secret)) {
+        if (!preg_match('/^[A-Za-z0-9_.\-]{4,200}$/', $id) || !preg_match('/^[A-Za-z0-9_.\-]{8,2000}$/', $secret)) {
             sortir(['ok' => false, 'err' => 'cles_format'], 400);
         }
         [$ok, $message] = verifier_cles_veille($service, $id, $secret);
