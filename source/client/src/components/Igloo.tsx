@@ -528,10 +528,10 @@ function Igloo({ offres, depuisVisite }: Props) {
           p.lerp(devant, ra);
           s.multiplyScalar(1 + 1.5 * ra);
         }
-        // Comme un manège : tournée vers l'extérieur, un peu vers toi (celles de derrière te tournent le dos) ;
-        // bien de face dès qu'on la survole ou qu'on la touche.
+        // Comme un manège, mais chaque carte reste tournée vers toi, même au fond de l'anneau (sinon on n'y voit
+        // que le dos gris de la glace) ; tout à fait de face dès qu'on la survole ou qu'on la touche.
         devant.copy(camera.position).sub(p).normalize();
-        const w = 0.42 + 0.58 * Math.max(go, ra);
+        const w = 0.82 + 0.18 * Math.max(go, ra);
         zz.set(Math.cos(a), 0, Math.sin(a)).multiplyScalar(1 - w).addScaledVector(devant, w);
         if (zz.lengthSq() < 1e-6) zz.copy(devant);
         mm.lookAt(zz.normalize(), origine, haut);
@@ -633,8 +633,14 @@ function Igloo({ offres, depuisVisite }: Props) {
     };
     const chercher = () => {
       lanceur.setFromCamera(souris, camera);
-      const hit = lanceur.intersectObject(murs, false)[0];
-      const i = hit && typeof hit.instanceId === 'number' ? hit.instanceId : -1;
+      // Les cartes d'abord : on touche ce qu'on voit, même une carte du fond aperçue à travers la glace.
+      const hitCarte = lanceur.intersectObjects(cartes, false)[0];
+      const kCarte = hitCarte ? cartes.indexOf(hitCarte.object as THREE.Mesh) : -1;
+      let i = kCarte >= 0 ? blocOffre.indexOf(kCarte) : -1;
+      if (i < 0) {
+        const hit = lanceur.intersectObject(murs, false)[0];
+        i = hit && typeof hit.instanceId === 'number' ? hit.instanceId : -1;
+      }
       if (i !== survol) {
         survol = i;
         if (i >= 0 && blocOffre[i]! >= 0) playIceCrackHoverSound();
@@ -796,6 +802,8 @@ function Igloo({ offres, depuisVisite }: Props) {
       halo.position.copy(cristal.position);
       halo.material.opacity = ouvC * (0.75 + 0.15 * Math.sin(t * 2.4));
       halo.visible = ouvC > 0.01;
+      // Brume plus légère quand les offres lévitent : celles du fond restent nettes au lieu de griser.
+      if (scene.fog instanceof THREE.FogExp2) scene.fog.density = 0.036 - 0.026 * ouvC;
       dedans.visible = etat === 'igloo';
       porte.visible = etat === 'igloo';
       ombre.visible = flaque.visible = !ouvre;

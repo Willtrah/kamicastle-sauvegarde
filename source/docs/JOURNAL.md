@@ -935,3 +935,9 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 ## 2026-11-05 13 h 30 — Claude — Courrier : case « J’autorise l’envoi… à Anthropic » retirée
 - Demande du propriétaire : la case à cocher faisait tache ; les conditions d'Anthropic sont acceptées une fois pour toutes, et c'est le site de Joanna. Poser la question vaut accord : le bouton « Demander à Super Kami » s'active dès qu'une question et des e-mails sont choisis. Le serveur reçoit toujours `consentement: true` avec la question.
 - Test `Courrier.test.tsx` ajusté.
+
+## 2026-11-05 15 h 20 — Claude — Igloo : plus de zone grise au fond de l'anneau
+- Demande du propriétaire : quand l'igloo s'ouvre, les glaces du fond étaient grisées et on ne pouvait pas les toucher.
+- Cause : les cartes du fond tournaient le dos (on ne voyait que la glace, grisée par la brume) ; le toucher visait le cube de glace le plus proche, pas la carte vue à travers la glace.
+- Fait (`Igloo.tsx`) : chaque carte reste tournée vers soi (manège conservé) ; on touche d'abord la carte visible ; brume allégée pendant la lévitation.
+- Vérifié : branche d'essai (types, 275 tests, construction), capture de l'anneau ouvert : les cartes du fond se lisent.
