@@ -2349,8 +2349,9 @@ function source_google_jobs_serpapi(): array
     }
     $urls = [];
     foreach (gj_recherches('serpapi', min(SERPAPI_PAR_PASSAGE, $reste)) as [$mots, $pays]) {
-        [$lieu, $gl, $hl] = GOOGLE_JOBS_PAYS[$pays];
-        $urls[$pays . '|' . $mots] = 'https://serpapi.com/search.json?' . http_build_query(['engine' => 'google_jobs', 'q' => $mots, 'location' => $lieu, 'gl' => $gl, 'hl' => $hl, 'api_key' => (string)$c['secret']]);
+        [$lieu, $gl] = GOOGLE_JOBS_PAYS[$pays];
+        // Interface en anglais : SerpApi ne relève la date (« 3 days ago ») et le salaire qu'en anglais. Les annonces restent celles du pays.
+        $urls[$pays . '|' . $mots] = 'https://serpapi.com/search.json?' . http_build_query(['engine' => 'google_jobs', 'q' => $mots, 'location' => $lieu, 'gl' => $gl, 'hl' => 'en', 'api_key' => (string)$c['secret']]);
     }
     $pages = http_multi(array_values($urls), 4, 30);
     $brutes = [];
@@ -2376,6 +2377,15 @@ function source_google_jobs_serpapi(): array
             }
             $liens = array_column(is_array($j['apply_options'] ?? null) ? $j['apply_options'] : [], 'link');
             $ext = is_array($j['detected_extensions'] ?? null) ? $j['detected_extensions'] : [];
+            // Sans date relevée par SerpApi, on la cherche dans les mentions de Google (« il y a 3 jours », « 3 days ago »).
+            if (empty($ext['posted_at'])) {
+                foreach ((is_array($j['extensions'] ?? null) ? $j['extensions'] : []) as $mention) {
+                    if (is_string($mention) && preg_match('/\d|today|yesterday|aujourd|hier/i', $mention) && gj_date($mention) !== null && !preg_match('/€|\$|£|\d\s*k\b|salaire|salary|per hour|an hour|de l.heure|par heure/i', $mention)) {
+                        $ext['posted_at'] = $mention;
+                        break;
+                    }
+                }
+            }
             $brutes[] = gj_brute((string)($j['title'] ?? ''), (string)($j['company_name'] ?? ''), (string)($j['location'] ?? ''), $pays, (string)($j['via'] ?? ''),
                 $liens, (string)($j['description'] ?? ''), (string)($ext['posted_at'] ?? ''), (string)($ext['salary'] ?? ''),
                 trim((string)($ext['schedule_type'] ?? '') . (!empty($ext['work_from_home']) ? ' remote' : '')), 'SerpApi');

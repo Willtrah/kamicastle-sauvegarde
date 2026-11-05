@@ -17,6 +17,7 @@ egal(gj_date('vor 1 Woche'), gmdate('Y-m-d', time() - 7 * 86400), 'allemand, une
 egal(gj_date('11 hours ago'), gmdate('Y-m-d'), 'quelques heures');
 egal(gj_date('30+ days ago'), gmdate('Y-m-d', time() - 30 * 86400), '30 jours et plus');
 egal(gj_date(''), null, 'sans date');
+egal(gj_date('1 week ago'), gmdate('Y-m-d', time() - 7 * 86400), 'une semaine (anglais)');
 
 // Lien : le site du studio ou HelloWork avant LinkedIn ; LinkedIn seul est gardé mais non contrôlé ; Google jamais.
 egal(gj_lien(['https://www.linkedin.com/jobs/view/123/', 'https://www.hellowork.com/fr-fr/emplois/1.html']), ['https://www.hellowork.com/fr-fr/emplois/1.html', false], 'HelloWork avant LinkedIn');
