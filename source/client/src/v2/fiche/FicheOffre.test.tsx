@@ -53,6 +53,15 @@ describe('FicheOffre', () => {
     expect(screen.queryByText('Salaire')).toBeNull();
   });
 
+  it('en tri par salaire, met le montant et son rang en tête de fiche, sans le répéter plus bas', () => {
+    render(<FicheOffre offre={{ ...offre(), id: 'fiche-salaire-tete', description: 'Salaire : 2 200 € brut par mois.' }} statut="nouvelle" nouveau={false} salaireEnAvant rang={2} />);
+    const tete = document.querySelector('.fiche-salaire-tete')!;
+    expect(tete.querySelector('.fiche-salaire-rang')?.textContent).toBe('Rang 2');
+    expect(tete.querySelector('strong')?.textContent?.replace(/[\u00a0\u202f]/g, ' ')).toBe('2 200 € brut par mois');
+    expect(tete.querySelector('.fiche-salaire-equivalent')?.textContent?.replace(/[\u00a0\u202f]/g, ' ')).toBe('soit environ 26 400 € par an');
+    expect(document.querySelector('.fiche-salaire')).toBeNull();
+  });
+
   it('ouvre la fiche complète et garde la sélection', () => {
     const onStatut = vi.fn();
     render(<FicheOffre offre={offre()} statut="nouvelle" nouveau={false} onStatut={onStatut} />);

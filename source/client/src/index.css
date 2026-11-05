@@ -80,7 +80,7 @@ html[data-theme="light"] {
   --graphite: #5b528a;
   --rough: #5b4bdb;
   --key: #d41958;
-  --kraft: #9e6d24;
+  --kraft: #87591a; /* liens et boutons texte : 5 à 6:1 sur les fonds clairs (AA) */
   --violet: #7c3aed;
   --cobalt: #0284c7;
   --sapphire: #2563eb;

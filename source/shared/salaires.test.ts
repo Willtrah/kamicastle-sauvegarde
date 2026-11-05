@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  comparerSalaires, detecterSalaire, formaterEquivalent, formaterSalaire, noteSalaire, noteSalaireDeOffre, rangsSalaires, salaireDeOffre, trierParSalaire,
+  comparerSalaires, detecterSalaire, formaterEquivalent, formaterEuros, formaterSalaire, mediane, noteSalaire, noteSalaireDeOffre, passeFiltreSalaire, rangsSalaires,
+  salaireDeOffre, salaireDepuisChamp, trierParSalaire,
 } from './salaires';
 
 /** Les espaces insécables de la typographie française, rendues lisibles pour les comparaisons. */
@@ -104,5 +105,84 @@ describe('comparer et classer', () => {
 
   it('affiche les centimes de l’heure quand l’annonce en donne', () => {
     expect(plat(formaterSalaire({ min: 25, max: 30.5, devise: 'USD', periode: 'heure', brut: null }))).toBe('25,00 à 30,50 $ de l’heure');
+  });
+});
+
+describe('enquête du 4 novembre : formats relevés dans les annonces d’origine', () => {
+  it.each([
+    ['London-Based £50,000 (£31,000 plus £19,000 tronc paid Pro-Rata)', '50 000 £ par an'],
+    ['Rotterdam, Nederland € 450 per maand, 40 uur per week', '450 € par mois'],
+    ['Een stagevergoeding van € 475.-- bruto per maand op basis van 40 uur per week.', '475 € brut par mois'],
+    ['Lön: 35 000 kr/mån', '35 000 kr par mois'],
+    ['Gehalt: 3.000 bis 3.500 € brutto pro Monat', '3 000 à 3 500 € brut par mois'],
+    ['Salario: 25.000 - 30.000 € bruto anual', '25 000 à 30 000 € brut par an'],
+    ['Wynagrodzenie: od 6000 do 8000 zł brutto miesięcznie', '6 000 à 8 000 zł brut par mois'],
+    ['Estimated pay range for this position: 14 800 - 20 400 PLN gross monthly.', '14 800 à 20 400 zł brut par mois'],
+    ['Salaire : à partir de 2 000 € brut mensuel', 'à partir de 2 000 € brut par mois'],
+    ['Salary: up to £40k', 'jusqu’à 40 000 £ par an'],
+    ['The annual salary range for this role in the primary location is €74,800 - €112,200.', '74 800 à 112 200 € par an'],
+    ['Jahres-Bruttogehalt zum Start (bei Vollzeit): zwischen 33.000 – 43.000 EUR, je nach Erfahrung', '33 000 à 43 000 € brut par an'],
+    ['Rate: EUR 250 - 400/day (depending on experience.', '250 à 400 € par jour'],
+    ['Hourly rate starting from 20 EUR/h, depending on experience.', 'à partir de 20 € de l’heure'],
+  ])('%s', (texte, affichage) => {
+    expect(plat(formaterSalaire(detecterSalaire(texte)!))).toBe(affichage);
+  });
+
+  it.each([
+    'Estimated job median (per year) Market rate $70,000 US market range (per year) $55k–$90k',
+    '💰 $59 Job Post',
+    'Based in Canada, 50,000 per year',
+  ])('écarte ce qui n’est pas le salaire de l’annonce : %s', texte => {
+    expect(detecterSalaire(texte)).toBeNull();
+  });
+
+  it('« Canada » devant un montant n’est pas un « à partir de »', () => {
+    expect(detecterSalaire('Salary in Canada: $60,000 per year', 'Canada')?.borne).toBeNull();
+  });
+});
+
+describe('champ salaire du site d’annonces (salairePublie)', () => {
+  it('lit les montants, la devise et la période, et garde la source', () => {
+    const s = salaireDepuisChamp({ min: 65000, max: 90000, devise: 'CAD', periode: 'an', source: 'Himalayas' });
+    expect(s).toMatchObject({ min: 65000, max: 90000, devise: 'CAD', periode: 'an', origine: 'champ', champ: 'Himalayas' });
+    expect(salaireDepuisChamp({ min: 1100, max: 1600, devise: 'CAD', periode: 'semaine', source: 'Greenhouse' })?.annuelMax).toBe(53300);
+  });
+  it('sans période : seulement un salaire annuel ou un taux horaire sans ambiguïté', () => {
+    expect(salaireDepuisChamp({ min: 30000, max: 35000, devise: 'GBP' })?.periode).toBe('an');
+    expect(salaireDepuisChamp({ min: 12, max: 15, devise: 'GBP' })?.periode).toBe('heure');
+    expect(salaireDepuisChamp({ min: 400, max: 450, devise: 'GBP' })).toBeNull();
+  });
+  it('un libellé seul est lu comme une phrase de l’annonce', () => {
+    expect(plat(formaterSalaire(salaireDepuisChamp({ texte: '$3.5k–$5k/month', source: 'Remotive' })!))).toBe('3 500 à 5 000 $ par mois');
+  });
+  it('ignore un champ mal formé sans rien casser', () => {
+    for (const c of [null, 'texte', { min: 0, max: 0, devise: 'EUR', periode: 'an' }, { min: 30000, devise: 'XYZ' }, { min: 900000, devise: 'EUR', periode: 'an' }]) {
+      expect(salaireDepuisChamp(c)).toBeNull();
+    }
+  });
+  it('sans montant dans le texte, le champ est lu, et le filtre « Salaire » s’en sert', () => {
+    const o = { id: 'champ-1', titre: 'Animator', description: 'Une belle équipe.', salairePublie: { min: 30000, max: 35000, devise: 'GBP', periode: 'an', source: 'Reed' } };
+    expect(salaireDeOffre(o)).toMatchObject({ origine: 'champ', champ: 'Reed', annuelMax: 42000 });
+    expect([passeFiltreSalaire(o, ''), passeFiltreSalaire(o, 'publie'), passeFiltreSalaire(o, '40000'), passeFiltreSalaire(o, '50000')]).toEqual([true, true, true, false]);
+    expect(passeFiltreSalaire({ id: 'champ-2', titre: 'Animator', description: 'Rien.' }, 'publie')).toBe(false);
+  });
+  it('l’annonce écrite passe avant un champ moins complet (fiche qui ne donne que le bas de fourchette)', () => {
+    const o = { id: 'champ-3', titre: 'Digital Visuals Editor', description: 'The salary range for this position is $79,400 - $113,300 per year.',
+      salairePublie: { min: 79400, max: 79400, devise: 'USD', periode: 'an', texte: null, source: 'fiche de l’annonce' } };
+    expect(salaireDeOffre(o)).toMatchObject({ origine: 'texte', min: 79400, max: 113300 });
+  });
+  it('tri « Salaire » dans les deux sens, les annonces sans montant toujours après', () => {
+    const offres = [
+      { id: 'a', titre: 'A', description: 'Rien.' },
+      { id: 'b', titre: 'B', description: 'Salary: £30,000 per annum' },
+      { id: 'c', titre: 'C', description: 'Salary: £40,000 per annum' },
+    ];
+    const ordre = (x: { id: string }, y: { id: string }) => x.id.localeCompare(y.id);
+    expect(trierParSalaire(offres, ordre).map(o => o.id)).toEqual(['c', 'b', 'a']);
+    expect(trierParSalaire(offres, ordre, true).map(o => o.id)).toEqual(['b', 'c', 'a']);
+  });
+  it('médiane et euros', () => {
+    expect([mediane([1, 5, 3]), mediane([1, 2, 3, 4]), mediane([])]).toEqual([3, 2.5, null]);
+    expect([plat(formaterEuros(35000)), plat(formaterEuros(11.88))]).toEqual(['35 000 €', '11,88 €']);
   });
 });

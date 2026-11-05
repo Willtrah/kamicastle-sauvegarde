@@ -20,6 +20,7 @@ jobs:
       - name: Resume
         run: |
           mkdir -p verif
+          cp /tmp/t/kami_prive/veille/snapshot.json verif/snapshot.json || true
           python3 - <<'PY' > verif/veille_test.txt
           import json, collections
           print(open('/tmp/sortie.txt').read()[-600:])
@@ -27,6 +28,11 @@ jobs:
           print('duree', s.get('duree'), 's ; offres', len(s['offres']))
           for e in s.get('sources', []):
               print(f"{e.get('statut'):8} {e.get('nbOffres'):>3}  {e.get('id')}: {e.get('message','')[:110]}")
+          print()
+          sal = [o for o in s['offres'] if o.get('salairePublie')]
+          print('SALAIRES PUBLIES (champ des sources ou phrases du texte complet) :', len(sal), 'offres sur', len(s['offres']))
+          for o in sal[:150]:
+              print('  ', o['sources'][0]['sourceId'], '|', o['titre'][:60], '|', json.dumps(o['salairePublie'], ensure_ascii=False)[:240], '|', o['urlOrigine'])
           print()
           for o in s['offres']:
               print(o['sources'][0]['sourceId'], '|', o['titre'], '|', o['entreprise'], '|', o['lieu'].get('ville'), o['lieu'].get('codePays'), '|', o['datePublication'], '|', o['urlOrigine'])
@@ -43,10 +49,12 @@ jobs:
                       print('   ', r['r'], '|', r['t'][:90], '|', r['l'][:60])
           print('\nJOURNAL'); print('\n'.join(s.get('journal', [])[-40:]))
           PY
+      - name: Salaires captés (dans le journal du job)
+        run: grep -A 160 'SALAIRES PUBLIES' verif/veille_test.txt || true
       - name: Conserver le rapport sans modifier la branche
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: veille-${{ github.run_id }}
-          path: verif/*.txt
+          path: verif/*
           retention-days: 14

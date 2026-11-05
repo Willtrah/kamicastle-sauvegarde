@@ -36,3 +36,4 @@ jobs:
           php tests/orientation.php
           php tests/authenticite.php
           php tests/diffuseurs.php
+          php tests/salaires.php

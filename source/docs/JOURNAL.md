@@ -884,3 +884,33 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - Constat hors périmètre : en Lecture avec le thème sombre, d'autres commandes restent sombres sur fond sombre (champ de recherche, « Annonce d'origine », « Garder », pastille de sélection) ; à reprendre à part.
 - Reste : la détection ne lit que le texte collecté ; une annonce qui ne publie son salaire que sur une page liée reste « non indiquée ».
 
+
+## 2026-11-05 07 h 00 — Claude — Salaires v2 : enquête sur les annonces, salaires des sources, repères officiels, classement au premier plan
+- Agent / modèle : Claude Opus 5.5. Demande du propriétaire (4 novembre, 17 h 19) : « une grosse enquête » sur la façon dont les annonces publient leur salaire, un classement du plus élevé au moins élevé bien visible et concret, et les meilleures idées mises en pratique.
+- Enquête (branche `enquete-salaires`, workflow « Enquête salaires (sans publier) », rien publié) : les 172 annonces du jour et 160 de l'historique rouvertes à la source, plus les API publiques des plateformes.
+  - Pourquoi si peu de salaires (8 annonces sur 168) : la veille raccourcit la description, et la phrase du salaire est souvent en fin d'annonce ; plusieurs sites donnent le montant dans un champ à part (fiche JSON-LD `baseSalary`, champ d'API) que la veille ne lisait pas.
+  - Pages complètes : 30 sur 137 contiennent un montant, avec beaucoup de bruit (chiffres d'affaires, estimations des plateformes).
+  - Champs fiables : Adzuna (seulement quand `salary_is_predicted` vaut 0), Reed (minimum et maximum, sans période), Careerjet, Jooble et Remotive (libellé), Himalayas, Greenhouse avec `pay_transparency` (41 offres sur 175 chez Scopely, Atomic Cartoons, Jam Filled), Ashby avec `includeCompensation` (Voodoo, Supercell, Gismart), Lever (`salaryRange`), fiches JSON-LD `baseSalary`.
+  - Jamais repris : les estimations (Adzuna prédit, `estimatedSalary`, Jobicy, jobs.ch).
+- Fait :
+  - Veille (`veille.php`) : champ `salairePublie` capté source par source, et phrases de salaire relevées dans le texte complet avant qu'il soit raccourci ; un doublon chiffré complète la version gardée.
+  - `shared/salaires.ts` : lecture du champ (`salaireDepuisChamp`, période déduite seulement quand elle est évidente), formats multilingues (allemand, néerlandais, espagnol, italien, polonais, suédois…), « à partir de / jusqu'à », couronnes tchèques et forints, seules les fourchettes sont réunies ; filtre par seuil, tri dans les deux sens, rangs ex aequo, médiane.
+  - `shared/reperes-salaires.ts` : minima officiels sourcés — convention de l'animation (IDCC 2412, avenant n° 21, 1er octobre 2026, onze fonctions dont animateur, layout et posing, storyboard), vidéo de spectacle et d'événement (IDCC 3252, avenant n° 7, fonction la plus proche du mapping), SMIC du 1er juin 2026, gratification de stage ; constats du marché (Audiens 2023, Bectu 2025, She Drew That 2024, The Animation Guild 2026-2027), donnés comme ordres de grandeur.
+  - Page `#salaires` : chiffres clés (combien publient, médiane à partir de trois salaires, le plus élevé en fourchette, médiane en France ou SMIC), filtres « Toutes les annonces / Mes spécialités » et « Partout / France / Europe », annonces passées sur demande (marquées à revérifier), barres à échelle commune avec le trait du SMIC, écart au minimum conventionnel (« 15 % au-dessus du minimum conventionnel d'animateur »), origine du montant (champ du site d'annonces ou phrase citée), minimum officiel pour chaque annonce française sans salaire, repères et constats avec leurs sources.
+  - Offres : « Les salaires du moment » (les trois plus élevés) en tête de l'accueil avec « Classer les offres par salaire », filtre « Salaire » (publié seulement, puis de 20 000 à 60 000 € par an), tri « Salaire » en deux parties (salaires indiqués, puis « Salaires non indiqués »), rang et montant en tête de chaque fiche ou carte, ordre inversable ; sur le détail d'une offre française, son minimum officiel.
+  - Workflow « Tester la veille » : le rapport liste les salaires captés, aussi écrits dans le journal du job. Collecte réelle d'essai sans les sources à clé : 11 annonces sur 91 avec un salaire (champs d'Himalayas, fiches JSON-LD d'AnimatedJobs, phrases d'Arbeitnow, d'A Productions et d'annonces freelance), tous relus juste ; en production, Adzuna, Careerjet, Reed et Jooble s'y ajoutent.
+  - Lisibilité (mesurée pendant le contrôle) : en thème clair, liens et boutons texte (`--kraft`) passés de #9e6d24 à #87591a (4,1:1 → 5,5:1 sur le fond), compte des résultats à 5,4:1 ; en Lecture et Studio avec le thème sombre, la pastille « Ma sélection » était écrite sombre sur sombre (1,4:1), elle passe sur papier clair.
+- Tests : `shared/salaires.test.ts` (61 cas), `tests/salaires.php` (29 contrôles, ajouté au vérificateur des PR), `Salaires.test.tsx` (14 cas), `FicheOffre.test.tsx` (montant et rang en tête de fiche). Branche d'essai : `tsc --noEmit` sans erreur, construction réussie, 274 tests Vitest (30 fichiers).
+- Barre de qualité, mesurée sur le site construit avec la veille du 4 novembre complétée des salaires captés par la collecte d'essai (390 × 844 et 1440 × 900 ; Lecture, Studio et Immersion ; clair et sombre ; page Salaires, tri par salaire dans les deux sens, filtre « Salaire », accueil, détail d'une offre) :
+
+  | Contrôle | Mesure |
+  |---|---|
+  | Débordement horizontal | aucun (largeur de page égale à l'écran ; seuls les carrousels défilent dans leur cadre) |
+  | Contraste des textes (salaires, tri, accueil, détail) | 5,3:1 au minimum en Lecture et Studio, 5,4:1 en Immersion claire, 8,3:1 en Immersion sombre (AA) |
+  | Cibles tactiles | 44 px et plus ; titres du classement et liens de sources agrandis sans changer la mise en page |
+  | Mouvement réduit | captures en mouvement réduit, aucune animation propre aux salaires |
+  | Typographie | espaces insécables avant « : », « % » et « € », guillemets « » |
+  | Erreurs JavaScript | aucune |
+  | Test du miroir | barre de 24 images de la v1 retirée au profit d'une échelle simple, commune à toutes les lignes |
+
+- Reste : mettre à jour les repères à l'extension de l'avenant n° 21 (toute la branche) et au prochain SMIC ; le tarif journalier de Reed, publié sans période, n'est pas repris ; en Lecture avec le thème sombre, les champs et calques du panneau de filtres restent sombres sur le papier clair (lisibles, à harmoniser à part).

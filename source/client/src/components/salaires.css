@@ -4,7 +4,16 @@
 .salaires{display:grid;gap:16px;max-width:1080px}
 .salaires > .intro{margin:0}
 
-.salaires .salaires-perimetre{justify-self:start;max-width:100%}
+/* Chiffres clés : quatre repères lus d'un coup d'œil. */
+.salaires-chiffres-cles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:0}
+.salaires-chiffres-cles > div{min-width:0;padding:2px 0 2px 12px;border-left:2px solid var(--line)}
+.salaires-chiffres-cles dt{color:var(--graphite);font-size:.82rem;line-height:1.3}
+.salaires-chiffres-cles dd{margin:3px 0 0;color:var(--ink);font:700 1.45rem/1.15 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:85%;overflow-wrap:anywhere}
+.salaires-chiffres-cles dd small{color:var(--graphite);font:500 .8rem/1.2 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif}
+.salaires-outils{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.salaires-outils .tri-bascule{max-width:100%}
+.salaires-passees{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:.9rem;cursor:pointer}
+.salaires-passees input{width:20px;height:20px;margin:0;accent-color:var(--rough)}
 
 .salaires .salaires-feuille,.salaires .salaires-sans{margin:0}
 .salaires-entete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
@@ -20,17 +29,21 @@
   font:800 1.5rem/1.1 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:75%;font-variant-numeric:tabular-nums}
 .salaire-annonce,.salaire-chiffres,.salaire-source{grid-column:2;min-width:0}
 .salaire-titre{margin:0;font:700 1.06rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:90%;text-wrap:balance;overflow-wrap:anywhere}
-.salaire-titre a{color:var(--ink);text-decoration:none}
+.salaire-titre a{display:inline-block;padding-block:12px;margin-block:-12px;color:var(--ink);text-decoration:none}
 .salaire-titre a:hover{text-decoration:underline;text-underline-offset:3px}
 .salaire-studio{margin:2px 0 0;color:var(--graphite);font-size:.9rem;line-height:1.45}
 .salaire-chiffres{margin-top:8px}
 .salaire-chiffres p{margin:0}
 .salaire-montant{color:var(--ink);font:700 1.25rem/1.25 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums}
 .salaire-chiffres .salaire-equivalent{margin-top:2px;color:var(--graphite);font-size:.86rem;line-height:1.4}
-.salaire-barre{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;max-width:216px;margin-top:9px}
-.salaire-barre i{height:8px;border-radius:1px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
-.salaire-barre i.fourchette{background:color-mix(in srgb,var(--rough) 42%,transparent)}
-.salaire-barre i.on{background:var(--rough)}
+.salaire-chiffres .salaire-repere-texte{margin-top:3px;color:var(--ink);font-size:.86rem;font-weight:600;line-height:1.4}
+/* Barres sur une échelle commune à toutes les lignes ; le trait vertical marque le SMIC annuel. */
+.salaire-echelle{position:relative;display:block;height:8px;max-width:260px;margin-top:10px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.salaire-plage{position:absolute;top:0;bottom:0;left:var(--debut);width:max(8px,calc(var(--fin) - var(--debut)));border-radius:4px;background:var(--rough)}
+.salaire-smic{position:absolute;top:-4px;bottom:-4px;left:var(--x);width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);opacity:.55}
+.salaire-annonce .salaire-passee{margin:2px 0 0;color:var(--graphite);font-size:.82rem}
+.salaire.est-passee .salaire-titre a{color:var(--graphite)}
+.salaire-champ-note{margin:0 0 8px;color:var(--graphite);font-size:.86rem}
 .salaire-source{margin-top:2px}
 .salaire-source summary{display:inline-flex;align-items:center;min-height:44px;color:var(--graphite);font-size:.86rem;font-weight:600;cursor:pointer}
 .salaire-source summary:focus-visible{outline:3px solid var(--rough);outline-offset:2px;border-radius:4px}
@@ -42,7 +55,18 @@
 .salaires-sans-liste a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;overflow-wrap:anywhere;
   text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent);text-underline-offset:3px}
 .salaires-sans-studio{color:var(--graphite);font-size:.88rem;line-height:1.4}
-.salaires-note{justify-self:start;margin-top:6px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:.8rem;line-height:1.4}
+.salaires-sans-notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.salaires-note{padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:.8rem;line-height:1.4}
+.salaires-note-repere{border-style:dashed}
+/* Repères officiels : ce qu'un employeur doit au moins payer. */
+.salaires-reperes-liste{margin:12px 0 0;padding:0;list-style:none}
+.salaires-reperes-liste li{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.salaires-repere-nom{color:var(--ink);font-weight:600;line-height:1.4}
+.salaires-repere-montant{color:var(--ink);font:700 1.1rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:85%}
+.salaires-repere-source{color:var(--graphite);font-size:.82rem;line-height:1.45}
+/* Lien dans une phrase : zone de toucher agrandie sans changer la ligne. */
+.salaires-repere-source a{padding-block:14px;color:inherit;text-underline-offset:2px}
+.salaires-reperes-sous-titre{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--ink);font:700 1.1rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:90%}
 .salaires .salaires-plus{margin-top:14px}
 
 @media (min-width:760px){
@@ -50,11 +74,52 @@
   .salaire-rang{grid-row:1 / span 2;font-size:1.8rem}
   .salaire-chiffres{grid-column:3;grid-row:1 / span 2;margin-top:0}
   .salaire-source{grid-column:2;grid-row:2}
-  .salaires-sans-liste li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,15rem);align-items:center;gap:0 18px;padding:2px 0}
-  .salaires-note{justify-self:end;margin:0}
+  .salaires-sans-liste li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,16rem);align-items:center;gap:0 18px;padding:2px 0}
+  .salaires-sans-notes{justify-content:flex-end;margin:0}
+  .salaires-chiffres-cles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .salaires-reperes-liste li{grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1.5fr);align-items:baseline;gap:0 18px}
 }
 
 /* Le salaire publié, ailleurs sur le site : cartes, fiches et détail d'une offre. */
+/* Tri par salaire dans la liste des offres : le montant en tête de fiche, avec son rang ; les annonces sans montant ensuite. */
+.tri-salaire-legende{margin:0 0 12px;color:var(--graphite);font-size:.92rem;line-height:1.5}
+.tri-salaire-legende .text-btn{min-height:44px;font-size:.92rem}
+.tri-salaire-separateur{display:flex;align-items:baseline;gap:10px;margin:28px 0 14px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink);
+  font:700 1.2rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:90%}
+.tri-salaire-separateur span{color:var(--graphite);font:600 .92rem/1 'Atkinson Next','Atkinson Hyperlegible Next',system-ui,sans-serif}
+.fiche-salaire-tete{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--fiche-bord)}
+.fiche-salaire-rang,.carte-salaire-rang{flex:none;display:inline-grid;place-items:center;min-width:2.3rem;height:2.3rem;border-radius:999px;
+  font:800 1.05rem/1 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums}
+.fiche-salaire-rang{border:1px solid var(--fiche-bord);color:var(--fiche-encre)}
+.fiche-salaire-chiffres{display:grid;gap:2px;min-width:0}
+.fiche-salaire-chiffres strong{color:var(--fiche-encre);font:800 1.35rem/1.15 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:80%;overflow-wrap:anywhere}
+.fiche-salaire-equivalent{color:var(--fiche-douce);font-size:.84rem;line-height:1.35}
+.carte-salaire{display:flex;align-items:center;gap:12px;min-width:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+/* Tri par salaire : le montant prend toute la largeur de la carte, au-dessus du titre (la colonne du score est trop étroite). */
+.offer-panel .offer-body.avec-salaire,.offer-panel.featured .offer-body.avec-salaire{grid-template-columns:minmax(0,1fr)}
+.carte-salaire-rang{border:1px solid var(--line);color:var(--ink)}
+.carte-salaire strong{display:block;color:var(--ink);font:800 1.35rem/1.15 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:80%;overflow-wrap:anywhere}
+.carte-salaire-equivalent{display:block;margin-top:2px;color:var(--graphite);font-size:.84rem;line-height:1.35}
+/* Accueil : les trois salaires publiés les plus élevés du moment. */
+.results .salaires-moment{margin:0 0 16px}
+.salaires-moment-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+.salaires-moment-tete h2{margin:0;font-size:1.2rem;line-height:1.3}
+.salaires-moment-tete .text-link{display:inline-flex;align-items:center;min-height:44px}
+.salaires-moment-liste{margin:4px 0 0;padding:0;list-style:none}
+.salaires-moment-liste li{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:0 10px;padding:6px 0 10px;border-top:1px solid var(--line)}
+.salaires-moment-rang{grid-row:1 / span 2;padding-top:10px;color:var(--graphite);text-align:right;
+  font:800 1.25rem/1.2 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:75%;font-variant-numeric:tabular-nums}
+.salaires-moment-annonce{display:grid;min-width:0}
+.salaires-moment-annonce a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;overflow-wrap:anywhere;
+  text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-underline-offset:3px}
+.salaires-moment-annonce span{color:var(--graphite);font-size:.86rem;line-height:1.35}
+.salaires-moment-montant{grid-column:2;margin-top:4px;color:var(--ink);font:700 1.12rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:85%}
+.results .salaires-moment-trier{margin-top:10px}
+@media (min-width:760px){
+  .salaires-moment-liste li{grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:0 16px;padding:4px 0}
+  .salaires-moment-rang{grid-row:auto;padding-top:0}
+  .salaires-moment-montant{grid-column:3;margin:0;text-align:right}
+}
 .offer-panel .metadata .metadata-salaire{color:var(--ink);font-weight:600}
 .fiche-raisons .fiche-salaire dd{font-weight:700}
 .detail-summary .detail-salaire{margin:6px 0 10px;color:var(--ink);line-height:1.5}
@@ -66,3 +131,5 @@ html[data-presentation="lecture"] .hero-paths .hero-salaires{display:inline-flex
 @media (max-width:700px){
   .shell .results-heading .results-heading-actions{flex-wrap:wrap;row-gap:6px}
 }
+.detail-summary .detail-repere{margin:0 0 10px;color:var(--graphite);line-height:1.5}
+.detail-summary .detail-repere .text-link{white-space:nowrap;padding-block:13px}
