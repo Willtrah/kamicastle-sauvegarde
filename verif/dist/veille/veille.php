@@ -602,9 +602,11 @@ function pertinence(string $titre, string $texte): array
     if (compter('horsmetier', $t)) {
         $s -= 10;
     }
-    // Circuits intégrés (« IC layout », tape-out, DRC, LVS…) : la mise en page de puces n'est pas du layout d'animation,
-    // même quand l'intitulé ne dit que « Lead Designer, Layout ».
-    if (compter('descpuce', $d) >= 2) {
+    // Circuits intégrés (« IC layout », tape-out, DRC, LVS, semi-conducteurs…) : la mise en page de puces n'est pas du
+    // layout d'animation. Deux signes suffisent ; un seul sous un intitulé « layout » (« Lead Designer, Layout » chez un
+    // fabricant de semi-conducteurs, dont l'extrait ne cite que son secteur).
+    $puce = compter('descpuce', $d);
+    if ($puce >= 2 || ($puce >= 1 && preg_match('/\blayout/', $t))) {
         $s -= 10;
     }
     $n = compter('desc2d', $d);
