@@ -142,8 +142,10 @@ export function TiroirComptes() {
       <CleService service="reed" etat={etat} onEtat={setEtat}
         aide={<ol><li>Sur <a href="https://www.reed.co.uk/developers/jobseeker" target="_blank" rel="noopener noreferrer">reed.co.uk/developers/jobseeker</a>, inscris-toi avec ton prénom, ton nom et ton e-mail.</li><li>La clé arrive par mail : colle-la ici.</li></ol>} />
 
-      <h3 className="tiroir-sous">Google Jobs (payant)</h3>
+      <h3 className="tiroir-sous">Grands diffuseurs (payants)</h3>
       <p className="tiroir-intro">Google Jobs rassemble en quelques heures les annonces de HelloWork, Welcome to the Jungle, Indeed, LinkedIn, France Travail et des sites des studios. Google ne vend pas d’accès : DataForSEO ou SerpApi l’interrogent pour la veille. Chaque service a un plafond de dépense par mois et se met en pause à 90 %. Les liens LinkedIn, Indeed et Glassdoor sont gardés sans être visités par le serveur.</p>
+      <CleService service="theirstack" etat={etat} onEtat={setEtat}
+        aide={<ol><li>Sur <a href="https://app.theirstack.com/settings/api-key" target="_blank" rel="noopener noreferrer">app.theirstack.com</a>, menu Settings, puis API Key : copie la clé en entier.</li><li>Colle-la ici. TheirStack rassemble Indeed, LinkedIn, Welcome to the Jungle, HelloWork et les sites carrière ; chaque annonce rendue coûte un crédit (200 gratuits par mois, puis 1 500 pour 49 $). La veille en prend 40 au plus par passage et s’arrête à 90 % du plafond.</li></ol>} />
       <CleService service="dataforseo" etat={etat} onEtat={setEtat}
         aide={<ol><li>Sur <a href="https://app.dataforseo.com" target="_blank" rel="noopener noreferrer">app.dataforseo.com</a>, valide ton compte (bandeau « Verify your account ») puis crédite-le : une recherche de 30 annonces coûte environ 0,2 centime, plafond de la veille 5 $ par mois.</li><li>Page « API Access » : copie l’« API login » et l’« API password » (pas le mot de passe de ton compte), et colle-les ici.</li><li>Les annonces arrivent au deuxième passage de la veille : DataForSEO travaille en file d’attente.</li></ol>} />
       <CleService service="serpapi" etat={etat} onEtat={setEtat}
@@ -163,8 +165,8 @@ function CleService({ service, etat, onEtat, aide }: { service: ServiceVeille; e
   const [msg, setMsg] = useState<{ ok: boolean; texte: string } | null>(null);
   const info = etat?.api[service];
   const nom = service === 'francetravail' ? 'France Travail' : service === 'careerjet' ? 'Careerjet' : service === 'jooble' ? 'Jooble' : service === 'reed' ? 'Reed.co.uk'
-    : service === 'dataforseo' ? 'DataForSEO' : service === 'serpapi' ? 'SerpApi' : 'Adzuna';
-  const uneCle = service === 'careerjet' || service === 'jooble' || service === 'reed' || service === 'serpapi';
+    : service === 'dataforseo' ? 'DataForSEO' : service === 'serpapi' ? 'SerpApi' : service === 'theirstack' ? 'TheirStack' : 'Adzuna';
+  const uneCle = service === 'careerjet' || service === 'jooble' || service === 'reed' || service === 'serpapi' || service === 'theirstack';
   const envoyer = async (corps: Parameters<typeof reglerComptes>[1]) => {
     setOccupe(true); setMsg(null);
     const r = await avecCle(c => reglerComptes(c, corps));

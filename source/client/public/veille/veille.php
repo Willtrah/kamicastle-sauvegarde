@@ -112,7 +112,7 @@ const FLUX_DISTANCE = [
 ];
 const HOTES_OK = [
     'www.stimstudio.com', 'forticheprod.com', 'outfit7.com', 'job-boards.eu.greenhouse.io',
-    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'serpapi.com', 'api.dataforseo.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.workingnomads.com', 'www.themuse.com', 'www.jobindex.dk', 'www.coroflot.com', 'aproductions.co.uk', 'platige.com', 'studio100.com', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'serpapi.com', 'api.dataforseo.com', 'api.theirstack.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.workingnomads.com', 'www.themuse.com', 'www.jobindex.dk', 'www.coroflot.com', 'aproductions.co.uk', 'platige.com', 'studio100.com', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -2506,6 +2506,95 @@ function source_google_jobs_dataforseo(): array
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $detail)];
 }
 
+// ─── TheirStack (payant) : Indeed, LinkedIn, Welcome to the Jungle, HelloWork, sites carrière, doublons fusionnés ──
+// Une clé posée dans la chambre ; chaque annonce rendue coûte un crédit : plafond par mois, pause à 90 %.
+const THEIRSTACK_TITRES = ['animateur 2D', 'animatrice 2D', '2D animator', 'animation 2D', 'cut-out', 'Toon Boom', 'Harmony animator', 'layout artist', 'layout animation',
+    'storyboard', 'storyboarder', 'character designer', 'character design', 'motion designer', 'video mapping', 'mapping vidéo', 'régisseur vidéo', 'décorateur animation', 'background artist', 'clean-up', 'intervalliste'];
+const THEIRSTACK_PAYS = ['FR', 'BE', 'CH', 'LU', 'GB', 'IE', 'DE', 'ES', 'PT', 'IT', 'NL', 'DK', 'SE', 'NO', 'FI', 'PL', 'CZ', 'AT'];
+const THEIRSTACK_PAR_PASSAGE = 40;
+const THEIRSTACK_PLAFOND_DEFAUT = 1500;
+
+function source_theirstack(): array
+{
+    $id = 'theirstack';
+    $nom = 'TheirStack — Indeed, LinkedIn, WTTJ, HelloWork…';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces d’Indeed, LinkedIn, Welcome to the Jungle, HelloWork et des sites carrière, doublons fusionnés');
+    $c = cles_api()['theirstack'] ?? [];
+    if (empty($c['secret'])) {
+        $etat['statut'] = 'non_configuree';
+        $etat['message'] = 'Clé TheirStack à poser dans la chambre (tiroir Mes comptes emploi).';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    $plafond = (float)($c['plafond'] ?? THEIRSTACK_PLAFOND_DEFAUT);
+    $deja = gj_budget('theirstack');
+    $reste = (int)floor($plafond * 0.9 - $deja);
+    if ($reste <= 0) {
+        $etat['statut'] = 'ok';
+        $etat['message'] = 'En pause jusqu’au mois prochain : ' . (int)$deja . ' annonces sur ' . (int)$plafond . ' ce mois-ci (pause à 90 % du plafond).';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    $url = 'https://api.theirstack.com/v1/jobs/search';
+    if (!hote_autorise($url)) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'hôte non autorisé')];
+    }
+    // Les annonces déjà rendues ne sont pas redemandées (chaque annonce coûte un crédit).
+    global $PRIVE;
+    $memo = $PRIVE . '/theirstack_vus.json';
+    $vus = lire_json($memo, []);
+    $vus = is_array($vus) ? array_slice($vus, -3000) : [];
+    $corps = ['job_title_or' => THEIRSTACK_TITRES, 'job_country_code_or' => THEIRSTACK_PAYS, 'posted_at_max_age_days' => 30,
+        'limit' => min(THEIRSTACK_PAR_PASSAGE, $reste), 'page' => 0, 'order_by' => [['field' => 'date_posted', 'desc' => true]],
+        'include_total_results' => false, 'blur_company_data' => false];
+    if ($vus) {
+        $corps['job_id_not'] = array_values(array_map('intval', array_filter($vus, 'is_numeric')));
+    }
+    $ch = curl_init();
+    $o = options_curl($url, 40);
+    $o[CURLOPT_POST] = true;
+    $o[CURLOPT_POSTFIELDS] = json_encode($corps, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $o[CURLOPT_HTTPHEADER] = ['Accept: application/json', 'Content-Type: application/json', 'Authorization: Bearer ' . (string)$c['secret']];
+    curl_setopt_array($ch, $o);
+    $brut = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    unset($ch);
+    $d = is_string($brut) ? json_decode($brut, true) : null;
+    if ($code !== 200 || !is_array($d)) {
+        $msg = is_array($d) ? (string)($d['detail'] ?? $d['message'] ?? $d['error'] ?? '') : '';
+        if (is_array($msg)) $msg = json_encode($msg);
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'refus de TheirStack (HTTP ' . $code . ($msg !== '' ? ' : ' . mb_substr((string)$msg, 0, 120) : '') . ')')];
+    }
+    $jobs = is_array($d['data'] ?? null) ? $d['data'] : [];
+    gj_budget('theirstack', count($jobs));
+    $brutes = [];
+    foreach ($jobs as $j) {
+        if (!is_array($j)) continue;
+        if (isset($j['id'])) $vus[] = (string)$j['id'];
+        $liens = array_values(array_filter([(string)($j['final_url'] ?? ''), (string)($j['url'] ?? ''), (string)($j['source_url'] ?? '')]));
+        $entreprise = is_array($j['company_object'] ?? null) ? (string)($j['company_object']['name'] ?? '') : '';
+        if ($entreprise === '') $entreprise = is_string($j['company'] ?? null) ? $j['company'] : '';
+        $lieu = (string)($j['long_location'] ?? $j['location'] ?? $j['short_location'] ?? '');
+        $pays = strtoupper((string)($j['country_code'] ?? ''));
+        $salaire = '';
+        $x = gj_brute((string)($j['job_title'] ?? ''), $entreprise, $lieu, $pays, (string)(parse_url((string)($j['url'] ?? ''), PHP_URL_HOST) ?: 'TheirStack'),
+            $liens, (string)($j['description'] ?? ''), (string)($j['date_posted'] ?? ''), $salaire, (!empty($j['remote']) ? 'remote ' : '') . (string)($j['employment_statuses'][0] ?? ''), 'TheirStack');
+        $min = $j['min_annual_salary'] ?? null; $max = $j['max_annual_salary'] ?? null; $dev = (string)($j['salary_currency'] ?? '');
+        $x['salaire'] = ($min || $max) && $dev !== '' ? salaire_champ($min, $max, $dev, 'an', 'TheirStack', (string)($j['salary_string'] ?? ''))
+            : (!empty($j['salary_string']) ? salaire_champ(null, null, '', null, 'TheirStack', (string)$j['salary_string']) : null);
+        $x['via'] = preg_replace('/^www\./', '', (string)$x['via']);
+        $brutes[] = $x;
+    }
+    if (!is_dir(dirname($memo))) @mkdir(dirname($memo), 0750, true);
+    ecrire_json($memo, array_values(array_unique($vus)));
+    $ecarts = [];
+    $retenues = [];
+    foreach (gj_retenir($brutes, $id, 'TheirStack', $ecarts) as $r) {
+        $r['sources'][0]['nom'] = str_replace('Google Jobs, via', 'TheirStack, via', $r['sources'][0]['nom']);
+        $r['contactsNote'] = str_replace('Annonce vue sur Google Jobs', 'Annonce relevée par TheirStack', (string)$r['contactsNote']);
+        $retenues[] = $r;
+    }
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), count($jobs) . ' nouvelle(s) annonce(s) rendue(s) ; ' . (int)gj_budget('theirstack') . ' crédits sur ' . (int)$plafond . ' ce mois-ci.' . gj_ecarts($ecarts))];
+}
+
 /** Careerjet : moteur d'annonces dans de nombreux pays ; une clé, l'adresse IP du serveur déclarée chez eux. */
 const CAREERJET_RECHERCHES = [
     // Les trois spécialités de Joanna : animation 2D cut-out, chara layout / posing, vidéo mapping (orienté le 28 oct. 2026).
@@ -4543,6 +4632,7 @@ function relire(): array
     $adaptateurs[] = ['jooble', function () { return source_jooble(); }];
     $adaptateurs[] = ['reed', function () { return source_reed(); }];
     // Google Jobs (payant) après les flux directs : en cas de doublon, la version directe l'emporte.
+    $adaptateurs[] = ['theirstack', function () { return source_theirstack(); }];
     $adaptateurs[] = ['google-jobs-dataforseo', function () { return source_google_jobs_dataforseo(); }];
     $adaptateurs[] = ['google-jobs-serpapi', function () { return source_google_jobs_serpapi(); }];
     $adaptateurs[] = ['arbeitnow', function () { return source_arbeitnow(); }];

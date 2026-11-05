@@ -222,7 +222,7 @@ export const lancerEvolution = (cle: string, demande: string, titre: string) => 
 export const annulerEvolution = (cle: string, ref: string) => appelerPlanete<{ evolution: Evolution }>('annuler_evolution', cle, { ref });
 
 /** Services dont la veille garde une clé (Google Jobs passe par DataForSEO ou SerpApi, payants). */
-export type ServiceVeille = 'francetravail' | 'adzuna' | 'careerjet' | 'jooble' | 'reed' | 'dataforseo' | 'serpapi';
+export type ServiceVeille = 'francetravail' | 'adzuna' | 'careerjet' | 'jooble' | 'reed' | 'dataforseo' | 'serpapi' | 'theirstack';
 /** Mes comptes emploi : alertes reçues sur alertes@kamicastle.art, clés des API officielles de la veille. */
 export interface EtatComptes {
   api: Record<ServiceVeille, { nom: string; actif: boolean; fin: string; message: string; maj: string }>;
