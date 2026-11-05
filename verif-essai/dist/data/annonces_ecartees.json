@@ -71,6 +71,16 @@
     "kami-anima-madrid-layout",
     "kami-ankama-roubaix-cutout",
     "kami-ankama-spine-game",
-    "kami-ankama-lille-stage-cutout"
+    "kami-ankama-lille-stage-cutout",
+    "kami-fortiche-paris-layout"
+  ],
+  "retraits": [
+    {
+      "id": "ashby-supercell-e822bbe52e",
+      "url": "https://jobs.ashbyhq.com/supercell/c697dad4-6f78-4f8a-83f5-ff8ca17221a5",
+      "type": "retiree",
+      "raison": "Page de poste HTTP 404 lors du contrôle du 29 octobre 2026",
+      "jusqua": "2026-11-05T23:59:59Z"
+    }
   ]
 }

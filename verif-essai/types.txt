@@ -2,3 +2,5 @@
 > kami-veille-emploi@0.1.0 check
 > tsc --noEmit
 
+client/src/App.tsx(257,440): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+TYPES_ECHEC
