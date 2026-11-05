@@ -931,3 +931,7 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
   - Chambre (`planete/api.php`, `Comptes.tsx`) : section « Google Jobs (payant) », vérification par un appel gratuit (compte SerpApi, données du compte DataForSEO avec le solde) ; identifiants DataForSEO gardés même si le compte n'est pas encore validé.
 - Tests : `tests/google_jobs.php` (24 contrôles, ajouté au vérificateur), tous les tests PHP du vérificateur.
 - Reste : le propriétaire valide et crédite DataForSEO, puis colle les clés dans la chambre ; premier relevé DataForSEO au deuxième passage.
+
+## 2026-11-05 13 h 30 — Claude — Courrier : case « J’autorise l’envoi… à Anthropic » retirée
+- Demande du propriétaire : la case à cocher faisait tache ; les conditions d'Anthropic sont acceptées une fois pour toutes, et c'est le site de Joanna. Poser la question vaut accord : le bouton « Demander à Super Kami » s'active dès qu'une question et des e-mails sont choisis. Le serveur reçoit toujours `consentement: true` avec la question.
+- Test `Courrier.test.tsx` ajusté.

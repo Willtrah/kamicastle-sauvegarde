@@ -89,7 +89,6 @@ export default function Courrier() {
 
   const [selectionIds, setSelectionIds] = useState<string[]>([]);
   const [question, setQuestion] = useState('');
-  const [consentementIa, setConsentementIa] = useState(false);
   const [reponseIa, setReponseIa] = useState<{ reponse: string; sources: SourceIa[]; partiel: boolean } | null>(null);
 
   const mot = useRef<HTMLInputElement>(null);
@@ -238,7 +237,7 @@ export default function Courrier() {
 
   const poserQuestion = async (texteQuestion: string) => {
     const q = texteQuestion.trim();
-    if (!q || !consentementIa || selectionIds.length === 0 || selectionIds.length > MAX_SELECTION) return;
+    if (!q || selectionIds.length === 0 || selectionIds.length > MAX_SELECTION) return;
     const r = await appeler('boite_question', {
       question: q,
       ids: selectionIds,
@@ -408,21 +407,10 @@ export default function Courrier() {
                     disabled={occupe}
                   />
                 </label>
-                <label className="courrier-accord">
-                  <input
-                    type="checkbox"
-                    checked={consentementIa}
-                    onChange={e => setConsentementIa(e.target.checked)}
-                    disabled={occupe}
-                  />
-                  <span>
-                    J’autorise l’envoi du texte des {selectionIds.length} email{selectionIds.length > 1 ? 's' : ''} sélectionné{selectionIds.length > 1 ? 's' : ''} à Anthropic uniquement pour répondre à cette question.
-                  </span>
-                </label>
                 <button
                   type="submit"
                   className="btn primary"
-                  disabled={occupe || !consentementIa || !question.trim() || selectionIds.length === 0}
+                  disabled={occupe || !question.trim() || selectionIds.length === 0}
                 >
                   {occupe ? 'Super Kami lit tes mails…' : 'Demander à Super Kami'}
                 </button>
