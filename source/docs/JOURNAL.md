@@ -956,3 +956,8 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
   - `App.tsx` : analyses gardées en mémoire tant qu'une offre ne change pas ; l'historique n'est préparé qu'au repos du téléphone (tout de suite pour une fiche ou la page Salaires).
   - `collector/scoring/normaliser.ts` : motifs normalisés et expressions régulières compilés une seule fois ; analyses identiques sur les 1 324 fiches réelles, 2 445 ms → 1 115 ms.
   - `Igloo.tsx` : sur téléphone (niveaux fluide et sobre), glace translucide simple au lieu du verre à transmission (qui redessine toute la scène deux fois par image) ; 30 images/s au plus et scène figée pendant le défilement, comme les autres scènes.
+
+## 2026-11-05 17 h 30 — Claude — Veille : les annonces ne disparaissent plus d’un passage à l’autre
+- Constat du propriétaire : de 200 à 180 annonces d’une collecte à l’autre. Cause : chaque passage refaisait la liste avec ce que les sources rendaient ce jour-là ; or Adzuna (16 recherches sur 30), Google Jobs (4 sur 21), Careerjet ou Jooble ne rendent qu’une partie à chaque passage, et les sources lues en fin de tour sautent quand le temps manque. Seules les sources en panne gardaient leurs annonces (72 h).
+- Fait : une annonce vue depuis moins de 7 jours reste affichée même absente d’un passage ; elle part si sa page est constatée fermée, si elle dépasse 75 jours, ou après 7 jours sans être revue (`JOURS_GARDE`). Sa date de dernière vue ne bouge pas tant qu’elle n’est pas revue (`kami_dernier_ok`).
+- Tests : `tests/google_jobs.php` (28 contrôles), tous les tests PHP du vérificateur.
