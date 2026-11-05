@@ -74,9 +74,6 @@ it('charge automatiquement le bilan Super Kami à l’ouverture et permet d’in
   expect(boutonDemander.disabled).toBe(true);
 
   fireEvent.click(screen.getByRole('button', { name: 'Y a-t-il une réponse d’entreprise ou un entretien ?' }));
-  expect(boutonDemander.disabled).toBe(true);
-
-  fireEvent.click(screen.getByLabelText(/J’autorise l’envoi du texte/));
   expect(boutonDemander.disabled).toBe(false);
 
   fireEvent.click(boutonDemander);
