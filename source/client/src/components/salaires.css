@@ -65,7 +65,7 @@
 .salaires-repere-montant{color:var(--ink);font:700 1.1rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:85%}
 .salaires-repere-source{color:var(--graphite);font-size:.82rem;line-height:1.45}
 /* Lien dans une phrase : zone de toucher agrandie sans changer la ligne. */
-.salaires-repere-source a{padding-block:13px;color:inherit;text-underline-offset:2px}
+.salaires-repere-source a{padding-block:14px;color:inherit;text-underline-offset:2px}
 .salaires-reperes-sous-titre{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--ink);font:700 1.1rem/1.3 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:90%}
 .salaires .salaires-plus{margin-top:14px}
 
@@ -132,4 +132,4 @@ html[data-presentation="lecture"] .hero-paths .hero-salaires{display:inline-flex
   .shell .results-heading .results-heading-actions{flex-wrap:wrap;row-gap:6px}
 }
 .detail-summary .detail-repere{margin:0 0 10px;color:var(--graphite);line-height:1.5}
-.detail-summary .detail-repere .text-link{white-space:nowrap}
+.detail-summary .detail-repere .text-link{white-space:nowrap;padding-block:13px}

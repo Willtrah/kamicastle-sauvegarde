@@ -29,6 +29,11 @@ html:not([data-presentation="immersif"]) .day-sheet dd { color:#69448c; }
 html:not([data-presentation="immersif"]) .filters { background:#fffdfa; border:1px solid #ddd4e5; color:#292138; }
 html:not([data-presentation="immersif"]) .topbar { align-items:start; }
 html:not([data-presentation="immersif"]) .btn-card-action { box-shadow:none; }
+/* Pastille « Ma sélection » lisible sur le papier clair quel que soit le thème (texte sombre sur fond sombre en thème sombre). */
+html:not([data-presentation="immersif"]) .selection-filter-pill { background:#fffdfa; color:#292138; border-color:#d9d1e2; }
+html:not([data-presentation="immersif"]) .selection-filter-pill strong { color:#76521f; }
+html:not([data-presentation="immersif"]) .selection-filter-pill:hover,
+html:not([data-presentation="immersif"]) .selection-filter-pill.is-active { background:#f1ebf6; color:#292138; border-color:#7552a3; box-shadow:none; }
 html[data-presentation="lecture"] .kami-stories-bar,
 html[data-presentation="lecture"] .hero-atelier,
 html[data-presentation="lecture"] .villes-rapides,
