@@ -6,8 +6,11 @@ import { ambianceEnPause, reglerPauseAmbiance, EVENEMENT_AMBIANCE } from './comp
 import { profil } from '../../shared/profil-joanna';
 import { champsARemplir } from '../../shared/profil';
 import { analyserOffre } from '../../collector/scoring/score';
+/** Une offre n'est analysée qu'une fois tant qu'elle ne change pas (l'historique compte plus de mille fiches). */
+const ANALYSES=new Map<string,{cle:string;a:ReturnType<typeof analyserOffre>}>();
+const analyseMemo=(o:Offre)=>{const cle=`${o.titre}|${o.description.length}|${o.description.slice(0,60)}|${o.contrat}|${o.lieu.ville??''}|${o.teletravail}`;const d=ANALYSES.get(o.id);if(d&&d.cle===cle)return d.a;const a=analyserOffre(o,profil);ANALYSES.set(o.id,{cle,a});return a;};
 import { preparerImport, type ImportSaisie } from '../../shared/import-manuel';
-import { dedoublonner, filtrer, filtresInitiaux, memeOffre, VILLES_PRIORITAIRES, type Filtres } from '../../shared/offres';
+import { dedoublonner, filtrer, filtresInitiaux, indexOffres, memeOffre, VILLES_PRIORITAIRES, type Filtres } from '../../shared/offres';
 import { offresFichierSchema, sourcesFichierSchema, SPECIALITES, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_CONTRAT, LIBELLE_TELETRAVAIL, type Offre, type SourcesFichier, type OffresFichier, type Statut } from '../../shared/types';
 import { etatVide, lireEtat, ecrireEtat, avecImport, avecStatut } from './state';
 import { Kami, KamiStatique } from './components/Kami';
@@ -247,8 +250,9 @@ export default function App() {
   const enregistrer=(e:typeof local):boolean=>{if(storageError){setNotice('Enregistrement bloqué pour préserver les données locales.');return false;}try{ecrireEtat(localStorage,e);setLocal(e);return true;}catch{setNotice('Enregistrement impossible : stockage bloqué ou plein. Rien n’a été confirmé.');return false;}};
   const statut=(id:string,s:Statut)=>{if(ice)playIceCrackClickSound();if(enregistrer(avecStatut(local,id,s)))setNotice('Statut enregistré dans ce navigateur. Aucune candidature envoyée.');};
   const copier=async(s:string)=>{try{await navigator.clipboard.writeText(s);setNotice('Coordonnée copiée.');}catch{setNotice('Copie indisponible : sélectionnez le texte pour le copier.');}};
-  const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...(offresVeille??reelles).filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyserOffre(o,profil)}));},[donnees,offresVeille,local.imports,demo]);
-  const archives=useMemo(()=>dedoublonner(historique).filter(o=>!toutes.some(a=>memeOffre(a,o))).map(o=>({...o,analyse:analyserOffre(o,profil)})).sort(ordrePublication),[historique,toutes]);
+  const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...(offresVeille??reelles).filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyseMemo(o)}));},[donnees,offresVeille,local.imports,demo]);
+  // Historique : index des offres actuelles (au lieu de comparer chaque fiche à chacune) et analyses gardées en mémoire.
+  const archives=useMemo(()=>{const actuelle=indexOffres(toutes);return dedoublonner(historique).filter(o=>!actuelle(o)).map(o=>({...o,analyse:analyseMemo(o)})).sort(ordrePublication);},[historique,toutes]);
   const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordrePublication):tri==='salaire'?trierParSalaire(l,ordrePublication,salaireCroissant):l;},[toutes,f,local.statuts,selection,tri,salaireCroissant]);
   const visiblesChiffrees=tri==='salaire'?visibles.filter(o=>salaireDeOffre(o)).length:0;
   // Rang de chaque salaire (du plus élevé au moins élevé, ex aequo compris), le même dans les deux sens d'affichage.

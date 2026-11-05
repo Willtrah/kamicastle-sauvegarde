@@ -947,3 +947,11 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 
 - Complément (15 h 50) : les 11 annonces lues par SerpApi étaient écartées « sans date » : SerpApi ne relève la date qu’en anglais. Recherches en interface anglaise (les annonces restent celles du pays) et date cherchée aussi dans les mentions de Google. DataForSEO refuse tant que le compte n’est pas vérifié.
 - Complément (16 h 10) : 26 annonces sur 30 de Google Jobs n’ont pas de date affichée. Google Jobs ne montrant que des annonces en ligne, elles sont gardées sans date inventée (« Repérée le »), comme les pages de studios.
+
+## 2026-11-05 17 h 00 — Claude — Site allégé : doublons indexés, analyses gardées, igloo moins coûteux
+- Demande du propriétaire : le site fige, surtout en mode Glace.
+- Mesure (téléphone simulé, processeur ralenti 4 fois) : au chargement, une tâche de 2,9 s bloquait la page en mode normal, 8,5 s en Glace. Cause principale : `dedoublonner()` comparait chaque fiche à toutes les autres (1 324 fiches avec l'historique : 3 s sur ordinateur) puis l'historique était recomparé à chaque offre actuelle ; et chaque fiche était réanalysée à chaque recalcul.
+- Fait :
+  - `shared/offres.ts` : `dedoublonner()` et `indexOffres()` rangent les clés (adresse, signature) une fois ; résultats identiques sur les données réelles (391 fiches, 209 archives), 3 061 ms → 156 ms et 699 ms → 7 ms.
+  - `App.tsx` : analyses gardées en mémoire tant qu'une offre ne change pas.
+  - `Igloo.tsx` : sur téléphone (niveaux fluide et sobre), glace translucide simple au lieu du verre à transmission (qui redessine toute la scène deux fois par image) ; 30 images/s au plus et scène figée pendant le défilement, comme les autres scènes.
