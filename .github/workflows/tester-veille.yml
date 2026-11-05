@@ -28,6 +28,11 @@ jobs:
           for e in s.get('sources', []):
               print(f"{e.get('statut'):8} {e.get('nbOffres'):>3}  {e.get('id')}: {e.get('message','')[:110]}")
           print()
+          sal = [o for o in s['offres'] if o.get('salairePublie')]
+          print('SALAIRES PUBLIES (champ des sources ou phrases du texte complet) :', len(sal), 'offres sur', len(s['offres']))
+          for o in sal[:150]:
+              print('  ', o['sources'][0]['sourceId'], '|', o['titre'][:60], '|', json.dumps(o['salairePublie'], ensure_ascii=False)[:240])
+          print()
           for o in s['offres']:
               print(o['sources'][0]['sourceId'], '|', o['titre'], '|', o['entreprise'], '|', o['lieu'].get('ville'), o['lieu'].get('codePays'), '|', o['datePublication'], '|', o['urlOrigine'])
           import os
