@@ -3,7 +3,7 @@ import { useMatiereCarte } from './useMatiereCarte';
 import { LettreDialogue } from './Lettre';
 import type { OffreAnalysee, Statut } from '../../../shared/types';
 import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_TELETRAVAIL } from '../../../shared/types';
-import { formaterSalaire, salaireDeOffre } from '../../../shared/salaires';
+import { formaterEquivalent, formaterSalaire, salaireDeOffre } from '../../../shared/salaires';
 
 export const dateLisible = (s: string | null) =>
   s ? new Date(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Non précisée';
@@ -84,6 +84,8 @@ export function OffreCarte({
   nouveau,
   vedette = false,
   afficherScore = true,
+  salaireEnAvant = false,
+  rang,
   onStatut,
 }: {
   offre: OffreAnalysee;
@@ -91,6 +93,9 @@ export function OffreCarte({
   nouveau: boolean;
   vedette?: boolean;
   afficherScore?: boolean;
+  /** Tri par salaire : le montant à la place du score, avec son rang. */
+  salaireEnAvant?: boolean;
+  rang?: number;
   onStatut?: (s: Statut) => void;
 }) {
   const spec = o.analyse.specialitePrincipale;
@@ -144,10 +149,18 @@ export function OffreCarte({
             <span>
               {LIBELLE_CONTRAT[o.contrat]} · {LIBELLE_TELETRAVAIL[o.teletravail]}
             </span>
-            {salaire && <span className="metadata-salaire">Salaire publié{'\u202f'}: {formaterSalaire(salaire)}</span>}
+            {salaire && !salaireEnAvant && <span className="metadata-salaire">Salaire publié{'\u202f'}: {formaterSalaire(salaire)}</span>}
           </div>
         </div>
-        {afficherScore ? <Score offre={o} /> : <p className="muted">{o.datePublication ? 'Publiée le ' : 'Repérée le '}{dateLisible(o.datePublication ?? o.dateCollecte)}</p>}
+        {salaireEnAvant && salaire ? (
+          <div className="carte-salaire">
+            {rang !== undefined && <span className="carte-salaire-rang" aria-label={`Rang ${rang}`}>{rang}</span>}
+            <span>
+              <strong>{formaterSalaire(salaire)}</strong>
+              {(salaire.devise !== 'EUR' || salaire.periode !== 'an') && <span className="carte-salaire-equivalent">soit {formaterEquivalent(salaire)}</span>}
+            </span>
+          </div>
+        ) : afficherScore ? <Score offre={o} /> : <p className="muted">{o.datePublication ? 'Publiée le ' : 'Repérée le '}{dateLisible(o.datePublication ?? o.dateCollecte)}</p>}
       </div>
       <dl className="fit">
         <div>

@@ -109,6 +109,9 @@ export const offreSchema = z.object({
   contacts: z.array(contactSchema),
   /** Précision affichée quand aucun contact n'est publié (ex. coordonnées derrière connexion). */
   contactsNote: z.string().nullable().default(null),
+  /** Champ salaire rempli sur le site d'annonces, relevé par la veille ({ min, max, devise, periode, texte, source }).
+   *  Laissé libre ici et vérifié par shared/salaires.ts : un champ mal formé est ignoré sans bloquer le fichier. */
+  salairePublie: z.unknown().optional(),
 });
 export type Offre = z.infer<typeof offreSchema>;
 export type OffreEntree = z.input<typeof offreSchema>;

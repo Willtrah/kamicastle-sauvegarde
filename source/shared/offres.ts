@@ -1,5 +1,6 @@
 import { normaliser } from '../collector/scoring/normaliser';
 import { offreSchema, type Offre, type OffreAnalysee, type Statut, type Specialite } from './types';
+import { passeFiltreSalaire } from './salaires';
 
 export function urlCanonique(url: string): string {
   const u = new URL(url);
@@ -60,8 +61,10 @@ export function rangLieu(o: Pick<Offre, 'lieu'>): number {
 export interface Filtres {
   recherche: string; specialites: Specialite[]; scoreMin: number; lieu: string;
   contrat: string; teletravail: string; source: string; statut: string; origine: string; depuis: string;
+  /** '' : tous ; 'publie' : salaire publié seulement ; sinon un seuil annuel en euros (« 30000 »). */
+  salaire: string;
 }
-export const filtresInitiaux: Filtres = { recherche: '', specialites: [], scoreMin: 0, lieu: '', contrat: '', teletravail: '', source: '', statut: '', origine: '', depuis: '' };
+export const filtresInitiaux: Filtres = { recherche: '', specialites: [], scoreMin: 0, lieu: '', contrat: '', teletravail: '', source: '', statut: '', origine: '', depuis: '', salaire: '' };
 export function filtrer(offres: OffreAnalysee[], f: Filtres, statuts: Record<string, Statut>): OffreAnalysee[] {
   return offres.filter(o => {
     const texte = normaliser(`${o.titre} ${o.entreprise} ${o.description}`);
@@ -70,6 +73,7 @@ export function filtrer(offres: OffreAnalysee[], f: Filtres, statuts: Record<str
       o.analyse.score >= f.scoreMin && (!f.lieu || normaliser(`${o.lieu.ville ?? ''} ${o.lieu.pays ?? ''}`).includes(normaliser(f.lieu))) &&
       (!f.contrat || o.contrat === f.contrat) && (!f.teletravail || o.teletravail === f.teletravail) &&
       (!f.source || o.sources.some(s => s.sourceId === f.source)) && (!f.statut || (statuts[o.id] ?? 'nouvelle') === f.statut) &&
-      (!f.origine || o.origine === f.origine) && (!f.depuis || Boolean(o.datePublication && o.datePublication.slice(0, 10) >= f.depuis));
+      (!f.origine || o.origine === f.origine) && (!f.depuis || Boolean(o.datePublication && o.datePublication.slice(0, 10) >= f.depuis)) &&
+      passeFiltreSalaire(o, f.salaire ?? '');
   }).sort((a, b) => b.analyse.score - a.analyse.score || rangLieu(a) - rangLieu(b) || b.dateCollecte.localeCompare(a.dateCollecte) || a.id.localeCompare(b.id));
 }

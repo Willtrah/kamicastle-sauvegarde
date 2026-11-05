@@ -734,7 +734,144 @@ function offre_depuis_jsonld(array $ld, array $src, string $urlPage): ?array
         'sources'     => [['sourceId' => $src['id'], 'nom' => $src['nom'], 'url' => $url, 'vuLe' => gmdate('Y-m-d')]],
         'contacts'    => extraire_contacts($description),
         'contactsNote' => null,
+        'salairePublie' => salaire_jsonld($ld['baseSalary'] ?? null, 'fiche de l’annonce'),
     ];
+}
+
+// ─── Salaire publié (4 novembre 2026) ─────────────────────────────────────────
+// Le champ salaire que remplit le site d'annonces (ou la fiche JSON-LD de la page) est gardé tel quel, avec sa
+// source ; le site le vérifie et le met en forme (shared/salaires.ts). Jamais de salaire estimé ou prédit par la
+// plateforme. Sans champ, les phrases du texte complet qui donnent un montant sont gardées avant que la
+// description soit raccourcie (les fourchettes de salaire sont souvent en fin d'annonce).
+const PERIODES_SALAIRE = ['an', 'mois', 'semaine', 'jour', 'heure'];
+
+function nombre_salaire($v): ?float
+{
+    if (is_int($v) || is_float($v)) {
+        return $v > 0 ? (float)$v : null;
+    }
+    if (is_string($v) && preg_match('/^\s*\d+(?:[.,]\d+)?\s*$/', $v)) {
+        $f = (float)str_replace(',', '.', trim($v));
+        return $f > 0 ? $f : null;
+    }
+    return null;
+}
+
+/** Un libellé de salaire écrit (« £30,000 - £35,000 per annum »), gardé tel quel pour le site. */
+function salaire_texte(string $texte, string $source): ?array
+{
+    $t = trim((string)preg_replace('/\s+/u', ' ', $texte));
+    if ($t === '' || !preg_match('/\d/', $t)) {
+        return null;
+    }
+    return ['texte' => couper($t, 400), 'source' => $source];
+}
+
+/** Un salaire chiffré par la source : montants, devise (code ISO), période. Sans montant, le libellé s'il y en a un. */
+function salaire_champ($min, $max, string $devise, ?string $periode, string $source, string $texte = ''): ?array
+{
+    $a = nombre_salaire($min);
+    $b = nombre_salaire($max);
+    $devise = strtoupper(trim($devise));
+    if (($a === null && $b === null) || !preg_match('/^[A-Z]{3}$/', $devise)) {
+        return trim($texte) !== '' ? salaire_texte($texte, $source) : null;
+    }
+    $t = trim((string)preg_replace('/\s+/u', ' ', $texte));
+    return [
+        'min' => $a ?? $b, 'max' => $b ?? $a, 'devise' => $devise,
+        'periode' => in_array($periode, PERIODES_SALAIRE, true) ? $periode : null,
+        'texte' => $t !== '' ? couper($t, 300) : null, 'source' => $source,
+    ];
+}
+
+/** La période d'un salaire telle que l'écrivent les API et les fiches (YEAR, per-year-salary, annual, 1 MONTH, weekly, Y…). */
+function periode_salaire(string $v): ?string
+{
+    $v = strtolower(trim($v));
+    $lettres = ['y' => 'an', 'a' => 'an', 'm' => 'mois', 'w' => 'semaine', 'd' => 'jour', 'h' => 'heure'];
+    if (isset($lettres[$v])) {
+        return $lettres[$v];
+    }
+    if (preg_match('/\b(years?|yearly|annual|annually|annum|jahr|jaar|annuel)\b|per-year|par an\b/u', $v)) {
+        return 'an';
+    }
+    if (preg_match('/\b(months?|monthly|mois|mensuel|monat)\b|per-month/u', $v)) {
+        return 'mois';
+    }
+    if (preg_match('/\b(weeks?|weekly|semaine|hebdomadaire|woche)\b|per-week/u', $v)) {
+        return 'semaine';
+    }
+    if (preg_match('/\b(days?|daily|jour|journalier)\b|per-day/u', $v)) {
+        return 'jour';
+    }
+    if (preg_match('/\b(hours?|hourly|heure|horaire|stunde)\b|per-hour/u', $v)) {
+        return 'heure';
+    }
+    return null;
+}
+
+/** baseSalary d'une fiche JSON-LD (MonetaryAmount). estimatedSalary, une estimation, n'est jamais lu. */
+function salaire_jsonld($bs, string $source): ?array
+{
+    if (!is_array($bs)) {
+        return null;
+    }
+    if (isset($bs[0]) && is_array($bs[0])) {
+        $bs = $bs[0];
+    }
+    $dev = (string)($bs['currency'] ?? '');
+    $v = $bs['value'] ?? null;
+    if (is_array($v)) {
+        return salaire_champ($v['minValue'] ?? $v['value'] ?? null, $v['maxValue'] ?? $v['value'] ?? null,
+            $dev !== '' ? $dev : (string)($v['currency'] ?? ''), periode_salaire((string)($v['unitText'] ?? $bs['unitText'] ?? '')), $source);
+    }
+    return salaire_champ($v, $v, $dev, periode_salaire((string)($bs['unitText'] ?? '')), $source);
+}
+
+/** Fourchettes Greenhouse (pay_transparency=true) : en centimes ; la période est lue dans l'intitulé ou la note. */
+function salaire_greenhouse($plages): ?array
+{
+    if (!is_array($plages) || !isset($plages[0]) || !is_array($plages[0])) {
+        return null;
+    }
+    $r = $plages[0];
+    $note = (string)($r['title'] ?? '') . ' ' . html_vers_texte((string)($r['blurb'] ?? ''), 600);
+    $min = nombre_salaire($r['min_cents'] ?? null);
+    $max = nombre_salaire($r['max_cents'] ?? null);
+    return salaire_champ($min !== null ? $min / 100 : null, $max !== null ? $max / 100 : null, (string)($r['currency_type'] ?? ''), periode_salaire($note), 'Greenhouse', (string)($r['title'] ?? ''));
+}
+
+/** Rémunération Ashby (includeCompensation=true) : la composante « Salary » seulement. */
+function salaire_ashby($c): ?array
+{
+    if (!is_array($c)) {
+        return null;
+    }
+    foreach ((array)($c['summaryComponents'] ?? []) as $s) {
+        if (is_array($s) && strcasecmp((string)($s['compensationType'] ?? ''), 'Salary') === 0) {
+            return salaire_champ($s['minValue'] ?? null, $s['maxValue'] ?? null, (string)($s['currencyCode'] ?? ''), periode_salaire((string)($s['interval'] ?? '')), 'Ashby', (string)($c['compensationTierSummary'] ?? ''));
+        }
+    }
+    return salaire_texte((string)($c['scrapeableCompensationSalarySummary'] ?? $c['compensationTierSummary'] ?? ''), 'Ashby');
+}
+
+/** Les phrases d'un texte complet qui donnent un montant de rémunération (trois au plus). */
+function phrases_salaire(string $texte, int $max = 3): string
+{
+    $mots = '/(salaire|salary|salaries|\bpay\b|paid|rémunér|remuner|compensation|hiring range|pay range|wage|\brate\b|tarif|\btjm\b|gratification|stipend|honoraires|\bbrut|gross|per annum|salaris|vergoeding|gehalt|vergütung|\blohn\b|salario|retribuci|sueldo|stipendio|retribuzion|wynagrodzen|\blön\b)/iu';
+    $argent = '/(?:€|£|\$|\b(?:EUR|GBP|USD|CHF|CAD|PLN|SEK|DKK|NOK|AUD|CZK)\b|zł)\s?\d|\d[\d .,\'\x{202F}\x{00A0}]*\s?[kK]?\s?(?:€|£|\$|\b(?:EUR|GBP|USD|CHF|CAD|PLN|SEK|DKK|NOK|AUD|CZK)\b|zł|\bkr\b|euros?\b)/u';
+    $gardees = [];
+    foreach (preg_split('/(?<=[.!?])\s+|\n+|•/u', $texte) ?: [] as $p) {
+        $p = trim($p);
+        if ($p === '' || mb_strlen($p, 'UTF-8') > 400 || !preg_match($argent, $p) || !preg_match($mots, $p)) {
+            continue;
+        }
+        $gardees[] = $p;
+        if (count($gardees) >= $max) {
+            break;
+        }
+    }
+    return implode("\n", $gardees);
 }
 
 function nouvel_etat_source(string $id, string $nom, string $acces, string $couverture): array
@@ -1148,8 +1285,8 @@ function url_liste_ats(array $s): string
     $g = rawurlencode($s['slug']);
     switch ($s['type']) {
         case 'lever':           return 'https://api.lever.co/v0/postings/' . $g . '?mode=json';
-        case 'greenhouse':      return 'https://boards-api.greenhouse.io/v1/boards/' . $g . '/jobs?content=true';
-        case 'ashby':           return 'https://api.ashbyhq.com/posting-api/job-board/' . $g;
+        case 'greenhouse':      return 'https://boards-api.greenhouse.io/v1/boards/' . $g . '/jobs?content=true&pay_transparency=true';
+        case 'ashby':           return 'https://api.ashbyhq.com/posting-api/job-board/' . $g . '?includeCompensation=true';
         case 'bamboohr':        return 'https://' . $g . '.bamboohr.com/careers/list';
         case 'smartrecruiters': return 'https://api.smartrecruiters.com/v1/companies/' . $g . '/postings?limit=100';
         case 'workable':        return 'https://apply.workable.com/api/v1/widget/accounts/' . $g . '?details=true';
@@ -1326,6 +1463,7 @@ function offre_ats(array $s, string $sourceId, string $nomSource, array $x): arr
         'sources' => [['sourceId' => $sourceId, 'nom' => $nomSource, 'url' => $x['lien'], 'vuLe' => gmdate('Y-m-d')]],
         'contacts' => extraire_contacts($x['desc']),
         'contactsNote' => 'Candidature via la page de recrutement officielle du studio.',
+        'salairePublie' => $x['salaire'] ?? null,
     ];
 }
 
@@ -1377,6 +1515,9 @@ function source_ats(array $s): array
                     'distance' => ($o['workplaceType'] ?? '') === 'remote',
                     'pub' => isset($o['createdAt']) ? gmdate('Y-m-d', (int)($o['createdAt'] / 1000)) : null,
                     'type' => (string)($cat['commitment'] ?? ''),
+                    'salaire' => is_array($o['salaryRange'] ?? null)
+                        ? salaire_champ($o['salaryRange']['min'] ?? null, $o['salaryRange']['max'] ?? null, (string)($o['salaryRange']['currency'] ?? ''), periode_salaire((string)($o['salaryRange']['interval'] ?? '')), 'Lever', (string)($o['salaryDescriptionPlain'] ?? ''))
+                        : salaire_texte((string)($o['salaryDescriptionPlain'] ?? ''), 'Lever'),
                 ];
             }
             break;
@@ -1390,6 +1531,7 @@ function source_ats(array $s): array
                     'distance' => false,
                     'pub' => date_vers_iso((string)($o['first_published'] ?? $o['updated_at'] ?? '')),
                     'type' => '',
+                    'salaire' => salaire_greenhouse($o['pay_input_ranges'] ?? null),
                 ];
             }
             break;
@@ -1411,6 +1553,7 @@ function source_ats(array $s): array
                     'distance' => (bool)($o['isRemote'] ?? false),
                     'pub' => date_vers_iso((string)($o['publishedAt'] ?? '')),
                     'type' => (string)($o['employmentType'] ?? ''),
+                    'salaire' => salaire_ashby($o['compensation'] ?? null),
                 ];
             }
             break;
@@ -2267,6 +2410,7 @@ function remotive_brutes(array $d): array
             'entreprise' => (string)($o['company_name'] ?? ''),
             'ville' => '', 'pays' => '', 'texteLieu' => 'remote, ' . (string)($o['candidate_required_location'] ?? ''), 'distance' => true,
             'pub' => date_souple($o['publication_date'] ?? ''), 'fin' => null, 'type' => (string)($o['job_type'] ?? ''),
+            'salaire' => salaire_texte((string)($o['salary'] ?? ''), 'Remotive'),
         ];
     }
     return $brutes;
@@ -2730,6 +2874,7 @@ function jobposting_brute(array $ld, string $urlPage, string $entreprise, string
         'ville' => $ville, 'pays' => is_array($p) ? (string)($p['name'] ?? $pays) : ((string)$p !== '' ? (string)$p : $pays),
         'texteLieu' => $ville, 'distance' => stripos((string)($ld['jobLocationType'] ?? ''), 'TELECOMMUTE') !== false,
         'pub' => date_vers_iso((string)($ld['datePosted'] ?? '')), 'fin' => date_vers_iso((string)($ld['validThrough'] ?? '')), 'type' => '',
+        'salaire' => salaire_jsonld($ld['baseSalary'] ?? null, 'fiche de l’annonce'),
     ];
 }
 
@@ -2917,6 +3062,8 @@ function source_himalayas(): array
                 'ville' => '', 'pays' => '', 'texteLieu' => count($pays) === 0 ? 'remote worldwide' : 'remote, ' . implode(', ', $pays), 'distance' => true,
                 'pub' => date_souple($o['pubDate'] ?? ''), 'fin' => date_souple($o['expiryDate'] ?? ''),
                 'type' => (string)($o['employmentType'] ?? ''),
+                // Himalayas publie la fourchette de l'employeur (minSalary, maxSalary, currency, salaryPeriod).
+                'salaire' => salaire_champ($o['minSalary'] ?? null, $o['maxSalary'] ?? null, (string)($o['currency'] ?? $o['salaryCurrency'] ?? ''), periode_salaire((string)($o['salaryPeriod'] ?? '')), 'Himalayas'),
             ];
         }
     }
@@ -3937,6 +4084,12 @@ function dedoublonner_offres(array $offres): array
         foreach ($o['sources'] as $s) {
             $res[$doublon]['sources'][] = $s;
         }
+        // Le salaire chiffré d'un doublon complète la version gardée (un champ chiffré passe avant une phrase).
+        $garde = $res[$doublon]['salairePublie'] ?? null;
+        $autre = $o['salairePublie'] ?? null;
+        if (is_array($autre) && (empty($garde) || (!isset($garde['min']) && isset($autre['min'])))) {
+            $res[$doublon]['salairePublie'] = $autre;
+        }
         foreach ($o['contacts'] as $c) {
             $deja = false;
             foreach ($res[$doublon]['contacts'] as $d) {
@@ -4071,6 +4224,13 @@ function relire(): array
         }
     }
 
+    // Salaire : sans champ fourni par la source, les phrases du texte complet qui donnent un montant (avant raccourci).
+    foreach ($toutes as $i => $o) {
+        if (empty($o['salairePublie'])) {
+            $p = phrases_salaire((string)($o['_texte'] ?? ''));
+            $toutes[$i]['salairePublie'] = $p !== '' ? ['texte' => couper($p, 600), 'source' => 'texte'] : null;
+        }
+    }
     $toutes = dedoublonner_offres(kami_offres_authentiques($toutes));
     usort($toutes, function ($a, $b) {
         return strcmp((string)($b['datePublication'] ?? ''), (string)($a['datePublication'] ?? '')) ?: strcmp((string)$a['titre'], (string)$b['titre']);
