@@ -45,7 +45,8 @@ describe('Salaires', () => {
   it('résume en chiffres clés : combien publient un salaire, la médiane, le plus élevé, la médiane française', () => {
     render(<Salaires offres={offres} />);
     expect(chiffre('Salaires publiés')).toBe('3 sur 5');
-    expect(chiffre('Médiane en France')).toBe('33 790 € par an');
+    // 150 à 160 € par jour : 32 700 à 34 900 € par an (équivalents arrondis à la centaine), milieu 33 800 €.
+    expect(chiffre('Médiane en France')).toBe('33 800 € par an');
     expect(chiffre('Salaire médian')).toMatch(/^\d\d \d{3} € par an$/);
     expect(chiffre('Le plus élevé')).toMatch(/^\d\d \d{3} € par an$/);
   });
