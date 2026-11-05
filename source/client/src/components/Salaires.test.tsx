@@ -42,13 +42,23 @@ describe('Salaires', () => {
     expect(ordre(container)).toEqual(['Animator, 2D', 'Junior 2D Animator', 'Illustrator']);
   });
 
-  it('résume en chiffres clés : combien publient un salaire, la médiane, le plus élevé, la médiane française', () => {
+  it('résume en chiffres clés : combien publient un salaire, la médiane, le plus élevé, le SMIC faute de médiane française', () => {
     render(<Salaires offres={offres} />);
     expect(chiffre('Salaires publiés')).toBe('3 sur 5');
-    // 150 à 160 € par jour : 32 700 à 34 900 € par an (équivalents arrondis à la centaine), milieu 33 800 €.
-    expect(chiffre('Médiane en France')).toBe('33 800 € par an');
     expect(chiffre('Salaire médian')).toMatch(/^\d\d \d{3} € par an$/);
     expect(chiffre('Le plus élevé')).toMatch(/^\d\d \d{3} € par an$/);
+    // Une seule annonce française chiffrée : pas de médiane, le SMIC sert de repère.
+    expect(screen.queryByText('Médiane en France')).toBeNull();
+    expect(chiffre('SMIC en France')).toBe('22 404 € brut par an');
+  });
+
+  it('donne la médiane française à partir de trois salaires', () => {
+    const lyon = offre('lyon', 'Layout Artist', 'Salaire : 2 300 € brut par mois');
+    const nantes = offre('nantes', 'Storyboarder confirmé', 'Salaire : 36 000 € brut par an');
+    render(<Salaires offres={[...offres, lyon, nantes]} />);
+    expect(chiffre('Salaires publiés')).toBe('5 sur 7');
+    // 150 à 160 € par jour : 32 700 à 34 900 € par an (équivalents arrondis à la centaine), milieu 33 800 €, entre 27 600 et 36 000 €.
+    expect(chiffre('Médiane en France')).toBe('33 800 € par an');
   });
 
   it('montre le montant de l’annonce, son équivalent annuel et sa phrase d’origine', () => {

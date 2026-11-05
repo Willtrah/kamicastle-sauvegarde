@@ -106,8 +106,10 @@ export function Salaires({ offres, archives = [] }: { offres: OffreAnalysee[]; a
   const affichees = ordre === 'croissant' ? [...lignes].reverse() : lignes;
   const actuelles = lignes.filter(l => !l.passee);
   const echelle = echelleDe(Math.max(0, ...lignes.map(l => l.s.annuelMax)));
-  const medianeAnnuelle = mediane(actuelles.map(l => milieuAnnuel(l.s)));
-  const medianeFrance = mediane(actuelles.filter(l => enFrance(l.o)).map(l => milieuAnnuel(l.s)));
+  // Une médiane n'a de sens qu'à partir de trois salaires ; en dessous, le SMIC sert de repère.
+  const francaises = actuelles.filter(l => enFrance(l.o));
+  const medianeAnnuelle = actuelles.length >= 3 ? mediane(actuelles.map(l => milieuAnnuel(l.s))) : null;
+  const medianeFrance = francaises.length >= 3 ? mediane(francaises.map(l => milieuAnnuel(l.s))) : null;
   const smic = REPERES_FRANCE.smic;
   const pct = (n: number) => `${Math.min(100, Math.max(0, n / echelle * 100)).toFixed(2)}%`;
   const sansVisibles = toutVoir ? sans : sans.slice(0, PREMIERES_SANS);
@@ -126,7 +128,7 @@ export function Salaires({ offres, archives = [] }: { offres: OffreAnalysee[]; a
         <dl className="salaires-chiffres-cles">
           <div><dt>Salaires publiés</dt><dd>{actuelles.length}<small> sur {retenues.length}</small></dd></div>
           {medianeAnnuelle !== null && <div><dt>Salaire médian</dt><dd>{formaterEuros(medianeAnnuelle)}<small> par an</small></dd></div>}
-          {plusHaut && <div><dt>Le plus élevé</dt><dd>{formaterEuros(milieuAnnuel(plusHaut.s))}<small> par an</small></dd></div>}
+          {plusHaut && <div><dt>Le plus élevé</dt><dd>{plusHaut.s.annuelMin === plusHaut.s.annuelMax ? formaterEuros(plusHaut.s.annuelMax) : <>{formaterEuros(plusHaut.s.annuelMin).replace(/\u00a0€$/, '')} à {formaterEuros(plusHaut.s.annuelMax)}</>}<small> par an</small></dd></div>}
           {medianeFrance !== null
             ? <div><dt>Médiane en France</dt><dd>{formaterEuros(medianeFrance)}<small> par an</small></dd></div>
             : Number.isFinite(smic.annuel) ? <div><dt>SMIC en France</dt><dd>{formaterEuros(smic.annuel)}<small> brut par an</small></dd></div> : null}
