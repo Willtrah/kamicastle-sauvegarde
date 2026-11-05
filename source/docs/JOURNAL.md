@@ -914,3 +914,8 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
   | Test du miroir | barre de 24 images de la v1 retirée au profit d'une échelle simple, commune à toutes les lignes |
 
 - Reste : mettre à jour les repères à l'extension de l'avenant n° 21 (toute la branche) et au prochain SMIC ; le tarif journalier de Reed, publié sans période, n'est pas repris ; en Lecture avec le thème sombre, les champs et calques du panneau de filtres restent sombres sur le papier clair (lisibles, à harmoniser à part).
+
+## 2026-11-05 07 h 30 — Claude — Veille : les offres de layout de circuits intégrés écartées
+- Agent / modèle : Claude Opus 5.5. Constat après la publication des salaires v2 : la collecte en ligne de 7 h 08 (184 annonces, 27 avec un salaire affiché contre 8 la veille) plaçait en tête du classement trois postes de mise en page de puces électroniques venus d'Adzuna Espagne (« Senior IC Layout Lead — Floorplan to Tape-out », « Lead Designer, Layout » chez Analog Devices, 90 000 à 120 000 € par an), retenus à cause du mot « layout ».
+- Correctif (zone Codex, bug bloquant pour le classement) : `motifs.json` — vocabulaire des circuits intégrés dans « horsmetier » (intitulé) et nouvelle clé « descpuce » (texte : deux signes parmi tape-out, DRC, LVS, mixed-signal, floorplan… écartent l'annonce) ; `veille.php`, `pertinence()` en tient compte ; faux amis du score (`ic layout`, `analog layout`, `mask layout`, `pcb layout`).
+- Tests : `tests/orientation.php` 9 contrôles (dont le layout d'animation toujours retenu), tous les tests PHP du vérificateur, cas ajouté à `score.test.ts`.

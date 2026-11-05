@@ -33,6 +33,13 @@ describe('score explicable fondé sur le CV', () => {
     const animation = analyserOffre({ ...exemples.offres[0]!, titre: 'Poseur / Poseuse (H/F)', description: 'Poses de personnages pour une série 2D.' }, profil);
     expect(animation.specialites).toContain('layout_posing');
   });
+  it('un layout de circuits intégrés n’est pas un layout d’animation', () => {
+    const puce = analyserOffre({ ...exemples.offres[0]!, titre: 'Senior IC Layout Lead — Floorplan to Tape-out',
+      description: 'Lead analog IC layout for power management chips, DRC and LVS clean.' }, profil);
+    expect(puce.specialites).not.toContain('layout_posing'); expect(puce.poseCle).toBe(false);
+    const animation = analyserOffre({ ...exemples.offres[0]!, titre: 'Layout Artist', description: 'Character layout for a 2D animated series.' }, profil);
+    expect(animation.specialites).toContain('layout_posing');
+  });
   it('ne déduit pas de niveau courant ni de durée future', () => {
     const a = analyserOffre(exemples.offres[5]!, profil);
     expect(a.manques.some(m => m.categorie === 'experience')).toBe(true);
