@@ -1,22 +1,75 @@
 
 [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/home/runner/work/kamicastle-site/kamicastle-site/source[39m
 
- [32m✓[39m shared/assistant-chambre.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 43[2mms[22m[39m
- [32m✓[39m shared/dialogue-planete.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 62[2mms[22m[39m
- [32m✓[39m client/src/components/immersion.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 78[2mms[22m[39m
- [32m✓[39m shared/lettres.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m collector/connectors/connectors.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 24[2mms[22m[39m
- [32m✓[39m client/src/utils/voix-kami.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m shared/assistant-chambre.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m shared/salaires.test.ts [2m([22m[2m57 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m shared/dialogue-planete.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [31m❯[39m client/src/components/Salaires.test.tsx [2m([22m[2m12 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 636[2mms[22m[39m
+     [32m✓[39m classe les salaires publiés du plus élevé au moins élevé, puis l’inverse, sans les exemples[32m 218[2mms[22m[39m
+[31m     [31m×[31m résume en chiffres clés : combien publient un salaire, la médiane, le plus élevé, la médiane française[39m[32m 28[2mms[22m[39m
+     [32m✓[39m montre le montant de l’annonce, son équivalent annuel et sa phrase d’origine[32m 23[2mms[22m[39m
+     [32m✓[39m situe un salaire français par rapport au minimum de la convention de l’animation, pas un salaire étranger[32m 34[2mms[22m[39m
+     [32m✓[39m lit le champ salaire rempli sur le site d’annonces, et dit d’où vient le montant[32m 20[2mms[22m[39m
+     [32m✓[39m liste les salaires non indiqués avec ce que l’annonce en dit et le minimum officiel du poste[32m 74[2mms[22m[39m
+     [32m✓[39m se limite aux spécialités de Joanna sur demande[32m 38[2mms[22m[39m
+     [32m✓[39m filtre par lieu : France, Europe ou partout[32m 85[2mms[22m[39m
+     [32m✓[39m ajoute les annonces passées sur demande, marquées à revérifier et hors des chiffres clés[32m 53[2mms[22m[39m
+     [32m✓[39m donne les repères officiels avec leur source[32m 53[2mms[22m[39m
+     [32m✓[39m situe le salaire d’une annonce française par rapport à son minimum officiel[32m 6[2mms[22m[39m
+     [32m✓[39m donne le minimum quand l’annonce ne chiffre rien, la gratification pour un stage, et se tait hors de France[32m 2[2mms[22m[39m
+ [32m✓[39m client/src/studio/CandidaturesGroupe.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1944[2mms[22m[39m
+   [33m[2m✓[22m[39m sélectionne toutes les offres éligibles sans plafond de vingt et conserve les formulaires [33m 1473[2mms[22m[39m
+ [32m✓[39m client/src/v2/ambiance/TiroirAmbiance.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 893[2mms[22m[39m
+ [32m✓[39m client/src/v2/decor/DecorPeint.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 105[2mms[22m[39m
+ [32m✓[39m shared/lettres.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m client/src/components/immersion.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m collector/connectors/connectors.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m client/src/studio/PoseCle.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 274[2mms[22m[39m
+ [32m✓[39m client/src/components/Lettre.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 485[2mms[22m[39m
+   [33m[2m✓[22m[39m réécrit via IA sans remplacer le brouillon avant acceptation, puis permet annuler [33m 371[2mms[22m[39m
+ [32m✓[39m client/src/v2/fiche/FicheOffre.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 226[2mms[22m[39m
+ [32m✓[39m client/src/v2/vivant/CouchesVivantes.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m client/src/utils/voix-kami.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m client/src/components/KamiBaladeuse.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 345[2mms[22m[39m
+ [32m✓[39m client/src/utils/consultees.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m collector/scoring/score.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m client/src/studio/Courrier.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 256[2mms[22m[39m
  [32m✓[39m shared/offres.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 28[2mms[22m[39m
- [32m✓[39m collector/scoring/score.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m client/src/components/Candidature.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 226[2mms[22m[39m
+ [32m✓[39m client/src/v2/ambiance/RaccourcisDimensions.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 212[2mms[22m[39m
  [32m✓[39m client/src/nexus.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
- [32m✓[39m shared/palette-perso.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
- [32m✓[39m client/src/state.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
- [32m✓[39m client/src/veille.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m client/src/studio/pose-cle/rig.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m shared/palette-perso.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m client/src/state.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m client/src/v2/bureau/IndicateursBureau.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+ [32m✓[39m shared/compagnon.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m client/src/veille.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 15[2mms[22m[39m
  [32m✓[39m client/src/ordre-publication.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
 
-[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
-[2m      Tests [22m [1m[32m117 passed[39m[22m[90m (117)[39m
-[2m   Start at [22m 16:12:07
-[2m   Duration [22m 4.21s[2m (transform 611ms, setup 0ms, import 1.34s, tests 340ms, environment 1.20s)[22m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
 
+[41m[1m FAIL [22m[49m client/src/components/Salaires.test.tsx[2m > [22mSalaires[2m > [22mrésume en chiffres clés : combien publient un salaire, la médiane, le plus élevé, la médiane française
+[31m[1mAssertionError[22m: expected '33 800 € par an' to be '33 790 € par an' // Object.is equality[39m
+
+Expected: [32m"33 [7m79[27m0 € par an"[39m
+Received: [31m"33 [7m80[27m0 € par an"[39m
+
+[36m [2m❯[22m client/src/components/Salaires.test.tsx:[2m48:42[22m[39m
+    [90m 46|[39m     [34mrender[39m([33m<[39m[33mSalaires[39m [33moffres[39m[33m=[39m[33m{[39moffres[33m}[39m [33m/[39m[33m>[39m)[33m;[39m
+    [90m 47|[39m     [34mexpect[39m([34mchiffre[39m([32m'Salaires publiés'[39m))[33m.[39m[34mtoBe[39m([32m'3 sur 5'[39m)[33m;[39m
+    [90m 48|[39m     [34mexpect[39m([34mchiffre[39m([32m'Médiane en France'[39m))[33m.[39m[34mtoBe[39m([32m'33 790 € par an'[39m)[33m;[39m
+    [90m   |[39m                                          [31m^[39m
+    [90m 49|[39m     [34mexpect[39m([34mchiffre[39m([32m'Salaire médian'[39m))[33m.[39m[34mtoMatch[39m([36m/^\d\d \d{3} € par an$/[39m)[33m;[39m
+    [90m 50|[39m     [34mexpect[39m([34mchiffre[39m([32m'Le plus élevé'[39m))[33m.[39m[34mtoMatch[39m([36m/^\d\d \d{3} € par an$/[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m29 passed[39m[22m[90m (30)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m267 passed[39m[22m[90m (268)[39m
+[2m   Start at [22m 05:41:46
+[2m   Duration [22m 24.84s[2m (transform 1.68s, setup 0ms, import 5.09s, tests 6.31s, environment 10.00s)[22m
+
+
+::error file=/home/runner/work/kamicastle-site/kamicastle-site/source/client/src/components/Salaires.test.tsx,title=client/src/components/Salaires.test.tsx > Salaires > résume en chiffres clés %3A combien publient un salaire%2C la médiane%2C le plus élevé%2C la médiane française,line=48,column=42::AssertionError: expected '33 800 € par an' to be '33 790 € par an' // Object.is equality%0A%0AExpected: "33 790 € par an"%0AReceived: "33 800 € par an"%0A%0A ❯ client/src/components/Salaires.test.tsx:48:42%0A%0A
+TESTS_ECHEC
