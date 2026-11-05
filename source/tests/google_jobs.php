@@ -56,5 +56,10 @@ $GLOBALS['CLES_API'] = $PRIVE . '/cles_absentes.json';
 egal(source_google_jobs_serpapi()['etat']['statut'], 'non_configuree', 'SerpApi sans clé');
 egal(source_google_jobs_dataforseo()['etat']['statut'], 'non_configuree', 'DataForSEO sans clé');
 
+// Annonce absente d'un passage : sa dernière vue ne bouge pas (elle part après JOURS_GARDE jours sans être revue).
+egal(kami_dernier_ok(['_absente' => true], '2026-11-01T00:00:00Z', '2026-11-05T00:00:00Z'), '2026-11-01T00:00:00Z', 'absente : dernière vue gardée');
+egal(kami_dernier_ok([], '2026-11-01T00:00:00Z', '2026-11-05T00:00:00Z'), '2026-11-05T00:00:00Z', 'revue : dernière vue à jour');
+egal(JOURS_GARDE, 7, 'une semaine de garde');
+
 array_map('unlink', glob($PRIVE . '/*') ?: []); @rmdir($PRIVE);
 echo $n . " contrôles Google Jobs PHP réussis\n";

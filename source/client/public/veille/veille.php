@@ -29,6 +29,7 @@ const DUREE_MAX          = 110;     // secondes : durée maximale d'une relectur
 const AGE_MAX_AGREGATEUR = 75;      // jours : annonce sans date de fin
 const AGE_MAX_FLUX_ATS   = 300;     // jours : flux officiel d'un studio (ne liste que les offres ouvertes)
 const MAX_OFFRES         = 1000;
+const JOURS_GARDE        = 7;       // jours : une annonce absente d'un passage reste affichée tant qu'elle a été vue récemment
 const AGENT              = 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)';
 
 const TEAMTAILOR = [
@@ -4611,6 +4612,30 @@ function relire(): array
         if (count($reprises) > 0) {
             $toutes = array_merge($toutes, verifier_liens($reprises));
         }
+    }
+
+    // Une annonce vue il y a moins de JOURS_GARDE jours mais absente de ce passage reste affichée : beaucoup de sources
+    // ne rendent qu'une partie de leurs annonces à chaque passage (recherches à tour de rôle, quotas, résultats qui
+    // varient). Elle ne part que si sa page est fermée (contrôle des pages), si elle a trop d'âge, ou après
+    // JOURS_GARDE jours sans être revue (demande du propriétaire, 5 novembre 2026 : « des annonces disparaissent »).
+    $presentes = [];
+    foreach ($toutes as $o) {
+        $presentes[$o['id']] = true;
+    }
+    foreach ($anciennesOffres as $o) {
+        $sid = $o['sources'][0]['sourceId'] ?? '';
+        $ok = $suivi[$o['id']]['dernierOk'] ?? null;
+        if (isset($presentes[$o['id']]) || in_array($sid, $enPanne, true) || $ok === null || (time() - strtotime($ok)) >= JOURS_GARDE * 86400) {
+            continue;
+        }
+        $age = jours_depuis($o['datePublication'] ?? null);
+        if ($age !== null && $age > AGE_MAX_AGREGATEUR) {
+            continue;
+        }
+        $o['_texte'] = ($o['titre'] ?? '') . ' ' . ($o['description'] ?? '');
+        $o['_fin'] = null;
+        $o['_absente'] = true;
+        $toutes[] = $o;
     }
 
     // Salaire : sans champ fourni par la source, les phrases du texte complet qui donnent un montant (avant raccourci).

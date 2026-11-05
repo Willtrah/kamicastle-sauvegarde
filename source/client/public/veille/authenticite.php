@@ -57,5 +57,6 @@ function kami_offres_authentiques(array $offres, bool $active = true): array
 /** Ne jamais rajeunir une annonce parce qu'une source en panne a conservé son ancienne copie. */
 function kami_dernier_ok(array $offre, ?string $precedent, string $maintenant): ?string
 {
-    return !empty($offre['_sourceEnPanne']) && empty($offre['_verifie']) ? $precedent : $maintenant;
+    // Gardée faute de source lisible, ou absente de ce passage : sa dernière vue réelle ne change pas.
+    return (!empty($offre['_sourceEnPanne']) && empty($offre['_verifie'])) || !empty($offre['_absente']) ? $precedent : $maintenant;
 }
