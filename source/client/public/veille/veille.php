@@ -1827,7 +1827,7 @@ function diag_rejet(string $source, array $x, string $raison): void
     @file_put_contents($f, json_encode(['s' => $source, 'r' => $raison, 't' => $x['titre'], 'l' => trim((string)($x['ville'] ?? '') . ' ' . (string)($x['pays'] ?? '') . ' ' . mb_substr((string)($x['texteLieu'] ?? ''), 0, 60, 'UTF-8'))], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
 }
 
-function retenir_agregateur(array $brutes, string $sourceId, string $nomSource, string $note): array
+function retenir_agregateur(array $brutes, string $sourceId, string $nomSource, string $note, bool $sansDateAdmise = false): array
 {
     $retenues = [];
     $vus = [];
@@ -1849,7 +1849,8 @@ function retenir_agregateur(array $brutes, string $sourceId, string $nomSource, 
             }
         } else {
             $age = jours_depuis($x['pub']);
-            if ($age === null || $age > AGE_MAX_AGREGATEUR) {
+            // Google Jobs ne montre que des annonces en ligne, souvent sans date : gardées sans date inventée (« Repérée le »).
+            if (($age === null && !$sansDateAdmise) || ($age !== null && $age > AGE_MAX_AGREGATEUR)) {
                 diag_rejet($sourceId, $x, 'age ' . var_export($age, true));
                 continue;
             }
@@ -2266,14 +2267,13 @@ function gj_retenir(array $brutes, string $id, string $nom, array &$ecarts = [])
     $ecarts = ['sans lien' => 0, 'sans date' => 0, 'hors métier' => 0, 'lieu ou âge' => 0];
     foreach ($brutes as $x) {
         if ($x['lien'] === '') { $ecarts['sans lien']++; continue; }
-        if ($x['pub'] === null) { $ecarts['sans date']++; continue; }
         if (!pertinence($x['titre'], $x['desc'])['ok']) { $ecarts['hors métier']++; continue; }
         $avant = count($retenues);
         $via = $x['via'] !== '' ? $x['via'] : 'site non précisé';
         $note = $x['nonControle']
             ? 'Annonce vue sur Google Jobs (via ' . $via . '). La veille ne visite jamais ' . $via . ' : ouvre le lien pour vérifier qu’elle est toujours en ligne.'
             : 'Annonce vue sur Google Jobs (via ' . $via . ') : l’annonce complète et les contacts sont sur le site d’origine.';
-        foreach (retenir_agregateur([$x], $id, $nom, $note) as $o) {
+        foreach (retenir_agregateur([$x], $id, $nom, $note, true) as $o) {
             $o['sources'][0]['nom'] = 'Google Jobs, via ' . $via;
             $o['contactsNote'] = $note;
             if ($x['nonControle']) {

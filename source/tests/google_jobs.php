@@ -38,7 +38,8 @@ $y = gj_brute('2D Animator', 'Studio', 'London, UK', 'GB', 'via LinkedIn', ['htt
 $r = gj_retenir([$y], 'google-jobs-serpapi', 'Google Jobs');
 egal([count($r), $r[0]['_nonControle'] ?? false, str_contains($r[0]['contactsNote'], 'ne visite jamais LinkedIn')], [1, true, true], 'LinkedIn seul : retenue, non contrôlée');
 $z = gj_brute('Animateur 2D', 'Studio', 'Paris', 'FR', 'via X', ['https://exemple.fr/a'], 'Animation 2D', '', '', '', 'SerpApi');
-egal(count(gj_retenir([$z], 'google-jobs-serpapi', 'Google Jobs')), 0, 'sans date : écartée');
+$rz = gj_retenir([$z], 'google-jobs-serpapi', 'Google Jobs');
+egal([count($rz), array_key_exists('datePublication', $rz[0]) ? $rz[0]['datePublication'] : 'absente'], [1, null], 'sans date : gardée, sans date inventée');
 $w = gj_brute('Senior Gameplay Animator', 'Jeux', 'Paris', 'FR', 'via X', ['https://exemple.fr/b'], 'Unreal Engine, Maya, motion capture.', '1 day ago', '', '', 'SerpApi');
 egal(count(gj_retenir([$w], 'google-jobs-serpapi', 'Google Jobs')), 0, 'hors métier : écartée');
 
