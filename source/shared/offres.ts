@@ -29,14 +29,58 @@ export function memeOffre(a: Offre, b: Offre): boolean {
   );
 }
 
+/** Ce qui permet de reconnaître une offre réelle : son adresse, et sa signature quand l'employeur et le lieu sont connus. */
+function clesOffre(o: Offre): { url: string; sig: string | null } {
+  const sigOk = o.entreprise !== 'Entreprise non précisée' && Boolean(o.lieu.ville || o.lieu.codePays);
+  return { url: urlCanonique(o.urlOrigine), sig: sigOk ? signatureOffre(o) : null };
+}
+
+/**
+ * Index des offres pour savoir vite si une autre est la même (mêmes règles que memeOffre) : au lieu de comparer
+ * chaque offre à toutes les autres (des centaines de milliers de comparaisons avec l'historique, de quoi figer
+ * un téléphone), on range leurs clés une fois.
+ */
+export function indexOffres(offres: Offre[]): (o: Offre) => boolean {
+  const urls = new Set<string>(), sigs = new Set<string>(), exemples: Offre[] = [];
+  for (const o of offres) {
+    if (o.origine === 'exemple') { exemples.push(o); continue; }
+    const k = clesOffre(o);
+    urls.add(k.url);
+    if (k.sig) sigs.add(k.sig);
+  }
+  return (o: Offre) => {
+    if (o.origine === 'exemple') return exemples.some(e => memeOffre(e, o));
+    const k = clesOffre(o);
+    return urls.has(k.url) || (k.sig !== null && sigs.has(k.sig));
+  };
+}
+
 export function dedoublonner(offres: Offre[]): Offre[] {
   const result: Offre[] = [];
+  const ids = new Set<string>();
+  const parUrl = new Map<string, number>(), parSig = new Map<string, number>();
+  const exemples: number[] = [];
   for (const brut of offres) {
     const offre = offreSchema.parse(brut);
-    const existante = result.find(o => memeOffre(o, offre));
+    let rang: number | undefined;
+    let k: { url: string; sig: string | null } | null = null;
+    if (offre.origine === 'exemple') {
+      rang = exemples.find(i => memeOffre(result[i]!, offre));
+    } else {
+      k = clesOffre(offre);
+      const a = parUrl.get(k.url), b = k.sig !== null ? parSig.get(k.sig) : undefined;
+      // La première offre rangée l'emporte, comme avant.
+      rang = a === undefined ? b : b === undefined ? a : Math.min(a, b);
+    }
+    const existante = rang === undefined ? undefined : result[rang];
     if (!existante) {
-      if (result.some(o => o.id === offre.id)) throw new Error('Collision d’identifiant : données non écrites.');
-      result.push({ ...offre, sources: [...offre.sources], contacts: [...offre.contacts] });
+      if (ids.has(offre.id)) throw new Error('Collision d’identifiant : données non écrites.');
+      ids.add(offre.id);
+      const i = result.push({ ...offre, sources: [...offre.sources], contacts: [...offre.contacts] }) - 1;
+      if (k) {
+        if (!parUrl.has(k.url)) parUrl.set(k.url, i);
+        if (k.sig !== null && !parSig.has(k.sig)) parSig.set(k.sig, i);
+      } else exemples.push(i);
     } else {
       for (const s of offre.sources) if (!existante.sources.some(x => urlCanonique(x.url) === urlCanonique(s.url))) existante.sources.push(s);
       for (const c of offre.contacts) if (!existante.contacts.some(x => x.type === c.type && x.valeur === c.valeur)) existante.contacts.push(c);

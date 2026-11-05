@@ -2,7 +2,7 @@ import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { dprScene } from '../utils/sobriete';
+import { dprScene, enDefilement, niveauGraphique, pasScene } from '../utils/sobriete';
 import type { OffreAnalysee } from '../../../shared/types';
 import { playIceCrackClickSound, playIceCrackHoverSound } from '../utils/sound';
 import { EVENEMENT_CONSULTEES, depuisQuand, lireConsultees, type Consultee } from '../utils/consultees';
@@ -331,11 +331,15 @@ function Igloo({ offres, depuisVisite }: Props) {
     // Les blocs de glace.
     const blocs = blocsIgloo(R);
     const N = blocs.length;
-    const glace = garder(new THREE.MeshPhysicalMaterial({
-      color: '#ffffff', transmission: 1, thickness: 0.5, ior: 1.31, roughness: 0.1, metalness: 0,
-      attenuationColor: new THREE.Color('#6cc6ff'), attenuationDistance: 0.85, clearcoat: 1, clearcoatRoughness: 0.08,
-      envMapIntensity: 0.75, specularIntensity: 1,
-    }));
+    // Verre à transmission sur ordinateur à l'aise ; ailleurs, une glace translucide simple : la transmission
+    // redessine toute la scène une seconde fois à chaque image, de quoi figer un téléphone (5 novembre 2026).
+    const glace = garder(niveauGraphique() === 'riche'
+      ? new THREE.MeshPhysicalMaterial({
+          color: '#ffffff', transmission: 1, thickness: 0.5, ior: 1.31, roughness: 0.1, metalness: 0,
+          attenuationColor: new THREE.Color('#6cc6ff'), attenuationDistance: 0.85, clearcoat: 1, clearcoatRoughness: 0.08,
+          envMapIntensity: 0.75, specularIntensity: 1,
+        })
+      : new THREE.MeshStandardMaterial({ color: '#d6efff', transparent: true, opacity: 0.5, depthWrite: false, roughness: 0.12, metalness: 0, envMapIntensity: 1.2 }));
     const geoBloc = garder(new RoundedBoxGeometry(1, 1, 1, petit ? 1 : 2, 0.1));
     const murs = new THREE.InstancedMesh(geoBloc, glace, N);
     murs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -719,12 +723,16 @@ function Igloo({ offres, depuisVisite }: Props) {
     io.observe(el);
 
     const m = new THREE.Matrix4(), pDest = new THREE.Vector3(), qDest = new THREE.Quaternion(), sDest = new THREE.Vector3();
-    let raf = 0, precedent = 0, dernierRayon = 0, cumul = 0, nbImages = 0, bilan = 0;
+    let raf = 0, derniereImage = 0, precedent = 0, dernierRayon = 0, cumul = 0, nbImages = 0, bilan = 0;
     let dpr = renderer.getPixelRatio();
     const el0 = (v: number) => Math.max(0.04, Math.min(0.5, v));
     const image = () => {
       raf = requestAnimationFrame(image);
       if (!visible || document.hidden) return;
+      // Cadence plafonnée sur téléphone (30 images/s), et scène figée pendant que le doigt fait défiler la page.
+      const ms = performance.now();
+      if (ms - derniereImage < pasScene(60) || (derniereImage > 0 && enDefilement(ms))) return;
+      derniereImage = ms;
       const t = maintenant();
       const brut = t - precedent;
       const dt = Math.min(0.05, brut); precedent = t;
