@@ -37,3 +37,4 @@ jobs:
           php tests/authenticite.php
           php tests/diffuseurs.php
           php tests/salaires.php
+          php tests/google_jobs.php

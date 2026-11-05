@@ -111,7 +111,7 @@ const FLUX_DISTANCE = [
 ];
 const HOTES_OK = [
     'www.stimstudio.com', 'forticheprod.com', 'outfit7.com', 'job-boards.eu.greenhouse.io',
-    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.workingnomads.com', 'www.themuse.com', 'www.jobindex.dk', 'www.coroflot.com', 'aproductions.co.uk', 'platige.com', 'studio100.com', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
+    'entreprise.francetravail.fr', 'api.francetravail.io', 'api.adzuna.com', 'serpapi.com', 'api.dataforseo.com', 'search.api.careerjet.net', 'jooble.org', 'www.reed.co.uk', 'www.arbeitnow.com', 'remotive.com', 'rest.arbeitsagentur.de', 'jobsearch.api.jobtechdev.se', 'www.jobs.ch', 'www.workingnomads.com', 'www.themuse.com', 'www.jobindex.dk', 'www.coroflot.com', 'aproductions.co.uk', 'platige.com', 'studio100.com', 'www.toonboom.com', 'animationireland.com', 'www.telegael.com', 'www.skwigly.co.uk', 'www.cartoonbrew.com', 'www.awn.com', 'www.animationmagazine.net',
     'jobvfx.com', 'recrutement.ankama.com', 'careers.werecruit.io', 'emploi.afjv.com', 'www.magelis.org',
     'api.lever.co', 'jobs.lever.co', 'boards-api.greenhouse.io', 'job-boards.greenhouse.io', 'boards.greenhouse.io',
     'api.ashbyhq.com', 'jobs.ashbyhq.com', 'api.smartrecruiters.com', 'jobs.smartrecruiters.com', 'apply.workable.com',
@@ -287,6 +287,10 @@ function hote_de(string $url): string
 function autoriser_hote_externe(string $url): bool
 {
     global $HOTES_DYN;
+    // LinkedIn, Indeed et Glassdoor : jamais visités par le serveur, quelle que soit la source du lien (Google Jobs, alertes…).
+    if (sans_visite('', $url)) {
+        return false;
+    }
     $p = parse_url($url);
     if (!is_array($p) || ($p['scheme'] ?? '') !== 'https' || empty($p['host']) || isset($p['user']) || isset($p['pass'])) {
         return false;
@@ -2139,6 +2143,331 @@ function source_adzuna(): array
     }
     $retenues = retenir_agregateur($brutes, $id, $nom, 'Description d’Adzuna parfois tronquée : l’annonce complète est sur le site d’origine.');
     return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) sur ' . count($toutes) . ' (le tour se fait sur plusieurs relectures).')];
+}
+
+// ─── Google Jobs (payant) : SerpApi et DataForSEO ───────────────────────────────────────────────────────────
+// Google ne vend aucun accès à Google Jobs : deux services l'interrogent pour nous, chacun avec sa clé posée dans
+// la chambre. Google Jobs rassemble en quelques heures les annonces de HelloWork, Welcome to the Jungle, Indeed,
+// LinkedIn, France Travail et des sites des studios. Règles :
+//  - un plafond de dépense par mois (la source se met en pause à 90 %) ;
+//  - LinkedIn, Indeed et Glassdoor ne sont jamais visités par le serveur : leur lien est gardé tel quel, l'annonce
+//    est dite « non contrôlée », et le lien du studio ou d'un autre site passe avant quand Google en donne un ;
+//  - les doublons gardent la version des flux directs (Google Jobs passe après eux) ;
+//  - aucune date ni aucun salaire inventés : une annonce sans date publiée est écartée.
+
+/** Recherches : [mots, pays]. La France à chaque passage ; l'Europe tourne. */
+const GOOGLE_JOBS_RECHERCHES = [
+    ['animateur 2D', 'FR'], ['animation 2D cut-out', 'FR'], ['Toon Boom Harmony', 'FR'], ['layout animation', 'FR'], ['storyboarder', 'FR'],
+    ['character designer animation', 'FR'], ['motion designer', 'FR'], ['mapping vidéo', 'FR'], ['régisseur vidéo', 'FR'], ['série animée', 'FR'],
+    ['animation 2D', 'BE'], ['animation 2D', 'CH'], ['2D animator', 'GB'], ['layout artist animation', 'GB'], ['storyboard artist', 'GB'],
+    ['2D animator', 'IE'], ['2D Animator', 'DE'], ['animador 2D', 'ES'], ['2D animator', 'NL'], ['animatore 2D', 'IT'], ['animador 2D', 'PT'],
+];
+/** Pays : nom pour Google, code gl, langue. */
+const GOOGLE_JOBS_PAYS = [
+    'FR' => ['France', 'fr', 'fr'], 'BE' => ['Belgium', 'be', 'fr'], 'CH' => ['Switzerland', 'ch', 'fr'], 'GB' => ['United Kingdom', 'uk', 'en'],
+    'IE' => ['Ireland', 'ie', 'en'], 'DE' => ['Germany', 'de', 'de'], 'ES' => ['Spain', 'es', 'es'], 'NL' => ['Netherlands', 'nl', 'nl'],
+    'IT' => ['Italy', 'it', 'it'], 'PT' => ['Portugal', 'pt', 'pt'],
+];
+/** Plafonds par défaut (modifiables dans cles_api.json, champ « plafond ») : SerpApi en recherches par mois, DataForSEO en dollars par mois. */
+const SERPAPI_PLAFOND_DEFAUT = 240;
+const SERPAPI_PAR_PASSAGE = 4;
+const DATAFORSEO_PLAFOND_DEFAUT = 5.0;
+const DATAFORSEO_PROFONDEUR = 30;
+
+/** Dépense du mois en cours par service (remise à zéro le 1er). */
+function gj_budget(string $service, ?float $ajout = null): float
+{
+    global $PRIVE;
+    $f = $PRIVE . '/google_jobs_budget.json';
+    $b = lire_json($f, []);
+    $b = is_array($b) ? $b : [];
+    $mois = gmdate('Y-m');
+    if (($b['mois'] ?? '') !== $mois) {
+        $b = ['mois' => $mois];
+    }
+    $v = (float)($b[$service] ?? 0);
+    if ($ajout !== null && $ajout > 0) {
+        $v += $ajout;
+        $b[$service] = round($v, 6);
+        if (!is_dir(dirname($f))) {
+            @mkdir(dirname($f), 0750, true);
+        }
+        ecrire_json($f, $b);
+    }
+    return $v;
+}
+
+/** Date de publication : absolue (« 2026-11-04 21:44:32 +00:00 ») ou relative (« 3 days ago », « il y a 2 jours », « vor 5 Tagen »…). */
+function gj_date(string $t): ?string
+{
+    $t = trim($t);
+    if ($t === '') {
+        return null;
+    }
+    if (preg_match('/^\d{4}-\d{2}-\d{2}/', $t)) {
+        return substr($t, 0, 10);
+    }
+    $n = norm($t);
+    if (preg_match('/\b(today|aujourd|just posted|a l instant|heute|hoy|oggi|vandaag|hoje)\b/', $n)) {
+        return gmdate('Y-m-d');
+    }
+    if (preg_match('/\b(yesterday|hier|gestern|ayer|ieri|gisteren|ontem)\b/', $n)) {
+        return gmdate('Y-m-d', time() - 86400);
+    }
+    if (!preg_match('/(\d+)\+?\s*([a-z]+)/', $n, $m)) {
+        return null;
+    }
+    $k = (int)$m[1];
+    $u = $m[2];
+    $jours = preg_match('/^(min|minute|h|hr|hour|heure|stunde|hora|ora|ore|uur)/', $u) ? 0
+        : (preg_match('/^(d|day|jour|tag|dia|dí|giorn|dag)/', $u) ? $k
+        : (preg_match('/^(w|week|semaine|woche|semana|settiman)/', $u) ? 7 * $k
+        : (preg_match('/^(mo|month|mois|monat|mes|mese|maand)/', $u) ? 30 * $k : null)));
+    return $jours === null ? null : gmdate('Y-m-d', time() - $jours * 86400);
+}
+
+/** Le lien gardé : le premier que la veille peut visiter (site du studio, HelloWork…) ; sinon celui de LinkedIn ou Indeed, non contrôlé. */
+function gj_lien(array $liens): array
+{
+    $https = array_values(array_filter(array_map('strval', $liens), fn($l) => preg_match('#^https://#', $l)));
+    foreach ($https as $l) {
+        if (!sans_visite('', $l) && !preg_match('#^https://(www\.)?google\.[a-z.]+/#', $l)) {
+            return [$l, false];
+        }
+    }
+    foreach ($https as $l) {
+        if (!preg_match('#^https://(www\.)?google\.[a-z.]+/#', $l)) {
+            return [$l, true];
+        }
+    }
+    return ['', false];
+}
+
+/** Une annonce de Google Jobs au format commun des agrégateurs. */
+function gj_brute(string $titre, string $entreprise, string $lieu, string $pays, string $via, array $liens, string $desc, string $quand, string $salaire, string $type, string $fournisseur): array
+{
+    [$lien, $nonControle] = gj_lien($liens);
+    $distance = (bool)preg_match('/\b(anywhere|remote|teletravail|a distance|home ?office)\b/', norm($lieu . ' ' . $type));
+    $ville = trim(explode(',', $lieu)[0] ?? '');
+    return [
+        'titre' => html_vers_texte($titre, 300), 'lien' => $lien, 'desc' => html_vers_texte($desc, 3000),
+        'entreprise' => $entreprise, 'ville' => $distance ? '' : $ville, 'pays' => $pays, 'texteLieu' => $lieu, 'distance' => $distance,
+        'pub' => gj_date($quand), 'fin' => null, 'type' => $type,
+        'salaire' => trim($salaire) !== '' ? salaire_champ(null, null, '', null, 'Google Jobs', trim($salaire)) : null,
+        'via' => trim((string)preg_replace('/^(via|über|a través de|tramite|par)\s+/iu', '', trim($via))),
+        'nonControle' => $nonControle, 'fournisseur' => $fournisseur,
+    ];
+}
+
+/** Garde les annonces utiles et dit d'où elles viennent (« Google Jobs, via HelloWork »). */
+function gj_retenir(array $brutes, string $id, string $nom): array
+{
+    $retenues = [];
+    foreach ($brutes as $x) {
+        $via = $x['via'] !== '' ? $x['via'] : 'site non précisé';
+        $note = $x['nonControle']
+            ? 'Annonce vue sur Google Jobs (via ' . $via . '). La veille ne visite jamais ' . $via . ' : ouvre le lien pour vérifier qu’elle est toujours en ligne.'
+            : 'Annonce vue sur Google Jobs (via ' . $via . ') : l’annonce complète et les contacts sont sur le site d’origine.';
+        foreach (retenir_agregateur([$x], $id, $nom, $note) as $o) {
+            $o['sources'][0]['nom'] = 'Google Jobs, via ' . $via;
+            $o['contactsNote'] = $note;
+            if ($x['nonControle']) {
+                $o['_nonControle'] = true;
+            }
+            $retenues[] = $o;
+        }
+    }
+    return $retenues;
+}
+
+/** Les recherches de ce passage : toute la France, puis quelques recherches européennes à tour de rôle. */
+function gj_recherches(string $service, int $max): array
+{
+    global $PRIVE;
+    $fixes = array_values(array_filter(GOOGLE_JOBS_RECHERCHES, fn($r) => $r[1] === 'FR'));
+    $tournantes = array_values(array_filter(GOOGLE_JOBS_RECHERCHES, fn($r) => $r[1] !== 'FR'));
+    if ($max <= count($fixes)) {
+        // Petit budget : tout tourne, France comprise.
+        $fixes = [];
+        $tournantes = GOOGLE_JOBS_RECHERCHES;
+    }
+    $f = $PRIVE . '/google_jobs_tour_' . $service . '.json';
+    $depart = (int)(lire_json($f, [])['depart'] ?? 0);
+    $place = max(0, $max - count($fixes));
+    $choisies = $fixes;
+    for ($i = 0; $i < min($place, count($tournantes)); $i++) {
+        $choisies[] = $tournantes[($depart + $i) % count($tournantes)];
+    }
+    if (count($tournantes) > 0) {
+        if (!is_dir(dirname($f))) {
+            @mkdir(dirname($f), 0750, true);
+        }
+        ecrire_json($f, ['depart' => ($depart + $place) % count($tournantes)]);
+    }
+    return $choisies;
+}
+
+/** SerpApi : moteur « google_jobs », réponse immédiate, une recherche décomptée par appel. */
+function source_google_jobs_serpapi(): array
+{
+    $id = 'google-jobs-serpapi';
+    $nom = 'Google Jobs — SerpApi';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Google Jobs : HelloWork, Welcome to the Jungle, Indeed, LinkedIn, France Travail, sites des studios');
+    $c = cles_api()['serpapi'] ?? [];
+    if (empty($c['secret'])) {
+        $etat['statut'] = 'non_configuree';
+        $etat['message'] = 'Clé SerpApi à poser dans la chambre (tiroir Mes comptes emploi, Google Jobs).';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    $plafond = (float)($c['plafond'] ?? SERPAPI_PLAFOND_DEFAUT);
+    $deja = gj_budget('serpapi');
+    $reste = (int)floor($plafond * 0.9 - $deja);
+    if ($reste <= 0) {
+        $etat['statut'] = 'ok';
+        $etat['message'] = 'En pause jusqu’au mois prochain : ' . (int)$deja . ' recherches sur ' . (int)$plafond . ' ce mois-ci (pause à 90 % du plafond).';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    $urls = [];
+    foreach (gj_recherches('serpapi', min(SERPAPI_PAR_PASSAGE, $reste)) as [$mots, $pays]) {
+        [$lieu, $gl, $hl] = GOOGLE_JOBS_PAYS[$pays];
+        $urls[$pays . '|' . $mots] = 'https://serpapi.com/search.json?' . http_build_query(['engine' => 'google_jobs', 'q' => $mots, 'location' => $lieu, 'gl' => $gl, 'hl' => $hl, 'api_key' => (string)$c['secret']]);
+    }
+    $pages = http_multi(array_values($urls), 4, 30);
+    $brutes = [];
+    $lues = 0;
+    $erreur = '';
+    foreach ($urls as $cle => $u) {
+        $pays = explode('|', $cle)[0];
+        $r = $pages[$u] ?? null;
+        $d = $r !== null ? json_decode($r['corps'], true) : null;
+        if ($r !== null && $r['code'] > 0) {
+            gj_budget('serpapi', 1);                      // une recherche partie compte, même sans résultat
+        }
+        if (!is_array($d) || ($r['code'] ?? 0) !== 200) {
+            $erreur = is_array($d) && isset($d['error']) ? mb_substr((string)$d['error'], 0, 120) : 'HTTP ' . (int)($r['code'] ?? 0);
+            continue;
+        }
+        $lues++;
+        foreach ((is_array($d['jobs_results'] ?? null) ? $d['jobs_results'] : []) as $j) {
+            if (!is_array($j)) {
+                continue;
+            }
+            $liens = array_column(is_array($j['apply_options'] ?? null) ? $j['apply_options'] : [], 'link');
+            $ext = is_array($j['detected_extensions'] ?? null) ? $j['detected_extensions'] : [];
+            $brutes[] = gj_brute((string)($j['title'] ?? ''), (string)($j['company_name'] ?? ''), (string)($j['location'] ?? ''), $pays, (string)($j['via'] ?? ''),
+                $liens, (string)($j['description'] ?? ''), (string)($ext['posted_at'] ?? ''), (string)($ext['salary'] ?? ''),
+                trim((string)($ext['schedule_type'] ?? '') . (!empty($ext['work_from_home']) ? ' remote' : '')), 'SerpApi');
+        }
+    }
+    if ($lues === 0) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'recherche refusée (' . $erreur . ')')];
+    }
+    $retenues = gj_retenir($brutes, $id, 'Google Jobs');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $lues . ' recherche(s) lue(s) ; ' . (int)gj_budget('serpapi') . ' sur ' . (int)$plafond . ' ce mois-ci.')];
+}
+
+/** Appel DataForSEO (authentification Basic). */
+function dfs_appel(string $chemin, array $c, ?array $corps = null): ?array
+{
+    $url = 'https://api.dataforseo.com/v3/' . $chemin;
+    if (!hote_autorise($url)) {
+        return null;
+    }
+    $ch = curl_init();
+    $o = options_curl($url, 30);
+    $o[CURLOPT_HTTPHEADER] = ['Accept: application/json', 'Content-Type: application/json', 'Authorization: Basic ' . base64_encode((string)$c['id'] . ':' . (string)$c['secret'])];
+    if ($corps !== null) {
+        $o[CURLOPT_POST] = true;
+        $o[CURLOPT_POSTFIELDS] = json_encode($corps, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+    curl_setopt_array($ch, $o);
+    $r = curl_exec($ch);
+    unset($ch);
+    $d = is_string($r) ? json_decode($r, true) : null;
+    return is_array($d) ? $d : null;
+}
+
+/**
+ * DataForSEO : file d'attente (moins d'un centime le lot de 10 annonces). Chaque passage relève les recherches
+ * envoyées au passage précédent, puis en envoie de nouvelles : les annonces arrivent avec un passage de décalage.
+ */
+function source_google_jobs_dataforseo(): array
+{
+    global $PRIVE;
+    $id = 'google-jobs-dataforseo';
+    $nom = 'Google Jobs — DataForSEO';
+    $etat = nouvel_etat_source($id, $nom, 'api', 'Google Jobs : HelloWork, Welcome to the Jungle, Indeed, LinkedIn, France Travail, sites des studios');
+    $c = cles_api()['dataforseo'] ?? [];
+    if (empty($c['id']) || empty($c['secret'])) {
+        $etat['statut'] = 'non_configuree';
+        $etat['message'] = 'Identifiant et mot de passe d’API DataForSEO à poser dans la chambre (tiroir Mes comptes emploi, Google Jobs).';
+        return ['offres' => [], 'etat' => $etat];
+    }
+    $plafond = (float)($c['plafond'] ?? DATAFORSEO_PLAFOND_DEFAUT);
+    // 1. Relever les résultats prêts.
+    $brutes = [];
+    $releves = 0;
+    $pret = dfs_appel('serp/google/jobs/tasks_ready', $c);
+    if ($pret === null) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'DataForSEO ne répond pas')];
+    }
+    if ((int)($pret['status_code'] ?? 0) !== 20000) {
+        return ['offres' => [], 'etat' => etat_erreur($etat, 'refus de DataForSEO : ' . mb_substr((string)($pret['status_message'] ?? ''), 0, 120))];
+    }
+    $prets = [];
+    foreach ((array)($pret['tasks'] ?? []) as $t) {
+        foreach ((array)($t['result'] ?? []) as $r) {
+            if (is_array($r) && str_starts_with((string)($r['tag'] ?? ''), 'kami|') && preg_match('/^[0-9a-f-]{36}$/', (string)($r['id'] ?? ''))) {
+                $prets[] = $r;
+            }
+        }
+    }
+    foreach (array_slice($prets, 0, 40) as $r) {
+        $pays = explode('|', (string)$r['tag'])[1] ?? 'FR';
+        $d = dfs_appel('serp/google/jobs/task_get/advanced/' . $r['id'], $c);
+        foreach ((array)($d['tasks'] ?? []) as $t) {
+            foreach ((array)($t['result'] ?? []) as $res) {
+                $releves++;
+                foreach ((array)($res['items'] ?? []) as $j) {
+                    if (!is_array($j) || ($j['type'] ?? '') !== 'google_jobs_item') {
+                        continue;
+                    }
+                    $brutes[] = gj_brute((string)($j['title'] ?? ''), (string)($j['employer_name'] ?? ''), (string)($j['location'] ?? ''), isset(GOOGLE_JOBS_PAYS[$pays]) ? $pays : 'FR',
+                        (string)($j['source_name'] ?? ''), [(string)($j['source_url'] ?? '')], '', (string)($j['timestamp'] ?? $j['time_ago'] ?? ''),
+                        (string)($j['salary'] ?? ''), (string)($j['contract_type'] ?? ''), 'DataForSEO');
+                }
+            }
+        }
+    }
+    // 2. Envoyer les recherches du prochain passage, dans le plafond.
+    $depense = gj_budget('dataforseo');
+    $envoyees = 0;
+    $pause = $depense >= $plafond * 0.9;
+    if (!$pause) {
+        $taches = [];
+        foreach (gj_recherches('dataforseo', count(GOOGLE_JOBS_RECHERCHES)) as [$mots, $pays]) {
+            [$lieu, , $hl] = GOOGLE_JOBS_PAYS[$pays];
+            $taches[] = ['keyword' => $mots, 'location_name' => $lieu, 'language_code' => $hl, 'depth' => DATAFORSEO_PROFONDEUR, 'tag' => 'kami|' . $pays . '|' . mb_substr($mots, 0, 60)];
+        }
+        $p = dfs_appel('serp/google/jobs/task_post', $c, $taches);
+        if (is_array($p)) {
+            gj_budget('dataforseo', (float)($p['cost'] ?? 0));
+            foreach ((array)($p['tasks'] ?? []) as $t) {
+                if ((int)($t['status_code'] ?? 0) === 20100) {
+                    $envoyees++;
+                }
+            }
+            if ($envoyees === 0 && $releves === 0) {
+                $t0 = (array)(($p['tasks'] ?? [])[0] ?? []);
+                return ['offres' => [], 'etat' => etat_erreur($etat, 'recherches refusées : ' . mb_substr((string)($t0['status_message'] ?? $p['status_message'] ?? ''), 0, 140))];
+            }
+        }
+    }
+    $retenues = gj_retenir($brutes, $id, 'Google Jobs');
+    $detail = $releves . ' recherche(s) relevée(s), ' . $envoyees . ' envoyée(s) pour le prochain passage ; '
+        . number_format(gj_budget('dataforseo'), 2, ',', ' ') . ' $ sur ' . number_format($plafond, 2, ',', ' ') . ' $ ce mois-ci'
+        . ($pause ? ' (en pause à 90 % du plafond).' : '.');
+    return ['offres' => $retenues, 'etat' => etat_ok($etat, count($brutes), count($retenues), $detail)];
 }
 
 /** Careerjet : moteur d'annonces dans de nombreux pays ; une clé, l'adresse IP du serveur déclarée chez eux. */
@@ -4177,6 +4506,9 @@ function relire(): array
     $adaptateurs[] = ['careerjet', function () { return source_careerjet(); }];
     $adaptateurs[] = ['jooble', function () { return source_jooble(); }];
     $adaptateurs[] = ['reed', function () { return source_reed(); }];
+    // Google Jobs (payant) après les flux directs : en cas de doublon, la version directe l'emporte.
+    $adaptateurs[] = ['google-jobs-dataforseo', function () { return source_google_jobs_dataforseo(); }];
+    $adaptateurs[] = ['google-jobs-serpapi', function () { return source_google_jobs_serpapi(); }];
     $adaptateurs[] = ['arbeitnow', function () { return source_arbeitnow(); }];
     $adaptateurs[] = ['remotive', function () { return source_remotive(); }];
     $adaptateurs[] = ['bundesagentur', function () { return source_bundesagentur(); }];
