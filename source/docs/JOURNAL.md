@@ -970,3 +970,4 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 
 ## 2026-11-06 09 h 10 — Claude — TheirStack en pause
 - Demande du propriétaire : remboursement demandé, plus aucun crédit consommé (`THEIRSTACK_EN_PAUSE`). Les annonces déjà reçues restent affichées 7 jours. Mot-clé « clean-up » restreint à « clean-up animation » (un poste informatique était remonté).
+- 09 h 40 : réactivé à la demande du propriétaire (il sait que TheirStack voit la consommation et que le remboursement peut être refusé).
