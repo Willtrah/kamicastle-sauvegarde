@@ -1,5 +1,12 @@
 # JOURNAL DE PASSATION
 
+## 2026-11-06 — Claude (claude-opus-5-5) — bouton « Postuler » avec aura
+- Nouveau `client/src/components/BoutonPostuler.tsx` (+ `bouton-postuler.css`, test) : action principale de chaque fiche (fil immersif et fiche détaillée). Aura en dégradé conique qui tourne (fixe en mouvement réduit et en mode sobre). Un toucher ouvre les possibilités immédiates sans quitter le fil : lettre (dialogue existant : relecture et confirmation avant tout envoi), candidature officielle (lien publié ; LinkedIn, Indeed, Glassdoor marqués « non contrôlée par la veille »), e-mail au contact publié seulement (mailto, rien n'est envoyé à sa place), copier le lien, garder pour plus tard. Rien n'est envoyé par le bouton lui-même.
+- `FicheOffre.tsx` et `Offre.tsx` : « Personnaliser ma lettre » et « Lettre de motivation » remplacés par ce bouton ; « Annonce d'origine » passe en bouton secondaire.
+- `salaires.css` : police « Monnaie lisible » (unicode-range U+00A3) pour que le signe £ ne ressemble plus à « & » en Bricolage Grotesque.
+- `shared/salaires.ts` : un salaire dont l'équivalent annuel dépasse 300 000 € est écarté plutôt que deviné (cas réel : « £300 de l'heure » lu à 578 300 € par an). Test ajouté.
+- Tests : salaires partagés 62/62 en local ; vérification complète par la branche d'essai et la PR.
+
 ## 2026-10-17 — Codex — JOA-012 / RELAIS 1 terminé
 - Commit fonctionnel : `cf9b776` — dopesheet 24 i/s, compteurs analogiques et ouverture de feuille.
 - Fichiers : `Constellation.tsx` (CompteurStudio, horloge finie 900 ms, valeurs accessibles stables, focus modal/Échap/restitution, indices des 24 cases) ; `constellation.css` (24 délais de 41,667 ms, impulsions 166,667 ms en steps, voile et feuille 220 ms, reduced-motion).

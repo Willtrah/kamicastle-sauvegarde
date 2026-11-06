@@ -171,6 +171,9 @@ describe('champ salaire du site d’annonces (salairePublie)', () => {
       salairePublie: { min: 79400, max: 79400, devise: 'USD', periode: 'an', texte: null, source: 'fiche de l’annonce' } };
     expect(salaireDeOffre(o)).toMatchObject({ origine: 'texte', min: 79400, max: 113300 });
   });
+  it('écarte un montant invraisemblable plutôt que de le deviner', () => {
+    expect(salaireDeOffre({ id: 'absurde', titre: '2D Animator', description: 'Pay: £300 per hour', lieu: { pays: 'Royaume-Uni' } })).toBeNull();
+  });
   it('tri « Salaire » dans les deux sens, les annonces sans montant toujours après', () => {
     const offres = [
       { id: 'a', titre: 'A', description: 'Rien.' },
