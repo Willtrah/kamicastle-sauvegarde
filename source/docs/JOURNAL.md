@@ -1,5 +1,9 @@
 # JOURNAL DE PASSATION
 
+## 2026-11-07 — Claude (claude-opus-5-5) — fenêtre de Kami dans le style du micro
+- `KamiBaladeuse.tsx` / `kami-baladeuse.css` : toute la fenêtre suit le micro (verre sombre, bord irisé qui tourne lentement). Petite planète irisée à la place de l'émoji, titre « Kami » ; commandes en icônes au trait (cœur, Super, Voix, Balade, fermer) avec état actif blanc nacré et `aria-pressed`, cibles de 44 px ; bulles de Kami en verre, tes bulles dans le dégradé du bouton d'envoi ; puces sans émoji ; « Réécouter » avec icône. Mouvement réduit et mode sobre : rien ne tourne.
+- Vérifié : branche d'essai (types, tests, construction) et captures téléphone.
+
 ## 2026-11-06 — Claude (claude-opus-5-5) — interface vocale de Kami
 - `KamiBaladeuse.tsx` et `kami-baladeuse.css` : le micro (émoji 🎤 sur dégradé rouge clignotant) devient un bouton en verre avec une icône au trait et un halo irisé qui tourne lentement. À l'écoute, il passe en blanc avec un carré « arrêter », le halo s'épaissit, et le champ devient une scène d'écoute : onde de 24 traits (24 images) qui réagit à chaque mot reçu, et texte entendu en direct (résultats provisoires de la dictée, derniers mots visibles). Le texte final part tout seul ; si le navigateur s'arrête sans résultat final, le dernier texte entendu est envoyé.
 - Bouton « Envoyer » rond avec flèche (nom accessible inchangé), champ en pilule (le style global des champs l'emportait), cibles de 46 px. Mouvement réduit et mode sobre : onde et halo fixes.

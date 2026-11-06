@@ -1,3 +1,4 @@
+@property --angle-voix { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 /* ==========================================================================
    KamiBaladeuse — La Planète Rose Kawaii vivante qui se balade sur le site,
    parle avec sa voix kawaii, écoute au micro sur téléphone et modifie le site.
@@ -263,6 +264,7 @@
 }
 
 /* ─── Console vocale & chat direct avec Kami (Mobile + Desktop) ────────────── */
+/* Fenêtre de Kami : même verre sombre et même halo irisé que le micro. */
 .kami-chat-dialog {
   position: fixed;
   right: 18px;
@@ -273,18 +275,39 @@
   z-index: 9600;
   display: flex;
   flex-direction: column;
-  border-radius: 24px;
-  background: linear-gradient(165deg, rgba(24, 11, 36, 0.96) 0%, rgba(11, 7, 22, 0.98) 100%);
-  border: 1.5px solid rgba(255, 140, 198, 0.65);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), 0 0 48px rgba(255, 77, 141, 0.32);
-  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(255, 140, 198, 0.16), transparent 60%),
+    radial-gradient(120% 60% at 100% 100%, rgba(103, 232, 249, 0.1), transparent 60%),
+    linear-gradient(170deg, rgba(22, 11, 34, 0.94), rgba(9, 6, 18, 0.97));
+  border: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 40px rgba(192, 132, 252, 0.18);
+  backdrop-filter: blur(22px) saturate(1.2);
   color: #fdf2f8;
   overflow: hidden;
+  isolation: isolate;
   animation: kami-dialog-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Bord irisé fin qui tourne, comme le halo du micro. */
+.kami-chat-dialog::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: conic-gradient(from var(--angle-voix), #ff8cc6, #c084fc, #67e8f9, #fde68a, #ff8cc6);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 2;
+  animation: kami-voix-tour 14s linear infinite;
 }
 
 @keyframes kami-dialog-in {
-  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -292,31 +315,53 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  padding: 12px 14px;
-  background: linear-gradient(90deg, rgba(255, 77, 141, 0.22), rgba(168, 85, 247, 0.16));
-  border-bottom: 1px solid rgba(255, 140, 198, 0.28);
+  padding: 14px 14px 10px;
 }
 
 .kami-chat-id {
   display: flex;
   flex-basis: 100%;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
+/* Petite planète irisée à la place de l'émoji. */
+.kami-chat-orbe {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, #fff 0 8%, transparent 30%),
+    conic-gradient(from var(--angle-voix), #ff8cc6, #c084fc, #67e8f9, #fde68a, #ff8cc6);
+  box-shadow: inset -5px -6px 10px rgba(20, 6, 30, 0.55), 0 0 18px rgba(192, 132, 252, 0.45);
+  animation: kami-voix-tour 9s linear infinite;
+}
+.kami-chat-orbe::after {
+  content: '';
+  position: absolute;
+  inset: 13px -7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  transform: rotate(-18deg);
+}
+.kami-chat-orbe.parle { animation-duration: 1.8s; box-shadow: inset -5px -6px 10px rgba(20, 6, 30, 0.5), 0 0 26px rgba(255, 140, 198, 0.75); }
+.kami-chat-orbe.est-super { filter: saturate(1.4) hue-rotate(-25deg); }
+
 .kami-chat-id strong {
   display: block;
-  font: 700 0.92rem 'Space Grotesk', sans-serif;
-  color: #fff0f7;
+  font: 700 1rem/1.2 'Bricolage Grotesque', 'Space Grotesk', sans-serif;
+  color: #fff;
 }
 
 .kami-chat-id small {
   display: block;
-  font: 500 0.68rem 'Space Grotesk', sans-serif;
-  color: #f9a8d4;
+  margin-top: 2px;
+  font: 500 0.74rem 'Plus Jakarta Sans', sans-serif;
+  color: rgba(251, 207, 232, 0.78);
 }
 
 .kami-chat-header-actions {
@@ -325,150 +370,151 @@
   align-items: center;
   gap: 6px;
 }
-
-/* Une ligne pour l'identité, une pour les commandes, même à 320 px. */
 .kami-chat-header-actions > :last-child { margin-left: auto; }
 
 .kami-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  min-height: 32px;
-  padding: 0 10px;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 13px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 140, 198, 0.38);
-  background: rgba(255, 255, 255, 0.07);
-  color: #fce7f3;
-  font: 600 0.7rem 'Space Grotesk', sans-serif;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: rgba(253, 242, 248, 0.86);
+  font: 600 0.78rem 'Plus Jakarta Sans', sans-serif;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
-
-.kami-icon-btn:hover,
+.kami-icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kami-icon-btn:hover { background: rgba(255, 255, 255, 0.11); color: #fff; }
+.kami-icon-btn:active { transform: scale(0.95); }
+.kami-icon-btn:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
 .kami-icon-btn.is-on {
-  background: rgba(255, 77, 141, 0.28);
-  border-color: #ff8cc6;
-  color: #ffffff;
+  color: #1a0b22;
+  background: linear-gradient(140deg, #fff, #ffe4f1 55%, #f5c6ff);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(255, 140, 198, 0.3);
 }
+.kami-fermer { padding: 0; }
 
 .kami-code-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 14px;
-  background: rgba(15, 23, 42, 0.72);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.24);
-  font: 600 0.68rem 'Space Grotesk', monospace;
-  color: #bae6fd;
+  margin: 0 14px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  font: 500 0.72rem 'Plus Jakarta Sans', sans-serif;
+  color: rgba(224, 242, 254, 0.82);
 }
-
-.kami-code-banner span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.kami-code-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 8px #4ade80;
-}
+.kami-code-banner span { display: inline-flex; align-items: center; gap: 7px; }
+.kami-code-dot { width: 7px; height: 7px; border-radius: 50%; background: #67e8f9; box-shadow: 0 0 10px #67e8f9; }
 
 .kami-chat-messages {
   flex: 1;
   overflow-y: auto;
-  padding: 12px 14px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 270px;
+  max-height: 290px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 198, 0.3) transparent;
 }
 
 .kami-msg {
-  max-width: 88%;
-  padding: 9px 13px;
-  border-radius: 16px;
-  font: 500 0.8rem/1.45 'Plus Jakarta Sans', system-ui, sans-serif;
-  word-wrap: break-word;
+  max-width: 86%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font: 500 0.86rem/1.5 'Plus Jakarta Sans', system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  animation: kami-msg-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.1);
 }
+@keyframes kami-msg-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
 
+/* Kami parle depuis le verre ; toi, dans la couleur du bouton d'envoi. */
 .kami-msg-kami {
   align-self: flex-start;
-  background: rgba(255, 77, 141, 0.16);
-  border: 1px solid rgba(255, 140, 198, 0.36);
-  color: #fff5f9;
-  border-bottom-left-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  color: #fff7fb;
+  border-bottom-left-radius: 6px;
 }
 
 .kami-msg-user {
   align-self: flex-end;
-  background: rgba(56, 189, 248, 0.2);
-  border: 1px solid rgba(56, 189, 248, 0.42);
-  color: #f0f9ff;
-  border-bottom-right-radius: 4px;
+  background: linear-gradient(140deg, #ffb3d9, #ff4d8d 60%, #c026d3);
+  color: #1a0614;
+  font-weight: 600;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 6px 18px rgba(255, 77, 141, 0.25);
 }
 
 .kami-msg-code {
   margin-top: 6px;
-  padding: 7px 9px;
-  border-radius: 8px;
-  background: rgba(4, 8, 20, 0.88);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #7dd3fc;
-  font: 500 0.68rem/1.35 'Space Grotesk', monospace;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(4, 8, 20, 0.7);
+  color: #a5f3fc;
+  font: 500 0.72rem/1.4 'Space Grotesk', monospace;
   white-space: pre-wrap;
 }
 
 .kami-msg-replay {
-  display: inline-block;
-  margin-top: 5px;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 -4px -6px;
+  min-height: 36px;
+  padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 140, 198, 0.35);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fbcfe8;
-  font: 600 0.64rem 'Space Grotesk', sans-serif;
+  border: 0;
+  background: transparent;
+  color: rgba(251, 207, 232, 0.85);
+  font: 600 0.74rem 'Plus Jakarta Sans', sans-serif;
   cursor: pointer;
 }
+.kami-msg-replay svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kami-msg-replay:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.kami-msg-replay:focus-visible { outline: 2px solid #fde68a; outline-offset: 1px; }
 
 .kami-quick-chips {
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  padding: 6px 14px 8px;
-  border-top: 1px solid rgba(255, 140, 198, 0.16);
+  padding: 4px 14px 10px;
   scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, #000 85%, transparent);
 }
-
-.kami-quick-chips::-webkit-scrollbar {
-  display: none;
-}
+.kami-quick-chips::-webkit-scrollbar { display: none; }
 
 .kami-chip {
   flex: none;
-  padding: 5px 11px;
+  min-height: 40px;
+  padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 140, 198, 0.36);
-  background: rgba(255, 77, 141, 0.12);
-  color: #fce7f3;
-  font: 600 0.7rem 'Space Grotesk', sans-serif;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 140, 198, 0.28);
+  color: #fde7f3;
+  font: 600 0.76rem 'Plus Jakarta Sans', sans-serif;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.16s ease;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
 }
+.kami-chip:hover { background: rgba(255, 140, 198, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 140, 198, 0.6); }
+.kami-chip:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
 
-.kami-chip:hover {
-  background: rgba(255, 77, 141, 0.3);
-  border-color: #ff8cc6;
-  transform: translateY(-1px);
-}
+@media (prefers-reduced-motion: reduce) { .kami-chat-dialog, .kami-chat-dialog::before, .kami-chat-orbe, .kami-msg { animation: none; } }
+html[data-sobre="true"] .kami-chat-dialog::before, html[data-sobre="true"] .kami-chat-orbe { animation: none; }
 
 /* Barre de parole : micro en verre avec halo irisé, onde de 24 traits (24 images) pendant l'écoute. */
-@property --angle-voix { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @property --h { syntax: '<number>'; inherits: false; initial-value: 0.3; }
 
 .kami-chat-input-bar {
@@ -477,8 +523,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px 12px;
-  border-top: 1px solid rgba(255, 140, 198, 0.18);
-  background: linear-gradient(180deg, rgba(14, 7, 24, 0.82), rgba(8, 5, 16, 0.96));
+  background: transparent;
 }
 
 .kami-mic-btn {
