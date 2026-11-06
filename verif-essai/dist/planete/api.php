@@ -961,7 +961,8 @@ function suivre_images(): array
 }
 
 // ─── Mes comptes emploi : alertes reçues, clés des API officielles ──────────
-const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna', 'careerjet' => 'Careerjet', 'jooble' => 'Jooble', 'reed' => 'Reed.co.uk'];
+const SERVICES_VEILLE = ['francetravail' => 'France Travail', 'adzuna' => 'Adzuna', 'careerjet' => 'Careerjet', 'jooble' => 'Jooble', 'reed' => 'Reed.co.uk',
+    'dataforseo' => 'DataForSEO (Google Jobs)', 'serpapi' => 'SerpApi (Google Jobs)', 'theirstack' => 'TheirStack'];
 
 function etat_comptes(): array
 {
@@ -1011,6 +1012,15 @@ function etat_robot(): array
 /** Vérifie des clés auprès du service, avant de les garder. Renvoie [bool|null, message]. */
 function verifier_cles_veille(string $service, string $id, string $secret): array
 {
+    if ($service === 'theirstack') {
+        // Chaque annonce rendue coûte un crédit : pas d'appel d'essai, la forme suffit ; la veille dira si la clé répond.
+        return strlen($secret) >= 20
+            ? [true, 'Clé gardée sans appel d’essai (chaque annonce coûte un crédit) : les annonces arrivent à la prochaine collecte, 40 au plus par passage, pause à 90 % du plafond du mois.']
+            : [false, 'Cette clé TheirStack semble incomplète : copie-la en entier depuis Settings, API Key.'];
+    }
+    if ($service === 'serpapi' || $service === 'dataforseo') {
+        return verifier_google_jobs($service, $id, $secret);
+    }
     if ($service === 'jooble') {
         // Jooble compte chaque appel (500 au total) : pas d'appel d'essai, la forme suffit ; la veille dira si la clé répond.
         return preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $secret)
@@ -1070,6 +1080,51 @@ function verifier_cles_veille(string $service, string $id, string $secret): arra
         return [false, $nom . ' refuse ces clés (mal copiées, ou application sans accès à l’API).'];
     }
     return [null, SERVICES_VEILLE[$service] . ' ne répond pas pour l’instant (HTTP ' . $code . ') : les clés sont gardées, la veille réessaiera.'];
+}
+
+/**
+ * Google Jobs : vérifie la clé par un appel qui ne coûte rien (compte SerpApi, données du compte DataForSEO)
+ * et dit ce qui reste. Renvoie [bool|null, message] ; le message ne contient jamais la clé.
+ */
+function verifier_google_jobs(string $service, string $id, string $secret): array
+{
+    $ch = curl_init();
+    if ($service === 'serpapi') {
+        curl_setopt_array($ch, [CURLOPT_URL => 'https://serpapi.com/account.json?' . http_build_query(['api_key' => $secret])]);
+    } else {
+        curl_setopt_array($ch, [CURLOPT_URL => 'https://api.dataforseo.com/v3/appendix/user_data',
+            CURLOPT_HTTPHEADER => ['Authorization: Basic ' . base64_encode($id . ':' . $secret), 'Accept: application/json']]);
+    }
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_USERAGENT => 'kami-planete/1']);
+    $corps = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    unset($ch);
+    $j = is_string($corps) ? json_decode($corps, true) : null;
+    if ($service === 'serpapi') {
+        if ($code === 200 && is_array($j) && !isset($j['error'])) {
+            $reste = $j['total_searches_left'] ?? $j['plan_searches_left'] ?? null;
+            return [true, 'Clé vérifiée' . ($reste !== null ? ' : ' . (int)$reste . ' recherches disponibles' : '') . '. La veille en utilise au plus 4 par passage, et se met en pause à 90 % du plafond du mois.'];
+        }
+        if (in_array($code, [400, 401, 403], true)) {
+            return [false, 'SerpApi refuse cette clé' . (is_array($j) && isset($j['error']) ? ' : « ' . mb_substr((string)$j['error'], 0, 120) . ' »' : '') . '.'];
+        }
+        return [null, 'SerpApi ne répond pas pour l’instant (HTTP ' . $code . ') : la clé est gardée, la veille réessaiera.'];
+    }
+    $statut = is_array($j) ? (int)($j['status_code'] ?? 0) : 0;
+    $tache = is_array($j) ? (array)(($j['tasks'] ?? [])[0] ?? []) : [];
+    if ($code === 200 && $statut === 20000 && (int)($tache['status_code'] ?? 20000) === 20000) {
+        $solde = $tache['result'][0]['money']['balance'] ?? null;
+        return [true, 'Identifiants vérifiés' . ($solde !== null ? ' : solde de ' . number_format((float)$solde, 2, ',', ' ') . ' $' : '') . '. Les premières annonces arrivent au deuxième passage de la veille (file d’attente de DataForSEO).'];
+    }
+    if ($code === 401 || $statut === 40100 || $statut === 40101) {
+        return [false, 'DataForSEO refuse ces identifiants : copie l’« API login » et l’« API password » de la page API Access (pas le mot de passe du compte).'];
+    }
+    $msg = mb_substr((string)($tache['status_message'] ?? (is_array($j) ? ($j['status_message'] ?? '') : '')), 0, 160);
+    if ($code === 200 || $code === 402 || $code === 403) {
+        // Compte pas encore validé ou pas crédité : les identifiants sont gardés, la veille réessaiera à chaque passage.
+        return [null, 'Identifiants gardés, mais DataForSEO refuse pour l’instant' . ($msg !== '' ? ' : « ' . $msg . ' »' : '') . '. Valide ton compte (bandeau « Verify your account ») et crédite-le : la veille réessaie à chaque passage.'];
+    }
+    return [null, 'DataForSEO ne répond pas pour l’instant (HTTP ' . $code . ') : les identifiants sont gardés, la veille réessaiera.'];
 }
 
 // ─── Appels à l'API Anthropic ────────────────────────────────────────────────
@@ -1752,7 +1807,7 @@ if ($action === 'comptes_regler') {
     } else {
         $id = preg_replace('/\s+/', '', (string)($p['id'] ?? '')) ?? '';
         $secret = preg_replace('/\s+/', '', (string)($p['secret'] ?? '')) ?? '';
-        if (!preg_match('/^[A-Za-z0-9_.\-]{4,200}$/', $id) || !preg_match('/^[A-Za-z0-9_.\-]{8,200}$/', $secret)) {
+        if (!preg_match('/^[A-Za-z0-9_.\-]{4,200}$/', $id) || !preg_match('/^[A-Za-z0-9_.\-]{8,2000}$/', $secret)) {
             sortir(['ok' => false, 'err' => 'cles_format'], 400);
         }
         [$ok, $message] = verifier_cles_veille($service, $id, $secret);
