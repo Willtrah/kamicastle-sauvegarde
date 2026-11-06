@@ -2514,7 +2514,7 @@ const THEIRSTACK_PAYS = ['FR', 'BE', 'CH', 'LU', 'GB', 'IE', 'DE', 'ES', 'PT', '
 const THEIRSTACK_PAR_PASSAGE = 40;
 const THEIRSTACK_PLAFOND_DEFAUT = 1500;
 /** Pause possible (aucun crédit consommé). Réactivée le 6 novembre 2026 à la demande du propriétaire, qui assume la consommation visible par TheirStack. */
-const THEIRSTACK_EN_PAUSE = false;
+const THEIRSTACK_EN_PAUSE = true; // 6 novembre 2026 : abonnement remboursé, plus aucun crédit utilisé
 
 function source_theirstack(): array
 {
