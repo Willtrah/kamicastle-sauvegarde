@@ -967,3 +967,6 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 ## 2026-11-05 19 h 10 — Claude — TheirStack branché (Indeed, LinkedIn, WTTJ, HelloWork)
 - Source `theirstack` : intitulés d'animation 2D, layout, storyboard, character design, motion design, mapping… dans 18 pays européens, annonces de moins de 30 jours ; 40 au plus par passage, jamais redemandées (une annonce = un crédit), plafond 1 500 par mois avec pause à 90 %. Mêmes filtres que les autres agrégateurs ; LinkedIn et Indeed jamais visités par le serveur ; salaire capté.
 - Chambre : champ TheirStack (clé gardée sans appel d'essai, jusqu'à 2 000 caractères).
+
+## 2026-11-06 09 h 10 — Claude — TheirStack en pause
+- Demande du propriétaire : remboursement demandé, plus aucun crédit consommé (`THEIRSTACK_EN_PAUSE`). Les annonces déjà reçues restent affichées 7 jours. Mot-clé « clean-up » restreint à « clean-up animation » (un poste informatique était remonté).
