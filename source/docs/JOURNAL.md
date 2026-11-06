@@ -1,5 +1,11 @@
 # JOURNAL DE PASSATION
 
+## 2026-11-06 — Claude (claude-opus-5-5) — interface vocale de Kami
+- `KamiBaladeuse.tsx` et `kami-baladeuse.css` : le micro (émoji 🎤 sur dégradé rouge clignotant) devient un bouton en verre avec une icône au trait et un halo irisé qui tourne lentement. À l'écoute, il passe en blanc avec un carré « arrêter », le halo s'épaissit, et le champ devient une scène d'écoute : onde de 24 traits (24 images) qui réagit à chaque mot reçu, et texte entendu en direct (résultats provisoires de la dictée, derniers mots visibles). Le texte final part tout seul ; si le navigateur s'arrête sans résultat final, le dernier texte entendu est envoyé.
+- Bouton « Envoyer » rond avec flèche (nom accessible inchangé), champ en pilule (le style global des champs l'emportait), cibles de 46 px. Mouvement réduit et mode sobre : onde et halo fixes.
+- Pas de second accès au micro pour l'onde (conflit possible avec la dictée sur Android) : elle suit les mots reconnus.
+- Vérifié : types, 279 tests, construction (branches d'essai) ; captures téléphone au repos et à l'écoute (dictée simulée).
+
 ## 2026-11-06 — Claude (claude-opus-5-5) — bouton « Postuler » avec aura
 - Nouveau `client/src/components/BoutonPostuler.tsx` (+ `bouton-postuler.css`, test) : action principale de chaque fiche (fil immersif et fiche détaillée). Aura en dégradé conique qui tourne (fixe en mouvement réduit et en mode sobre). Un toucher ouvre les possibilités immédiates sans quitter le fil : lettre (dialogue existant : relecture et confirmation avant tout envoi), candidature officielle (lien publié ; LinkedIn, Indeed, Glassdoor marqués « non contrôlée par la veille »), e-mail au contact publié seulement (mailto, rien n'est envoyé à sa place), copier le lien, garder pour plus tard. Rien n'est envoyé par le bouton lui-même.
 - `FicheOffre.tsx` et `Offre.tsx` : « Personnaliser ma lettre » et « Lettre de motivation » remplacés par ce bouton ; « Annonce d'origine » passe en bouton secondaire.
