@@ -838,7 +838,7 @@ export function KamiBaladeuse({
     return () => window.clearTimeout(t);
   }, [enEcoute, energie]);
 
-  const dimensionLabel = eden ? '🌸 Sakura' : ice ? '❄️ Glace' : nexus ? '🪐 Nexus' : dark ? '🌙 Nuit' : '☀️ Papier';
+  const dimensionLabel = eden ? 'Sakura' : ice ? 'Glace' : nexus ? 'Nexus' : dark ? 'Nuit' : 'Papier';
   const oeilX = Math.max(-3.2, Math.min(3.2, regard.x * 3.2));
   const oeilY = Math.max(-2.6, Math.min(2.6, regard.y * 2.6));
 
@@ -1081,58 +1081,28 @@ export function KamiBaladeuse({
         <aside className="kami-chat-dialog" role="dialog" aria-label="Discussion vocale et code avec Kami">
           <header className="kami-chat-header">
             <div className="kami-chat-id">
-              <span style={{ fontSize: '1.45rem' }}>{superSkin ? '🕶️' : '🪐'}</span>
+              <span className={`kami-chat-orbe${superSkin ? ' est-super' : ''}${enParole ? ' parle' : ''}`} aria-hidden="true" />
               <div>
-                <strong>{superSkin ? 'Super Kami · Gardienne du Code' : 'Kami · Planète Kawaii Vivante'}</strong>
-                <small>
-                  Voix neurale {voixActive ? 'activée 🔊' : 'coupée 🔇'} · {dimensionLabel}
-                </small>
+                <strong>{superSkin ? 'Super Kami' : 'Kami'}</strong>
+                <small>{voixActive ? 'Voix activée' : 'Voix coupée'} · {dimensionLabel}</small>
               </div>
             </div>
             <div className="kami-chat-header-actions">
-              <button
-                type="button"
-                className="kami-icon-btn"
-                onClick={() => declencherChatouille(true)}
-                title="Chatouiller Kami"
-              >
-                💖
+              <button type="button" className="kami-icon-btn" onClick={() => declencherChatouille(true)} aria-label="Chatouiller Kami">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
               </button>
-              <button
-                type="button"
-                className={`kami-icon-btn ${superSkin ? 'is-on' : ''}`}
-                onClick={basculerSuper}
-                title="Activer / désactiver le look Super Kami"
-              >
-                🕶️ Super
+              <button type="button" className={`kami-icon-btn${superSkin ? ' is-on' : ''}`} onClick={basculerSuper} aria-pressed={superSkin}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10l1 5h4l1-4h2l1 4h4l1-5" /></svg><span>Super</span>
               </button>
-              <button
-                type="button"
-                className={`kami-icon-btn ${voixActive ? 'is-on' : ''}`}
-                onClick={() => {
-                  const next = !voixActive;
-                  setVoixActive(next);
-                  if (!next) voixPropre.current?.();
-                }}
-                title="Activer ou couper la voix kawaii de Kami"
-              >
-                {voixActive ? '🔊 Voix' : '🔇 Muet'}
+              <button type="button" className={`kami-icon-btn${voixActive ? ' is-on' : ''}`} aria-pressed={voixActive}
+                onClick={() => { const next = !voixActive; setVoixActive(next); if (!next) voixPropre.current?.(); }}>
+                {voixActive ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg>}<span>Voix</span>
               </button>
-              <button
-                type="button"
-                className={`kami-icon-btn ${baladeActive ? 'is-on' : ''}`}
-                onClick={() => setBaladeActive(b => !b)}
-                title="Laisser Kami se balader ou la poser dans le coin"
-              >
-                {baladeActive ? '🪐 Balade' : '📌 Posée'}
+              <button type="button" className={`kami-icon-btn${baladeActive ? ' is-on' : ''}`} aria-pressed={baladeActive} onClick={() => setBaladeActive(b => !b)}>
+                {baladeActive ? <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-20 12 12)" /></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 5 3 3H7l3-3zM12 12v8" /></svg>}<span>{baladeActive ? 'Balade' : 'Posée'}</span>
               </button>
-              <button
-                type="button"
-                className="kami-icon-btn"
-                onClick={() => { setOuvert(false); voixPropre.current?.(); boutonPlanete.current?.focus(); }}
-                aria-label="Fermer la fenêtre de Kami"
-              >
-                ✕
+              <button type="button" className="kami-icon-btn kami-fermer" onClick={() => { setOuvert(false); voixPropre.current?.(); boutonPlanete.current?.focus(); }} aria-label="Fermer la fenêtre de Kami">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>
               </button>
             </div>
           </header>
@@ -1159,7 +1129,7 @@ export function KamiBaladeuse({
                     className="kami-msg-replay"
                     onClick={() => parlerKawaii(m.cleVoix ?? m.texte, true)}
                   >
-                    🔊 Réécouter sa voix kawaii
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>Réécouter
                   </button>
                 )}
               </div>
@@ -1169,34 +1139,34 @@ export function KamiBaladeuse({
 
           <div className="kami-quick-chips" aria-label="Commandes rapides de Kami">
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Active la dimension Sakura')}>
-              🌸 Dimension Sakura
+              Dimension Sakura
             </button>
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Active le mode glace')}>
-              ❄️ Mode Glace
+              Mode Glace
             </button>
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Active le mode Nexus')}>
-              🪐 Mode Nexus
+              Mode Nexus
             </button>
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Mode Super Kami')}>
-              🕶️ Super Kami
+              Super Kami
             </button>
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Filtre Cut-Out 2D')}>
-              🎬 Cut-Out 2D
+              Cut-Out 2D
             </button>
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Filtre Layout Posing')}>
-              🎨 Layout Posing
+              Layout Posing
             </button>
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Filtre Vidéo Mapping')}>
-              📽️ Vidéo Mapping
+              Vidéo Mapping
             </button>
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Mets la palette rose sakura')}>
-              🌸 Palette Sakura
+              Palette Sakura
             </button>
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Mets la palette émeraude')}>
-              🌿 Émeraude
+              Émeraude
             </button>
             <button type="button" className="kami-chip" onClick={() => envoyerMessage('Ouvre mes candidatures dans la Chambre')}>
-              💌 Courrier &amp; Chambre
+              Courrier &amp; Chambre
             </button>
           </div>
 
