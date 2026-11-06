@@ -2513,8 +2513,8 @@ const THEIRSTACK_TITRES = ['animateur 2D', 'animatrice 2D', '2D animator', 'anim
 const THEIRSTACK_PAYS = ['FR', 'BE', 'CH', 'LU', 'GB', 'IE', 'DE', 'ES', 'PT', 'IT', 'NL', 'DK', 'SE', 'NO', 'FI', 'PL', 'CZ', 'AT'];
 const THEIRSTACK_PAR_PASSAGE = 40;
 const THEIRSTACK_PLAFOND_DEFAUT = 1500;
-/** Pause demandée par le propriétaire (6 novembre 2026) pendant sa demande de remboursement : aucun crédit consommé. */
-const THEIRSTACK_EN_PAUSE = true;
+/** Pause possible (aucun crédit consommé). Réactivée le 6 novembre 2026 à la demande du propriétaire, qui assume la consommation visible par TheirStack. */
+const THEIRSTACK_EN_PAUSE = false;
 
 function source_theirstack(): array
 {
