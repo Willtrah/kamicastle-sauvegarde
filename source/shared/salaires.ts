@@ -319,6 +319,8 @@ export function noteSalaire(texte: string): string | null {
 
 export interface OffreTexte { id: string; titre: string; description: string; lieu?: { pays: string | null }; salairePublie?: unknown }
 const memoire = new Map<string, { cle: string; salaire: SalaireDetecte | null; note: string | null }>();
+/** Au-delà, un montant est presque toujours une erreur de lecture ou de période. */
+export const SALAIRE_ANNUEL_MAX = 300000;
 function lire(o: OffreTexte) {
   const champ = o.salairePublie ?? null;
   const cle = `${o.titre.length}:${o.description.length}:${o.description.slice(0, 40)}:${champ ? JSON.stringify(champ).slice(0, 160) : ''}`;
@@ -331,7 +333,9 @@ function lire(o: OffreTexte) {
   const phrases = c?.source === 'texte' && typeof c.texte === 'string' ? c.texte : '';
   // L'annonce elle-même d'abord (ses phrases complètes, puis la description), le champ du site d'annonces ensuite :
   // un montant écrit garde sa période d'origine, qu'un champ ramène parfois à l'année.
-  const salaire = (phrases ? detecterSalaire(phrases, pays) : null) ?? detecterSalaire(texte, pays) ?? (phrases ? null : salaireDepuisChamp(champ, pays));
+  const brut = (phrases ? detecterSalaire(phrases, pays) : null) ?? detecterSalaire(texte, pays) ?? (phrases ? null : salaireDepuisChamp(champ, pays));
+  // Montant invraisemblable (plus de 300 000 € par an, par exemple « £300 » lu comme un tarif horaire) : écarté plutôt que deviné.
+  const salaire = brut && brut.annuelMin > SALAIRE_ANNUEL_MAX ? null : brut;
   const res = { cle, salaire, note: salaire ? null : noteSalaire(`${texte}\n${typeof c?.texte === 'string' ? c.texte : ''}`) };
   memoire.set(o.id, res);
   return res;

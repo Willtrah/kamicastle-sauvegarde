@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useMatiereCarte } from './useMatiereCarte';
 import { LettreDialogue } from './Lettre';
+import { BoutonPostuler } from './BoutonPostuler';
 import type { OffreAnalysee, Statut } from '../../../shared/types';
 import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_TELETRAVAIL } from '../../../shared/types';
 import { formaterEquivalent, formaterSalaire, salaireDeOffre } from '../../../shared/salaires';
@@ -185,16 +186,14 @@ export function OffreCarte({
       </dl>
       <div className="offer-footer">
         <div className="offer-footer-actions">
+          <BoutonPostuler offre={o} garde={saved} onGarder={onStatut ? () => onStatut('a_regarder') : undefined} onLettre={() => setLettre(true)} />
           {reelle ? (
-            <a className="btn primary" href={o.urlOrigine} target="_blank" rel="noopener noreferrer">
+            <a className="btn" href={o.urlOrigine} target="_blank" rel="noopener noreferrer">
               Annonce d’origine ↗<span className="sr-only"> : {o.titre} (nouvel onglet)</span>
             </a>
           ) : (
             <a className="btn primary" href={lien}>Voir la fiche</a>
           )}
-          <button type="button" className="btn" onClick={() => setLettre(true)}>
-            Lettre de motivation<span className="sr-only"> pour {o.titre}</span>
-          </button>
           {onStatut && (
             <button
               type="button"

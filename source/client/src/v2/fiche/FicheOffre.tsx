@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { LettreDialogue } from '../../components/Lettre';
+import { BoutonPostuler } from '../../components/BoutonPostuler';
 import { dateLisible } from '../../components/Offre';
 import type { OffreAnalysee, Statut } from '../../../../shared/types';
 import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_TELETRAVAIL } from '../../../../shared/types';
@@ -13,7 +14,7 @@ import './fiche.css';
  * précédées du salaire quand l'annonce en publie un (shared/salaires.ts : rien n'est deviné).
  * En tri par salaire, le montant passe en tête de fiche, avec son rang, comme le score en tri par score.
  * Le score n'apparaît qu'en tri par score (demande du propriétaire) : repère latéral contenu et feuille de 24 images.
- * L'action principale ouvre la fiche complète ; « Garder » et la lettre restent accessibles.
+ * L'action principale est « Postuler » (aura, possibilités immédiates) ; « Voir la fiche » et « Garder » à côté.
  */
 const nettoyerTitre = (t: string) => t.replace(/^\[EXEMPLE\]\s*/i, '');
 const nettoyerStudio = (s: string) => s.replace(/\s*\(fictif\)/gi, '');
@@ -81,6 +82,7 @@ export function FicheOffre({
           </dl>
         )}
         <div className="fiche-actions">
+          <BoutonPostuler offre={o} garde={garde} onGarder={onStatut ? () => onStatut('a_regarder') : undefined} onLettre={() => setLettre(true)} />
           <a className="fiche-ouvrir" href={lien}>Voir la fiche<span className="sr-only"> : {nettoyerTitre(o.titre)}</span></a>
           {onStatut && (
             <button type="button" className={`fiche-garder${garde ? ' est-garde' : ''}`} aria-pressed={garde}
@@ -88,7 +90,6 @@ export function FicheOffre({
               <span aria-hidden="true">{garde ? '★' : '☆'}</span> {garde ? 'Gardée' : 'Garder'}<span className="sr-only"> : {nettoyerTitre(o.titre)}</span>
             </button>
           )}
-          <button type="button" className="fiche-lettre" onClick={() => setLettre(true)}>Personnaliser ma lettre<span className="sr-only"> de motivation pour {nettoyerTitre(o.titre)}</span></button>
         </div>
       </div>
       {lettre && <LettreDialogue offre={o} onFermer={() => setLettre(false)} />}
