@@ -2509,16 +2509,23 @@ function source_google_jobs_dataforseo(): array
 // ─── TheirStack (payant) : Indeed, LinkedIn, Welcome to the Jungle, HelloWork, sites carrière, doublons fusionnés ──
 // Une clé posée dans la chambre ; chaque annonce rendue coûte un crédit : plafond par mois, pause à 90 %.
 const THEIRSTACK_TITRES = ['animateur 2D', 'animatrice 2D', '2D animator', 'animation 2D', 'cut-out', 'Toon Boom', 'Harmony animator', 'layout artist', 'layout animation',
-    'storyboard', 'storyboarder', 'character designer', 'character design', 'motion designer', 'video mapping', 'mapping vidéo', 'régisseur vidéo', 'décorateur animation', 'background artist', 'clean-up', 'intervalliste'];
+    'storyboard', 'storyboarder', 'character designer', 'character design', 'motion designer', 'video mapping', 'mapping vidéo', 'régisseur vidéo', 'décorateur animation', 'background artist', 'clean-up animation', 'intervalliste'];
 const THEIRSTACK_PAYS = ['FR', 'BE', 'CH', 'LU', 'GB', 'IE', 'DE', 'ES', 'PT', 'IT', 'NL', 'DK', 'SE', 'NO', 'FI', 'PL', 'CZ', 'AT'];
 const THEIRSTACK_PAR_PASSAGE = 40;
 const THEIRSTACK_PLAFOND_DEFAUT = 1500;
+/** Pause demandée par le propriétaire (6 novembre 2026) pendant sa demande de remboursement : aucun crédit consommé. */
+const THEIRSTACK_EN_PAUSE = true;
 
 function source_theirstack(): array
 {
     $id = 'theirstack';
     $nom = 'TheirStack — Indeed, LinkedIn, WTTJ, HelloWork…';
     $etat = nouvel_etat_source($id, $nom, 'api', 'Annonces d’Indeed, LinkedIn, Welcome to the Jungle, HelloWork et des sites carrière, doublons fusionnés');
+    if (THEIRSTACK_EN_PAUSE) {
+        $etat['statut'] = 'ok';
+        $etat['message'] = 'En pause à la demande du propriétaire : aucun crédit utilisé.';
+        return ['offres' => [], 'etat' => $etat];
+    }
     $c = cles_api()['theirstack'] ?? [];
     if (empty($c['secret'])) {
         $etat['statut'] = 'non_configuree';
