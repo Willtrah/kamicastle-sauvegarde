@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { enDefilement, pasScene } from '../utils/sobriete';
 import type { OffreAnalysee, Specialite } from '../../../shared/types';
 import { ecrireFusion, lireFusion, reinitialiserFusionZero, type TeinteNexus } from '../nexus';
@@ -161,6 +161,9 @@ export function KamiBaladeuse({
   const [voixActive, setVoixActive] = useState(true);
   const [enParole, setEnParole] = useState(false);
   const [enEcoute, setEnEcoute] = useState(false);
+  /** Ce que la dictée entend pendant qu'on parle (résultats provisoires), et l'énergie de la voix pour l'onde. */
+  const [entendu, setEntendu] = useState('');
+  const [energie, setEnergie] = useState(0);
   const [baladeActive, setBaladeActive] = useState(true);
   const [superSkin, setSuperSkin] = useState(false);
   const [humeur, setHumeur] = useState<HumeurKami>('normal');
@@ -794,22 +797,46 @@ export function KamiBaladeuse({
       const rec = new SpeechRec();
       rec.lang = 'fr-FR';
       rec.continuous = false;
-      rec.interimResults = false;
-      rec.onresult = (ev: RecognitionEventLike) => {
-        const transcript = ev.results?.[0]?.[0]?.transcript ?? '';
-        if (transcript.trim()) {
-          envoyerMessage(transcript);
-        }
+      rec.interimResults = true;
+      let envoye = false;
+      let dernier = '';
+      const finir = (texte: string) => {
+        if (envoye) return;
+        envoye = true;
+        if (texte.trim()) envoyerMessage(texte.trim());
       };
-      rec.onerror = () => setEnEcoute(false);
-      rec.onend = () => setEnEcoute(false);
+      rec.onresult = (ev: RecognitionEventLike) => {
+        let texte = '';
+        let final = false;
+        for (let i = 0; i < ev.results.length; i++) {
+          const r = ev.results[i];
+          if (!r) continue;
+          texte += r[0]?.transcript ?? '';
+          if (r.isFinal) final = true;
+        }
+        // Chaque mot qui arrive relance l'onde : elle suit vraiment la parole, sans ouvrir le micro une seconde fois.
+        if (texte.length !== dernier.length) setEnergie(e => Math.min(1, 0.55 + e * 0.5 + Math.min(0.3, Math.abs(texte.length - dernier.length) / 20)));
+        dernier = texte;
+        setEntendu(texte);
+        if (final) finir(texte);
+      };
+      rec.onerror = () => { setEnEcoute(false); setEntendu(''); };
+      rec.onend = () => { finir(dernier); setEnEcoute(false); setEntendu(''); };
       recognitionRef.current = rec;
+      setEntendu('');
       setEnEcoute(true);
       rec.start();
     } catch {
       setEnEcoute(false);
     }
   };
+
+  // L'énergie retombe doucement entre deux mots.
+  useEffect(() => {
+    if (!enEcoute || energie <= 0.02) { if (!enEcoute && energie) setEnergie(0); return; }
+    const t = window.setTimeout(() => setEnergie(e => (e < 0.04 ? 0 : e * 0.82)), 90);
+    return () => window.clearTimeout(t);
+  }, [enEcoute, energie]);
 
   const dimensionLabel = eden ? '🌸 Sakura' : ice ? '❄️ Glace' : nexus ? '🪐 Nexus' : dark ? '🌙 Nuit' : '☀️ Papier';
   const oeilX = Math.max(-3.2, Math.min(3.2, regard.x * 3.2));
@@ -1174,7 +1201,8 @@ export function KamiBaladeuse({
           </div>
 
           <form
-            className="kami-chat-input-bar"
+            className={`kami-chat-input-bar${enEcoute ? ' est-a-l-ecoute' : ''}`}
+            style={{ '--voix': energie.toFixed(2) } as CSSProperties}
             onSubmit={e => {
               e.preventDefault();
               envoyerMessage(saisie);
@@ -1182,28 +1210,41 @@ export function KamiBaladeuse({
           >
             <button
               type="button"
-              className={`kami-mic-btn ${enEcoute ? 'is-listening' : ''}`}
+              className={`kami-mic-btn${enEcoute ? ' is-listening' : ''}`}
               onClick={demarrerMicro}
-              title="Parler à Kami au micro (Téléphone & PC)"
-              aria-label="Parler à Kami au micro"
+              aria-pressed={enEcoute}
+              aria-label={enEcoute ? 'Arrêter l’écoute' : 'Parler à Kami au micro'}
             >
-              🎤
+              <span className="kami-mic-halo" aria-hidden="true" />
+              {enEcoute ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="7.5" width="9" height="9" rx="2.2" /></svg>
+              ) : (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3" /><path d="M5.5 11.2a6.5 6.5 0 0 0 13 0M12 17.7V21" /></svg>
+              )}
             </button>
-            <input
-              type="text"
-              className="kami-chat-input"
-              aria-label="Message pour Kami"
-              maxLength={1200}
-              value={saisie}
-              onChange={e => setSaisie(e.target.value)}
-              placeholder={
-                enEcoute
-                  ? 'Écoute vocale en cours... Parle à Kami !'
-                  : 'Parle à Kami ou demande-lui de modifier le site...'
-              }
-            />
-            <button type="submit" className="kami-send-btn">
-              Envoyer
+            <div className="kami-chat-champ">
+              <input
+                type="text"
+                className="kami-chat-input"
+                aria-label="Message pour Kami"
+                maxLength={1200}
+                value={saisie}
+                onChange={e => setSaisie(e.target.value)}
+                placeholder="Écris à Kami, ou touche le micro"
+                tabIndex={enEcoute ? -1 : undefined}
+              />
+              {enEcoute && (
+                <div className="kami-voix-scene" aria-hidden="true">
+                  <span className="kami-voix-onde">
+                    {Array.from({ length: 24 }, (_, i) => <i key={i} style={{ '--i': i } as CSSProperties} />)}
+                  </span>
+                  <span className={`kami-voix-texte${entendu ? ' a-du-texte' : ''}`}>{entendu || 'Je t’écoute…'}</span>
+                </div>
+              )}
+              <p className="sr-only" role="status">{enEcoute ? (entendu ? `Kami entend : ${entendu}` : 'Kami t’écoute') : ''}</p>
+            </div>
+            <button type="submit" className="kami-send-btn" aria-label="Envoyer" disabled={enEcoute}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5" /></svg>
             </button>
           </form>
         </aside>
