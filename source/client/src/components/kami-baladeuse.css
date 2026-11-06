@@ -549,8 +549,9 @@
   min-width: 0;
 }
 
-.kami-chat-input {
+.kami-chat-dialog .kami-chat-input-bar input.kami-chat-input:not([type="checkbox"]) {
   width: 100%;
+  min-height: 46px;
   height: 46px;
   padding: 0 16px;
   border-radius: 999px;
@@ -561,11 +562,11 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
-.kami-chat-input::placeholder { color: rgba(251, 207, 232, 0.66); }
-.kami-chat-input:focus { outline: none; border-color: rgba(255, 140, 198, 0.75); background: rgba(255, 255, 255, 0.1); }
-.kami-chat-input:focus-visible { box-shadow: 0 0 0 3px rgba(255, 140, 198, 0.28); }
-.est-a-l-ecoute .kami-chat-input { color: transparent; border-color: transparent; background: transparent; }
-.est-a-l-ecoute .kami-chat-input::placeholder { color: transparent; }
+.kami-chat-dialog .kami-chat-input-bar input.kami-chat-input:not([type="checkbox"])::placeholder { color: rgba(251, 207, 232, 0.66); }
+.kami-chat-dialog .kami-chat-input-bar input.kami-chat-input:not([type="checkbox"]):focus { outline: none; border-color: rgba(255, 140, 198, 0.75); background: rgba(255, 255, 255, 0.1); }
+.kami-chat-dialog .kami-chat-input-bar input.kami-chat-input:not([type="checkbox"]):focus-visible { box-shadow: 0 0 0 3px rgba(255, 140, 198, 0.28); }
+.kami-chat-dialog .est-a-l-ecoute input.kami-chat-input:not([type="checkbox"]) { color: transparent; border-color: transparent; background: transparent; }
+.kami-chat-dialog .est-a-l-ecoute input.kami-chat-input:not([type="checkbox"])::placeholder { color: transparent; }
 
 /* Scène d'écoute : l'onde à gauche, ce que Kami entend à droite, en direct. */
 .kami-voix-scene {
@@ -590,19 +591,20 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 2px;
-  height: 30px;
+  gap: 2.5px;
+  height: 32px;
 }
 .kami-voix-onde i {
   display: block;
-  width: 2.5px;
+  width: 3px;
   height: 100%;
   border-radius: 2px;
   background: linear-gradient(180deg, #67e8f9, #c084fc 50%, #ff8cc6);
-  transform: scaleY(calc(0.12 + var(--h) * (0.22 + var(--voix) * 0.78)));
+  transform: scaleY(calc(0.14 + var(--h) * (0.36 + var(--voix) * 0.64)));
   animation: kami-voix-trait 0.9s ease-in-out infinite alternate;
   animation-delay: calc(var(--i) * -73ms);
-  opacity: calc(0.55 + var(--voix) * 0.45);
+  opacity: calc(0.7 + var(--voix) * 0.3);
+  box-shadow: 0 0 6px rgba(192, 132, 252, 0.55);
 }
 .kami-voix-onde i:nth-child(3n) { animation-duration: 0.62s; }
 .kami-voix-onde i:nth-child(4n + 1) { animation-duration: 1.15s; }
@@ -614,8 +616,6 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  direction: rtl;
-  text-align: left;
   font: 500 0.84rem 'Plus Jakarta Sans', sans-serif;
   color: rgba(251, 207, 232, 0.8);
 }
