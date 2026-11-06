@@ -1238,7 +1238,7 @@ export function KamiBaladeuse({
                   <span className="kami-voix-onde">
                     {Array.from({ length: 24 }, (_, i) => <i key={i} style={{ '--i': i } as CSSProperties} />)}
                   </span>
-                  <span className={`kami-voix-texte${entendu ? ' a-du-texte' : ''}`}>{entendu ? (entendu.length > 34 ? `…${entendu.slice(-33).trimStart()}` : entendu) : 'Je t’écoute…'}</span>
+                  <span className={`kami-voix-texte${entendu ? ' a-du-texte' : ''}`}><span>{entendu || 'Je t’écoute…'}</span></span>
                 </div>
               )}
               <p className="sr-only" role="status">{enEcoute ? (entendu ? `Kami entend : ${entendu}` : 'Kami t’écoute') : ''}</p>

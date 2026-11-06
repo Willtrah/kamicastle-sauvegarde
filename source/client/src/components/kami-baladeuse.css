@@ -591,12 +591,12 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 2.5px;
+  gap: 2px;
   height: 32px;
 }
 .kami-voix-onde i {
   display: block;
-  width: 3px;
+  width: 2px;
   height: 100%;
   border-radius: 2px;
   background: linear-gradient(180deg, #67e8f9, #c084fc 50%, #ff8cc6);
@@ -613,12 +613,16 @@
 .kami-voix-texte {
   flex: 1;
   min-width: 0;
+  display: flex;
+  justify-content: flex-end; /* quand la phrase déborde, on voit ses derniers mots */
   overflow: hidden;
   white-space: nowrap;
-  text-overflow: ellipsis;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px);
+  mask-image: linear-gradient(90deg, transparent, #000 16px);
   font: 500 0.84rem 'Plus Jakarta Sans', sans-serif;
   color: rgba(251, 207, 232, 0.8);
 }
+.kami-voix-texte > span { flex: none; margin-right: auto; padding-left: 4px; }
 .kami-voix-texte.a-du-texte { color: #fff; font-weight: 600; }
 
 .kami-send-btn {
