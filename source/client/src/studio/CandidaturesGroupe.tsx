@@ -12,6 +12,7 @@ import { profil } from '../../../shared/profil-joanna';
 import { normaliserCle } from './api';
 import { ajouterSegment, IconeMicro, MESSAGES_DICTEE, useDictee } from './BoiteIdees';
 import { useStudio } from './Studio';
+import { lireEtat } from '../state';
 import './candidatures-groupe.css';
 
 const INTERVALLE_SERVEUR_SEC = 90;
@@ -113,7 +114,12 @@ export function CandidaturesGroupe({
   const [eviter, setEviter] = useState('');
   const [studioKamiOuvert, setStudioKamiOuvert] = useState(false);
   /** « Postuler partout » : une feuille de confirmation unique, ou la démo qui n'envoie rien. */
-  const [feuille, setFeuille] = useState<'fermee' | 'confirmer' | 'demo'>(postulerPartout ? 'confirmer' : 'fermee');
+  const [feuille, setFeuille] = useState<'fermee' | 'confirmer' | 'demo' | 'rafale'>(postulerPartout ? 'confirmer' : 'fermee');
+  const [rafaleIndex, setRafaleIndex] = useState(0);
+  const [faitesRafale, setFaitesRafale] = useState<ReadonlySet<string>>(() => {
+    try { const { etat } = lireEtat(localStorage); return new Set(Object.entries(etat.statuts).filter(([, st]) => st === 'postule' || st === 'ecartee').map(([id]) => id)); } catch { return new Set(); }
+  });
+  const [copiee, setCopiee] = useState(false);
   const [demoPas, setDemoPas] = useState(0);
 
   const dictee = useDictee(segment => {
@@ -367,6 +373,27 @@ export function CandidaturesGroupe({
     const t = window.setTimeout(() => setDemoPas(n => n + 1), demoPas === 0 ? 700 : 450);
     return () => window.clearTimeout(t);
   }, [feuille, demoPas, partout.length]);
+  // ── Rafale des formulaires : les offres sans adresse publiée, une par une, lettre copiée d'avance. ──
+  const formulaires = useMemo(() => externes.filter(o => !faitesRafale.has(o.id)), [externes, faitesRafale]);
+  const [listeRafale, setListeRafale] = useState<readonly OffreAnalysee[]>([]);
+  const enCours = listeRafale[rafaleIndex];
+  const lettreRafale = useMemo(() => (enCours ? construireLettre(enCours, profil, tonGlobal).texte : ''), [enCours, tonGlobal]);
+  const lienRafale = enCours ? (enCours.contacts.find(c => c.type === 'lien_candidature')?.valeur || enCours.urlOrigine) : '';
+  const ouvrirRafale = () => { setListeRafale(formulaires); setRafaleIndex(0); setCopiee(false); setFeuille('rafale'); };
+  const copierEtOuvrir = async () => {
+    if (!enCours) return;
+    try { await navigator.clipboard.writeText(lettreRafale); setCopiee(true); } catch { setCopiee(false); }
+    window.open(lienRafale, '_blank', 'noopener,noreferrer');
+  };
+  const suivanteRafale = (faite: boolean) => {
+    if (faite && enCours) {
+      setFaitesRafale(prev => new Set(prev).add(enCours.id));
+      // App tient le suivi local : il enregistre « Postulé à la main » pour cette offre.
+      window.dispatchEvent(new CustomEvent('kami:statut', { detail: { id: enCours.id, statut: 'postule' } }));
+    }
+    setCopiee(false);
+    setRafaleIndex(i => i + 1);
+  };
   const consentis = dossiers.filter(d => d.etat !== 'brouillon' && d.etat !== 'annule').length;
   const partis = dossiers.filter(d => ['accepte', 'incertain', 'refuse', 'doublon'].includes(d.etat)).length;
   const lettreDemo = useMemo(() => (feuille === 'demo' && partout[0] ? construireLettre(partout[0], profil, tonGlobal).texte : ''), [feuille, partout, tonGlobal]);
@@ -388,7 +415,13 @@ export function CandidaturesGroupe({
             <span className="postuler-texte">Postuler partout ({partout.length})</span>
           </button>
           <button type="button" className="cg-express-demo" disabled={!partout.length} onClick={() => setFeuille('demo')}>Voir la démo</button>
-          <p className="cg-express-note">{partout.length ? `Une lettre personnalisée par studio, envoyée depuis joanna@kamicastle.art. ${externes.length} offre${externes.length > 1 ? 's demandent' : ' demande'} un formulaire : bouton « Postuler » de chaque fiche.` : 'Aucune nouvelle offre avec un email publié pour l’instant.'}</p>
+          <p className="cg-express-note">{partout.length ? 'Une lettre personnalisée par studio, envoyée depuis joanna@kamicastle.art.' : 'Aucune nouvelle offre avec un email publié pour l’instant.'}</p>
+          {formulaires.length > 0 && (
+            <div className="cg-express-formulaires">
+              <button type="button" className="cg-express-demo" onClick={ouvrirRafale}>Enchaîner les formulaires ({formulaires.length})</button>
+              <span>Les offres sans adresse : la lettre est copiée, tu colles, tu envoies, suivante.</span>
+            </div>
+          )}
         </>
       )}
     </div>
@@ -410,6 +443,34 @@ export function CandidaturesGroupe({
           <button type="button" className="cg-feuille-lien" disabled={occupe} onClick={relireAvant}>Relire avant d’envoyer</button>
           <button type="button" className="cg-feuille-lien" disabled={occupe} onClick={() => setFeuille('fermee')}>Annuler</button>
         </div>
+      </div>
+    )}
+
+    {feuille === 'rafale' && (
+      <div className="cg-feuille cg-rafale" role="dialog" aria-modal="false" aria-labelledby={`${uid}-rafale`}>
+        {enCours ? <>
+          <p className="cg-rafale-compte">{rafaleIndex + 1} / {listeRafale.length}</p>
+          <span className="cg-express-barre" aria-hidden="true"><i style={{ width: `${Math.round((rafaleIndex / listeRafale.length) * 100)}%` }} /></span>
+          <h3 id={`${uid}-rafale`}>{enCours.entreprise}</h3>
+          <p className="cg-rafale-titre">{enCours.titre}{/linkedin\.|indeed\.|glassdoor\./i.test(lienRafale) ? ' · formulaire non contrôlé par la veille' : ''}</p>
+          <div className="cg-feuille-actions">
+            <button type="button" className="postuler-bouton cg-express-bouton" onClick={() => void copierEtOuvrir()}>
+              <span className="postuler-aura" aria-hidden="true" />
+              <span className="postuler-texte">Copier la lettre et ouvrir le formulaire</span>
+            </button>
+          </div>
+          <p className="cg-rafale-etat" role="status">{copiee ? 'Lettre copiée : colle-la dans le formulaire, joins ton CV, envoie.' : ''}</p>
+          <details className="cg-demo-lettre"><summary>Voir la lettre</summary><pre>{lettreRafale}</pre></details>
+          <div className="cg-feuille-actions">
+            <button type="button" className="cg-feuille-lien cg-rafale-fait" onClick={() => suivanteRafale(true)}>C’est envoyé, suivante</button>
+            <button type="button" className="cg-feuille-lien" onClick={() => suivanteRafale(false)}>Passer</button>
+            <button type="button" className="cg-feuille-lien" onClick={() => setFeuille('fermee')}>Arrêter</button>
+          </div>
+        </> : <>
+          <h3 id={`${uid}-rafale`}>Rafale terminée</h3>
+          <p className="cg-feuille-chiffre">{listeRafale.filter(o => faitesRafale.has(o.id)).length} formulaire{listeRafale.filter(o => faitesRafale.has(o.id)).length > 1 ? 's' : ''} marqué{listeRafale.filter(o => faitesRafale.has(o.id)).length > 1 ? 's' : ''} « Postulé à la main ».</p>
+          <div className="cg-feuille-actions"><button type="button" className="cg-feuille-lien" onClick={() => setFeuille('fermee')}>Fermer</button></div>
+        </>}
       </div>
     )}
 

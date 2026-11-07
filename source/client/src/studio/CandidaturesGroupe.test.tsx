@@ -162,3 +162,24 @@ it('la feuille peut renvoyer vers la relecture détaillée sans rien lancer', as
   await waitFor(() => expect(screen.getAllByLabelText('Ta lettre personnalisée')).toHaveLength(1));
   expect(api.operations).not.toContain('lancer');
 });
+
+it('enchaîne les formulaires des offres sans adresse et marque chacune « postulé à la main »', async () => {
+  serveur();
+  const statuts: unknown[] = [];
+  const ecoute = (e: Event) => statuts.push((e as CustomEvent).detail);
+  window.addEventListener('kami:statut', ecoute);
+  const ouvrir = vi.fn(); vi.stubGlobal('open', ouvrir);
+  Object.assign(navigator, { clipboard: { writeText: vi.fn(async () => {}) } });
+  render(<CandidaturesGroupe offres={[offre('a'), { ...offre('f1'), contacts: [] }, { ...offre('f2'), contacts: [] }]} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Enchaîner les formulaires (2)' }));
+  expect(screen.getByRole('heading', { name: 'Studio f1' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Copier la lettre et ouvrir le formulaire' }));
+  await waitFor(() => expect(ouvrir).toHaveBeenCalledWith('https://example.org/jobs/f1', '_blank', 'noopener,noreferrer'));
+  expect((navigator.clipboard.writeText as ReturnType<typeof vi.fn>).mock.calls[0]?.[0]).toContain('Studio f1');
+  fireEvent.click(screen.getByRole('button', { name: 'C’est envoyé, suivante' }));
+  expect(screen.getByRole('heading', { name: 'Studio f2' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Passer' }));
+  expect(screen.getByRole('heading', { name: 'Rafale terminée' })).toBeTruthy();
+  expect(statuts).toEqual([{ id: 'f1', statut: 'postule' }]);
+  window.removeEventListener('kami:statut', ecoute);
+});
