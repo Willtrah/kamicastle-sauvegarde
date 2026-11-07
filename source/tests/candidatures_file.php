@@ -98,6 +98,21 @@ try {
     file_put_contents($racine . '/candidatures.json', '{invalide');
     erreur_attendue(fn() => candidature_transmettre($racine, candidature_preparer(array_replace($dossiers[4], ['confirme' => 'oui']), $offres), null, $transport, 11000), 'lecture');
     verifier(count($appels) === 3, 'Journal corrompu : aucun départ.');
+    // « Postuler partout » : sans relecture une par une, seul le consentement global explicite lance la file.
+    $racineExpress = sys_get_temp_dir() . '/kami-file-express-' . bin2hex(random_bytes(8));
+    mkdir($racineExpress, 0700, true);
+    $nonRelus = array_map(fn($d) => array_replace($d, ['relu' => false]), array_slice($dossiers, 0, 3));
+    $fx = candidature_file_modifier($racineExpress, 'sauver', ['revision' => 0, 'dossiers' => $nonRelus], $offres, null, 20000);
+    erreur_attendue(fn() => candidature_file_modifier($racineExpress, 'lancer', ['revision' => $fx['revision'], 'confirme' => 'oui'], $offres, null, 20000), 'relecture');
+    erreur_attendue(fn() => candidature_file_modifier($racineExpress, 'lancer', ['revision' => $fx['revision'], 'confirme' => 'non', 'express' => 'oui'], $offres, null, 20000), 'confirmation');
+    $fx = candidature_file_modifier($racineExpress, 'lancer', ['revision' => $fx['revision'], 'confirme' => 'oui', 'express' => 'oui'], $offres, null, 20000);
+    verifier($fx['etat'] === 'active' && $fx['restants'] === 3 && $fx['consentement']['portee'] === 'postuler_partout', 'Postuler partout : un seul consentement explicite pour toute la sélection.');
+    $appelsAvant = count($appels);
+    candidature_file_worker($racineExpress, $offres, $transport, 20000);
+    candidature_file_worker($racineExpress, $offres, $transport, 20030);
+    verifier(count($appels) === $appelsAvant + 1, 'Postuler partout garde la cadence : un départ, puis attente.');
+    foreach (glob($racineExpress . '/*') ?: [] as $f) if (is_file($f)) unlink($f);
+    rmdir($racineExpress);
     echo "$n contrôles de file réussis ; transport simulé uniquement.\n";
 } finally {
     // Uniquement les fichiers du répertoire temporaire créé par ce test.

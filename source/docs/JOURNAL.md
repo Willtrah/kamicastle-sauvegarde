@@ -1,5 +1,13 @@
 # JOURNAL DE PASSATION
 
+## 2026-11-07 — Claude (claude-opus-5-5) — « Postuler partout » en un appui
+- Demande du propriétaire, accord confirmé : un seul bouton qui postule chez toutes les offres avec un e-mail publié, une lettre personnalisée par studio, sans étapes obligatoires ; la relecture devient facultative ; un mode démo pour montrer sans envoyer.
+- `studio/CandidaturesGroupe.tsx` (+ css, tests) : bloc « Postuler partout (N) » à aura en tête des candidatures ; une feuille unique (nombre, studios, CV à joindre, durée) avec « Envoyer les N candidatures », « Relire avant d'envoyer », « Annuler » ; « Voir la démo » déroule les départs à l'écran sans aucun appel serveur ; suivi « X / N envoyées ».
+- `chambre/candidatures-file.php` : `lancer` accepte `express: 'oui'` (avec `confirme: 'oui'`) pour un consentement global sur la sélection présente, tracé `portee: postuler_partout`. Cadence inchangée (90 s, 40 par heure). Test PHP ajouté (34 contrôles).
+- `chambre/candidatures-cron.php` : jusqu'à trois départs par passage de 5 minutes, chacun à son créneau (36 par heure au plus avec le cron de 5 minutes).
+- `App.tsx` : quand la chambre est ouverte, bouton « Postuler partout (N) » au-dessus de la liste des offres ; `Chambre.tsx` : `ouvrirPostulerPartout()` ouvre la chambre sur la feuille. Carte 01 de Super Kami renommée « Postuler partout ».
+- Limites assumées : seules les offres avec un e-mail publié (jamais d'adresse devinée) ; aucun envoi sans l'appui « Envoyer » de Joanna. Si le cron cPanel n'est pas installé (`docs/INSTALLATION_CRON_SUPER_KAMI.md`), la file n'avance que chambre ouverte, et le suivi le dit.
+
 ## 2026-11-07 — Claude (claude-opus-5-5) — discussions avec la planète dans le style irisé ; igloo en qualité d'origine
 - Nouveau kit `client/src/components/voix/` (`VoixIrisee.tsx`, `voix-irisee.css`) : micro en verre au halo irisé, scène d'écoute (onde de 24 traits qui suit les mots reconnus, texte entendu en direct), bouton d'envoi rond, pastille en verre. Même langage que la fenêtre de Kami.
 - `PlaneteKami.tsx` / `planete-kami.css` : barre de parole de la planète (accueil) en verre sombre à bord irisé, bulle de la planète et idées de demandes en verre, « 🔊 Voix » devient une pastille avec icône.
