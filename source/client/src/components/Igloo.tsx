@@ -2,7 +2,7 @@ import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { dprScene, enDefilement, niveauGraphique, pasScene } from '../utils/sobriete';
+import { dprScene, enDefilement, pasScene } from '../utils/sobriete';
 import type { OffreAnalysee } from '../../../shared/types';
 import { playIceCrackClickSound, playIceCrackHoverSound } from '../utils/sound';
 import { EVENEMENT_CONSULTEES, depuisQuand, lireConsultees, type Consultee } from '../utils/consultees';
@@ -331,15 +331,13 @@ function Igloo({ offres, depuisVisite }: Props) {
     // Les blocs de glace.
     const blocs = blocsIgloo(R);
     const N = blocs.length;
-    // Verre à transmission sur ordinateur à l'aise ; ailleurs, une glace translucide simple : la transmission
-    // redessine toute la scène une seconde fois à chaque image, de quoi figer un téléphone (5 novembre 2026).
-    const glace = garder(niveauGraphique() === 'riche'
-      ? new THREE.MeshPhysicalMaterial({
-          color: '#ffffff', transmission: 1, thickness: 0.5, ior: 1.31, roughness: 0.1, metalness: 0,
-          attenuationColor: new THREE.Color('#6cc6ff'), attenuationDistance: 0.85, clearcoat: 1, clearcoatRoughness: 0.08,
-          envMapIntensity: 0.75, specularIntensity: 1,
-        })
-      : new THREE.MeshStandardMaterial({ color: '#d6efff', transparent: true, opacity: 0.5, depthWrite: false, roughness: 0.12, metalness: 0, envMapIntensity: 1.2 }));
+    // Verre à transmission partout (qualité d'origine, demande du propriétaire, 7 novembre 2026) : la fluidité
+    // sur téléphone vient du plafond de cadence et de la pause pendant le défilement, pas d'une glace au rabais.
+    const glace = garder(new THREE.MeshPhysicalMaterial({
+      color: '#ffffff', transmission: 1, thickness: 0.5, ior: 1.31, roughness: 0.1, metalness: 0,
+      attenuationColor: new THREE.Color('#6cc6ff'), attenuationDistance: 0.85, clearcoat: 1, clearcoatRoughness: 0.08,
+      envMapIntensity: 0.75, specularIntensity: 1,
+    }));
     const geoBloc = garder(new RoundedBoxGeometry(1, 1, 1, petit ? 1 : 2, 0.1));
     const murs = new THREE.InstancedMesh(geoBloc, glace, N);
     murs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

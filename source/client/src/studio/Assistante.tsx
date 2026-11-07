@@ -14,7 +14,8 @@ import { lireBilanCompagnon, resumeBilanCompagnon, type BilanCompagnon } from '.
 import { profil } from '../../../shared/profil-joanna';
 import { typo } from '../../../shared/texte-fr';
 import { modeAvanceDisponible, resumeProfil } from '../components/planete-avancee';
-import { IconeMicro, MESSAGES_DICTEE, ajouterSegment, useDictee } from './BoiteIdees';
+import { MESSAGES_DICTEE, ajouterSegment, useDictee } from './BoiteIdees';
+import { IconeEnvoyer, MicroIrise, SceneEcoute, styleVoix, useEnergieVoix } from '../components/voix/VoixIrisee';
 import { PALETTES, normaliserCle, type Contenu, type ReponseAssistante } from './api';
 import { emailsCandidature, estimerDureeFile } from './CandidaturesGroupe';
 import { CarteImage, type BulleImage, PropositionEvolution, SuiviEvolution, messageErreur, useEvolutions } from './Pouvoirs';
@@ -222,6 +223,8 @@ export default function TiroirAssistante({
   const minuteurHumeur = useRef<number | undefined>(undefined);
   const idChamp = useId();
   const dictee = useDictee(seg => setBrouillon(t => ajouterSegment(t, seg)));
+  const entendu = `${dictee.ecoute ? brouillon.split(/\n/).pop() ?? '' : ''} ${dictee.provisoire}`.trim();
+  const energieVoix = useEnergieVoix(dictee.ecoute ? `${brouillon}${dictee.provisoire}` : '', dictee.ecoute);
 
   useEffect(() => { ecrireFil(fil); }, [fil]);
   useEffect(() => {
@@ -682,24 +685,21 @@ export default function TiroirAssistante({
         )}
       </ol>
 
-      <form className="assistante-saisie" onSubmit={e => { e.preventDefault(); void envoyer(brouillon); }}>
-        <button
-          type="button" className={`micro${dictee.ecoute ? ' est-ecoute' : ''}${dictee.parle ? ' est-parle' : ''}`}
-          onClick={dictee.ecoute ? dictee.arreter : dictee.demarrer} disabled={!dictee.disponible}
-          aria-pressed={dictee.ecoute} aria-label={dictee.ecoute ? 'Arrêter la dictée' : 'Dicter ta demande'}
-        >
-          <span className="micro-onde" aria-hidden="true" /><span className="micro-onde deux" aria-hidden="true" />
-          <IconeMicro />
-        </button>
+      <form className={`assistante-saisie vi-barre${dictee.ecoute ? ' est-a-l-ecoute' : ''}`} style={styleVoix(energieVoix)} onSubmit={e => { e.preventDefault(); void envoyer(brouillon); }}>
+        <MicroIrise ecoute={dictee.ecoute} onClick={dictee.ecoute ? dictee.arreter : dictee.demarrer} disabled={!dictee.disponible}
+          labelRepos="Dicter ta demande" labelEcoute="Arrêter la dictée" />
         <label className="sr-only" htmlFor={idChamp}>Ta demande</label>
-        <textarea
-          id={idChamp} ref={champ} rows={1} value={brouillon} maxLength={1500} enterKeyHint="send"
-          placeholder={dictee.ecoute ? 'Je t’écoute…' : 'Parle à Super Kami (« Envoie un mail à chaque nouvelle offre », « Montre mes mails »…)'}
-          onChange={e => setBrouillon(e.target.value)} onKeyDown={touche}
-        />
-        <button type="submit" className="btn primary" disabled={!brouillon.trim() || pense}>Envoyer</button>
+        <span className="vi-champ">
+          <textarea
+            id={idChamp} ref={champ} rows={1} value={brouillon} maxLength={1500} enterKeyHint="send"
+            placeholder="Parle à Super Kami (« Envoie un mail à chaque nouvelle offre », « Montre mes mails »…)"
+            onChange={e => setBrouillon(e.target.value)} onKeyDown={touche}
+          />
+          {dictee.ecoute && <SceneEcoute entendu={entendu} />}
+        </span>
+        <button type="submit" className="vi-envoyer" aria-label="Envoyer" disabled={!brouillon.trim() || pense}><IconeEnvoyer /></button>
       </form>
-      {dictee.provisoire && <p className="assistante-provisoire" aria-hidden="true">{dictee.provisoire}</p>}
+      {dictee.ecoute && <p className="sr-only" role="status">{entendu ? `Kami entend : ${entendu}` : 'Kami t’écoute'}</p>}
       {dictee.erreur && <p className="message mauvais" role="alert">{MESSAGES_DICTEE[dictee.erreur]}</p>}
     </div>
   );

@@ -61,12 +61,13 @@
 .kami-dit {
   position: relative; display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: min(100%, 440px);
   padding: 7px 8px 7px 7px; border-radius: 16px;
-  background: rgba(26, 17, 74, 0.97); border: 1px solid rgba(255, 190, 225, 0.5);
-  box-shadow: 0 10px 24px -12px rgba(8, 2, 36, 0.95);
+  background: linear-gradient(170deg, rgba(30, 15, 48, 0.94), rgba(14, 8, 28, 0.96)); border: 1px solid rgba(255, 190, 225, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 26px -12px rgba(6, 2, 20, 0.95);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 .kami-dit::before {
   content: ''; position: absolute; left: 50%; top: -7px; width: 12px; height: 12px;
-  background: rgb(26, 17, 74); border-left: 1px solid rgba(255, 190, 225, 0.5); border-top: 1px solid rgba(255, 190, 225, 0.5);
+  background: rgb(30, 15, 48); border-left: 1px solid rgba(255, 190, 225, 0.32); border-top: 1px solid rgba(255, 190, 225, 0.32);
   border-radius: 3px 0 0 0; transform: translateX(-50%) rotate(45deg);
 }
 .kami-portrait { flex: none; width: 30px; height: 30px; }
@@ -74,8 +75,8 @@
 .kami-dit p { flex: 1; min-width: 0; margin: 0; font: 600 0.82rem/1.35 'Space Grotesk', sans-serif; color: #fff; }
 .kami-dit-tout {
   flex: none; min-height: 44px; padding: 0 12px; border-radius: 999px; cursor: pointer;
-  font: 700 0.74rem 'Space Grotesk', sans-serif; color: #fff; background: #31256f;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  font: 700 0.74rem 'Space Grotesk', sans-serif; color: #fff; background: rgba(255, 255, 255, 0.08);
+  border: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 .kami-dit-tout:focus-visible { outline: 3px solid var(--kami-focus); outline-offset: 2px; }
 .kami-points { display: inline-flex; gap: 5px; padding: 6px 0; }
@@ -104,9 +105,9 @@
   flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; padding: 0;
   color: var(--kami-encre); background: #efe8ff; border: 1px solid #ddd2fb;
 }
-.kami-fleche svg, .kami-micro svg, .kami-envoyer svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.kami-fleche:active, .kami-micro:active, .kami-envoyer:active { transform: scale(0.94); }
-.kami-fleche:focus-visible, .kami-micro:focus-visible, .kami-envoyer:focus-visible { outline: 3px solid var(--kami-focus); outline-offset: 2px; }
+.kami-fleche svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.kami-fleche:active { transform: scale(0.94); }
+.kami-fleche:focus-visible { outline: 3px solid var(--kami-focus); outline-offset: 2px; }
 .kami-carte-corps { display: block; padding: 2px 7px 0; border-radius: 12px; color: inherit; text-decoration: none; }
 .kami-carte-corps:focus-visible { outline: 3px solid var(--kami-focus); outline-offset: 2px; }
 .kami-carte b {
@@ -151,35 +152,22 @@
 .kami-idees::-webkit-scrollbar { display: none; }
 .kami-idees button {
   flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-  font: 700 0.8rem 'Space Grotesk', sans-serif; color: var(--kami-encre);
-  background: #fffaff; border: 1px solid #cfc3fb; box-shadow: 0 8px 16px -10px rgba(8, 2, 36, 0.95);
+  font: 600 0.8rem 'Plus Jakarta Sans', 'Space Grotesk', sans-serif; color: #fde7f3;
+  background: rgba(22, 11, 36, 0.88); border: 0; box-shadow: inset 0 0 0 1px rgba(255, 140, 198, 0.38), 0 8px 16px -10px rgba(8, 2, 36, 0.95);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 .kami-idees button:focus-visible { outline: 3px solid var(--kami-focus); outline-offset: 2px; }
 
 /* Le champ pour parler à la planète. */
-.kami-parler {
-  display: flex; align-items: center; gap: 6px; box-sizing: border-box; width: min(100%, 440px); margin: 0;
-  padding: 4px; border-radius: 999px; background: #fffaff;
-  box-shadow: 0 0 0 3px rgba(185, 164, 255, 0.5), 0 12px 26px -12px rgba(8, 2, 36, 0.95);
-}
-.kami-parler:focus-within { box-shadow: 0 0 0 3px var(--kami-focus), 0 12px 26px -12px rgba(8, 2, 36, 0.95); }
+/* Barre de parole : kit vocal irisé (voix/voix-irisee.css), en verre sombre comme la fenêtre de Kami. */
+.kami-parler { width: min(100%, 440px); margin: 0; }
 .kami-planete .kami-parler input {
-  flex: 1; min-width: 0; height: 44px; padding: 0 8px; border: 0; background: transparent; outline: none;
-  /* Plus spécifique que les champs globaux : ce papier reste clair dans les deux thèmes. */
-  font: 500 16px 'Space Grotesk', sans-serif; color: #241343;
-  -webkit-text-fill-color: #241343; caret-color: #241343; opacity: 1;
+  flex: 1; min-width: 0; width: 100%; height: 46px; padding: 0 10px; border: 0; background: transparent; outline: none;
+  font: 500 16px 'Plus Jakarta Sans', 'Space Grotesk', sans-serif; color: #fff;
+  -webkit-text-fill-color: #fff; caret-color: #ff8cc6; opacity: 1;
 }
-.kami-planete .kami-parler input::placeholder { color: #6e6396; -webkit-text-fill-color: #6e6396; opacity: 1; }
-/* Le contour bleu du champ entier suffit : pas de second contour autour du texte. */
+.kami-planete .kami-parler input::placeholder { color: rgba(251, 207, 232, 0.7); -webkit-text-fill-color: rgba(251, 207, 232, 0.7); opacity: 1; }
 .kami-parler input:focus, .kami-parler input:focus-visible { outline: none; box-shadow: none; }
-.kami-micro, .kami-envoyer {
-  flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
-}
-.kami-micro { color: #3d2f7a; background: #ece5ff; border: 1px solid #d6caff; }
-.kami-micro.est-actif { color: #fff; background: #c21a63; border-color: #c21a63; animation: kami-ecoute 1.2s ease-in-out infinite; }
-@keyframes kami-ecoute { 0%, 100% { box-shadow: 0 0 0 0 rgba(215, 40, 115, 0.55); } 50% { box-shadow: 0 0 0 8px rgba(215, 40, 115, 0); } }
-.kami-envoyer { color: #fff; background: linear-gradient(180deg, #d72873, #bf1a62); border: 0; }
-.kami-envoyer:disabled { opacity: 0.4; cursor: default; }
 
 /* Plongée vers l'île de devant : le décor s'efface pendant le zoom. */
 .kami-legende, .kami-bas, .kami-grain { transition: opacity 0.3s ease; }
@@ -201,7 +189,7 @@
   .kami-carte b { font-size: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kami-astuce, .kami-points i, .kami-micro.est-actif { transition: none; animation: none; }
+  .kami-astuce, .kami-points i { transition: none; animation: none; }
 }
 
 /* Historique de la discussion et « Nouvelle discussion » (en haut à droite de la scène). */

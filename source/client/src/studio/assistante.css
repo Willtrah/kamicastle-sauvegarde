@@ -271,24 +271,20 @@ html[data-theme="light"] .super-kami-missions button {
 
 /* ── La saisie ── */
 /* Toujours sous la main pendant la lecture : collée au bas de l'écran, au-dessus de la barre d'onglets. */
+/* Barre de parole : kit vocal irisé (components/voix), en verre sombre comme la fenêtre de Kami. */
 .assistante-saisie {
   position: sticky; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 3;
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: end;
-  padding: 8px; border-radius: 22px; border: 1px solid var(--glass-border);
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  box-shadow: 0 -10px 28px color-mix(in srgb, var(--paper) 70%, transparent);
+  align-items: flex-end; border-radius: 26px; padding: 6px;
 }
-.assistante-saisie:focus-within { border-color: rgba(var(--pal-warm-rgb), 0.6); outline: 2px solid var(--pal-cool-lt); outline-offset: 2px; }
-html[data-theme="light"] .assistante-saisie:focus-within { outline-color: #713cb1; }
-.assistante-saisie .micro { width: 46px; height: 46px; }
-.assistante-saisie .micro svg { width: 22px; height: 22px; }
 .tiroir .assistante-saisie textarea {
-  min-height: 46px; max-height: 168px; padding: 11px 6px !important; resize: none;
+  min-height: 46px; max-height: 168px; padding: 12px 8px !important; resize: none; width: 100%;
   border: 0 !important; background: transparent !important; box-shadow: none !important; line-height: 1.45; font-size: 1rem;
+  color: #fff !important; -webkit-text-fill-color: #fff; caret-color: #ff8cc6;
+  font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
 }
+.tiroir .assistante-saisie textarea::placeholder { color: rgba(251, 207, 232, 0.66); -webkit-text-fill-color: rgba(251, 207, 232, 0.66); }
 .tiroir .assistante-saisie textarea:focus-visible { outline: none; }
-.assistante-saisie .btn { min-height: 46px; }
+.assistante-saisie .vi-scene { border-radius: 20px; }
 .assistante-provisoire { margin: -8px 0 0; padding: 0 16px; color: var(--graphite); font-style: italic; }
 
 /* Couleurs sur papier clair : les tons pâles de la nuit deviennent leurs versions foncées. */
@@ -312,7 +308,6 @@ html[data-theme="light"] .retouche-champ { color: color-mix(in srgb, var(--kraft
   .assistante-nouvelle { grid-column: 1 / -1; justify-self: start; }
   .bulle { max-width: 100%; }
   .bulle.de-toi { max-width: 88%; }
-  .assistante-saisie .btn { padding: 0 14px; }
 }
 
 /* ── Dans le panneau Kami (toutes les pages) : une seule zone qui défile, la saisie toujours en bas ── */
@@ -324,7 +319,7 @@ html[data-theme="light"] .retouche-champ { color: color-mix(in srgb, var(--kraft
 .assistante.est-flottante .assistante-nouvelle { width: 44px; padding: 0; justify-content: center; grid-column: auto; }
 .assistante.est-flottante .assistante-nouvelle .nouvelle-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .assistante.est-flottante .assistante-fil { max-height: none; min-height: 0; overflow-y: auto; padding-right: 6px; }
-.assistante.est-flottante .assistante-saisie { position: static; box-shadow: none; }
+.assistante.est-flottante .assistante-saisie { position: static; }
 .assistante.est-flottante .bulle { max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
