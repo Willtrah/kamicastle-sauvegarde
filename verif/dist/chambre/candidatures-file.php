@@ -86,17 +86,20 @@ function candidature_file_modifier(string $prive, string $operation, array $p, a
         } elseif ($operation === 'lancer') {
             if ($file['etat'] !== 'brouillon' || (int)($p['revision'] ?? -1) !== $file['revision']) throw new RuntimeException('conflit');
             if (($p['confirme'] ?? '') !== 'oui') throw new RuntimeException('confirmation');
+            // « Postuler partout » : Joanna confirme toute la sélection présente d'un seul geste ;
+            // la relecture lettre par lettre devient facultative. Le consentement garde la trace de ce choix.
+            $express = ($p['express'] ?? '') === 'oui';
             $choisis = [];
             foreach ($file['dossiers'] as &$d) {
                 if (!$d['choisi'] || $d['etat'] !== 'brouillon') continue;
-                if (!$d['relu']) throw new RuntimeException('relecture');
+                if (!$d['relu'] && !$express) throw new RuntimeException('relecture');
                 candidature_preparer(array_replace($d, ['confirme' => 'oui']), $offres);
                 $d['etat'] = 'attente'; $d['piece'] = $file['cv'];
                 $choisis[] = $d['id'];
             }
             unset($d);
             if (!$choisis) throw new RuntimeException('confirmation');
-            $file['consentement'] = ['t' => $maintenant, 'dossiers' => $choisis, 'portee' => 'selection_presente', 'empreinte' => hash('sha256', json_encode($file['dossiers'], JSON_THROW_ON_ERROR))];
+            $file['consentement'] = ['t' => $maintenant, 'dossiers' => $choisis, 'portee' => $express ? 'postuler_partout' : 'selection_presente', 'empreinte' => hash('sha256', json_encode($file['dossiers'], JSON_THROW_ON_ERROR))];
             $file['etat'] = 'active';
             $file['prochainEnvoi'] = candidature_prochain_envoi(candidature_lire($prive . '/candidatures.json'), $maintenant);
         } elseif ($operation === 'pause') {
