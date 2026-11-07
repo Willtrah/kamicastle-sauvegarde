@@ -17,3 +17,9 @@ html[data-sobre="true"] .postuler-aura{animation:none}
 @keyframes postuler-ouvre{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.postuler-choix{animation:none}}
 html[data-theme="light"] .postuler-choix{background:#fffdfa;color:#292138}
+/* « Postuler partout » au-dessus de la liste (chambre ouverte) et dans la chambre. */
+.postuler-partout{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:4px 0 16px}
+.postuler-partout .postuler-bouton,.cg-express-bouton{min-height:52px;padding:0 28px;font-size:1.02rem}
+.postuler-partout p{margin:0;flex:1 1 220px;font-size:.86rem;line-height:1.4;opacity:.85}
+.postuler-bouton:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.postuler-bouton:disabled .postuler-aura{display:none}

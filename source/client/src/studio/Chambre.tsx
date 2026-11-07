@@ -528,6 +528,12 @@ export function ouvrirTiroirChambre(t: TiroirId) {
   location.hash = 'chambre';
   window.dispatchEvent(new CustomEvent('kami:tiroir', { detail: t }));
 }
+/** « Postuler partout » depuis la liste des offres : la chambre s'ouvre sur la feuille de confirmation. */
+let partoutDemande = false;
+export function ouvrirPostulerPartout() {
+  partoutDemande = true;
+  ouvrirTiroirChambre('candidatures');
+}
 
 /** La petite planète de l'assistante, à la taille des signes du menu. */
 function SignePlanete() {
@@ -544,12 +550,14 @@ function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingE
   const { contenu, setEdition, idees } = useStudio();
   const [tiroir, setTiroir] = useState<TiroirId>(() => { const t = tiroirDemande ?? 'assistante'; tiroirDemande = null; return t; });
   const [preparerTout, setPreparerTout] = useState(false);
+  const [partout, setPartout] = useState(() => { const p = partoutDemande; partoutDemande = false; return p; });
   const [autresOutilsOuverts, setAutresOutilsOuverts] = useState(() => TIROIRS_ATELIER.some(([id]) => id === tiroir));
   useEffect(() => { playPorteChambreSound(); }, []);
   useEffect(() => {
     const recevoir = (event: Event) => {
       const cible: unknown = (event as CustomEvent<unknown>).detail;
       if (TIROIRS.some(([id]) => id === cible)) {
+        if (cible === 'candidatures' && partoutDemande) { partoutDemande = false; setPartout(true); }
         setTiroir(cible as TiroirId);
         if (TIROIRS_ATELIER.some(([id]) => id === cible)) setAutresOutilsOuverts(true);
         tiroirDemande = null;
@@ -559,7 +567,7 @@ function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingE
     return () => window.removeEventListener('kami:tiroir', recevoir);
   }, []);
   const changerTiroir = (cible: TiroirId) => {
-    setPreparerTout(false);
+    setPreparerTout(false); setPartout(false);
     setTiroir(cible);
     if (TIROIRS_ATELIER.some(([id]) => id === cible)) setAutresOutilsOuverts(true);
   };
@@ -612,7 +620,7 @@ function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingE
                 ouvrirTiroir={changerTiroir}
                 offres={offres}
                 onPreparerToutesCandidatures={() => {
-                  setPreparerTout(true);
+                  setPartout(true);
                   setTiroir('candidatures');
                 }}
               />
@@ -629,7 +637,7 @@ function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingE
           {tiroir === 'courrier' && <Suspense fallback={<p>Ouverture du courrier…</p>}><Courrier /></Suspense>}
           {tiroir === 'candidatures' && (
             <Suspense fallback={<p>Préparation des candidatures…</p>}>
-              <CandidaturesGroupe offres={offres} preparerAuMontage={preparerTout} />
+              <CandidaturesGroupe key={partout ? 'partout' : 'liste'} offres={offres} preparerAuMontage={preparerTout} postulerPartout={partout} />
             </Suspense>
           )}
           {tiroir === 'comptes' && <TiroirComptes />}

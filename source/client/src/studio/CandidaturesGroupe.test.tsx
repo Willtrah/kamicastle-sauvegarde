@@ -125,3 +125,40 @@ it('applique les exclusions sans inventer des compétences depuis une consigne l
   expect(zones[0]?.value).not.toContain('Java');
   expect(zones[0]?.value).not.toContain('Mon parcours comprend notamment');
 });
+
+it('« Postuler partout » : un appui puis une confirmation lancent toutes les offres, sans relecture une par une', async () => {
+  const api = serveur();
+  render(<CandidaturesGroupe offres={[offre('a'), offre('b'), offre('c'), { ...offre('ats'), contacts: [] }]} />);
+  const bouton = await screen.findByRole('button', { name: 'Postuler partout (3)' });
+  await waitFor(() => expect((bouton as HTMLButtonElement).disabled).toBe(false));
+  fireEvent.click(bouton);
+  expect(api.operations).not.toContain('lancer');
+  fireEvent.click(screen.getByRole('button', { name: 'Envoyer les 3 candidatures' }));
+  await waitFor(() => expect(api.operations.filter(o => o === 'lancer')).toHaveLength(1));
+  expect(api.operations.indexOf('sauver')).toBeLessThan(api.operations.indexOf('lancer'));
+  const lancer = api.transport.mock.calls.map(c => c[1].body as FormData).find(b => b.get('operation') === 'lancer')!;
+  expect(JSON.parse(String(lancer.get('donnees')))).toMatchObject({ confirme: 'oui', express: 'oui' });
+  expect(api.lire().dossiers.map(d => d.offre).sort()).toEqual(['a', 'b', 'c']);
+  expect(api.lire().dossiers.every(d => d.etat === 'attente' && String(d.texte).length > 50)).toBe(true);
+  await waitFor(() => expect(screen.getByText(/0 \/ 3 envoyée/)).toBeTruthy());
+});
+
+it('la démo de « Postuler partout » montre les départs sans rien envoyer', async () => {
+  const api = serveur();
+  render(<CandidaturesGroupe offres={[offre('a'), offre('b')]} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Voir la démo' }));
+  expect(screen.getByRole('heading', { name: 'Démo : rien n’est envoyé' })).toBeTruthy();
+  expect(screen.getByText('a@example.org')).toBeTruthy();
+  await waitFor(() => expect(screen.getAllByText('Partie (démo)')).toHaveLength(2), { timeout: 3000 });
+  expect(api.operations.filter(o => o !== 'etat')).toEqual([]);
+});
+
+it('la feuille peut renvoyer vers la relecture détaillée sans rien lancer', async () => {
+  const api = serveur();
+  render(<CandidaturesGroupe offres={[offre('a')]} postulerPartout />);
+  const relire = await screen.findByRole('button', { name: 'Relire avant d’envoyer' });
+  await waitFor(() => expect((screen.getByRole('button', { name: 'Postuler partout (1)' }) as HTMLButtonElement).disabled).toBe(false));
+  fireEvent.click(relire);
+  await waitFor(() => expect(screen.getAllByLabelText('Ta lettre personnalisée')).toHaveLength(1));
+  expect(api.operations).not.toContain('lancer');
+});

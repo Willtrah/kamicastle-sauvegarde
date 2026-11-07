@@ -580,8 +580,8 @@ export default function TiroirAssistante({
           <div className="super-kami-missions" aria-label="Missions principales de Super Kami">
             <button type="button" onClick={lancerPreparationTotale}>
               <span>01 · Candidatures sans limite</span>
-              <strong>Préparer mes candidatures ({nbEligibles}) ↗</strong>
-              <small>{nbEligibles > 0 ? `Toutes les offres avec email publié. Envoi progressif après ta relecture : ${dureeEstimee}.` : 'Aucun email de recrutement publié pour le moment. Les candidatures par formulaire restent accessibles.'}</small>
+              <strong>Postuler partout ({nbEligibles}) ↗</strong>
+              <small>{nbEligibles > 0 ? `Une lettre personnalisée par studio, un seul appui pour tout envoyer (${dureeEstimee}). Démo et relecture possibles.` : 'Aucun email de recrutement publié pour le moment. Les candidatures par formulaire restent accessibles.'}</small>
             </button>
             <button type="button" onClick={() => ouvrirTiroir('courrier')}>
               <span>02 · Boîte mail & studios</span>

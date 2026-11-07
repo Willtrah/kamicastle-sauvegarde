@@ -45,7 +45,7 @@ import { appliquerPalettePerso } from './palette';
 import { BoutonTeinte } from './components/BoutonTeinte';
 import { Ed, useStudio } from './studio/Studio';
 import { Atelier } from './studio/Atelier';
-import { Chambre, Dock } from './studio/Chambre';
+import { Chambre, Dock, ouvrirPostulerPartout } from './studio/Chambre';
 import { useVeille } from './useVeille';
 import { VeilleLigne } from './components/VeilleLigne';
 import { noterConsultee } from './utils/consultees';
@@ -251,6 +251,8 @@ export default function App() {
   const statut=(id:string,s:Statut)=>{if(ice)playIceCrackClickSound();if(enregistrer(avecStatut(local,id,s)))setNotice('Statut enregistré dans ce navigateur. Aucune candidature envoyée.');};
   const copier=async(s:string)=>{try{await navigator.clipboard.writeText(s);setNotice('Coordonnée copiée.');}catch{setNotice('Copie indisponible : sélectionnez le texte pour le copier.');}};
   const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...(offresVeille??reelles).filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyseMemo(o)}));},[donnees,offresVeille,local.imports,demo]);
+  /** Offres auxquelles « Postuler partout » peut écrire : seulement celles qui publient un e-mail. */
+  const nbPartout=useMemo(()=>toutes.filter(o=>o.origine==='reelle'&&o.contacts.some(c=>c.type==='email')).length,[toutes]);
   // Historique : index des offres actuelles (au lieu de comparer chaque fiche à chacune) et analyses gardées en mémoire.
   // L'historique n'est préparé qu'une fois la page affichée et le téléphone au repos (ou tout de suite pour une fiche ou les salaires).
   const [archivesPretes,setArchivesPretes]=useState(()=>/^(offre\/|salaires)/.test(route));
@@ -465,6 +467,7 @@ export default function App() {
               <a className="text-link" href="#salaires">Salaires publiés</a>
             </div>
           </div>
+          {admin&&nbPartout>0&&<div className="postuler-partout"><button type="button" className="postuler-bouton" onClick={ouvrirPostulerPartout}><span className="postuler-aura" aria-hidden="true"/><span className="postuler-texte">Postuler partout ({nbPartout})</span></button><p>Une lettre personnalisée par studio, un appui pour tout envoyer depuis ta chambre. Démo possible avant.</p></div>}
           {tri==='salaire'&&<p className="tri-salaire-legende">{visiblesChiffrees?<>{pluriel(visiblesChiffrees,'salaire publié','salaires publiés')} sur {visibles.length}{visiblesChiffrees<visibles.length?', puis les annonces sans salaire':''}. </>:<>Aucune de ces annonces ne publie de salaire. </>}{visiblesChiffrees>1&&<button type="button" className="text-btn" onClick={()=>setSalaireCroissant(v=>!v)}>{salaireCroissant?'Plus élevé d’abord':'Moins élevé d’abord'}</button>}</p>}
           {!visibles.length?<section className="empty panel"><KamiStatique poseCle={false} className="empty-kami"/><h2>{toutes.length===0?'Aucune annonce vérifiée pour le moment':'Aucune offre dans cette sélection'}</h2><p>{toutes.length===0?'La veille relit les sources toutes les six heures et n’affiche que des annonces dont le lien répond encore. Revenez bientôt, ou ajoutez une annonce à la main.':'Ajustez vos filtres ou élargissez la recherche pour explorer toutes les opportunités.'}</p><button className="btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Effacer les filtres</button><a className="btn primary" href="#ajouter">Ajouter une annonce</a></section>:(()=>{const affichees=accueil&&immersif?visibles.slice(0,nbAccueil):visibles;if(tri!=='salaire')return <div className="offers" onPointerOver={sonGivre}>{affichees.map((o,i)=>carteOffre(o,i))}</div>;const avec=affichees.filter(o=>rangsSalaire.has(o.id)),sans=affichees.filter(o=>!rangsSalaire.has(o.id));return <>{avec.length>0&&<div className="offers" onPointerOver={sonGivre}>{avec.map((o,i)=>carteOffre(o,i))}</div>}{sans.length>0&&<><h3 className="tri-salaire-separateur">Salaires non indiqués <span>{visibles.length-visiblesChiffrees}</span></h3><div className="offers" onPointerOver={sonGivre}>{sans.map((o,i)=>carteOffre(o,avec.length+i))}</div></>}</>;})()}
           {accueil&&enBureau&&visibles.length>0&&<a className="bureau-toutes" href="#offres">Toutes les offres <span>({visibles.length})</span></a>}

@@ -82,9 +82,12 @@ function erreurCandidature(code: string | undefined): string {
 export function CandidaturesGroupe({
   offres,
   preparerAuMontage = false,
+  postulerPartout = false,
 }: {
   offres: readonly OffreAnalysee[];
   preparerAuMontage?: boolean;
+  /** Ouvre directement la feuille « Postuler partout » (bouton des offres ou carte de la chambre). */
+  postulerPartout?: boolean;
 }) {
   const { admin, avecCle } = useStudio();
   const uid = useId();
@@ -109,6 +112,9 @@ export function CandidaturesGroupe({
   const [inclure, setInclure] = useState('');
   const [eviter, setEviter] = useState('');
   const [studioKamiOuvert, setStudioKamiOuvert] = useState(false);
+  /** « Postuler partout » : une feuille de confirmation unique, ou la démo qui n'envoie rien. */
+  const [feuille, setFeuille] = useState<'fermee' | 'confirmer' | 'demo'>(postulerPartout ? 'confirmer' : 'fermee');
+  const [demoPas, setDemoPas] = useState(0);
 
   const dictee = useDictee(segment => {
     setDemandeLibre(actuel => ajouterSegment(actuel, segment));
@@ -319,9 +325,114 @@ export function CandidaturesGroupe({
   const fileFigee = fileServeur?.etat === 'active' || fileServeur?.etat === 'pause';
   const bloque = occupe || fileFigee || !charge;
 
+  // ── Postuler partout : un appui, une confirmation, et la file part (relecture une par une facultative). ──
+  const partout = useMemo(() => eligibles.filter(o => !dossiers.some(d => d.offre.id === o.id && d.etat !== 'brouillon')), [eligibles, dossiers]);
+  const nomCv = cv?.name ?? (cvModifie ? null : fileServeur?.cv?.nom ?? null);
+  const envoyerPartout = async () => {
+    if (!admin || verrou.current || fileFigee || !charge || !partout.length || cvEnCours) return;
+    verrou.current = true; setOccupe(true);
+    try {
+      const consignes = consignesCourantes();
+      const cibles = new Set(partout.map(o => o.id));
+      const presents = new Set(dossiers.map(d => d.offre.id));
+      const complets: Dossier[] = [
+        ...dossiers.map(d => (d.etat === 'brouillon' ? { ...d, choisi: cibles.has(d.offre.id) } : d)),
+        ...partout.filter(o => !presents.has(o.id)).map((offre): Dossier => {
+          const emails = emailsCandidature(offre);
+          const lettre = construireLettre(offre, profil, tonGlobal, consignes);
+          return { offre, emails, email: emails[0]!, texte: lettre.texte, preuves: lettre.preuves, choisi: true, relu: false, id: crypto.randomUUID(), etat: 'brouillon', tente: false, message: '' };
+        }),
+      ];
+      setDossiers(complets);
+      donneesCourantes.current = { ...donneesCourantes.current, dossiers: complets };
+      const sauvee = await enregistrer();
+      if (!sauvee) return;
+      const file = await appeler('lancer', { revision: sauvee.revision, confirme: 'oui', express: 'oui' });
+      if (vivant.current) {
+        appliquerFile(file); setSale(false); setFeuille('fermee'); setApercu(false); setConfirme(false);
+        setMessage(`C’est parti : ${partout.length} candidature${partout.length > 1 ? 's partent' : ' part'} une par une depuis joanna@kamicastle.art.`);
+      }
+    } catch (e: unknown) { if (vivant.current) setMessage(e instanceof Error ? e.message : 'Le lancement n’est pas confirmé. Actualise la file avant de recommencer.'); }
+    finally { verrou.current = false; if (vivant.current) setOccupe(false); }
+  };
+  const relireAvant = () => {
+    setFeuille('fermee');
+    preparer();
+    window.setTimeout(() => annonce.current?.focus(), 0);
+  };
+  // La démo déroule les départs sur l'écran seulement : aucun appel au serveur.
+  useEffect(() => {
+    if (feuille !== 'demo') { setDemoPas(0); return; }
+    if (demoPas >= partout.length) return;
+    const t = window.setTimeout(() => setDemoPas(n => n + 1), demoPas === 0 ? 700 : 450);
+    return () => window.clearTimeout(t);
+  }, [feuille, demoPas, partout.length]);
+  const consentis = dossiers.filter(d => d.etat !== 'brouillon' && d.etat !== 'annule').length;
+  const partis = dossiers.filter(d => ['accepte', 'incertain', 'refuse', 'doublon'].includes(d.etat)).length;
+  const lettreDemo = useMemo(() => (feuille === 'demo' && partout[0] ? construireLettre(partout[0], profil, tonGlobal).texte : ''), [feuille, partout, tonGlobal]);
+
   if (!admin) return <p className="candidatures-groupe-verrou">Ouvre ta chambre pour préparer tes candidatures avec Super Kami.</p>;
 
   return <section className="candidatures-groupe" aria-labelledby={`${uid}-titre`}>
+    <div className="cg-express">
+      {fileFigee ? (
+        <div className="cg-express-suivi" role="status">
+          <strong>{partis} / {consentis} envoyée{partis > 1 ? 's' : ''}</strong>
+          <span className="cg-express-barre" aria-hidden="true"><i style={{ width: `${consentis ? Math.round((partis / consentis) * 100) : 0}%` }} /></span>
+          <small>{fileServeur?.etat === 'pause' ? 'En pause.' : fileServeur?.cronActif ? 'Le serveur continue même si tu fermes le site.' : 'Garde la chambre ouverte : l’envoi automatique du serveur n’est pas encore installé.'}</small>
+        </div>
+      ) : (
+        <>
+          <button type="button" className="postuler-bouton cg-express-bouton" disabled={bloque || !partout.length} onClick={() => setFeuille('confirmer')}>
+            <span className="postuler-aura" aria-hidden="true" />
+            <span className="postuler-texte">Postuler partout ({partout.length})</span>
+          </button>
+          <button type="button" className="cg-express-demo" disabled={!partout.length} onClick={() => setFeuille('demo')}>Voir la démo</button>
+          <p className="cg-express-note">{partout.length ? `Une lettre personnalisée par studio, envoyée depuis joanna@kamicastle.art. ${externes.length} offre${externes.length > 1 ? 's demandent' : ' demande'} un formulaire : bouton « Postuler » de chaque fiche.` : 'Aucune nouvelle offre avec un email publié pour l’instant.'}</p>
+        </>
+      )}
+    </div>
+
+    {feuille === 'confirmer' && !fileFigee && (
+      <div className="cg-feuille" role="dialog" aria-modal="false" aria-labelledby={`${uid}-feuille`}>
+        <h3 id={`${uid}-feuille`}>Postuler partout</h3>
+        <p className="cg-feuille-chiffre"><strong>{partout.length}</strong> candidature{partout.length > 1 ? 's' : ''}, une lettre personnalisée par studio, envoyée{partout.length > 1 ? 's' : ''} depuis <strong>joanna@kamicastle.art</strong>.</p>
+        <ul className="cg-feuille-details">
+          <li>Studios : {partout.slice(0, 6).map(o => o.entreprise).join(', ')}{partout.length > 6 ? ` et ${partout.length - 6} autres` : ''}.</li>
+          <li>CV joint : {cvEnCours ? 'lecture…' : nomCv ?? 'aucun'}. <label className="cg-feuille-cv">{nomCv ? 'Changer' : 'Joindre mon CV (PDF)'}<input type="file" accept="application/pdf,.pdf" onChange={e => void choisirCv(e.target.files?.[0])} /></label></li>
+          <li>Départs un par un, {estimerDureeFile(partout.length)} au total : c’est la limite de l’hébergement pour que les mails n’arrivent pas en spam.</li>
+        </ul>
+        <div className="cg-feuille-actions">
+          <button type="button" className="postuler-bouton cg-express-bouton" disabled={occupe || !charge || !partout.length || cvEnCours} onClick={() => void envoyerPartout()}>
+            <span className="postuler-aura" aria-hidden="true" />
+            <span className="postuler-texte">{occupe ? 'Lancement…' : `Envoyer les ${partout.length} candidatures`}</span>
+          </button>
+          <button type="button" className="cg-feuille-lien" disabled={occupe} onClick={relireAvant}>Relire avant d’envoyer</button>
+          <button type="button" className="cg-feuille-lien" disabled={occupe} onClick={() => setFeuille('fermee')}>Annuler</button>
+        </div>
+      </div>
+    )}
+
+    {feuille === 'demo' && (
+      <div className="cg-feuille cg-demo" role="dialog" aria-modal="false" aria-labelledby={`${uid}-demo`}>
+        <h3 id={`${uid}-demo`}>Démo : rien n’est envoyé</h3>
+        <p className="cg-feuille-chiffre">Voilà ce qui se passerait avec « Postuler partout » : <strong>{Math.min(demoPas, partout.length)} / {partout.length}</strong> parties.</p>
+        <span className="cg-express-barre" aria-hidden="true"><i style={{ width: `${partout.length ? Math.round((Math.min(demoPas, partout.length) / partout.length) * 100) : 0}%` }} /></span>
+        <ol className="cg-demo-liste">
+          {partout.map((o, i) => (
+            <li key={o.id} className={i < demoPas ? 'est-parti' : ''}>
+              <span>{o.entreprise}</span><small>{emailsCandidature(o)[0]}</small><em>{i < demoPas ? 'Partie (démo)' : 'En attente'}</em>
+            </li>
+          ))}
+        </ol>
+        {lettreDemo && <details className="cg-demo-lettre"><summary>Exemple de lettre : {partout[0]?.entreprise}</summary><pre>{lettreDemo}</pre></details>}
+        <div className="cg-feuille-actions">
+          <button type="button" className="cg-feuille-lien" onClick={() => setFeuille('fermee')}>Fermer la démo</button>
+          <button type="button" className="cg-feuille-lien" onClick={() => setDemoPas(0)}>Rejouer</button>
+        </div>
+      </div>
+    )}
+
     <header className="cg-entete">
       <span className="cg-surtitre">Super Kami · Mes candidatures</span>
       <h2 id={`${uid}-titre`}>Tes prochains départs</h2>
