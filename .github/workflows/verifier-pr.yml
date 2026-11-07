@@ -38,3 +38,4 @@ jobs:
           php tests/diffuseurs.php
           php tests/salaires.php
           php tests/google_jobs.php
+          php tests/adresses_publiees.php

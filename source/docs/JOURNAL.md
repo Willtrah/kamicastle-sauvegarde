@@ -1,5 +1,10 @@
 # JOURNAL DE PASSATION
 
+## 2026-11-07 — Claude (claude-opus-5-5) — « Postuler partout » sans plafond : adresses publiées et rafale des formulaires
+- Constat mesuré : sur 168 annonces, 13 publiaient une adresse e-mail ; les autres passent par un formulaire (Adzuna, Greenhouse, Lever, BambooHR…), que le serveur ne remplit pas (captchas, comptes, conditions des sites, règles du projet). Le bouton n'a aucun plafond : la limite vient des adresses.
+- `veille.php` : `chercher_adresses_publiees()` lit la page complète des annonces sans adresse (60 par passage, mémoire de 7 jours dans `kami_prive/veille/adresses_publiees.json`) et `adresses_dans_page()` garde au plus deux adresses écrites pour candidater (nom de recrutement ou phrase de candidature autour ; jamais un site d'annonces, noreply, confidentialité, ni une adresse cachée dans un script). LinkedIn, Indeed, Glassdoor jamais lus. Test `tests/adresses_publiees.php` (8 contrôles), ajouté à la vérification des PR.
+- `CandidaturesGroupe.tsx` : « Enchaîner les formulaires (N) » : une offre à la fois, un appui copie la lettre personnalisée et ouvre le formulaire ; « C'est envoyé, suivante » marque « Postulé à la main » (événement `kami:statut` écouté par `App.tsx`), « Passer », « Arrêter ». Test ajouté.
+
 ## 2026-11-07 — Claude (claude-opus-5-5) — « Postuler partout » en un appui
 - Demande du propriétaire, accord confirmé : un seul bouton qui postule chez toutes les offres avec un e-mail publié, une lettre personnalisée par studio, sans étapes obligatoires ; la relecture devient facultative ; un mode démo pour montrer sans envoyer.
 - `studio/CandidaturesGroupe.tsx` (+ css, tests) : bloc « Postuler partout (N) » à aura en tête des candidatures ; une feuille unique (nombre, studios, CV à joindre, durée) avec « Envoyer les N candidatures », « Relire avant d'envoyer », « Annuler » ; « Voir la démo » déroule les départs à l'écran sans aucun appel serveur ; suivi « X / N envoyées ».

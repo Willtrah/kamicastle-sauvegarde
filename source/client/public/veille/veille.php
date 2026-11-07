@@ -29,7 +29,9 @@ const DUREE_MAX          = 110;     // secondes : durée maximale d'une relectur
 const AGE_MAX_AGREGATEUR = 75;      // jours : annonce sans date de fin
 const AGE_MAX_FLUX_ATS   = 300;     // jours : flux officiel d'un studio (ne liste que les offres ouvertes)
 const MAX_OFFRES         = 1000;
-const JOURS_GARDE        = 7;       // jours : une annonce absente d'un passage reste affichée tant qu'elle a été vue récemment
+const JOURS_GARDE        = 7;
+const ADRESSES_PAR_PASSAGE = 60;      // pages d'annonce lues par passage pour y trouver une adresse de candidature publiée
+const ADRESSES_GARDE_JOURS = 7;       // une page déjà lue n'est relue qu'après ce délai       // jours : une annonce absente d'un passage reste affichée tant qu'elle a été vue récemment
 const AGENT              = 'Mozilla/5.0 (compatible; KamiVeille/1.0; +https://kamicastle.art)';
 
 const TEAMTAILOR = [
@@ -4529,6 +4531,89 @@ function verifier_liens(array $offres): array
     return $ok;
 }
 
+// ─── Adresses de candidature publiées sur la page de l'annonce ───────────────
+// Demande du propriétaire (7 novembre 2026) : « Postuler partout » doit atteindre le plus d'annonces possible. Les
+// extraits des sites d'annonces coupent souvent l'adresse ; on lit la page complète de l'annonce et on garde seulement
+// une adresse écrite par l'employeur pour candidater. Jamais d'adresse devinée, jamais l'adresse d'un site d'annonces.
+const DOMAINES_PLATEFORMES = ['adzuna', 'himalayas', 'jobviewtrack', 'greenhouse', 'lever.co', 'smartrecruiters', 'bamboohr', 'workable',
+    'welcometothejungle', 'indeed', 'linkedin', 'glassdoor', 'google', 'gmail.com', 'sentry', 'cloudflare', 'example.', 'wixpress', 'teamtailor',
+    'recruitee', 'personio', 'ashbyhq', 'jobvite', 'icims', 'workday', 'arbeitnow', 'jobicy', 'reed.co.uk', 'europa.eu', 'arbeitsagentur',
+    'arbetsformedlingen', 'artstation', 'animatedjobs', 'jobvfx', 'werecruit', 'jobs.ch', 'afjv', 'hellowork', 'francetravail', 'pole-emploi',
+    'monster', 'stepstone', 'jobteaser', 'remotive', 'weworkremotely', 'w3.org', 'schema.org', 'sentry.io', 'mailchimp', 'hubspot'];
+
+/** Les adresses de candidature écrites sur une page d'annonce (au plus deux). */
+function adresses_dans_page(string $html): array
+{
+    $html = preg_replace('#<(script|style|noscript)\b[^>]*>.*?</\1>#is', ' ', $html) ?? '';
+    $mailtos = [];
+    if (preg_match_all('#href\s*=\s*["\']mailto:([^"\'?]+)#i', $html, $m)) {
+        foreach ($m[1] as $a) $mailtos[strtolower(rawurldecode(trim($a)))] = true;
+    }
+    $texte = html_entity_decode(strip_tags(preg_replace('#<br\s*/?>|</p>|</li>|</div>#i', "\n", $html) ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $texte = preg_replace('/\s*(\[at\]|\(at\)|\s@\s)\s*/i', '@', $texte) ?? $texte;
+    $trouvees = [];
+    if (preg_match_all('/[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}/', $texte, $m, PREG_OFFSET_CAPTURE)) {
+        foreach ($m[0] as [$mail, $pos]) {
+            $mail = strtolower($mail);
+            if (isset($trouvees[$mail])) continue;
+            $autour = norm(substr($texte, max(0, $pos - 260), 520));
+            $trouvees[$mail] = preg_match('/candidat|postul|apply|applica|cv\b|resume|portfolio|showreel|demo ?reel|envoy|send|recrut|recruit|hiring|bewerb|lebenslauf|solicit|curriculum/', $autour) === 1;
+        }
+    }
+    foreach (array_keys($mailtos) as $mail) $trouvees[$mail] = ($trouvees[$mail] ?? false);
+    $res = [];
+    foreach ($trouvees as $mail => $contexte) {
+        if (!preg_match('/^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/', $mail)) continue;
+        [$local, $domaine] = explode('@', $mail, 2);
+        if (preg_match('/\.(png|jpe?g|gif|webp|svg|css|js)$/', $mail) || preg_match('/noreply|no-reply|donotreply|privacy|dpo|rgpd|gdpr|datenschutz|abuse|webmaster|unsubscribe|newsletter|press|presse|support|billing|invoice|factur|accounting|legal/', $local)) continue;
+        $plateforme = false;
+        foreach (DOMAINES_PLATEFORMES as $d) if (str_contains($domaine, $d)) { $plateforme = true; break; }
+        if ($plateforme) continue;
+        $recrutement = preg_match('/^(jobs?|careers?|carriere|carrieres|recrutement|recruitment|recruiting|recruit|rh|hr|talents?|casting|candidatures?|emploi|apply|hiring|work|join|joinus|stage|internship|bewerbung|karriere)\b/', $local) === 1;
+        if (!$recrutement && !$contexte) continue;
+        $res[] = $mail;
+        if (count($res) >= 2) break;
+    }
+    return $res;
+}
+
+/** Ajoute aux annonces sans adresse celle publiée sur leur page (pages lues à tour de rôle, mémoire de 7 jours). */
+function chercher_adresses_publiees(array $offres): array
+{
+    global $PRIVE;
+    $fichier = $PRIVE . '/adresses_publiees.json';
+    $memo = lire_json($fichier, []);
+    $limite = time() - ADRESSES_GARDE_JOURS * 86400;
+    foreach ($memo as $u => $e) if ((int)($e['t'] ?? 0) < $limite) unset($memo[$u]);
+    $aLire = [];
+    foreach ($offres as $o) {
+        if (($o['origine'] ?? '') !== 'reelle') continue;
+        foreach ($o['contacts'] ?? [] as $c) if (($c['type'] ?? '') === 'email') continue 2;
+        $u = (string)($o['urlOrigine'] ?? '');
+        if ($u === '' || isset($memo[$u]) || isset($aLire[$u]) || sans_visite('', $u)) continue;
+        if (!hote_autorise($u) && !autoriser_hote_externe($u)) continue;
+        $aLire[$u] = true;
+        if (count($aLire) >= ADRESSES_PAR_PASSAGE) break;
+    }
+    if ($aLire) {
+        foreach (http_multi(array_keys($aLire), 6, 20) as $u => $r) {
+            $ok = ($r['code'] ?? 0) >= 200 && $r['code'] < 300 && hote_de((string)$r['url']) === hote_de($u);
+            $memo[$u] = ['t' => time(), 'emails' => $ok ? adresses_dans_page((string)$r['corps']) : []];
+        }
+        ecrire_json($fichier, $memo);
+    }
+    $ajouts = 0;
+    foreach ($offres as $i => $o) {
+        $emails = $memo[(string)($o['urlOrigine'] ?? '')]['emails'] ?? [];
+        if (!$emails) continue;
+        foreach ($o['contacts'] ?? [] as $c) if (($c['type'] ?? '') === 'email') continue 2;
+        foreach ($emails as $e) $offres[$i]['contacts'][] = ['type' => 'email', 'valeur' => $e, 'libelle' => 'Adresse publiée sur la page de l’annonce'];
+        $ajouts++;
+    }
+    note('adresses publiées : ' . count($aLire) . ' pages lues, ' . $ajouts . ' annonces avec adresse ajoutée');
+    return $offres;
+}
+
 // ─── Doublons : une même annonce vue par deux sources ────────────────────────
 function titres_proches(string $a, string $b): bool
 {
@@ -4734,6 +4819,8 @@ function relire(): array
         $o['_absente'] = true;
         $toutes[] = $o;
     }
+
+    $toutes = chercher_adresses_publiees($toutes);
 
     // Salaire : sans champ fourni par la source, les phrases du texte complet qui donnent un montant (avant raccourci).
     foreach ($toutes as $i => $o) {
