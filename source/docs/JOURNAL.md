@@ -1,5 +1,12 @@
 # JOURNAL DE PASSATION
 
+## 2026-11-07 — Claude (claude-opus-5-5) — discussions avec la planète dans le style irisé ; igloo en qualité d'origine
+- Nouveau kit `client/src/components/voix/` (`VoixIrisee.tsx`, `voix-irisee.css`) : micro en verre au halo irisé, scène d'écoute (onde de 24 traits qui suit les mots reconnus, texte entendu en direct), bouton d'envoi rond, pastille en verre. Même langage que la fenêtre de Kami.
+- `PlaneteKami.tsx` / `planete-kami.css` : barre de parole de la planète (accueil) en verre sombre à bord irisé, bulle de la planète et idées de demandes en verre, « 🔊 Voix » devient une pastille avec icône.
+- `studio/Assistante.tsx` / `assistante.css` : saisie de « Discuter avec la planète » (chambre) avec le même kit ; le texte provisoire de la dictée s'affiche dans la scène d'écoute au lieu d'une ligne en italique.
+- `Igloo.tsx` : retour du verre à transmission partout (le 5 novembre, une glace translucide simple avait été mise hors ordinateur puissant : l'igloo paraissait transparent et délavé). La fluidité reste assurée par la cadence plafonnée et la pause pendant le défilement. `igloo.css` : légende sur une plaque de verre sombre, lisible même sur la neige.
+- Vérifié : branche d'essai (types, tests, construction) et captures téléphone.
+
 ## 2026-11-07 — Claude (claude-opus-5-5) — fenêtre de Kami dans le style du micro
 - `KamiBaladeuse.tsx` / `kami-baladeuse.css` : toute la fenêtre suit le micro (verre sombre, bord irisé qui tourne lentement). Petite planète irisée à la place de l'émoji, titre « Kami » ; commandes en icônes au trait (cœur, Super, Voix, Balade, fermer) avec état actif blanc nacré et `aria-pressed`, cibles de 44 px ; bulles de Kami en verre, tes bulles dans le dégradé du bouton d'envoi ; puces sans émoji ; « Réécouter » avec icône. Mouvement réduit et mode sobre : rien ne tourne.
 - Vérifié : branche d'essai (types, tests, construction) et captures téléphone.

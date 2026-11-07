@@ -10,6 +10,7 @@ import { useStudio } from '../studio/Studio';
 import { commenter } from '../../../shared/commentaires-planete';
 import { casseTitre } from '../../../shared/texte-fr';
 import './planete-kami.css';
+import { IconeEnvoyer, IconeVoix, MicroIrise, SceneEcoute, styleVoix, useEnergieVoix } from './voix/VoixIrisee';
 import { dprScene, enDefilement, pasScene } from '../utils/sobriete';
 
 /**
@@ -491,6 +492,7 @@ function Planete({ offres, depuisVisite }: Props) {
   const champ = useRef<HTMLInputElement | null>(null);
   const minuteur = useRef<number | undefined>(undefined);
   const Micro = useMemo(dicteeDisponible, []);
+  const energieVoix = useEnergieVoix(ecoute ? saisie : '', ecoute);
   useEffect(() => { const id = window.setTimeout(() => setAstuce(false), 6500); return () => window.clearTimeout(id); }, []);
   useEffect(() => {
     const c = new AbortController();
@@ -1229,12 +1231,12 @@ function Planete({ offres, depuisVisite }: Props) {
           {!pense && (
             <button
               type="button"
-              className="kami-dit-tout kami-voix-btn"
+              className="vi-pastille kami-voix-btn"
               onClick={() => dire(parole, '', true)}
               title="Écouter la vraie voix kawaii de Kami"
               aria-label="Écouter la voix kawaii de Kami"
             >
-              🔊 Voix
+              <IconeVoix />Voix
             </button>
           )}
           {aConfier && !pense ? (
@@ -1270,17 +1272,17 @@ function Planete({ offres, depuisVisite }: Props) {
             ))}
           </div>
         )}
-        <form className="kami-parler" onSubmit={e => { e.preventDefault(); envoyer(saisie); }}>
+        <form className={`kami-parler vi-barre${ecoute ? ' est-a-l-ecoute' : ''}`} style={styleVoix(energieVoix)} onSubmit={e => { e.preventDefault(); envoyer(saisie); }}>
           {Micro ? (
-            <button type="button" className={`kami-micro${ecoute ? ' est-actif' : ''}`} onClick={basculerDictee} aria-pressed={ecoute}
-              aria-label={ecoute ? 'Arrêter la dictée' : 'Parler à la planète (dictée du navigateur)'}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>
-            </button>
+            <MicroIrise ecoute={ecoute} onClick={basculerDictee} labelRepos="Parler à la planète (dictée du navigateur)" labelEcoute="Arrêter la dictée" />
           ) : null}
-          <input ref={champ} type="text" value={saisie} onChange={e => setSaisie(e.target.value)} onFocus={() => { setIdees(true); setAstuce(false); }} onBlur={() => setIdees(false)}
-            placeholder={ecoute ? 'Je t’écoute…' : 'Je cherche…'} aria-label="Dis à la planète ce que tu cherches" maxLength={200} autoComplete="off" enterKeyHint="send" />
-          <button type="submit" className="kami-envoyer" aria-label="Envoyer à la planète" disabled={!saisie.trim() || pense}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5" /></svg>
+          <span className="vi-champ">
+            <input ref={champ} type="text" value={saisie} onChange={e => setSaisie(e.target.value)} onFocus={() => { setIdees(true); setAstuce(false); }} onBlur={() => setIdees(false)}
+              placeholder="Je cherche…" aria-label="Dis à la planète ce que tu cherches" maxLength={200} autoComplete="off" enterKeyHint="send" />
+            {ecoute && <SceneEcoute entendu={saisie} />}
+          </span>
+          <button type="submit" className="vi-envoyer" aria-label="Envoyer à la planète" disabled={!saisie.trim() || pense}>
+            <IconeEnvoyer />
           </button>
         </form>
       </div>
