@@ -1,0 +1,91 @@
+{
+  "build": "2m\u001b[1m\u001b[22m\u001b[2m │ gzip:   4.50 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mPoseCle-lFyU0Bth.js                                          \u001b[39m\u001b[1m\u001b[2m 19.18 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   7.36 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mTableLumineuse-1S3kTDUe.js                                   \u001b[39m\u001b[1m\u001b[2m 21.36 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   8.16 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mconstellation-CFzI8yRb.js                                    \u001b[39m\u001b[1m\u001b[2m 21.46 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   7.31 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mIgloo-DnpezKdF.js                                            \u001b[39m\u001b[1m\u001b[2m 22.78 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   9.91 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mAssistante-Cb7d9U8n.js                                       \u001b[39m\u001b[1m\u001b[2m 23.32 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   8.78 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mIgloo-HTihZ01Z.js                                            \u001b[39m\u001b[1m\u001b[2m 25.31 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  10.82 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mCandidaturesGroupe-Cto49ZL3.js                               \u001b[39m\u001b[1m\u001b[2m 29.10 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   9.37 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36massistant-chambre-DSupRDd1.js                                \u001b[39m\u001b[1m\u001b[2m 35.17 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  12.90 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mErrorBoundary-9aNWF-u4.js                                    \u001b[39m\u001b[1m\u001b[2m 40.25 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  13.87 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mPlaneteKami-z-2bTnZL.js                                      \u001b[39m\u001b[1m\u001b[2m 41.40 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  15.91 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mcommentaires-planete-BGonvg7x.js                             \u001b[39m\u001b[1m\u001b[2m 43.35 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  16.33 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mPlaneteKami-CmmYByp4.js                                      \u001b[39m\u001b[1m\u001b[2m 44.05 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  16.75 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mhistorique18-7kcIOskW.js                                     \u001b[39m\u001b[1m\u001b[2m105.80 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  32.57 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mstudio-DVNDxyky.js                                           \u001b[39m\u001b[1m\u001b[2m139.05 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  44.78 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mhistorique25-BERVYLlG.js                                     \u001b[39m\u001b[1m\u001b[2m167.61 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  54.90 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mindex-BtOVAS5I.js                                            \u001b[39m\u001b[1m\u001b[2m267.61 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  87.53 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36moffres-BxgIDO05.js                                           \u001b[39m\u001b[1m\u001b[2m369.17 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 116.10 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mthree-igloo-DSiS3q4F.js                                      \u001b[39m\u001b[1m\u001b[2m493.72 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 124.77 kB\u001b[22m\n\u001b[32m✓ built in 7.12s\u001b[39m\n",
+  "pages": [
+    {
+      "nom": "m01-320-dark",
+      "debordement": false,
+      "largeur": 320,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "✦25% beffio",
+          "classe": "star-node-3d  is-focused",
+          "largeur": 91,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% BRND WGN",
+          "classe": "star-node-3d  ",
+          "largeur": 115,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦56% RubyPlay",
+          "classe": "star-node-3d  ",
+          "largeur": 112,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% Sunflower Electric Power Corporation",
+          "classe": "star-node-3d  ",
+          "largeur": 261,
+          "hauteur": 29
+        },
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 174,
+          "hauteur": 22
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 22
+        },
+        {
+          "texte": "Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 222,
+          "hauteur": 22
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "mission": "M01",
+      "mode": "dark",
+      "largeur": 320,
+      "hautTableau": 74,
+      "basIndicateurs": 243.234375,
+      "hautPresentation": 0,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    }
+  ],
+  "erreurs": [
+    {
+      "message": "Tableau avant présentation"
+    }
+  ]
+}
