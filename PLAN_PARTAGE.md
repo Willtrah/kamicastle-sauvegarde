@@ -24,7 +24,7 @@ Cette décision remplace l'exigence historique de lancer types, tests complets e
 | M03 | Définir l'assistance professionnelle | Architecture détaillée, implémentation coaching restante | Parcours image + consigne + proposition + étapes + comparaison ; validation par cas réels avec l'artiste |
 | M04 | Enquête sur les outils de production actuels | Comparatif sourcé terminé, sélection à confirmer selon studio | Comparatif daté, sources officielles et témoignages de production, versions/licences/formats/coûts ; usages Ankama vérifiés séparément, jamais supposés |
 | M05 | Étude infrastructure et investissements | Scénarios et prix documentés ; pilote et devis restants | Trois scénarios : navigateur, poste cloud GPU, poste physique distant ; devis datés, coût mensuel, stockage, latence/stylet/mobile, sécurité et limites |
-| M06 | Prototype privé de coaching IA | Premier parcours image + texte implémenté, validation simulée à finaliser | Import volontaire image/référence, analyse, étapes et proposition ; suppression, quotas, coût visible ; aucun fichier professionnel envoyé sans autorisation |
+| M06 | Prototype privé de coaching IA | Premier parcours implémenté et testé avec service simulé, non publié | Import volontaire image/référence, analyse, étapes et proposition ; suppression, quotas, coût visible ; aucun fichier professionnel envoyé sans autorisation |
 | M07 | Moderniser dessin et animation | Premier lot implémenté sur branche : PSD, timing, projets ; recette finale restante | Choix justifié entre évolution interne et outils connectés ; formats professionnels, calques/timeline/références selon besoin ; import/export réellement testés |
 | M08 | Achever la finition visuelle du site entier | Première passe ancienne, recette à reprendre | Toutes routes et thèmes, clavier, mouvement réduit, petits écrans ; inspecter captures/recette.json et images sur branche, corriger puis refaire captures sur commit final |
 | M09 | Vérification et livraison | À faire | Types, tests, build, parcours privé simulé et public, PR propre sans captures/dist de CI inutiles ; déploiement et contrôle du site servi si publication autorisée |
@@ -93,7 +93,7 @@ Ces résultats ne valident pas encore les parcours navigateur listés pour M09, 
 Aucun agent laissé EN COURS en fin de session.
 
 ### Suite après ce lot
-1. Vérifier le résultat CI et corriger tout défaut bloquant ; résultat à consigner ici.
+1. CI terminée : cinq scénarios ciblés, lint PHP, types/build et contrôles existants réussis (workflow 42642909895).
 2. M09 : essai navigateur de session PSD et un dossier autorisé avec le modèle réellement configuré ; contrôler le timing conseillé, le coût, les erreurs et les téléchargements.
 3. M06 suivant : conversation sur plusieurs échanges, annotations sur référence, dossiers privés récupérables ; génération image/vidéo séparée et chiffrée (toujours absente de ce lot).
 4. M05 : pilote stylet et poste distant, sans achat automatique.
@@ -103,3 +103,10 @@ Aucun agent laissé EN COURS en fin de session.
 - JPEG depuis Android/iOS : orientation, transparence aplatie sur blanc, réduction de poids et refus d'un fichier trop gros/incorrect.
 - API réelle : modèle compatible image/JSON, quotas et estimation de coût, résultat utile sur une référence autorisée ; pas de promesse de compétence parfaite.
 - Annulation/lenteur/changement de page pendant analyse : messages et absence de doublons. Le dossier de coaching n'est pas autosauvegardé : il faut télécharger les conseils.
+
+## Clôture de la poursuite — résultats enregistrés
+- Commit source final dbb4863143b88c8cec85196c867df69b77bb4b49 ; CI 42642909895 réussie, incluant les deux scénarios React et les trois scénarios PHP hors réseau.
+- Relecture indépendante : isolation/authentification du coaching correcte ; correction d'un retrait d'image pendant préparation et de la réduction PSD en plein écran.
+- Le problème de perte de session PSD lors d'un changement de rubrique est corrigé par conservation du même iframe au-dessus des routes, et testé avec démontage du tiroir. La fermeture explicite et le verrouillage terminent volontairement la session.
+- Le premier parcours de coaching sait appeler le modèle configuré avec texte + image fixe et afficher des conseils ; **aucune analyse réelle payante n'a été exécutée depuis cette session de développement**, aucun média professionnel transmis. Compatibilité/utilité sur le serveur réel encore à vérifier dans M09.
+- Point de reprise : garder le lot non publié jusqu'à la recette prévue ; puis avancer sur dossiers récupérables/conversation et annotations. La génération de démonstrations visuelles/vidéo reste un lot séparé non implémenté.
