@@ -27,7 +27,7 @@ try {
   await page.goto('http://127.0.0.1:8765/#today',{waitUntil:'networkidle'});
   await page.evaluate(()=>window.scrollTo(0,0));
   await capture(page,'m01-'+width+'-'+mode);await measure(page,'m01-'+width+'-'+mode);
-  const d=await page.evaluate(()=>{const dashboard=document.querySelector('.hero-dashboard'),intro=document.querySelector('.hero-text .page-context'),stats=dashboard.querySelector('.day-sheet,.bureau-indicateurs');return {largeur:innerWidth,hautTableau:dashboard.getBoundingClientRect().top,basIndicateurs:stats?.getBoundingClientRect().bottom,hautPresentation:intro.getBoundingClientRect().top,hauteurEcran:innerHeight,ordreDOM:!!(dashboard.compareDocumentPosition(intro)&Node.DOCUMENT_POSITION_FOLLOWING)};});
+  const d=await page.evaluate(()=>{const dashboard=document.querySelector('.hero-dashboard'),intro=document.querySelector('.hero-text > .intro'),stats=dashboard.querySelector('.day-sheet,.bureau-indicateurs');return {largeur:innerWidth,hautTableau:dashboard.getBoundingClientRect().top,basIndicateurs:stats?.getBoundingClientRect().bottom,hautPresentation:intro.getBoundingClientRect().top,hauteurEcran:innerHeight,ordreDOM:!!(dashboard.compareDocumentPosition(intro)&Node.DOCUMENT_POSITION_FOLLOWING)};});
   report.checks.push({mission:'M01',mode,...d});save();
   assert(d.ordreDOM && d.hautTableau<d.hautPresentation,'Tableau avant présentation');
   if(mode!=='bureau')assert(d.basIndicateurs<d.hauteurEcran,'Indicateurs visibles au premier écran');
