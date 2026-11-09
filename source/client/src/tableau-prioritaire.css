@@ -8,3 +8,8 @@
   .hero-dashboard { margin-bottom:24px; padding-bottom:20px; }
   .hero-dashboard .veille-ligne { margin-top:0; }
 }
+
+/* Le titre reste le point de focus et précède le tableau, sans grand bandeau mobile. */
+@media(max-width:699px) {
+  .hero .hero-text > h1 { font-size:1.8rem; line-height:1.15; margin:0 0 18px; letter-spacing:-.02em; }
+}
