@@ -75,3 +75,8 @@ M05 : pilote matériel conditionné à un terminal choisi ; ne pas s'abonner en 
 PR nº87 : https://github.com/Willtrah/kamicastle-site/pull/87 — base codex/tableau-mobile (PR86), non fusionnée.
 Contrôles source : 4 tests du modèle + 1 test de composant réussis ; TypeScript/build et vérifications automatiques du dépôt réussis, workflow 42636046649. Un sélecteur de test utilisait une option d'une autre API ; corrigé avant clôture.
 Ces résultats ne valident pas encore les parcours navigateur listés pour M09, ni un fichier studio réel, ni le stylet distant.
+
+## Points relevés par la relecture indépendante
+- Aucun blocage identifié dans le modèle de timing, la migration ou le transfert de projet. Le JSON v2 n'est pas lisible par l'ancien code en cas de retour arrière ; conserver une copie du projet v1 avant remplacement.
+- **À corriger avant publication du tiroir PSD :** le dialogue de fermeture protège le bouton « Fermer », mais changer de rubrique/tiroir peut démonter l'iframe et perdre les documents non téléchargés. beforeunload ne couvre pas la navigation interne. Mettre en place une garde de navigation ou une session d'éditeur conservée ; ne pas déclarer cette protection terminée. L'avertissement actuel reste visible.
+- Formats confirmés : [Harmony PNG/PSD](https://docs.toonboom.com/help/harmony-25/premium/import/about-bitmap-image.html), [TVPaint import image/séquence/PSD](https://doc.tvpaint.com/docs/import-export/handling-projects-in-depth/load-an-image-animation), [TVPaint instances/exposition](https://doc.tvpaint.com/docs/animation-advanced-functions/animator-panel).
