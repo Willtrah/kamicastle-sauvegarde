@@ -11,10 +11,10 @@ it('ne charge Photopea qu’à la demande et garde la session ouverte si la ferm
   const frame = screen.getByTitle('Photopea — retouche PSD et calques');
   expect(frame.getAttribute('src')).toBe('https://www.photopea.com/');
   expect(frame.getAttribute('src')).not.toMatch(/files|server|token|cle=/);
-  fireEvent.click(screen.getByRole('button', { name: 'Fermer l’éditeur', exact: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Fermer l’éditeur' }));
   fireEvent.click(screen.getByRole('button', { name: 'Continuer à travailler' }));
   expect(container.querySelector('iframe')).toBe(frame);
-  fireEvent.click(screen.getByRole('button', { name: 'Fermer l’éditeur', exact: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Fermer l’éditeur' }));
   fireEvent.click(screen.getByRole('button', { name: 'Fermer l’éditeur maintenant' }));
   expect(container.querySelector('iframe')).toBeNull();
 });
