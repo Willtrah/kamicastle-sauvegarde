@@ -60,3 +60,6 @@ Spécification complète : `docs/MISSION.md`. Sources autorisées : `docs/SOURCE
 - Compétences actives : `kami-direction-artistique` (prioritaire) et `frontend-design` (officielle Anthropic, Apache-2.0).
 - Toute nouvelle compétence (par exemple vue sur Instagram) doit d’abord passer les règles de `docs/SKILLS_EXTERNES.md`. On n’exécute jamais un script provenant d’une vidéo.
 - Tenir à jour `MANIFEST.md` : ajouter une ligne pour chaque fichier créé ou modifié de façon importante.
+
+## Plan partagé
+Lire `../PLAN_PARTAGE.md` et `../CARNET_PROJET.md` avant chaque mission ; mettre à jour les statuts, preuves et point de reprise en fin de session.
