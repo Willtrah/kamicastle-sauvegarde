@@ -1,5 +1,5 @@
 {
-  "build": "2m\u001b[1m\u001b[22m\u001b[2m │ gzip:   4.50 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mPoseCle-lFyU0Bth.js                                          \u001b[39m\u001b[1m\u001b[2m 19.18 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   7.36 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mTableLumineuse-1S3kTDUe.js                                   \u001b[39m\u001b[1m\u001b[2m 21.36 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   8.16 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mconstellation-CFzI8yRb.js                                    \u001b[39m\u001b[1m\u001b[2m 21.46 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   7.31 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mIgloo-DnpezKdF.js                                            \u001b[39m\u001b[1m\u001b[2m 22.78 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   9.91 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mAssistante-Cb7d9U8n.js                                       \u001b[39m\u001b[1m\u001b[2m 23.32 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   8.78 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mIgloo-HTihZ01Z.js                                            \u001b[39m\u001b[1m\u001b[2m 25.31 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  10.82 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mCandidaturesGroupe-Cto49ZL3.js                               \u001b[39m\u001b[1m\u001b[2m 29.10 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   9.37 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36massistant-chambre-DSupRDd1.js                                \u001b[39m\u001b[1m\u001b[2m 35.17 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  12.90 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mErrorBoundary-9aNWF-u4.js                                    \u001b[39m\u001b[1m\u001b[2m 40.25 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  13.87 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mPlaneteKami-z-2bTnZL.js                                      \u001b[39m\u001b[1m\u001b[2m 41.40 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  15.91 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mcommentaires-planete-BGonvg7x.js                             \u001b[39m\u001b[1m\u001b[2m 43.35 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  16.33 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mPlaneteKami-CmmYByp4.js                                      \u001b[39m\u001b[1m\u001b[2m 44.05 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  16.75 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mhistorique18-7kcIOskW.js                                     \u001b[39m\u001b[1m\u001b[2m105.80 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  32.57 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mstudio-DVNDxyky.js                                           \u001b[39m\u001b[1m\u001b[2m139.05 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  44.78 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mhistorique25-BERVYLlG.js                                     \u001b[39m\u001b[1m\u001b[2m167.61 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  54.90 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mindex-BtOVAS5I.js                                            \u001b[39m\u001b[1m\u001b[2m267.61 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  87.53 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36moffres-BxgIDO05.js                                           \u001b[39m\u001b[1m\u001b[2m369.17 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 116.10 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mthree-igloo-DSiS3q4F.js                                      \u001b[39m\u001b[1m\u001b[2m493.72 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 124.77 kB\u001b[22m\n\u001b[32m✓ built in 7.12s\u001b[39m\n",
+  "build": "2m\u001b[1m\u001b[22m\u001b[2m │ gzip:   4.50 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mPoseCle-lFyU0Bth.js                                          \u001b[39m\u001b[1m\u001b[2m 19.18 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   7.36 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mTableLumineuse-1S3kTDUe.js                                   \u001b[39m\u001b[1m\u001b[2m 21.36 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   8.16 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mconstellation-CFzI8yRb.js                                    \u001b[39m\u001b[1m\u001b[2m 21.46 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   7.31 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mIgloo-DnpezKdF.js                                            \u001b[39m\u001b[1m\u001b[2m 22.78 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   9.91 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mAssistante-Cb7d9U8n.js                                       \u001b[39m\u001b[1m\u001b[2m 23.32 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   8.78 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mIgloo-C7GequVy.js                                            \u001b[39m\u001b[1m\u001b[2m 25.31 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  10.82 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mCandidaturesGroupe-Cto49ZL3.js                               \u001b[39m\u001b[1m\u001b[2m 29.10 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   9.37 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36massistant-chambre-DSupRDd1.js                                \u001b[39m\u001b[1m\u001b[2m 35.17 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  12.90 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mErrorBoundary-9aNWF-u4.js                                    \u001b[39m\u001b[1m\u001b[2m 40.25 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  13.87 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mPlaneteKami-z-2bTnZL.js                                      \u001b[39m\u001b[1m\u001b[2m 41.40 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  15.91 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mcommentaires-planete-BGonvg7x.js                             \u001b[39m\u001b[1m\u001b[2m 43.35 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  16.33 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mPlaneteKami-CmmYByp4.js                                      \u001b[39m\u001b[1m\u001b[2m 44.05 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  16.75 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mhistorique18-7kcIOskW.js                                     \u001b[39m\u001b[1m\u001b[2m105.80 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  32.57 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mstudio-DVNDxyky.js                                           \u001b[39m\u001b[1m\u001b[2m139.05 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  44.78 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mhistorique25-BERVYLlG.js                                     \u001b[39m\u001b[1m\u001b[2m167.61 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  54.90 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mindex-2tzaMNNF.js                                            \u001b[39m\u001b[1m\u001b[2m267.61 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  87.53 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36moffres-BxgIDO05.js                                           \u001b[39m\u001b[1m\u001b[2m369.17 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 116.10 kB\u001b[22m\n\u001b[2m../dist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mthree-igloo-DSiS3q4F.js                                      \u001b[39m\u001b[1m\u001b[2m493.72 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 124.77 kB\u001b[22m\n\u001b[32m✓ built in 5.79s\u001b[39m\n",
   "pages": [
     {
       "nom": "m01-320-dark",
@@ -69,6 +69,1914 @@
           "hauteur": 44
         }
       ]
+    },
+    {
+      "nom": "m01-360-dark",
+      "debordement": false,
+      "largeur": 360,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "✦25% beffio",
+          "classe": "star-node-3d  is-focused",
+          "largeur": 91,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% BRND WGN",
+          "classe": "star-node-3d  ",
+          "largeur": 115,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦56% RubyPlay",
+          "classe": "star-node-3d  ",
+          "largeur": 112,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% Sunflower Electric Power Corporation",
+          "classe": "star-node-3d  ",
+          "largeur": 261,
+          "hauteur": 29
+        },
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Historique · 0 fiches à revérifier",
+          "classe": "",
+          "largeur": 294,
+          "hauteur": 32
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 174,
+          "hauteur": 22
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 22
+        },
+        {
+          "texte": "Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 222,
+          "hauteur": 22
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
+    },
+    {
+      "nom": "m01-390-dark",
+      "debordement": false,
+      "largeur": 390,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "✦25% beffio",
+          "classe": "star-node-3d  is-focused",
+          "largeur": 91,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% BRND WGN",
+          "classe": "star-node-3d  ",
+          "largeur": 115,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦56% RubyPlay",
+          "classe": "star-node-3d  ",
+          "largeur": 112,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% Sunflower Electric Power Corporation",
+          "classe": "star-node-3d  ",
+          "largeur": 261,
+          "hauteur": 29
+        },
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Historique · 0 fiches à revérifier",
+          "classe": "",
+          "largeur": 324,
+          "hauteur": 32
+        },
+        {
+          "texte": "Mid-Level Graphic & Motion Designer",
+          "classe": "",
+          "largeur": 291,
+          "hauteur": 22
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 174,
+          "hauteur": 22
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 22
+        },
+        {
+          "texte": "Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 222,
+          "hauteur": 22
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
+    },
+    {
+      "nom": "m01-430-dark",
+      "debordement": false,
+      "largeur": 430,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "✦25% beffio",
+          "classe": "star-node-3d  is-focused",
+          "largeur": 91,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% BRND WGN",
+          "classe": "star-node-3d  ",
+          "largeur": 115,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦56% RubyPlay",
+          "classe": "star-node-3d  ",
+          "largeur": 112,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% Sunflower Electric Power Corporation",
+          "classe": "star-node-3d  ",
+          "largeur": 261,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦Senior Character Concept Artist (Remote/Permanent) [Europea",
+          "classe": "constellation-hud-pill",
+          "largeur": 336,
+          "hauteur": 35
+        },
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Historique · 0 fiches à revérifier",
+          "classe": "",
+          "largeur": 364,
+          "hauteur": 32
+        },
+        {
+          "texte": "Mid-Level Graphic & Motion Designer",
+          "classe": "",
+          "largeur": 299,
+          "hauteur": 22
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 174,
+          "hauteur": 22
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 204,
+          "hauteur": 22
+        },
+        {
+          "texte": "Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 224,
+          "hauteur": 22
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
+    },
+    {
+      "nom": "m01-1440-dark",
+      "debordement": false,
+      "largeur": 1440,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "✦25% beffio",
+          "classe": "star-node-3d  is-focused",
+          "largeur": 91,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% BRND WGN",
+          "classe": "star-node-3d  ",
+          "largeur": 115,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦56% RubyPlay",
+          "classe": "star-node-3d  ",
+          "largeur": 112,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% Sunflower Electric Power Corporation",
+          "classe": "star-node-3d  ",
+          "largeur": 261,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦Senior Character Concept Artist (Remote/Permanent) [Europea",
+          "classe": "constellation-hud-pill",
+          "largeur": 336,
+          "hauteur": 35
+        },
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Historique · 0 fiches à revérifier",
+          "classe": "",
+          "largeur": 740,
+          "hauteur": 32
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 211,
+          "hauteur": 27
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 243,
+          "hauteur": 27
+        },
+        {
+          "texte": "Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 270,
+          "hauteur": 27
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
+    },
+    {
+      "nom": "m01-390-light",
+      "debordement": false,
+      "largeur": 390,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "✦25% beffio",
+          "classe": "star-node-3d  is-focused",
+          "largeur": 91,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% BRND WGN",
+          "classe": "star-node-3d  ",
+          "largeur": 115,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦56% RubyPlay",
+          "classe": "star-node-3d  ",
+          "largeur": 112,
+          "hauteur": 29
+        },
+        {
+          "texte": "✦25% Sunflower Electric Power Corporation",
+          "classe": "star-node-3d  ",
+          "largeur": 261,
+          "hauteur": 29
+        },
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Historique · 0 fiches à revérifier",
+          "classe": "",
+          "largeur": 324,
+          "hauteur": 32
+        },
+        {
+          "texte": "Mid-Level Graphic & Motion Designer",
+          "classe": "",
+          "largeur": 291,
+          "hauteur": 22
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 174,
+          "hauteur": 22
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 22
+        },
+        {
+          "texte": "Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 222,
+          "hauteur": 22
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
+    },
+    {
+      "nom": "m01-390-nexus",
+      "debordement": false,
+      "largeur": 390,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "Xilam Animation — Animateur·rice 2D Cut-Out — Toon Boom Harm",
+          "classe": "",
+          "largeur": 568,
+          "hauteur": 21
+        },
+        {
+          "texte": "Ankama Animations — Animateur·rice 2D Cut-Out / Tradigital —",
+          "classe": "",
+          "largeur": 661,
+          "hauteur": 21
+        },
+        {
+          "texte": "Fortiche Production — 2D / 3D Layout & Posing Artist — Camér",
+          "classe": "",
+          "largeur": 576,
+          "hauteur": 21
+        },
+        {
+          "texte": "Moment Factory (Studio Paris) — 2D Motion Designer & Video M",
+          "classe": "",
+          "largeur": 741,
+          "hauteur": 21
+        },
+        {
+          "texte": "TAT Productions — Artiste Layout & Posing / Storyboard — Stu",
+          "classe": "",
+          "largeur": 528,
+          "hauteur": 21
+        },
+        {
+          "texte": "Sun Creature France — Animateur·rice 2D Cut-Out — Toon Boom ",
+          "classe": "",
+          "largeur": 607,
+          "hauteur": 21
+        },
+        {
+          "texte": "Cartoon Saloon — 2D Cut-Out & Cel Harmony Animator — Feature",
+          "classe": "",
+          "largeur": 529,
+          "hauteur": 21
+        },
+        {
+          "texte": "Lighthouse Studios — 2D Harmony Cut-Out Animator & Layout Po",
+          "classe": "",
+          "largeur": 486,
+          "hauteur": 21
+        },
+        {
+          "texte": "Brown Bag Films — 2D Layout & Posing Artist — Toon Boom Harm",
+          "classe": "",
+          "largeur": 491,
+          "hauteur": 21
+        },
+        {
+          "texte": "Studio Souza / Panique! — Animateur·rice 2D Cut-Out & Motion",
+          "classe": "",
+          "largeur": 587,
+          "hauteur": 21
+        },
+        {
+          "texte": "Ubisoft Montpellier — 2D Cinematics & Spine Cut-Out Animator",
+          "classe": "",
+          "largeur": 448,
+          "hauteur": 21
+        },
+        {
+          "texte": "Pôle Image Magelis — Studios Partenaires — Stage / Junior — ",
+          "classe": "",
+          "largeur": 767,
+          "hauteur": 21
+        },
+        {
+          "texte": "Studio Fizbin / Kurzgesagt Pipeline — 2D Cut-Out Animator (T",
+          "classe": "",
+          "largeur": 632,
+          "hauteur": 21
+        },
+        {
+          "texte": "Gigglebug Entertainment — 2D Toon Boom Harmony Cut-Out Anima",
+          "classe": "",
+          "largeur": 500,
+          "hauteur": 21
+        },
+        {
+          "texte": "Comédie-Française — Chef décorateur / Cheffe décoratrice spe",
+          "classe": "",
+          "largeur": 533,
+          "hauteur": 21
+        },
+        {
+          "texte": "Replika — Motion Designer, Growth",
+          "classe": "",
+          "largeur": 248,
+          "hauteur": 21
+        },
+        {
+          "texte": "Non renseigné — Poseur de films (F/H)",
+          "classe": "",
+          "largeur": 276,
+          "hauteur": 21
+        },
+        {
+          "texte": "CRIT — Opérateur Storyboard - Visual Maintenance Training (H",
+          "classe": "",
+          "largeur": 502,
+          "hauteur": 21
+        },
+        {
+          "texte": "BRND WGN — Mid-Level Graphic & Motion Designer",
+          "classe": "",
+          "largeur": 370,
+          "hauteur": 21
+        },
+        {
+          "texte": "Sunflower Electric Power Corporation — Motion Designer (Cypr",
+          "classe": "",
+          "largeur": 466,
+          "hauteur": 21
+        },
+        {
+          "texte": "RubyPlay — Principal 2D Animator",
+          "classe": "",
+          "largeur": 238,
+          "hauteur": 21
+        },
+        {
+          "texte": "beffio — Senior Character Concept Artist (Remote/Permanent) ",
+          "classe": "",
+          "largeur": 569,
+          "hauteur": 21
+        },
+        {
+          "texte": "Voucherify — Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 297,
+          "hauteur": 21
+        },
+        {
+          "texte": "Benrey — Motion Designer",
+          "classe": "",
+          "largeur": 189,
+          "hauteur": 21
+        },
+        {
+          "texte": "Pearmill — Motion Graphic Designer (Contract)",
+          "classe": "",
+          "largeur": 330,
+          "hauteur": 21
+        },
+        {
+          "texte": "CD Projekt Red — Senior 2D Motion Designer",
+          "classe": "",
+          "largeur": 320,
+          "hauteur": 21
+        },
+        {
+          "texte": "Non renseigné — Graphiste / Motion Designer (H/F)",
+          "classe": "",
+          "largeur": 367,
+          "hauteur": 21
+        },
+        {
+          "texte": "Gameloft — Video Editor & Motion Designer",
+          "classe": "",
+          "largeur": 310,
+          "hauteur": 21
+        },
+        {
+          "texte": "Seez — Motion Designer / Video Editor (Contract)",
+          "classe": "",
+          "largeur": 347,
+          "hauteur": 21
+        },
+        {
+          "texte": "WINAMAX — Graphiste 2D 3D",
+          "classe": "",
+          "largeur": 212,
+          "hauteur": 21
+        },
+        {
+          "texte": "SD Solutions — Gaming Client #1 | Senior UI / 2D Artist (EU)",
+          "classe": "",
+          "largeur": 421,
+          "hauteur": 21
+        },
+        {
+          "texte": "TransPerfect — 2D Animator",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 21
+        },
+        {
+          "texte": "Paintgun — Motion Designer",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 21
+        },
+        {
+          "texte": "fonio — Motion Designer (m/f/d)",
+          "classe": "",
+          "largeur": 228,
+          "hauteur": 21
+        },
+        {
+          "texte": "Scopely — Senior Motion Designer",
+          "classe": "",
+          "largeur": 244,
+          "hauteur": 21
+        },
+        {
+          "texte": "Novra — Senior Motion Designer",
+          "classe": "",
+          "largeur": 230,
+          "hauteur": 21
+        },
+        {
+          "texte": "Employeur non précisé — Motion Graphics Designer",
+          "classe": "",
+          "largeur": 370,
+          "hauteur": 21
+        },
+        {
+          "texte": "Scopely — Sr Motion Designer",
+          "classe": "",
+          "largeur": 213,
+          "hauteur": 21
+        },
+        {
+          "texte": "Superside — Creative (Motion Design)",
+          "classe": "",
+          "largeur": 268,
+          "hauteur": 21
+        },
+        {
+          "texte": "Employeur non précisé — Stagiair Illustrator / Designer",
+          "classe": "",
+          "largeur": 391,
+          "hauteur": 21
+        },
+        {
+          "texte": "CipSoft GmbH — 2D Grafiker (m/w/d) (Gestalter/in - Grafikdes",
+          "classe": "",
+          "largeur": 463,
+          "hauteur": 21
+        },
+        {
+          "texte": "FLAN CARAMEL — Art-Director // Illustrator",
+          "classe": "",
+          "largeur": 308,
+          "hauteur": 21
+        },
+        {
+          "texte": "Miaplaza — Senior Product Designer (Illustration & Motion, E",
+          "classe": "",
+          "largeur": 475,
+          "hauteur": 21
+        },
+        {
+          "texte": "Airship — Concept Artist",
+          "classe": "",
+          "largeur": 172,
+          "hauteur": 21
+        },
+        {
+          "texte": "Storytoys — 2D Artist - FTC 6 Months",
+          "classe": "",
+          "largeur": 261,
+          "hauteur": 21
+        },
+        {
+          "texte": "Partyhat — Animator",
+          "classe": "",
+          "largeur": 143,
+          "hauteur": 21
+        },
+        {
+          "texte": "RecruitPro — 2D Artist for Real-Money Slots Studio",
+          "classe": "",
+          "largeur": 358,
+          "hauteur": 21
+        },
+        {
+          "texte": "Multiplayer Studio — Senior Illustrator",
+          "classe": "",
+          "largeur": 268,
+          "hauteur": 21
+        },
+        {
+          "texte": "Hraymo — 2D Artist",
+          "classe": "",
+          "largeur": 138,
+          "hauteur": 21
+        },
+        {
+          "texte": "Hraymo — Senior 2D Animator (Hraymo)",
+          "classe": "",
+          "largeur": 284,
+          "hauteur": 21
+        },
+        {
+          "texte": "Hraymo — Senior 2D Designer (Slots / In-Game)",
+          "classe": "",
+          "largeur": 341,
+          "hauteur": 21
+        },
+        {
+          "texte": "Snowprint Studios AB — Concept Artist",
+          "classe": "",
+          "largeur": 274,
+          "hauteur": 21
+        },
+        {
+          "texte": "Warpfrog — Concept Artist – Environments (Freelance)",
+          "classe": "",
+          "largeur": 387,
+          "hauteur": 21
+        },
+        {
+          "texte": "Omnisend — Mid-Senior Graphic Designer / Illustrator (Freela",
+          "classe": "",
+          "largeur": 469,
+          "hauteur": 21
+        },
+        {
+          "texte": "FEMME FATALE STUDIO — Directeur / Directrice artistique - Mo",
+          "classe": "",
+          "largeur": 584,
+          "hauteur": 21
+        },
+        {
+          "texte": "Partyhat — Digital Illustrator",
+          "classe": "",
+          "largeur": 197,
+          "hauteur": 21
+        },
+        {
+          "texte": "Electrify Video Partners — Short-Form Video Editor & 3D/2D M",
+          "classe": "",
+          "largeur": 730,
+          "hauteur": 21
+        },
+        {
+          "texte": "GTO Wizard — Senior Game Artist | 2D & Motion",
+          "classe": "",
+          "largeur": 339,
+          "hauteur": 21
+        },
+        {
+          "texte": "RecruitPro — 2D Animator Slot Games Talent Pool",
+          "classe": "",
+          "largeur": 352,
+          "hauteur": 21
+        },
+        {
+          "texte": "RecruitPro — 2D Artist Talent Pool",
+          "classe": "",
+          "largeur": 240,
+          "hauteur": 21
+        },
+        {
+          "texte": "RecruitPro — Middle+/Senior 2D Artist for AAA-slots Studio",
+          "classe": "",
+          "largeur": 419,
+          "hauteur": 21
+        },
+        {
+          "texte": "Aristocrat — UI Animator",
+          "classe": "",
+          "largeur": 176,
+          "hauteur": 21
+        },
+        {
+          "texte": "Scopely — 2D Artist",
+          "classe": "",
+          "largeur": 138,
+          "hauteur": 21
+        },
+        {
+          "texte": "Athletic Greens — Senior Manager, Motion Designer (EU)",
+          "classe": "",
+          "largeur": 401,
+          "hauteur": 21
+        },
+        {
+          "texte": "Caribara Animation — Animator, 2D",
+          "classe": "",
+          "largeur": 247,
+          "hauteur": 21
+        },
+        {
+          "texte": "Element Animation — Storyboard Artist",
+          "classe": "",
+          "largeur": 275,
+          "hauteur": 21
+        },
+        {
+          "texte": "We Are Social — Motion Designer",
+          "classe": "",
+          "largeur": 237,
+          "hauteur": 21
+        },
+        {
+          "texte": "Les Astronautes — Animator, 2D",
+          "classe": "",
+          "largeur": 228,
+          "hauteur": 21
+        },
+        {
+          "texte": "Moonbug Entertainment — Animator, 2D/3D",
+          "classe": "",
+          "largeur": 309,
+          "hauteur": 21
+        },
+        {
+          "texte": "Doghouse Films — Animator, 2D",
+          "classe": "",
+          "largeur": 228,
+          "hauteur": 21
+        },
+        {
+          "texte": "High Palma Studios — Animator, 2D",
+          "classe": "",
+          "largeur": 249,
+          "hauteur": 21
+        },
+        {
+          "texte": "Waooh! — Animator, 2D",
+          "classe": "",
+          "largeur": 166,
+          "hauteur": 21
+        },
+        {
+          "texte": "Surfing Giant Studios — Animator, 2D",
+          "classe": "",
+          "largeur": 261,
+          "hauteur": 21
+        },
+        {
+          "texte": "Surfing Giant Studios — Rigging Artist, 2D",
+          "classe": "",
+          "largeur": 293,
+          "hauteur": 21
+        },
+        {
+          "texte": "Arch Channel Group — Storyboard Artist",
+          "classe": "",
+          "largeur": 283,
+          "hauteur": 21
+        },
+        {
+          "texte": "DNBC Services — Senior 2D Animator",
+          "classe": "",
+          "largeur": 266,
+          "hauteur": 21
+        },
+        {
+          "texte": "Zynga Inc. — Animator, 2D",
+          "classe": "",
+          "largeur": 185,
+          "hauteur": 21
+        },
+        {
+          "texte": "Kavaleer Productions — Layout Artist, 2D",
+          "classe": "",
+          "largeur": 287,
+          "hauteur": 21
+        },
+        {
+          "texte": "3 Doubles Producciones — Storyboard Supervisor",
+          "classe": "",
+          "largeur": 351,
+          "hauteur": 21
+        },
+        {
+          "texte": "Kavaleer Productions — Animator, 2D",
+          "classe": "",
+          "largeur": 262,
+          "hauteur": 21
+        },
+        {
+          "texte": "Happy Flamingos — Motion Designer",
+          "classe": "",
+          "largeur": 261,
+          "hauteur": 21
+        },
+        {
+          "texte": "Miyu Productions — Layout Supervisor, 2D",
+          "classe": "",
+          "largeur": 296,
+          "hauteur": 21
+        },
+        {
+          "texte": "Superprod — Production Designer, Adult Animated Series",
+          "classe": "",
+          "largeur": 406,
+          "hauteur": 21
+        },
+        {
+          "texte": "Voodoo — 2D Generalist Artist - Midcore Games",
+          "classe": "",
+          "largeur": 340,
+          "hauteur": 21
+        },
+        {
+          "texte": "iLogos — 2D Artist Props and Customization",
+          "classe": "",
+          "largeur": 311,
+          "hauteur": 21
+        },
+        {
+          "texte": "Amuse Animation — STORYBOARD ARTIST",
+          "classe": "",
+          "largeur": 304,
+          "hauteur": 21
+        },
+        {
+          "texte": "Amuse Animation — 2D CONCEPT DESIGN ARTIST",
+          "classe": "",
+          "largeur": 358,
+          "hauteur": 21
+        },
+        {
+          "texte": "eternal.ag — Digital & Motion Designer",
+          "classe": "",
+          "largeur": 274,
+          "hauteur": 21
+        },
+        {
+          "texte": "Clever Trickster — Stage Chara Design pour Blood Bar Tycoon",
+          "classe": "",
+          "largeur": 437,
+          "hauteur": 21
+        },
+        {
+          "texte": "BUCK — Animator, 2D",
+          "classe": "",
+          "largeur": 153,
+          "hauteur": 21
+        },
+        {
+          "texte": "Scopely — Animator, 2D",
+          "classe": "",
+          "largeur": 167,
+          "hauteur": 21
+        },
+        {
+          "texte": "Ink and Light — Animator, 2D",
+          "classe": "",
+          "largeur": 205,
+          "hauteur": 21
+        },
+        {
+          "texte": "Easybrain — Animator, 2D",
+          "classe": "",
+          "largeur": 180,
+          "hauteur": 21
+        },
+        {
+          "texte": "Hand Rock Studio — Animator, 2D",
+          "classe": "",
+          "largeur": 237,
+          "hauteur": 21
+        },
+        {
+          "texte": "Ankama — Directeur Artistique (F/H)",
+          "classe": "",
+          "largeur": 257,
+          "hauteur": 21
+        },
+        {
+          "texte": "Ankama — Lead Animateur.trice 2D",
+          "classe": "",
+          "largeur": 249,
+          "hauteur": 21
+        },
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Historique · 0 fiches à revérifier",
+          "classe": "",
+          "largeur": 324,
+          "hauteur": 32
+        },
+        {
+          "texte": "Mid-Level Graphic & Motion Designer",
+          "classe": "",
+          "largeur": 291,
+          "hauteur": 22
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 174,
+          "hauteur": 22
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 22
+        },
+        {
+          "texte": "Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 222,
+          "hauteur": 22
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        },
+        {
+          "texte": "💖",
+          "classe": "kami-mini-action-btn",
+          "largeur": 26,
+          "hauteur": 26
+        },
+        {
+          "texte": "🕶️",
+          "classe": "kami-mini-action-btn ",
+          "largeur": 26,
+          "hauteur": 26
+        }
+      ]
+    },
+    {
+      "nom": "m01-390-ice",
+      "debordement": false,
+      "largeur": 390,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "Xilam Animation — Animateur·rice 2D Cut-Out — Toon Boom Harm",
+          "classe": "",
+          "largeur": 568,
+          "hauteur": 21
+        },
+        {
+          "texte": "Ankama Animations — Animateur·rice 2D Cut-Out / Tradigital —",
+          "classe": "",
+          "largeur": 661,
+          "hauteur": 21
+        },
+        {
+          "texte": "Fortiche Production — 2D / 3D Layout & Posing Artist — Camér",
+          "classe": "",
+          "largeur": 576,
+          "hauteur": 21
+        },
+        {
+          "texte": "Moment Factory (Studio Paris) — 2D Motion Designer & Video M",
+          "classe": "",
+          "largeur": 741,
+          "hauteur": 21
+        },
+        {
+          "texte": "TAT Productions — Artiste Layout & Posing / Storyboard — Stu",
+          "classe": "",
+          "largeur": 528,
+          "hauteur": 21
+        },
+        {
+          "texte": "Sun Creature France — Animateur·rice 2D Cut-Out — Toon Boom ",
+          "classe": "",
+          "largeur": 607,
+          "hauteur": 21
+        },
+        {
+          "texte": "Cartoon Saloon — 2D Cut-Out & Cel Harmony Animator — Feature",
+          "classe": "",
+          "largeur": 529,
+          "hauteur": 21
+        },
+        {
+          "texte": "Lighthouse Studios — 2D Harmony Cut-Out Animator & Layout Po",
+          "classe": "",
+          "largeur": 486,
+          "hauteur": 21
+        },
+        {
+          "texte": "Brown Bag Films — 2D Layout & Posing Artist — Toon Boom Harm",
+          "classe": "",
+          "largeur": 491,
+          "hauteur": 21
+        },
+        {
+          "texte": "Studio Souza / Panique! — Animateur·rice 2D Cut-Out & Motion",
+          "classe": "",
+          "largeur": 587,
+          "hauteur": 21
+        },
+        {
+          "texte": "Ubisoft Montpellier — 2D Cinematics & Spine Cut-Out Animator",
+          "classe": "",
+          "largeur": 448,
+          "hauteur": 21
+        },
+        {
+          "texte": "Pôle Image Magelis — Studios Partenaires — Stage / Junior — ",
+          "classe": "",
+          "largeur": 767,
+          "hauteur": 21
+        },
+        {
+          "texte": "Studio Fizbin / Kurzgesagt Pipeline — 2D Cut-Out Animator (T",
+          "classe": "",
+          "largeur": 632,
+          "hauteur": 21
+        },
+        {
+          "texte": "Gigglebug Entertainment — 2D Toon Boom Harmony Cut-Out Anima",
+          "classe": "",
+          "largeur": 500,
+          "hauteur": 21
+        },
+        {
+          "texte": "BRND WGN — Mid-Level Graphic & Motion Designer",
+          "classe": "",
+          "largeur": 370,
+          "hauteur": 21
+        },
+        {
+          "texte": "Sunflower Electric Power Corporation — Motion Designer (Cypr",
+          "classe": "",
+          "largeur": 466,
+          "hauteur": 21
+        },
+        {
+          "texte": "RubyPlay — Principal 2D Animator",
+          "classe": "",
+          "largeur": 238,
+          "hauteur": 21
+        },
+        {
+          "texte": "beffio — Senior Character Concept Artist (Remote/Permanent) ",
+          "classe": "",
+          "largeur": 569,
+          "hauteur": 21
+        },
+        {
+          "texte": "Caribara Animation — Animator, 2D",
+          "classe": "",
+          "largeur": 247,
+          "hauteur": 21
+        },
+        {
+          "texte": "Voucherify — Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 297,
+          "hauteur": 21
+        },
+        {
+          "texte": "Benrey — Motion Designer",
+          "classe": "",
+          "largeur": 189,
+          "hauteur": 21
+        },
+        {
+          "texte": "Pearmill — Motion Graphic Designer (Contract)",
+          "classe": "",
+          "largeur": 330,
+          "hauteur": 21
+        },
+        {
+          "texte": "Element Animation — Storyboard Artist",
+          "classe": "",
+          "largeur": 275,
+          "hauteur": 21
+        },
+        {
+          "texte": "Comédie-Française — Chef décorateur / Cheffe décoratrice spe",
+          "classe": "",
+          "largeur": 533,
+          "hauteur": 21
+        },
+        {
+          "texte": "Superside — Creative (Motion Design)",
+          "classe": "",
+          "largeur": 268,
+          "hauteur": 21
+        },
+        {
+          "texte": "We Are Social — Motion Designer",
+          "classe": "",
+          "largeur": 237,
+          "hauteur": 21
+        },
+        {
+          "texte": "Les Astronautes — Animator, 2D",
+          "classe": "",
+          "largeur": 228,
+          "hauteur": 21
+        },
+        {
+          "texte": "CD Projekt Red — Senior 2D Motion Designer",
+          "classe": "",
+          "largeur": 320,
+          "hauteur": 21
+        },
+        {
+          "texte": "Employeur non précisé — Stagiair Illustrator / Designer",
+          "classe": "",
+          "largeur": 391,
+          "hauteur": 21
+        },
+        {
+          "texte": "CipSoft GmbH — 2D Grafiker (m/w/d) (Gestalter/in - Grafikdes",
+          "classe": "",
+          "largeur": 463,
+          "hauteur": 21
+        },
+        {
+          "texte": "Moonbug Entertainment — Animator, 2D/3D",
+          "classe": "",
+          "largeur": 309,
+          "hauteur": 21
+        },
+        {
+          "texte": "FLAN CARAMEL — Art-Director // Illustrator",
+          "classe": "",
+          "largeur": 308,
+          "hauteur": 21
+        },
+        {
+          "texte": "Non renseigné — Graphiste / Motion Designer (H/F)",
+          "classe": "",
+          "largeur": 367,
+          "hauteur": 21
+        },
+        {
+          "texte": "Miaplaza — Senior Product Designer (Illustration & Motion, E",
+          "classe": "",
+          "largeur": 475,
+          "hauteur": 21
+        },
+        {
+          "texte": "Gameloft — Video Editor & Motion Designer",
+          "classe": "",
+          "largeur": 310,
+          "hauteur": 21
+        },
+        {
+          "texte": "Airship — Concept Artist",
+          "classe": "",
+          "largeur": 172,
+          "hauteur": 21
+        },
+        {
+          "texte": "Storytoys — 2D Artist - FTC 6 Months",
+          "classe": "",
+          "largeur": 261,
+          "hauteur": 21
+        },
+        {
+          "texte": "Partyhat — Animator",
+          "classe": "",
+          "largeur": 143,
+          "hauteur": 21
+        },
+        {
+          "texte": "Replika — Motion Designer, Growth",
+          "classe": "",
+          "largeur": 248,
+          "hauteur": 21
+        },
+        {
+          "texte": "Doghouse Films — Animator, 2D",
+          "classe": "",
+          "largeur": 228,
+          "hauteur": 21
+        },
+        {
+          "texte": "High Palma Studios — Animator, 2D",
+          "classe": "",
+          "largeur": 249,
+          "hauteur": 21
+        },
+        {
+          "texte": "Voodoo — 2D Generalist Artist - Midcore Games",
+          "classe": "",
+          "largeur": 340,
+          "hauteur": 21
+        },
+        {
+          "texte": "Non renseigné — Poseur de films (F/H)",
+          "classe": "",
+          "largeur": 276,
+          "hauteur": 21
+        },
+        {
+          "texte": "RecruitPro — 2D Artist for Real-Money Slots Studio",
+          "classe": "",
+          "largeur": 358,
+          "hauteur": 21
+        },
+        {
+          "texte": "Waooh! — Animator, 2D",
+          "classe": "",
+          "largeur": 166,
+          "hauteur": 21
+        },
+        {
+          "texte": "Surfing Giant Studios — Animator, 2D",
+          "classe": "",
+          "largeur": 261,
+          "hauteur": 21
+        },
+        {
+          "texte": "Seez — Motion Designer / Video Editor (Contract)",
+          "classe": "",
+          "largeur": 347,
+          "hauteur": 21
+        },
+        {
+          "texte": "Surfing Giant Studios — Rigging Artist, 2D",
+          "classe": "",
+          "largeur": 293,
+          "hauteur": 21
+        },
+        {
+          "texte": "Arch Channel Group — Storyboard Artist",
+          "classe": "",
+          "largeur": 283,
+          "hauteur": 21
+        },
+        {
+          "texte": "Multiplayer Studio — Senior Illustrator",
+          "classe": "",
+          "largeur": 268,
+          "hauteur": 21
+        },
+        {
+          "texte": "Hraymo — 2D Artist",
+          "classe": "",
+          "largeur": 138,
+          "hauteur": 21
+        },
+        {
+          "texte": "WINAMAX — Graphiste 2D 3D",
+          "classe": "",
+          "largeur": 212,
+          "hauteur": 21
+        },
+        {
+          "texte": "CRIT — Opérateur Storyboard - Visual Maintenance Training (H",
+          "classe": "",
+          "largeur": 502,
+          "hauteur": 21
+        },
+        {
+          "texte": "Hraymo — Senior 2D Animator (Hraymo)",
+          "classe": "",
+          "largeur": 284,
+          "hauteur": 21
+        },
+        {
+          "texte": "Hraymo — Senior 2D Designer (Slots / In-Game)",
+          "classe": "",
+          "largeur": 341,
+          "hauteur": 21
+        },
+        {
+          "texte": "Snowprint Studios AB — Concept Artist",
+          "classe": "",
+          "largeur": 274,
+          "hauteur": 21
+        },
+        {
+          "texte": "SD Solutions — Gaming Client #1 | Senior UI / 2D Artist (EU)",
+          "classe": "",
+          "largeur": 421,
+          "hauteur": 21
+        },
+        {
+          "texte": "DNBC Services — Senior 2D Animator",
+          "classe": "",
+          "largeur": 266,
+          "hauteur": 21
+        },
+        {
+          "texte": "TransPerfect — 2D Animator",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 21
+        },
+        {
+          "texte": "Zynga Inc. — Animator, 2D",
+          "classe": "",
+          "largeur": 185,
+          "hauteur": 21
+        },
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Historique · 0 fiches à revérifier",
+          "classe": "",
+          "largeur": 324,
+          "hauteur": 32
+        },
+        {
+          "texte": "Mid-Level Graphic & Motion Designer",
+          "classe": "",
+          "largeur": 291,
+          "hauteur": 22
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 174,
+          "hauteur": 22
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 22
+        },
+        {
+          "texte": "Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 222,
+          "hauteur": 22
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
+    },
+    {
+      "nom": "m01-390-eden",
+      "debordement": false,
+      "largeur": 390,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Historique · 0 fiches à revérifier",
+          "classe": "",
+          "largeur": 324,
+          "hauteur": 32
+        },
+        {
+          "texte": "Mid-Level Graphic & Motion Designer",
+          "classe": "",
+          "largeur": 291,
+          "hauteur": 22
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 174,
+          "hauteur": 22
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 22
+        },
+        {
+          "texte": "Brand Designer & Illustrator",
+          "classe": "",
+          "largeur": 222,
+          "hauteur": 22
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
+    },
+    {
+      "nom": "m01-390-studio",
+      "debordement": false,
+      "largeur": 390,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "‹",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "›",
+          "classe": "",
+          "largeur": 42,
+          "hauteur": 42
+        },
+        {
+          "texte": "Historique · 0 fiches à revérifier",
+          "classe": "",
+          "largeur": 324,
+          "hauteur": 32
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 176,
+          "hauteur": 23
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 211,
+          "hauteur": 23
+        },
+        {
+          "texte": "Motion Designer",
+          "classe": "",
+          "largeur": 135,
+          "hauteur": 23
+        },
+        {
+          "texte": "Storyboard Artist",
+          "classe": "",
+          "largeur": 143,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Creative (Motion Design)",
+          "classe": "",
+          "largeur": 204,
+          "hauteur": 23
+        },
+        {
+          "texte": "Motion Designer",
+          "classe": "",
+          "largeur": 135,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Senior 2D Motion Designer",
+          "classe": "",
+          "largeur": 219,
+          "hauteur": 23
+        },
+        {
+          "texte": "Art-Director // Illustrator",
+          "classe": "",
+          "largeur": 202,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D/3D",
+          "classe": "",
+          "largeur": 131,
+          "hauteur": 23
+        },
+        {
+          "texte": "Concept Artist",
+          "classe": "",
+          "largeur": 121,
+          "hauteur": 23
+        },
+        {
+          "texte": "2D Artist - FTC 6 Months",
+          "classe": "",
+          "largeur": 202,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator",
+          "classe": "",
+          "largeur": 73,
+          "hauteur": 23
+        },
+        {
+          "texte": "Motion Designer, Growth",
+          "classe": "",
+          "largeur": 202,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Poseur de films (F/H)",
+          "classe": "",
+          "largeur": 168,
+          "hauteur": 23
+        },
+        {
+          "texte": "Storyboard Artist",
+          "classe": "",
+          "largeur": 143,
+          "hauteur": 23
+        },
+        {
+          "texte": "Rigging Artist, 2D",
+          "classe": "",
+          "largeur": 142,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Senior Illustrator",
+          "classe": "",
+          "largeur": 137,
+          "hauteur": 23
+        },
+        {
+          "texte": "2D Artist",
+          "classe": "",
+          "largeur": 72,
+          "hauteur": 23
+        },
+        {
+          "texte": "Graphiste 2D 3D",
+          "classe": "",
+          "largeur": 132,
+          "hauteur": 23
+        },
+        {
+          "texte": "Concept Artist",
+          "classe": "",
+          "largeur": 121,
+          "hauteur": 23
+        },
+        {
+          "texte": "Senior 2D Animator",
+          "classe": "",
+          "largeur": 157,
+          "hauteur": 23
+        },
+        {
+          "texte": "2D Animator",
+          "classe": "",
+          "largeur": 100,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "STORYBOARD ARTIST",
+          "classe": "",
+          "largeur": 170,
+          "hauteur": 23
+        },
+        {
+          "texte": "Digital Illustrator",
+          "classe": "",
+          "largeur": 137,
+          "hauteur": 23
+        },
+        {
+          "texte": "Motion Designer",
+          "classe": "",
+          "largeur": 135,
+          "hauteur": 23
+        },
+        {
+          "texte": "Motion Designer (m/f/d)",
+          "classe": "",
+          "largeur": 197,
+          "hauteur": 23
+        },
+        {
+          "texte": "Layout Artist, 2D",
+          "classe": "",
+          "largeur": 138,
+          "hauteur": 23
+        },
+        {
+          "texte": "Storyboard Supervisor",
+          "classe": "",
+          "largeur": 185,
+          "hauteur": 23
+        },
+        {
+          "texte": "UI Animator",
+          "classe": "",
+          "largeur": 94,
+          "hauteur": 23
+        },
+        {
+          "texte": "2D Artist Talent Pool",
+          "classe": "",
+          "largeur": 166,
+          "hauteur": 23
+        },
+        {
+          "texte": "2D Artist",
+          "classe": "",
+          "largeur": 72,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Motion Designer",
+          "classe": "",
+          "largeur": 135,
+          "hauteur": 23
+        },
+        {
+          "texte": "Layout Supervisor, 2D",
+          "classe": "",
+          "largeur": 179,
+          "hauteur": 23
+        },
+        {
+          "texte": "Senior Motion Designer",
+          "classe": "",
+          "largeur": 192,
+          "hauteur": 23
+        },
+        {
+          "texte": "Senior Motion Designer",
+          "classe": "",
+          "largeur": 192,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Digital & Motion Designer",
+          "classe": "",
+          "largeur": 208,
+          "hauteur": 23
+        },
+        {
+          "texte": "Motion Graphics Designer",
+          "classe": "",
+          "largeur": 212,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Animator, 2D",
+          "classe": "",
+          "largeur": 102,
+          "hauteur": 23
+        },
+        {
+          "texte": "Sr Motion Designer",
+          "classe": "",
+          "largeur": 157,
+          "hauteur": 23
+        },
+        {
+          "texte": "Directeur Artistique (F/H)",
+          "classe": "",
+          "largeur": 206,
+          "hauteur": 23
+        },
+        {
+          "texte": "Lead Animateur.trice 2D",
+          "classe": "",
+          "largeur": 194,
+          "hauteur": 23
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
+    },
+    {
+      "nom": "m01-390-bureau",
+      "debordement": false,
+      "largeur": 390,
+      "titre": "Opportunités du jour",
+      "imagesManquantes": [],
+      "ciblesCourtes": [
+        {
+          "texte": "Mid-Level Graphic & Motion Designer",
+          "classe": "",
+          "largeur": 291,
+          "hauteur": 22
+        },
+        {
+          "texte": "Principal 2D Animator",
+          "classe": "",
+          "largeur": 174,
+          "hauteur": 22
+        },
+        {
+          "texte": "Motion Designer (Cyprus)",
+          "classe": "",
+          "largeur": 201,
+          "hauteur": 22
+        },
+        {
+          "texte": "✦",
+          "classe": "etoile-secrete",
+          "largeur": 13,
+          "hauteur": 44
+        }
+      ]
     }
   ],
   "checks": [
@@ -76,8 +1984,108 @@
       "mission": "M01",
       "mode": "dark",
       "largeur": 320,
+      "hautTableau": 134.234375,
+      "basIndicateurs": 303.46875,
+      "hautPresentation": 586.0625,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "dark",
+      "largeur": 360,
+      "hautTableau": 134.234375,
+      "basIndicateurs": 286.671875,
+      "hautPresentation": 569.265625,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "dark",
+      "largeur": 390,
+      "hautTableau": 134.234375,
+      "basIndicateurs": 286.671875,
+      "hautPresentation": 569.265625,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "dark",
+      "largeur": 430,
+      "hautTableau": 134.234375,
+      "basIndicateurs": 286.671875,
+      "hautPresentation": 569.265625,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "dark",
+      "largeur": 1440,
+      "hautTableau": 232.390625,
+      "basIndicateurs": 408.203125,
+      "hautPresentation": 788.875,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "light",
+      "largeur": 390,
+      "hautTableau": 134.234375,
+      "basIndicateurs": 286.671875,
+      "hautPresentation": 569.265625,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "nexus",
+      "largeur": 390,
+      "hautTableau": 134.234375,
+      "basIndicateurs": 286.671875,
+      "hautPresentation": 569.265625,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "ice",
+      "largeur": 390,
+      "hautTableau": 134.234375,
+      "basIndicateurs": 286.671875,
+      "hautPresentation": 569.265625,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "eden",
+      "largeur": 390,
+      "hautTableau": 134.234375,
+      "basIndicateurs": 286.671875,
+      "hautPresentation": 569.265625,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "studio",
+      "largeur": 390,
+      "hautTableau": 168.3125,
+      "basIndicateurs": 320.75,
+      "hautPresentation": 591.171875,
+      "hauteurEcran": 844,
+      "ordreDOM": true
+    },
+    {
+      "mission": "M01",
+      "mode": "bureau",
+      "largeur": 390,
       "hautTableau": 74,
-      "basIndicateurs": 243.234375,
+      "basIndicateurs": 179.53125,
       "hautPresentation": 0,
       "hauteurEcran": 844,
       "ordreDOM": true
