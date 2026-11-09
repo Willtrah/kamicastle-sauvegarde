@@ -34,3 +34,11 @@ Ambition : un espace de travail complet, moderne et soigné, à la hauteur d'une
 Présenter les options avec preuves et compromis ; ne pas livrer un outil sommaire sous prétexte de moyens limités. Distinguer les possibilités, les prototypes et les fonctionnalités opérationnelles.
 Avant de connecter des travaux professionnels à une IA, prévoir le respect des autorisations du studio et la confidentialité des fichiers ; espace privé et contrôle des envois.
 Aucune recherche de marché approfondie, acquisition de matériel, abonnement ou nouvelle fonctionnalité n'est déclenchée par cette prise de notes.
+
+## Décision sur le rythme de travail
+## Rythme des vérifications — décision du propriétaire
+Pendant les missions, avancer avec quelques contrôles ciblés pertinents (en général 1 à 5 scénarios, selon le changement). Éviter de relancer systématiquement toute la suite ou de multiplier les captures. Regrouper les changements cohérents.
+Réserver la suite complète, les contrôles multi-écrans et la recette générale à la fin, avant livraison/publication. Ne pas désactiver les contrôles automatiques de CI pour réduire le compteur ; ne pas les redéclencher sans nécessité.
+Consigner chaque contrôle reporté dans le plan avec son périmètre et son état. Un contrôle non exécuté ne doit jamais être annoncé comme réussi. Garder les contrôles immédiats nécessaires pour un changement sensible (données, accès, envois, paiements).
+Cette décision remplace l'exigence historique de lancer types, tests complets et build avant chaque commit. Elle ne supprime pas la validation finale.
+

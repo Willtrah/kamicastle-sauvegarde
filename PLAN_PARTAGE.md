@@ -2,6 +2,12 @@
 Mis à jour le 9 novembre 2026 par Codex. Référence des intentions : [CARNET_PROJET.md](CARNET_PROJET.md).
 Branche de livraison : codex/tableau-mobile. Branche de preuves : essai-mobile-dashboard-20261109. Rien dans ce plan ne prouve une mise en ligne.
 
+## Rythme des vérifications — décision du propriétaire
+Pendant les missions, avancer avec quelques contrôles ciblés pertinents (en général 1 à 5 scénarios, selon le changement). Éviter de relancer systématiquement toute la suite ou de multiplier les captures. Regrouper les changements cohérents.
+Réserver la suite complète, les contrôles multi-écrans et la recette générale à la fin, avant livraison/publication. Ne pas désactiver les contrôles automatiques de CI pour réduire le compteur ; ne pas les redéclencher sans nécessité.
+Consigner chaque contrôle reporté dans le plan avec son périmètre et son état. Un contrôle non exécuté ne doit jamais être annoncé comme réussi. Garder les contrôles immédiats nécessaires pour un changement sensible (données, accès, envois, paiements).
+Cette décision remplace l'exigence historique de lancer types, tests complets et build avant chaque commit. Elle ne supprime pas la validation finale.
+
 ## Reprise obligatoire par chaque IA
 1. Lire ce plan, le carnet, CLAUDE.md, source/AGENTS.md et la dernière entrée de source/docs/JOURNAL.md.
 2. Vérifier main, la branche, les commits récents, git status et les travaux des autres agents. Un seul écrivain ; ne pas écraser un travail existant.
@@ -38,3 +44,6 @@ Aucun agent n'est laissé EN COURS par cette session.
 ## Prochaine action
 Fusionner la PR nº86 (checks réussis : workflow 42628943206) et contrôler le site servi ; ne pas fusionner les branches de captures ou essai-codex-visuel.
 Puis M04 : enquête professionnelle sourcée, et actualisation M02 sur le code courant. Aucun fournisseur ni équipement acheté.
+
+## Contrôles regroupés pour M09
+À exécuter une fois les changements stabilisés : suite complète, types/build, recette des parcours modifiés, mobile/bureau, dock privé, clavier/zoom et contrôle après publication. Les résultats déjà acquis restent consignés ; ne répéter que si une modification les remet en cause.
