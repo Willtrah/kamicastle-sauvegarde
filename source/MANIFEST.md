@@ -256,3 +256,9 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - `client/src/components/SigneStudio.tsx` : signes SVG dessinés pour les spécialités et commandes.
 - `client/src/App.tsx`, `main.tsx`, `studio/Atelier.tsx`, `constellation/constellation.css` : intégration et proportions.
 - `client/public/images/theatre-papier.webp` : décor Higgsfield optimisé et servi localement, pas une œuvre du portfolio.
+
+## 9 novembre 2026 — Plan de reprise partagé
+- `../PLAN_PARTAGE.md` : missions M00–M09, statuts, critères et point d'arrêt.
+- `docs/ATELIER_PRO_CADRAGE.md` : inventaire de code et spécifications mobile/assistance professionnelle.
+- `../CLAUDE.md`, `AGENTS.md` : lecture et mise à jour du plan demandées aux agents.
+- `docs/JOURNAL.md` : bilan de session documentaire, aucune livraison fonctionnelle.

@@ -281,3 +281,11 @@ Modèle :
 - Décor : illustration générée avec Higgsfield (GPT Image 2.5), WebP auto-hébergé de 128 734 octets ; uniquement décorative, aucune œuvre de Joanna remplacée ou inventée.
 - Environnement : terminal local sans réseau ni navigateur utilisable. Vérifications confiées au workflow essai existant sur GitHub ; captures Chromium par le workflow captures sur la même branche. Aucun changement sur main ni mise en ligne.
 - État : première passe prête pour construction et recette, résultats à compléter après exécution.
+
+## 9 novembre 2026 — Codex — Plan partagé et cadrage professionnel
+- Demande : plan réutilisable par les autres IA et premières missions.
+- Créé PLAN_PARTAGE.md (M00 à M09, critères de fin, ordre, reprise), référencé dans CLAUDE.md et AGENTS.md.
+- M02 : audit de code de TableLumineuse.tsx, tableModel.ts, Chambre.tsx ; dimensions, limites, stockage et exports documentés dans ATELIER_PRO_CADRAGE.md.
+- M01/M03 : spécifications mobile et parcours de coaching rédigées ; aucune implémentation déclarée.
+- Contrôles : lecture des sources et cohérence documentaire ; pas de tests applicatifs relancés pour ces seuls documents. Aucun changement fonctionnel, aucun déploiement.
+- ARRÊT : M00 terminé, M02 audit de code terminé (recette d’usage restante), M01/M03 cadrés. Prochaine mission M01 puis enquête sourcée M04. Aucun agent ne reste engagé EN COURS par cette entrée.

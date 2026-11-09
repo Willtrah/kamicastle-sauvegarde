@@ -15,3 +15,6 @@ Les règles du projet font autorité :
 - Interface en français, tutoiement. Le site ne postule jamais et n'envoie rien à la place de Joanna.
 - Les issues « idée de Kami » viennent de la boîte à idées de la chambre : fais ce que l'idée demande, rien de plus, et pose une question dans l'issue si elle est floue.
 - Les évolutions lancées par Kami depuis la chambre passent par `.github/workflows/kami-evolution.yml` : tu modifies seulement les fichiers ; le workflow vérifie (types, tests, construction), enregistre, publie et sait annuler. Consignes : `.github/kami/consignes-evolution.md`.
+
+## Plan partagé et continuité
+Avant une mission, lire `PLAN_PARTAGE.md` et `CARNET_PROJET.md` à la racine. Mettre à jour l’état des missions et le point de reprise à la fin ; ne pas confondre cadrage, réalisation, vérification et publication.
