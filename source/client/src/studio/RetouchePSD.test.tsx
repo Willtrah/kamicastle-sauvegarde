@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import RetouchePSD from './RetouchePSD';
 import { SessionPSDProvider } from './SessionPSD';
 
 const etat = vi.hoisted(() => ({ admin: true }));
 vi.mock('./Studio', () => ({ useStudio: () => etat }));
 afterEach(() => { cleanup(); etat.admin = true; });
-it('conserve le même éditeur après réduction et changement de rubrique, puis le retire sur fermeture ou verrouillage', () => {
+it('conserve le même éditeur après réduction et changement de rubrique, puis le retire sur fermeture ou verrouillage', async () => {
   const { container, rerender } = render(<SessionPSDProvider><RetouchePSD /></SessionPSDProvider>);
   expect(container.querySelector('iframe')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Ouvrir Photopea dans l’atelier' }));
@@ -22,7 +22,7 @@ it('conserve le même éditeur après réduction et changement de rubrique, puis
   expect(container.querySelector('iframe')).toBe(frame);
   fireEvent.click(screen.getByRole('button', { name: 'Fermer l’éditeur' }));
   fireEvent.click(screen.getByRole('button', { name: 'Fermer l’éditeur maintenant' }));
-  expect(container.querySelector('iframe')).toBeNull();
+  await waitFor(() => expect(container.querySelector('iframe')).toBeNull());
   rerender(<SessionPSDProvider><RetouchePSD /></SessionPSDProvider>);
   fireEvent.click(screen.getByRole('button', { name: 'Ouvrir Photopea dans l’atelier' }));
   etat.admin = false;
