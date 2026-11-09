@@ -33,7 +33,7 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[35mstudio-B12nprCW.css                                          [39m[1m[2m 50.82 kB[22m[1m[22m[2m │ gzip:  11.35 kB[22m
 [2m../dist/[22m[2massets/[22m[35mhistorique18-mqhKM3VK.css                                    [39m[1m[2m 60.09 kB[22m[1m[22m[2m │ gzip:  14.09 kB[22m
 [2m../dist/[22m[2massets/[22m[35mhistorique25-BsbmIVAX.css                                    [39m[1m[2m131.21 kB[22m[1m[22m[2m │ gzip:  28.46 kB[22m
-[2m../dist/[22m[2massets/[22m[35mindex-BV-cGnSe.css                                           [39m[1m[2m253.38 kB[22m[1m[22m[2m │ gzip:  51.80 kB[22m
+[2m../dist/[22m[2massets/[22m[35mindex-DZV-QAZC.css                                           [39m[1m[2m253.92 kB[22m[1m[22m[2m │ gzip:  51.91 kB[22m
 [2m../dist/[22m[2massets/[22m[36mpalette-BD11xRhy.js                                          [39m[1m[2m  0.22 kB[22m[1m[22m[2m │ gzip:   0.18 kB[22m
 [2m../dist/[22m[2massets/[22m[36mstate-BSGQTuwT.js                                            [39m[1m[2m  0.83 kB[22m[1m[22m[2m │ gzip:   0.49 kB[22m
 [2m../dist/[22m[2massets/[22m[36mimport-manuel-DBm64OQw.js                                    [39m[1m[2m  0.87 kB[22m[1m[22m[2m │ gzip:   0.55 kB[22m
@@ -46,7 +46,7 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[36mconstellation-CFzI8yRb.js                                    [39m[1m[2m 21.46 kB[22m[1m[22m[2m │ gzip:   7.31 kB[22m
 [2m../dist/[22m[2massets/[22m[36mIgloo-DnpezKdF.js                                            [39m[1m[2m 22.78 kB[22m[1m[22m[2m │ gzip:   9.91 kB[22m
 [2m../dist/[22m[2massets/[22m[36mAssistante-Cb7d9U8n.js                                       [39m[1m[2m 23.32 kB[22m[1m[22m[2m │ gzip:   8.78 kB[22m
-[2m../dist/[22m[2massets/[22m[36mIgloo-HTihZ01Z.js                                            [39m[1m[2m 25.31 kB[22m[1m[22m[2m │ gzip:  10.82 kB[22m
+[2m../dist/[22m[2massets/[22m[36mIgloo-C7GequVy.js                                            [39m[1m[2m 25.31 kB[22m[1m[22m[2m │ gzip:  10.82 kB[22m
 [2m../dist/[22m[2massets/[22m[36mCandidaturesGroupe-Cto49ZL3.js                               [39m[1m[2m 29.10 kB[22m[1m[22m[2m │ gzip:   9.37 kB[22m
 [2m../dist/[22m[2massets/[22m[36massistant-chambre-DSupRDd1.js                                [39m[1m[2m 35.17 kB[22m[1m[22m[2m │ gzip:  12.90 kB[22m
 [2m../dist/[22m[2massets/[22m[36mErrorBoundary-9aNWF-u4.js                                    [39m[1m[2m 40.25 kB[22m[1m[22m[2m │ gzip:  13.87 kB[22m
@@ -56,7 +56,7 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[36mhistorique18-7kcIOskW.js                                     [39m[1m[2m105.80 kB[22m[1m[22m[2m │ gzip:  32.57 kB[22m
 [2m../dist/[22m[2massets/[22m[36mstudio-DVNDxyky.js                                           [39m[1m[2m139.05 kB[22m[1m[22m[2m │ gzip:  44.78 kB[22m
 [2m../dist/[22m[2massets/[22m[36mhistorique25-BERVYLlG.js                                     [39m[1m[2m167.61 kB[22m[1m[22m[2m │ gzip:  54.90 kB[22m
-[2m../dist/[22m[2massets/[22m[36mindex-BtOVAS5I.js                                            [39m[1m[2m267.61 kB[22m[1m[22m[2m │ gzip:  87.53 kB[22m
+[2m../dist/[22m[2massets/[22m[36mindex-2tzaMNNF.js                                            [39m[1m[2m267.61 kB[22m[1m[22m[2m │ gzip:  87.53 kB[22m
 [2m../dist/[22m[2massets/[22m[36moffres-BxgIDO05.js                                           [39m[1m[2m369.17 kB[22m[1m[22m[2m │ gzip: 116.10 kB[22m
 [2m../dist/[22m[2massets/[22m[36mthree-igloo-DSiS3q4F.js                                      [39m[1m[2m493.72 kB[22m[1m[22m[2m │ gzip: 124.77 kB[22m
-[32m✓ built in 7.12s[39m
+[32m✓ built in 5.79s[39m
