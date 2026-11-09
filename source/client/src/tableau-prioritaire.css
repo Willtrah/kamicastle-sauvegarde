@@ -1,0 +1,10 @@
+/* M01 : ordre réel : indicateurs, veille, recherche, puis présentation. */
+.hero-dashboard { min-width:0; margin-bottom:28px; padding-bottom:24px; border-bottom:1px solid var(--line); }
+.hero .hero-dashboard .day-sheet { padding-top:0; }
+.hero-dashboard .hero-search-hub { margin-top:16px; }
+@media(max-width:699px) {
+  .shell .topbar { padding-top:0; padding-bottom:12px; margin-bottom:12px; gap:10px; }
+  .hero .hero-dashboard .day-sheet { padding-block:0 14px; gap:14px; }
+  .hero-dashboard { margin-bottom:24px; padding-bottom:20px; }
+  .hero-dashboard .veille-ligne { margin-top:0; }
+}

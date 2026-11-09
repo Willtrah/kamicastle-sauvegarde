@@ -1009,3 +1009,9 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - Demande du propriétaire : remboursement demandé, plus aucun crédit consommé (`THEIRSTACK_EN_PAUSE`). Les annonces déjà reçues restent affichées 7 jours. Mot-clé « clean-up » restreint à « clean-up animation » (un poste informatique était remonté).
 - 09 h 40 : réactivé à la demande du propriétaire (il sait que TheirStack voit la consommation et que le remboursement peut être refusé).
 - 11 h 55 : remboursement reçu (environ 45 €, soit 46,80 € moins les frais de paiement) : TheirStack remis en pause, plus aucun crédit utilisé.
+
+## 9 novembre 2026 — Codex — M01, tableau de bord mobile
+- Reprise des demandes et du plan partagé depuis essai-codex-visuel ; branche ancienne non fusionnée pour préserver les évolutions de main.
+- Région Tableau de bord avant le texte de présentation : vrais indicateurs, veille, recherche et villes ; pas de champs dupliqués ni réordonnancement CSS du clavier.
+- En-tête et espaces mobiles compacts ; modes bureau/lecture préservés. Fichiers actuels issus de main eee5be90.
+- Vérification CI puis captures sur cette branche à effectuer. Aucun déploiement ni changement de candidature.
