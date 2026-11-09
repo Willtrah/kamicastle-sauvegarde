@@ -57,7 +57,7 @@ Agent écrivain : Codex ; deux recherches indépendantes en lecture seule (outil
 - M07, premier lot : Retouche PSD dans la chambre privée, Photopea chargé sur clic seulement, pas de transmission automatique d'œuvres/secrets ; liens de secours et fermeture confirmée. Éditeur externe avec publicité possible, pas de marque blanche prétendue.
 - Table : temps d'exposition 1–240 images par dessin, lecture/export WebM suivant le timing ; projet JSON v2 téléchargeable/importable avec validation et confirmation ; migration v1 ; feuille d'exposition CSV. Copier/dupliquer préserve la tenue.
 - Format JSON propre à Kami ; CSV = timing sans dessins. Aucun import natif vers Harmony/TVPaint promis.
-- Contrôles ciblés : quatre scénarios de modèle exécutés localement et réussis (migration, aller-retour, timing et CSV, fichiers invalides). Cinquième test de composant : activation/fermeture de Photopea, confié à la CI de PR. Les vérifications automatiques existantes ne sont pas désactivées, pas de campagne de captures complète relancée.
+- Contrôles ciblés : quatre scénarios de modèle exécutés localement et réussis (migration, aller-retour, timing et CSV, fichiers invalides). Cinquième test de composant : activation/fermeture de Photopea, réussi dans la CI de PR. Les vérifications automatiques existantes ne sont pas désactivées, pas de campagne de captures complète relancée.
 - Pas de nouvelles dépendances, pas de secret configuré, pas d'achat, pas de déploiement.
 Aucun agent ne reste EN COURS à la fin de cette session.
 
@@ -69,4 +69,9 @@ M05 : pilote matériel conditionné à un terminal choisi ; ne pas s'abonner en 
 - UI mobile et bureau de la table, saisie de durée, import valide/invalide/annulé sans perte du travail courant ; sauvegarde locale v1/v2 ; copier et dupliquer une pose tenue.
 - Lecture et WebM en vrai navigateur : comparer le timing, pause, boucle, arrêt quand onglet masqué et mouvement réduit.
 - Chambre ouverte, navigation entre tiroirs et perte de documents tiers ; Photopea réel, ouverture/enregistrement d'un PSD autorisé, téléchargements, plein écran et lien de secours sur mobile. Aucun essai n'a encore prouvé la compatibilité de tous les navigateurs.
-- Examiner les retours CI (types/build et cinq tests ajoutés), puis recette générale regroupée avant publication. Mesures d'accessibilité/performance et revue de confidentialité finales.
+- Types/build et cinq tests ajoutés : réussis (workflow 42636046649). Recette générale regroupée restante avant publication. Mesures d'accessibilité/performance et revue de confidentialité finales.
+
+## Clôture technique du lot atelier
+PR nº87 : https://github.com/Willtrah/kamicastle-site/pull/87 — base codex/tableau-mobile (PR86), non fusionnée.
+Contrôles source : 4 tests du modèle + 1 test de composant réussis ; TypeScript/build et vérifications automatiques du dépôt réussis, workflow 42636046649. Un sélecteur de test utilisait une option d'une autre API ; corrigé avant clôture.
+Ces résultats ne valident pas encore les parcours navigateur listés pour M09, ni un fichier studio réel, ni le stylet distant.
