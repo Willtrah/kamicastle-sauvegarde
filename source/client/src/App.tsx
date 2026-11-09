@@ -262,6 +262,25 @@ export default function App() {
       <div className="astral-deck-unified">
         {/* Sillon lumineux bleu "Men in Black / Indestructibles" qui signe vers la droite */}
         <span className="deck-blue-signature-right" aria-hidden="true"/>
+        <section className="hero-outils" aria-label="Tableau de bord des opportunités">            <dl className="day-sheet">
+              <div><dt>Opportunités</dt><dd>{visibles.length}</dd></div>
+              <div><dt>Correspondances ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>
+              <div><dt>Meilleur score</dt><dd>{meilleur}<small>&nbsp;%</small></dd></div>
+              <div><dt>Dernière veille</dt><dd className="small">{collecteReelle??'À actualiser'}</dd></div>
+            </dl>
+            <VeilleLigne vue={veille} actualiser={actualiserVeille}/>
+            <div className="hero-search-hub" role="search" aria-label="Recherche rapide studio">
+              <div className="hub-input-wrap">
+                <span className="hub-icon"><SigneStudio type="cadre"/></span>
+                <input type="search" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Studio, poste ou logiciel…" aria-label="Rechercher un studio, poste ou logiciel"/>
+              </div>
+              <div className="hub-location-wrap">
+                <input type="text" value={f.lieu} onChange={e=>filtre('lieu',e.target.value)} placeholder="Ville ou pays…" aria-label="Filtrer par ville ou pays"/>
+              </div>
+              {(f.recherche||f.lieu||f.specialites.length>0||f.scoreMin>0||selection)&&<button type="button" className="hub-reset-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Tout afficher</button>}
+            </div>
+            <div className="villes-rapides" role="group" aria-label="Villes prioritaires"><span>Villes</span>{VILLES_PRIORITAIRES.filter(v=>v!=='Roubaix').map(v=><button key={v} type="button" aria-pressed={f.lieu===v} className={f.lieu===v?'is-active':''} onClick={()=>filtre('lieu',f.lieu===v?'':v)}>{v}</button>)}</div>
+        </section>
         <section className={`hero${sceneMode!=='astrolabe'?' hero-large':''}`}>
           <div className="hero-text">
             <p className="page-context">{ice?'Dimension de Glace · L’hiver en suspension':nexus?'Dimension Nexus · Un univers de possibles':<Ed k="hero.kicker" def="Animation 2D · Layout Posing · Vidéo Mapping"/>}</p>
@@ -286,25 +305,6 @@ export default function App() {
             <svg className="peg-bar" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect className="bar" x="0" y="10" width="600" height="16" rx="3"/><rect className="peg" x="186" y="4" width="54" height="12" rx="6"/><circle className="peg" cx="300" cy="10" r="9"/><rect className="peg" x="360" y="4" width="54" height="12" rx="6"/></svg>
           </div>
         </section>
-        <div className="hero-outils">            <dl className="day-sheet">
-              <div><dt>Opportunités</dt><dd>{visibles.length}</dd></div>
-              <div><dt>Correspondances ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>
-              <div><dt>Meilleur score</dt><dd>{meilleur}<small>&nbsp;%</small></dd></div>
-              <div><dt>Dernière veille</dt><dd className="small">{collecteReelle??'À actualiser'}</dd></div>
-            </dl>
-            <VeilleLigne vue={veille} actualiser={actualiserVeille}/>
-            <div className="hero-search-hub" role="search" aria-label="Recherche rapide studio">
-              <div className="hub-input-wrap">
-                <span className="hub-icon"><SigneStudio type="cadre"/></span>
-                <input type="search" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Studio, poste ou logiciel…" aria-label="Rechercher un studio, poste ou logiciel"/>
-              </div>
-              <div className="hub-location-wrap">
-                <input type="text" value={f.lieu} onChange={e=>filtre('lieu',e.target.value)} placeholder="Ville ou pays…" aria-label="Filtrer par ville ou pays"/>
-              </div>
-              {(f.recherche||f.lieu||f.specialites.length>0||f.scoreMin>0||selection)&&<button type="button" className="hub-reset-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Tout afficher</button>}
-            </div>
-            <div className="villes-rapides" role="group" aria-label="Villes prioritaires"><span>Villes</span>{VILLES_PRIORITAIRES.filter(v=>v!=='Roubaix').map(v=><button key={v} type="button" aria-pressed={f.lieu===v} className={f.lieu===v?'is-active':''} onClick={()=>filtre('lieu',f.lieu===v?'':v)}>{v}</button>)}</div>
-        </div>
         <section className="kami-stories-bar" aria-label="Filtrage par univers créatifs et centres d’intérêt">
           <div className="stories-header">
             <span className="stories-kicker"><Ed k="stories.kicker" def="Les univers créatifs"/></span>

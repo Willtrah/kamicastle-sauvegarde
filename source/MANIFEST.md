@@ -262,3 +262,7 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - `docs/ATELIER_PRO_CADRAGE.md` : inventaire de code et spécifications mobile/assistance professionnelle.
 - `../CLAUDE.md`, `AGENTS.md` : lecture et mise à jour du plan demandées aux agents.
 - `docs/JOURNAL.md` : bilan de session documentaire, aucune livraison fonctionnelle.
+
+### M01 — Tableau de bord prioritaire
+- `client/src/App.tsx` : région des indicateurs et de recherche avant le hero.
+- `client/src/atelier-finition.css` : séparation et rythme adaptés au nouvel ordre, en-tête mobile compact.

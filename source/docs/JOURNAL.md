@@ -289,3 +289,7 @@ Modèle :
 - M01/M03 : spécifications mobile et parcours de coaching rédigées ; aucune implémentation déclarée.
 - Contrôles : lecture des sources et cohérence documentaire ; pas de tests applicatifs relancés pour ces seuls documents. Aucun changement fonctionnel, aucun déploiement.
 - ARRÊT : M00 terminé, M02 audit de code terminé (recette d’usage restante), M01/M03 cadrés. Prochaine mission M01 puis enquête sourcée M04. Aucun agent ne reste engagé EN COURS par cette entrée.
+
+## 9 novembre 2026 — Codex — M01, tableau de bord en premier
+- Indicateurs, veille et recherche déplacés avant la présentation et la scène dans le DOM ; région accessible nommée. Priorité conservée aussi sur bureau ; aucune duplication des champs.
+- Espacements mobiles réduits. Validation en attente du workflow essai puis captures multi-largeurs. Aucun déploiement.

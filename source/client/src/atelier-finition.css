@@ -247,3 +247,12 @@
   .atelier-secondaire .atelier-hero { min-height:130px; padding:22px 24px; }
   .atelier-secondaire .atelier-id h1 { font-size:3.2rem; }
 }
+
+/* M01 : les chiffres et la recherche précèdent réellement la présentation. */
+.hero-outils { border-top:0; padding-top:0; padding-bottom:24px; margin-bottom:28px; border-bottom:1px solid var(--line); }
+@media (max-width:699px) {
+  .shell[data-page="today"] .topbar { gap:10px; padding-bottom:12px; margin-bottom:14px; }
+  .shell[data-page="today"] .astral-deck-unified { padding:18px 16px; }
+  .hero-outils { gap:14px; padding-top:0; padding-bottom:20px; margin-bottom:24px; }
+  .hero-outils .day-sheet { gap:14px; }
+}

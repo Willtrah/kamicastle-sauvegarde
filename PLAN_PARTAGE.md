@@ -13,7 +13,7 @@ Branche de travail : essai-codex-visuel. Rien dans ce plan ne prouve une mise en
 | ID | Mission | État au 9 novembre | Livrable et critère de fin |
 |---|---|---|---|
 | M00 | Conserver les demandes et préparer la passation | Fait pour cette session | Carnet versionné, présent plan et journal ; à entretenir à chaque session |
-| M01 | Tableau de bord en haut sur MOBILE | Cadré, code à faire | Spécification dans source/docs/ATELIER_PRO_CADRAGE.md ; statistiques visibles immédiatement après en-tête compact à 390×844 et accès direct recherche ; captures 320/360/390/430, aucun recouvrement par dock/navigation |
+| M01 | Tableau de bord en haut sur MOBILE | Implémenté sur branche, vérification en cours | Spécification dans source/docs/ATELIER_PRO_CADRAGE.md ; statistiques visibles immédiatement après en-tête compact à 390×844 et accès direct recherche ; captures 320/360/390/430, aucun recouvrement par dock/navigation |
 | M02 | Inventorier l'atelier actuel | Audit du code fait, usage à tester | Inventaire sourcé dans le cadrage ; recette sur appareil tactile et exports à compléter |
 | M03 | Définir l'assistance professionnelle | Première spécification faite | Parcours image + consigne + proposition + étapes + comparaison ; validation par cas réels avec l'artiste |
 | M04 | Enquête sur les outils de production actuels | À faire | Comparatif daté, sources officielles et témoignages de production, versions/licences/formats/coûts ; usages Ankama vérifiés séparément, jamais supposés |
@@ -23,10 +23,13 @@ Branche de travail : essai-codex-visuel. Rien dans ce plan ne prouve une mise en
 | M08 | Achever la finition visuelle du site entier | Première passe ancienne, recette à reprendre | Toutes routes et thèmes, clavier, mouvement réduit, petits écrans ; inspecter captures/recette.json et images sur branche, corriger puis refaire captures sur commit final |
 | M09 | Vérification et livraison | À faire | Types, tests, build, parcours privé simulé et public, PR propre sans captures/dist de CI inutiles ; déploiement et contrôle du site servi si publication autorisée |
 
-## Point d'arrêt exact
+## Point d'arrêt précédent
 Cette session a produit M00, le bilan de code M02 et les cadrages M01/M03.
 Aucun code produit, abonnement, envoi de fichier professionnel ni déploiement effectué cette session.
 La première passe visuelle historique est sur cette branche, non déclarée terminée : le journal JOA-016 attend encore sa clôture. Ne pas confondre ses anciens résultats avec une vérification actuelle.
 
 ## Prochaine action recommandée
 Prendre M01 : inspecter le DOM actuel dans App.tsx et l'ordre hero / hero-outils. Réorganiser réellement l'ordre mobile, sans simple décalage visuel qui contredit l'ordre clavier. Capturer avant/après et confirmer l'espace visible. Puis M04, avec recherche externe documentée, avant tout choix de fournisseur ou matériel.
+
+## Session M01 — 9 novembre 2026
+Codex : tableau de bord déplacé dans l’ordre réel du DOM avant le hero, région nommée, espacements mobiles réduits. Vérifications CI et captures à suivre. Aucun déploiement.
