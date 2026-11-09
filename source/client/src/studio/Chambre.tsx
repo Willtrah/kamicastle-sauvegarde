@@ -14,6 +14,7 @@ import { TiroirComptes } from './Comptes';
 const Courrier = lazy(() => import('./Courrier'));
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
 const RetouchePSD = lazy(() => import('./RetouchePSD'));
+const MonTravail = lazy(() => import('./MonTravail'));
 const TiroirAssistante = lazy(() => import('./Assistante'));
 import { playPorteChambreSound } from '../utils/sound';
 
@@ -513,6 +514,7 @@ const TIROIRS_ATELIER = [
   ['mots', 'Mes mots', '✎'],
   ['dessin', 'Dessiner', '✐'],
   ['psd', 'Retouche PSD', ''],
+  ['travail', 'Mon travail', ''],
   ['idees', 'Boîte à idées', '☁'],
   ['commissions', 'Commissions', '✦'],
   ['comptes', 'Mes comptes emploi', '✉'],
@@ -632,6 +634,7 @@ function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingE
           {tiroir === 'idees' && <TiroirIdees />}
           {tiroir === 'mots' && <TiroirMots />}
           {tiroir === 'dessin' && <Suspense fallback={<p className="muted">Allumage de la table…</p>}><TableLumineuse /></Suspense>}
+          {tiroir === 'travail' && <Suspense fallback={<p>Ouverture du dossier de travail…</p>}><MonTravail ouvrirCle={() => changerTiroir('cle')} /></Suspense>}
           {tiroir === 'psd' && <Suspense fallback={<p>Préparation de l’espace de retouche…</p>}><RetouchePSD /></Suspense>}
           {tiroir === 'ambiance' && <TiroirAmbiance />}
           {tiroir === 'commissions' && <TiroirCommissions />}

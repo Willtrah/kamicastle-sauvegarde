@@ -43,3 +43,11 @@ Le studio garde ses règles de confidentialité ; le propriétaire du site ne pe
 - Annotation localisée, référence horodatée et étapes vérifiables.
 - Génération image/vidéo séparée une fois les coûts et conditions validés.
 Trois recettes finales : diagnostic d'un plan, mouvement court de personnage, correction sous délai. Pas d'essai avec fichier professionnel non autorisé.
+
+## Premier parcours implémenté — poursuite du 9 novembre 2026
+La spécification ci-dessus reste la cible complète. Le lot courant implémente :
+- studio/MonTravail.tsx + coachingModel.ts : dossier et référence locale facultative, consentement, analyse et export Markdown.
+- planete/coaching.php via api.php?a=coaching : une seule image JPEG transmise en base64, aucun téléchargement d'URL, aucun outil web ou pouvoir du site ; modèle et quotas existants, coût d'usage compté.
+- La réponse est validée côté serveur puis côté client ; texte rendu par React, aucun HTML généré exécuté. Aucun stockage automatique de ce dossier ; journal d'erreur générique.
+- L'image d'origine est réencodée avant envoi (orientation appliquée, métadonnées exclues), référence limitée à 1280 px et 240000 caractères base64 côté client. Validation serveur : JPEG réel et 300000 caractères au plus.
+Restent conversation suivie, repères/annotations sur l'image, stockage privé de dossiers et génération visuelle/vidéo. Le premier parcours ne prétend pas les fournir. Essais avec fournisseur simulé seulement ; modèle réel/configuration à vérifier lors de M09 avec un média autorisé.

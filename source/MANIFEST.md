@@ -360,3 +360,11 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 | client/src/studio/tableModel.ts, tableModel.test.ts | Expositions, timeline/CSV, projet v2 et migration v1 ; quatre tests ciblés |
 | client/src/studio/TableLumineuse.tsx, table-lumineuse.css | Timing, lecture/export, transfert JSON et confirmation |
 | ../PLAN_PARTAGE.md, docs/JOURNAL.md | États des missions, preuves et contrôles reportés |
+
+## Poursuite atelier — 9 novembre 2026
+- client/src/studio/SessionPSD.tsx, RetouchePSD.tsx, retouche-psd.css, main.tsx : éditeur persistant au-dessus des routes, réduction, reprise et fermeture.
+- client/src/studio/MonTravail.tsx, mon-travail.css, coachingModel.ts, api.ts, Chambre.tsx : premier coaching de travail et export du dossier, tiroir privé.
+- client/public/planete/coaching.php, planete/api.php : analyse multimodale sans outils, auth/quotas/coût et absence de stockage du dossier.
+- client/src/studio/RetouchePSD.test.tsx, MonTravail.test.tsx, tests/coaching.php : cinq scénarios ciblés hors service payant.
+- ../.github/workflows/verifier-pr.yml : lint et scénarios PHP de coaching ajoutés aux contrôles existants.
+- ../PLAN_PARTAGE.md, docs/ARCHITECTURE_COACHING_ATELIER.md, docs/JOURNAL.md : état, limites et reprise.

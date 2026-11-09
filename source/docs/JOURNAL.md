@@ -1032,3 +1032,12 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - Contrôles : quatre tests du modèle exécutés localement (mêmes scénarios que tableModel.test.ts, Node24 au lieu de Vitest pour ce lancement), tous réussis ; test Photopea jsdom ajouté, à exécuter par CI avec types/build. Pas de dépendance ajoutée, pas de batterie manuelle de captures relancée.
 - Limites : terminal local sans réseau/proxy accessible, pas de React/TypeScript installés ; contrôle des composants/build confié à la CI existante. Les parcours navigateur, export réel WebM et PSD mobile restent explicitement à M09.
 - ARRÊT : enquêtes M04/M05 documentées ; M07 premier lot sur branche, M06 coaching multimodal à développer. Aucun agent laissé EN COURS, aucun déploiement.
+
+## 9 novembre 2026 — Codex — Poursuite M06 et session PSD persistante
+- Demande : poursuivre le plan. Source codex/atelier-professionnel, PR87 empilée sur PR86, aucun déploiement.
+- PSD : provider monté au-dessus des routes, session réduite conservée ; fermeture confirmée et destruction sur verrouillage de la chambre. Test de même iframe après changement de rubrique.
+- M06 : MonTravail (brief/logiciel/cadence/contraintes, une référence préparée localement), consentement et envoi volontaire, analyse structurée et dossier Markdown téléchargeable. Pas d'historique automatique ni génération visuelle dans ce premier parcours.
+- Backend coaching dédié : POST, origine/clé de chambre, image JPEG réellement validée et bornée, quota, appel Anthropic sans outils ni pouvoirs d'évolution. Aucun brief/référence/résultat dans la mémoire ou les journaux applicatifs, erreurs fournisseur réduites à des codes génériques ; comptage du coût même en sortie tronquée.
+- Route nouvelle séparée : pas de modification des pouvoirs de Super Kami existants, aucune clé exposée ou ajoutée. Coût selon les tarifs existants ; pas de plafond monétaire prétendu.
+- Contrôles ciblés préparés : deux scénarios React, trois scénarios PHP hors réseau avec fournisseur simulé ; ajout du lint PHP et de ces scénarios au workflow de PR existant. Terminal local sans PHP ni dépendances, vérification confiée à la CI. Recette navigateur complète gardée pour M09.
+- Aucun appel IA payant ni fichier professionnel envoyé. ARRÊT : code implémenté et CI à lire ; résultats définitifs dans PLAN_PARTAGE.md. Pas d'agent laissé EN COURS.

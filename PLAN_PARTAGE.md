@@ -24,7 +24,7 @@ Cette décision remplace l'exigence historique de lancer types, tests complets e
 | M03 | Définir l'assistance professionnelle | Architecture détaillée, implémentation coaching restante | Parcours image + consigne + proposition + étapes + comparaison ; validation par cas réels avec l'artiste |
 | M04 | Enquête sur les outils de production actuels | Comparatif sourcé terminé, sélection à confirmer selon studio | Comparatif daté, sources officielles et témoignages de production, versions/licences/formats/coûts ; usages Ankama vérifiés séparément, jamais supposés |
 | M05 | Étude infrastructure et investissements | Scénarios et prix documentés ; pilote et devis restants | Trois scénarios : navigateur, poste cloud GPU, poste physique distant ; devis datés, coût mensuel, stockage, latence/stylet/mobile, sécurité et limites |
-| M06 | Prototype privé de coaching IA | À faire après M03 et choix technique | Import volontaire image/référence, analyse, étapes et proposition ; suppression, quotas, coût visible ; aucun fichier professionnel envoyé sans autorisation |
+| M06 | Prototype privé de coaching IA | Premier parcours image + texte implémenté, validation simulée à finaliser | Import volontaire image/référence, analyse, étapes et proposition ; suppression, quotas, coût visible ; aucun fichier professionnel envoyé sans autorisation |
 | M07 | Moderniser dessin et animation | Premier lot implémenté sur branche : PSD, timing, projets ; recette finale restante | Choix justifié entre évolution interne et outils connectés ; formats professionnels, calques/timeline/références selon besoin ; import/export réellement testés |
 | M08 | Achever la finition visuelle du site entier | Première passe ancienne, recette à reprendre | Toutes routes et thèmes, clavier, mouvement réduit, petits écrans ; inspecter captures/recette.json et images sur branche, corriger puis refaire captures sur commit final |
 | M09 | Vérification et livraison | À faire | Types, tests, build, parcours privé simulé et public, PR propre sans captures/dist de CI inutiles ; déploiement et contrôle du site servi si publication autorisée |
@@ -48,7 +48,7 @@ M04 et M05 ont maintenant leur première étude sourcée (voir ci-dessous). Aucu
 ## Contrôles regroupés pour M09
 À exécuter une fois les changements stabilisés : suite complète, types/build, recette des parcours modifiés, mobile/bureau, dock privé, clavier/zoom et contrôle après publication. Les résultats déjà acquis restent consignés ; ne répéter que si une modification les remet en cause.
 
-## Point d'arrêt exact — session atelier du 9 novembre 2026
+## Historique — première session atelier du 9 novembre 2026
 Agent écrivain : Codex ; deux recherches indépendantes en lecture seule (outils / infrastructure), synthèse et changements de code par Codex.
 - M02 réactualisé sur le code courant : table, Pose clé, Super Kami, génération Higgsfield existante et tiroirs privés. Profil existant exploité pour éviter les doublons de logiciels.
 - M04 : [comparatif des outils](source/docs/ENQUETE_OUTILS_ATELIER.md), sources officielles, prix observés et limites ; pas de preuve suffisante du pipeline actuel de Wakfu.
@@ -61,7 +61,7 @@ Agent écrivain : Codex ; deux recherches indépendantes en lecture seule (outil
 - Pas de nouvelles dépendances, pas de secret configuré, pas d'achat, pas de déploiement.
 Aucun agent ne reste EN COURS à la fin de cette session.
 
-## Prochaine mission de développement
+## Missions prévues à la session précédente
 M06 : construire le dossier de travail privé et l'endpoint de coaching image + texte, sans permissions d'évolution du site ; envoi volontaire, coût/plafond, diagnostic structuré, annotations. Génération visuelle séparée après devis. Réutiliser l'architecture documentée.
 M05 : pilote matériel conditionné à un terminal choisi ; ne pas s'abonner en supposant la pression stylet compatible.
 
@@ -78,5 +78,28 @@ Ces résultats ne valident pas encore les parcours navigateur listés pour M09, 
 
 ## Points relevés par la relecture indépendante
 - Aucun blocage identifié dans le modèle de timing, la migration ou le transfert de projet. Le JSON v2 n'est pas lisible par l'ancien code en cas de retour arrière ; conserver une copie du projet v1 avant remplacement.
-- **À corriger avant publication du tiroir PSD :** le dialogue de fermeture protège le bouton « Fermer », mais changer de rubrique/tiroir peut démonter l'iframe et perdre les documents non téléchargés. beforeunload ne couvre pas la navigation interne. Mettre en place une garde de navigation ou une session d'éditeur conservée ; ne pas déclarer cette protection terminée. L'avertissement actuel reste visible.
+- **Point identifié puis traité dans la session suivante :** le dialogue de fermeture protège le bouton « Fermer », mais changer de rubrique/tiroir peut démonter l'iframe et perdre les documents non téléchargés. beforeunload ne couvre pas la navigation interne. La session conservée est désormais implémentée (voir état courant ci-dessous) ; conserver la vérification en navigateur dans M09. L'avertissement actuel reste visible.
 - Formats confirmés : [Harmony PNG/PSD](https://docs.toonboom.com/help/harmony-25/premium/import/about-bitmap-image.html), [TVPaint import image/séquence/PSD](https://doc.tvpaint.com/docs/import-export/handling-projects-in-depth/load-an-image-animation), [TVPaint instances/exposition](https://doc.tvpaint.com/docs/animation-advanced-functions/animator-panel).
+
+## État courant et point de reprise — poursuite du 9 novembre 2026
+Écrivain : Codex ; relecture d'architecture PHP en lecture seule par un agent, sans accès payant.
+- PSD : SessionPSDProvider monté au-dessus des routes ; un clic ouvre l'éditeur, « Réduire et garder ouvert » masque sans détruire l'iframe. Changer de page/tiroir conserve la même session. Fermeture explicite confirmée ; verrouiller la chambre termine la session pour confidentialité, avertissement visible.
+- M06 : tiroir « Mon travail », brief, logiciel/version, cadence, contraintes, référence fixe facultative ; aperçu préparé sur l'appareil, envoi seulement après consentement et clic. Conseils structurés : observations/incertitudes, étapes, timing proposé, contrôles et limites ; export du dossier en Markdown.
+- Backend dédié planete/coaching.php, route POST a=coaching : origine + clé de chambre, validation d'une référence JPEG bornée (1280 px, 300000 caractères base64), quota existant, modèle configuré. Aucune URL de référence téléchargée.
+- Aucun outil de navigation web, de candidature ou de modification du site dans cette analyse. Aucun brief/image/résultat conservé automatiquement côté application serveur ; seul le compteur de coût existant est mis à jour. Le fournisseur reçoit l'envoi consenti selon ses conditions.
+- Coût calculé d'après usage et tarifs déjà configurés dans le code ; quota de requêtes, PAS plafond monétaire garanti. Annuler l'attente ne garantit pas l'annulation de la facture.
+- Source locale sans PHP/dépendances React ; cinq scénarios ciblés confiés à la CI existante : session PSD conservée/fermée, consentement coaching, accès/validation/quota PHP, construction privée multimodale/coût, erreurs sans journalisation du dossier.
+- Aucun appel réel à une IA payante, aucun média professionnel envoyé, aucune clé changée, aucune publication.
+Aucun agent laissé EN COURS en fin de session.
+
+### Suite après ce lot
+1. Vérifier le résultat CI et corriger tout défaut bloquant ; résultat à consigner ici.
+2. M09 : essai navigateur de session PSD et un dossier autorisé avec le modèle réellement configuré ; contrôler le timing conseillé, le coût, les erreurs et les téléchargements.
+3. M06 suivant : conversation sur plusieurs échanges, annotations sur référence, dossiers privés récupérables ; génération image/vidéo séparée et chiffrée (toujours absente de ce lot).
+4. M05 : pilote stylet et poste distant, sans achat automatique.
+
+### Contrôles M09 restant pour la poursuite
+- Mobile/desktop : réduire PSD, naviguer, reprendre même document ; fermeture et verrouillage, plein écran, clavier.
+- JPEG depuis Android/iOS : orientation, transparence aplatie sur blanc, réduction de poids et refus d'un fichier trop gros/incorrect.
+- API réelle : modèle compatible image/JSON, quotas et estimation de coût, résultat utile sur une référence autorisée ; pas de promesse de compétence parfaite.
+- Annulation/lenteur/changement de page pendant analyse : messages et absence de doublons. Le dossier de coaching n'est pas autosauvegardé : il faut télécharger les conseils.
