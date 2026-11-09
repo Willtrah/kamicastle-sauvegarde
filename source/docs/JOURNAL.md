@@ -1019,3 +1019,5 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - Carnet et plan partagé ajoutés à cette branche ; AGENTS racine les rend découvrables. Audit atelier et cadrage transmis, non présentés comme des fonctionnalités livrées.
 - Limites : dock privé non testé, iOS réel/zoom200%/Lighthouse non mesurés ; Lecture minimal conserve le masquage historique des statistiques. Aucune modification de candidatures, aucun déploiement.
 - ARRÊT : M01 implémenté et recette publique effectuée ; reste fusion/publication et contrôle en ligne, puis M04 et réinventaire M02 actuel.
+
+- Clôture recette M01 : rapport final 11/11, aucune erreur ; PR propre nº86, workflow de vérification 42628943206 réussi. Aucun blocage actif, publication restante.

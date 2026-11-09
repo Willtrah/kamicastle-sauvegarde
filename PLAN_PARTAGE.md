@@ -29,12 +29,12 @@ Correction portée sur main eee5be90, sans reprendre la refonte ancienne d’oct
 - 283 tests / 31 fichiers réussis ; TypeScript et build réussis sur le code final.
 - Captures Chromium : 320/360/390/430 × 844 et bureau 1440 × 844 ; clair, Nexus, Glace, Sakura, Studio et Bureau à 390 px. Les indicateurs finissent à environ y=287 px à 390 px en immersif, et y=303 px à 320 px.
 - Aucune image manquante ni débordement horizontal sur les 11 captures. Les scripts API sont simulés indisponibles : aucun envoi ni authentification réelle.
-- Le script a initialement signalé à tort le mode Bureau, qui masque volontairement la présentation. Son assertion a été adaptée ; résultat final à retrouver dans captures/recette.json sur la branche de preuves.
+- Le script a initialement signalé à tort le mode Bureau, qui masque volontairement la présentation. Son assertion a été adaptée ; recette finale : 11 contrôles et 11 captures, zéro erreur, zéro débordement, zéro image manquante (captures/recette.json sur la branche de preuves).
 - Contrôles non réalisés : chambre ouverte/dock privé, navigateur iOS réel, zoom 200 %, Lighthouse, mode Lecture minimal (masquage historique des statistiques conservé).
 - Aucun déploiement. Les anciens résultats de essai-codex-visuel ne valident pas main actuel.
 - M02 reste un audit du code d’octobre : réinventorier l'atelier actuel avant M07.
 Aucun agent n'est laissé EN COURS par cette session.
 
 ## Prochaine action
-Vérifier/fusionner la PR de codex/tableau-mobile après checks et contrôler le site servi ; ne pas fusionner les branches de captures ou essai-codex-visuel.
+Fusionner la PR nº86 (checks réussis : workflow 42628943206) et contrôler le site servi ; ne pas fusionner les branches de captures ou essai-codex-visuel.
 Puis M04 : enquête professionnelle sourcée, et actualisation M02 sur le code courant. Aucun fournisseur ni équipement acheté.
