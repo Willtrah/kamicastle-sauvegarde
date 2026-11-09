@@ -2091,9 +2091,5 @@
       "ordreDOM": true
     }
   ],
-  "erreurs": [
-    {
-      "message": "Tableau avant présentation"
-    }
-  ]
+  "erreurs": []
 }
