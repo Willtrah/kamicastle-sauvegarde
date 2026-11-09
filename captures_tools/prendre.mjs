@@ -29,8 +29,9 @@ try {
   await capture(page,'m01-'+width+'-'+mode);await measure(page,'m01-'+width+'-'+mode);
   const d=await page.evaluate(()=>{const dashboard=document.querySelector('.hero-dashboard'),intro=document.querySelector('.hero-text > .intro'),stats=dashboard.querySelector('.day-sheet,.bureau-indicateurs');return {largeur:innerWidth,hautTableau:dashboard.getBoundingClientRect().top,basIndicateurs:stats?.getBoundingClientRect().bottom,hautPresentation:intro.getBoundingClientRect().top,hauteurEcran:innerHeight,ordreDOM:!!(dashboard.compareDocumentPosition(intro)&Node.DOCUMENT_POSITION_FOLLOWING)};});
   report.checks.push({mission:'M01',mode,...d});save();
-  assert(d.ordreDOM && d.hautTableau<d.hautPresentation,'Tableau avant présentation');
-  if(mode!=='bureau')assert(d.basIndicateurs<d.hauteurEcran,'Indicateurs visibles au premier écran');
+  assert(d.ordreDOM,'Ordre DOM du tableau avant la présentation');
+  if(mode!=='bureau')assert(d.hautTableau<d.hautPresentation,'Tableau avant présentation visible');
+  assert(d.basIndicateurs<d.hauteurEcran,'Indicateurs visibles au premier écran');
   await context.close();
  }
 } catch(e) {report.erreurs.push({message:e.message});}
