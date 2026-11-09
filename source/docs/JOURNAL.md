@@ -1021,3 +1021,14 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - ARRÊT : M01 implémenté et recette publique effectuée ; reste fusion/publication et contrôle en ligne, puis M04 et réinventaire M02 actuel.
 
 - Clôture recette M01 : rapport final 11/11, aucune erreur ; PR propre nº86, workflow de vérification 42628943206 réussi. Aucun blocage actif, publication restante.
+
+## 9 novembre 2026 — Codex — M02/M04/M05 et premier lot M07
+- Reprise du plan partagé et de la préférence du propriétaire : contrôles ciblés pendant le développement, recette complète regroupée avant livraison. Branche codex/atelier-professionnel basée sur codex/tableau-mobile (PR86 ouverte, non fusionnée).
+- Deux sous-missions de recherche en lecture seule : outils de production et infrastructure ; un seul écrivain de code. Sources primaires et URLs détaillées dans ENQUETE_OUTILS_ATELIER.md et INFRASTRUCTURE_ATELIER.md ; profils existants Harmony/TVPaint/Blender/Kitsu pris en compte.
+- Choix : ne pas supposer le pipeline actuel de Wakfu, ne pas promettre pression stylet Android via Parsec/DCV ; Shadow/tablette à piloter, AWS iframe pour écrans supportés, PC distant option durable. Aucun abonnement ni devis matériel inventé.
+- M03/M06 : architecture coaching séparée des pouvoirs de modifier le site ; analyse visuelle et génération distinctes, coût/envoi volontaire/retention à implémenter, aucun appel IA payé réalisé.
+- M07 : Photopea via iframe officielle après clic, dans la chambre privée ; sortie PSD et lien de secours, fermeture confirmée. L'intégration tierce optionnelle répond à la demande d'outils professionnels ; aucune ressource Photopea chargée avant activation, aucune œuvre ni clé envoyée automatiquement par Kami. Publicité possible du service gratuite.
+- Table : tenue 1–240 images/dessin, playback et WebM adaptés, copie/duplication du timing ; export/import de projet JSON v2 avec migration v1, limites strictes et confirmation avant remplacement ; export CSV de feuille d'exposition. Pas de prétendue compatibilité des formats Kami avec les fichiers natifs de studio.
+- Contrôles : quatre tests du modèle exécutés localement (mêmes scénarios que tableModel.test.ts, Node24 au lieu de Vitest pour ce lancement), tous réussis ; test Photopea jsdom ajouté, à exécuter par CI avec types/build. Pas de dépendance ajoutée, pas de batterie manuelle de captures relancée.
+- Limites : terminal local sans réseau/proxy accessible, pas de React/TypeScript installés ; contrôle des composants/build confié à la CI existante. Les parcours navigateur, export réel WebM et PSD mobile restent explicitement à M09.
+- ARRÊT : enquêtes M04/M05 documentées ; M07 premier lot sur branche, M06 coaching multimodal à développer. Aucun agent laissé EN COURS, aucun déploiement.

@@ -13,6 +13,7 @@ import { MemoireKami, ReglageGithub, ReglageHiggsfield } from './Pouvoirs';
 import { TiroirComptes } from './Comptes';
 const Courrier = lazy(() => import('./Courrier'));
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
+const RetouchePSD = lazy(() => import('./RetouchePSD'));
 const TiroirAssistante = lazy(() => import('./Assistante'));
 import { playPorteChambreSound } from '../utils/sound';
 
@@ -511,6 +512,7 @@ const TIROIRS_ATELIER = [
   ['mur', 'Le mur', '❖'],
   ['mots', 'Mes mots', '✎'],
   ['dessin', 'Dessiner', '✐'],
+  ['psd', 'Retouche PSD', ''],
   ['idees', 'Boîte à idées', '☁'],
   ['commissions', 'Commissions', '✦'],
   ['comptes', 'Mes comptes emploi', '✉'],
@@ -630,6 +632,7 @@ function Piece({ headingRef, offres = [] }: { headingRef: RefObject<HTMLHeadingE
           {tiroir === 'idees' && <TiroirIdees />}
           {tiroir === 'mots' && <TiroirMots />}
           {tiroir === 'dessin' && <Suspense fallback={<p className="muted">Allumage de la table…</p>}><TableLumineuse /></Suspense>}
+          {tiroir === 'psd' && <Suspense fallback={<p>Préparation de l’espace de retouche…</p>}><RetouchePSD /></Suspense>}
           {tiroir === 'ambiance' && <TiroirAmbiance />}
           {tiroir === 'commissions' && <TiroirCommissions />}
           {tiroir === 'carnet' && <TiroirCarnet />}

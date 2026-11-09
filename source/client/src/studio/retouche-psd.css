@@ -1,0 +1,22 @@
+.retouche-psd { min-width:0; color:var(--ink); }
+.retouche-psd-repere { color:var(--graphite); font-size:.85rem; }
+.retouche-psd h2 { font:italic 400 clamp(2rem,4vw,3.2rem)/1.1 'Instrument Serif',serif; margin:8px 0 18px; }
+.retouche-psd p { line-height:1.65; }
+.retouche-psd-accueil { display:grid; grid-template-columns:110px minmax(0,1fr); gap:28px; padding:28px; border:1px solid var(--line); border-radius:20px; background:var(--sheet); margin-block:24px; }
+.retouche-psd-calques { position:relative; align-self:center; height:120px; }
+.retouche-psd-calques span { position:absolute; width:80px; height:80px; border:1px solid var(--kraft); border-radius:8px; background:var(--sheet); transform:rotate(-12deg); }
+.retouche-psd-calques span:nth-child(2) { top:14px; left:10px; border-color:var(--cobalt); transform:rotate(2deg); }
+.retouche-psd-calques span:nth-child(3) { top:28px; left:20px; transform:rotate(12deg); }
+.retouche-psd-commandes,.retouche-psd-confirmation { display:flex; flex-wrap:wrap; gap:12px; margin-block:20px; }
+.retouche-psd-confirmation p { flex:1 0 100%; margin:0; }
+.retouche-psd-espace { height:78dvh; min-height:480px; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--sheet); }
+.retouche-psd-espace:fullscreen { height:100dvh; width:100%; border:0; border-radius:0; }
+.retouche-psd-espace iframe { display:block; width:100%; height:100%; border:0; }
+.retouche-psd-note { font-size:.88rem; color:var(--graphite); }
+.retouche-psd-liens { display:flex; flex-wrap:wrap; gap:8px 24px; }
+.retouche-psd-liens a { display:inline-flex; align-items:center; min-height:44px; color:var(--cobalt); }
+.retouche-psd .btn { min-height:44px; white-space:normal; }
+@media(max-width:600px) {
+  .retouche-psd-accueil { grid-template-columns:minmax(0,1fr); padding:22px; gap:12px; }
+  .retouche-psd-calques { height:100px; }
+}
