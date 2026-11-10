@@ -1,3 +1,5 @@
+> **PRIORITÉ CRÉATIVE ABSOLUE :** lire [MISSION_BETA.md](MISSION_BETA.md). Le propriétaire demande « LE MEILLEUR SITE DU MONDE », avec **Codex/Astra + Claude Fable dernière version accessible + Higgsfield**, liberté totale de reconstruction dans la BÊTA et parité fonctionnelle avec l'original.
+
 # PASSATION DISPONIBLE DIRECTEMENT SUR GITHUB
 
 Branche : codex/reprise-pc-beta. Aucun ZIP nécessaire.
