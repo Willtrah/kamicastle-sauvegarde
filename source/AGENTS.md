@@ -27,7 +27,7 @@ Spécification complète : `docs/MISSION.md`. Sources autorisées : `docs/SOURCE
 
 ## 3. Coordination entre les deux agents
 - **Un seul agent travaille à la fois.** Si `docs/JOURNAL.md` indique une étape « EN COURS » d’un autre agent, s’arrêter et le signaler.
-- Au début de chaque tâche : lire `AGENTS.md`, `docs/JOURNAL.md`, puis exécuter `git status`. Si l’arbre n’est pas propre, le signaler avant de modifier quoi que ce soit.
+- Au début de chaque tâche : lire `AGENTS.md`, `docs/JOURNAL.md`, `docs/CARNET_DU_PROPRIETAIRE.md` (idées et consignes notées par le propriétaire, à réaliser), puis exécuter `git status`. Si l’arbre n’est pas propre, le signaler avant de modifier quoi que ce soit.
 - À la fin de chaque tâche :
   1. ajouter une entrée dans `docs/JOURNAL.md` (date, agent, modèle, ce qui a été fait, tests lancés et résultats, ce qui reste) ;
   2. faire un commit Git clair : `etape-0X: <résumé>`.
