@@ -37,6 +37,8 @@ Les sources ci-dessus sont des références documentaires. Aucun skill tiers du 
 
 ## Brief de reprise pour Fable
 
+Les trois messages à coller dans Fable sont réunis dans [MESSAGES_FABLE.md](MESSAGES_FABLE.md).
+
 1. Lis `MISSION_BETA.md`, `REPRISE_PC.md`, `PLAN_PARTAGE.md`, les consignes du dépôt et la matrice. Ouvre l’Original et Banc-titre sur le même jeu de données. Pars d’une tâche métier et d’une œuvre dont l’usage est autorisé. Garde le retour à l’Original évident sur toute route.
 2. Oppose au Banc-titre deux compositions lisibles. La première fait du **Mur** une projection commentée d’œuvres réelles. La seconde fait de la **Chambre** le poste de travail et ramène la veille à une décision rapide. Examine les trois sur mobile et sur bureau. Choisis une composition par usage et consigne les sacrifices. Pour la veille, tester la recherche et la compréhension d’un score. Pour le Mur, retrouver une œuvre et ses crédits. Pour la Chambre, reprendre un dossier, joindre une référence avec accord, annoter, obtenir un conseil et exporter.
 3. Construis une seule interaction signature complète. Exemple : au premier geste sur un pivot, le calque se sépare et une feuille d’exposition explique la tenue de la pose. Le même geste est accessible au clavier et le résultat reste lisible sans animation. Relie l’étude à la table de travail. Vérifie que les couleurs, les lignes et le rythme ressemblent à une table d’animation même sans les effets de décor.
