@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { lirePresentation, type Presentation } from './components/PresentationSite';
+import { BancTitre, BasculerVersion, CadreScene, appliquerVersionKami, ecrireVersionKami, lireVersionKami } from './beta/BancTitre';
 import { SignatureKami } from './components/SignatureKami';
 import { GlypheAtelier } from './components/GlypheAtelier';
 import { ambianceEnPause, reglerPauseAmbiance, EVENEMENT_AMBIANCE } from './components/FondCinema';
@@ -107,6 +108,14 @@ function Oeil({ouvert}:{ouvert:boolean}){return <svg className="eye" viewBox="0 
 function Perforations(){return <span className="perfs" aria-hidden="true"><i/><b/><i/></span>;}
 
 export default function App() {
+  const [version, setVersion] = useState(lireVersionKami);
+  const beta = version === 'beta';
+  const basculerVersion = () => {
+    const suivante = beta ? 'originale' : 'beta';
+    ecrireVersionKami(suivante);
+    appliquerVersionKami(suivante);
+    setVersion(suivante);
+  };
   const [presentation,setPresentation]=useState<Presentation>(lirePresentation);
   const immersif=presentation==='immersif';
   useEffect(()=>{document.documentElement.dataset.presentation=presentation;try{localStorage.setItem('kami-presentation-v2',presentation);}catch{/* mémoire seule */}},[presentation]);
@@ -330,6 +339,7 @@ export default function App() {
       <header className="topbar">
         <span className="topbar-identite"><SignatureKami poseCle={pertinentes>0} animation={immersif&&!enBureau}/><span><strong className={`nom-site-texte${contenu.site.nom.trim().toLowerCase()==='kami'?' est-nom-defaut':''}`}><Ed k="site.nom" def="Kami"/></strong><Ed k="topbar.titre" def="Observatoire Studio"/> · <strong>Joanna Albert</strong></span></span>
         <div className="topbar-actions">
+          <BasculerVersion beta={beta} onClick={basculerVersion}/>
           {immersif&&<RaccourcisDimensions ambiance={ambianceV2} onAmbiance={choisirAmbiance}/>}
           <TiroirAmbiance immersif={immersif} ambiance={ambianceV2} onAmbiance={choisirAmbiance}
             onOuvert={setPortailOuvert}
@@ -348,11 +358,12 @@ export default function App() {
         <span className="deck-blue-signature-right" aria-hidden="true"/>
         <section className={`hero${sceneMode!=='astrolabe'?' hero-large':''}`}>
           <div className="hero-text">
+            {beta&&<p className="beta-ardoise"><strong>Banc-titre</strong><span>Veille et atelier</span></p>}
             <h1 tabIndex={-1} ref={heading}><Ed k="hero.titre" def={titres.today??'Opportunités du jour'}/></h1>
             <section className="hero-dashboard" aria-label="Tableau de bord des opportunités">
             {enBureau?<IndicateursBureau total={toutes.length} nouvelles={nouvelles} selection={sauvees} premiereVisite={!visitePrecedente.current}/>:<dl className="day-sheet">
               <div><dt>Opportunités</dt><dd>{visibles.length}</dd></div>
-              <div><dt>Correspondances ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>
+              <div><dt>{beta?'Score':'Correspondances'} ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>
               <div><dt>Meilleur score</dt><dd>{meilleur}<small>&nbsp;%</small></dd></div>
               <div><dt>Dernière veille</dt><dd className="small">{collecteReelle??'À actualiser'}</dd></div>
             </dl>}
@@ -369,13 +380,17 @@ export default function App() {
             </div>
             <div className="villes-rapides" role="group" aria-label="Villes prioritaires"><span>Villes</span>{VILLES_PRIORITAIRES.filter(v=>v!=='Roubaix').map(v=><button key={v} type="button" aria-pressed={f.lieu===v} className={f.lieu===v?'is-active':''} onClick={()=>filtre('lieu',f.lieu===v?'':v)}>{v}</button>)}</div>
             </section>
-            {immersif&&!enBureau&&<MotKami court="auto" as="p"/>}
+            {!beta&&immersif&&!enBureau&&<MotKami court="auto" as="p"/>}
             <p className="page-context">{eden?'Sanctuaire Sakura · Éden de Kami & Carpes Koï':ice?'Dimension de Glace · Blizzard, Quartz & Aurores':nexus?'Dimension Nexus · Un univers de possibles':<Ed k="hero.kicker" def="Animation 2D · Layout Posing · Vidéo Mapping"/>}</p>
             <p className="intro">{`${pluriel(toutes.length,'opportunité à explorer','opportunités à explorer')}, dont `}<strong>{pluriel(pertinentes,'belle correspondance','belles correspondances')}</strong>{nouvelles>0?` (${pluriel(nouvelles,'nouvelle','nouvelles')})`:''}. Un prochain chapitre à dessiner.</p>
-            <div className="hero-paths"><a className="btn primary" href="#offres">Explorer les offres <span aria-hidden="true">↗</span></a><a className="hero-atelier hero-salaires" href="#salaires">Les salaires publiés</a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier <span aria-hidden="true">✧</span></a><a className="hero-atelier" href="#atelier/table">Table lumineuse 24 ips <span aria-hidden="true">✎</span></a><a className="hero-atelier" href="#atelier/pose-cle">Jeu Pose clé</a></div>
+            <div className="hero-paths">
+              {beta&&pertinentes>0&&<a className="btn primary" href="#offres" onClick={()=>filtre('scoreMin', Math.max(seuil, f.scoreMin))}>Voir les correspondances <span aria-hidden="true">↗</span></a>}
+              <a className={beta&&pertinentes>0?'hero-atelier':'btn primary'} href="#offres">Explorer les offres <span aria-hidden="true">↗</span></a><a className="hero-atelier hero-salaires" href="#salaires">Les salaires publiés</a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier <span aria-hidden="true">✧</span></a><a className="hero-atelier" href="#atelier/table">Table lumineuse 24 ips <span aria-hidden="true">✎</span></a><a className="hero-atelier" href="#atelier/pose-cle">Jeu Pose clé</a>
+            </div>
 
           </div>
-          {immersif&&!enBureau&&<div className={`stage${sceneMode!=='astrolabe'?' est-large':''}`}>
+          {beta&&immersif&&!enBureau&&<BancTitre/>}
+          {immersif&&!enBureau&&<CadreScene beta={beta}><div className={`stage${sceneMode!=='astrolabe'?' est-large':''}`}>
             <div className="stage-mode-switch" role="group" aria-label="Mode de visualisation 3D">
               <button type="button" className={sceneMode==='astrolabe'?'is-active':''} aria-pressed={sceneMode==='astrolabe'} onClick={()=>setSceneMode('astrolabe')}>✦ Astrolabe 3D</button>
               <button type="button" className={sceneMode==='planete'?'is-active':''} aria-pressed={sceneMode==='planete'} onClick={()=>setSceneMode('planete')}>◌ Planète orbitale</button>
@@ -390,7 +405,7 @@ export default function App() {
               {sceneMode==='igloo'&&ice?<Suspense fallback={<div className="igloo igloo-repli"><p><strong>L’igloo des offres</strong>Le froid s’installe…</p></div>}><Igloo offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='sanctuaire'?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Sanctuaire Sakura</strong>Les cerisiers fleurissent…</p></div>}><SanctuaireKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='kami'?<Suspense fallback={<div className="kami-planete kami-repli"><p><strong>Planète Kami</strong>La planète se réveille…</p></div>}><PlaneteKami offres={toutes} depuisVisite={visitePrecedente.current??null}/></Suspense>:sceneMode==='astrolabe'||sceneMode==='igloo'?<Kami poseCle={pertinentes>0} offres={visibles}/>:sceneMode==='planete'?<Planete offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])}/>:<Hologramme999 offres={toutes} ice={ice} selected={f.specialites.length===1?f.specialites[0]:undefined} onSelect={s=>filtre('specialites',f.specialites.length===1&&f.specialites[0]===s?[]:[s])} nexus={nexus} onNexus={ouvert=>{if(ouvert!==nexus)basculerNexus(true);}} onPlaneteKami={()=>setSceneMode('kami')} onPosesCles={()=>filtre('scoreMin',seuil)} teinte={teinte} onTeinte={ecrireTeinteVisiteur}/>}
             </div>
             <svg className="peg-bar" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect className="bar" x="0" y="10" width="600" height="16" rx="3"/><rect className="peg" x="186" y="4" width="54" height="12" rx="6"/><circle className="peg" cx="300" cy="10" r="9"/><rect className="peg" x="360" y="4" width="54" height="12" rx="6"/></svg>
-          </div>}
+          </div></CadreScene>}
         </section>
         {!enBureau&&<section className="kami-stories-bar" aria-label="Filtrage par univers créatifs et centres d’intérêt">
           <div className="stories-header">
@@ -434,7 +449,7 @@ export default function App() {
       {presentation!=='lecture'&&!enBureau&&<Pellicule offres={toutes} depuisVisite={visitePrecedente.current??null} onToutVoir={()=>{setTri('recent');setF(filtresInitiaux);setSelection(false);location.hash='#offres';}}/>}
       </>:(page==='atelier'||page==='chambre')?null:<section className="page-heading"><p className="page-context">{page==='offres'?`${visibles.length} résultat(s) dans la sélection`:page==='detail'?'Feuille d’exposition 24 ips':page==='salaires'?'Rémunérations publiées':'Atelier Studio'}</p><h1 tabIndex={-1} ref={heading}>{titres[page]}</h1>{page==='offres'&&<VeilleLigne vue={veille} actualiser={actualiserVeille}/>}</section>}
       {page==='atelier'&&<Atelier sous={sousRoute} headingRef={heading}/>}
-      {page==='chambre'&&<Chambre headingRef={heading} offres={toutes}/>}
+      {page==='chambre'&&<Chambre headingRef={heading} offres={toutes} beta={beta}/>}
       {(page==='today'||page==='offres')&&<div className="board">
         <section className={`filters${filtersOpen?' is-expanded':''}`} aria-label="Filtrer les offres">
           <div className="filtres-rapides"><input type="search" className="recherche-rapide" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Poste, studio, logiciel…" aria-label="Rechercher une offre"/>

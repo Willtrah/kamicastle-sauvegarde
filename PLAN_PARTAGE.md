@@ -110,3 +110,10 @@ Aucun agent laissé EN COURS en fin de session.
 - Le problème de perte de session PSD lors d'un changement de rubrique est corrigé par conservation du même iframe au-dessus des routes, et testé avec démontage du tiroir. La fermeture explicite et le verrouillage terminent volontairement la session.
 - Le premier parcours de coaching sait appeler le modèle configuré avec texte + image fixe et afficher des conseils ; **aucune analyse réelle payante n'a été exécutée depuis cette session de développement**, aucun média professionnel transmis. Compatibilité/utilité sur le serveur réel encore à vérifier dans M09.
 - Point de reprise : garder le lot non publié jusqu'à la recette prévue ; puis avancer sur dossiers récupérables/conversation et annotations. La génération de démonstrations visuelles/vidéo reste un lot séparé non implémenté.
+
+## M10 · Banc-titre et passation à Fable · 10 novembre 2026
+
+- **Implémenté localement** sur la base `cf358eee` de `codex/reprise-pc-beta`. Bascule en un clic, étude du pivot sur 24 images, veille prioritaire, raccourcis et verrouillage de la chambre. La version d’origine reste le point d’entrée par défaut. Aucune publication.
+- **Vérifié** TypeScript, build Vite et parcours Chromium ciblés à 320, 390 et 1 440 px. Compte et médias privés simulés. La recette générale M09 reste à exécuter sur la suite stabilisée.
+- **Cadré** matrice des fonctions et revue comparative des 24 fichiers archivés. Le lot M06 de dossiers et annotations reste candidat, isolé dans `work/archive-dev` sur ce PC. Voir [la matrice](source/docs/MATRICE_PARITE_BETA.md).
+- **Transmis dans les fichiers** sélection des Reels et brief de reprise. Le propriétaire confie désormais à Fable la suite de la BÊTA et les essais Higgsfield. [Passation](source/docs/PASSATION_BETA_FABLE.md)

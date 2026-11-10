@@ -368,3 +368,9 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - client/src/studio/RetouchePSD.test.tsx, MonTravail.test.tsx, tests/coaching.php : cinq scénarios ciblés hors service payant.
 - ../.github/workflows/verifier-pr.yml : lint et scénarios PHP de coaching ajoutés aux contrôles existants.
 - ../PLAN_PARTAGE.md, docs/ARCHITECTURE_COACHING_ATELIER.md, docs/JOURNAL.md : état, limites et reprise.
+
+## Banc-titre · 10 novembre 2026
+
+- `client/src/beta/BancTitre.tsx`, `banc-titre.css`, `atelier-beta.css` : bascule, étude du mouvement, surfaces BÊTA et styles d’atelier.
+- `client/src/App.tsx`, `main.tsx`, `studio/Chambre.tsx` : intégration à l’application, liens vers les correspondances et raccourcis privés.
+- `docs/MATRICE_PARITE_BETA.md`, `docs/PASSATION_BETA_FABLE.md`, `docs/SKILLS_EXTERNES.md` : parité, tri des Reels, sources, accès et suite de la recette.

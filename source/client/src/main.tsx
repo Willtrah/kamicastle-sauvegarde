@@ -12,9 +12,13 @@ import './immersion.css';
 import './lecture.css';
 import './sobriete.css';
 import './tableau-prioritaire.css';
+import './beta/banc-titre.css';
+import './beta/atelier-beta.css';
+import { appliquerVersionKami, lireVersionKami } from './beta/BancTitre';
 import { demarrerSobriete } from './utils/sobriete';
 import { lirePresentation } from './components/PresentationSite';
 document.documentElement.dataset.presentation=lirePresentation();
+appliquerVersionKami(lireVersionKami());
 // Sobriété graphique : niveau posé avant le premier rendu (téléphone ou appareil lent : même rendu, moins de pixels).
 demarrerSobriete();
 // Préférence avant le premier rendu : identique à App, aucun flash de thème.

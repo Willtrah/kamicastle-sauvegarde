@@ -1041,3 +1041,11 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - Route nouvelle séparée : pas de modification des pouvoirs de Super Kami existants, aucune clé exposée ou ajoutée. Coût selon les tarifs existants ; pas de plafond monétaire prétendu.
 - Contrôles ciblés préparés : deux scénarios React, trois scénarios PHP hors réseau avec fournisseur simulé ; ajout du lint PHP et de ces scénarios au workflow de PR existant. Terminal local sans PHP ni dépendances, vérification confiée à la CI. Recette navigateur complète gardée pour M09.
 - Aucun appel IA payant ni fichier professionnel envoyé. ARRÊT : code implémenté et CI à lire ; résultats définitifs dans PLAN_PARTAGE.md. Pas d'agent laissé EN COURS.
+
+## 10 novembre 2026 · Codex avec revue GPT-6 Astra · M10 Banc-titre
+
+- Récupération vérifiée des sources de `cf358eee` et comparaison des 24 fichiers de passation. Aperçu Vite en local, proxy vers la production désactivé dans la configuration de recette.
+- Bascule partageable par URL et retour en un clic. Étude SVG manipulable, accès direct aux correspondances, raccourcis de travail et verrouillage dans la chambre BÊTA. L’Original reste l’entrée par défaut.
+- TypeScript sans erreur, build Vite réussi. Recette Chromium ciblée à 320, 390 et 1 440 px. Parcours privés avec compte fictif et appels isolés. Recette M09 complète reportée après consolidation.
+- Reels : 623 MP4 inventoriés, 564 légendes triées et 66 clips examinés sur planches. Détails, références primaires et brief dans `PASSATION_BETA_FABLE.md`.
+- Lot M06 candidat séparé. Fable doit reprendre la BÊTA et Higgsfield selon la dernière instruction du propriétaire. La session Fable a demandé une connexion. Aucun rendu Higgsfield, aucune dépense, aucun push distant.
