@@ -1049,3 +1049,4 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - TypeScript sans erreur, build Vite réussi. Recette Chromium ciblée à 320, 390 et 1 440 px. Parcours privés avec compte fictif et appels isolés. Recette M09 complète reportée après consolidation.
 - Reels : 623 MP4 inventoriés, 564 légendes triées et 66 clips examinés sur planches. Détails, références primaires et brief dans `PASSATION_BETA_FABLE.md`.
 - Lot M06 candidat séparé. Fable doit reprendre la BÊTA et Higgsfield selon la dernière instruction du propriétaire. La session Fable a demandé une connexion. Aucun rendu Higgsfield, aucune dépense, aucun push distant.
+- Le propriétaire a fourni le prompt BUILD après la sélection. Texte exact, lien officiel Higgsfield MCP et brief d’essai local à trois poses consignés dans `PASSATION_BETA_FABLE.md`. Mise à jour documentaire.
