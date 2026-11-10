@@ -1051,3 +1051,4 @@ Procédure cron : docs/INSTALLATION_CRON_SUPER_KAMI.md. Ne pas relancer des cand
 - Lot M06 candidat séparé. Fable doit reprendre la BÊTA et Higgsfield selon la dernière instruction du propriétaire. La session Fable a demandé une connexion. Aucun rendu Higgsfield, aucune dépense, aucun push distant.
 - Le propriétaire a fourni le prompt BUILD après la sélection. Texte exact, lien officiel Higgsfield MCP et brief d’essai local à trois poses consignés dans `PASSATION_BETA_FABLE.md`. Mise à jour documentaire.
 - Trois messages prêts à coller dans Fable ajoutés dans `MESSAGES_FABLE.md`. Ils séparent la reprise créative, l’essai Higgsfield et la recette de l’atelier.
+- À la demande du propriétaire, ces briefs et le prompt BUILD ont été consolidés en un message unique dans `MESSAGES_FABLE.md`.

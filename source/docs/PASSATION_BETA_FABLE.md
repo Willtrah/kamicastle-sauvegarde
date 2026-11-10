@@ -37,7 +37,7 @@ Les sources ci-dessus sont des références documentaires. Aucun skill tiers du 
 
 ## Brief de reprise pour Fable
 
-Les trois messages à coller dans Fable sont réunis dans [MESSAGES_FABLE.md](MESSAGES_FABLE.md).
+Le [message unique à coller dans Fable](MESSAGES_FABLE.md) réunit la mission, le prompt BUILD, l’essai Higgsfield et la recette.
 
 1. Lis `MISSION_BETA.md`, `REPRISE_PC.md`, `PLAN_PARTAGE.md`, les consignes du dépôt et la matrice. Ouvre l’Original et Banc-titre sur le même jeu de données. Pars d’une tâche métier et d’une œuvre dont l’usage est autorisé. Garde le retour à l’Original évident sur toute route.
 2. Oppose au Banc-titre deux compositions lisibles. La première fait du **Mur** une projection commentée d’œuvres réelles. La seconde fait de la **Chambre** le poste de travail et ramène la veille à une décision rapide. Examine les trois sur mobile et sur bureau. Choisis une composition par usage et consigne les sacrifices. Pour la veille, tester la recherche et la compréhension d’un score. Pour le Mur, retrouver une œuvre et ses crédits. Pour la Chambre, reprendre un dossier, joindre une référence avec accord, annoter, obtenir un conseil et exporter.
