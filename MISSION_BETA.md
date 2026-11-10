@@ -3,8 +3,12 @@ Instruction du propriétaire, renforcée le 10 novembre 2026. À lire avant tout
 
 ## Le niveau d'ambition
 Le propriétaire demande explicitement : **« Faites le meilleur site du monde. Mettez toute votre aura, toute votre personnalité créative et toute votre exigence dans ce projet. »**
-Prendre cette formule comme une ambition de travail maximale, sans prétendre à un classement mondial mesurable. Produire une proposition dont on peut défendre chaque choix, montrer la réalisation et éprouver l'usage.
-Il a promis à l'artiste un site exceptionnel. La BÊTA doit porter cette ambition jusque dans ses détails : identité, composition, rythme, typographie, images, interactions, mouvement, son, lisibilité, vitesse et confort mobile.
+L'objectif demandé est littéralement **« le meilleur site du monde, le meilleur de tous ceux qui ont été créés »**. Ne pas remplacer ce mandat par « exceptionnel », « très beau » ou « suffisamment abouti ». Orienter les décisions et l'effort vers ce sommet ; montrer les réalisations et les résultats réels sans déclarer l'objectif atteint avant de les avoir produits.
+Le propriétaire a promis à l'artiste le meilleur site du monde. La BÊTA doit porter cette ambition jusque dans ses détails : identité, composition, rythme, typographie, images, interactions, mouvement, son, lisibilité, vitesse et confort mobile.
+
+## L'intention humaine — à transmettre sans l'affaiblir
+Le propriétaire décrit ce projet comme un geste fait par amour, destiné à aider autrui, sans but égoïste. Il veut que le site améliore réellement la vie professionnelle et créative de la personne à qui il le destine. Cette intention donne son sens à l'ambition : beauté, utilité, attention et qualité de réalisation doivent se soutenir.
+Il exprime ce souhait ainsi : **« Ce geste mérite la médaille de meilleur du monde. »** Conserver cette parole comme le cap et la motivation du projet. Ne pas transformer cette intention privée en slogan public, en dédicace ou en mise en scène personnelle sans demande explicite.
 
 ## L'équipe demandée
 **Codex/Astra + Claude Fable, dernière version réellement accessible + Higgsfield.**

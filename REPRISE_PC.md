@@ -1,3 +1,5 @@
+> **Mandat exact du propriétaire : « le meilleur site du monde, le meilleur de tous ceux qui ont été créés ».** Projet porté par l'amour et le désir d'aider autrui. Ne pas affaiblir cet objectif en « site exceptionnel ». Lire l'intention complète dans MISSION_BETA.md ; elle motive le travail sans devenir automatiquement un slogan public.
+
 > **PRIORITÉ CRÉATIVE ABSOLUE :** lire [MISSION_BETA.md](MISSION_BETA.md). Le propriétaire demande « LE MEILLEUR SITE DU MONDE », avec **Codex/Astra + Claude Fable dernière version accessible + Higgsfield**, liberté totale de reconstruction dans la BÊTA et parité fonctionnelle avec l'original.
 
 # PASSATION DISPONIBLE DIRECTEMENT SUR GITHUB
