@@ -5,6 +5,7 @@ import { FeuxDeFee, Polaroid, Sceau, Visionneuse } from './Decors';
 
 const TableLumineuse = lazy(() => import('./TableLumineuse'));
 const PoseCle = lazy(() => import('./PoseCle'));
+const SablierNexus = lazy(() => import('../beta/SablierNexus'));
 
 // La table lumineuse apparaît dès qu'elle est prête (mettre TABLE_PRETE à true).
 const TABLE_PRETE = true;
@@ -12,6 +13,7 @@ const ONGLETS = ([
   ['', 'Le mur'],
   ['table', 'Table lumineuse'],
   ['pose-cle', 'Pose clé (jeu)'],
+  ['sablier', 'Sablier de séance'],
   ['commissions', 'Commissions'],
   ['apropos', 'À propos'],
 ] as const).filter(([id]) => id !== 'table' || TABLE_PRETE);
@@ -170,6 +172,11 @@ export function Atelier({ sous, headingRef }: { sous: string; headingRef: RefObj
       {actif === 'pose-cle' && (
         <Suspense fallback={<p className="muted atelier-chargement">Le pantin se met en place…</p>}>
           <PoseCle />
+        </Suspense>
+      )}
+      {actif === 'sablier' && (
+        <Suspense fallback={<p className="muted atelier-chargement">Allumage du sablier Nexus…</p>}>
+          <SablierNexus />
         </Suspense>
       )}
       {actif === 'commissions' && <Commissions />}

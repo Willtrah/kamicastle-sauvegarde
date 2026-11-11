@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { lirePresentation, type Presentation } from './components/PresentationSite';
 import { BancTitre, BasculerVersion, CadreScene, appliquerVersionKami, ecrireVersionKami, lireVersionKami } from './beta/BancTitre';
+import { ChateauPapier } from './beta/ChateauPapier';
 import { SignatureKami } from './components/SignatureKami';
 import { GlypheAtelier } from './components/GlypheAtelier';
 import { ambianceEnPause, reglerPauseAmbiance, EVENEMENT_AMBIANCE } from './components/FondCinema';
@@ -389,6 +390,7 @@ export default function App() {
             </div>
 
           </div>
+          {beta&&immersif&&!enBureau&&<ChateauPapier/>}
           {beta&&immersif&&!enBureau&&<BancTitre/>}
           {immersif&&!enBureau&&<CadreScene beta={beta}><div className={`stage${sceneMode!=='astrolabe'?' est-large':''}`}>
             <div className="stage-mode-switch" role="group" aria-label="Mode de visualisation 3D">
