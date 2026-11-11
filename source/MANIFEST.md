@@ -374,3 +374,8 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 - `client/src/beta/BancTitre.tsx`, `banc-titre.css`, `atelier-beta.css` : bascule, étude du mouvement, surfaces BÊTA et styles d’atelier.
 - `client/src/App.tsx`, `main.tsx`, `studio/Chambre.tsx` : intégration à l’application, liens vers les correspondances et raccourcis privés.
 - `docs/MATRICE_PARITE_BETA.md`, `docs/PASSATION_BETA_FABLE.md`, `docs/SKILLS_EXTERNES.md` : parité, tri des Reels, sources, accès et suite de la recette.
+
+## Passation Fable / Nexus / Blender — 11 novembre 2026
+
+- `docs/PASSATION_FABLE_NEXUS_BLENDER_2026-11-11.md` : message unique, référence ASCII examinée, direction Nexus à explorer, état Blender MCP et limites matérielles réelles.
+- `../CARNET_PROJET.md`, `../PLAN_PARTAGE.md`, `docs/JOURNAL.md` : demande du propriétaire, installation locale, vérification en lecture seule et point de reprise ; aucun changement du code du site.

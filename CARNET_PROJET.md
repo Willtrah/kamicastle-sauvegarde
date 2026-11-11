@@ -42,3 +42,11 @@ Réserver la suite complète, les contrôles multi-écrans et la recette génér
 Consigner chaque contrôle reporté dans le plan avec son périmètre et son état. Un contrôle non exécuté ne doit jamais être annoncé comme réussi. Garder les contrôles immédiats nécessaires pour un changement sensible (données, accès, envois, paiements).
 Cette décision remplace l'exigence historique de lancer types, tests complets et build avant chaque commit. Elle ne supprime pas la validation finale.
 
+## Demande du 11 novembre 2026 — Nexus immersif et passation à Fable
+
+Le propriétaire confie la reconstruction de la BÊTA à Fable, dans la dernière version réellement accessible, avec son accès Higgsfield annoncé illimité. Il demande à Codex un message unique portant toute l'ambition du projet et cite expressément le Reel local `Reels/64480625398_DfW-F-foqaB.mp4` comme inspiration pour Nexus.
+
+Le message et l'analyse visuelle sont conservés dans `source/docs/PASSATION_FABLE_NEXUS_BLENDER_2026-11-11.md`. Ils proposent une matière de caractères qui construit volumes, lumière et repères utiles. Ce sont des propositions à réaliser et critiquer, pas une nouvelle BÊTA déjà livrée. L'accès illimité, sa durée et les modèles couverts sont à confirmer dans Higgsfield ; aucune dépense supplémentaire autorisée.
+
+Blender a été installé et relié au serveur MCP local en mode sans interface ; lecture de scène réussie sans modification. L'interface graphique est bloquée par le GPU/pilote actuel. Le mode sans interface débloque une base de travail, sans constituer une validation de rendu, d'export ou d'usage depuis Claude Code. Détails et reprise dans le plan.
+
