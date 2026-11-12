@@ -84,7 +84,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 |---|---|---|---|
 | 11 | chateau-glace-veille | video | Boucle d'accueil glace et référence de matière. |
 | 13 | chateau-sakura-veille | video | Boucle d'accueil sakura et référence de matière. |
-| 14 | chateau-nexus-affiche | image | Architecture nexus, image principale et repli sans WebGL. |
 | 15 | chateau-nexus-veille | video | Boucle d'accueil nexus et référence de matière. |
 | 16 | chateau-bureau-affiche | image | Architecture bureau, image principale et repli sans WebGL. |
 | 17 | transition-nuit-glace | video | Étude de changement de dimension nuit vers glace. |
@@ -292,3 +291,30 @@ Sauvegarde confirmée : [nouveaux fichiers et catalogue](https://chatgpt.com/lib
 ```
 
 - Qualité : Image regardée : temple de papier vermillon et bleu nuit, fleurs de cerisier aux bords et base lumineuse cohérentes ; silhouette nette et matières mates. Sept portes visibles (une haute, trois médianes, trois basses) au lieu des six demandées, avec disposition différente de la référence : ne pas utiliser comme carte définitive des six accès. Mesure Pillow : 2752×1536 ; ratio et cadrage CSS à contrôler. Aucune personne ni texte lisible repérés.
+
+## Affiche architecture Nexus terminée
+
+### chateau-nexus-affiche — completed
+
+- ID : `642fbbcb-41e1-4f18-98ad-d647cd3ae1d7` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_154822_642fbbcb-41e1-4f18-98ad-d647cd3ae1d7.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "Reinterpret the reference castle as a fortress built from many tiny disconnected ivory paper strokes and punctuation-like geometric marks, recognizable castle silhouette and tactile layered paper volume, cold-white light, very dark void, no readable words or sentences. Maintain the reference camera angle, round glowing light-table base and consistent navigation landmarks: six small doors in fixed recognizable positions, each a distinct muted colour. This is an original interface environment, not an artist portfolio piece. Architecture occupies the middle 60 percent with 12 percent safe margins on all sides. Clear readable miniature silhouette and beautiful crafted material, deep aubergine studio background. No people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : forteresse faite de petits traits et bandes de papier ivoire disjoints, silhouette lisible sur fond sombre, base lumineuse cohérente. Sept portes visibles (une haute, trois médianes, trois basses) au lieu des six demandées ; utiliser comme référence de matière, pas comme placement définitif des six accès. Aucun texte lisible ni personnage repérés. Mesure Pillow : 2752×1536 ; sommet proche du bord, cadrage et contraste UI à vérifier.
