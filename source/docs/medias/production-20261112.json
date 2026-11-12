@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:49:06.389Z",
+  "updated_at": "2026-11-12T15:49:56.058Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1683,7 +1683,9 @@
       "web_file": "chateau-sakura-affiche.webp",
       "archive_library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
       "archive_filename": "Kami_BETA_medias_20261112_1620.zip",
-      "integration_status": "reference_only_navigation_mismatch"
+      "integration_status": "reference_only_navigation_mismatch",
+      "size_bytes": 6725775,
+      "web_size_bytes": 115060
     },
     {
       "key": "chateau-sakura-veille",
