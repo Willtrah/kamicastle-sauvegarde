@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:09:25.201Z",
+  "updated_at": "2026-11-12T16:09:35.171Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2058,7 +2058,21 @@
         "prompt": "Fixed camera on the round paper animator light table. Two groups of miniature paper architecture pieces, one evoking ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky, the other faceted folded blue-white paper crystal palace, translucent tracing-paper spires and cold turquoise light, gently revolve a quarter turn around one another and assemble into the exact final hybrid reference castle. Preserve gravity, crisp paper edges and six clear door landmarks. End on a two-second stable hold of the final castle. No continuous orbit, no unrelated objects or character, no readable text. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
       "reference_key": null,
-      "end_reference_key": "fusion-nuit-glace-affiche"
+      "end_reference_key": "fusion-nuit-glace-affiche",
+      "attempts": [
+        {
+          "at": "2026-11-12T16:09:35.171Z",
+          "status": "rejected_rate_limit",
+          "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+          "job_submitted": false
+        }
+      ],
+      "last_attempt": {
+        "at": "2026-11-12T16:09:35.171Z",
+        "status": "rejected_rate_limit",
+        "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+        "job_submitted": false
+      }
     },
     {
       "key": "fusion-nuit-sakura-affiche",
@@ -2421,7 +2435,7 @@
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T16:04:00.345Z"
+    "checked_at": "2026-11-12T16:09:27.280Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
