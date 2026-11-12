@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:51:08.741Z",
+  "updated_at": "2026-11-12T17:51:36.389Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2880,14 +2880,14 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "started_at": "2026-11-12T17:08:10Z",
-    "lease_until": "2026-11-12T17:58:10Z",
-    "note": "Reprise exclusive Glace–Sakura ; une seule génération active, délai maximal de production 45 minutes."
+    "lease_until": "2026-11-12T17:51:36.389Z",
+    "released_at": "2026-11-12T17:51:36.389Z",
+    "note": "Aucun job actif. Les 21 images de la file, dont les dix affiches de fusion, sont terminées. Il reste 20 vidéos planned. Seedance 2.0 refuse encore explicitement par 429 sans job ; dernier refus chateau-glace-veille. Reprendre les vidéos prêtes après temporisation, strictement use_unlim true et une à la fois ; ne jamais recréer une image terminée."
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T17:49:54.119Z",
-    "unlim_available": true
+    "unlim_available": true,
+    "checked_at": "2026-11-12T17:51:36.389Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
@@ -2958,6 +2958,32 @@
       "credits": 10,
       "archive_library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
       "pc_available": false
+    },
+    {
+      "started_at": "2026-11-12T17:08:10Z",
+      "ended_at": "2026-11-12T17:51:36.389Z",
+      "completed_keys": [
+        "fusion-glace-sakura-affiche",
+        "fusion-glace-nexus-affiche",
+        "fusion-glace-bureau-affiche",
+        "fusion-sakura-nexus-affiche",
+        "fusion-sakura-bureau-affiche",
+        "fusion-nexus-bureau-affiche"
+      ],
+      "submitted_active_key": null,
+      "credits": 10,
+      "archive_library_file_id": "libfile_4db0c41129188191b72b3f60f7e8ee45",
+      "pc_available": false
     }
-  ]
+  ],
+  "production_summary": {
+    "queue_completed": 25,
+    "queue_planned": 20,
+    "image_completed": 21,
+    "fusion_images_completed": 10,
+    "active_jobs": 0,
+    "remaining_video_count": 20,
+    "checked_at": "2026-11-12T17:51:36.389Z",
+    "video_backend": "rate_limit_reached, aucun job nouveau accepté"
+  }
 }
