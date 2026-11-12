@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:39:28.879Z",
+  "updated_at": "2026-11-12T16:40:14.687Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2283,8 +2283,15 @@
       "submitted_at": "2026-11-12T16:31:55.620Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_163155_6de957e1-fd94-401e-b8de-bdbcf06b47a4.png",
       "terminal_at": "2026-11-12T16:39:06.694Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T16:39:06.694Z"
+      "qa": "Image regardée : château unique de traits et fragments de papier ivoire avec toits vermillon/bleu nuit, étoiles et lunes suspendues, deux anneaux entrelacés à l'avant. Matières fusionnées lisibles ; sept portes au lieu des six demandées. Mesure Pillow : 2752×1536 ; aucun personnage ni texte lisible repérés. Garder comme référence d'ambiance ; parité de navigation et cadrage UI encore à valider.",
+      "completed_at": "2026-11-12T16:39:06.694Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-nuit-nexus-affiche.png",
+      "web_file": "fusion-nuit-nexus-affiche.webp",
+      "archive_library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
+      "archive_filename": "Kami_BETA_medias_20261112_1705.zip",
+      "integration_status": "reference_only_navigation_mismatch"
     },
     {
       "key": "fusion-nuit-nexus-assemblage",
