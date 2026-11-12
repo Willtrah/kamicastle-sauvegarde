@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:26:29.546Z",
+  "updated_at": "2026-11-12T14:26:47.241Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1238,7 +1238,7 @@
       "key": "ciel-glace-mobile",
       "type": "video",
       "use": "Fond téléphone Glace.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "seedance_2_0",
         "resolution": "1080p",
@@ -1276,7 +1276,11 @@
             "value": "bba95e32-690f-4d9c-9bc5-328ed06f9437"
           }
         ]
-      }
+      },
+      "actual_model": "seedance_2_0",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_140345_84b26c9c-9488-4448-91b5-4ff30ffbdf84.mp4",
+      "completed_at": "2026-11-12T14:26:47.241Z",
+      "qa": "Terminé ; examen visuel et mesure technique à faire."
     },
     {
       "key": "ciel-sakura-mobile-poster",
