@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T19:38:26.850Z",
+  "updated_at": "2026-11-12T19:38:28.700Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2025,7 +2025,7 @@
       "key": "mur-projection-allumage",
       "type": "video",
       "use": "Démonstration vidéo mapping et accès aux œuvres.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "seedance_2_0",
         "resolution": "1080p",
@@ -2074,7 +2074,11 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T18:37:02.323Z"
+      "submitted_at": "2026-11-12T18:37:02.323Z",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_183701_02b7f185-90dd-4924-aa91-a3e8d4e5dcbb.mp4",
+      "terminal_at": "2026-11-12T19:38:28.700Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T19:38:28.700Z"
     },
     {
       "key": "atelier-vue-eclatee-poster",
