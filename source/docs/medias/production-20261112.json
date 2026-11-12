@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:41:47.961Z",
+  "updated_at": "2026-11-12T17:42:37.410Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2766,8 +2766,15 @@
       "submitted_at": "2026-11-12T17:34:05.394Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_173403_47bd61f6-5cf8-4822-b544-7f4c601502f9.png",
       "terminal_at": "2026-11-12T17:41:37.668Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T17:41:37.668Z"
+      "qa": "Image regardée : un temple-atelier unique associe toits japonais vermillon/bleu nuit, fleurs roses et grande baie de studio, base ambrée et motif d'anneaux à l'avant. Six portes colorées visibles en deux rangées de trois. Affiche fixe, sans particules repérées. Mesure Pillow : 2752×1536 ; lumière plus chaude que le neutre demandé. Correspondance des six accès à la référence et cadrage UI encore à valider.",
+      "completed_at": "2026-11-12T17:41:37.668Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-sakura-bureau-affiche.png",
+      "web_file": "fusion-sakura-bureau-affiche.webp",
+      "archive_library_file_id": "libfile_4db0c41129188191b72b3f60f7e8ee45",
+      "archive_filename": "Kami_BETA_medias_20261112_1808.zip",
+      "integration_status": "navigation_positions_not_validated"
     },
     {
       "key": "fusion-sakura-bureau-assemblage",
