@@ -27,7 +27,7 @@ Règle d'or : **l'accueil donne les actions du jour tout de suite**, même sur t
 | Pelure d'oignon | Voir la pose précédente par transparence | Transitions de feuille en trois poses fantômes à 12 images par seconde |
 | Pivots | Articulations du pantin | Points d'articulation visibles, curseur image par image |
 | Lumière | Table lumineuse, projecteur de mapping | Halo sous les feuilles ; cône de projection sur le Mur |
-| Glyphes | Référence du propriétaire (sablier en lettres) | Dimension Nexus : le château rendu en caractères ; sablier de séance dans l'atelier |
+| Glyphes | Référence du propriétaire (réel du sablier en lettres) : on reprend la technique, pas l'objet | Dimension Nexus : tout le monde visible est fait de caractères. Le château s'y construit pièce par pièce en glyphes, ses portes s'ouvrent en pluie de lettres, le pantin de Kami y marche en glyphes. Le sablier n'est pas copié |
 
 Un motif sans usage est retiré.
 
@@ -65,23 +65,37 @@ Répartition provisoire, à confirmer avec la matrice de parité. Chaque porte e
 | Porte | Pièce du pop-up | Ouvre |
 | --- | --- | --- |
 | La vigie | Tour de guet à lanterne | La veille : aujourd'hui, offres, salaires, contacts |
-| L'atelier | Aile à grande verrière éclairée | Table lumineuse, jeu Pose clé, mon travail, retouche, sablier |
+| L'atelier | Aile à grande verrière éclairée | Table lumineuse, jeu Pose clé, mon travail, retouche |
 | Le mur | Grande façade et petit projecteur | Les œuvres, en projection |
 | L'observatoire | Coupole et planète | Planète Kami, compagnon, scènes |
 | La chambre | Tourelle à serrure | Ma chambre (privée) |
 | Le pont-levis | Porte principale | Retour à la version originale |
 
+## Un château par dimension, et la fusion (décision du propriétaire, 12 novembre)
+
+- Chaque dimension a sa propre architecture : château de conte (Nuit), palais de cristal (Glace), temple sous les cerisiers (Sakura), forteresse faite de lettres (Nexus), atelier calme (Bureau).
+- Les six portes gardent toujours la même place et la même couleur : on change de château sans perdre son chemin.
+- Changer de dimension est une transformation visible : le château se défait pièce par pièce et se rebâtit dans sa nouvelle forme.
+- La fusion : l'utilisatrice peut fusionner deux dimensions. Les deux châteaux se défont, leurs pièces tournent l'une autour de l'autre, puis se rassemblent en un château hybride (dix fusions possibles). Ciel et lumière se mélangent. Un geste sépare la fusion. Signe visuel : deux anneaux de laiton en papier découpé, comme les attaches du pantin ; aucun objet repris d'une œuvre existante.
+
+## Le Nexus à deux faces (idée du propriétaire, 12 novembre)
+
+En entrant dans le Nexus, on choisit son côté, et toute l'ambiance bascule (couleurs, sons, attitude de Kami) :
+- **Nexus blanc** : lumière, oiseaux de papier blancs, origami nacré, or.
+- **Nexus noir** : encre, papillons noirs aux contours violets, architecture déchirée, éclairs violets.
+La frontière entre les deux est un passage en yin-yang. Le château en lettres existe des deux côtés.
+
 ## Les dimensions deviennent des gélatines
 
-Les dimensions de l'Original restent toutes, sous la forme de gélatines posées sur la lumière : même château, autre ciel, autre teinte, autre matière en suspension.
+Les cinq dimensions de l'Original (nuit, glace, sakura, nexus, bureau) restent toutes, sous la forme de gélatines posées sur la lumière : même château, autre ciel, autre teinte, autre matière en suspension. Contrat de la scène : `client/src/beta/chateau3d/types.ts` (`Gelatine`).
 
 | Gélatine | Ciel | Teinte de lumière | En suspension |
 | --- | --- | --- | --- |
 | Nuit (défaut) | Collines de papier indigo, lune, étoiles sur tiges | Ambre | Étoiles filantes |
 | Glace | Montagnes de papier bleu, aurore | Bleu froid | Neige |
 | Sakura | Vallée rose, cerisier | Rose | Pétales |
-| Nacre | Planète nacrée | Opaline | Poussière irisée |
 | Nexus | Vide sombre | Blanc froid | Le château et la pluie sont faits de glyphes |
+| Bureau | Aucun ciel peint : l’atelier tel quel | Lumière de travail neutre | Rien : aucune particule, aucun mouvement de fond (le calme) |
 
 Tout ce qui est en suspension s'arrête avec « Pause », en mouvement réduit, onglet caché, ou feuille de travail ouverte.
 
