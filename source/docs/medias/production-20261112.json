@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:27:39.795Z",
+  "updated_at": "2026-11-12T17:33:55.889Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2656,7 +2656,7 @@
       "key": "fusion-sakura-nexus-affiche",
       "type": "image",
       "use": "Recherche hybride sakura + nexus, une des dix fusions demandées.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2671,7 +2671,7 @@
         "chateau-nexus-affiche"
       ],
       "job_id": "82ab00fe-9f13-4d46-a17b-a9037d4ddcfc",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2690,7 +2690,11 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T17:26:22.180Z"
+      "submitted_at": "2026-11-12T17:26:22.180Z",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_172621_82ab00fe-9f13-4d46-a17b-a9037d4ddcfc.png",
+      "terminal_at": "2026-11-12T17:33:55.889Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T17:33:55.889Z"
     },
     {
       "key": "fusion-sakura-nexus-assemblage",
