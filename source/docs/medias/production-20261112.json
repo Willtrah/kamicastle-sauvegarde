@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:04:50.317Z",
+  "updated_at": "2026-11-12T16:06:14.167Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2410,9 +2410,9 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "lease_until": "2026-11-12T16:04:00.345Z",
-    "released_at": "2026-11-12T16:04:00.345Z",
-    "note": "Reprendre uniquement fusion-nuit-glace-affiche, job 3ba582a3-7f65-44bb-a52b-f4033e46e831, dernier état waiting. Une seule génération active. Seedance 2.0 a refusé 3 fois chateau-glace-veille par 429 explicite sans job ; aucune soumission vidéo inconnue. 6 résultats terminés sauvegardés dans archive1620."
+    "started_at": "2026-11-12T16:05:31Z",
+    "lease_until": "2026-11-12T16:55:31Z",
+    "note": "Reprise exclusive du job de fusion Nuit–Glace existant ; une seule génération active."
   },
   "last_balance": {
     "credits": 10,
