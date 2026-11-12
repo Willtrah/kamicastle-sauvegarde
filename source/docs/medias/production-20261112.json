@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:48:23.043Z",
+  "updated_at": "2026-11-12T15:49:06.389Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1595,7 +1595,8 @@
       "archive_library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
       "archive_filename": "Kami_BETA_medias_20261112_1620.zip",
       "size_bytes": 6036427,
-      "web_size_bytes": 134802
+      "web_size_bytes": 134802,
+      "integration_status": "reference_only_navigation_mismatch"
     },
     {
       "key": "chateau-glace-veille",
@@ -1674,8 +1675,15 @@
       "submitted_at": "2026-11-12T15:41:35.513Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_154135_4d2d6b01-fa67-4ed0-8e7e-5500e7f43701.png",
       "terminal_at": "2026-11-12T15:48:13.590Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T15:48:13.590Z"
+      "qa": "Image regardée : temple de papier vermillon et bleu nuit, fleurs de cerisier aux bords et base lumineuse cohérentes ; silhouette nette et matières mates. Sept portes visibles (une haute, trois médianes, trois basses) au lieu des six demandées, avec disposition différente de la référence : ne pas utiliser comme carte définitive des six accès. Mesure Pillow : 2752×1536 ; ratio et cadrage CSS à contrôler. Aucune personne ni texte lisible repérés.",
+      "completed_at": "2026-11-12T15:48:13.590Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "chateau-sakura-affiche.png",
+      "web_file": "chateau-sakura-affiche.webp",
+      "archive_library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
+      "archive_filename": "Kami_BETA_medias_20261112_1620.zip",
+      "integration_status": "reference_only_navigation_mismatch"
     },
     {
       "key": "chateau-sakura-veille",
