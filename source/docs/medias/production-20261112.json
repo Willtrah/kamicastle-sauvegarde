@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:42:52.636Z",
+  "updated_at": "2026-11-12T14:43:43.777Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1336,8 +1336,12 @@
       },
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_143607_b9fc15f2-c51a-48d4-b5b2-7e5e208a482b.png",
       "terminal_at": "2026-11-12T14:42:40.230Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T14:42:40.230Z"
+      "qa": "Vignette regardée : branches et fleurs papier détaillées en haut et sur les côtés, centre prune largement dégagé et collines basses. Mesure Pillow : 1536×2752, ratio légèrement différent du 9:16 ; cadrage CSS à vérifier sur appareil.",
+      "completed_at": "2026-11-12T14:42:40.230Z",
+      "width": 1536,
+      "height": 2752,
+      "local_file": "ciel-sakura-mobile-poster.png",
+      "web_file": "ciel-sakura-mobile-poster.webp"
     },
     {
       "key": "ciel-sakura-mobile",
