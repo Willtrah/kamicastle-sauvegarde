@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:50:01.007Z",
+  "updated_at": "2026-11-12T17:50:51.547Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2845,8 +2845,15 @@
       "submitted_at": "2026-11-12T17:41:47.961Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_174147_3dc2b593-307d-4268-ad12-3c545492d4b1.png",
       "terminal_at": "2026-11-12T17:49:49.131Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T17:49:49.131Z"
+      "qa": "Image regardée : château unique de traits et fragments de papier ivoire, grande baie de studio intégrée et fenêtre lumineuse au fond, base ambrée et deux anneaux entrelacés à l'avant. Six portes colorées visibles en deux rangées de trois. Affiche fixe, sans particules repérées. Mesure Pillow : 2752×1536. Référence de matière ; correspondance exacte des six accès, contraste avec l'interface et cadrage à valider.",
+      "completed_at": "2026-11-12T17:49:49.131Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-nexus-bureau-affiche.png",
+      "web_file": "fusion-nexus-bureau-affiche.webp",
+      "archive_library_file_id": "libfile_4db0c41129188191b72b3f60f7e8ee45",
+      "archive_filename": "Kami_BETA_medias_20261112_1808.zip",
+      "integration_status": "navigation_positions_not_validated"
     },
     {
       "key": "fusion-nexus-bureau-assemblage",
