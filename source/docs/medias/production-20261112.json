@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:02:18.905Z",
+  "updated_at": "2026-11-12T16:03:10.694Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1811,8 +1811,15 @@
       "submitted_at": "2026-11-12T15:55:12.512Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_155511_3681e451-8cc5-4716-bdf6-956c8a6a4b5e.png",
       "terminal_at": "2026-11-12T16:01:56.960Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T16:01:56.960Z"
+      "qa": "Image regardée : château atelier kraft et ivoire, grande baie révélant le studio, six portes colorées visibles sur deux rangées. Bureau fixe sans particules repérées ; étoiles et lunes suspendues décoratives présentes. Lumière ambrée plus chaude que le neutre demandé. Mesure Pillow : 2752×1536 ; sommet proche du bord. Six portes présentes, mais leur correspondance exacte aux zones cliquables de référence et le cadrage CSS restent à valider.",
+      "completed_at": "2026-11-12T16:01:56.960Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "chateau-bureau-affiche.png",
+      "web_file": "chateau-bureau-affiche.webp",
+      "archive_library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
+      "archive_filename": "Kami_BETA_medias_20261112_1620.zip",
+      "integration_status": "navigation_positions_not_validated"
     },
     {
       "key": "transition-nuit-glace",
