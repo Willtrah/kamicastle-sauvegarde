@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:48:01.268Z",
+  "updated_at": "2026-11-12T16:48:45.414Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2378,7 +2378,9 @@
       "web_file": "fusion-nuit-bureau-affiche.webp",
       "archive_library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
       "archive_filename": "Kami_BETA_medias_20261112_1705.zip",
-      "integration_status": "reference_only_navigation_mismatch"
+      "integration_status": "reference_only_navigation_mismatch",
+      "size_bytes": 5856178,
+      "web_size_bytes": 112920
     },
     {
       "key": "fusion-nuit-bureau-assemblage",
@@ -2419,7 +2421,7 @@
         "chateau-sakura-affiche"
       ],
       "job_id": "f1fa7af2-06a9-428f-bc55-e04b0712a595",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2438,7 +2440,10 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T16:47:08.716Z"
+      "submitted_at": "2026-11-12T16:47:08.716Z",
+      "last_checked_at": "2026-11-12T16:48:45.414Z",
+      "last_known_status": "waiting",
+      "resume_poll_after_seconds": 10
     },
     {
       "key": "fusion-glace-sakura-assemblage",
@@ -2658,14 +2663,14 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "started_at": "2026-11-12T16:05:31Z",
-    "lease_until": "2026-11-12T16:55:31Z",
-    "note": "Reprise exclusive du job de fusion Nuit–Glace existant ; une seule génération active."
+    "lease_until": "2026-11-12T16:48:45.414Z",
+    "released_at": "2026-11-12T16:48:45.414Z",
+    "note": "Reprendre uniquement fusion-glace-sakura-affiche, job f1fa7af2-06a9-428f-bc55-e04b0712a595, dernier état waiting. Une seule génération active. 6 nouvelles images terminées sauvegardées (4 fusions Nuit et posters Mur/calques). Seedance 2.0 refuse encore explicitement les vidéos (429), aucun job vidéo accepté dans ce passage, aucune dépense. Ne pas recréer les images déjà soumises."
   },
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T16:47:02.674Z"
+    "checked_at": "2026-11-12T16:48:45.414Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
@@ -2719,6 +2724,22 @@
       "submitted_active_key": "fusion-nuit-glace-affiche",
       "credits": 10,
       "archive_library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
+      "pc_available": false
+    },
+    {
+      "started_at": "2026-11-12T16:05:31Z",
+      "ended_at": "2026-11-12T16:48:45.414Z",
+      "completed_keys": [
+        "fusion-nuit-glace-affiche",
+        "mur-projection-poster",
+        "atelier-vue-eclatee-poster",
+        "fusion-nuit-sakura-affiche",
+        "fusion-nuit-nexus-affiche",
+        "fusion-nuit-bureau-affiche"
+      ],
+      "submitted_active_key": "fusion-glace-sakura-affiche",
+      "credits": 10,
+      "archive_library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
       "pc_available": false
     }
   ]
