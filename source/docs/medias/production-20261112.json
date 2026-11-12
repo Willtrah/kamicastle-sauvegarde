@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T18:01:11.934Z",
+  "updated_at": "2026-11-12T18:06:28.199Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1723,7 +1723,21 @@
         "prompt": "Locked camera on the exact reference miniature. Preserve every door, roof and silhouette without deformation. A restrained light breathes slowly once and returns, with almost imperceptible motion only at the far background edges. The architecture remains still and beautifully tactile. Closed 8-second cycle, no particles across the doors, no zoom, no orbit. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
       "reference_key": "chateau-sakura-affiche",
-      "end_reference_key": "chateau-sakura-affiche"
+      "end_reference_key": "chateau-sakura-affiche",
+      "attempts": [
+        {
+          "at": "2026-11-12T18:06:28.199Z",
+          "status": "rejected_rate_limit",
+          "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+          "job_submitted": false
+        }
+      ],
+      "last_attempt": {
+        "at": "2026-11-12T18:06:28.199Z",
+        "status": "rejected_rate_limit",
+        "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+        "job_submitted": false
+      }
     },
     {
       "key": "chateau-nexus-affiche",
@@ -2892,7 +2906,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T18:01:05.492Z",
+    "checked_at": "2026-11-12T18:06:21.405Z",
     "unlim_available": true
   },
   "archive": {
