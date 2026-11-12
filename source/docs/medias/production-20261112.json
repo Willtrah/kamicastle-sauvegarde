@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:26:47.241Z",
+  "updated_at": "2026-11-12T14:26:56.970Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1286,7 +1286,7 @@
       "key": "ciel-sakura-mobile-poster",
       "type": "image",
       "use": "Poster et référence Sakura téléphone.",
-      "status": "planned",
+      "status": "submission_unknown",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1295,7 +1295,27 @@
         "aspect_ratio": "9:16",
         "prompt": "Portrait background plate: subtle dusty pink and plum hand-cut paper valley, branches of delicate paper cherry blossoms entering only the upper corners and extreme side edges, low paper hills confined to the bottom 15 percent. Large calm deep plum centre suitable for text added later. Warm rose lighting, visible fibres, elegant small-scale detailed blossoms. No castle, no building, no person. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
-      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
+      "submission_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Error starting generation: nano_banana_pro backend request failed (429): rate_limit_reached"
+          }
+        ],
+        "structuredContent": {
+          "error": "nano_banana_pro backend request failed (429): rate_limit_reached",
+          "adjustments": {
+            "medias[0].role": {
+              "requested": "image",
+              "used": "image_references",
+              "reason": "Nano Banana Pro backend expects schema-key media roles"
+            }
+          },
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
     },
     {
       "key": "ciel-sakura-mobile",
