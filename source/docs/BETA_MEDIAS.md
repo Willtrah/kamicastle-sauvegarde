@@ -98,7 +98,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 33 | fusion-nuit-bureau-assemblage | video | Étude animée de fusion nuit + bureau. |
 | 35 | fusion-glace-sakura-assemblage | video | Étude animée de fusion glace + sakura. |
 | 37 | fusion-glace-nexus-assemblage | video | Étude animée de fusion glace + nexus. |
-| 38 | fusion-glace-bureau-affiche | image | Recherche hybride glace + bureau, une des dix fusions demandées. |
 | 39 | fusion-glace-bureau-assemblage | video | Étude animée de fusion glace + bureau. |
 | 40 | fusion-sakura-nexus-affiche | image | Recherche hybride sakura + nexus, une des dix fusions demandées. |
 | 41 | fusion-sakura-nexus-assemblage | video | Étude animée de fusion sakura + nexus. |
@@ -600,3 +599,34 @@ Les quatre fusions Nuit sont des références visuelles : trois montrent sept po
 ```
 
 - Qualité : Image regardée : forteresse de petits traits ivoire intégrée aux facettes glacées, lumière froide et aurore turquoise, structure unique et deux anneaux chevauchants à l'avant. Sept portes colorées visibles au lieu des six demandées. Mesure Pillow : 2752×1536 ; sommet proche du bord. Aucun personnage ni texte lisible repérés ; référence de matière, parité des six accès et cadrage UI à valider.
+
+## Fusion Glace–Bureau terminée — affiche fixe
+
+### fusion-glace-bureau-affiche — completed
+
+- ID : `cd52fc43-8950-465b-bcb5-8c682fe99658` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_171801_cd52fc43-8950-465b-bcb5-8c682fe99658.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of faceted folded blue-white paper crystal palace, translucent tracing-paper spires and cold turquoise light and calm ivory and kraft animator workshop with broad studio windows and neutral light, no particles. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The faceted folded blue-white paper crystal palace, translucent tracing-paper spires and cold turquoise light features and calm ivory and kraft animator workshop with broad studio windows and neutral light, no particles features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "1b2720ee-8df8-41bb-ba10-d0536fb81b22"
+    },
+    {
+      "role": "image",
+      "value": "3681e451-8cc5-4716-bdf6-956c8a6a4b5e"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : un château unique assemble facettes glacées turquoise à gauche et atelier kraft/ivoire à droite, grande baie de studio, base ambrée et motif de deux anneaux à l'avant. Affiche fixe, sans particules repérées. Cinq portes colorées visibles au lieu des six demandées (deux médianes, trois basses). Mesure Pillow : 2752×1536. Référence de matière ; parité des six accès, cadrage et neutralité lumineuse à valider.
