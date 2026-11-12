@@ -94,7 +94,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 25 | atelier-calques-decomposition | video | Démonstration métier de pelure d'oignon et alignement. |
 | 27 | fusion-nuit-glace-assemblage | video | Étude animée de fusion nuit + glace. |
 | 29 | fusion-nuit-sakura-assemblage | video | Étude animée de fusion nuit + sakura. |
-| 30 | fusion-nuit-nexus-affiche | image | Recherche hybride nuit + nexus, une des dix fusions demandées. |
 | 31 | fusion-nuit-nexus-assemblage | video | Étude animée de fusion nuit + nexus. |
 | 32 | fusion-nuit-bureau-affiche | image | Recherche hybride nuit + bureau, une des dix fusions demandées. |
 | 33 | fusion-nuit-bureau-assemblage | video | Étude animée de fusion nuit + bureau. |
@@ -468,3 +467,34 @@ Les trois affiches Glace, Sakura et Nexus comportent sept portes au lieu de six 
 ```
 
 - Qualité : Image regardée : structure unique combinant tours de conte kraft et toits japonais, fleurs de cerisier et ciel indigo étoilé ; papier et base lumineuse cohérents. Sept portes au lieu des six demandées ; deux anneaux devant la base, mais séparés plutôt que liés. Mesure Pillow : 2752×1536 ; aucun personnage ni texte lisible repérés. Référence d'ambiance ; parité de navigation et motif de fusion non validés.
+
+## Fusion Nuit–Nexus terminée
+
+### fusion-nuit-nexus-affiche — completed
+
+- ID : `6de957e1-fd94-401e-b8de-bdbcf06b47a4` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_163155_6de957e1-fd94-401e-b8de-bdbcf06b47a4.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky and fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky features and fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+    },
+    {
+      "role": "image",
+      "value": "642fbbcb-41e1-4f18-98ad-d647cd3ae1d7"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : château unique de traits et fragments de papier ivoire avec toits vermillon/bleu nuit, étoiles et lunes suspendues, deux anneaux entrelacés à l'avant. Matières fusionnées lisibles ; sept portes au lieu des six demandées. Mesure Pillow : 2752×1536 ; aucun personnage ni texte lisible repérés. Garder comme référence d'ambiance ; parité de navigation et cadrage UI encore à valider.
