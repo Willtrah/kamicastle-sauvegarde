@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:24:34.662Z",
+  "updated_at": "2026-11-12T16:24:42.843Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2055,7 +2055,21 @@
         "prompt": "Top-down locked camera. The three registered tracing-paper sheets in the reference lift apart a small distance one after another, showing their layered red abstract circle poses, then return exactly onto the peg bar. One round peg between two rectangular pegs. Physical paper bends subtly, no extra sheets, no hands, no letters. One clear action with a stable beginning and end. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
       "reference_key": "atelier-vue-eclatee-poster",
-      "end_reference_key": "atelier-vue-eclatee-poster"
+      "end_reference_key": "atelier-vue-eclatee-poster",
+      "attempts": [
+        {
+          "at": "2026-11-12T16:24:42.842Z",
+          "status": "rejected_rate_limit",
+          "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+          "job_submitted": false
+        }
+      ],
+      "last_attempt": {
+        "at": "2026-11-12T16:24:42.842Z",
+        "status": "rejected_rate_limit",
+        "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+        "job_submitted": false
+      }
     },
     {
       "key": "fusion-nuit-glace-affiche",
@@ -2508,7 +2522,7 @@
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T16:17:19.818Z"
+    "checked_at": "2026-11-12T16:24:36.695Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
