@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:43:03.780Z",
+  "updated_at": "2026-11-12T17:49:49.131Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2802,7 +2802,7 @@
       "key": "fusion-nexus-bureau-affiche",
       "type": "image",
       "use": "Recherche hybride nexus + bureau, une des dix fusions demandées.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2817,7 +2817,7 @@
         "chateau-bureau-affiche"
       ],
       "job_id": "3dc2b593-307d-4268-ad12-3c545492d4b1",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2836,7 +2836,11 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T17:41:47.961Z"
+      "submitted_at": "2026-11-12T17:41:47.961Z",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_174147_3dc2b593-307d-4268-ad12-3c545492d4b1.png",
+      "terminal_at": "2026-11-12T17:49:49.131Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T17:49:49.131Z"
     },
     {
       "key": "fusion-nexus-bureau-assemblage",
