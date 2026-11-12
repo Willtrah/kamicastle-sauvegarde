@@ -82,8 +82,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 
 | Priorité | Nom | Type | Usage |
 |---|---|---|---|
-| 5 | ciel-sakura-mobile-poster | image | Poster et référence Sakura téléphone. |
-| 6 | ciel-sakura-mobile | video | Fond téléphone Sakura. |
 | 7 | ciel-nexus-mobile-poster | image | Poster et référence Nexus téléphone. |
 | 8 | ciel-nexus-mobile | video | Fond téléphone Nexus. |
 | 9 | ciel-bureau-mobile-poster | image | Bureau téléphone, uniquement fixe conformément au calme demandé. |
@@ -144,3 +142,12 @@ Les médias ne constituent ni une BETA terminée, ni un rendu 3D exploitable com
 - Sauvegarde : [archive utilisateur](https://chatgpt.com/library?file_id=libfile_ef982651b2308191be5ffdf0721fc395&account_id=personal). PC Windows non accessible dans cette exécution.
 
 Le poster Sakura a reçu un refus explicite 429 rate_limit_reached sans job ; il reste planifié, aucune génération terminée n'est annoncée pour cette ligne. Solde recontrôlé : 10 crédits.
+
+### ciel-sakura-mobile-poster — completed
+
+- ID : `b9fc15f2-c51a-48d4-b5b2-7e5e208a482b` ; demandé `nano_banana_pro`, modèle final `nano_banana_2`.
+- Résultat : [PNG](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_143607_b9fc15f2-c51a-48d4-b5b2-7e5e208a482b.png).
+- Réglages : 2k, 9:16, count 1, use_unlim true, référence image `bf4b1123-9ef7-49ee-bfb7-b3542a78fc11`.
+- Prompt exact : Portrait background plate: subtle dusty pink and plum hand-cut paper valley, branches of delicate paper cherry blossoms entering only the upper corners and extreme side edges, low paper hills confined to the bottom 15 percent. Large calm deep plum centre suitable for text added later. Warm rose lighting, visible fibres, elegant small-scale detailed blossoms. No castle, no building, no person. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark
+- Qualité : Vignette regardée : branches et fleurs papier détaillées en haut et sur les côtés, centre prune largement dégagé et collines basses. Mesure Pillow : 1536×2752, ratio légèrement différent du 9:16 ; cadrage CSS à vérifier sur appareil. Variante WebP : 589 376 octets ; PNG : 7 381 349 octets.
+- Fichier sauvegardé dans l'archive utilisateur ci-dessus. La vidéo `ciel-sakura-mobile` est seulement soumise, ID `6ff30c98-bad5-4f73-b878-7331141794a3`, pas encore terminée.
