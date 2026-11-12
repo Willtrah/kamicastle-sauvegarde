@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:04:51.565Z",
+  "updated_at": "2026-11-12T15:07:41.100Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1445,7 +1445,9 @@
       "height": 2752,
       "local_file": "ciel-nexus-mobile-poster.png",
       "web_file": "ciel-nexus-mobile-poster.webp",
-      "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395"
+      "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395",
+      "size_bytes": 7144440,
+      "web_size_bytes": 384812
     },
     {
       "key": "ciel-nexus-mobile",
@@ -1490,7 +1492,10 @@
             "value": "25725853-61d2-4d5d-8cba-f1040aff87f9"
           }
         ]
-      }
+      },
+      "last_checked_at": "2026-11-12T15:07:41.100Z",
+      "last_known_status": "waiting",
+      "resume_poll_after_seconds": 10
     },
     {
       "key": "ciel-bureau-mobile-poster",
@@ -2190,13 +2195,13 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "lease_until": "2026-11-12T15:15:23Z",
-    "started_at": "2026-11-12T14:25:23Z",
-    "note": "Exécution bornée à 45 minutes ; une seule génération active. Reprise du job Glace existant."
+    "lease_until": "2026-11-12T15:07:41.100Z",
+    "released_at": "2026-11-12T15:07:41.100Z",
+    "note": "Reprendre uniquement le job Nexus vidéo ca073aac-d6a7-4218-8f86-ce714c2c1272 (status submitted, dernier état waiting). Ne jamais le recréer. Ensuite Bureau mobile poster, fixe sans particules, puis suite JSON. 4 nouveaux résultats terminés sauvegardés dans l'archive utilisateur."
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T15:03:49.322Z",
+    "checked_at": "2026-11-12T15:07:41.100Z",
     "unlim_available": true
   },
   "archive": {
@@ -2206,5 +2211,21 @@
   "pc_backup": {
     "status": "unavailable_in_this_run",
     "note": "Aucun accès au PC Windows exposé dans cette exécution ; vrais fichiers sauvegardés dans l'archive utilisateur et URLs/IDs/prompts sur GitHub."
-  }
+  },
+  "runs": [
+    {
+      "started_at": "2026-11-12T14:25:23Z",
+      "ended_at": "2026-11-12T15:07:41.100Z",
+      "completed_keys": [
+        "ciel-glace-mobile",
+        "ciel-sakura-mobile-poster",
+        "ciel-sakura-mobile",
+        "ciel-nexus-mobile-poster"
+      ],
+      "submitted_active_key": "ciel-nexus-mobile",
+      "credits": 10,
+      "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395",
+      "pc_available": false
+    }
+  ]
 }
