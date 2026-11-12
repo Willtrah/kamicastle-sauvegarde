@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:35:30.888Z",
+  "updated_at": "2026-11-12T17:41:37.668Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2729,7 +2729,7 @@
       "key": "fusion-sakura-bureau-affiche",
       "type": "image",
       "use": "Recherche hybride sakura + bureau, une des dix fusions demandées.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2744,7 +2744,7 @@
         "chateau-bureau-affiche"
       ],
       "job_id": "47bd61f6-5cf8-4822-b544-7f4c601502f9",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2763,7 +2763,11 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T17:34:05.394Z"
+      "submitted_at": "2026-11-12T17:34:05.394Z",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_173403_47bd61f6-5cf8-4822-b544-7f4c601502f9.png",
+      "terminal_at": "2026-11-12T17:41:37.668Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T17:41:37.668Z"
     },
     {
       "key": "fusion-sakura-bureau-assemblage",
