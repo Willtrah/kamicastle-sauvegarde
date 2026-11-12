@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T13:55:28.800Z",
+  "updated_at": "2026-11-12T13:58:51.167Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1136,7 +1136,9 @@
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_131851_7678a63a-7d6f-4794-9a0f-e85959449949.png",
       "width": 1536,
       "height": 2752,
-      "local_file": "ciel-nuit-mobile-poster.png"
+      "local_file": "ciel-nuit-mobile-poster.png",
+      "web_file": "ciel-nuit-mobile-poster.webp",
+      "web_size_bytes": 60872
     },
     {
       "key": "ciel-nuit-mobile",
@@ -1183,7 +1185,14 @@
       },
       "actual_model": "seedance_2_0",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_134440_6d9964da-9a46-4299-aeaa-eebaed7ca4f9.mp4",
-      "local_file": "ciel-nuit-mobile.mp4"
+      "local_file": "ciel-nuit-mobile.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration_seconds": 8.042,
+      "size_bytes": 1403422,
+      "audio_streams": 0,
+      "qa": "Planche de 6 images regardée : caméra fixe, ciel et collines stables, étoiles discrètes, centre dégagé, pas de texte parasite visible. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Différence absolue moyenne première/dernière image : 1,18 /255 ; raccord très proche mais lecture répétée sur appareil encore à vérifier.",
+      "poster_file": "ciel-nuit-mobile-poster.webp"
     },
     {
       "key": "ciel-glace-mobile-poster",
