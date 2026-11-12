@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:30:20.445Z",
+  "updated_at": "2026-11-12T14:30:40.185Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1304,11 +1304,19 @@
       },
       "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
       "last_attempt": {
-        "at": "2026-11-12T14:28:31.549Z",
+        "at": "2026-11-12T14:30:40.185Z",
         "status": "rejected_rate_limit",
         "error": "nano_banana_pro backend request failed (429): rate_limit_reached",
         "job_submitted": false
-      }
+      },
+      "attempts": [
+        {
+          "at": "2026-11-12T14:30:40.185Z",
+          "status": "rejected_rate_limit",
+          "error": "nano_banana_pro backend request failed (429): rate_limit_reached",
+          "job_submitted": false
+        }
+      ]
     },
     {
       "key": "ciel-sakura-mobile",
@@ -2069,7 +2077,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T14:09:45.485Z",
+    "checked_at": "2026-11-12T14:30:32.562Z",
     "unlim_available": true
   },
   "archive": {
