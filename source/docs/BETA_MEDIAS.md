@@ -36,7 +36,10 @@ Lecture de MISSION_BETA, PLAN_PARTAGE, CARNET_PROJET, BETA_DIRECTION, matrice de
 | Nom | État | ID | Résultat | Contrôle |
 |---|---|---|---|
 | ciel-nuit-mobile-poster | completed | 7678a63a-7d6f-4794-9a0f-e85959449949 | [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_131851_7678a63a-7d6f-4794-9a0f-e85959449949.png) | Image regardée : matière papier nette, centre dégagé pour l'interface, lune en haut à droite et collines limitées au bas. Dimensions mesurées 1536×2752 ; ratio légèrement différent du 9:16 exact, cadrage CSS à prévoir. |
-| ciel-nuit-mobile | submitted | 6d9964da-9a46-4299-aeaa-eebaed7ca4f9 | En cours | À contrôler après rendu. |
+| ciel-nuit-mobile | completed | 6d9964da-9a46-4299-aeaa-eebaed7ca4f9 | [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_134440_6d9964da-9a46-4299-aeaa-eebaed7ca4f9.mp4) | Planche de 6 images regardée : caméra fixe, ciel et collines stables, étoiles discrètes, centre dégagé, pas de texte parasite visible. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Différence absolue moyenne première/dernière image : 1,18 /255 ; raccord très proche mais lecture répétée sur appareil encore à vérifier. |
+| ciel-glace-mobile-poster | submitted | bba95e32-690f-4d9c-9bc5-328ed06f9437 | En cours | À contrôler après rendu. |
+
+Le poster Nuit possède aussi une variante WebP de **60 872 octets**, contre 6,36 Mo pour le PNG original. Les originaux sont conservés.
 
 ## Productions précédentes retrouvées
 
@@ -46,8 +49,8 @@ Lecture de MISSION_BETA, PLAN_PARTAGE, CARNET_PROJET, BETA_DIRECTION, matrice de
 | feuilles-volent | 1db13298-ee7e-413a-bb51-35442856776c | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_085225_1db13298-ee7e-413a-bb51-35442856776c.mp4) | Non revalidé visuellement pendant cette session. |
 | pelure-oignon | cb7b0f47-9bcd-4323-b209-98f65ac9ade4 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_083340_cb7b0f47-9bcd-4323-b209-98f65ac9ade4.mp4) | Non revalidé visuellement pendant cette session. |
 | table-allumage | 025beb21-629c-428f-b694-5353e784bf6d | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_081653_025beb21-629c-428f-b694-5353e784bf6d.mp4) | Non revalidé visuellement pendant cette session. |
-| ciel-sakura-1080p | e924e7df-02ae-4d17-8b9a-caebcb8323fe | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_080125_e924e7df-02ae-4d17-8b9a-caebcb8323fe.mp4) | Non revalidé visuellement pendant cette session. |
-| ciel-glace-1080p | 50bd6364-4381-4755-8ef2-81847e489d9e | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_074759_50bd6364-4381-4755-8ef2-81847e489d9e.mp4) | Non revalidé visuellement pendant cette session. |
+| ciel-sakura-1080p | e924e7df-02ae-4d17-8b9a-caebcb8323fe | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_080125_e924e7df-02ae-4d17-8b9a-caebcb8323fe.mp4) | Planche de 6 images regardée : décor papier stable, branches aux coins et pétales visibles, soleil très lumineux, bas sombre calme. 1920×1080, 8,042 s, 3970224 octets, aucun flux audio. Raccord exact non vérifié. |
+| ciel-glace-1080p | 50bd6364-4381-4755-8ef2-81847e489d9e | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_074759_50bd6364-4381-4755-8ef2-81847e489d9e.mp4) | Planche de 6 images regardée : aurore et fibres nettes, grands flocons mobiles présents jusque vers le centre et montagnes dans le bas. 1920×1080, 8,042 s, 4068904 octets, aucun flux audio. Raccord exact non vérifié. |
 | ciel-bureau-boucle-historique | 3bc6238a-7bf0-448e-9cae-1559afe84c5c | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_073536_3bc6238a-7bf0-448e-9cae-1559afe84c5c.mp4) | Non revalidé visuellement pendant cette session. |
 | porte-pont | 6d8d6872-9dbe-43e1-b54c-86f4f8d1cdaf | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_071638_6d8d6872-9dbe-43e1-b54c-86f4f8d1cdaf.mp4) | Non revalidé visuellement pendant cette session. |
 | porte-chambre | fec2685d-e2e2-4276-a9c9-636359a35bc7 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_070640_fec2685d-e2e2-4276-a9c9-636359a35bc7.mp4) | Non revalidé visuellement pendant cette session. |
@@ -78,7 +81,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 
 | Priorité | Nom | Type | Usage |
 |---|---|---|---|
-| 3 | ciel-glace-mobile-poster | image | Poster et référence Glace téléphone. |
 | 4 | ciel-glace-mobile | video | Fond téléphone Glace. |
 | 5 | ciel-sakura-mobile-poster | image | Poster et référence Sakura téléphone. |
 | 6 | ciel-sakura-mobile | video | Fond téléphone Sakura. |
