@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:57:11.572Z",
+  "updated_at": "2026-11-12T14:58:09.883Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1393,8 +1393,15 @@
       },
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_144251_6ff30c98-bad5-4f73-b878-7331141794a3.mp4",
       "terminal_at": "2026-11-12T14:56:59.363Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T14:56:59.363Z"
+      "qa": "Planche de 6 images regardée : papier rose et branches cohérents, cadrage stable ; un pétale traverse la partie centrale malgré la consigne de le garder aux bords. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Original lourd (33 060 564 octets) ; raccord exact et lecture sur téléphone à vérifier.",
+      "completed_at": "2026-11-12T14:56:59.363Z",
+      "width": 1080,
+      "height": 1920,
+      "duration_seconds": 8.042,
+      "size_bytes": 33060564,
+      "audio_streams": 0,
+      "local_file": "ciel-sakura-mobile.mp4",
+      "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395"
     },
     {
       "key": "ciel-nexus-mobile-poster",
