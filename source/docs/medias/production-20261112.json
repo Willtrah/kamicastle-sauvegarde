@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:07:41.100Z",
+  "updated_at": "2026-11-12T15:09:58.444Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1493,7 +1493,7 @@
           }
         ]
       },
-      "last_checked_at": "2026-11-12T15:07:41.100Z",
+      "last_checked_at": "2026-11-12T15:09:58.444Z",
       "last_known_status": "waiting",
       "resume_poll_after_seconds": 10
     },
@@ -2195,8 +2195,8 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "lease_until": "2026-11-12T15:07:41.100Z",
-    "released_at": "2026-11-12T15:07:41.100Z",
+    "lease_until": "2026-11-12T15:09:58.444Z",
+    "released_at": "2026-11-12T15:09:58.444Z",
     "note": "Reprendre uniquement le job Nexus vidéo ca073aac-d6a7-4218-8f86-ce714c2c1272 (status submitted, dernier état waiting). Ne jamais le recréer. Ensuite Bureau mobile poster, fixe sans particules, puis suite JSON. 4 nouveaux résultats terminés sauvegardés dans l'archive utilisateur."
   },
   "last_balance": {
@@ -2206,7 +2206,20 @@
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
-    "contents": "Deux posters PNG, variantes WebP, première vidéo Nuit et catalogue des médias ; instantané des premiers résultats."
+    "contents": "Deux posters PNG, variantes WebP, première vidéo Nuit et catalogue des médias ; instantané des premiers résultats.",
+    "latest_run": {
+      "library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395",
+      "filename": "Kami_BETA_resultats_20261112_1525.zip",
+      "version": 2,
+      "size_bytes": 53830834,
+      "completed_keys": [
+        "ciel-glace-mobile",
+        "ciel-sakura-mobile-poster",
+        "ciel-sakura-mobile",
+        "ciel-nexus-mobile-poster"
+      ],
+      "saved": true
+    }
   },
   "pc_backup": {
     "status": "unavailable_in_this_run",
