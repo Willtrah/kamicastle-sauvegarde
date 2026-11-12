@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:10:27.668Z",
+  "updated_at": "2026-11-12T17:11:56.087Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2446,8 +2446,13 @@
       "resume_poll_after_seconds": 10,
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_164708_f1fa7af2-06a9-428f-bc55-e04b0712a595.png",
       "terminal_at": "2026-11-12T17:09:56.479Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T17:09:56.479Z"
+      "qa": "Image regardée : structure unique de facettes glacées, toits japonais vermillon et fleurs roses, aurore et base froide cohérentes. Six portes colorées visibles (une haute, deux médianes, trois basses), mais disposition différente des références : parité des zones cliquables à valider. Motif de deux anneaux à l'avant, teinte froide. Mesure Pillow : 2752×1536 ; sommet proche du bord. Aucun personnage ni texte lisible repérés.",
+      "completed_at": "2026-11-12T17:09:56.479Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-glace-sakura-affiche.png",
+      "web_file": "fusion-glace-sakura-affiche.webp",
+      "integration_status": "navigation_positions_not_validated"
     },
     {
       "key": "fusion-glace-sakura-assemblage",
