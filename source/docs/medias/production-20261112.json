@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:24:52.664Z",
+  "updated_at": "2026-11-12T16:25:43.013Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2034,8 +2034,14 @@
       "submitted_at": "2026-11-12T16:17:26.515Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_161726_cdb9e423-894a-4c52-92c1-f5a409a7730f.png",
       "terminal_at": "2026-11-12T16:24:34.662Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T16:24:34.662Z"
+      "qa": "Image regardée en vue du dessus : trois feuilles translucides décalées, cercles rouges et guides bleus, table lumineuse et barre avec un pion rond entre deux rectangulaires. Papier et transparences lisibles, aucun personnage ni texte lisible repérés. Les feuilles ne sont pas engagées sur les pions : illustration conceptuelle, précision de registration mécanique non validée. Mesure Pillow : 2752×1536 ; cadrage UI à contrôler.",
+      "completed_at": "2026-11-12T16:24:34.662Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "atelier-vue-eclatee-poster.png",
+      "web_file": "atelier-vue-eclatee-poster.webp",
+      "archive_library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
+      "archive_filename": "Kami_BETA_medias_20261112_1705.zip"
     },
     {
       "key": "atelier-calques-decomposition",
