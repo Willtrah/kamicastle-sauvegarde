@@ -94,7 +94,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 23 | mur-projection-allumage | video | Démonstration vidéo mapping et accès aux œuvres. |
 | 24 | atelier-vue-eclatee-poster | image | Étude des calques pour l'atelier professionnel. |
 | 25 | atelier-calques-decomposition | video | Démonstration métier de pelure d'oignon et alignement. |
-| 26 | fusion-nuit-glace-affiche | image | Recherche hybride nuit + glace, une des dix fusions demandées. |
 | 27 | fusion-nuit-glace-assemblage | video | Étude animée de fusion nuit + glace. |
 | 28 | fusion-nuit-sakura-affiche | image | Recherche hybride nuit + sakura, une des dix fusions demandées. |
 | 29 | fusion-nuit-sakura-assemblage | video | Étude animée de fusion nuit + sakura. |
@@ -356,3 +355,34 @@ Les trois affiches Glace, Sakura et Nexus comportent sept portes au lieu de six 
 - `fusion-nuit-glace-affiche` **submitted**, ID `3ba582a3-7f65-44bb-a52b-f4033e46e831`, dernier état `waiting` ; modèle renvoyé au suivi `nano_banana_2`. Références image canoniques : château Nuit `bf4b1123-9ef7-49ee-bfb7-b3542a78fc11` et affiche Glace `1b2720ee-8df8-41bb-ba10-d0536fb81b22`. Interroger ce job avant toute autre soumission ; ne pas le recréer.
 - `chateau-glace-veille` reste **planned** : trois refus explicites Seedance 2.0 `429 rate_limit_reached`, sans job accepté. Aucun rendu vidéo nouveau ne doit être annoncé pour cette ligne. Aucun repli payant.
 - Solde final recontrôlé : **10 crédits**, illimité actif jusqu'au 13 novembre 2026 à 12:24:32Z. Paramètres de toutes les soumissions : `use_unlim:true`. Aucune publication ni fusion de branche.
+
+## Première fusion Nuit–Glace terminée
+
+### fusion-nuit-glace-affiche — completed
+
+- ID : `3ba582a3-7f65-44bb-a52b-f4033e46e831` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_160217_3ba582a3-7f65-44bb-a52b-f4033e46e831.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky and faceted folded blue-white paper crystal palace, translucent tracing-paper spires and cold turquoise light. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky features and faceted folded blue-white paper crystal palace, translucent tracing-paper spires and cold turquoise light features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+    },
+    {
+      "role": "image",
+      "value": "1b2720ee-8df8-41bb-ba10-d0536fb81b22"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : un château hybride unique combine tours kraft aux toits vermillon/bleu nuit et facettes translucides glacées, base ambrée, aurore turquoise ; anneaux liés visibles à l'avant. Sept portes visibles au lieu des six demandées ; parité de navigation non validée. Mesure Pillow : 2752×1536 ; sommet proche du bord. Matières cohérentes, aucune personne ni texte lisible repérés.
