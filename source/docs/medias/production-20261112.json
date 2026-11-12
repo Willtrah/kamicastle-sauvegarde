@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:44:25.023Z",
+  "updated_at": "2026-11-12T14:45:07.201Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1343,7 +1343,9 @@
       "local_file": "ciel-sakura-mobile-poster.png",
       "web_file": "ciel-sakura-mobile-poster.webp",
       "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395",
-      "archive_filename": "Kami_BETA_resultats_20261112_1525.zip"
+      "archive_filename": "Kami_BETA_resultats_20261112_1525.zip",
+      "size_bytes": 7381349,
+      "web_size_bytes": 589376
     },
     {
       "key": "ciel-sakura-mobile",
