@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:03:45.785Z",
+  "updated_at": "2026-11-12T14:09:45.485Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2045,8 +2045,18 @@
     }
   ],
   "run_control": {
-    "owner": "current-conversation",
-    "lease_until": "2026-11-12T15:00:00Z",
-    "note": "Les reprises doivent vérifier les jobs soumis avant toute génération. Aucun doublon ni deux générations simultanées."
+    "owner": "scheduled-production",
+    "lease_until": "2026-11-12T14:09:45.485Z",
+    "released_at": "2026-11-12T14:09:45.485Z",
+    "note": "Relais autorisé à la reprise horaire. Vérifier d'abord le job vidéo Glace soumis ; ne jamais le soumettre une seconde fois."
+  },
+  "last_balance": {
+    "credits": 10,
+    "checked_at": "2026-11-12T14:09:45.485Z",
+    "unlim_available": true
+  },
+  "archive": {
+    "filename": "Kami_BETA_medias_20261112.zip",
+    "contents": "Deux posters PNG, variantes WebP, première vidéo Nuit et catalogue des médias ; instantané des premiers résultats."
   }
 }
