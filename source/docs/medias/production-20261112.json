@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T18:37:02.323Z",
+  "updated_at": "2026-11-12T19:38:26.850Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2949,9 +2949,9 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "started_at": "2026-11-12T17:59:59Z",
-    "lease_until": "2026-11-12T18:49:59Z",
-    "note": "Reprise des 20 vidéos planned ; toutes les images déjà terminées restent inchangées. Une seule génération à la fois."
+    "started_at": "2026-11-12T19:37:33Z",
+    "lease_until": "2026-11-12T20:27:33Z",
+    "note": "Reprise exclusive du job Mur existant ; une seule génération à la fois, paramètres illimités exacts."
   },
   "last_balance": {
     "credits": 10,
