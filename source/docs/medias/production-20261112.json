@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:48:45.414Z",
+  "updated_at": "2026-11-12T16:49:36.793Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2676,17 +2676,17 @@
     "filename": "Kami_BETA_medias_20261112.zip",
     "contents": "Deux posters PNG, variantes WebP, première vidéo Nuit et catalogue des médias ; instantané des premiers résultats.",
     "latest_run": {
-      "library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
-      "filename": "Kami_BETA_medias_20261112_1620.zip",
+      "library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
+      "filename": "Kami_BETA_medias_20261112_1705.zip",
       "version": 5,
-      "size_bytes": 34053558,
+      "size_bytes": 39271906,
       "completed_keys": [
-        "ciel-nexus-mobile",
-        "ciel-bureau-mobile-poster",
-        "chateau-glace-affiche",
-        "chateau-sakura-affiche",
-        "chateau-nexus-affiche",
-        "chateau-bureau-affiche"
+        "fusion-nuit-glace-affiche",
+        "mur-projection-poster",
+        "atelier-vue-eclatee-poster",
+        "fusion-nuit-sakura-affiche",
+        "fusion-nuit-nexus-affiche",
+        "fusion-nuit-bureau-affiche"
       ],
       "saved": true
     }
