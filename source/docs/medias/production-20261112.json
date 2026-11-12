@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:31:55.620Z",
+  "updated_at": "2026-11-12T16:32:44.513Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2210,8 +2210,15 @@
       "submitted_at": "2026-11-12T16:24:52.663Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_162452_16f3a926-5087-447a-96e9-0055b12cb79f.png",
       "terminal_at": "2026-11-12T16:31:46.871Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T16:31:46.871Z"
+      "qa": "Image regardée : structure unique combinant tours de conte kraft et toits japonais, fleurs de cerisier et ciel indigo étoilé ; papier et base lumineuse cohérents. Sept portes au lieu des six demandées ; deux anneaux devant la base, mais séparés plutôt que liés. Mesure Pillow : 2752×1536 ; aucun personnage ni texte lisible repérés. Référence d'ambiance ; parité de navigation et motif de fusion non validés.",
+      "completed_at": "2026-11-12T16:31:46.871Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-nuit-sakura-affiche.png",
+      "web_file": "fusion-nuit-sakura-affiche.webp",
+      "archive_library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
+      "archive_filename": "Kami_BETA_medias_20261112_1705.zip",
+      "integration_status": "reference_only_navigation_mismatch"
     },
     {
       "key": "fusion-nuit-sakura-assemblage",
