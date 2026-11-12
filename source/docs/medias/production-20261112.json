@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:19:18.275Z",
+  "updated_at": "2026-11-12T17:26:03.815Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2569,7 +2569,7 @@
       "key": "fusion-glace-bureau-affiche",
       "type": "image",
       "use": "Recherche hybride glace + bureau, une des dix fusions demandées.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2584,7 +2584,7 @@
         "chateau-bureau-affiche"
       ],
       "job_id": "cd52fc43-8950-465b-bcb5-8c682fe99658",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2603,7 +2603,11 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T17:18:03.100Z"
+      "submitted_at": "2026-11-12T17:18:03.100Z",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_171801_cd52fc43-8950-465b-bcb5-8c682fe99658.png",
+      "terminal_at": "2026-11-12T17:26:03.815Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T17:26:03.815Z"
     },
     {
       "key": "fusion-glace-bureau-assemblage",
