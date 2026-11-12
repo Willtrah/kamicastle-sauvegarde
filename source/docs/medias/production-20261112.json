@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:18:56.352Z",
+  "updated_at": "2026-11-12T16:24:34.662Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2005,7 +2005,7 @@
       "key": "atelier-vue-eclatee-poster",
       "type": "image",
       "use": "Étude des calques pour l'atelier professionnel.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2016,7 +2016,7 @@
       },
       "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
       "job_id": "cdb9e423-894a-4c52-92c1-f5a409a7730f",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2031,7 +2031,11 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T16:17:26.515Z"
+      "submitted_at": "2026-11-12T16:17:26.515Z",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_161726_cdb9e423-894a-4c52-92c1-f5a409a7730f.png",
+      "terminal_at": "2026-11-12T16:24:34.662Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T16:24:34.662Z"
     },
     {
       "key": "atelier-calques-decomposition",
