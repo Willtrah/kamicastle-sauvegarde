@@ -82,7 +82,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 
 | Priorité | Nom | Type | Usage |
 |---|---|---|---|
-| 9 | ciel-bureau-mobile-poster | image | Bureau téléphone, uniquement fixe conformément au calme demandé. |
 | 10 | chateau-glace-affiche | image | Architecture glace, image principale et repli sans WebGL. |
 | 11 | chateau-glace-veille | video | Boucle d'accueil glace et référence de matière. |
 | 12 | chateau-sakura-affiche | image | Architecture sakura, image principale et repli sans WebGL. |
@@ -212,3 +211,30 @@ Archive utilisateur mise à jour avec **4 nouveaux résultats terminés** : vid�
 ```
 
 - Qualité : Planche de 6 images regardée : centre sombre dégagé, cadre et grille fixes, marques lumineuses cantonnées aux bords ; pas de texte lisible repéré. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Mouvement exact et raccord en lecture continue sur appareil encore à vérifier.
+
+## Poster Bureau téléphone terminé
+
+### ciel-bureau-mobile-poster — completed
+
+- ID : `fcde2a11-e521-450f-ac97-e2dc9f78becd` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_152157_fcde2a11-e521-450f-ac97-e2dc9f78becd.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "9:16",
+  "prompt": "Portrait photograph of a miniature cut-paper animator studio, no people. A neutral softly illuminated work desk and registration peg bar confined to the lower 22 percent, subtle shelves at far edges, cream tracing paper and blue rough pencil. The middle two thirds is a calm deep aubergine wall, uncluttered for future interface content. No particles, no dust effect, no motion, no screen, no signage. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+    }
+  ]
+}
+```
+
+- Qualité : Vignette regardée : studio en papier et bureau d'animation, grand mur aubergine central dégagé, aucune personne ni particules repérées. Étagères aux coins ; table et matériel occupent environ le tiers inférieur, plus que les 22 % demandés. Image fixe mesurée 1536×2752 ; ratio et cadrage CSS exacts sur téléphone à vérifier.
