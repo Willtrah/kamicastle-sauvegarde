@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T13:26:00.616Z",
+  "updated_at": "2026-11-12T13:55:28.800Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -194,7 +194,7 @@
         "rawUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_080125_e924e7df-02ae-4d17-8b9a-caebcb8323fe.mp4"
       },
       "created_at": "2026-11-12T08:01:25.916Z",
-      "qa": "Non revalidé visuellement pendant cette session.",
+      "qa": "Planche de 6 images regardée : décor papier stable, branches aux coins et pétales visibles, soleil très lumineux, bas sombre calme. 1920×1080, 8,042 s, 3970224 octets, aucun flux audio. Raccord exact non vérifié.",
       "key": "ciel-sakura-1080p",
       "local_file": "../generations/20261112_e924e7df-02ae-4d17-8b9a-caebcb8323fe.mp4"
     },
@@ -227,7 +227,7 @@
         "rawUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_074759_50bd6364-4381-4755-8ef2-81847e489d9e.mp4"
       },
       "created_at": "2026-11-12T07:47:59.680Z",
-      "qa": "Non revalidé visuellement pendant cette session.",
+      "qa": "Planche de 6 images regardée : aurore et fibres nettes, grands flocons mobiles présents jusque vers le centre et montagnes dans le bas. 1920×1080, 8,042 s, 4068904 octets, aucun flux audio. Raccord exact non vérifié.",
       "key": "ciel-glace-1080p",
       "local_file": "../generations/20261112_50bd6364-4381-4755-8ef2-81847e489d9e.mp4"
     },
@@ -1142,7 +1142,7 @@
       "key": "ciel-nuit-mobile",
       "type": "video",
       "use": "Fond téléphone Nuit.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "seedance_2_0",
         "resolution": "1080p",
@@ -1180,13 +1180,16 @@
             "value": "7678a63a-7d6f-4794-9a0f-e85959449949"
           }
         ]
-      }
+      },
+      "actual_model": "seedance_2_0",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_134440_6d9964da-9a46-4299-aeaa-eebaed7ca4f9.mp4",
+      "local_file": "ciel-nuit-mobile.mp4"
     },
     {
       "key": "ciel-glace-mobile-poster",
       "type": "image",
       "use": "Poster et référence Glace téléphone.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1195,7 +1198,23 @@
         "aspect_ratio": "9:16",
         "prompt": "Portrait background plate: pale blue and indigo hand-cut paper mountain ridges confined to the bottom 20 percent and far edges, very dark blue quiet central 60 percent for future HTML text, translucent turquoise tracing-paper aurora only across the top quarter, delicate crystals at outer corners. Cold soft blue light, precise layered depth and tactile fibres. No castle, no building, no person. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
-      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
+      "job_id": "bba95e32-690f-4d9c-9bc5-328ed06f9437",
+      "submitted_at": "2026-11-12T13:55:28.800Z",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "9:16",
+        "prompt": "Portrait background plate: pale blue and indigo hand-cut paper mountain ridges confined to the bottom 20 percent and far edges, very dark blue quiet central 60 percent for future HTML text, translucent turquoise tracing-paper aurora only across the top quarter, delicate crystals at outer corners. Cold soft blue light, precise layered depth and tactile fibres. No castle, no building, no person. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+          }
+        ]
+      }
     },
     {
       "key": "ciel-glace-mobile",
