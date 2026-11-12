@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:52:29.480Z",
+  "updated_at": "2026-11-12T18:01:03.222Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2880,9 +2880,9 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "lease_until": "2026-11-12T17:51:36.389Z",
-    "released_at": "2026-11-12T17:51:36.389Z",
-    "note": "Aucun job actif. Les 21 images de la file, dont les dix affiches de fusion, sont terminées. Il reste 20 vidéos planned. Seedance 2.0 refuse encore explicitement par 429 sans job ; dernier refus chateau-glace-veille. Reprendre les vidéos prêtes après temporisation, strictement use_unlim true et une à la fois ; ne jamais recréer une image terminée."
+    "started_at": "2026-11-12T17:59:59Z",
+    "lease_until": "2026-11-12T18:49:59Z",
+    "note": "Reprise des 20 vidéos planned ; toutes les images déjà terminées restent inchangées. Une seule génération à la fois."
   },
   "last_balance": {
     "credits": 10,
