@@ -96,7 +96,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 29 | fusion-nuit-sakura-assemblage | video | Étude animée de fusion nuit + sakura. |
 | 31 | fusion-nuit-nexus-assemblage | video | Étude animée de fusion nuit + nexus. |
 | 33 | fusion-nuit-bureau-assemblage | video | Étude animée de fusion nuit + bureau. |
-| 34 | fusion-glace-sakura-affiche | image | Recherche hybride glace + sakura, une des dix fusions demandées. |
 | 35 | fusion-glace-sakura-assemblage | video | Étude animée de fusion glace + sakura. |
 | 36 | fusion-glace-nexus-affiche | image | Recherche hybride glace + nexus, une des dix fusions demandées. |
 | 37 | fusion-glace-nexus-assemblage | video | Étude animée de fusion glace + nexus. |
@@ -540,3 +539,34 @@ Les quatre fusions Nuit sont des références visuelles : trois montrent sept po
 - **submitted** : `fusion-glace-sakura-affiche`, job `f1fa7af2-06a9-428f-bc55-e04b0712a595`, dernier état `waiting`, modèle de suivi `nano_banana_2`. Références image : `1b2720ee-8df8-41bb-ba10-d0536fb81b22` (Glace) et `4d2d6b01-fa67-4ed0-8e7e-5500e7f43701` (Sakura). Attendre ce job ; ne pas le recréer.
 - Vidéos `fusion-nuit-glace-assemblage`, `mur-projection-allumage`, `atelier-calques-decomposition` et `fusion-nuit-nexus-assemblage` : refus explicites Seedance 2.0 `429 rate_limit_reached`, sans job accepté ; elles restent **planned**, pas générées. Aucun repli payant ni changement de paramètres.
 - Solde final contrôlé : **10 crédits**, illimité actif jusqu'au 13 novembre 2026 à 12:24:32Z. Tous les appels de génération ont `use_unlim:true`, count 1. Bureau fixe, aucun pantin créé ou remplacé ; aucun déploiement ni fusion de branche.
+
+## Fusion Glace–Sakura terminée
+
+### fusion-glace-sakura-affiche — completed
+
+- ID : `f1fa7af2-06a9-428f-bc55-e04b0712a595` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_164708_f1fa7af2-06a9-428f-bc55-e04b0712a595.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of faceted folded blue-white paper crystal palace, translucent tracing-paper spires and cold turquoise light and Japanese-inspired tiered vermilion paper temple, ivory walls and delicate paper cherry blossoms. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The faceted folded blue-white paper crystal palace, translucent tracing-paper spires and cold turquoise light features and Japanese-inspired tiered vermilion paper temple, ivory walls and delicate paper cherry blossoms features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "1b2720ee-8df8-41bb-ba10-d0536fb81b22"
+    },
+    {
+      "role": "image",
+      "value": "4d2d6b01-fa67-4ed0-8e7e-5500e7f43701"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : structure unique de facettes glacées, toits japonais vermillon et fleurs roses, aurore et base froide cohérentes. Six portes colorées visibles (une haute, deux médianes, trois basses), mais disposition différente des références : parité des zones cliquables à valider. Motif de deux anneaux à l'avant, teinte froide. Mesure Pillow : 2752×1536 ; sommet proche du bord. Aucun personnage ni texte lisible repérés.
