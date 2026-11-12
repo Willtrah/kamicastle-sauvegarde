@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:03:58.166Z",
+  "updated_at": "2026-11-12T15:04:51.565Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1401,7 +1401,10 @@
       "size_bytes": 33060564,
       "audio_streams": 0,
       "local_file": "ciel-sakura-mobile.mp4",
-      "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395"
+      "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395",
+      "web_video_file": "ciel-sakura-mobile-web.mp4",
+      "web_size_bytes": 1872038,
+      "web_variant_qa": "Dérivé H264 CRF25, 1080×1920, 8,042 s, sans audio (ffprobe) ; qualité visuelle du dérivé et raccord sur appareil non revalidés."
     },
     {
       "key": "ciel-nexus-mobile-poster",
@@ -1436,8 +1439,13 @@
       },
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_145710_25725853-61d2-4d5d-8cba-f1040aff87f9.png",
       "terminal_at": "2026-11-12T15:03:43.303Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T15:03:43.303Z"
+      "qa": "Vignette regardée : cadre de papier noir avec marques abstraites lumineuses latérales, grand centre aubergine dégagé, grille au sol occupant environ le bas de l'image. Mesure Pillow : 1536×2752 ; pas de mots lisibles repérés. Adapter le cadrage CSS au ratio 9:16 ; vérifier le contraste réel avec le texte HTML.",
+      "completed_at": "2026-11-12T15:03:43.303Z",
+      "width": 1536,
+      "height": 2752,
+      "local_file": "ciel-nexus-mobile-poster.png",
+      "web_file": "ciel-nexus-mobile-poster.webp",
+      "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395"
     },
     {
       "key": "ciel-nexus-mobile",
