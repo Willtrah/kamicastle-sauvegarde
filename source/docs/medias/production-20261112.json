@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T19:39:59.215Z",
+  "updated_at": "2026-11-12T19:40:13.921Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2090,7 +2090,9 @@
       "duration_seconds": 8.042,
       "size_bytes": 1449166,
       "audio_streams": 0,
-      "local_file": "mur-projection-allumage.mp4"
+      "local_file": "mur-projection-allumage.mp4",
+      "archive_library_file_id": "libfile_e4ea60730cb88191ad9a1f8d183821b5",
+      "archive_filename": "Kami_BETA_medias_20261112_2037.zip"
     },
     {
       "key": "atelier-vue-eclatee-poster",
