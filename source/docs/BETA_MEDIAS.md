@@ -101,7 +101,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 39 | fusion-glace-bureau-assemblage | video | Étude animée de fusion glace + bureau. |
 | 41 | fusion-sakura-nexus-assemblage | video | Étude animée de fusion sakura + nexus. |
 | 43 | fusion-sakura-bureau-assemblage | video | Étude animée de fusion sakura + bureau. |
-| 44 | fusion-nexus-bureau-affiche | image | Recherche hybride nexus + bureau, une des dix fusions demandées. |
 | 45 | fusion-nexus-bureau-assemblage | video | Étude animée de fusion nexus + bureau. |
 
 ## Reprise automatique
@@ -690,3 +689,34 @@ Les quatre fusions Nuit sont des références visuelles : trois montrent sept po
 ```
 
 - Qualité : Image regardée : un temple-atelier unique associe toits japonais vermillon/bleu nuit, fleurs roses et grande baie de studio, base ambrée et motif d'anneaux à l'avant. Six portes colorées visibles en deux rangées de trois. Affiche fixe, sans particules repérées. Mesure Pillow : 2752×1536 ; lumière plus chaude que le neutre demandé. Correspondance des six accès à la référence et cadrage UI encore à valider.
+
+## Fusion Nexus–Bureau terminée — dix affiches de fusion disponibles
+
+### fusion-nexus-bureau-affiche — completed
+
+- ID : `3dc2b593-307d-4268-ad12-3c545492d4b1` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_174147_3dc2b593-307d-4268-ad12-3c545492d4b1.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void and calm ivory and kraft animator workshop with broad studio windows and neutral light, no particles. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void features and calm ivory and kraft animator workshop with broad studio windows and neutral light, no particles features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "642fbbcb-41e1-4f18-98ad-d647cd3ae1d7"
+    },
+    {
+      "role": "image",
+      "value": "3681e451-8cc5-4716-bdf6-956c8a6a4b5e"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : château unique de traits et fragments de papier ivoire, grande baie de studio intégrée et fenêtre lumineuse au fond, base ambrée et deux anneaux entrelacés à l'avant. Six portes colorées visibles en deux rangées de trois. Affiche fixe, sans particules repérées. Mesure Pillow : 2752×1536. Référence de matière ; correspondance exacte des six accès, contraste avec l'interface et cadrage à valider.
