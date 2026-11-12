@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:09:45.485Z",
+  "updated_at": "2026-11-12T14:26:29.546Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2046,9 +2046,9 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "lease_until": "2026-11-12T14:09:45.485Z",
-    "released_at": "2026-11-12T14:09:45.485Z",
-    "note": "Relais autorisé à la reprise horaire. Vérifier d'abord le job vidéo Glace soumis ; ne jamais le soumettre une seconde fois."
+    "lease_until": "2026-11-12T15:15:23Z",
+    "started_at": "2026-11-12T14:25:23Z",
+    "note": "Exécution bornée à 45 minutes ; une seule génération active. Reprise du job Glace existant."
   },
   "last_balance": {
     "credits": 10,
