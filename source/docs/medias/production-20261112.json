@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:47:08.716Z",
+  "updated_at": "2026-11-12T16:48:01.268Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2370,8 +2370,15 @@
       "submitted_at": "2026-11-12T16:39:28.879Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_163927_b4830fec-97dd-49e0-bf95-0e0bd6ad215b.png",
       "terminal_at": "2026-11-12T16:46:59.504Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T16:46:59.504Z"
+      "qa": "Image regardée : château atelier kraft et ivoire avec deux grandes baies de studio, toits vermillon/bleu nuit, ciel papier étoilé et base ambrée ; deux anneaux se chevauchent à l'avant. Image fixe, sans particules repérées. Cinq portes colorées visibles au lieu des six demandées (deux médianes et trois basses) : une porte centrale est remplacée par une baie. Mesure Pillow : 2752×1536. Garder comme référence d'ambiance ; parité des six accès non validée.",
+      "completed_at": "2026-11-12T16:46:59.504Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-nuit-bureau-affiche.png",
+      "web_file": "fusion-nuit-bureau-affiche.webp",
+      "archive_library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
+      "archive_filename": "Kami_BETA_medias_20261112_1705.zip",
+      "integration_status": "reference_only_navigation_mismatch"
     },
     {
       "key": "fusion-nuit-bureau-assemblage",
