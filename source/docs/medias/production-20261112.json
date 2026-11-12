@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:49:36.793Z",
+  "updated_at": "2026-11-12T17:09:53.827Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2663,9 +2663,9 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "lease_until": "2026-11-12T16:48:45.414Z",
-    "released_at": "2026-11-12T16:48:45.414Z",
-    "note": "Reprendre uniquement fusion-glace-sakura-affiche, job f1fa7af2-06a9-428f-bc55-e04b0712a595, dernier état waiting. Une seule génération active. 6 nouvelles images terminées sauvegardées (4 fusions Nuit et posters Mur/calques). Seedance 2.0 refuse encore explicitement les vidéos (429), aucun job vidéo accepté dans ce passage, aucune dépense. Ne pas recréer les images déjà soumises."
+    "started_at": "2026-11-12T17:08:10Z",
+    "lease_until": "2026-11-12T17:58:10Z",
+    "note": "Reprise exclusive Glace–Sakura ; une seule génération active, délai maximal de production 45 minutes."
   },
   "last_balance": {
     "credits": 10,
