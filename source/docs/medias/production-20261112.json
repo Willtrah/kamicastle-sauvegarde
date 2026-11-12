@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:56:59.364Z",
+  "updated_at": "2026-11-12T14:57:11.572Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1400,7 +1400,7 @@
       "key": "ciel-nexus-mobile-poster",
       "type": "image",
       "use": "Poster et référence Nexus téléphone.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1409,7 +1409,24 @@
         "aspect_ratio": "9:16",
         "prompt": "Portrait paper-theatre digital void: deep aubergine-black background, extremely fine cold-white perspective grid restricted to the bottom 15 percent, narrow sparse vertical streams of abstract luminous tiny dots and short strokes confined to far left and far right edges. Wide central 65 percent remains dark and empty for HTML. Tactile paper grain, restrained cool light. No legible symbols or words, no castle or person. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
-      "reference_key": "26db0ba4-ae79-4248-a3dc-6ea872bae4b8"
+      "reference_key": "26db0ba4-ae79-4248-a3dc-6ea872bae4b8",
+      "job_id": "25725853-61d2-4d5d-8cba-f1040aff87f9",
+      "actual_model": "nano_banana_pro",
+      "submitted_at": "2026-11-12T14:57:11.572Z",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "9:16",
+        "prompt": "Portrait paper-theatre digital void: deep aubergine-black background, extremely fine cold-white perspective grid restricted to the bottom 15 percent, narrow sparse vertical streams of abstract luminous tiny dots and short strokes confined to far left and far right edges. Wide central 65 percent remains dark and empty for HTML. Tactile paper grain, restrained cool light. No legible symbols or words, no castle or person. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "26db0ba4-ae79-4248-a3dc-6ea872bae4b8"
+          }
+        ]
+      }
     },
     {
       "key": "ciel-nexus-mobile",
@@ -2135,7 +2152,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T14:42:42.116Z",
+    "checked_at": "2026-11-12T14:57:01.331Z",
     "unlim_available": true
   },
   "archive": {
