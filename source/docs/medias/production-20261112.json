@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:42:40.230Z",
+  "updated_at": "2026-11-12T14:42:52.636Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1343,7 +1343,7 @@
       "key": "ciel-sakura-mobile",
       "type": "video",
       "use": "Fond téléphone Sakura.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "seedance_2_0",
         "resolution": "1080p",
@@ -1357,7 +1357,32 @@
         "prompt": "Closed 8-second cycle of this exact paper cherry-blossom backdrop. Fixed camera, hills remain motionless. Side branches sway very slightly away and return once, two small petals drift only near the side edges. Keep the central dark area quiet. First and final framing and lighting match. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
       "reference_key": "ciel-sakura-mobile-poster",
-      "end_reference_key": "ciel-sakura-mobile-poster"
+      "end_reference_key": "ciel-sakura-mobile-poster",
+      "job_id": "6ff30c98-bad5-4f73-b878-7331141794a3",
+      "actual_model": "seedance_2_0",
+      "submitted_at": "2026-11-12T14:42:52.636Z",
+      "submitted_params": {
+        "model": "seedance_2_0",
+        "resolution": "1080p",
+        "mode": "std",
+        "bitrate_mode": "high",
+        "generate_audio": false,
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "9:16",
+        "duration": 8,
+        "prompt": "Closed 8-second cycle of this exact paper cherry-blossom backdrop. Fixed camera, hills remain motionless. Side branches sway very slightly away and return once, two small petals drift only near the side edges. Keep the central dark area quiet. First and final framing and lighting match. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "start_image",
+            "value": "b9fc15f2-c51a-48d4-b5b2-7e5e208a482b"
+          },
+          {
+            "role": "end_image",
+            "value": "b9fc15f2-c51a-48d4-b5b2-7e5e208a482b"
+          }
+        ]
+      }
     },
     {
       "key": "ciel-nexus-mobile-poster",
@@ -2098,7 +2123,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T14:36:01.752Z",
+    "checked_at": "2026-11-12T14:42:42.116Z",
     "unlim_available": true
   },
   "archive": {
