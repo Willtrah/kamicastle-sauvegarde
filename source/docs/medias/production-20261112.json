@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:21:42.529Z",
+  "updated_at": "2026-11-12T15:21:58.560Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1505,7 +1505,7 @@
       "key": "ciel-bureau-mobile-poster",
       "type": "image",
       "use": "Bureau téléphone, uniquement fixe conformément au calme demandé.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1514,7 +1514,24 @@
         "aspect_ratio": "9:16",
         "prompt": "Portrait photograph of a miniature cut-paper animator studio, no people. A neutral softly illuminated work desk and registration peg bar confined to the lower 22 percent, subtle shelves at far edges, cream tracing paper and blue rough pencil. The middle two thirds is a calm deep aubergine wall, uncluttered for future interface content. No particles, no dust effect, no motion, no screen, no signage. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
-      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
+      "job_id": "fcde2a11-e521-450f-ac97-e2dc9f78becd",
+      "actual_model": "nano_banana_pro",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "9:16",
+        "prompt": "Portrait photograph of a miniature cut-paper animator studio, no people. A neutral softly illuminated work desk and registration peg bar confined to the lower 22 percent, subtle shelves at far edges, cream tracing paper and blue rough pencil. The middle two thirds is a calm deep aubergine wall, uncluttered for future interface content. No particles, no dust effect, no motion, no screen, no signage. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+          }
+        ]
+      },
+      "submitted_at": "2026-11-12T15:21:58.560Z"
     },
     {
       "key": "chateau-glace-affiche",
@@ -2205,8 +2222,8 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T15:07:41.100Z",
-    "unlim_available": true
+    "unlim_available": true,
+    "checked_at": "2026-11-12T15:21:50.711Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
