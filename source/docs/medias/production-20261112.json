@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:39:15.858Z",
+  "updated_at": "2026-11-12T16:39:28.879Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2324,7 +2324,7 @@
       "key": "fusion-nuit-bureau-affiche",
       "type": "image",
       "use": "Recherche hybride nuit + bureau, une des dix fusions demandées.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2337,7 +2337,28 @@
       "reference_keys": [
         "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
         "chateau-bureau-affiche"
-      ]
+      ],
+      "job_id": "b4830fec-97dd-49e0-bf95-0e0bd6ad215b",
+      "actual_model": "nano_banana_pro",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "16:9",
+        "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky and calm ivory and kraft animator workshop with broad studio windows and neutral light, no particles. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky features and calm ivory and kraft animator workshop with broad studio windows and neutral light, no particles features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+          },
+          {
+            "role": "image",
+            "value": "3681e451-8cc5-4716-bdf6-956c8a6a4b5e"
+          }
+        ]
+      },
+      "submitted_at": "2026-11-12T16:39:28.879Z"
     },
     {
       "key": "fusion-nuit-bureau-assemblage",
@@ -2603,7 +2624,7 @@
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T16:39:08.368Z"
+    "checked_at": "2026-11-12T16:39:19.466Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
