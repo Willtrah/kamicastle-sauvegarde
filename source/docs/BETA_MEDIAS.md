@@ -38,7 +38,7 @@ Lecture de MISSION_BETA, PLAN_PARTAGE, CARNET_PROJET, BETA_DIRECTION, matrice de
 | ciel-nuit-mobile-poster | completed | 7678a63a-7d6f-4794-9a0f-e85959449949 | [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_131851_7678a63a-7d6f-4794-9a0f-e85959449949.png) | Image regardée : matière papier nette, centre dégagé pour l'interface, lune en haut à droite et collines limitées au bas. Dimensions mesurées 1536×2752 ; ratio légèrement différent du 9:16 exact, cadrage CSS à prévoir. |
 | ciel-nuit-mobile | completed | 6d9964da-9a46-4299-aeaa-eebaed7ca4f9 | [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_134440_6d9964da-9a46-4299-aeaa-eebaed7ca4f9.mp4) | Planche de 6 images regardée : caméra fixe, ciel et collines stables, étoiles discrètes, centre dégagé, pas de texte parasite visible. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Différence absolue moyenne première/dernière image : 1,18 /255 ; raccord très proche mais lecture répétée sur appareil encore à vérifier. |
 | ciel-glace-mobile-poster | completed | bba95e32-690f-4d9c-9bc5-328ed06f9437 | [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_135528_bba95e32-690f-4d9c-9bc5-328ed06f9437.png) | Image regardée : cristaux et papier calque bleus cohérents, grand espace central libre, montagnes et cadre papier sur les bords. 1536×2752 ; variante WebP de 152 428 octets. Cadrage CSS exact à prévoir pour 9:16. |
-| ciel-glace-mobile | submitted | 84b26c9c-9488-4448-91b5-4ff30ffbdf84 | En cours | À contrôler après rendu. |
+| ciel-glace-mobile | completed | 84b26c9c-9488-4448-91b5-4ff30ffbdf84 | [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_140345_84b26c9c-9488-4448-91b5-4ff30ffbdf84.mp4) | Planche de 6 images regardée : centre dégagé, montagnes fixes et aurore papier qui descend nettement vers le centre avant de remonter ; mouvement plus ample que demandé. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Raccord exact et lecture sur appareil encore à vérifier. |
 
 Posters web prêts : Nuit **60 872 octets**, Glace **152 428 octets** ; PNG originaux conservés.
 
@@ -131,3 +131,16 @@ Une reprise horaire a été créée jusqu'à l'échéance de l'essai. Elle véri
 ## Validation et intégration restantes
 
 Les médias ne constituent ni une BETA terminée, ni un rendu 3D exploitable comme géométrie. Les tours générés sont des références vidéo. Caler les zones cliquables sur des points déterministes ; garder les commandes HTML et le vrai pantin. Avant intégration, mesurer le poids des variantes web, vérifier les raccords de boucle, le cadrage sur appareil, la pause, l'onglet caché et le mouvement réduit. Aucun code applicatif, déploiement ou fusion de branche effectué pendant cette production.
+
+## Résultats du 12 novembre, reprise de 15 h 25 (Paris)
+
+### ciel-glace-mobile — completed
+
+- ID : `84b26c9c-9488-4448-91b5-4ff30ffbdf84` ; modèle réel `seedance_2_0`.
+- Résultat : [MP4](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_140345_84b26c9c-9488-4448-91b5-4ff30ffbdf84.mp4).
+- Réglages : Seedance 2.0 std, 1080p, 9:16, 8 s, bitrate high, audio désactivé, count 1, use_unlim true.
+- Prompt exact : Closed 8-second gentle aurora cycle in the exact reference scene. Locked camera and stable mountains. The translucent paper aurora bows slightly then returns, three tiny snowflakes at the extreme edges. Keep the centre empty and perfectly calm. End on the first-frame composition. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark
+- Qualité : Planche de 6 images regardée : centre dégagé, montagnes fixes et aurore papier qui descend nettement vers le centre avant de remonter ; mouvement plus ample que demandé. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Raccord exact et lecture sur appareil encore à vérifier.
+- Sauvegarde : [archive utilisateur](https://chatgpt.com/library?file_id=libfile_ef982651b2308191be5ffdf0721fc395&account_id=personal). PC Windows non accessible dans cette exécution.
+
+Le poster Sakura a reçu un refus explicite 429 rate_limit_reached sans job ; il reste planifié, aucune génération terminée n'est annoncée pour cette ligne. Solde recontrôlé : 10 crédits.
