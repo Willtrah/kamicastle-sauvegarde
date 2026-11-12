@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:09:43.504Z",
+  "updated_at": "2026-11-12T16:10:34.037Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2054,8 +2054,13 @@
       "resume_poll_after_seconds": 10,
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_160217_3ba582a3-7f65-44bb-a52b-f4033e46e831.png",
       "terminal_at": "2026-11-12T16:09:25.201Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T16:09:25.201Z"
+      "qa": "Image regardée : un château hybride unique combine tours kraft aux toits vermillon/bleu nuit et facettes translucides glacées, base ambrée, aurore turquoise ; anneaux liés visibles à l'avant. Sept portes visibles au lieu des six demandées ; parité de navigation non validée. Mesure Pillow : 2752×1536 ; sommet proche du bord. Matières cohérentes, aucune personne ni texte lisible repérés.",
+      "completed_at": "2026-11-12T16:09:25.201Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-nuit-glace-affiche.png",
+      "web_file": "fusion-nuit-glace-affiche.webp",
+      "integration_status": "reference_only_navigation_mismatch"
     },
     {
       "key": "fusion-nuit-glace-assemblage",
