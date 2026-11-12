@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:03:43.303Z",
+  "updated_at": "2026-11-12T15:03:58.166Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1443,7 +1443,7 @@
       "key": "ciel-nexus-mobile",
       "type": "video",
       "use": "Fond téléphone Nexus.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "seedance_2_0",
         "resolution": "1080p",
@@ -1457,7 +1457,32 @@
         "prompt": "Closed quiet loop of this exact digital-paper void. Locked camera, sparse luminous abstract marks descend along the extreme sides; the central 65 percent stays nearly black and motionless. The grid stays fixed. No bright flare, no zoom, no added subject, no readable words. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
       "reference_key": "ciel-nexus-mobile-poster",
-      "end_reference_key": "ciel-nexus-mobile-poster"
+      "end_reference_key": "ciel-nexus-mobile-poster",
+      "job_id": "ca073aac-d6a7-4218-8f86-ce714c2c1272",
+      "actual_model": "seedance_2_0",
+      "submitted_at": "2026-11-12T15:03:58.166Z",
+      "submitted_params": {
+        "model": "seedance_2_0",
+        "resolution": "1080p",
+        "mode": "std",
+        "bitrate_mode": "high",
+        "generate_audio": false,
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "9:16",
+        "duration": 8,
+        "prompt": "Closed quiet loop of this exact digital-paper void. Locked camera, sparse luminous abstract marks descend along the extreme sides; the central 65 percent stays nearly black and motionless. The grid stays fixed. No bright flare, no zoom, no added subject, no readable words. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "start_image",
+            "value": "25725853-61d2-4d5d-8cba-f1040aff87f9"
+          },
+          {
+            "role": "end_image",
+            "value": "25725853-61d2-4d5d-8cba-f1040aff87f9"
+          }
+        ]
+      }
     },
     {
       "key": "ciel-bureau-mobile-poster",
@@ -2163,7 +2188,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T14:57:01.331Z",
+    "checked_at": "2026-11-12T15:03:49.322Z",
     "unlim_available": true
   },
   "archive": {
