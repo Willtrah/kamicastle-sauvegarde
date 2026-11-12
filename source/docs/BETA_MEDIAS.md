@@ -91,7 +91,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 20 | transition-nexus-bureau | video | Étude de changement de dimension nexus vers bureau. |
 | 21 | transition-bureau-nuit | video | Étude de changement de dimension bureau vers nuit. |
 | 23 | mur-projection-allumage | video | Démonstration vidéo mapping et accès aux œuvres. |
-| 24 | atelier-vue-eclatee-poster | image | Étude des calques pour l'atelier professionnel. |
 | 25 | atelier-calques-decomposition | video | Démonstration métier de pelure d'oignon et alignement. |
 | 27 | fusion-nuit-glace-assemblage | video | Étude animée de fusion nuit + glace. |
 | 28 | fusion-nuit-sakura-affiche | image | Recherche hybride nuit + sakura, une des dix fusions demandées. |
@@ -412,3 +411,30 @@ Les trois affiches Glace, Sakura et Nexus comportent sept portes au lieu de six 
 ```
 
 - Qualité : Image regardée : projecteur papier sur trépied à gauche, objectif tourné vers la façade ivoire à droite ; faisceau visible entre objectif et façade, formes abstraites bleu/rouge projetées sur les reliefs. Cohérence spatiale visible, matière papier nette ; aucun texte lisible ni personnage repérés. Mesure Pillow : 2752×1536. Calibration optique exacte, fidélité du mapping sur chaque pli et cadrage UI encore à valider.
+
+## Poster des calques terminé — barre à pions examinée
+
+### atelier-vue-eclatee-poster — completed
+
+- ID : `cdb9e423-894a-4c52-92c1-f5a409a7730f` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_161726_cdb9e423-894a-4c52-92c1-f5a409a7730f.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "Top-down view of a miniature animation light table. Three offset semi-transparent ivory tracing-paper sheets with the same simple abstract red circle in three phases, brass registration peg bar with one round peg and two rectangular pegs, blue construction-pencil guides, restrained kraft-paper edges. A clear exploded-layer arrangement explains onion skinning and registration with no typography. No person, no hands, no branded software. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée en vue du dessus : trois feuilles translucides décalées, cercles rouges et guides bleus, table lumineuse et barre avec un pion rond entre deux rectangulaires. Papier et transparences lisibles, aucun personnage ni texte lisible repérés. Les feuilles ne sont pas engagées sur les pions : illustration conceptuelle, précision de registration mécanique non validée. Mesure Pillow : 2752×1536 ; cadrage UI à contrôler.
