@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:09:35.171Z",
+  "updated_at": "2026-11-12T16:09:43.504Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1927,7 +1927,7 @@
       "key": "mur-projection-poster",
       "type": "image",
       "use": "Poster du Mur, démonstration du vidéo mapping.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1936,7 +1936,24 @@
         "aspect_ratio": "16:9",
         "prompt": "A dark aubergine miniature paper theatre, blank ivory folded architectural facade on the right occupying 50 percent width, small hand-built paper film projector on a tripod at left aimed physically toward the facade, its lens and light-beam axis visibly aligned. Thin warm beam crosses the space, delicate blue and red abstract geometric light only on the blank facade. No artwork, characters, movie imagery or screen interface. Calm negative space above and below. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
-      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
+      "job_id": "2dae61d7-7f00-43c9-9804-de69fddcd0b0",
+      "actual_model": "nano_banana_pro",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "16:9",
+        "prompt": "A dark aubergine miniature paper theatre, blank ivory folded architectural facade on the right occupying 50 percent width, small hand-built paper film projector on a tripod at left aimed physically toward the facade, its lens and light-beam axis visibly aligned. Thin warm beam crosses the space, delicate blue and red abstract geometric light only on the blank facade. No artwork, characters, movie imagery or screen interface. Calm negative space above and below. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+          }
+        ]
+      },
+      "submitted_at": "2026-11-12T16:09:43.504Z"
     },
     {
       "key": "mur-projection-allumage",
@@ -2435,7 +2452,7 @@
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T16:09:27.280Z"
+    "checked_at": "2026-11-12T16:09:36.797Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
