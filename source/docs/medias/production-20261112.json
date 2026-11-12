@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:21:58.560Z",
+  "updated_at": "2026-11-12T15:22:45.193Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1498,8 +1498,14 @@
       "resume_poll_after_seconds": 10,
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_150357_ca073aac-d6a7-4218-8f86-ce714c2c1272.mp4",
       "terminal_at": "2026-11-12T15:21:42.529Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T15:21:42.529Z"
+      "qa": "Planche de 6 images regardée : centre sombre dégagé, cadre et grille fixes, marques lumineuses cantonnées aux bords ; pas de texte lisible repéré. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Mouvement exact et raccord en lecture continue sur appareil encore à vérifier.",
+      "completed_at": "2026-11-12T15:21:42.529Z",
+      "width": 1080,
+      "height": 1920,
+      "duration_seconds": 8.042,
+      "size_bytes": 2008428,
+      "audio_streams": 0,
+      "local_file": "ciel-nexus-mobile.mp4"
     },
     {
       "key": "ciel-bureau-mobile-poster",
