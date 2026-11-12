@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:30:28.461Z",
+  "updated_at": "2026-11-12T15:36:02.349Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1557,7 +1557,7 @@
       "key": "chateau-glace-affiche",
       "type": "image",
       "use": "Architecture glace, image principale et repli sans WebGL.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1568,7 +1568,7 @@
       },
       "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
       "job_id": "1b2720ee-8df8-41bb-ba10-d0536fb81b22",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1583,7 +1583,11 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T15:28:47.203Z"
+      "submitted_at": "2026-11-12T15:28:47.203Z",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_152846_1b2720ee-8df8-41bb-ba10-d0536fb81b22.png",
+      "terminal_at": "2026-11-12T15:36:02.348Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T15:36:02.348Z"
     },
     {
       "key": "chateau-glace-veille",
