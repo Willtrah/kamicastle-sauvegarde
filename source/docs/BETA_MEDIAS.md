@@ -83,7 +83,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | Priorité | Nom | Type | Usage |
 |---|---|---|---|
 | 11 | chateau-glace-veille | video | Boucle d'accueil glace et référence de matière. |
-| 12 | chateau-sakura-affiche | image | Architecture sakura, image principale et repli sans WebGL. |
 | 13 | chateau-sakura-veille | video | Boucle d'accueil sakura et référence de matière. |
 | 14 | chateau-nexus-affiche | image | Architecture nexus, image principale et repli sans WebGL. |
 | 15 | chateau-nexus-veille | video | Boucle d'accueil nexus et référence de matière. |
@@ -266,3 +265,30 @@ Archive utilisateur mise à jour avec **4 nouveaux résultats terminés** : vid�
 - Qualité : Image regardée : palais bleu-blanc en facettes de papier calque, base de table lumineuse et aurore cohérentes, silhouette nette. Sept portes colorées sont visibles (une haute, trois médianes, trois basses) malgré la demande de six ; ne pas déduire les six zones cliquables directement du rendu. Sommet proche du bord supérieur, marge plus faible que demandée. Mesure Pillow : 2752×1536 ; ratio légèrement différent du 16:9. Bonne référence de matière, parité de navigation non validée.
 
 Sauvegarde confirmée : [nouveaux fichiers et catalogue](https://chatgpt.com/library?file_id=libfile_0c6f79ddf8bc81918ec9d5c6186ad801&account_id=personal), avec vidéo Nexus, poster Bureau fixe et affiche Glace (originaux et variantes WebP). Le poster Bureau WebP pèse 98 666 octets ; Glace WebP 134 802 octets. La vidéo Glace n'est pas générée à ce stade : refus explicite 429 sans job, reprise après temporisation uniquement en illimité.
+
+## Affiche architecture Sakura terminée
+
+### chateau-sakura-affiche — completed
+
+- ID : `4d2d6b01-fa67-4ed0-8e7e-5500e7f43701` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_154135_4d2d6b01-fa67-4ed0-8e7e-5500e7f43701.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "Reinterpret the reference castle as a Japanese-inspired miniature paper temple with tiered vermilion and midnight-blue roofs, ivory and kraft walls, tiny cherry blossom branches framing the edges, restrained pink light. Maintain the reference camera angle, round glowing light-table base and consistent navigation landmarks: six small doors in fixed recognizable positions, each a distinct muted colour. This is an original interface environment, not an artist portfolio piece. Architecture occupies the middle 60 percent with 12 percent safe margins on all sides. Clear readable miniature silhouette and beautiful crafted material, deep aubergine studio background. No people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : temple de papier vermillon et bleu nuit, fleurs de cerisier aux bords et base lumineuse cohérentes ; silhouette nette et matières mates. Sept portes visibles (une haute, trois médianes, trois basses) au lieu des six demandées, avec disposition différente de la référence : ne pas utiliser comme carte définitive des six accès. Mesure Pillow : 2752×1536 ; ratio et cadrage CSS à contrôler. Aucune personne ni texte lisible repérés.
