@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Chateau3DProps, PorteId } from './chateau3d/types';
 
 /**
@@ -46,6 +46,11 @@ function charger(url: string) {
   });
 }
 
+/** Le navigateur sait-il dessiner sur un canvas 2D ? (sinon : château SVG) */
+export function canvasDisponible() {
+  try { return !!document.createElement('canvas').getContext('2d'); } catch { return false; }
+}
+
 function dejaDeplie() {
   try { return sessionStorage.getItem(CLE_SESSION) === '1'; } catch { return false; }
 }
@@ -68,9 +73,14 @@ export default function ChateauOrbite({ portes, pause, active, onActive, onOuvri
     if (ctx && img) ctx.drawImage(img, 0, 0, 960, 540);
   }, []);
 
+  // Sans canvas 2D, rien à dessiner : on rend la main au château SVG avant la première peinture.
+  const sansCanvas = useRef(!canvasDisponible());
+  useLayoutEffect(() => { if (sansCanvas.current) onIndisponible(); }, [onIndisponible]);
+
   // Chargement : la vue de face d'abord (l'accueil est utile tout de suite), puis le dépliage, puis le reste du tour.
   useEffect(() => {
     let fini = false;
+    if (sansCanvas.current) return;
     const jouerDepliage = !pause && !dejaDeplie();
     (async () => {
       try {
