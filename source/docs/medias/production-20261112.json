@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T13:58:51.167Z",
+  "updated_at": "2026-11-12T14:03:45.785Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1107,7 +1107,7 @@
       "job_id": "b958d72e-85e4-4759-9bde-b732944e61d4",
       "type": "image",
       "status": "completed",
-      "model": "nano_banana_2",
+      "model": "non confirmé — inventaire local",
       "results": {
         "rawUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_072909_b958d72e-85e4-4759-9bde-b732944e61d4.png"
       },
@@ -1198,7 +1198,7 @@
       "key": "ciel-glace-mobile-poster",
       "type": "image",
       "use": "Poster et référence Glace téléphone.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1223,13 +1223,22 @@
             "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
           }
         ]
-      }
+      },
+      "actual_model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_135528_bba95e32-690f-4d9c-9bc5-328ed06f9437.png",
+      "local_file": "ciel-glace-mobile-poster.png",
+      "qa": "Image regardée : cristaux et papier calque bleus cohérents, grand espace central libre, montagnes et cadre papier sur les bords. 1536×2752 ; variante WebP de 152 428 octets. Cadrage CSS exact à prévoir pour 9:16.",
+      "width": 1536,
+      "height": 2752,
+      "size_bytes": 7011555,
+      "web_file": "ciel-glace-mobile-poster.webp",
+      "web_size_bytes": 152428
     },
     {
       "key": "ciel-glace-mobile",
       "type": "video",
       "use": "Fond téléphone Glace.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "seedance_2_0",
         "resolution": "1080p",
@@ -1243,7 +1252,31 @@
         "prompt": "Closed 8-second gentle aurora cycle in the exact reference scene. Locked camera and stable mountains. The translucent paper aurora bows slightly then returns, three tiny snowflakes at the extreme edges. Keep the centre empty and perfectly calm. End on the first-frame composition. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
       "reference_key": "ciel-glace-mobile-poster",
-      "end_reference_key": "ciel-glace-mobile-poster"
+      "end_reference_key": "ciel-glace-mobile-poster",
+      "job_id": "84b26c9c-9488-4448-91b5-4ff30ffbdf84",
+      "submitted_at": "2026-11-12T14:03:45.785Z",
+      "submitted_params": {
+        "model": "seedance_2_0",
+        "resolution": "1080p",
+        "mode": "std",
+        "bitrate_mode": "high",
+        "generate_audio": false,
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "9:16",
+        "duration": 8,
+        "prompt": "Closed 8-second gentle aurora cycle in the exact reference scene. Locked camera and stable mountains. The translucent paper aurora bows slightly then returns, three tiny snowflakes at the extreme edges. Keep the centre empty and perfectly calm. End on the first-frame composition. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "start_image",
+            "value": "bba95e32-690f-4d9c-9bc5-328ed06f9437"
+          },
+          {
+            "role": "end_image",
+            "value": "bba95e32-690f-4d9c-9bc5-328ed06f9437"
+          }
+        ]
+      }
     },
     {
       "key": "ciel-sakura-mobile-poster",
