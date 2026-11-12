@@ -732,3 +732,9 @@ Contrôles : images reçues et regardées, toutes mesurées à 2752×1536. Glace
 - **25/45 entrées completed** : les 21 images et quatre vidéos mobiles antérieures. **20 vidéos restent planned**, aucune génération active et aucune soumission inconnue.
 - Seedance 2.0 a refusé `fusion-glace-sakura-assemblage`, `fusion-glace-nexus-assemblage` et la nouvelle tentative de `chateau-glace-veille` par `429 rate_limit_reached`, sans job accepté. Ces lignes ne sont pas générées. Réessayer après temporisation, uniquement en illimité ; aucun autre modèle, changement de paramètres ou repli payant.
 - Solde final : **10 crédits**, illimité actif jusqu'au 13 novembre 2026 à 12:24:32Z. Tous les appels portent `use_unlim:true`, count 1. Aucun main, déploiement ou fusion de branche modifié.
+
+## Reprise vidéo — soumission acceptée
+
+`mur-projection-allumage` est désormais **submitted**, job réel `02b7f185-90dd-4924-aa91-a3e8d4e5dcbb`, modèle `seedance_2_0`, accepté le 12 novembre 2026 à 18:37:02Z. Il n'est pas encore terminé ; aucun lien de résultat ne doit être inventé. Référence de début : poster du Mur `2dae61d7-7f00-43c9-9804-de69fddcd0b0`, aucune image de fin.
+
+Réglages conservés : 1080p, std, 16:9, 8 s, bitrate high, generate_audio false, count 1, use_unlim true. Prompt exact et paramètres réellement soumis dans le JSON autoritatif. Les tentatives précédentes sur Glace, Sakura, Nexus et transition Nuit–Glace ont reçu des refus explicites 429 sans job. Une seule génération active ; attendre ce job avant toute autre soumission. Solde vérifié avant acceptation : **10 crédits**.
