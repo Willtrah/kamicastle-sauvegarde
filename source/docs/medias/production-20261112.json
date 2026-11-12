@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:40:14.687Z",
+  "updated_at": "2026-11-12T16:41:13.204Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2291,7 +2291,9 @@
       "web_file": "fusion-nuit-nexus-affiche.webp",
       "archive_library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
       "archive_filename": "Kami_BETA_medias_20261112_1705.zip",
-      "integration_status": "reference_only_navigation_mismatch"
+      "integration_status": "reference_only_navigation_mismatch",
+      "size_bytes": 6171422,
+      "web_size_bytes": 132856
     },
     {
       "key": "fusion-nuit-nexus-assemblage",
