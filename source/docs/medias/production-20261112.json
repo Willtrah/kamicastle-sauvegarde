@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T19:38:47.060Z",
+  "updated_at": "2026-11-12T19:39:59.215Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2083,8 +2083,14 @@
       "submitted_at": "2026-11-12T18:37:02.323Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_183701_02b7f185-90dd-4924-aa91-a3e8d4e5dcbb.mp4",
       "terminal_at": "2026-11-12T19:38:28.700Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T19:38:28.700Z"
+      "qa": "Planche de 6 images regardée : caméra et façade stables, projection bleu/rouge qui apparaît sur les reliefs puis s'éteint, faisceau orienté de l'objectif vers la façade. Aucun personnage ni texte lisible repérés. FFprobe : 1920×1080, 24 i/s, 193 images, 8,042 s, aucun flux audio, 1 449 166 octets. Calibration optique précise et lecture continue en contexte UI à vérifier.",
+      "completed_at": "2026-11-12T19:38:28.700Z",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 8.042,
+      "size_bytes": 1449166,
+      "audio_streams": 0,
+      "local_file": "mur-projection-allumage.mp4"
     },
     {
       "key": "atelier-vue-eclatee-poster",
