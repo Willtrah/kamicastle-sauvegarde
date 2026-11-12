@@ -8,13 +8,13 @@ export async function build(root = path.dirname(fileURLToPath(import.meta.url)))
   const all = [...d.queue.filter(q => q.job_id), ...d.existing];
   const cards = all.map(q => {
     const remote = q.result_url ?? q.results?.rawUrl ?? '';
-    const src = q.local_file ?? remote;
+    const src = q.web_file ?? q.local_file ?? remote;
     const done = q.status === 'completed';
     const poster = q.type === 'image';
     const element = done && remote
       ? poster
         ? '<img loading="lazy" alt="' + esc(q.key) + '" src="' + esc(src) + '" data-remote="' + esc(remote) + '">'
-        : '<video controls playsinline preload="none" aria-label="' + esc(q.key) + '" src="' + esc(src) + '" data-remote="' + esc(remote) + '"></video>'
+        : '<video controls playsinline preload="none" poster="' + esc(q.poster_file ?? '') + '" aria-label="' + esc(q.key) + '" src="' + esc(src) + '" data-remote="' + esc(remote) + '"></video>'
       : '<div class="waiting">Rendu en cours dans Higgsfield</div>';
     return '<article data-kind="' + esc(q.type) + '" data-new="' + d.queue.some(x => x.key === q.key) + '" data-search="' + esc(q.key) + '">' + element +
       '<div class="body"><span class="tag">' + (done ? 'Terminé' : 'En cours') + ' · ' + esc(q.type) + '</span><h2>' + esc(q.key) + '</h2>' +
