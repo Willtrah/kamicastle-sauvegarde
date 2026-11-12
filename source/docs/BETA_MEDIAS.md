@@ -82,8 +82,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 
 | Priorité | Nom | Type | Usage |
 |---|---|---|---|
-| 7 | ciel-nexus-mobile-poster | image | Poster et référence Nexus téléphone. |
-| 8 | ciel-nexus-mobile | video | Fond téléphone Nexus. |
 | 9 | ciel-bureau-mobile-poster | image | Bureau téléphone, uniquement fixe conformément au calme demandé. |
 | 10 | chateau-glace-affiche | image | Architecture glace, image principale et repli sans WebGL. |
 | 11 | chateau-glace-veille | video | Boucle d'accueil glace et référence de matière. |
@@ -162,3 +160,14 @@ Le poster Sakura a reçu un refus explicite 429 rate_limit_reached sans job ; il
 - Original téléchargé ; ajouté à l'archive utilisateur à la clôture de ce passage.
 
 Poster Nexus en cours, ID `25725853-61d2-4d5d-8cba-f1040aff87f9`, non annoncé comme terminé.
+
+### ciel-nexus-mobile-poster — completed
+
+- ID : `25725853-61d2-4d5d-8cba-f1040aff87f9` ; demandé `nano_banana_pro`, modèle final `nano_banana_2`.
+- Résultat : [PNG](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_145710_25725853-61d2-4d5d-8cba-f1040aff87f9.png).
+- Réglages : 2k, 9:16, count 1, use_unlim true, référence image `26db0ba4-ae79-4248-a3dc-6ea872bae4b8`.
+- Prompt exact : Portrait paper-theatre digital void: deep aubergine-black background, extremely fine cold-white perspective grid restricted to the bottom 15 percent, narrow sparse vertical streams of abstract luminous tiny dots and short strokes confined to far left and far right edges. Wide central 65 percent remains dark and empty for HTML. Tactile paper grain, restrained cool light. No legible symbols or words, no castle or person. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark
+- Qualité : Vignette regardée : cadre de papier noir avec marques abstraites lumineuses latérales, grand centre aubergine dégagé, grille au sol occupant environ le bas de l'image. Mesure Pillow : 1536×2752 ; pas de mots lisibles repérés. Adapter le cadrage CSS au ratio 9:16 ; vérifier le contraste réel avec le texte HTML.
+- Original téléchargé ; ajouté à la même archive utilisateur. La vidéo `ciel-nexus-mobile` est seulement soumise, ID `ca073aac-d6a7-4218-8f86-ce714c2c1272` ; reprendre ce job, ne pas le recréer.
+
+Dérivé web Sakura : H264 CRF25, 1080×1920, 8,042 s, sans audio ; 1 872 038 octets (original 33 060 564 octets). Contrôles techniques effectués ; qualité visuelle du dérivé et raccord sur appareil encore à vérifier.
