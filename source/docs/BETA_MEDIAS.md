@@ -100,7 +100,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 37 | fusion-glace-nexus-assemblage | video | Étude animée de fusion glace + nexus. |
 | 39 | fusion-glace-bureau-assemblage | video | Étude animée de fusion glace + bureau. |
 | 41 | fusion-sakura-nexus-assemblage | video | Étude animée de fusion sakura + nexus. |
-| 42 | fusion-sakura-bureau-affiche | image | Recherche hybride sakura + bureau, une des dix fusions demandées. |
 | 43 | fusion-sakura-bureau-assemblage | video | Étude animée de fusion sakura + bureau. |
 | 44 | fusion-nexus-bureau-affiche | image | Recherche hybride nexus + bureau, une des dix fusions demandées. |
 | 45 | fusion-nexus-bureau-assemblage | video | Étude animée de fusion nexus + bureau. |
@@ -660,3 +659,34 @@ Les quatre fusions Nuit sont des références visuelles : trois montrent sept po
 ```
 
 - Qualité : Image regardée : temple japonais vermillon/bleu nuit intégré aux tours de traits de papier ivoire, fleurs roses et base froide ; deux anneaux entrelacés visibles à l'avant. Sept portes colorées au lieu des six demandées. Mesure Pillow : 2752×1536 ; aucune personne ni texte lisible repérés, quelques marques abstraites au bord de la base. Référence d'ambiance ; parité de navigation et cadrage UI non validés.
+
+## Fusion Sakura–Bureau terminée — affiche fixe
+
+### fusion-sakura-bureau-affiche — completed
+
+- ID : `47bd61f6-5cf8-4822-b544-7f4c601502f9` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_173403_47bd61f6-5cf8-4822-b544-7f4c601502f9.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of Japanese-inspired tiered vermilion paper temple, ivory walls and delicate paper cherry blossoms and calm ivory and kraft animator workshop with broad studio windows and neutral light, no particles. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The Japanese-inspired tiered vermilion paper temple, ivory walls and delicate paper cherry blossoms features and calm ivory and kraft animator workshop with broad studio windows and neutral light, no particles features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "4d2d6b01-fa67-4ed0-8e7e-5500e7f43701"
+    },
+    {
+      "role": "image",
+      "value": "3681e451-8cc5-4716-bdf6-956c8a6a4b5e"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : un temple-atelier unique associe toits japonais vermillon/bleu nuit, fleurs roses et grande baie de studio, base ambrée et motif d'anneaux à l'avant. Six portes colorées visibles en deux rangées de trois. Affiche fixe, sans particules repérées. Mesure Pillow : 2752×1536 ; lumière plus chaude que le neutre demandé. Correspondance des six accès à la référence et cadrage UI encore à valider.
