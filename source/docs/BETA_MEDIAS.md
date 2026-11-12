@@ -151,3 +151,14 @@ Le poster Sakura a reçu un refus explicite 429 rate_limit_reached sans job ; il
 - Prompt exact : Portrait background plate: subtle dusty pink and plum hand-cut paper valley, branches of delicate paper cherry blossoms entering only the upper corners and extreme side edges, low paper hills confined to the bottom 15 percent. Large calm deep plum centre suitable for text added later. Warm rose lighting, visible fibres, elegant small-scale detailed blossoms. No castle, no building, no person. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark
 - Qualité : Vignette regardée : branches et fleurs papier détaillées en haut et sur les côtés, centre prune largement dégagé et collines basses. Mesure Pillow : 1536×2752, ratio légèrement différent du 9:16 ; cadrage CSS à vérifier sur appareil. Variante WebP : 589 376 octets ; PNG : 7 381 349 octets.
 - Fichier sauvegardé dans l'archive utilisateur ci-dessus. La vidéo `ciel-sakura-mobile` est seulement soumise, ID `6ff30c98-bad5-4f73-b878-7331141794a3`, pas encore terminée.
+
+### ciel-sakura-mobile — completed
+
+- ID : `6ff30c98-bad5-4f73-b878-7331141794a3` ; modèle réel `seedance_2_0`.
+- Résultat : [MP4](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_144251_6ff30c98-bad5-4f73-b878-7331141794a3.mp4).
+- Réglages : Seedance 2.0 std, 1080p, 9:16, 8 s, bitrate high, generate_audio false, count 1, use_unlim true ; début et fin = poster Sakura `b9fc15f2-c51a-48d4-b5b2-7e5e208a482b`.
+- Prompt exact : Closed 8-second cycle of this exact paper cherry-blossom backdrop. Fixed camera, hills remain motionless. Side branches sway very slightly away and return once, two small petals drift only near the side edges. Keep the central dark area quiet. First and final framing and lighting match. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark
+- Qualité : Planche de 6 images regardée : papier rose et branches cohérents, cadrage stable ; un pétale traverse la partie centrale malgré la consigne de le garder aux bords. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Original lourd (33 060 564 octets) ; raccord exact et lecture sur téléphone à vérifier.
+- Original téléchargé ; ajouté à l'archive utilisateur à la clôture de ce passage.
+
+Poster Nexus en cours, ID `25725853-61d2-4d5d-8cba-f1040aff87f9`, non annoncé comme terminé.
