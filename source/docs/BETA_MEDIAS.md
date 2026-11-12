@@ -1,0 +1,131 @@
+# Médias Kami BETA — Château de papier
+
+Mis à jour le 12 novembre 2026. Registre de production, distinct de la livraison du site.
+
+## Où retrouver les résultats
+
+- Fichiers sur le PC : `Armes du site ultime/Higgsfield/generations/` (productions précédentes) et `Higgsfield/BETA_20261112/` (cette production).
+- Catalogue visuel : `Higgsfield/BETA_20261112/catalogue.html`.
+- Registre complet machine : [production-20261112.json](medias/production-20261112.json).
+- Les identifiants ci-dessous permettent aussi de retrouver et réutiliser chaque média dans Higgsfield.
+
+## Direction vérifiée
+
+Lecture de MISSION_BETA, PLAN_PARTAGE, CARNET_PROJET, BETA_DIRECTION, matrice de parité et passations Fable sur GitHub. Lecture complémentaire de BETA_DIRECTION et PASSATION_OPUS_CHATEAU du dépôt local le 12 novembre : ces derniers comportent la décision plus récente du propriétaire (cinq architectures et dix fusions). Le dépôt local contient du travail non committé d'un autre agent ; aucun de ses fichiers n'a été modifié.
+
+| Besoin | Mission / usage | Production retenue |
+|---|---|---|
+| Fonds téléphone manquants | M08 / BETA : lisibilité et adaptation mobile | Nuit, Glace, Sakura, Nexus en poster et boucle ; Bureau en poster fixe |
+| Architectures propres à chaque dimension | BETA : exploration et repli sans WebGL | Palais Glace, temple Sakura, forteresse Nexus, atelier Bureau |
+| Changement de dimension | BETA : continuité entre les lieux | Cinq études de transformation à caméra fixe |
+| Fusion de deux dimensions | Décision propriétaire du 12 novembre, dans la direction locale | Dix affiches hybrides et dix assemblages animés |
+| Vidéo mapping et calques | M07 / atelier, Mur | Projecteur aligné vers façade vierge, vue éclatée de pelure d'oignon |
+| Personnage de Kami | Pantin existant en pièces et squelette du site | Préserver l'original ; pas de nouveau personnage généré |
+
+## Réglages et limites
+
+- Essai illimité confirmé actif ; expiration le **13 novembre 2026 à 13 h 24, heure de Paris**.
+- Solde vérifié avant production et après la première vidéo : **10 crédits**. Tous les appels utilisent `use_unlim: true`. Aucun repli payant.
+- Images : Nano Banana Pro demandé en 2K ; enregistrer le modèle réellement retourné (le premier poster a été rendu par `nano_banana_2`). Le 4K est hors configuration illimitée et a été refusé sans soumission ni dépense.
+- Vidéos : Seedance 2.0, mode std, 1080p, sans son, une génération à la fois. Boucles demandées avec même image de début et de fin quand disponible ; raccord réel à contrôler.
+- Bureau : calme et fixe, sans particules. Les boucles Bureau précédentes restent archivées, sans recommandation de les activer dans le Bureau actuel.
+- Créations d'interface générées ; ne pas les attribuer à Joanna ni les présenter comme ses œuvres. Aucun fichier de travail de l'artiste n'a été envoyé.
+
+## Nouvelles productions de cette session
+
+| Nom | État | ID | Résultat | Contrôle |
+|---|---|---|---|
+| ciel-nuit-mobile-poster | completed | 7678a63a-7d6f-4794-9a0f-e85959449949 | [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_131851_7678a63a-7d6f-4794-9a0f-e85959449949.png) | Image regardée : matière papier nette, centre dégagé pour l'interface, lune en haut à droite et collines limitées au bas. Dimensions mesurées 1536×2752 ; ratio légèrement différent du 9:16 exact, cadrage CSS à prévoir. |
+| ciel-nuit-mobile | submitted | 6d9964da-9a46-4299-aeaa-eebaed7ca4f9 | En cours | À contrôler après rendu. |
+
+## Productions précédentes retrouvées
+
+| Nom | ID | Résultat | Contrôle de cette session |
+|---|---|---|---|
+| chateau-360-v2 | 4e62b50c-4fdf-48e1-8d79-0433274b32c7 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_094931_4e62b50c-4fdf-48e1-8d79-0433274b32c7.mp4) | Planche de 12 images regardée ; rotation apparente avec retour vers face. FFprobe : 1920×1080, 24 i/s, 15,042 s, 10368724 octets, aucun flux audio. Vitesse exacte et géométrie continue non validées. |
+| feuilles-volent | 1db13298-ee7e-413a-bb51-35442856776c | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_085225_1db13298-ee7e-413a-bb51-35442856776c.mp4) | Non revalidé visuellement pendant cette session. |
+| pelure-oignon | cb7b0f47-9bcd-4323-b209-98f65ac9ade4 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_083340_cb7b0f47-9bcd-4323-b209-98f65ac9ade4.mp4) | Non revalidé visuellement pendant cette session. |
+| table-allumage | 025beb21-629c-428f-b694-5353e784bf6d | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_081653_025beb21-629c-428f-b694-5353e784bf6d.mp4) | Non revalidé visuellement pendant cette session. |
+| ciel-sakura-1080p | e924e7df-02ae-4d17-8b9a-caebcb8323fe | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_080125_e924e7df-02ae-4d17-8b9a-caebcb8323fe.mp4) | Non revalidé visuellement pendant cette session. |
+| ciel-glace-1080p | 50bd6364-4381-4755-8ef2-81847e489d9e | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_074759_50bd6364-4381-4755-8ef2-81847e489d9e.mp4) | Non revalidé visuellement pendant cette session. |
+| ciel-bureau-boucle-historique | 3bc6238a-7bf0-448e-9cae-1559afe84c5c | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_073536_3bc6238a-7bf0-448e-9cae-1559afe84c5c.mp4) | Non revalidé visuellement pendant cette session. |
+| porte-pont | 6d8d6872-9dbe-43e1-b54c-86f4f8d1cdaf | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_071638_6d8d6872-9dbe-43e1-b54c-86f4f8d1cdaf.mp4) | Non revalidé visuellement pendant cette session. |
+| porte-chambre | fec2685d-e2e2-4276-a9c9-636359a35bc7 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_070640_fec2685d-e2e2-4276-a9c9-636359a35bc7.mp4) | Non revalidé visuellement pendant cette session. |
+| porte-observatoire | d7573b51-9f56-4aa0-b025-7388d2cae4e9 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_065819_d7573b51-9f56-4aa0-b025-7388d2cae4e9.mp4) | Non revalidé visuellement pendant cette session. |
+| porte-mur | d53b599e-5470-4228-bbb9-b6525c63da0c | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_065003_d53b599e-5470-4228-bbb9-b6525c63da0c.mp4) | Non revalidé visuellement pendant cette session. |
+| porte-atelier | b8bddf0f-502f-4d36-ae1e-b4e2f1e1831e | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_063633_b8bddf0f-502f-4d36-ae1e-b4e2f1e1831e.mp4) | Non revalidé visuellement pendant cette session. |
+| porte-vigie | 2f0a6849-41a7-48b2-90ca-29fcd27874d8 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_062851_2f0a6849-41a7-48b2-90ca-29fcd27874d8.mp4) | Planche regardée : porte éclairée, matière stable, cadrage trop large, lanterne absente. FFprobe : 1920×1080, 24 i/s, 8,042 s, aucun flux audio. |
+| chateau-replie | 9c280f95-4da1-4f2e-b6fd-3568571c196f | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_153904_9c280f95-4da1-4f2e-b6fd-3568571c196f.mp4) | Non revalidé visuellement pendant cette session. |
+| pantin-pieces-etude | 51b409c4-c964-424b-baba-ca589a76ce01 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_151350_51b409c4-c964-424b-baba-ca589a76ce01.mp4) | Non revalidé visuellement pendant cette session. |
+| pantin-marche-etude | 24aff9a1-aa89-4942-aeae-49ac667f147a | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_143624_24aff9a1-aa89-4942-aeae-49ac667f147a.mp4) | Non revalidé visuellement pendant cette session. |
+| chateau-entree | 9d48f8e3-fe5c-4d48-b618-0834273f7016 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_140959_9d48f8e3-fe5c-4d48-b618-0834273f7016.mp4) | Non revalidé visuellement pendant cette session. |
+| chateau-nuit-vivante | a9258ba1-b035-4b6f-aedb-a233fdf0fb26 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_134931_a9258ba1-b035-4b6f-aedb-a233fdf0fb26.mp4) | Non revalidé visuellement pendant cette session. |
+| ciel-nexus-boucle | ef015aba-7195-4d07-9bd0-e17b7d0a3791 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_133948_ef015aba-7195-4d07-9bd0-e17b7d0a3791.mp4) | Non revalidé visuellement pendant cette session. |
+| ciel-sakura-720p | de3a42d0-8de9-4edb-bb8d-13855eab36a9 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_133013_de3a42d0-8de9-4edb-bb8d-13855eab36a9.mp4) | Non revalidé visuellement pendant cette session. |
+| ciel-glace-720p | db14d61f-cbaa-4f30-9ad0-8962328509c9 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_132055_db14d61f-cbaa-4f30-9ad0-8962328509c9.mp4) | Non revalidé visuellement pendant cette session. |
+| ciel-nuit-boucle | 1a661ac7-192d-4ac7-9d5b-40d3896c604d | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_130931_1a661ac7-192d-4ac7-9d5b-40d3896c604d.mp4) | Non revalidé visuellement pendant cette session. |
+| chateau-six-portes | 1c65c57e-6807-4de6-abe6-112a1850eab0 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_125613_1c65c57e-6807-4de6-abe6-112a1850eab0.mp4) | Non revalidé visuellement pendant cette session. |
+| ciel-nexus-affiche | 26db0ba4-ae79-4248-a3dc-6ea872bae4b8 | [image](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_125458_26db0ba4-ae79-4248-a3dc-6ea872bae4b8.png) | Non revalidé visuellement pendant cette session. |
+| chateau-dessus | 5ae8a80e-4dc7-4573-97f7-74928b63ceb5 | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_125001_5ae8a80e-4dc7-4573-97f7-74928b63ceb5.mp4) | Non revalidé visuellement pendant cette session. |
+| chateau-360-v1 | df852fc4-c389-4183-bd9f-2aec360bbdbf | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_124209_df852fc4-c389-4183-bd9f-2aec360bbdbf.mp4) | Non revalidé visuellement pendant cette session. |
+| chateau-depliage | 89b601b9-8346-4f07-bf05-80912e95d47a | [video](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_123814_89b601b9-8346-4f07-bf05-80912e95d47a.mp4) | Non revalidé visuellement pendant cette session. |
+| chateau-nuit-affiche | bf4b1123-9ef7-49ee-bfb7-b3542a78fc11 | [image](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261111_123713_bf4b1123-9ef7-49ee-bfb7-b3542a78fc11.png) | Non revalidé visuellement pendant cette session. |
+| ciel-bureau-affiche | b958d72e-85e4-4759-9bde-b732944e61d4 | [image](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_072909_b958d72e-85e4-4759-9bde-b732944e61d4.png) | Présent dans le relevé local ACTIFS_HIGGSFIELD_SOL.md, pas renvoyé par cette page d'historique. |
+
+## File restante, préparée et non encore générée
+
+L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne planifiée n'est pas un média terminé.
+
+| Priorité | Nom | Type | Usage |
+|---|---|---|---|
+| 3 | ciel-glace-mobile-poster | image | Poster et référence Glace téléphone. |
+| 4 | ciel-glace-mobile | video | Fond téléphone Glace. |
+| 5 | ciel-sakura-mobile-poster | image | Poster et référence Sakura téléphone. |
+| 6 | ciel-sakura-mobile | video | Fond téléphone Sakura. |
+| 7 | ciel-nexus-mobile-poster | image | Poster et référence Nexus téléphone. |
+| 8 | ciel-nexus-mobile | video | Fond téléphone Nexus. |
+| 9 | ciel-bureau-mobile-poster | image | Bureau téléphone, uniquement fixe conformément au calme demandé. |
+| 10 | chateau-glace-affiche | image | Architecture glace, image principale et repli sans WebGL. |
+| 11 | chateau-glace-veille | video | Boucle d'accueil glace et référence de matière. |
+| 12 | chateau-sakura-affiche | image | Architecture sakura, image principale et repli sans WebGL. |
+| 13 | chateau-sakura-veille | video | Boucle d'accueil sakura et référence de matière. |
+| 14 | chateau-nexus-affiche | image | Architecture nexus, image principale et repli sans WebGL. |
+| 15 | chateau-nexus-veille | video | Boucle d'accueil nexus et référence de matière. |
+| 16 | chateau-bureau-affiche | image | Architecture bureau, image principale et repli sans WebGL. |
+| 17 | transition-nuit-glace | video | Étude de changement de dimension nuit vers glace. |
+| 18 | transition-glace-sakura | video | Étude de changement de dimension glace vers sakura. |
+| 19 | transition-sakura-nexus | video | Étude de changement de dimension sakura vers nexus. |
+| 20 | transition-nexus-bureau | video | Étude de changement de dimension nexus vers bureau. |
+| 21 | transition-bureau-nuit | video | Étude de changement de dimension bureau vers nuit. |
+| 22 | mur-projection-poster | image | Poster du Mur, démonstration du vidéo mapping. |
+| 23 | mur-projection-allumage | video | Démonstration vidéo mapping et accès aux œuvres. |
+| 24 | atelier-vue-eclatee-poster | image | Étude des calques pour l'atelier professionnel. |
+| 25 | atelier-calques-decomposition | video | Démonstration métier de pelure d'oignon et alignement. |
+| 26 | fusion-nuit-glace-affiche | image | Recherche hybride nuit + glace, une des dix fusions demandées. |
+| 27 | fusion-nuit-glace-assemblage | video | Étude animée de fusion nuit + glace. |
+| 28 | fusion-nuit-sakura-affiche | image | Recherche hybride nuit + sakura, une des dix fusions demandées. |
+| 29 | fusion-nuit-sakura-assemblage | video | Étude animée de fusion nuit + sakura. |
+| 30 | fusion-nuit-nexus-affiche | image | Recherche hybride nuit + nexus, une des dix fusions demandées. |
+| 31 | fusion-nuit-nexus-assemblage | video | Étude animée de fusion nuit + nexus. |
+| 32 | fusion-nuit-bureau-affiche | image | Recherche hybride nuit + bureau, une des dix fusions demandées. |
+| 33 | fusion-nuit-bureau-assemblage | video | Étude animée de fusion nuit + bureau. |
+| 34 | fusion-glace-sakura-affiche | image | Recherche hybride glace + sakura, une des dix fusions demandées. |
+| 35 | fusion-glace-sakura-assemblage | video | Étude animée de fusion glace + sakura. |
+| 36 | fusion-glace-nexus-affiche | image | Recherche hybride glace + nexus, une des dix fusions demandées. |
+| 37 | fusion-glace-nexus-assemblage | video | Étude animée de fusion glace + nexus. |
+| 38 | fusion-glace-bureau-affiche | image | Recherche hybride glace + bureau, une des dix fusions demandées. |
+| 39 | fusion-glace-bureau-assemblage | video | Étude animée de fusion glace + bureau. |
+| 40 | fusion-sakura-nexus-affiche | image | Recherche hybride sakura + nexus, une des dix fusions demandées. |
+| 41 | fusion-sakura-nexus-assemblage | video | Étude animée de fusion sakura + nexus. |
+| 42 | fusion-sakura-bureau-affiche | image | Recherche hybride sakura + bureau, une des dix fusions demandées. |
+| 43 | fusion-sakura-bureau-assemblage | video | Étude animée de fusion sakura + bureau. |
+| 44 | fusion-nexus-bureau-affiche | image | Recherche hybride nexus + bureau, une des dix fusions demandées. |
+| 45 | fusion-nexus-bureau-assemblage | video | Étude animée de fusion nexus + bureau. |
+
+## Reprise automatique
+
+Une reprise horaire a été créée jusqu'à l'échéance de l'essai. Elle vérifie l'offre, traite les rendus déjà soumis, sauvegarde les résultats et enchaîne strictement une génération à la fois. Le verrou de session dans `run_control` évite de concurrencer la session en cours. À l'expiration, aucun nouveau rendu n'est lancé.
+
+## Validation et intégration restantes
+
+Les médias ne constituent ni une BETA terminée, ni un rendu 3D exploitable comme géométrie. Les tours générés sont des références vidéo. Caler les zones cliquables sur des points déterministes ; garder les commandes HTML et le vrai pantin. Avant intégration, mesurer le poids des variantes web, vérifier les raccords de boucle, le cadrage sur appareil, la pause, l'onglet caché et le mouvement réduit. Aucun code applicatif, déploiement ou fusion de branche effectué pendant cette production.
