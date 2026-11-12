@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T19:40:13.921Z",
+  "updated_at": "2026-11-12T19:44:07.915Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1736,10 +1736,16 @@
           "status": "rejected_rate_limit",
           "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
           "job_submitted": false
+        },
+        {
+          "at": "2026-11-12T19:44:07.915Z",
+          "status": "rejected_rate_limit",
+          "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+          "job_submitted": false
         }
       ],
       "last_attempt": {
-        "at": "2026-11-12T18:06:28.199Z",
+        "at": "2026-11-12T19:44:07.915Z",
         "status": "rejected_rate_limit",
         "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
         "job_submitted": false
@@ -2973,7 +2979,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T19:38:40.195Z",
+    "checked_at": "2026-11-12T19:44:01.722Z",
     "unlim_available": true
   },
   "archive": {
