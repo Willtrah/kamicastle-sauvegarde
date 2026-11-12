@@ -157,7 +157,7 @@ Le poster Sakura a reçu un refus explicite 429 rate_limit_reached sans job ; il
 - Réglages : Seedance 2.0 std, 1080p, 9:16, 8 s, bitrate high, generate_audio false, count 1, use_unlim true ; début et fin = poster Sakura `b9fc15f2-c51a-48d4-b5b2-7e5e208a482b`.
 - Prompt exact : Closed 8-second cycle of this exact paper cherry-blossom backdrop. Fixed camera, hills remain motionless. Side branches sway very slightly away and return once, two small petals drift only near the side edges. Keep the central dark area quiet. First and final framing and lighting match. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark
 - Qualité : Planche de 6 images regardée : papier rose et branches cohérents, cadrage stable ; un pétale traverse la partie centrale malgré la consigne de le garder aux bords. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Original lourd (33 060 564 octets) ; raccord exact et lecture sur téléphone à vérifier.
-- Original téléchargé ; ajouté à l'archive utilisateur à la clôture de ce passage.
+- Original et dérivé web sauvegardés dans l'archive utilisateur ci-dessus.
 
 Poster Nexus en cours, ID `25725853-61d2-4d5d-8cba-f1040aff87f9`, non annoncé comme terminé.
 
@@ -171,3 +171,9 @@ Poster Nexus en cours, ID `25725853-61d2-4d5d-8cba-f1040aff87f9`, non annoncé c
 - Original téléchargé ; ajouté à la même archive utilisateur. La vidéo `ciel-nexus-mobile` est seulement soumise, ID `ca073aac-d6a7-4218-8f86-ce714c2c1272` ; reprendre ce job, ne pas le recréer.
 
 Dérivé web Sakura : H264 CRF25, 1080×1920, 8,042 s, sans audio ; 1 872 038 octets (original 33 060 564 octets). Contrôles techniques effectués ; qualité visuelle du dérivé et raccord sur appareil encore à vérifier.
+
+### Sauvegarde et reprise
+
+Archive utilisateur mise à jour avec **4 nouveaux résultats terminés** : vidéo Glace, poster Sakura, vidéo Sakura et poster Nexus, ainsi que leurs variantes web disponibles, `production.json` et `catalogue.html`. Taille ZIP : 53 830 834 octets ; sauvegarde confirmée. Les résultats plus anciens restent accessibles par leurs liens et leur première archive.
+
+État de reprise : `ciel-nexus-mobile` soumis sous ID `ca073aac-d6a7-4218-8f86-ce714c2c1272`, dernier état `waiting`. Interroger ce job avant toute nouvelle soumission. Prochaine entrée planifiée après lui : `ciel-bureau-mobile-poster`, image fixe. Solde final contrôlé le 12 novembre : **10 crédits**, illimité actif. Aucun accès au PC Windows dans cette exécution ; aucun dépôt local, main ou site publié modifié.
