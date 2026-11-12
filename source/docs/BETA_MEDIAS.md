@@ -99,7 +99,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 35 | fusion-glace-sakura-assemblage | video | Étude animée de fusion glace + sakura. |
 | 37 | fusion-glace-nexus-assemblage | video | Étude animée de fusion glace + nexus. |
 | 39 | fusion-glace-bureau-assemblage | video | Étude animée de fusion glace + bureau. |
-| 40 | fusion-sakura-nexus-affiche | image | Recherche hybride sakura + nexus, une des dix fusions demandées. |
 | 41 | fusion-sakura-nexus-assemblage | video | Étude animée de fusion sakura + nexus. |
 | 42 | fusion-sakura-bureau-affiche | image | Recherche hybride sakura + bureau, une des dix fusions demandées. |
 | 43 | fusion-sakura-bureau-assemblage | video | Étude animée de fusion sakura + bureau. |
@@ -630,3 +629,34 @@ Les quatre fusions Nuit sont des références visuelles : trois montrent sept po
 ```
 
 - Qualité : Image regardée : un château unique assemble facettes glacées turquoise à gauche et atelier kraft/ivoire à droite, grande baie de studio, base ambrée et motif de deux anneaux à l'avant. Affiche fixe, sans particules repérées. Cinq portes colorées visibles au lieu des six demandées (deux médianes, trois basses). Mesure Pillow : 2752×1536. Référence de matière ; parité des six accès, cadrage et neutralité lumineuse à valider.
+
+## Fusion Sakura–Nexus terminée
+
+### fusion-sakura-nexus-affiche — completed
+
+- ID : `82ab00fe-9f13-4d46-a17b-a9037d4ddcfc` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_172621_82ab00fe-9f13-4d46-a17b-a9037d4ddcfc.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of Japanese-inspired tiered vermilion paper temple, ivory walls and delicate paper cherry blossoms and fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The Japanese-inspired tiered vermilion paper temple, ivory walls and delicate paper cherry blossoms features and fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "4d2d6b01-fa67-4ed0-8e7e-5500e7f43701"
+    },
+    {
+      "role": "image",
+      "value": "642fbbcb-41e1-4f18-98ad-d647cd3ae1d7"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : temple japonais vermillon/bleu nuit intégré aux tours de traits de papier ivoire, fleurs roses et base froide ; deux anneaux entrelacés visibles à l'avant. Sept portes colorées au lieu des six demandées. Mesure Pillow : 2752×1536 ; aucune personne ni texte lisible repérés, quelques marques abstraites au bord de la base. Référence d'ambiance ; parité de navigation et cadrage UI non validés.
