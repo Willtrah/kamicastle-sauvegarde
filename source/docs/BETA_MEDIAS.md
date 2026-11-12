@@ -90,7 +90,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 19 | transition-sakura-nexus | video | Étude de changement de dimension sakura vers nexus. |
 | 20 | transition-nexus-bureau | video | Étude de changement de dimension nexus vers bureau. |
 | 21 | transition-bureau-nuit | video | Étude de changement de dimension bureau vers nuit. |
-| 23 | mur-projection-allumage | video | Démonstration vidéo mapping et accès aux œuvres. |
 | 25 | atelier-calques-decomposition | video | Démonstration métier de pelure d'oignon et alignement. |
 | 27 | fusion-nuit-glace-assemblage | video | Étude animée de fusion nuit + glace. |
 | 29 | fusion-nuit-sakura-assemblage | video | Étude animée de fusion nuit + sakura. |
@@ -738,3 +737,34 @@ Contrôles : images reçues et regardées, toutes mesurées à 2752×1536. Glace
 `mur-projection-allumage` est désormais **submitted**, job réel `02b7f185-90dd-4924-aa91-a3e8d4e5dcbb`, modèle `seedance_2_0`, accepté le 12 novembre 2026 à 18:37:02Z. Il n'est pas encore terminé ; aucun lien de résultat ne doit être inventé. Référence de début : poster du Mur `2dae61d7-7f00-43c9-9804-de69fddcd0b0`, aucune image de fin.
 
 Réglages conservés : 1080p, std, 16:9, 8 s, bitrate high, generate_audio false, count 1, use_unlim true. Prompt exact et paramètres réellement soumis dans le JSON autoritatif. Les tentatives précédentes sur Glace, Sakura, Nexus et transition Nuit–Glace ont reçu des refus explicites 429 sans job. Une seule génération active ; attendre ce job avant toute autre soumission. Solde vérifié avant acceptation : **10 crédits**.
+
+## Vidéo du Mur terminée — projection et absence d'audio contrôlées
+
+### mur-projection-allumage — completed
+
+- ID : `02b7f185-90dd-4924-aa91-a3e8d4e5dcbb` ; modèle réel `seedance_2_0`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_183701_02b7f185-90dd-4924-aa91-a3e8d4e5dcbb.mp4).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "seedance_2_0",
+  "resolution": "1080p",
+  "mode": "std",
+  "bitrate_mode": "high",
+  "generate_audio": false,
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "duration": 8,
+  "prompt": "Fixed camera on this exact miniature paper projector and facade. The projector switches on, its physically aligned beam illuminates only the ivory facade, simple cobalt and vermilion shapes move slowly over its folds showing the depth, then fade back to the initial quiet state. No recognizable artwork, no letters, no camera movement. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "start_image",
+      "value": "2dae61d7-7f00-43c9-9804-de69fddcd0b0"
+    }
+  ]
+}
+```
+
+- Qualité : Planche de 6 images regardée : caméra et façade stables, projection bleu/rouge qui apparaît sur les reliefs puis s'éteint, faisceau orienté de l'objectif vers la façade. Aucun personnage ni texte lisible repérés. FFprobe : 1920×1080, 24 i/s, 193 images, 8,042 s, aucun flux audio, 1 449 166 octets. Calibration optique précise et lecture continue en contexte UI à vérifier.
