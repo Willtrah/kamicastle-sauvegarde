@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:09:58.444Z",
+  "updated_at": "2026-11-12T15:21:40.404Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2195,9 +2195,9 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "lease_until": "2026-11-12T15:09:58.444Z",
-    "released_at": "2026-11-12T15:09:58.444Z",
-    "note": "Reprendre uniquement le job Nexus vidéo ca073aac-d6a7-4218-8f86-ce714c2c1272 (status submitted, dernier état waiting). Ne jamais le recréer. Ensuite Bureau mobile poster, fixe sans particules, puis suite JSON. 4 nouveaux résultats terminés sauvegardés dans l'archive utilisateur."
+    "started_at": "2026-11-12T15:20:21Z",
+    "lease_until": "2026-11-12T16:10:21Z",
+    "note": "Reprise exclusive du job Nexus existant, une seule génération active."
   },
   "last_balance": {
     "credits": 10,
