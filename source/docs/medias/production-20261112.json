@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:03:10.694Z",
+  "updated_at": "2026-11-12T16:04:00.345Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1819,7 +1819,9 @@
       "web_file": "chateau-bureau-affiche.webp",
       "archive_library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
       "archive_filename": "Kami_BETA_medias_20261112_1620.zip",
-      "integration_status": "navigation_positions_not_validated"
+      "integration_status": "navigation_positions_not_validated",
+      "size_bytes": 6520771,
+      "web_size_bytes": 108182
     },
     {
       "key": "transition-nuit-glace",
@@ -2010,7 +2012,7 @@
         "chateau-glace-affiche"
       ],
       "job_id": "3ba582a3-7f65-44bb-a52b-f4033e46e831",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2029,7 +2031,10 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T16:02:18.905Z"
+      "submitted_at": "2026-11-12T16:02:18.905Z",
+      "last_checked_at": "2026-11-12T16:04:00.345Z",
+      "last_known_status": "waiting",
+      "resume_poll_after_seconds": 10
     },
     {
       "key": "fusion-nuit-glace-assemblage",
@@ -2405,14 +2410,14 @@
   ],
   "run_control": {
     "owner": "scheduled-production",
-    "started_at": "2026-11-12T15:20:21Z",
-    "lease_until": "2026-11-12T16:10:21Z",
-    "note": "Reprise exclusive du job Nexus existant, une seule génération active."
+    "lease_until": "2026-11-12T16:04:00.345Z",
+    "released_at": "2026-11-12T16:04:00.345Z",
+    "note": "Reprendre uniquement fusion-nuit-glace-affiche, job 3ba582a3-7f65-44bb-a52b-f4033e46e831, dernier état waiting. Une seule génération active. Seedance 2.0 a refusé 3 fois chateau-glace-veille par 429 explicite sans job ; aucune soumission vidéo inconnue. 6 résultats terminés sauvegardés dans archive1620."
   },
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T16:02:10.737Z"
+    "checked_at": "2026-11-12T16:04:00.345Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
@@ -2448,6 +2453,22 @@
       "submitted_active_key": "ciel-nexus-mobile",
       "credits": 10,
       "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395",
+      "pc_available": false
+    },
+    {
+      "started_at": "2026-11-12T15:20:21Z",
+      "ended_at": "2026-11-12T16:04:00.345Z",
+      "completed_keys": [
+        "ciel-nexus-mobile",
+        "ciel-bureau-mobile-poster",
+        "chateau-glace-affiche",
+        "chateau-sakura-affiche",
+        "chateau-nexus-affiche",
+        "chateau-bureau-affiche"
+      ],
+      "submitted_active_key": "fusion-nuit-glace-affiche",
+      "credits": 10,
+      "archive_library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
       "pc_available": false
     }
   ]
