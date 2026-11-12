@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:58:09.883Z",
+  "updated_at": "2026-11-12T15:03:43.303Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1407,7 +1407,7 @@
       "key": "ciel-nexus-mobile-poster",
       "type": "image",
       "use": "Poster et référence Nexus téléphone.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1418,7 +1418,7 @@
       },
       "reference_key": "26db0ba4-ae79-4248-a3dc-6ea872bae4b8",
       "job_id": "25725853-61d2-4d5d-8cba-f1040aff87f9",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_at": "2026-11-12T14:57:11.572Z",
       "submitted_params": {
         "model": "nano_banana_pro",
@@ -1433,7 +1433,11 @@
             "value": "26db0ba4-ae79-4248-a3dc-6ea872bae4b8"
           }
         ]
-      }
+      },
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_145710_25725853-61d2-4d5d-8cba-f1040aff87f9.png",
+      "terminal_at": "2026-11-12T15:03:43.303Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T15:03:43.303Z"
     },
     {
       "key": "ciel-nexus-mobile",
