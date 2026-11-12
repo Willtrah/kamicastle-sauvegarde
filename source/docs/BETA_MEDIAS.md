@@ -264,3 +264,5 @@ Archive utilisateur mise à jour avec **4 nouveaux résultats terminés** : vid�
 ```
 
 - Qualité : Image regardée : palais bleu-blanc en facettes de papier calque, base de table lumineuse et aurore cohérentes, silhouette nette. Sept portes colorées sont visibles (une haute, trois médianes, trois basses) malgré la demande de six ; ne pas déduire les six zones cliquables directement du rendu. Sommet proche du bord supérieur, marge plus faible que demandée. Mesure Pillow : 2752×1536 ; ratio légèrement différent du 16:9. Bonne référence de matière, parité de navigation non validée.
+
+Sauvegarde confirmée : [nouveaux fichiers et catalogue](https://chatgpt.com/library?file_id=libfile_0c6f79ddf8bc81918ec9d5c6186ad801&account_id=personal), avec vidéo Nexus, poster Bureau fixe et affiche Glace (originaux et variantes WebP). Le poster Bureau WebP pèse 98 666 octets ; Glace WebP 134 802 octets. La vidéo Glace n'est pas générée à ce stade : refus explicite 429 sans job, reprise après temporisation uniquement en illimité.
