@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:36:12.048Z",
+  "updated_at": "2026-11-12T15:37:04.604Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1586,8 +1586,14 @@
       "submitted_at": "2026-11-12T15:28:47.203Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_152846_1b2720ee-8df8-41bb-ba10-d0536fb81b22.png",
       "terminal_at": "2026-11-12T15:36:02.348Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T15:36:02.348Z"
+      "qa": "Image regardée : palais bleu-blanc en facettes de papier calque, base de table lumineuse et aurore cohérentes, silhouette nette. Sept portes colorées sont visibles (une haute, trois médianes, trois basses) malgré la demande de six ; ne pas déduire les six zones cliquables directement du rendu. Sommet proche du bord supérieur, marge plus faible que demandée. Mesure Pillow : 2752×1536 ; ratio légèrement différent du 16:9. Bonne référence de matière, parité de navigation non validée.",
+      "completed_at": "2026-11-12T15:36:02.348Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "chateau-glace-affiche.png",
+      "web_file": "chateau-glace-affiche.webp",
+      "archive_library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
+      "archive_filename": "Kami_BETA_medias_20261112_1620.zip"
     },
     {
       "key": "chateau-glace-veille",
