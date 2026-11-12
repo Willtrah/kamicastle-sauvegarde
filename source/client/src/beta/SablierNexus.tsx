@@ -211,7 +211,7 @@ export function SablierNexus({ initialMinutes = 25, onFinish, className = '' }: 
       if (screenX >= 0 && screenX < cols && screenY >= 0 && screenY < rows) {
         const idx = screenY * cols + screenX;
         // Inversion Z : plus rz est grand (proche), plus il passe devant
-        if (rz > zBuffer[idx]) {
+        if (rz > (zBuffer[idx] ?? -Infinity)) {
           zBuffer[idx] = rz;
           charBuffer[idx] = { char: p.char, color: p.color };
         }

@@ -379,3 +379,10 @@ Le snapshot b5ea47c conserve l'état public hérité. Aucun changement aux dépe
 
 - `docs/PASSATION_FABLE_NEXUS_BLENDER_2026-11-11.md` : message unique, référence ASCII examinée, direction Nexus à explorer, état Blender MCP et limites matérielles réelles.
 - `../CARNET_PROJET.md`, `../PLAN_PARTAGE.md`, `docs/JOURNAL.md` : demande du propriétaire, installation locale, vérification en lecture seule et point de reprise ; aucun changement du code du site.
+
+## Château de papier · coque de la BÊTA · 11 novembre 2026
+
+- `client/src/beta/version.tsx`, `bascule.css` : bascule Original ↔ BÊTA (seuls éléments de la BÊTA dans le lot initial). Remplacent `BancTitre.tsx` et `banc-titre.css`, retirés avec la piste Banc-titre.
+- `client/src/beta/habillage.ts`, `feuilles.css`, `atelier-beta.css` : habillage « feuilles » chargé à la demande, jetons `--b-*`.
+- `client/src/beta/AccueilChateau.tsx`, `accueil-chateau.css`, `ChateauPapier.tsx`, `chateau-papier.css` : accueil de la BÊTA (feuille du jour, château SVG, réglette des six portes, observatoire).
+- `client/src/beta/chateau3d/types.ts`, `Chateau3D.tsx` : contrat de la scène 3D et composant provisoire.

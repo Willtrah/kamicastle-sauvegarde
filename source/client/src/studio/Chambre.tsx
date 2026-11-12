@@ -588,7 +588,7 @@ function Piece({ headingRef, offres = [], beta }: { headingRef: RefObject<HTMLHe
       <FeuxDeFee className="piece-guirlande" />
       <header className="piece-tete">
         <div>
-          <p className="piece-kicker">{beta ? 'Banc-titre · Espace de travail privé' : 'Super Kami · Espace compagnon privé'}</p>
+          <p className="piece-kicker">{beta ? 'La chambre · espace de travail privé' : 'Super Kami · Espace compagnon privé'}</p>
           <h1 tabIndex={-1} ref={headingRef}>Ta chambre, {contenu.site.nom || 'Kami'}</h1>
           <p className="piece-texte">{beta ? 'Reprends ton travail, dessine un plan ou prépare une référence.' : 'Parle à Super Kami : elle lit ton courrier du jour, prépare tes candidatures pour chaque offre et façonne ton site avec toi.'}</p>
         </div>

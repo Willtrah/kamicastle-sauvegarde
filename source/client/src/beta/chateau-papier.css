@@ -1,212 +1,75 @@
-/* BÊTA « Château de papier » — Table lumineuse & Pop-up cut-out */
-
-.chateau-papier-plateau {
-  position: relative;
-  width: 100%;
-  max-width: 980px;
-  margin: 1.5rem auto 2.5rem;
-  padding: 2rem 1.5rem 3rem;
-  background: radial-gradient(circle at 50% 60%, rgba(255, 233, 168, 0.12) 0%, rgba(23, 18, 38, 0.85) 50%, #0e0b16 85%);
-  border: 1px solid rgba(255, 233, 168, 0.2);
-  border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(255, 233, 168, 0.04);
-  color: #fbf4e6;
-  overflow: hidden;
-  user-select: none;
+/* BÊTA « Château de papier » : le pop-up dessiné en SVG (repli de la scène 3D).
+   Jetons --b-* déclarés dans feuilles.css. */
+:root[data-kami-version="beta"] .chateau-papier {
+  inline-size: 100%;
 }
 
-/* La réglette à tenons d'animatrice (3 perforations en tête de table) */
-.reglette-tenons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px dashed rgba(255, 233, 168, 0.25);
-  margin-bottom: 1.5rem;
-}
-
-.tenon {
-  background: rgba(14, 11, 22, 0.85);
-  border: 1.5px solid rgba(255, 233, 168, 0.5);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
-}
-
-.tenon.oblong {
-  width: 28px;
-  height: 12px;
-  border-radius: 4px;
-}
-
-.tenon.rond {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-}
-
-/* Le disque lumineux central de la table d'animation */
-.disque-lumineux {
-  position: relative;
-  width: min(100%, 640px);
-  aspect-ratio: 16 / 11;
-  margin: 0 auto;
-  background: radial-gradient(circle, #ffe9a8 0%, rgba(246, 195, 101, 0.5) 45%, rgba(14, 11, 22, 0) 70%);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 0 35px rgba(255, 233, 168, 0.25));
-}
-
-/* La scène SVG du château pop-up */
-.chateau-svg {
-  width: 100%;
-  height: 100%;
+:root[data-kami-version="beta"] .chateau-svg {
   display: block;
+  inline-size: 100%;
+  block-size: auto;
   overflow: visible;
-  filter: drop-shadow(0 14px 22px rgba(14, 11, 22, 0.65));
+  filter: drop-shadow(0 12px 18px rgb(14 11 22 / .55));
 }
 
-/* Éléments en papier découpé */
-.papier-base {
-  fill: #fbf4e6;
-  stroke: #1b1626;
-  stroke-width: 1.5;
+:root[data-kami-version="beta"] .chateau-papier :is(.cp-papier, .cp-papier-2, .cp-toit, .cp-coupole, .cp-lanterne, .cp-verriere, .cp-ecran, .cp-kraft, .cp-projecteur, .cp-pont) {
+  stroke: var(--b-encre);
+  stroke-width: 1.4;
   stroke-linejoin: round;
 }
+:root[data-kami-version="beta"] .chateau-papier .cp-halo { fill: var(--b-halo); opacity: .32; }
+:root[data-kami-version="beta"] .chateau-papier .cp-kraft { fill: var(--b-kraft); }
+:root[data-kami-version="beta"] .chateau-papier .cp-papier { fill: var(--b-papier); }
+:root[data-kami-version="beta"] .chateau-papier .cp-papier-2 { fill: var(--b-papier-2); }
+:root[data-kami-version="beta"] .chateau-papier .cp-toit { fill: var(--b-bleu-nuit); }
+:root[data-kami-version="beta"] .chateau-papier .cp-coupole { fill: var(--b-bleu); }
+:root[data-kami-version="beta"] .chateau-papier :is(.cp-lanterne, .cp-verriere) { fill: var(--b-halo); }
+:root[data-kami-version="beta"] .chateau-papier .cp-ecran { fill: var(--b-papier-2); stroke-dasharray: 4 3; }
+:root[data-kami-version="beta"] .chateau-papier .cp-faisceau { fill: var(--b-halo); opacity: .38; }
+:root[data-kami-version="beta"] .chateau-papier .cp-projecteur { fill: var(--b-kraft); }
+:root[data-kami-version="beta"] .chateau-papier .cp-pont { fill: var(--b-kraft); }
+:root[data-kami-version="beta"] .chateau-papier .cp-fanion { fill: var(--b-rouge); stroke: var(--b-encre); stroke-width: 1.2; }
+:root[data-kami-version="beta"] .chateau-papier .cp-trait { fill: none; stroke: var(--b-encre); stroke-width: 1.1; }
+:root[data-kami-version="beta"] .chateau-papier .cp-crayon { fill: none; stroke: var(--b-bleu); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
+:root[data-kami-version="beta"] .chateau-papier .cp-planete { fill: var(--b-or); stroke: var(--b-encre); stroke-width: 1.2; }
+:root[data-kami-version="beta"] .chateau-papier .cp-anneau { fill: none; stroke: var(--b-papier); stroke-width: 1.4; }
 
-.papier-ombre {
-  fill: #f3e9d4;
-  stroke: #1b1626;
-  stroke-width: 1.2;
+/* Portes : arche sombre, lueur ambrée ; la porte choisie s'allume. */
+:root[data-kami-version="beta"] .chateau-papier .cp-porte { cursor: pointer; }
+:root[data-kami-version="beta"] .chateau-papier .cp-porte-cadre {
+  fill: var(--b-nuit-2);
+  stroke: var(--b-encre);
+  stroke-width: 1.4;
+  transition: fill .2s ease;
 }
+:root[data-kami-version="beta"] .chateau-papier .cp-porte-lueur { fill: var(--b-halo); opacity: .8; }
+:root[data-kami-version="beta"] .chateau-papier .cp-serrure { fill: var(--b-halo); }
+:root[data-kami-version="beta"] .chateau-papier .cp-porte.est-active .cp-porte-cadre { fill: var(--b-halo); stroke: var(--b-rouge); stroke-width: 2.2; }
+:root[data-kami-version="beta"] .chateau-papier .cp-porte.est-active :is(.cp-porte-lueur, .cp-serrure) { fill: var(--b-rouge); opacity: 1; }
 
-.papier-toit {
-  fill: #da678e;
-  stroke: #1b1626;
-  stroke-width: 1.5;
+/* Le pantin : couleurs fixes de Kami (cheveux noirs, ruban et haut rouges, short bleu, collant rayé, bottes brunes). */
+:root[data-kami-version="beta"] .chateau-papier .cp-ombre { fill: var(--b-nuit); opacity: .4; }
+:root[data-kami-version="beta"] .chateau-papier .cp-collant { stroke: var(--b-encre); stroke-width: 2.6; stroke-dasharray: 2 1.5; stroke-linecap: round; }
+:root[data-kami-version="beta"] .chateau-papier .cp-botte { fill: var(--b-kraft); stroke: var(--b-encre); stroke-width: .8; }
+:root[data-kami-version="beta"] .chateau-papier .cp-short { fill: var(--b-bleu-nuit); stroke: var(--b-encre); stroke-width: .9; }
+:root[data-kami-version="beta"] .chateau-papier .cp-haut { fill: var(--b-rouge); stroke: var(--b-encre); stroke-width: .9; }
+:root[data-kami-version="beta"] .chateau-papier .cp-bras { stroke: var(--b-encre); stroke-width: 1.8; stroke-linecap: round; }
+:root[data-kami-version="beta"] .chateau-papier .cp-tete { fill: var(--b-papier); stroke: var(--b-encre); stroke-width: 1.1; }
+:root[data-kami-version="beta"] .chateau-papier .cp-cheveux { fill: var(--b-encre); }
+:root[data-kami-version="beta"] .chateau-papier .cp-ruban { fill: var(--b-rouge); }
+
+:root[data-kami-version="beta"] .chateau-papier .cp-pantin {
+  transform-box: view-box;
+  transform-origin: 260px 314px;
+  transition: transform .6s cubic-bezier(.25, 1, .5, 1);
 }
+:root[data-kami-version="beta"] .chateau-papier[data-porte="vigie"] .cp-pantin { transform: translate(-175px, -44px) scale(.8); }
+:root[data-kami-version="beta"] .chateau-papier[data-porte="atelier"] .cp-pantin { transform: translate(-102px, -42px) scale(.8); }
+:root[data-kami-version="beta"] .chateau-papier[data-porte="observatoire"] .cp-pantin { transform: translate(-34px, -26px) scale(.85); }
+:root[data-kami-version="beta"] .chateau-papier[data-porte="pont"] .cp-pantin { transform: translate(0, -8px); }
+:root[data-kami-version="beta"] .chateau-papier[data-porte="mur"] .cp-pantin { transform: translate(84px, -42px) scale(.8); }
+:root[data-kami-version="beta"] .chateau-papier[data-porte="chambre"] .cp-pantin { transform: translate(175px, -44px) scale(.8); }
 
-.papier-creneaux {
-  fill: #fbf4e6;
-  stroke: #1b1626;
-  stroke-width: 1.2;
-}
-
-.papier-detail {
-  fill: none;
-  stroke: #2f6fb5; /* Tracé de crayon bleu de construction */
-  stroke-width: 1;
-  stroke-dasharray: 3 2;
-}
-
-/* Portes interactives du château */
-.porte-interactive {
-  cursor: pointer;
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s ease;
-  transform-origin: bottom center;
-}
-
-.porte-interactive:hover,
-.porte-interactive:focus-visible {
-  transform: scale(1.06) translateY(-3px);
-  filter: drop-shadow(0 0 10px #ffe9a8);
-  outline: none;
-}
-
-.porte-cadre {
-  fill: #171226;
-  stroke: #ffe9a8;
-  stroke-width: 1.5;
-}
-
-.porte-battant {
-  fill: #c92a37; /* Crayon rouge / porte active */
-  stroke: #ffe9a8;
-  stroke-width: 1.2;
-}
-
-.porte-lueur {
-  fill: #ffe9a8;
-  opacity: 0.85;
-}
-
-/* Navigation des 5 portes sous le plateau */
-.chateau-portes-nav {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 0.85rem;
-  margin-top: 2rem;
-  position: relative;
-  z-index: 2;
-}
-
-.porte-carte {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0.85rem 1rem;
-  background: rgba(23, 18, 38, 0.8);
-  border: 1px solid rgba(255, 233, 168, 0.25);
-  border-radius: 8px;
-  color: #fbf4e6;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.porte-carte::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: #ffe9a8;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.porte-carte:hover,
-.porte-carte:focus-visible {
-  background: rgba(255, 233, 168, 0.12);
-  border-color: #ffe9a8;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
-}
-
-.porte-carte:hover::before,
-.porte-carte:focus-visible::before {
-  opacity: 1;
-}
-
-.porte-carte-titre {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: #ffe9a8;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.25rem;
-}
-
-.porte-carte-desc {
-  font-size: 0.76rem;
-  color: #bbc7d5;
-  line-height: 1.3;
-}
-
-/* Petit pantin articulé Kami sur la table */
-.pantin-marche {
-  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-@media (max-width: 640px) {
-  .reglette-tenons {
-    gap: 1.5rem;
-  }
-  .chateau-portes-nav {
-    grid-template-columns: 1fr;
-  }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-kami-version="beta"] .chateau-papier :is(.cp-pantin, .cp-porte-cadre) { transition: none; }
 }

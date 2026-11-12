@@ -12,18 +12,20 @@ import './immersion.css';
 import './lecture.css';
 import './sobriete.css';
 import './tableau-prioritaire.css';
-import './beta/banc-titre.css';
-import './beta/atelier-beta.css';
-import { appliquerVersionKami, lireVersionKami } from './beta/BancTitre';
+import './beta/bascule.css';
+import { appliquerVersionKami, chargerHabillageBeta, lireVersionKami } from './beta/version';
 import { demarrerSobriete } from './utils/sobriete';
 import { lirePresentation } from './components/PresentationSite';
 document.documentElement.dataset.presentation=lirePresentation();
-appliquerVersionKami(lireVersionKami());
+const versionKami=lireVersionKami();
+appliquerVersionKami(versionKami);
 // Sobriété graphique : niveau posé avant le premier rendu (téléphone ou appareil lent : même rendu, moins de pixels).
 demarrerSobriete();
 // Préférence avant le premier rendu : identique à App, aucun flash de thème.
 try{document.documentElement.dataset.theme=localStorage.getItem('kami-cosmos-v5')==='light'?'light':'dark';}catch{document.documentElement.dataset.theme='dark';}
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><ErreurApplication><StudioProvider><SessionPSDProvider><App/></SessionPSDProvider></StudioProvider></ErreurApplication></React.StrictMode>);
+const rendre=()=>ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><ErreurApplication><StudioProvider><SessionPSDProvider><App/></SessionPSDProvider></StudioProvider></ErreurApplication></React.StrictMode>);
+// BÊTA : son habillage arrive avant le premier rendu (aucun flash) ; l'Original rend tout de suite, sans rien charger de plus.
+if(versionKami==='beta')chargerHabillageBeta().catch(()=>{}).finally(rendre);else rendre();
 
 // Mode hors-ligne : le site s'installe sur le téléphone et reste consultable sans réseau
 // (dernières annonces reçues comprises). La chambre et les envois restent en ligne uniquement.

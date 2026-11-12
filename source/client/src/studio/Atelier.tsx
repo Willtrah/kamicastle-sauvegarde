@@ -126,7 +126,7 @@ function Apropos() {
   );
 }
 
-export function Atelier({ sous, headingRef }: { sous: string; headingRef: RefObject<HTMLHeadingElement | null> }) {
+export function Atelier({ sous, headingRef, beta = false }: { sous: string; headingRef: RefObject<HTMLHeadingElement | null>; beta?: boolean }) {
   const { contenu, indisponible, charge } = useStudio();
   const s = contenu.site;
   const liens = [
@@ -137,7 +137,9 @@ export function Atelier({ sous, headingRef }: { sous: string; headingRef: RefObj
   ].filter(Boolean) as { href: string; nom: string; signe: string }[];
   // L'ancienne adresse du jeu (#atelier/pantin) mène à Pose clé, qui l'a remplacé.
   const demande = sous === 'pantin' ? 'pose-cle' : sous;
-  const actif = ONGLETS.some(([id]) => id === demande) ? demande : '';
+  // Le sablier de séance n'existe que dans la BÊTA : l'Original garde ses onglets d'origine.
+  const onglets = beta ? ONGLETS : ONGLETS.filter(([id]) => id !== 'sablier');
+  const actif = onglets.some(([id]) => id === demande) ? demande : '';
   return (
     <div className="atelier">
       <header className="atelier-hero">
@@ -155,7 +157,7 @@ export function Atelier({ sous, headingRef }: { sous: string; headingRef: RefObj
         <Sceau className="atelier-sceau" />
       </header>
       <nav className="atelier-onglets" aria-label="Sections de l’atelier">
-        {ONGLETS.map(([id, nom]) => (
+        {onglets.map(([id, nom]) => (
           <a key={id} href={id ? `#atelier/${id}` : '#atelier'} aria-current={actif === id ? 'page' : undefined}>
             {nom}
             {id === 'commissions' && contenu.commissions.ouvert && <i className="atelier-pastille" title="Ouvertes" />}

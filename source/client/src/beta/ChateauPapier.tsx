@@ -1,275 +1,113 @@
-import { useState, useId } from 'react';
+import type { Porte, PorteId } from './chateau3d/types';
 import './chateau-papier.css';
 
-interface PorteDef {
-  id: string;
-  nom: string;
-  description: string;
-  href: string;
-  icone: string;
+/**
+ * Le château pop-up dessiné en SVG : repli de la scène 3D (chargement, pas de WebGL, mouvement réduit).
+ * Les portes du dessin répondent au pointeur ; le clavier passe par la réglette de l'accueil,
+ * qui porte les vrais boutons. Le dessin est donc décoratif pour les lecteurs d'écran.
+ */
+interface PorteDessin {
+  /** Arche de la porte (chemin SVG). */
+  d: string;
+  /** Lueur de la porte : centre. */
   x: number;
   y: number;
 }
 
-const PORTES: PorteDef[] = [
-  {
-    id: 'veille',
-    nom: 'Le Pont-Levis (Veille)',
-    description: 'Offres d’emploi vérifiées, scores explicables et contacts réels.',
-    href: '#offres',
-    icone: '☖',
-    x: 250,
-    y: 235,
-  },
-  {
-    id: 'atelier',
-    nom: 'L’Atelier d’Animation',
-    description: 'Table lumineuse 24 ips, flipbook et jeu de pose clé.',
-    href: '#atelier',
-    icone: '✍',
-    x: 140,
-    y: 200,
-  },
-  {
-    id: 'galerie',
-    nom: 'Le Mur des Œuvres',
-    description: 'Portfolio de films cut-out, chara layout et vidéo mapping.',
-    href: '#atelier',
-    icone: '❖',
-    x: 360,
-    y: 200,
-  },
-  {
-    id: 'salaires',
-    nom: 'L’Observatoire des Salaires',
-    description: 'Grille des rémunérations publiées en France et en Europe.',
-    href: '#salaires',
-    icone: '◈',
-    x: 95,
-    y: 145,
-  },
-  {
-    id: 'chambre',
-    nom: 'Le Donjon Secret',
-    description: 'Assistant compagnon Kami pour la création et la mémoire du projet.',
-    href: '#chambre',
-    icone: '🕊',
-    x: 405,
-    y: 145,
-  },
-];
+const DESSIN: Record<PorteId, PorteDessin> = {
+  vigie: { d: 'M74 268v-30q11-12 22 0v30z', x: 85, y: 252 },
+  atelier: { d: 'M146 270v-34q12-13 24 0v34z', x: 158, y: 252 },
+  observatoire: { d: 'M249 146v-18q11-12 22 0v18z', x: 260, y: 136 },
+  pont: { d: 'M238 276v-46q22-22 44 0v46z', x: 260, y: 246 },
+  mur: { d: 'M350 270v-34q12-13 24 0v34z', x: 362, y: 252 },
+  chambre: { d: 'M424 268v-30q11-12 22 0v30z', x: 435, y: 252 },
+};
 
-export function ChateauPapier() {
-  const [porteActive, setPorteActive] = useState<string>('veille');
-  const [deplie, setDeplie] = useState(true);
-  const clipId = useId();
+export interface ChateauPapierProps {
+  portes: Porte[];
+  active: PorteId | null;
+  onActive(id: PorteId | null): void;
+  onOuvrir(id: PorteId): void;
+}
 
-  const porteCible = PORTES.find((p) => p.id === porteActive) || PORTES[0];
-
+export function ChateauPapier({ portes, active, onActive, onOuvrir }: ChateauPapierProps) {
   return (
-    <section className="chateau-papier-plateau" aria-labelledby="chateau-papier-titre">
-      {/* 1. Réglette à tenons d'animation (les 3 trous de feuille perforée) */}
-      <div className="reglette-tenons" aria-hidden="true" title="Réglette à tenons de table d'animation">
-        <div className="tenon oblong" />
-        <div className="tenon rond" />
-        <div className="tenon oblong" />
-      </div>
+    <div className="chateau-papier" data-porte={active ?? undefined}>
+      <svg className="chateau-svg" viewBox="0 0 520 340" aria-hidden="true" focusable="false">
+        {/* Halo de la table lumineuse sous le pop-up */}
+        <ellipse className="cp-halo" cx="260" cy="290" rx="236" ry="46"/>
+        {/* Socle en carton plié */}
+        <path className="cp-kraft" d="M30 292 260 322l230-30-52-20-178 14-178-14z"/>
+        <path className="cp-papier-2" d="M82 272 260 286l178-14-178-10z"/>
+        {/* Traits de construction au crayon bleu */}
+        <path className="cp-crayon" d="M40 286h440M260 18v300"/>
 
-      <header style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
-        <h2 id="chateau-papier-titre" style={{ fontSize: '1.4rem', color: '#ffe9a8', margin: '0 0 0.35rem 0' }}>
-          Le Château de Papier
-        </h2>
-        <p style={{ margin: 0, fontSize: '0.85rem', color: '#bbc7d5' }}>
-          Pop-up d’animation cut-out sur table lumineuse • Choisissez une porte pour explorer
-        </p>
-      </header>
+        {/* La vigie : tour de guet à lanterne */}
+        <path className="cp-papier" d="M66 270V118h38v152z"/>
+        <path className="cp-papier-2" d="M66 118h38v10H66z"/>
+        <path className="cp-lanterne" d="M72 92h26v26H72z"/>
+        <path className="cp-trait" d="M85 92v26M72 105h26"/>
+        <path className="cp-toit" d="m62 92 23-34 23 34z"/>
+        <path className="cp-fanion" d="M85 58V40l14 5-14 5"/>
 
-      {/* 2. Disque lumineux central et château pop-up */}
-      <div className="disque-lumineux">
-        <svg
-          className="chateau-svg"
-          viewBox="0 0 500 320"
-          role="img"
-          aria-label="Château de papier découpé avec 5 portes interactives"
-        >
-          <defs>
-            <filter id={`${clipId}-ombre`} x="-15%" y="-15%" width="130%" height="130%">
-              <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#0e0b16" floodOpacity="0.6" />
-            </filter>
-          </defs>
+        {/* L'atelier : aile à grande verrière éclairée */}
+        <path className="cp-papier" d="M108 272V170h86v102z"/>
+        <path className="cp-toit" d="m104 170 47-30 47 30z"/>
+        <path className="cp-verriere" d="M118 182h66v40h-66z"/>
+        <path className="cp-trait" d="M140 182v40M162 182v40M118 202h66"/>
 
-          {/* Halo lumineux sous le papier */}
-          <ellipse cx="250" cy="250" rx="210" ry="55" fill="rgba(255, 233, 168, 0.3)" />
+        {/* Le donjon, la coupole de l'observatoire et sa planète */}
+        <path className="cp-papier" d="M214 286V108h92v178z"/>
+        <path className="cp-papier-2" d="M214 108h92v12h-92z"/>
+        <path className="cp-coupole" d="M224 108q36-62 72 0z"/>
+        <path className="cp-trait" d="M260 108V68"/>
+        <circle className="cp-planete" cx="318" cy="56" r="11"/>
+        <ellipse className="cp-anneau" cx="318" cy="56" rx="19" ry="5"/>
+        <path className="cp-trait" d="M230 160h14v22h-14zM276 160h14v22h-14z"/>
 
-          {/* Base du pop-up / socle en papier plié */}
-          <g filter={`url(#${clipId}-ombre)`}>
-            {/* Feuillets de base */}
-            <polygon points="50,260 250,285 450,260 390,240 250,250 110,240" className="papier-ombre" />
-            <polygon points="110,240 250,250 390,240 250,230" className="papier-base" />
+        {/* Le mur : grande façade et petit projecteur */}
+        <path className="cp-papier" d="M326 272V158h86v114z"/>
+        <path className="cp-papier-2" d="M326 158h86v10h-86z"/>
+        <path className="cp-ecran" d="M336 176h66v42h-66z"/>
+        <path className="cp-faisceau" d="m372 300-36-82h66z"/>
+        <path className="cp-projecteur" d="M362 296h20v10h-20z"/>
 
-            {/* Tracés au crayon bleu d'animatrice (repères d'exposition) */}
-            <line x1="70" y1="250" x2="430" y2="250" className="papier-detail" />
-            <line x1="250" y1="30" x2="250" y2="280" className="papier-detail" />
+        {/* La chambre : tourelle à serrure */}
+        <path className="cp-papier" d="M416 270V128h38v142z"/>
+        <path className="cp-toit" d="m410 128 25-40 25 40z"/>
+        <path className="cp-trait" d="M428 150h14v18h-14z"/>
 
-            {/* Tour gauche (Observatoire) */}
-            <rect x="75" y="110" width="45" height="110" className="papier-base" />
-            <polygon points="65,110 97,60 130,110" className="papier-toit" />
-            <rect x="75" y="105" width="10" height="6" className="papier-creneaux" />
-            <rect x="92" y="105" width="11" height="6" className="papier-creneaux" />
-            <rect x="110" y="105" width="10" height="6" className="papier-creneaux" />
-
-            {/* Tour droite (Donjon) */}
-            <rect x="380" y="110" width="45" height="110" className="papier-base" />
-            <polygon points="370,110 402,60 435,110" className="papier-toit" />
-            <rect x="380" y="105" width="10" height="6" className="papier-creneaux" />
-            <rect x="397" y="105" width="11" height="6" className="papier-creneaux" />
-            <rect x="415" y="105" width="10" height="6" className="papier-creneaux" />
-
-            {/* Remparts et corps principal */}
-            <polygon points="115,160 385,160 375,235 125,235" className="papier-ombre" />
-            <rect x="155" y="125" width="190" height="100" className="papier-base" />
-
-            {/* Donjon central majestueux */}
-            <rect x="205" y="65" width="90" height="120" className="papier-base" />
-            <polygon points="195,65 250,15 305,65" className="papier-toit" />
-            {/* Créneaux donjon */}
-            <rect x="205" y="58" width="14" height="8" className="papier-creneaux" />
-            <rect x="227" y="58" width="14" height="8" className="papier-creneaux" />
-            <rect x="259" y="58" width="14" height="8" className="papier-creneaux" />
-            <rect x="281" y="58" width="14" height="8" className="papier-creneaux" />
-
-            {/* Rosace / Horloge d'animation centrale */}
-            <circle cx="250" cy="105" r="18" fill="#171226" stroke="#ffe9a8" strokeWidth="1.5" />
-            <circle cx="250" cy="105" r="13" fill="none" stroke="#ffe9a8" strokeWidth="1" strokeDasharray="3 2" />
-            <line x1="250" y1="105" x2="250" y2="95" stroke="#ffe9a8" strokeWidth="1.5" />
-            <line x1="250" y1="105" x2="258" y2="105" stroke="#ffe9a8" strokeWidth="1.5" />
-          </g>
-
-          {/* 3. Les 5 Portes Découpées */}
-          {/* Porte 1 : Pont-Levis Central (Veille) */}
-          <g
-            className="porte-interactive"
-            onClick={() => setPorteActive('veille')}
-            tabIndex={0}
-            role="button"
-            aria-label="Porte du Pont-levis : Veille emploi et offres"
-          >
-            {/* Arche */}
-            <path d="M225,245 V185 Q250,165 275,185 V245 Z" className="porte-cadre" />
-            {/* Pont abaissé en perspective */}
-            <polygon
-              points="228,245 272,245 285,268 215,268"
-              fill="#f6c365"
-              stroke="#1b1626"
-              strokeWidth="1.2"
-            />
-            {/* Chaînes du pont */}
-            <line x1="228" y1="185" x2="215" y2="268" stroke="#1b1626" strokeWidth="1" strokeDasharray="2 2" />
-            <line x1="272" y1="185" x2="285" y2="268" stroke="#1b1626" strokeWidth="1" strokeDasharray="2 2" />
-            <circle cx="250" cy="195" r="6" className="porte-lueur" />
-          </g>
-
-          {/* Porte 2 : Atelier Gauche */}
-          <g
-            className="porte-interactive"
-            onClick={() => setPorteActive('atelier')}
-            tabIndex={0}
-            role="button"
-            aria-label="Porte de l'Atelier d'animation"
-          >
-            <path d="M165,225 V185 Q180,172 195,185 V225 Z" className="porte-cadre" />
-            <path d="M168,223 V187 Q180,175 192,187 V223 Z" className="porte-battant" />
-            <circle cx="180" cy="198" r="3.5" className="porte-lueur" />
-          </g>
-
-          {/* Porte 3 : Mur Droite */}
-          <g
-            className="porte-interactive"
-            onClick={() => setPorteActive('galerie')}
-            tabIndex={0}
-            role="button"
-            aria-label="Porte de la Galerie et du Mur d'œuvres"
-          >
-            <path d="M305,225 V185 Q320,172 335,185 V225 Z" className="porte-cadre" />
-            <path d="M308,223 V187 Q320,175 332,187 V223 Z" className="porte-battant" />
-            <circle cx="320" cy="198" r="3.5" className="porte-lueur" />
-          </g>
-
-          {/* Porte 4 : Observatoire Tour Gauche */}
-          <g
-            className="porte-interactive"
-            onClick={() => setPorteActive('salaires')}
-            tabIndex={0}
-            role="button"
-            aria-label="Porte de l'Observatoire des Salaires"
-          >
-            <path d="M85,210 V175 Q97,165 110,175 V210 Z" className="porte-cadre" />
-            <circle cx="97" cy="186" r="3" className="porte-lueur" />
-          </g>
-
-          {/* Porte 5 : Donjon Tour Droite */}
-          <g
-            className="porte-interactive"
-            onClick={() => setPorteActive('chambre')}
-            tabIndex={0}
-            role="button"
-            aria-label="Porte du Donjon de Kami"
-          >
-            <path d="M390,210 V175 Q402,165 415,175 V210 Z" className="porte-cadre" />
-            <circle cx="402" cy="186" r="3" className="porte-lueur" />
-          </g>
-
-          {/* 4. Le Pantin Kami Cut-out se déplaçant vers la porte active */}
-          <g
-            className="pantin-marche"
-            style={{
-              transform: `translate(${porteCible.x - 250}px, ${porteCible.y - 250}px)`,
-            }}
-          >
-            {/* Ombre du pantin au sol */}
-            <ellipse cx="250" cy="265" rx="12" ry="4" fill="rgba(14, 11, 22, 0.45)" />
-
-            {/* Corps du pantin papier découpé */}
-            {/* Jambes articulées */}
-            <line x1="247" y1="250" x2="245" y2="263" stroke="#1b1626" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="253" y1="250" x2="255" y2="263" stroke="#1b1626" strokeWidth="2.5" strokeLinecap="round" />
-            {/* Short bleu nuit */}
-            <rect x="244" y="244" width="12" height="7" rx="1.5" fill="#23406b" stroke="#1b1626" strokeWidth="1" />
-            {/* Buste / blouse ivoire */}
-            <polygon points="244,244 256,244 254,233 246,233" fill="#fbf4e6" stroke="#1b1626" strokeWidth="1" />
-            {/* Bras */}
-            <line x1="245" y1="235" x2="241" y2="244" stroke="#1b1626" strokeWidth="1.8" strokeLinecap="round" />
-            <line x1="255" y1="235" x2="259" y2="242" stroke="#1b1626" strokeWidth="1.8" strokeLinecap="round" />
-            {/* Tête Kami */}
-            <circle cx="250" cy="226" r="6" fill="#fbf4e6" stroke="#1b1626" strokeWidth="1.2" />
-            {/* Écharpe rouge / action */}
-            <path d="M246,232 Q250,235 254,232 L258,236" fill="none" stroke="#c92a37" strokeWidth="1.8" />
-          </g>
-        </svg>
-      </div>
-
-      {/* 5. Navigation rapide des 5 portes sous la table */}
-      <nav className="chateau-portes-nav" aria-label="Portes du Château de papier">
-        {PORTES.map((porte) => {
-          const estActive = porte.id === porteActive;
+        {/* Les portes découpées */}
+        {portes.map(porte => {
+          const dessin = DESSIN[porte.id];
           return (
-            <a
-              key={porte.id}
-              href={porte.href}
-              className={`porte-carte ${estActive ? 'active' : ''}`}
-              onMouseEnter={() => setPorteActive(porte.id)}
-              onFocus={() => setPorteActive(porte.id)}
-            >
-              <div className="porte-carte-titre">
-                <span aria-hidden="true">{porte.icone}</span>
-                <span>{porte.nom}</span>
-              </div>
-              <p className="porte-carte-desc">{porte.description}</p>
-            </a>
+            <g key={porte.id} className={`cp-porte${active === porte.id ? ' est-active' : ''}`} data-id={porte.id}
+              onClick={() => onOuvrir(porte.id)}
+              onPointerEnter={() => onActive(porte.id)}
+              onPointerLeave={() => onActive(null)}>
+              <path className="cp-porte-cadre" d={dessin.d}/>
+              <circle className="cp-porte-lueur" cx={dessin.x} cy={dessin.y} r="3.5"/>
+              {porte.id === 'chambre' && <path className="cp-serrure" d="M435 246a3 3 0 1 1 0 .1l2 9h-4z"/>}
+            </g>
           );
         })}
-      </nav>
-    </section>
+        {/* Le pont-levis abaissé */}
+        <path className="cp-pont" d="M240 276h40l12 26h-64z"/>
+
+        {/* Le pantin de Kami marche vers la porte choisie */}
+        <g className="cp-pantin">
+          <ellipse className="cp-ombre" cx="260" cy="314" rx="11" ry="3.5"/>
+          <path className="cp-collant" d="M256 298l-2 14M264 298l2 14"/>
+          <path className="cp-botte" d="M251 310h6v4h-6zM263 310h6v4h-6z"/>
+          <path className="cp-short" d="M253 291h14v8h-14z"/>
+          <path className="cp-haut" d="M254 291h12l-2-11h-8z"/>
+          <path className="cp-bras" d="M256 282l-4 9M264 282l4 8"/>
+          <circle className="cp-tete" cx="260" cy="273" r="6"/>
+          <path className="cp-cheveux" d="M254 272q6-9 12 0q-2-5-6-5t-6 5z"/>
+          <path className="cp-ruban" d="M265 268l4-3v5z"/>
+        </g>
+      </svg>
+    </div>
   );
 }
 

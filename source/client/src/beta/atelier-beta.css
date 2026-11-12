@@ -1,26 +1,17 @@
-/* La table de montage. Ces styles n’agissent que dans la BÊTA. */
+/* Atelier et chambre de la BÊTA. Chargé à la demande (habillage.ts) ; n’agit que sous data-kami-version="beta". */
 :root[data-kami-version="beta"] :is(.atelier, .piece, .porte) {
-  --atelier-encre: var(--beta-ink, #f6f1ea);
-  --atelier-secondaire: var(--beta-muted, #c0b7c3);
-  --atelier-surface: var(--beta-surface, #191721);
-  --atelier-plan: var(--beta-surface-raised, #24212d);
-  --atelier-ligne: var(--beta-line, #555060);
-  --atelier-accent: var(--beta-accent, #f5b6a9);
-  --atelier-focus: var(--beta-focus, #f8b8aa);
+  /* Accordé à la palette du Château de papier (jetons --b-* de feuilles.css) : feuilles claires, encre sombre. */
+  --atelier-encre: var(--b-encre);
+  --atelier-secondaire: var(--b-graphite);
+  --atelier-surface: var(--b-papier);
+  --atelier-plan: var(--b-papier-2);
+  --atelier-ligne: var(--b-trait);
+  --atelier-accent: var(--b-rouge);
+  --atelier-focus: var(--b-bleu);
   --atelier-titre: 'Bricolage Grotesque', system-ui, sans-serif;
   --atelier-texte: 'Atkinson Next', system-ui, sans-serif;
   color: var(--atelier-encre);
   min-inline-size: 0;
-}
-
-:root[data-kami-version="beta"][data-theme="light"] :is(.atelier, .piece, .porte) {
-  --atelier-encre: var(--beta-ink, #262131);
-  --atelier-secondaire: var(--beta-muted, #5d5263);
-  --atelier-surface: var(--beta-surface, #fffaf3);
-  --atelier-plan: var(--beta-surface-raised, #f1e8e0);
-  --atelier-ligne: var(--beta-line, #a89aa8);
-  --atelier-accent: var(--beta-accent, #852b47);
-  --atelier-focus: var(--beta-focus, #852b47);
 }
 
 :root[data-kami-version="beta"] :is(.atelier, .piece, .porte) :focus-visible {
@@ -234,7 +225,7 @@
 :root[data-kami-version="beta"] .porte-champ button { color: var(--atelier-secondaire); min-inline-size: 44px; min-block-size: 44px; }
 :root[data-kami-version="beta"] .porte-bouton { justify-self: start; }
 :root[data-kami-version="beta"] .porte-souvenir { min-block-size: 44px; justify-content: flex-start; }
-:root[data-kami-version="beta"][data-theme="light"] .porte-message { color: #92254c; }
+:root[data-kami-version="beta"] .porte-message { color: var(--b-rouge); }
 
 /* Chambre ouverte. Les modules et leurs états restent montés aux mêmes endroits. */
 :root[data-kami-version="beta"] .piece { animation: none; }
@@ -346,7 +337,7 @@
 :root[data-kami-version="beta"] .table-lumiere .table-nuancier button[aria-pressed="true"] { border-color: var(--atelier-accent); }
 :root[data-kami-version="beta"] .table-nuancier { min-width: 0; flex-wrap: wrap; }
 :root[data-kami-version="beta"] .table-plan { border-radius: 2px; box-shadow: none; }
-:root[data-kami-version="beta"] .table-plan canvas:focus-visible { outline-offset: -5px; outline-color: #852b47; }
+:root[data-kami-version="beta"] .table-plan canvas:focus-visible { outline-offset: -5px; outline-color: var(--b-bleu); }
 
 @media (max-width: 899px) {
   :root[data-kami-version="beta"] .piece-corps { grid-template-columns: minmax(0, 1fr); }

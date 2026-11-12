@@ -60,7 +60,7 @@ Polices déjà présentes dans le dépôt, aucune nouvelle. Titres : Bricolage G
 
 ## Les portes du château
 
-Répartition provisoire, à confirmer avec la matrice de parité. Chaque porte est aussi un vrai bouton HTML, atteignable au clavier, listé dans la réglette.
+Répartition confirmée par le propriétaire le 12 novembre (voir « Décisions du 12 novembre » plus bas). Chaque porte est aussi un vrai bouton HTML, atteignable au clavier, listé dans la réglette.
 
 | Porte | Pièce du pop-up | Ouvre |
 | --- | --- | --- |
@@ -70,6 +70,12 @@ Répartition provisoire, à confirmer avec la matrice de parité. Chaque porte e
 | L'observatoire | Coupole et planète | Planète Kami, compagnon, scènes |
 | La chambre | Tourelle à serrure | Ma chambre (privée) |
 | Le pont-levis | Porte principale | Retour à la version originale |
+
+## Décisions du 12 novembre (questions 1, 4 et 5 du carnet d'inspiration)
+
+- **Les portes** : la répartition du tableau ci-dessus est retenue telle quelle (vigie → veille, atelier → table lumineuse, Pose clé et Mon travail, mur → œuvres, observatoire → Planète Kami et scènes, chambre → Ma chambre, pont-levis → version originale). Les couleurs et emplacements relevés sur `bf4b1123` (carnet, partie 2.1) restent à apparier à ces six rubriques.
+- **L'entrée** : le dépliage `89b601b9`. La feuille qui se relève en château est la signature du site ; la descente du ciel `5ae8a80e` n'est pas retenue pour l'entrée.
+- **Le pantin** : ce n'est pas une œuvre de Joanna. `studio/pose-cle/rig.ts` le déclare personnage original du site. Il peut être animé et modifié librement.
 
 ## Un château par dimension, et la fusion (décision du propriétaire, 12 novembre)
 
