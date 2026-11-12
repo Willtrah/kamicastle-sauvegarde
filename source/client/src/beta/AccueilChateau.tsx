@@ -6,7 +6,8 @@ import { ChateauPapier } from './ChateauPapier';
 import type { Gelatine, Porte, PorteId } from './chateau3d/types';
 import './accueil-chateau.css';
 
-const Chateau3D = lazy(() => import('./chateau3d/Chateau3D'));
+// En attendant la vraie scène 3D (chateau3d/Chateau3D), le château Nuit tourne en suites d'images, même contrat.
+const ChateauOrbite = lazy(() => import('./ChateauOrbite'));
 
 export const PORTES: Porte[] = [
   { id: 'vigie', nom: 'La vigie', detail: 'Offres, salaires et contacts' },
@@ -147,10 +148,10 @@ export default function AccueilChateau(props: AccueilChateauProps) {
 
         <section className="ac-scene" data-gelatine={gelatine} aria-labelledby="ac-chateau">
           <h2 id="ac-chateau" className="ac-annotation">Le château de papier</h2>
-          <div className="ac-table">
+          <div className={avec3D ? 'ac-table ac-table-orbite' : 'ac-table'}>
             {avec3D ? (
               <Suspense fallback={svg}>
-                <Chateau3D portes={PORTES} gelatine={gelatine} pause={pause} active={active}
+                <ChateauOrbite portes={PORTES} gelatine={gelatine} pause={pause} active={active}
                   onActive={setActive} onOuvrir={ouvrir} onIndisponible={signalerIndisponible}/>
               </Suspense>
             ) : svg}

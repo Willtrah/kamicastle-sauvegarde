@@ -391,3 +391,21 @@
 /* L'enveloppe de l'Original arrondit ses coins : les feuilles gardent leurs coins de papier coupé. */
 :root[data-kami-version="beta"] .astral-deck-unified :is(.ac-feuille, .kami-stories-bar) { border-radius: 3px !important; }
 :root[data-kami-version="beta"] .astral-deck-unified :is(.ac-scene, .ac-observatoire) { border-radius: 6px !important; }
+
+/* Le château en suites d'images (ChateauOrbite) : la vidéo porte déjà son atelier et son disque lumineux */
+:root[data-kami-version="beta"] .ac-table.ac-table-orbite { padding: 0; border-radius: 6px; background: none; overflow: hidden; }
+:root[data-kami-version="beta"] .co-chateau { display: grid; gap: 8px; inline-size: 100%; }
+:root[data-kami-version="beta"] .co-cadre { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--b-nuit); cursor: grab; touch-action: pan-y; user-select: none; }
+:root[data-kami-version="beta"] .co-cadre:active { cursor: grabbing; }
+:root[data-kami-version="beta"] .co-cadre:focus-visible { outline: 3px solid var(--b-bleu); outline-offset: 3px; }
+:root[data-kami-version="beta"] .co-cadre canvas { display: block; inline-size: 100%; block-size: 100%; border-radius: 6px; }
+:root[data-kami-version="beta"] .co-porte {
+  position: absolute; translate: -50% -60%;
+  inline-size: max(44px, 6%); block-size: max(44px, 11%);
+  padding: 0; border: 2px solid transparent; border-radius: 50% 50% 4px 4px / 40% 40% 4px 4px;
+  background: transparent; cursor: pointer;
+}
+:root[data-kami-version="beta"] .co-porte span { position: absolute; inset-block-end: calc(100% + 4px); inset-inline-start: 50%; translate: -50% 0; padding: 2px 8px; border-radius: 3px; background: var(--b-papier); color: var(--b-encre); font-size: .8rem; white-space: nowrap; opacity: 0; pointer-events: none; }
+:root[data-kami-version="beta"] .co-porte:hover, :root[data-kami-version="beta"] .co-porte.est-active { border-color: var(--b-halo); box-shadow: 0 0 18px 4px rgb(255 233 168 / .55); }
+:root[data-kami-version="beta"] .co-porte:hover span, :root[data-kami-version="beta"] .co-porte.est-active span { opacity: 1; }
+:root[data-kami-version="beta"] .co-aide { margin: 0; color: rgb(251 244 230 / .78); font-size: .9rem; text-align: center; }
