@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:18:14.796Z",
+  "updated_at": "2026-11-12T16:18:56.352Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1963,7 +1963,9 @@
       "local_file": "mur-projection-poster.png",
       "web_file": "mur-projection-poster.webp",
       "archive_library_file_id": "libfile_1087dc65cd9881918e95da568f5d1473",
-      "archive_filename": "Kami_BETA_medias_20261112_1705.zip"
+      "archive_filename": "Kami_BETA_medias_20261112_1705.zip",
+      "size_bytes": 6241312,
+      "web_size_bytes": 138278
     },
     {
       "key": "mur-projection-allumage",
