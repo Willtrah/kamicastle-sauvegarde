@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:29:35.685Z",
+  "updated_at": "2026-11-12T15:30:12.531Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1547,7 +1547,10 @@
       "width": 1536,
       "height": 2752,
       "local_file": "ciel-bureau-mobile-poster.png",
-      "web_file": "ciel-bureau-mobile-poster.webp"
+      "web_file": "ciel-bureau-mobile-poster.webp",
+      "size_bytes": 6326314,
+      "archive_library_file_id": "libfile_0c6f79ddf8bc81918ec9d5c6186ad801",
+      "archive_filename": "Kami_BETA_medias_20261112_1620.zip"
     },
     {
       "key": "chateau-glace-affiche",
