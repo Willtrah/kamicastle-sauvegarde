@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:41:56.635Z",
+  "updated_at": "2026-11-12T15:48:13.590Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1645,7 +1645,7 @@
       "key": "chateau-sakura-affiche",
       "type": "image",
       "use": "Architecture sakura, image principale et repli sans WebGL.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1656,7 +1656,7 @@
       },
       "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
       "job_id": "4d2d6b01-fa67-4ed0-8e7e-5500e7f43701",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1671,7 +1671,11 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T15:41:35.513Z"
+      "submitted_at": "2026-11-12T15:41:35.513Z",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_154135_4d2d6b01-fa67-4ed0-8e7e-5500e7f43701.png",
+      "terminal_at": "2026-11-12T15:48:13.590Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T15:48:13.590Z"
     },
     {
       "key": "chateau-sakura-veille",
