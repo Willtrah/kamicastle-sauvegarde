@@ -31,4 +31,4 @@ export async function build(root = path.dirname(fileURLToPath(import.meta.url)))
   await writeFile(path.join(root, 'catalogue.html'),html,'utf8');
   return {file:path.join(root,'catalogue.html'),items:all.length,planned:d.queue.filter(q=>!q.job_id).length};
 }
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) console.log(await build(process.argv[2]));
+if (typeof process !== 'undefined' && process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) console.log(await build(process.argv[2]));
