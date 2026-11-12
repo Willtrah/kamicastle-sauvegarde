@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:17:10.524Z",
+  "updated_at": "2026-11-12T16:17:17.726Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1977,7 +1977,21 @@
         "prompt": "Fixed camera on this exact miniature paper projector and facade. The projector switches on, its physically aligned beam illuminates only the ivory facade, simple cobalt and vermilion shapes move slowly over its folds showing the depth, then fade back to the initial quiet state. No recognizable artwork, no letters, no camera movement. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
       "reference_key": "mur-projection-poster",
-      "end_reference_key": null
+      "end_reference_key": null,
+      "attempts": [
+        {
+          "at": "2026-11-12T16:17:17.726Z",
+          "status": "rejected_rate_limit",
+          "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+          "job_submitted": false
+        }
+      ],
+      "last_attempt": {
+        "at": "2026-11-12T16:17:17.726Z",
+        "status": "rejected_rate_limit",
+        "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+        "job_submitted": false
+      }
     },
     {
       "key": "atelier-vue-eclatee-poster",
@@ -2465,7 +2479,7 @@
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T16:09:36.797Z"
+    "checked_at": "2026-11-12T16:17:12.518Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
