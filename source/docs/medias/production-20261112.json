@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:34:05.394Z",
+  "updated_at": "2026-11-12T17:34:56.102Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2693,8 +2693,15 @@
       "submitted_at": "2026-11-12T17:26:22.180Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_172621_82ab00fe-9f13-4d46-a17b-a9037d4ddcfc.png",
       "terminal_at": "2026-11-12T17:33:55.889Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T17:33:55.889Z"
+      "qa": "Image regardée : temple japonais vermillon/bleu nuit intégré aux tours de traits de papier ivoire, fleurs roses et base froide ; deux anneaux entrelacés visibles à l'avant. Sept portes colorées au lieu des six demandées. Mesure Pillow : 2752×1536 ; aucune personne ni texte lisible repérés, quelques marques abstraites au bord de la base. Référence d'ambiance ; parité de navigation et cadrage UI non validés.",
+      "completed_at": "2026-11-12T17:33:55.889Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-sakura-nexus-affiche.png",
+      "web_file": "fusion-sakura-nexus-affiche.webp",
+      "archive_library_file_id": "libfile_4db0c41129188191b72b3f60f7e8ee45",
+      "archive_filename": "Kami_BETA_medias_20261112_1808.zip",
+      "integration_status": "reference_only_navigation_mismatch"
     },
     {
       "key": "fusion-sakura-nexus-assemblage",
