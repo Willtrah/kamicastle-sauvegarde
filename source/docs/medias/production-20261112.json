@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:26:56.970Z",
+  "updated_at": "2026-11-12T14:28:31.549Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1280,13 +1280,18 @@
       "actual_model": "seedance_2_0",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_140345_84b26c9c-9488-4448-91b5-4ff30ffbdf84.mp4",
       "completed_at": "2026-11-12T14:26:47.241Z",
-      "qa": "Terminé ; examen visuel et mesure technique à faire."
+      "qa": "Planche de 6 images regardée : centre dégagé, montagnes fixes et aurore papier qui descend nettement vers le centre avant de remonter ; mouvement plus ample que demandé. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Raccord exact et lecture sur appareil encore à vérifier.",
+      "width": 1080,
+      "height": 1920,
+      "duration_seconds": 8.042,
+      "size_bytes": 3405310,
+      "audio_streams": 0
     },
     {
       "key": "ciel-sakura-mobile-poster",
       "type": "image",
       "use": "Poster et référence Sakura téléphone.",
-      "status": "submission_unknown",
+      "status": "planned",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1296,25 +1301,11 @@
         "prompt": "Portrait background plate: subtle dusty pink and plum hand-cut paper valley, branches of delicate paper cherry blossoms entering only the upper corners and extreme side edges, low paper hills confined to the bottom 15 percent. Large calm deep plum centre suitable for text added later. Warm rose lighting, visible fibres, elegant small-scale detailed blossoms. No castle, no building, no person. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
       "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
-      "submission_response": {
-        "content": [
-          {
-            "type": "text",
-            "text": "Error starting generation: nano_banana_pro backend request failed (429): rate_limit_reached"
-          }
-        ],
-        "structuredContent": {
-          "error": "nano_banana_pro backend request failed (429): rate_limit_reached",
-          "adjustments": {
-            "medias[0].role": {
-              "requested": "image",
-              "used": "image_references",
-              "reason": "Nano Banana Pro backend expects schema-key media roles"
-            }
-          },
-          "error_code": "INVALID_ARGUMENT"
-        },
-        "isError": true
+      "last_attempt": {
+        "at": "2026-11-12T14:28:31.549Z",
+        "status": "rejected_rate_limit",
+        "error": "nano_banana_pro backend request failed (429): rate_limit_reached",
+        "job_submitted": false
       }
     },
     {
