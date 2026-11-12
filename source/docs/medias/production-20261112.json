@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:28:38.437Z",
+  "updated_at": "2026-11-12T15:28:47.203Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1549,7 +1549,7 @@
       "key": "chateau-glace-affiche",
       "type": "image",
       "use": "Architecture glace, image principale et repli sans WebGL.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1558,7 +1558,24 @@
         "aspect_ratio": "16:9",
         "prompt": "Reinterpret the reference castle as a ice palace built from folded blue-white paper crystal facets, translucent tracing-paper spires, cold blue edge light, turquoise aurora far behind, sparse stars. Maintain the reference camera angle, round glowing light-table base and consistent navigation landmarks: six small doors in fixed recognizable positions, each a distinct muted colour. This is an original interface environment, not an artist portfolio piece. Architecture occupies the middle 60 percent with 12 percent safe margins on all sides. Clear readable miniature silhouette and beautiful crafted material, deep aubergine studio background. No people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
-      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
+      "job_id": "1b2720ee-8df8-41bb-ba10-d0536fb81b22",
+      "actual_model": "nano_banana_pro",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "16:9",
+        "prompt": "Reinterpret the reference castle as a ice palace built from folded blue-white paper crystal facets, translucent tracing-paper spires, cold blue edge light, turquoise aurora far behind, sparse stars. Maintain the reference camera angle, round glowing light-table base and consistent navigation landmarks: six small doors in fixed recognizable positions, each a distinct muted colour. This is an original interface environment, not an artist portfolio piece. Architecture occupies the middle 60 percent with 12 percent safe margins on all sides. Clear readable miniature silhouette and beautiful crafted material, deep aubergine studio background. No people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+          }
+        ]
+      },
+      "submitted_at": "2026-11-12T15:28:47.203Z"
     },
     {
       "key": "chateau-glace-veille",
@@ -2235,7 +2252,7 @@
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T15:21:50.711Z"
+    "checked_at": "2026-11-12T15:28:40.457Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
