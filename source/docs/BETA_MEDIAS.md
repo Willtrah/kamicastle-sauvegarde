@@ -720,3 +720,15 @@ Les quatre fusions Nuit sont des références visuelles : trois montrent sept po
 ```
 
 - Qualité : Image regardée : château unique de traits et fragments de papier ivoire, grande baie de studio intégrée et fenêtre lumineuse au fond, base ambrée et deux anneaux entrelacés à l'avant. Six portes colorées visibles en deux rangées de trois. Affiche fixe, sans particules repérées. Mesure Pillow : 2752×1536. Référence de matière ; correspondance exacte des six accès, contraste avec l'interface et cadrage à valider.
+
+## Sauvegarde confirmée — dix affiches de fusion terminées
+
+[Six dernières affiches, fichiers et catalogue](https://chatgpt.com/library?file_id=libfile_4db0c41129188191b72b3f60f7e8ee45&account_id=personal), ZIP de **38 434 844 octets**, sauvegarde confirmée : six PNG originaux, six variantes WebP, `production.json` et `catalogue.html`. Nouveaux résultats : Glace–Sakura, Glace–Nexus, Glace–Bureau, Sakura–Nexus, Sakura–Bureau et Nexus–Bureau. Les quatre affiches de fusion Nuit restent dans l'archive précédente. Les dix combinaisons sont désormais **completed**.
+
+Contrôles : images reçues et regardées, toutes mesurées à 2752×1536. Glace–Sakura, Sakura–Bureau et Nexus–Bureau présentent six portes visibles, dont les positions restent à valider ; Glace–Nexus et Sakura–Nexus en montrent sept, Glace–Bureau cinq. Les écarts de navigation sont consignés sans déclarer l'intégration validée. Bureau reste fixe sans particules ; aucun pantin créé ou remplacé. Le PC Windows n'était pas accessible dans cette exécution ; les vrais fichiers sont sauvegardés dans l'archive utilisateur.
+
+### État exact de reprise
+
+- **25/45 entrées completed** : les 21 images et quatre vidéos mobiles antérieures. **20 vidéos restent planned**, aucune génération active et aucune soumission inconnue.
+- Seedance 2.0 a refusé `fusion-glace-sakura-assemblage`, `fusion-glace-nexus-assemblage` et la nouvelle tentative de `chateau-glace-veille` par `429 rate_limit_reached`, sans job accepté. Ces lignes ne sont pas générées. Réessayer après temporisation, uniquement en illimité ; aucun autre modèle, changement de paramètres ou repli payant.
+- Solde final : **10 crédits**, illimité actif jusqu'au 13 novembre 2026 à 12:24:32Z. Tous les appels portent `use_unlim:true`, count 1. Aucun main, déploiement ou fusion de branche modifié.
