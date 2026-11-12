@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:31:46.871Z",
+  "updated_at": "2026-11-12T16:31:55.620Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2237,7 +2237,7 @@
       "key": "fusion-nuit-nexus-affiche",
       "type": "image",
       "use": "Recherche hybride nuit + nexus, une des dix fusions demandées.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2250,7 +2250,28 @@
       "reference_keys": [
         "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
         "chateau-nexus-affiche"
-      ]
+      ],
+      "job_id": "6de957e1-fd94-401e-b8de-bdbcf06b47a4",
+      "actual_model": "nano_banana_pro",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "16:9",
+        "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky and fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky features and fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+          },
+          {
+            "role": "image",
+            "value": "642fbbcb-41e1-4f18-98ad-d647cd3ae1d7"
+          }
+        ]
+      },
+      "submitted_at": "2026-11-12T16:31:55.620Z"
     },
     {
       "key": "fusion-nuit-nexus-assemblage",
@@ -2555,7 +2576,7 @@
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T16:24:45.122Z"
+    "checked_at": "2026-11-12T16:31:48.654Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
