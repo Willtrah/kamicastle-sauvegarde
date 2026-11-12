@@ -344,3 +344,15 @@ Sauvegarde confirmée : [nouveaux fichiers et catalogue](https://chatgpt.com/lib
 ```
 
 - Qualité : Image regardée : château atelier kraft et ivoire, grande baie révélant le studio, six portes colorées visibles sur deux rangées. Bureau fixe sans particules repérées ; étoiles et lunes suspendues décoratives présentes. Lumière ambrée plus chaude que le neutre demandé. Mesure Pillow : 2752×1536 ; sommet proche du bord. Six portes présentes, mais leur correspondance exacte aux zones cliquables de référence et le cadrage CSS restent à valider.
+
+## Sauvegarde confirmée — nouveaux résultats du 12 novembre à 16 h 20
+
+[Archive avec fichiers et catalogue](https://chatgpt.com/library?file_id=libfile_0c6f79ddf8bc81918ec9d5c6186ad801&account_id=personal) : **6 résultats terminés**, originaux et variantes WebP disponibles, `production.json` et `catalogue.html` ; ZIP de 34 053 558 octets. Vidéo Nexus mobile, poster Bureau mobile fixe, et affiches Glace, Sakura, Nexus et Bureau. Aucun accès au PC Windows pendant cette exécution.
+
+Les trois affiches Glace, Sakura et Nexus comportent sept portes au lieu de six : gardées comme références, statut d'intégration `reference_only_navigation_mismatch`. Bureau présente six portes, mais leur correspondance aux zones cliquables reste à vérifier. Le Bureau reste fixe ; aucune boucle Bureau n'a été soumise.
+
+### Reprise exacte
+
+- `fusion-nuit-glace-affiche` **submitted**, ID `3ba582a3-7f65-44bb-a52b-f4033e46e831`, dernier état `waiting` ; modèle renvoyé au suivi `nano_banana_2`. Références image canoniques : château Nuit `bf4b1123-9ef7-49ee-bfb7-b3542a78fc11` et affiche Glace `1b2720ee-8df8-41bb-ba10-d0536fb81b22`. Interroger ce job avant toute autre soumission ; ne pas le recréer.
+- `chateau-glace-veille` reste **planned** : trois refus explicites Seedance 2.0 `429 rate_limit_reached`, sans job accepté. Aucun rendu vidéo nouveau ne doit être annoncé pour cette ligne. Aucun repli payant.
+- Solde final recontrôlé : **10 crédits**, illimité actif jusqu'au 13 novembre 2026 à 12:24:32Z. Paramètres de toutes les soumissions : `use_unlim:true`. Aucune publication ni fusion de branche.
