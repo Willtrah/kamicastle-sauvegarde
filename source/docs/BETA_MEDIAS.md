@@ -82,7 +82,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 
 | Priorité | Nom | Type | Usage |
 |---|---|---|---|
-| 10 | chateau-glace-affiche | image | Architecture glace, image principale et repli sans WebGL. |
 | 11 | chateau-glace-veille | video | Boucle d'accueil glace et référence de matière. |
 | 12 | chateau-sakura-affiche | image | Architecture sakura, image principale et repli sans WebGL. |
 | 13 | chateau-sakura-veille | video | Boucle d'accueil sakura et référence de matière. |
@@ -238,3 +237,30 @@ Archive utilisateur mise à jour avec **4 nouveaux résultats terminés** : vid�
 ```
 
 - Qualité : Vignette regardée : studio en papier et bureau d'animation, grand mur aubergine central dégagé, aucune personne ni particules repérées. Étagères aux coins ; table et matériel occupent environ le tiers inférieur, plus que les 22 % demandés. Image fixe mesurée 1536×2752 ; ratio et cadrage CSS exacts sur téléphone à vérifier.
+
+## Affiche architecture Glace terminée
+
+### chateau-glace-affiche — completed
+
+- ID : `1b2720ee-8df8-41bb-ba10-d0536fb81b22` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_152846_1b2720ee-8df8-41bb-ba10-d0536fb81b22.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "Reinterpret the reference castle as a ice palace built from folded blue-white paper crystal facets, translucent tracing-paper spires, cold blue edge light, turquoise aurora far behind, sparse stars. Maintain the reference camera angle, round glowing light-table base and consistent navigation landmarks: six small doors in fixed recognizable positions, each a distinct muted colour. This is an original interface environment, not an artist portfolio piece. Architecture occupies the middle 60 percent with 12 percent safe margins on all sides. Clear readable miniature silhouette and beautiful crafted material, deep aubergine studio background. No people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : palais bleu-blanc en facettes de papier calque, base de table lumineuse et aurore cohérentes, silhouette nette. Sept portes colorées sont visibles (une haute, trois médianes, trois basses) malgré la demande de six ; ne pas déduire les six zones cliquables directement du rendu. Sommet proche du bord supérieur, marge plus faible que demandée. Mesure Pillow : 2752×1536 ; ratio légèrement différent du 16:9. Bonne référence de matière, parité de navigation non validée.
