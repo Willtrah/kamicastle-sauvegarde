@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:36:08.304Z",
+  "updated_at": "2026-11-12T14:42:40.230Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1293,7 +1293,7 @@
       "key": "ciel-sakura-mobile-poster",
       "type": "image",
       "use": "Poster et référence Sakura téléphone.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1318,7 +1318,7 @@
         }
       ],
       "job_id": "b9fc15f2-c51a-48d4-b5b2-7e5e208a482b",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_at": "2026-11-12T14:36:08.303Z",
       "submitted_params": {
         "model": "nano_banana_pro",
@@ -1333,7 +1333,11 @@
             "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
           }
         ]
-      }
+      },
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_143607_b9fc15f2-c51a-48d4-b5b2-7e5e208a482b.png",
+      "terminal_at": "2026-11-12T14:42:40.230Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T14:42:40.230Z"
     },
     {
       "key": "ciel-sakura-mobile",
