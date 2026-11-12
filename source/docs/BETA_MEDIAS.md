@@ -177,3 +177,38 @@ Dérivé web Sakura : H264 CRF25, 1080×1920, 8,042 s, sans audio ; 1 872 038 oc
 Archive utilisateur mise à jour avec **4 nouveaux résultats terminés** : vidéo Glace, poster Sakura, vidéo Sakura et poster Nexus, ainsi que leurs variantes web disponibles, `production.json` et `catalogue.html`. Taille ZIP : 53 830 834 octets ; sauvegarde confirmée. Les résultats plus anciens restent accessibles par leurs liens et leur première archive.
 
 État de reprise : `ciel-nexus-mobile` soumis sous ID `ca073aac-d6a7-4218-8f86-ce714c2c1272`, dernier état `waiting`. Interroger ce job avant toute nouvelle soumission. Prochaine entrée planifiée après lui : `ciel-bureau-mobile-poster`, image fixe. Solde final contrôlé le 12 novembre : **10 crédits**, illimité actif. Aucun accès au PC Windows dans cette exécution ; aucun dépôt local, main ou site publié modifié.
+
+## Résultats du 12 novembre, reprise de 16 h 20 (Paris)
+
+### ciel-nexus-mobile — completed
+
+- ID : `ca073aac-d6a7-4218-8f86-ce714c2c1272` ; modèle réel `seedance_2_0`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_150357_ca073aac-d6a7-4218-8f86-ce714c2c1272.mp4).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "seedance_2_0",
+  "resolution": "1080p",
+  "mode": "std",
+  "bitrate_mode": "high",
+  "generate_audio": false,
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "9:16",
+  "duration": 8,
+  "prompt": "Closed quiet loop of this exact digital-paper void. Locked camera, sparse luminous abstract marks descend along the extreme sides; the central 65 percent stays nearly black and motionless. The grid stays fixed. No bright flare, no zoom, no added subject, no readable words. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "start_image",
+      "value": "25725853-61d2-4d5d-8cba-f1040aff87f9"
+    },
+    {
+      "role": "end_image",
+      "value": "25725853-61d2-4d5d-8cba-f1040aff87f9"
+    }
+  ]
+}
+```
+
+- Qualité : Planche de 6 images regardée : centre sombre dégagé, cadre et grille fixes, marques lumineuses cantonnées aux bords ; pas de texte lisible repéré. FFprobe : 1080×1920, 24 i/s, 193 images, 8,042 s, aucun flux audio. Mouvement exact et raccord en lecture continue sur appareil encore à vérifier.
