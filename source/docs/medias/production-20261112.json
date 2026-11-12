@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:10:18.489Z",
+  "updated_at": "2026-11-12T17:10:27.668Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2487,7 +2487,7 @@
       "key": "fusion-glace-nexus-affiche",
       "type": "image",
       "use": "Recherche hybride glace + nexus, une des dix fusions demandées.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2500,7 +2500,28 @@
       "reference_keys": [
         "chateau-glace-affiche",
         "chateau-nexus-affiche"
-      ]
+      ],
+      "job_id": "4246c958-0006-40be-9f1b-0552d71f711a",
+      "actual_model": "nano_banana_pro",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "16:9",
+        "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of faceted folded blue-white paper crystal palace, translucent tracing-paper spires and cold turquoise light and fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The faceted folded blue-white paper crystal palace, translucent tracing-paper spires and cold turquoise light features and fortress constructed from tiny ivory paper strokes and abstract disconnected marks, cold-white light and deep void features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "1b2720ee-8df8-41bb-ba10-d0536fb81b22"
+          },
+          {
+            "role": "image",
+            "value": "642fbbcb-41e1-4f18-98ad-d647cd3ae1d7"
+          }
+        ]
+      },
+      "submitted_at": "2026-11-12T17:10:27.668Z"
     },
     {
       "key": "fusion-glace-nexus-assemblage",
@@ -2687,7 +2708,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T17:10:10.885Z",
+    "checked_at": "2026-11-12T17:10:20.404Z",
     "unlim_available": true
   },
   "archive": {
