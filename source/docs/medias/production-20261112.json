@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:24:24.696Z",
+  "updated_at": "2026-11-12T15:28:38.437Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1513,7 +1513,7 @@
       "key": "ciel-bureau-mobile-poster",
       "type": "image",
       "use": "Bureau téléphone, uniquement fixe conformément au calme demandé.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1524,7 +1524,7 @@
       },
       "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
       "job_id": "fcde2a11-e521-450f-ac97-e2dc9f78becd",
-      "actual_model": "nano_banana_pro",
+      "actual_model": "nano_banana_2",
       "submitted_params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1539,7 +1539,11 @@
           }
         ]
       },
-      "submitted_at": "2026-11-12T15:21:58.560Z"
+      "submitted_at": "2026-11-12T15:21:58.560Z",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_152157_fcde2a11-e521-450f-ac97-e2dc9f78becd.png",
+      "terminal_at": "2026-11-12T15:28:38.437Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T15:28:38.437Z"
     },
     {
       "key": "chateau-glace-affiche",
