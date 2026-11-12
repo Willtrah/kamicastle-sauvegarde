@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:26:22.180Z",
+  "updated_at": "2026-11-12T17:27:14.269Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2620,8 +2620,15 @@
       "submitted_at": "2026-11-12T17:18:03.100Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_171801_cd52fc43-8950-465b-bcb5-8c682fe99658.png",
       "terminal_at": "2026-11-12T17:26:03.815Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T17:26:03.815Z"
+      "qa": "Image regardée : un château unique assemble facettes glacées turquoise à gauche et atelier kraft/ivoire à droite, grande baie de studio, base ambrée et motif de deux anneaux à l'avant. Affiche fixe, sans particules repérées. Cinq portes colorées visibles au lieu des six demandées (deux médianes, trois basses). Mesure Pillow : 2752×1536. Référence de matière ; parité des six accès, cadrage et neutralité lumineuse à valider.",
+      "completed_at": "2026-11-12T17:26:03.815Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-glace-bureau-affiche.png",
+      "web_file": "fusion-glace-bureau-affiche.webp",
+      "archive_library_file_id": "libfile_4db0c41129188191b72b3f60f7e8ee45",
+      "archive_filename": "Kami_BETA_medias_20261112_1808.zip",
+      "integration_status": "reference_only_navigation_mismatch"
     },
     {
       "key": "fusion-glace-bureau-assemblage",
