@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T18:16:37.141Z",
+  "updated_at": "2026-11-12T18:26:48.426Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1881,7 +1881,21 @@
         "prompt": "Transform the starting paper architecture into the ending reference architecture on the same round animation light table. Camera absolutely fixed. The roofs and walls fold down in an orderly physical pop-up mechanism, then unfold into the final architecture. Keep the registration peg bar and light-table base fixed. One clear coherent transformation, discrete handmade stop-motion rhythm, no liquid morphing, no sudden camera cut. End with a stable one-second hold. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
       "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
-      "end_reference_key": "chateau-glace-affiche"
+      "end_reference_key": "chateau-glace-affiche",
+      "attempts": [
+        {
+          "at": "2026-11-12T18:26:48.426Z",
+          "status": "rejected_rate_limit",
+          "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+          "job_submitted": false
+        }
+      ],
+      "last_attempt": {
+        "at": "2026-11-12T18:26:48.426Z",
+        "status": "rejected_rate_limit",
+        "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+        "job_submitted": false
+      }
     },
     {
       "key": "transition-glace-sakura",
@@ -2920,7 +2934,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T18:16:31.748Z",
+    "checked_at": "2026-11-12T18:26:42.250Z",
     "unlim_available": true
   },
   "archive": {
