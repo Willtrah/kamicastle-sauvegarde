@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T16:24:42.843Z",
+  "updated_at": "2026-11-12T16:24:52.664Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2165,7 +2165,7 @@
       "key": "fusion-nuit-sakura-affiche",
       "type": "image",
       "use": "Recherche hybride nuit + sakura, une des dix fusions demandées.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2178,7 +2178,28 @@
       "reference_keys": [
         "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
         "chateau-sakura-affiche"
-      ]
+      ],
+      "job_id": "16f3a926-5087-447a-96e9-0055b12cb79f",
+      "actual_model": "nano_banana_pro",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "16:9",
+        "prompt": "A single coherent hybrid paper castle on the familiar round animation light table combining the architectural languages of ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky and Japanese-inspired tiered vermilion paper temple, ivory walls and delicate paper cherry blossoms. Keep a readable silhouette and six navigation doors. Integrate both materials into one designed structure, not two castles side by side. The ivory and kraft storybook towers with vermilion and midnight blue conical roofs, amber light and indigo paper sky features and Japanese-inspired tiered vermilion paper temple, ivory walls and delicate paper cherry blossoms features interlock logically. Two small linked brass-paper rings rest on the front of the base as an original fusion sign. Rich handcrafted texture and disciplined lighting; no people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+          },
+          {
+            "role": "image",
+            "value": "4d2d6b01-fa67-4ed0-8e7e-5500e7f43701"
+          }
+        ]
+      },
+      "submitted_at": "2026-11-12T16:24:52.663Z"
     },
     {
       "key": "fusion-nuit-sakura-assemblage",
@@ -2522,7 +2543,7 @@
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T16:24:36.695Z"
+    "checked_at": "2026-11-12T16:24:45.122Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
