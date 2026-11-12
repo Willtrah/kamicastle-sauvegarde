@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T14:28:31.549Z",
+  "updated_at": "2026-11-12T14:30:20.445Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1285,7 +1285,9 @@
       "height": 1920,
       "duration_seconds": 8.042,
       "size_bytes": 3405310,
-      "audio_streams": 0
+      "audio_streams": 0,
+      "archive_library_file_id": "libfile_ef982651b2308191be5ffdf0721fc395",
+      "archive_filename": "Kami_BETA_resultats_20261112_1525.zip"
     },
     {
       "key": "ciel-sakura-mobile-poster",
@@ -2073,5 +2075,9 @@
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
     "contents": "Deux posters PNG, variantes WebP, première vidéo Nuit et catalogue des médias ; instantané des premiers résultats."
+  },
+  "pc_backup": {
+    "status": "unavailable_in_this_run",
+    "note": "Aucun accès au PC Windows exposé dans cette exécution ; vrais fichiers sauvegardés dans l'archive utilisateur et URLs/IDs/prompts sur GitHub."
   }
 }
