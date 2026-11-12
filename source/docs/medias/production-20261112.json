@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:28:47.203Z",
+  "updated_at": "2026-11-12T15:29:35.685Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1542,8 +1542,12 @@
       "submitted_at": "2026-11-12T15:21:58.560Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_152157_fcde2a11-e521-450f-ac97-e2dc9f78becd.png",
       "terminal_at": "2026-11-12T15:28:38.437Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T15:28:38.437Z"
+      "qa": "Vignette regardée : studio en papier et bureau d'animation, grand mur aubergine central dégagé, aucune personne ni particules repérées. Étagères aux coins ; table et matériel occupent environ le tiers inférieur, plus que les 22 % demandés. Image fixe mesurée 1536×2752 ; ratio et cadrage CSS exacts sur téléphone à vérifier.",
+      "completed_at": "2026-11-12T15:28:38.437Z",
+      "width": 1536,
+      "height": 2752,
+      "local_file": "ciel-bureau-mobile-poster.png",
+      "web_file": "ciel-bureau-mobile-poster.webp"
     },
     {
       "key": "chateau-glace-affiche",
