@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T18:26:48.426Z",
+  "updated_at": "2026-11-12T18:37:02.323Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2025,7 +2025,7 @@
       "key": "mur-projection-allumage",
       "type": "video",
       "use": "Démonstration vidéo mapping et accès aux œuvres.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "seedance_2_0",
         "resolution": "1080p",
@@ -2053,7 +2053,28 @@
         "status": "rejected_rate_limit",
         "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
         "job_submitted": false
-      }
+      },
+      "job_id": "02b7f185-90dd-4924-aa91-a3e8d4e5dcbb",
+      "actual_model": "seedance_2_0",
+      "submitted_params": {
+        "model": "seedance_2_0",
+        "resolution": "1080p",
+        "mode": "std",
+        "bitrate_mode": "high",
+        "generate_audio": false,
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "16:9",
+        "duration": 8,
+        "prompt": "Fixed camera on this exact miniature paper projector and facade. The projector switches on, its physically aligned beam illuminates only the ivory facade, simple cobalt and vermilion shapes move slowly over its folds showing the depth, then fade back to the initial quiet state. No recognizable artwork, no letters, no camera movement. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "start_image",
+            "value": "2dae61d7-7f00-43c9-9804-de69fddcd0b0"
+          }
+        ]
+      },
+      "submitted_at": "2026-11-12T18:37:02.323Z"
     },
     {
       "key": "atelier-vue-eclatee-poster",
@@ -2934,7 +2955,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T18:26:42.250Z",
+    "checked_at": "2026-11-12T18:36:55.059Z",
     "unlim_available": true
   },
   "archive": {
