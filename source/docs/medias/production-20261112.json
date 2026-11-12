@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:18:03.101Z",
+  "updated_at": "2026-11-12T17:18:49.939Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2533,8 +2533,15 @@
       "submitted_at": "2026-11-12T17:10:27.668Z",
       "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_171026_4246c958-0006-40be-9f1b-0552d71f711a.png",
       "terminal_at": "2026-11-12T17:17:52.305Z",
-      "qa": "Examen visuel et mesures techniques à faire.",
-      "completed_at": "2026-11-12T17:17:52.305Z"
+      "qa": "Image regardée : forteresse de petits traits ivoire intégrée aux facettes glacées, lumière froide et aurore turquoise, structure unique et deux anneaux chevauchants à l'avant. Sept portes colorées visibles au lieu des six demandées. Mesure Pillow : 2752×1536 ; sommet proche du bord. Aucun personnage ni texte lisible repérés ; référence de matière, parité des six accès et cadrage UI à valider.",
+      "completed_at": "2026-11-12T17:17:52.305Z",
+      "width": 2752,
+      "height": 1536,
+      "local_file": "fusion-glace-nexus-affiche.png",
+      "web_file": "fusion-glace-nexus-affiche.webp",
+      "archive_library_file_id": "libfile_4db0c41129188191b72b3f60f7e8ee45",
+      "archive_filename": "Kami_BETA_medias_20261112_1808.zip",
+      "integration_status": "reference_only_navigation_mismatch"
     },
     {
       "key": "fusion-glace-nexus-assemblage",
