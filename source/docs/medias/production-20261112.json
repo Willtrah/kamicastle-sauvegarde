@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:09:53.827Z",
+  "updated_at": "2026-11-12T17:09:56.479Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2406,7 +2406,7 @@
       "key": "fusion-glace-sakura-affiche",
       "type": "image",
       "use": "Recherche hybride glace + sakura, une des dix fusions demandées.",
-      "status": "submitted",
+      "status": "completed",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -2443,7 +2443,11 @@
       "submitted_at": "2026-11-12T16:47:08.716Z",
       "last_checked_at": "2026-11-12T16:48:45.414Z",
       "last_known_status": "waiting",
-      "resume_poll_after_seconds": 10
+      "resume_poll_after_seconds": 10,
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_164708_f1fa7af2-06a9-428f-bc55-e04b0712a595.png",
+      "terminal_at": "2026-11-12T17:09:56.479Z",
+      "qa": "Examen visuel et mesures techniques à faire.",
+      "completed_at": "2026-11-12T17:09:56.479Z"
     },
     {
       "key": "fusion-glace-sakura-assemblage",
