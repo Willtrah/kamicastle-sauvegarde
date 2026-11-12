@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T15:41:20.636Z",
+  "updated_at": "2026-11-12T15:41:35.513Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -1641,7 +1641,7 @@
       "key": "chateau-sakura-affiche",
       "type": "image",
       "use": "Architecture sakura, image principale et repli sans WebGL.",
-      "status": "planned",
+      "status": "submitted",
       "params": {
         "model": "nano_banana_pro",
         "resolution": "2k",
@@ -1650,7 +1650,24 @@
         "aspect_ratio": "16:9",
         "prompt": "Reinterpret the reference castle as a Japanese-inspired miniature paper temple with tiered vermilion and midnight-blue roofs, ivory and kraft walls, tiny cherry blossom branches framing the edges, restrained pink light. Maintain the reference camera angle, round glowing light-table base and consistent navigation landmarks: six small doors in fixed recognizable positions, each a distinct muted colour. This is an original interface environment, not an artist portfolio piece. Architecture occupies the middle 60 percent with 12 percent safe margins on all sides. Clear readable miniature silhouette and beautiful crafted material, deep aubergine studio background. No people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark"
       },
-      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+      "reference_key": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11",
+      "job_id": "4d2d6b01-fa67-4ed0-8e7e-5500e7f43701",
+      "actual_model": "nano_banana_pro",
+      "submitted_params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "count": 1,
+        "use_unlim": true,
+        "aspect_ratio": "16:9",
+        "prompt": "Reinterpret the reference castle as a Japanese-inspired miniature paper temple with tiered vermilion and midnight-blue roofs, ivory and kraft walls, tiny cherry blossom branches framing the edges, restrained pink light. Maintain the reference camera angle, round glowing light-table base and consistent navigation landmarks: six small doors in fixed recognizable positions, each a distinct muted colour. This is an original interface environment, not an artist portfolio piece. Architecture occupies the middle 60 percent with 12 percent safe margins on all sides. Clear readable miniature silhouette and beautiful crafted material, deep aubergine studio background. No people. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+        "medias": [
+          {
+            "role": "image",
+            "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+          }
+        ]
+      },
+      "submitted_at": "2026-11-12T15:41:35.513Z"
     },
     {
       "key": "chateau-sakura-veille",
@@ -2292,7 +2309,7 @@
   "last_balance": {
     "credits": 10,
     "unlim_available": true,
-    "checked_at": "2026-11-12T15:41:13.908Z"
+    "checked_at": "2026-11-12T15:41:30.094Z"
   },
   "archive": {
     "filename": "Kami_BETA_medias_20261112.zip",
