@@ -528,3 +528,15 @@ Les trois affiches Glace, Sakura et Nexus comportent sept portes au lieu de six 
 ```
 
 - Qualité : Image regardée : château atelier kraft et ivoire avec deux grandes baies de studio, toits vermillon/bleu nuit, ciel papier étoilé et base ambrée ; deux anneaux se chevauchent à l'avant. Image fixe, sans particules repérées. Cinq portes colorées visibles au lieu des six demandées (deux médianes et trois basses) : une porte centrale est remplacée par une baie. Mesure Pillow : 2752×1536. Garder comme référence d'ambiance ; parité des six accès non validée.
+
+## Sauvegarde confirmée — six nouveaux résultats
+
+[Archive des nouveaux fichiers et catalogue](https://chatgpt.com/library?file_id=libfile_1087dc65cd9881918e95da568f5d1473&account_id=personal), ZIP de **39 271 906 octets**, sauvegarde confirmée : six PNG originaux, six variantes WebP, `production.json` et `catalogue.html`. Résultats : `fusion-nuit-glace-affiche`, `mur-projection-poster`, `atelier-vue-eclatee-poster`, `fusion-nuit-sakura-affiche`, `fusion-nuit-nexus-affiche`, `fusion-nuit-bureau-affiche`. Aucun accès au PC Windows pendant ce passage.
+
+Les quatre fusions Nuit sont des références visuelles : trois montrent sept portes, Nuit–Bureau en montre cinq, au lieu des six demandées. Ces écarts de navigation et le motif des anneaux sont consignés par image ; aucune validation d'intégration n'est revendiquée. Le Mur montre un faisceau orienté vers la façade ; la précision optique du mapping reste à valider. Les calques présentent la barre avec un pion rond entre deux rectangulaires, mais les feuilles ne sont pas engagées sur les pions.
+
+### Reprise exacte
+
+- **submitted** : `fusion-glace-sakura-affiche`, job `f1fa7af2-06a9-428f-bc55-e04b0712a595`, dernier état `waiting`, modèle de suivi `nano_banana_2`. Références image : `1b2720ee-8df8-41bb-ba10-d0536fb81b22` (Glace) et `4d2d6b01-fa67-4ed0-8e7e-5500e7f43701` (Sakura). Attendre ce job ; ne pas le recréer.
+- Vidéos `fusion-nuit-glace-assemblage`, `mur-projection-allumage`, `atelier-calques-decomposition` et `fusion-nuit-nexus-assemblage` : refus explicites Seedance 2.0 `429 rate_limit_reached`, sans job accepté ; elles restent **planned**, pas générées. Aucun repli payant ni changement de paramètres.
+- Solde final contrôlé : **10 crédits**, illimité actif jusqu'au 13 novembre 2026 à 12:24:32Z. Tous les appels de génération ont `use_unlim:true`, count 1. Bureau fixe, aucun pantin créé ou remplacé ; aucun déploiement ni fusion de branche.
