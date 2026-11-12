@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kami BETA — Château de papier",
-  "updated_at": "2026-11-12T17:12:41.011Z",
+  "updated_at": "2026-11-12T17:12:58.028Z",
   "repository": "Willtrah/kamicastle-site",
   "branch": "codex/beta-medias-20261112",
   "trial_expires_at": "2026-11-13T12:24:32Z",
@@ -2455,8 +2455,8 @@
       "integration_status": "navigation_positions_not_validated",
       "archive_library_file_id": "libfile_4db0c41129188191b72b3f60f7e8ee45",
       "archive_filename": "Kami_BETA_medias_20261112_1808.zip",
-      "size_bytes": 6083175,
-      "web_size_bytes": 133182
+      "size_bytes": 6083499,
+      "web_size_bytes": 146680
     },
     {
       "key": "fusion-glace-sakura-assemblage",
