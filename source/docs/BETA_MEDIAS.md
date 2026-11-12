@@ -90,7 +90,6 @@ L'état autoritatif et les prompts complets figurent dans le JSON. Une ligne pla
 | 19 | transition-sakura-nexus | video | Étude de changement de dimension sakura vers nexus. |
 | 20 | transition-nexus-bureau | video | Étude de changement de dimension nexus vers bureau. |
 | 21 | transition-bureau-nuit | video | Étude de changement de dimension bureau vers nuit. |
-| 22 | mur-projection-poster | image | Poster du Mur, démonstration du vidéo mapping. |
 | 23 | mur-projection-allumage | video | Démonstration vidéo mapping et accès aux œuvres. |
 | 24 | atelier-vue-eclatee-poster | image | Étude des calques pour l'atelier professionnel. |
 | 25 | atelier-calques-decomposition | video | Démonstration métier de pelure d'oignon et alignement. |
@@ -386,3 +385,30 @@ Les trois affiches Glace, Sakura et Nexus comportent sept portes au lieu de six 
 ```
 
 - Qualité : Image regardée : un château hybride unique combine tours kraft aux toits vermillon/bleu nuit et facettes translucides glacées, base ambrée, aurore turquoise ; anneaux liés visibles à l'avant. Sept portes visibles au lieu des six demandées ; parité de navigation non validée. Mesure Pillow : 2752×1536 ; sommet proche du bord. Matières cohérentes, aucune personne ni texte lisible repérés.
+
+## Poster du Mur terminé — alignement examiné
+
+### mur-projection-poster — completed
+
+- ID : `2dae61d7-7f00-43c9-9804-de69fddcd0b0` ; modèle réel `nano_banana_2`.
+- Résultat : [Fichier](https://d8j0ntlcm91z4.cloudfront.net/user_3LujTR4i7wc9tHuhyYvJfiXPQ5N/hf_20261112_160942_2dae61d7-7f00-43c9-9804-de69fddcd0b0.png).
+- Réglages et références exacts :
+
+```json
+{
+  "model": "nano_banana_pro",
+  "resolution": "2k",
+  "count": 1,
+  "use_unlim": true,
+  "aspect_ratio": "16:9",
+  "prompt": "A dark aubergine miniature paper theatre, blank ivory folded architectural facade on the right occupying 50 percent width, small hand-built paper film projector on a tripod at left aimed physically toward the facade, its lens and light-beam axis visibly aligned. Thin warm beam crosses the space, delicate blue and red abstract geometric light only on the blank facade. No artwork, characters, movie imagery or screen interface. Calm negative space above and below. layered cut-paper diorama, handmade paper craft, soft contact shadows between paper layers, visible paper grain and fibres, matte gouache colours, theatrical lighting glowing from below like an animation light table, stop-motion feel, storybook charm, no text, no letters, no watermark",
+  "medias": [
+    {
+      "role": "image",
+      "value": "bf4b1123-9ef7-49ee-bfb7-b3542a78fc11"
+    }
+  ]
+}
+```
+
+- Qualité : Image regardée : projecteur papier sur trépied à gauche, objectif tourné vers la façade ivoire à droite ; faisceau visible entre objectif et façade, formes abstraites bleu/rouge projetées sur les reliefs. Cohérence spatiale visible, matière papier nette ; aucun texte lisible ni personnage repérés. Mesure Pillow : 2752×1536. Calibration optique exacte, fidélité du mapping sur chaque pli et cadrage UI encore à valider.
