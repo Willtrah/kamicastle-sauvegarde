@@ -1761,6 +1761,16 @@
           "status": "rejected_rate_limit",
           "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
           "job_submitted": false
+        },
+        {
+          "at": "2026-11-13T12:10:00Z",
+          "status": "rejected_rate_limit",
+          "model": "seedance_2_5",
+          "resolution": "480p",
+          "mode": "omni_reference",
+          "use_unlim": true,
+          "job_submitted": false,
+          "error": "Higgsfield connector backend 429 rate_limit_reached; no video submitted."
         }
       ],
       "last_attempt": {
@@ -2998,7 +3008,7 @@
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-13T10:05:51.906Z",
+    "checked_at": "2026-11-13T12:10:00Z",
     "unlim_available": true
   },
   "archive": {
