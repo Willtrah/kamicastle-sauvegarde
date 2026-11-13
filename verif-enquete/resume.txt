@@ -1,65 +1,67 @@
-172 actuelles, 935 en historique, 160 ouvertes de l'historique
+582 actuelles, 2184 en historique, 160 ouvertes de l'historique
 
-actuelle   adzuna                           n= 41 lues= 34 baseSalary= 10 estimé=  0 phrase=  3
-actuelle   jobvfx                           n= 26 lues= 24 baseSalary=  0 estimé=  0 phrase=  2
-actuelle   himalayas                        n= 23 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
-actuelle   careerjet                        n= 15 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
-actuelle   animatedjobs                     n= 13 lues= 13 baseSalary=  2 estimé=  0 phrase= 13
-actuelle   eures                            n=  8 lues=  8 baseSalary=  0 estimé=  0 phrase=  0
-actuelle   artstation                       n=  7 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
-actuelle   bundesagentur                    n=  6 lues=  6 baseSalary=  1 estimé=  0 phrase=  1
-actuelle   greenhouse-scopely               n=  5 lues=  5 baseSalary=  0 estimé=  0 phrase=  0
-actuelle   arbeitnow                        n=  3 lues=  3 baseSalary=  3 estimé=  0 phrase=  3
-actuelle   reed                             n=  3 lues=  3 baseSalary=  3 estimé=  0 phrase=  3
-actuelle   jobsch                           n=  2 lues=  2 baseSalary=  2 estimé=  0 phrase=  0
+actuelle   google-jobs-dataforseo           n=242 lues=156 baseSalary= 99 estimé=  0 phrase= 69
+actuelle   adzuna                           n=172 lues=124 baseSalary= 24 estimé=  0 phrase= 16
+actuelle   google-jobs-serpapi              n= 27 lues= 21 baseSalary=  2 estimé=  0 phrase=  4
+actuelle   himalayas                        n= 26 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   careerjet                        n= 26 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   animatedjobs                     n= 16 lues= 16 baseSalary=  4 estimé=  0 phrase= 16
+actuelle   eures                            n= 15 lues= 15 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   artstation                       n=  9 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   bundesagentur                    n=  7 lues=  6 baseSalary=  1 estimé=  0 phrase=  1
+actuelle   jobvfx                           n=  7 lues=  7 baseSalary=  0 estimé=  0 phrase=  1
+actuelle   jobtech                          n=  4 lues=  4 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   greenhouse-scopely               n=  4 lues=  4 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   arbeitnow                        n=  3 lues=  2 baseSalary=  1 estimé=  0 phrase=  0
+actuelle   afjv                             n=  3 lues=  3 baseSalary=  0 estimé=  0 phrase=  0
 actuelle   jobicy                           n=  2 lues=  2 baseSalary=  0 estimé=  0 phrase=  2
-actuelle   afjv                             n=  2 lues=  2 baseSalary=  0 estimé=  0 phrase=  1
-actuelle   jobtech                          n=  2 lues=  2 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   jobsch                           n=  2 lues=  2 baseSalary=  2 estimé=  0 phrase=  0
+actuelle   smartrecruiters-cdprojektred     n=  2 lues=  2 baseSalary=  0 estimé=  0 phrase=  2
+actuelle   ashby-voodoo                     n=  2 lues=  2 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   reed                             n=  2 lues=  2 baseSalary=  2 estimé=  0 phrase=  2
 actuelle   bamboohr-amuseanimation          n=  2 lues=  2 baseSalary=  0 estimé=  0 phrase=  0
-actuelle   stim-studio                      n=  2 lues=  2 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   stim-studio                      n=  2 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
 actuelle   aproductions                     n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  1
-actuelle   smartrecruiters-cdprojektred     n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  1
 actuelle   smartrecruiters-Gameloft         n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
-actuelle   ashby-voodoo                     n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
-actuelle   embark                           n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
+actuelle   embark                           n=  1 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
 actuelle   superprod                        n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
-actuelle   dribbble                         n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
 actuelle   lever-easybrain                  n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
 actuelle   hampa                            n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
 actuelle   lever-skydance                   n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
-historique careerjet                        n= 95 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
-historique adzuna                           n= 53 lues= 12 baseSalary=  3 estimé=  0 phrase=  4
-historique eures                            n=  3 lues=  3 baseSalary=  0 estimé=  0 phrase=  0
-historique jooble                           n=  2 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
-historique himalayas                        n=  2 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
-historique superprod                        n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
-historique arbeitnow                        n=  1 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
-historique jobsch                           n=  1 lues=  1 baseSalary=  1 estimé=  0 phrase=  0
-historique jobvfx                           n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
-historique wwr-design                       n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  1
+historique careerjet                        n=115 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
+historique adzuna                           n= 21 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
+historique theirstack                       n= 11 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
+historique jobvfx                           n=  3 lues=  2 baseSalary=  0 estimé=  0 phrase=  1
+historique google-jobs-dataforseo           n=  3 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
+historique google-jobs-serpapi              n=  2 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
+historique jooble                           n=  1 lues=  0 baseSalary=  0 estimé=  0 phrase=  0
+historique greenhouse-tripledotstudios      n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  0
+historique ankama                           n=  1 lues=  1 baseSalary=  1 estimé=  0 phrase=  0
+historique jobicy                           n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  1
+historique animatedjobs                     n=  1 lues=  1 baseSalary=  0 estimé=  0 phrase=  1
 
 API publiques
-  himalayas animator               code=200 n=20 avecSalaire=2
+  himalayas animator               code=200 n=20 avecSalaire=3
   himalayas motion designer        code=200 n=20 avecSalaire=2
   himalayas illustrator            code=200 n=20 avecSalaire=2
-  himalayas liste                  code=200 n=20 avecSalaire=9
-  jobicy design                    code=200 n=27 avecSalaire=0
-  remoteok                         code=200 n=99 avecSalaire=24
-  remotive design                  code=200 n=11 avecSalaire=8
-  greenhouse scopely               code=200 n=175 avecSalaire=41
-  greenhouse sonypicturesanimation code=200 n=6 avecSalaire=0
-  greenhouse atomiccartoons        code=200 n=4 avecSalaire=2
-  greenhouse jamfilled             code=200 n=2 avecSalaire=1
-  greenhouse tripledotstudios      code=200 n=93 avecSalaire=0
-  greenhouse outfit7               code=200 n=10 avecSalaire=0
-  lever skydance                   code=200 n=8 avecSalaire=0
-  lever easybrain                  code=200 n=11 avecSalaire=0
-  lever larian                     code=200 n=79 avecSalaire=0
+  himalayas liste                  code=200 n=20 avecSalaire=10
+  jobicy design                    code=200 n=53 avecSalaire=0
+  remoteok                         code=200 n=98 avecSalaire=29
+  remotive design                  code=200 n=16 avecSalaire=11
+  greenhouse scopely               code=200 n=176 avecSalaire=38
+  greenhouse sonypicturesanimation code=200 n=5 avecSalaire=0
+  greenhouse atomiccartoons        code=200 n=3 avecSalaire=1
+  greenhouse jamfilled             code=200 n=1 avecSalaire=0
+  greenhouse tripledotstudios      code=200 n=95 avecSalaire=0
+  greenhouse outfit7               code=200 n=11 avecSalaire=0
+  lever skydance                   code=200 n=6 avecSalaire=0
+  lever easybrain                  code=200 n=12 avecSalaire=0
+  lever larian                     code=200 n=73 avecSalaire=0
   lever jamcity                    code=200 n=15 avecSalaire=0
   lever crytek                     code=200 n=7 avecSalaire=0
   lever avalanchestudios           code=200 n=4 avecSalaire=0
-  ashby voodoo                     code=200 n=102 avecSalaire=102
-  ashby supercell                  code=200 n=36 avecSalaire=36
+  ashby voodoo                     code=200 n=101 avecSalaire=101
+  ashby supercell                  code=200 n=32 avecSalaire=32
   ashby gismart                    code=200 n=19 avecSalaire=19
   arbeitnow                        code=200 n=300 avecSalaire=None
-  jobtech                          code=200 n=2 avecSalaire=None
+  jobtech                          code=200 n=1 avecSalaire=None
