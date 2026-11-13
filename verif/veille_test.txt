@@ -1,108 +1,106 @@
-38 annonce(s), 29.6 s
+36 annonce(s), 13.8 s
 
-real	0m29.652s
-user	0m1.060s
-sys	0m0.066s
+real	0m13.806s
+user	0m1.247s
+sys	0m0.051s
 
-duree 29.6 s ; offres 38
+duree 13.8 s ; offres 36
 ok         0  ankama: 10 annonces examinées, 0 retenue pour Joanna.
-ok         0  embark: 19 annonces examinées, 0 retenue pour Joanna.
+ok         0  embark: 16 annonces examinées, 0 retenue pour Joanna.
 ok         0  sharkmob: 7 annonces examinées, 0 retenue pour Joanna.
-ok         1  superprod: 4 annonces examinées, 1 retenue pour Joanna.
-ok         1  ashby-voodoo: 116 annonces examinées, 1 retenue pour Joanna.
-ok         0  lever-larian: 77 annonces examinées, 0 retenue pour Joanna.
+ok         1  superprod: 5 annonces examinées, 1 retenue pour Joanna.
+ok         1  ashby-voodoo: 101 annonces examinées, 1 retenue pour Joanna.
+ok         0  lever-larian: 73 annonces examinées, 0 retenue pour Joanna.
 ok         0  lever-illumination: 0 annonce examinée, 0 retenue pour Joanna.
-ok         0  lever-skydance: 7 annonces examinées, 0 retenue pour Joanna.
+ok         0  lever-skydance: 6 annonces examinées, 0 retenue pour Joanna.
 ok         2  bamboohr-amuseanimation: 7 annonces examinées, 2 retenues pour Joanna.
-ok         0  ashby-supercell: 38 annonces examinées, 0 retenue pour Joanna.
+ok         0  ashby-supercell: 31 annonces examinées, 0 retenue pour Joanna.
 ok         0  greenhouse-manvsmachine: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  smartrecruiters-dontnod: 3 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-dwarf: 0 annonce examinée, 0 retenue pour Joanna.
-ok         0  greenhouse-tripledotstudios: 97 annonces examinées, 0 retenue pour Joanna.
-ok         1  greenhouse-scopely: 181 annonces examinées, 1 retenue pour Joanna.
-ok         0  smartrecruiters-Gameloft: 58 annonces examinées, 0 retenue pour Joanna.
-ok         0  smartrecruiters-cdprojektred: 47 annonces examinées, 0 retenue pour Joanna.
-ok         0  smartrecruiters-Ubisoft2: 203 annonces examinées, 0 retenue pour Joanna.
+ok         0  greenhouse-tripledotstudios: 95 annonces examinées, 0 retenue pour Joanna.
+ok         0  greenhouse-scopely: 176 annonces examinées, 0 retenue pour Joanna.
+ok         0  smartrecruiters-Gameloft: 56 annonces examinées, 0 retenue pour Joanna.
+ok         0  smartrecruiters-cdprojektred: 60 annonces examinées, 0 retenue pour Joanna.
+ok         0  smartrecruiters-Ubisoft2: 170 annonces examinées, 0 retenue pour Joanna.
 non_configuree   0  alertes-email: Boîte alertes@kamicastle.art introuvable sur le serveur.
-ok         0  magelis: 8 annonces examinées, 0 retenue pour Joanna.
-ok         1  afjv: 87 annonces examinées, 1 retenue pour Joanna.
+ok         0  magelis: 9 annonces examinées, 0 retenue pour Joanna.
+ok         1  afjv: 96 annonces examinées, 1 retenue pour Joanna.
 erreur     0  jobvfx: Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affich
-ok         3  artstation: 109 annonces examinées, 3 retenues pour Joanna.
-ok         7  eures: 492 annonces examinées, 7 retenues pour Joanna. 10 recherche(s) lue(s).
-ok        20  himalayas: 328 annonces examinées, 20 retenues pour Joanna. 20 recherche(s) lue(s).
-ok         1  jobicy: 44 annonces examinées, 1 retenue pour Joanna.
-ok         0  remoteok: 5 annonces examinées, 0 retenue pour Joanna.
-ok         1  dribbble: 52 annonces examinées, 1 retenue pour Joanna.
-ok         1  wwr-design: 31 annonces examinées, 1 retenue pour Joanna.
+ok         7  artstation: 121 annonces examinées, 7 retenues pour Joanna.
+ok         3  eures: 488 annonces examinées, 3 retenues pour Joanna. 10 recherche(s) lue(s).
+ok        25  himalayas: 315 annonces examinées, 25 retenues pour Joanna. 20 recherche(s) lue(s).
+ok         1  jobicy: 61 annonces examinées, 1 retenue pour Joanna.
+ok         0  remoteok: 1 annonce examinée, 0 retenue pour Joanna.
+ok         0  dribbble: 55 annonces examinées, 0 retenue pour Joanna.
+ok         0  wwr-design: 16 annonces examinées, 0 retenue pour Joanna.
 
-jobicy | Creative (Motion Design) | Superside | À distance None | 2026-10-22 | https://jobicy.com/jobs/153812-creative-motion-design
-eures | Stagiair Illustrator / Designer | Employeur non précisé | None NL | 2026-10-21 | https://europa.eu/eures/portal/jv-se/jv-details/NWU1MWY4ODktNGY3OS1jZjk3LWUwNjMtNjg5M2IyMGExZTZmIDQy?lang=fr
-eures | 2D Grafiker (m/w/d) (Gestalter/in - Grafikdesign) | CipSoft GmbH | None DE | 2026-10-20 | https://europa.eu/eures/portal/jv-se/jv-details/MjA5NDMtcjIyODc5LVMgMQ?lang=fr
-eures | Art-Director // Illustrator | FLAN CARAMEL | None BE | 2026-10-20 | https://europa.eu/eures/portal/jv-se/jv-details/YjYwMTYwNWEtODUzZS00NDgxLTgzOGYtNGZiMjYwYTY1MTdiIDM?lang=fr
-himalayas | Senior Product Designer (Illustration & Motion, EdTech) | Miaplaza | À distance None | 2026-10-20 | https://himalayas.app/companies/miaplaza/jobs/senior-product-designer-illustration-motion-edtech
+artstation | Character designer | Hurl and Gliding | London GB | 2026-11-12 | https://www.artstation.com/jobs/8yNJ
+himalayas | Middle+/Senior 2D Artist for AAA-slots Studio | RecruitPro | None BG | 2026-11-12 | https://himalayas.app/companies/recruitpro/jobs/middle-senior-2d-artist-for-aaa-slots-studio
+jobicy | Senior 2D Animator | Playson | À distance None | 2026-11-12 | https://jobicy.com/jobs/155155-senior-2d-animator
+himalayas | Digital Illustrator (Krita Expert) | micro1 | À distance None | 2026-11-11 | https://himalayas.app/companies/micro1/jobs/digital-illustrator-krita-expert
+eures | Concept Artist H/F (H/F) | KREPE STUDIO | None FR | 2026-11-10 | https://europa.eu/eures/portal/jv-se/jv-details/MjE2SEZKSyA5?lang=fr
+himalayas | Freelance After Effects Motion Designer, Flexible Hours | Babou AI | À distance None | 2026-11-04 | https://himalayas.app/companies/babou-ai/jobs/freelance-after-effects-motion-designer-flexible-hours
+himalayas | Freelance After Effects Motion Designer, US Pacific Hours | Babou AI | À distance None | 2026-11-04 | https://himalayas.app/companies/babou-ai/jobs/freelance-after-effects-motion-designer-us-pacific-hours
+himalayas | Senior Manager, Motion Designer (EU) | Athletic Greens | None AT | 2026-11-04 | https://himalayas.app/companies/athletic-greens/jobs/senior-manager-motion-designer-eu
+himalayas | Editor / Storyboard Writer | RYZE Superfoods | None PL | 2026-11-03 | https://himalayas.app/companies/ryze-superfoods/jobs/editor-storyboard-writer
+himalayas | FREELANCE MOTION DESIGNER / VIDEO EDITOR | Spot | None GB | 2026-11-03 | https://himalayas.app/companies/wearespot/jobs/freelance-motion-designer-video-editor
+himalayas | 2D ANIMATOR ARTISTS FOR VARIOUS PROJECTS (ALL LEVELS) | Hampa Studio | None ES | 2026-11-01 | https://himalayas.app/companies/hampa-studio/jobs/2d-animator-artists-for-various-projects-all-levels
+himalayas | Middle 2D Artist | Veli Technologies Ltd. | None GB | 2026-11-01 | https://himalayas.app/companies/veli-technologies-ltd/jobs/middle-2d-artist
+himalayas | Motion Designer | Embody | Boosta | None PL | 2026-11-01 | https://himalayas.app/companies/boosta/jobs/motion-designer-embody
+himalayas | Motion Graphic Designer (Contract) | Pearmill | None AT | 2026-10-29 | https://himalayas.app/companies/pearmill/jobs/motion-graphic-designer-contract
+artstation | Senior Character Concept Artist (Stylized Games | Character Design) Europe | beffio | À distance None | 2026-10-29 | https://www.artstation.com/jobs/y5D6
+artstation | Senior Pixel Artist (Stylized Games | 2D Art) Europe | beffio | À distance None | 2026-10-29 | https://www.artstation.com/jobs/REnV
+artstation | Senior Storyboard Concept Artist (Games | Visual Storytelling) Europe | beffio | À distance None | 2026-10-29 | https://www.artstation.com/jobs/gbyl
+artstation | UI Animator | Aristocrat | None ES | 2026-10-29 | https://www.artstation.com/jobs/6yOX
+eures | Freelance Illustrator | Employeur non précisé | None NL | 2026-10-26 | https://europa.eu/eures/portal/jv-se/jv-details/NWViNzY0NGYtYzJkMy04MTFjLWUwNjMtNjg5M2IyMGFlOGU5IDQy?lang=fr
+artstation | Senior Character Concept Artist (Remote/Permanent) [European Union] | beffio | None SE | 2026-10-25 | https://www.artstation.com/jobs/d5rV
+himalayas | Mid- or Senior-Level Motion Graphics Designer (Healthcare/Corporate, strong typo | Authentica Media | None GB | 2026-10-22 | https://himalayas.app/companies/authentica-media/jobs/mid-or-senior-level-motion-graphics-designer-healthcare-corporate-strong-typo
 himalayas | Concept Artist | Airship | None GB | 2026-10-19 | https://himalayas.app/companies/goairship/jobs/concept-artist
 himalayas | 2D Artist - FTC 6 Months | Storytoys | None GB | 2026-10-17 | https://himalayas.app/companies/storytoys/jobs/2d-artist-ftc-6-months
 himalayas | Animator | Partyhat | None LV | 2026-10-16 | https://himalayas.app/companies/partyhat/jobs/animator
-himalayas | Motion Designer, Growth | Replika | À distance None | 2026-10-14 | https://himalayas.app/companies/replika/jobs/motion-designer-growth
 ashby-voodoo | 2D Generalist Artist - Midcore Games | Voodoo | Warsaw PL | 2026-10-12 | https://jobs.ashbyhq.com/voodoo/d266b35c-ef05-4689-9389-f3c4b8aa0ae5
+eures | Stage Illustrator | Employeur non précisé | None NL | 2026-10-11 | https://europa.eu/eures/portal/jv-se/jv-details/NWQ4OGNlMWQtYmE4Zi01M2U3LWUwNjMtNjg5M2IyMGE4NDNlIDQy?lang=fr
 himalayas | 2D Artist for Real-Money Slots Studio | RecruitPro | None CZ | 2026-10-08 | https://himalayas.app/companies/recruitpro/jobs/2d-artist-for-real-money-slots-studio
-himalayas | Senior Illustrator | Multiplayer Studio | À distance None | 2026-10-07 | https://himalayas.app/companies/multiplayer-studio/jobs/senior-illustrator
-himalayas | 2D Artist | Hraymo | À distance None | 2026-10-06 | https://himalayas.app/companies/hraymo/jobs/2d-artist
-himalayas | Senior 2D Animator (Hraymo) | Hraymo | À distance None | 2026-10-06 | https://himalayas.app/companies/hraymo/jobs/senior-2d-animator-hraymo
-himalayas | Senior 2D Designer (Slots / In-Game) | Hraymo | À distance None | 2026-10-06 | https://himalayas.app/companies/hraymo/jobs/senior-2d-designer-slots-in-game
-eures | Concept Artist | Snowprint Studios AB | None SE | 2026-10-05 | https://europa.eu/eures/portal/jv-se/jv-details/NjMyMTkzNyAxMjE?lang=fr
-himalayas | 2D Animator | RubyPlay | None PL | 2026-10-03 | https://himalayas.app/companies/rubyplay/jobs/2d-animator
 himalayas | Concept Artist – Environments (Freelance) | Warpfrog | None FR | 2026-10-02 | https://himalayas.app/companies/warpfrog/jobs/concept-artist-environments-freelance
 himalayas | Mid-Senior Graphic Designer / Illustrator (Freelance) | Omnisend | None LT | 2026-10-02 | https://himalayas.app/companies/omnisend/jobs/mid-senior-graphic-designer-illustrator-freelance
 artstation | Senior 2D Animator | DNBC Services | None GB | 2026-10-02 | https://www.artstation.com/jobs/D85E
-eures | Directeur / Directrice artistique - Motion designer (H/F) | FEMME FATALE STUDIO | None FR | 2026-10-01 | https://europa.eu/eures/portal/jv-se/jv-details/MjE0UVpDUCA5?lang=fr
-wwr-design | 2D Artist Props and Customization | iLogos | None EE | 2026-09-29 | https://weworkremotely.com/remote-jobs/ilogos-2d-artist-props-and-customization
 bamboohr-amuseanimation | STORYBOARD ARTIST | Amuse Animation | Las Palmas de Gran Canaria ES | 2026-09-29 | https://amuseanimation.bamboohr.com/careers/183
-artstation | Senior Character Concept Artist (Remote/Permanent) [European Union] | beffio | None SE | 2026-09-25 | https://www.artstation.com/jobs/d5rV
 afjv | Stage Chara Design pour Blood Bar Tycoon | Clever Trickster | None FR | 2026-09-24 | https://emploi.afjv.com/emploi-jeux-video/SINF2196-29121
 himalayas | Digital Illustrator | Partyhat | None BG | 2026-09-23 | https://himalayas.app/companies/partyhat/jobs/digital-illustrator
 himalayas | Short-Form Video Editor & 3D/2D Motion Designer (Freelance), fern & Simpli | Electrify Video Partners | None FR | 2026-09-21 | https://himalayas.app/companies/electrify-video-partners/jobs/short-form-video-editor-3d-2d-motion-designer-freelance-fern-simpli
-himalayas | Senior Game Artist | 2D & Motion | GTO Wizard | À distance None | 2026-09-16 | https://himalayas.app/companies/gto-wizard/jobs/senior-game-artist-2d-motion
-eures | 2d Game Artist - Game Development | Hacksaw Studios AB | None SE | 2026-09-14 | https://europa.eu/eures/portal/jv-se/jv-details/NjI3OTkxNyAxMjE?lang=fr
-himalayas | 2D Animator Slot Games Talent Pool | RecruitPro | None AT | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/2d-animator-slot-games-talent-pool
-himalayas | 2D Artist Talent Pool | RecruitPro | None AT | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/2d-artist-talent-pool
-himalayas | Middle+/Senior 2D Artist for AAA-slots Studio | RecruitPro | None BG | 2026-09-13 | https://himalayas.app/companies/recruitpro/jobs/middle-senior-2d-artist-for-aaa-slots-studio
-artstation | UI Animator | Aristocrat | None ES | 2026-09-13 | https://www.artstation.com/jobs/6yOX
-greenhouse-scopely | 2D Artist | Scopely | ES - Barcelona, Spain ES | 2026-09-09 | https://job-boards.greenhouse.io/scopely/jobs/5409498008?gh_jid=5409498008
-himalayas | Senior Manager, Motion Designer (EU) | Athletic Greens | À distance None | 2026-09-05 | https://himalayas.app/companies/athletic-greens/jobs/senior-manager-motion-designer-eu
 superprod | Production Designer, Adult Animated Series | Superprod | Paris FR | 2026-09-04 | https://careers.werecruit.io/en/superprod/offers/production-designer-adult-animated-series-899bac
 bamboohr-amuseanimation | 2D CONCEPT DESIGN ARTIST | Amuse Animation | Las Palmas de Gran Canaria ES | 2026-09-01 | https://amuseanimation.bamboohr.com/careers/180
-dribbble | Digital & Motion Designer | eternal.ag | None DE | 2026-08-25 | https://dribbble.com/jobs/309614-Digital-Motion-Designer?source=feed
 
 JOURNAL
-11:37:31 relecture démarrée
-11:37:32 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
-11:37:33 embark : ok — 19 annonces examinées, 0 retenue pour Joanna.
-11:37:34 sharkmob : ok — 7 annonces examinées, 0 retenue pour Joanna.
-11:37:37 superprod : ok — 4 annonces examinées, 1 retenue pour Joanna.
-11:37:39 ashby-voodoo : ok — 116 annonces examinées, 1 retenue pour Joanna.
-11:37:39 lever-larian : ok — 77 annonces examinées, 0 retenue pour Joanna.
-11:37:39 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
-11:37:39 lever-skydance : ok — 7 annonces examinées, 0 retenue pour Joanna.
-11:37:40 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
-11:37:40 ashby-supercell : ok — 38 annonces examinées, 0 retenue pour Joanna.
-11:37:40 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
-11:37:40 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
-11:37:40 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
-11:37:40 greenhouse-tripledotstudios : ok — 97 annonces examinées, 0 retenue pour Joanna.
-11:37:40 greenhouse-scopely : ok — 181 annonces examinées, 1 retenue pour Joanna.
-11:37:41 smartrecruiters-Gameloft : ok — 58 annonces examinées, 0 retenue pour Joanna.
-11:37:41 smartrecruiters-cdprojektred : ok — 47 annonces examinées, 0 retenue pour Joanna.
-11:37:43 smartrecruiters-Ubisoft2 : ok — 203 annonces examinées, 0 retenue pour Joanna.
-11:37:43 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
-11:37:48 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
-11:37:49 afjv : ok — 87 annonces examinées, 1 retenue pour Joanna.
-11:37:49 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
-11:37:50 artstation : ok — 109 annonces examinées, 3 retenues pour Joanna.
-11:37:58 eures : ok — 492 annonces examinées, 7 retenues pour Joanna. 10 recherche(s) lue(s).
-11:37:59 himalayas : ok — 328 annonces examinées, 20 retenues pour Joanna. 20 recherche(s) lue(s).
-11:37:59 jobicy : ok — 44 annonces examinées, 1 retenue pour Joanna.
-11:38:00 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
-11:38:01 dribbble : ok — 52 annonces examinées, 1 retenue pour Joanna.
-11:38:01 wwr-design : ok — 31 annonces examinées, 1 retenue pour Joanna.
-11:38:01 terminé : 38 annonce(s) en 29.6 s
+15:28:49 relecture démarrée
+15:28:49 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
+15:28:49 embark : ok — 16 annonces examinées, 0 retenue pour Joanna.
+15:28:50 sharkmob : ok — 7 annonces examinées, 0 retenue pour Joanna.
+15:28:53 superprod : ok — 5 annonces examinées, 1 retenue pour Joanna.
+15:28:54 ashby-voodoo : ok — 101 annonces examinées, 1 retenue pour Joanna.
+15:28:54 lever-larian : ok — 73 annonces examinées, 0 retenue pour Joanna.
+15:28:54 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
+15:28:54 lever-skydance : ok — 6 annonces examinées, 0 retenue pour Joanna.
+15:28:55 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
+15:28:55 ashby-supercell : ok — 31 annonces examinées, 0 retenue pour Joanna.
+15:28:55 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
+15:28:55 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
+15:28:55 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
+15:28:55 greenhouse-tripledotstudios : ok — 95 annonces examinées, 0 retenue pour Joanna.
+15:28:55 greenhouse-scopely : ok — 176 annonces examinées, 0 retenue pour Joanna.
+15:28:56 smartrecruiters-Gameloft : ok — 56 annonces examinées, 0 retenue pour Joanna.
+15:28:56 smartrecruiters-cdprojektred : ok — 60 annonces examinées, 0 retenue pour Joanna.
+15:28:57 smartrecruiters-Ubisoft2 : ok — 170 annonces examinées, 0 retenue pour Joanna.
+15:28:57 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
+15:28:58 magelis : ok — 9 annonces examinées, 0 retenue pour Joanna.
+15:28:59 afjv : ok — 96 annonces examinées, 1 retenue pour Joanna.
+15:28:59 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
+15:28:59 artstation : ok — 121 annonces examinées, 7 retenues pour Joanna.
+15:29:01 eures : ok — 488 annonces examinées, 3 retenues pour Joanna. 10 recherche(s) lue(s).
+15:29:02 himalayas : ok — 315 annonces examinées, 25 retenues pour Joanna. 20 recherche(s) lue(s).
+15:29:02 jobicy : ok — 61 annonces examinées, 1 retenue pour Joanna.
+15:29:02 remoteok : ok — 1 annonce examinée, 0 retenue pour Joanna.
+15:29:03 dribbble : ok — 55 annonces examinées, 0 retenue pour Joanna.
+15:29:03 wwr-design : ok — 16 annonces examinées, 0 retenue pour Joanna.
+15:29:03 terminé : 36 annonce(s) en 13.8 s
