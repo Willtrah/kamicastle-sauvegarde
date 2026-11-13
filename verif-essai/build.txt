@@ -49,4 +49,4 @@ computing gzip size...
 [2m../dist/[22m[2massets/[22m[36mindex-6dDdykQ7.js                                            [39m[1m[2m182.59 kB[22m[1m[22m[2m │ gzip:  60.49 kB[22m
 [2m../dist/[22m[2massets/[22m[36moffres-CjIB1Rv0.js                                           [39m[1m[2m355.25 kB[22m[1m[22m[2m │ gzip: 109.97 kB[22m
 [2m../dist/[22m[2massets/[22m[36mthree-igloo-DSiS3q4F.js                                      [39m[1m[2m493.72 kB[22m[1m[22m[2m │ gzip: 124.77 kB[22m
-[32m✓ built in 10.23s[39m
+[32m✓ built in 6.14s[39m
