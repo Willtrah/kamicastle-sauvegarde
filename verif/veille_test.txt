@@ -6,52 +6,60 @@ PHP   2. relire_si_libre() /tmp/t/public_html/veille/veille.php:3202
 PHP   3. relire() /tmp/t/public_html/veille/veille.php:3148
 PHP   4. {closure:/tmp/t/public_html/veille/veille.php:3022-3022}() /tmp/t/public_html/veille/veille.php:3041
 PHP   5. source_himalayas() /tmp/t/public_html/veille/veille.php:3022
-32 annonce(s), 82.2 s
+32 annonce(s), 39.9 s
 
-real	1m22.291s
-user	0m2.309s
-sys	0m0.110s
+real	0m39.984s
+user	0m1.581s
+sys	0m0.118s
 
-duree 82.2 s ; offres 32
+duree 39.9 s ; offres 32
 ok         0  ankama: 10 annonces examinées, 0 retenue pour Joanna.
-ok         0  embark: 19 annonces examinées, 0 retenue pour Joanna.
-ok         0  sharkmob: 8 annonces examinées, 0 retenue pour Joanna.
-ok         1  superprod: 4 annonces examinées, 1 retenue pour Joanna.
-ok         1  ashby-voodoo: 101 annonces examinées, 1 retenue pour Joanna.
-ok         0  lever-larian: 77 annonces examinées, 0 retenue pour Joanna.
+ok         0  embark: 16 annonces examinées, 0 retenue pour Joanna.
+ok         0  sharkmob: 7 annonces examinées, 0 retenue pour Joanna.
+ok         1  superprod: 5 annonces examinées, 1 retenue pour Joanna.
+ok         2  ashby-voodoo: 101 annonces examinées, 2 retenues pour Joanna.
+ok         0  lever-larian: 73 annonces examinées, 0 retenue pour Joanna.
 ok         0  lever-illumination: 0 annonce examinée, 0 retenue pour Joanna.
-ok         0  lever-skydance: 7 annonces examinées, 0 retenue pour Joanna.
+ok         0  lever-skydance: 6 annonces examinées, 0 retenue pour Joanna.
 ok         2  bamboohr-amuseanimation: 7 annonces examinées, 2 retenues pour Joanna.
-ok         1  ashby-supercell: 35 annonces examinées, 1 retenue pour Joanna.
+ok         0  ashby-supercell: 31 annonces examinées, 0 retenue pour Joanna.
 ok         0  greenhouse-manvsmachine: 1 annonce examinée, 0 retenue pour Joanna.
 ok         0  smartrecruiters-dontnod: 3 annonces examinées, 0 retenue pour Joanna.
 ok         0  workable-dwarf: 0 annonce examinée, 0 retenue pour Joanna.
-ok         1  greenhouse-tripledotstudios: 96 annonces examinées, 1 retenue pour Joanna.
-ok         4  greenhouse-scopely: 180 annonces examinées, 4 retenues pour Joanna.
-ok         1  smartrecruiters-Gameloft: 63 annonces examinées, 1 retenue pour Joanna.
-ok         1  smartrecruiters-cdprojektred: 49 annonces examinées, 1 retenue pour Joanna.
-ok         0  smartrecruiters-Ubisoft2: 195 annonces examinées, 0 retenue pour Joanna.
+ok         0  greenhouse-tripledotstudios: 95 annonces examinées, 0 retenue pour Joanna.
+ok         3  greenhouse-scopely: 176 annonces examinées, 3 retenues pour Joanna.
+ok         1  smartrecruiters-Gameloft: 56 annonces examinées, 1 retenue pour Joanna.
+ok         2  smartrecruiters-cdprojektred: 60 annonces examinées, 2 retenues pour Joanna.
+ok         0  smartrecruiters-Ubisoft2: 170 annonces examinées, 0 retenue pour Joanna.
 non_configuree   0  alertes-email: Boîte alertes@kamicastle.art introuvable sur le serveur.
 non_configuree   0  comptes: Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
-ok         0  magelis: 8 annonces examinées, 0 retenue pour Joanna.
-ok         1  afjv: 89 annonces examinées, 1 retenue pour Joanna.
+ok         0  magelis: 9 annonces examinées, 0 retenue pour Joanna.
+ok         1  afjv: 96 annonces examinées, 1 retenue pour Joanna.
 erreur     0  jobvfx: Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affich
-ok         3  artstation: 108 annonces examinées, 3 retenues pour Joanna.
+ok         7  artstation: 121 annonces examinées, 7 retenues pour Joanna.
 non_configuree   0  france-travail: France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur d
 erreur     0  eures: Lecture impossible pour l’instant (count(): Argument #1 ($value) must be of type Countable|array, null given).
 non_configuree   0  adzuna: Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 app
 erreur     0  himalayas: Lecture impossible pour l’instant (count(): Argument #1 ($value) must be of type Countable|array, null given).
-ok         1  jobicy: 53 annonces examinées, 1 retenue pour Joanna.
-ok         0  remoteok: 5 annonces examinées, 0 retenue pour Joanna.
-ok         1  dribbble: 55 annonces examinées, 1 retenue pour Joanna.
-ok         1  wwr-design: 26 annonces examinées, 1 retenue pour Joanna.
-ok        17  reprise: 24 annonces examinées, 17 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(
+ok         1  jobicy: 61 annonces examinées, 1 retenue pour Joanna.
+ok         0  remoteok: 1 annonce examinée, 0 retenue pour Joanna.
+ok         0  dribbble: 55 annonces examinées, 0 retenue pour Joanna.
+ok         0  wwr-design: 16 annonces examinées, 0 retenue pour Joanna.
+ok        16  reprise: 23 annonces examinées, 16 retenues pour Joanna. 3 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(
 a_implementer   0  jobotropo: Import manuel uniquement pour le moment. Pas de lecture de contacts derrière compte.
 a_implementer   0  profilculture: Aucun scraping connecté. Import manuel disponible.
 import_manuel   0  linkedin: Texte collé manuellement. Aucun scraping ni accès au compte.
 import_manuel   0  facebook: Texte collé manuellement. Aucun scraping.
 
-ashby-supercell | Marketing Illustrator, Creatives Studio | Supercell | Seoul FI | 2026-10-26 | https://jobs.ashbyhq.com/supercell/c697dad4-6f78-4f8a-83f5-ff8ca17221a5
+artstation | Character designer | Hurl and Gliding | London GB | 2026-11-12 | https://www.artstation.com/jobs/8yNJ
+jobicy | Senior 2D Animator | Playson | À distance None | 2026-11-12 | https://jobicy.com/jobs/155155-senior-2d-animator
+smartrecruiters-cdprojektred | Senior 3D Motion Designer | CD Projekt Red | Warsaw PL | 2026-11-10 | https://jobs.smartrecruiters.com/CDPROJEKTRED/744000160886579-senior-3d-motion-designer
+ashby-voodoo | Unreal Engine Motion Designer - Mob Control | Voodoo | Paris FR | 2026-11-06 | https://jobs.ashbyhq.com/voodoo/efa492d2-1133-4fbf-b8b7-dc2dc4df0cad
+greenhouse-scopely | Senior 2D Marketing Artist | Scopely | Barcelona ES | 2026-11-03 | https://job-boards.greenhouse.io/scopely/jobs/5466060008?gh_jid=5466060008
+artstation | Senior Character Concept Artist (Stylized Games | Character Design) Europe | beffio | À distance None | 2026-10-29 | https://www.artstation.com/jobs/y5D6
+artstation | Senior Pixel Artist (Stylized Games | 2D Art) Europe | beffio | À distance None | 2026-10-29 | https://www.artstation.com/jobs/REnV
+artstation | Senior Storyboard Concept Artist (Games | Visual Storytelling) Europe | beffio | À distance None | 2026-10-29 | https://www.artstation.com/jobs/gbyl
+artstation | UI Animator | Aristocrat | None ES | 2026-10-29 | https://www.artstation.com/jobs/6yOX
 reprise | Motion Designer (Cyprus) | Sunflower Electric Power Corporation | None CY | 2026-10-25 | https://himalayas.app/companies/sunflower-electric-power-corporation/jobs/motion-designer-cyprus
 reprise | Principal 2D Animator | RubyPlay | None PL | 2026-10-25 | https://himalayas.app/companies/rubyplay/jobs/principal-2d-animator-5516978829
 artstation | Senior Character Concept Artist (Remote/Permanent) [European Union] | beffio | None SE | 2026-10-25 | https://www.artstation.com/jobs/d5rV
@@ -62,61 +70,53 @@ reprise | Animateur·rice 2D Cut-Out — Toon Boom Harmony (Série TV) | Xilam A
 reprise | Animator, 2D | Caribara Animation | Paris FR | 2026-10-24 | https://jobvfx.com/jobs/animator-2d-paris-ile-de-france-france-october-23-2026-caribara-animation
 reprise | Brand Designer & Illustrator | Voucherify | None PL | 2026-10-24 | https://himalayas.app/companies/voucherify/jobs/brand-designer-illustrator-9710987204
 reprise | Stage / Junior — Animation 2D Cut-Out & Posing (Pôle Magelis) | Pôle Image Magelis — Studios Partenaires | Angoulême FR | 2026-10-24 | https://www.magelis.org/emploi-formation/offres-demploi/
-reprise | Storyboard Artist | Element Animation | Sheffield GB | 2026-10-24 | https://animatedjobs.com/job/2582274-freelance-story-artist-remote-element-animation
 reprise | 2D Layout & Posing Artist — Toon Boom Harmony | Brown Bag Films | Dublin IE | 2026-10-23 | https://www.brownbagfilms.com/labs/page/jobs
 reprise | Artiste Layout & Posing / Storyboard — Studio Toulouse | TAT Productions | Toulouse FR | 2026-10-23 | https://tatprod.com/fr/recrutement/
-jobicy | Creative (Motion Design) | Superside | À distance None | 2026-10-22 | https://jobicy.com/jobs/153812-creative-motion-design
 smartrecruiters-cdprojektred | Senior 2D Motion Designer | CD Projekt Red | Warsaw PL | 2026-10-21 | https://jobs.smartrecruiters.com/CDPROJEKTRED/744000156742869-senior-2d-motion-designer
 smartrecruiters-Gameloft | Video Editor & Motion Designer | Gameloft | Bucharest RO | 2026-10-20 | https://jobs.smartrecruiters.com/Gameloft/744000156541495-video-editor-motion-designer
 reprise | Concept Artist | Airship | None GB | 2026-10-19 | https://himalayas.app/companies/goairship/jobs/concept-artist
 reprise | 2D Artist - FTC 6 Months | Storytoys | None GB | 2026-10-17 | https://himalayas.app/companies/storytoys/jobs/2d-artist-ftc-6-months
 ashby-voodoo | 2D Generalist Artist - Midcore Games | Voodoo | Warsaw PL | 2026-10-12 | https://jobs.ashbyhq.com/voodoo/d266b35c-ef05-4689-9389-f3c4b8aa0ae5
 artstation | Senior 2D Animator | DNBC Services | None GB | 2026-10-02 | https://www.artstation.com/jobs/D85E
-wwr-design | 2D Artist Props and Customization | iLogos | None EE | 2026-09-29 | https://weworkremotely.com/remote-jobs/ilogos-2d-artist-props-and-customization
 bamboohr-amuseanimation | STORYBOARD ARTIST | Amuse Animation | Las Palmas de Gran Canaria ES | 2026-09-29 | https://amuseanimation.bamboohr.com/careers/183
 afjv | Stage Chara Design pour Blood Bar Tycoon | Clever Trickster | None FR | 2026-09-24 | https://emploi.afjv.com/emploi-jeux-video/SINF2196-29121
-artstation | UI Animator | Aristocrat | None ES | 2026-09-13 | https://www.artstation.com/jobs/6yOX
-greenhouse-scopely | 2D Artist | Scopely | Barcelona ES | 2026-09-09 | https://job-boards.greenhouse.io/scopely/jobs/5409498008?gh_jid=5409498008
 superprod | Production Designer, Adult Animated Series | Superprod | Paris FR | 2026-09-04 | https://careers.werecruit.io/en/superprod/offers/production-designer-adult-animated-series-899bac
 bamboohr-amuseanimation | 2D CONCEPT DESIGN ARTIST | Amuse Animation | Las Palmas de Gran Canaria ES | 2026-09-01 | https://amuseanimation.bamboohr.com/careers/180
 greenhouse-scopely | Senior Motion Designer | Scopely | Barcelona ES | 2026-08-31 | https://job-boards.greenhouse.io/scopely/jobs/5394587008?gh_jid=5394587008
-dribbble | Digital & Motion Designer | eternal.ag | None DE | 2026-08-25 | https://dribbble.com/jobs/309614-Digital-Motion-Designer?source=feed
-greenhouse-scopely | Sr Motion Designer | Scopely | Barcelona ES | 2026-08-18 | https://job-boards.greenhouse.io/scopely/jobs/5393059008?gh_jid=5393059008
-greenhouse-tripledotstudios | Animator | Tripledot Studios | Limassol CY | 2026-08-07 | https://job-boards.eu.greenhouse.io/tripledotstudios/jobs/4948638101
 
 JOURNAL
-10:00:02 relecture démarrée
-10:00:02 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
-10:00:02 embark : ok — 19 annonces examinées, 0 retenue pour Joanna.
-10:00:03 sharkmob : ok — 8 annonces examinées, 0 retenue pour Joanna.
-10:00:06 superprod : ok — 4 annonces examinées, 1 retenue pour Joanna.
-10:00:09 ashby-voodoo : ok — 101 annonces examinées, 1 retenue pour Joanna.
-10:00:09 lever-larian : ok — 77 annonces examinées, 0 retenue pour Joanna.
-10:00:09 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
-10:00:09 lever-skydance : ok — 7 annonces examinées, 0 retenue pour Joanna.
-10:00:10 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
-10:00:10 ashby-supercell : ok — 35 annonces examinées, 1 retenue pour Joanna.
-10:00:10 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
-10:00:10 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
-10:00:10 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
-10:00:10 greenhouse-tripledotstudios : ok — 96 annonces examinées, 1 retenue pour Joanna.
-10:00:10 greenhouse-scopely : ok — 180 annonces examinées, 4 retenues pour Joanna.
-10:00:11 smartrecruiters-Gameloft : ok — 63 annonces examinées, 1 retenue pour Joanna.
-10:00:12 smartrecruiters-cdprojektred : ok — 49 annonces examinées, 1 retenue pour Joanna.
-10:00:14 smartrecruiters-Ubisoft2 : ok — 195 annonces examinées, 0 retenue pour Joanna.
-10:00:14 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
-10:00:14 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
-10:00:18 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
-10:00:20 afjv : ok — 89 annonces examinées, 1 retenue pour Joanna.
-10:00:20 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
-10:00:21 artstation : ok — 108 annonces examinées, 3 retenues pour Joanna.
-10:00:21 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
-10:00:52 eures : erreur — Lecture impossible pour l’instant (count(): Argument #1 ($value) must be of type Countable|array, null given).
-10:00:52 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
-10:00:53 himalayas : erreur — Lecture impossible pour l’instant (count(): Argument #1 ($value) must be of type Countable|array, null given).
-10:01:02 jobicy : ok — 53 annonces examinées, 1 retenue pour Joanna.
-10:01:02 remoteok : ok — 5 annonces examinées, 0 retenue pour Joanna.
-10:01:03 dribbble : ok — 55 annonces examinées, 1 retenue pour Joanna.
-10:01:04 wwr-design : ok — 26 annonces examinées, 1 retenue pour Joanna.
-10:01:24 reprise : ok — 24 annonces examinées, 17 retenues pour Joanna. 4 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
-10:01:24 terminé : 32 annonce(s) en 82.2 s
+15:25:12 relecture démarrée
+15:25:12 ankama : ok — 10 annonces examinées, 0 retenue pour Joanna.
+15:25:13 embark : ok — 16 annonces examinées, 0 retenue pour Joanna.
+15:25:13 sharkmob : ok — 7 annonces examinées, 0 retenue pour Joanna.
+15:25:18 superprod : ok — 5 annonces examinées, 1 retenue pour Joanna.
+15:25:19 ashby-voodoo : ok — 101 annonces examinées, 2 retenues pour Joanna.
+15:25:19 lever-larian : ok — 73 annonces examinées, 0 retenue pour Joanna.
+15:25:19 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
+15:25:19 lever-skydance : ok — 6 annonces examinées, 0 retenue pour Joanna.
+15:25:20 bamboohr-amuseanimation : ok — 7 annonces examinées, 2 retenues pour Joanna.
+15:25:20 ashby-supercell : ok — 31 annonces examinées, 0 retenue pour Joanna.
+15:25:20 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
+15:25:20 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
+15:25:20 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
+15:25:20 greenhouse-tripledotstudios : ok — 95 annonces examinées, 0 retenue pour Joanna.
+15:25:20 greenhouse-scopely : ok — 176 annonces examinées, 3 retenues pour Joanna.
+15:25:21 smartrecruiters-Gameloft : ok — 56 annonces examinées, 1 retenue pour Joanna.
+15:25:22 smartrecruiters-cdprojektred : ok — 60 annonces examinées, 2 retenues pour Joanna.
+15:25:23 smartrecruiters-Ubisoft2 : ok — 170 annonces examinées, 0 retenue pour Joanna.
+15:25:23 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
+15:25:23 comptes : non_configuree — Le robot de ton ordinateur n’a encore rien envoyé (chambre, tiroir Mes comptes emploi).
+15:25:24 magelis : ok — 9 annonces examinées, 0 retenue pour Joanna.
+15:25:25 afjv : ok — 96 annonces examinées, 1 retenue pour Joanna.
+15:25:25 jobvfx : erreur — Lecture impossible pour l’instant (plan du site indisponible 403 ). Les annonces déjà vérifiées restent affichées si elles sont récentes.
+15:25:26 artstation : ok — 121 annonces examinées, 7 retenues pour Joanna.
+15:25:26 france-travail : non_configuree — France Travail a retiré l’API « Offres d’emploi » du catalogue libre (octobre 2026) : l’accès se demande sur data.gouv.fr ou francetravail.io/contact, puis les clés se posent dans la chambre.
+15:25:30 eures : erreur — Lecture impossible pour l’instant (count(): Argument #1 ($value) must be of type Countable|array, null given).
+15:25:30 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription sur developer.adzuna.com, 25 appels d’essai puis 8 £ par mois pour l’accès complet.
+15:25:30 himalayas : erreur — Lecture impossible pour l’instant (count(): Argument #1 ($value) must be of type Countable|array, null given).
+15:25:30 jobicy : ok — 61 annonces examinées, 1 retenue pour Joanna.
+15:25:31 remoteok : ok — 1 annonce examinée, 0 retenue pour Joanna.
+15:25:31 dribbble : ok — 55 annonces examinées, 0 retenue pour Joanna.
+15:25:32 wwr-design : ok — 16 annonces examinées, 0 retenue pour Joanna.
+15:25:52 reprise : ok — 23 annonces examinées, 16 retenues pour Joanna. 3 fiche(s) reconfirmée(s) sur 99 ; 99 à vérifier, 40 vérifiée(s) cette fois.
+15:25:52 terminé : 32 annonce(s) en 39.9 s
