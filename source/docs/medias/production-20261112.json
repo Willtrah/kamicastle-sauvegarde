@@ -2972,10 +2972,10 @@
     }
   ],
   "run_control": {
-    "owner": "scheduled-production",
-    "started_at": "2026-11-12T19:37:33Z",
-    "lease_until": "2026-11-12T20:27:33Z",
-    "note": "Reprise exclusive du job Mur existant ; une seule génération à la fois, paramètres illimités exacts."
+    "owner": "current-conversation",
+    "started_at": "2026-11-13T10:05:47.248Z",
+    "lease_until": "2026-11-13T10:40:47.248Z",
+    "note": "Automated manual run-now, 480p unlim only; no paid fallback"
   },
   "last_balance": {
     "credits": 10,
