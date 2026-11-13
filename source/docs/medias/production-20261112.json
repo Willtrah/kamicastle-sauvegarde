@@ -1653,17 +1653,23 @@
           "status": "rejected_rate_limit",
           "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
           "job_submitted": false
+        },
+        {
+          "at": "2026-11-13T10:05:51.906Z",
+          "status": "rejected_rate_limit",
+          "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='Error starting generation: seedance_2_0 backend request failed (429): rate_limit_reached', annotations=None, meta=None)]",
+          "job_submitted": false
         }
       ],
       "last_attempt": {
-        "at": "2026-11-12T19:38:47.060Z",
+        "at": "2026-11-13T10:05:51.906Z",
         "status": "rejected_rate_limit",
-        "error": "seedance_2_0 backend request failed (429): rate_limit_reached",
+        "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='Error starting generation: seedance_2_0 backend request failed (429): rate_limit_reached', annotations=None, meta=None)]",
         "job_submitted": false
       },
       "temporary_block": {
-        "reason": "Deux refus explicites rate_limit_reached sans job accepté ; aucune dépense ni soumission inconnue.",
-        "next_attempt_not_before": "2026-11-12T15:56:20Z"
+        "reason": "Higgsfield backend reported 429 rate_limit_reached; no job accepted",
+        "next_attempt_not_before": "2026-11-13T11:05:51.906Z"
       }
     },
     {
@@ -2974,12 +2980,12 @@
   "run_control": {
     "owner": "current-conversation",
     "started_at": "2026-11-13T10:05:47.248Z",
-    "lease_until": "2026-11-13T10:40:47.248Z",
-    "note": "Automated manual run-now, 480p unlim only; no paid fallback"
+    "lease_until": "2026-11-13T10:05:51.906Z",
+    "note": "429, release for next scheduled check"
   },
   "last_balance": {
     "credits": 10,
-    "checked_at": "2026-11-12T19:44:01.722Z",
+    "checked_at": "2026-11-13T10:05:51.906Z",
     "unlim_available": true
   },
   "archive": {
