@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LinkWave FX - Divine Singularity</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at center, #1a0033, #000000);
+      overflow: hidden;
+    }
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/6/62/Starsinthesky.gif') repeat;
+      animation: moveStars 240s linear infinite;
+      z-index: 0;
+    }
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: -10000px 10000px; }
+    }
+    #map {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    #overlayText {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 28px;
+      color: #bb66ff;
+      text-shadow: 0 0 12px #bb66ff;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 12px 24px;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+    }
+    .floating-ui {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      padding: 12px 16px;
+      border: 1px solid #ff00ff;
+      border-radius: 10px;
+      font-size: 14px;
+      box-shadow: 0 0 12px #ff00ff66;
+      z-index: 20;
+    }
+    .floating-ui:hover {
+      background: rgba(30,0,60,0.85);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div id="overlayText">LinkWave FX // Divine Singularity™</div>
+  <div id="map"></div>
+  <div class="floating-ui">🛸 Join the Wave</div>
+  <script>
+    mapboxgl.accessToken = 'pk.eyJ1Ijoid2lsbHRyYWgiLCJhIjoiY205YjlsbWFnMGd5eDJwc2M2dHZibDhnYyJ9.wNEsgKtnf0H9Fb_1Qe8NKg';
+    const map = new mapboxgl.Map({
+      container: 'map',
+      style: 'mapbox://styles/mapbox/standard',
+      center: [2.3488, 48.8534],
+      zoom: 16,
+      pitch: 68,
+      bearing: -45,
+      projection: 'globe',
+      antialias: true,
+      attributionControl: false
+    });
+    map.on('style.load', () => {
+      map.setFog({
+        color: "#0d001a",
+        "high-color": "#6000ff",
+        "space-color": "#000014",
+        "horizon-blend": 0.12
+      });
+    });
+    map.on('load', () => {
+      map.setLayoutProperty('building', 'visibility', 'visible');
+      map.setPaintProperty('building', 'fill-extrusion-color', ["interpolate", ["linear"], ["get", "height"], 0, "#a445ff", 200, "#ffffff"]);
+      map.setPaintProperty('building', 'fill-extrusion-height', ['get', 'height']);
+      map.setPaintProperty('building', 'fill-extrusion-base', ['get', 'min_height']);
+      map.setPaintProperty('building', 'fill-extrusion-opacity', 0.9);
+      const popup = new mapboxgl.Popup({ closeButton: false, closeOnClick: false });
+      map.on('mousemove', (e) => {
+        const features = map.queryRenderedFeatures(e.point, { layers: ['building'] });
+        map.getCanvas().style.cursor = features.length ? 'pointer' : '';
+        if (features.length > 0) {
+          const f = features[0];
+          popup.setLngLat(e.lngLat)
+            .setHTML(`<strong>Building</strong><br/>Height: ${f.properties.height || 0}m`)
+            .addTo(map);
+        } else {
+          popup.remove();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

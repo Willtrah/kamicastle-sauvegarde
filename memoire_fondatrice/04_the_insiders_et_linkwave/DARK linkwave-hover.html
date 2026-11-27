@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>LinkWave Hover FX - Elite Mode</title>
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    #map {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+    }
+    .tooltip {
+      position: absolute;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.75);
+      color: #00ffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      border: 1px solid #00ffff66;
+    }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<div id="tooltip" class="tooltip" style="display: none;"></div>
+<script>
+  mapboxgl.accessToken = 'pk.eyJ1Ijoid2lsbHRyYWgiLCJhIjoiY205YjlsbWFnMGd5eDJwc2M2dHZibDhnYyJ9.wNEsgKtnf0H9Fb_1Qe8NKg';
+  const map = new mapboxgl.Map({
+    container: 'map',
+    style: 'mapbox://styles/mapbox/dark-v11',
+    center: [2.3522, 48.8566],
+    zoom: 16.2,
+    pitch: 60,
+    bearing: -45,
+    antialias: true
+  });
+
+  const tooltip = document.getElementById('tooltip');
+
+  map.on('load', () => {
+    map.addLayer({
+      id: '3d-buildings',
+      source: 'composite',
+      'source-layer': 'building',
+      filter: ['==', 'extrude', 'true'],
+      type: 'fill-extrusion',
+      minzoom: 15,
+      paint: {
+        'fill-extrusion-color': [
+          'interpolate',
+          ['linear'], ['get', 'height'],
+          0, '#6d00cc',
+          50, '#9c27b0',
+          100, '#ff00ff'
+        ],
+        'fill-extrusion-height': ['get', 'height'],
+        'fill-extrusion-base': ['get', 'min_height'],
+        'fill-extrusion-opacity': 0.95
+      }
+    });
+
+    map.on('mousemove', (e) => {
+      const features = map.queryRenderedFeatures(e.point, {
+        layers: ['3d-buildings']
+      });
+
+      if (features.length) {
+        const { height, type } = features[0].properties;
+        tooltip.style.display = 'block';
+        tooltip.style.left = e.point.x + 15 + 'px';
+        tooltip.style.top = e.point.y + 15 + 'px';
+        tooltip.innerHTML = `<strong>Building</strong><br>Height: ${height}m`;
+
+        map.setPaintProperty('3d-buildings', 'fill-extrusion-color', '#ff00ff');
+      } else {
+        tooltip.style.display = 'none';
+        map.setPaintProperty('3d-buildings', 'fill-extrusion-color', [
+          'interpolate',
+          ['linear'], ['get', 'height'],
+          0, '#6d00cc',
+          50, '#9c27b0',
+          100, '#ff00ff'
+        ]);
+      }
+    });
+  });
+</script>
+</body>
+</html>

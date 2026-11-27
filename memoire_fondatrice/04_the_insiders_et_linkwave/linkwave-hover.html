@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>LinkWave FX - Galaxy Mode</title>
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100%;
+      background: radial-gradient(ellipse at center, #1a0033 0%, #000000 100%);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    #map {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: transparent url('https://i.ibb.co/FmNsd84/stars1.gif') repeat;
+      z-index: 0;
+      animation: moveStars 200s linear infinite;
+    }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: -10000px 10000px; }
+    }
+
+    #overlayText {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 24px;
+      color: #bb66ff;
+      text-shadow: 0 0 12px #bb66ff;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="stars"></div>
+<div id="overlayText">Welcome to LinkWave // Hover FX</div>
+<div id="map"></div>
+<script>
+  mapboxgl.accessToken = 'pk.eyJ1Ijoid2lsbHRyYWgiLCJhIjoiY205YjlsbWFnMGd5eDJwc2M2dHZibDhnYyJ9.wNEsgKtnf0H9Fb_1Qe8NKg';
+  const map = new mapboxgl.Map({
+    container: 'map',
+    style: 'mapbox://styles/mapbox/dark-v11',
+    center: [2.3522, 48.8566],
+    zoom: 15,
+    pitch: 60,
+    bearing: -45,
+    antialias: true
+  });
+
+  map.on('load', () => {
+    const buildingLayer = map.getStyle().layers.find(l => l.id.includes('building') && l.type === 'fill-extrusion');
+    const layerID = buildingLayer ? buildingLayer.id : 'building';
+
+    map.setPaintProperty(layerID, 'fill-extrusion-color', '#4c0099');
+    map.setPaintProperty(layerID, 'fill-extrusion-height', ['get', 'height']);
+    map.setPaintProperty(layerID, 'fill-extrusion-base', ['get', 'min_height']);
+    map.setPaintProperty(layerID, 'fill-extrusion-opacity', 0.95);
+
+    map.on('mousemove', (e) => {
+      const features = map.queryRenderedFeatures(e.point, { layers: [layerID] });
+      map.setPaintProperty(layerID, 'fill-extrusion-color', features.length ? '#ff00ff' : '#4c0099');
+    });
+  });
+</script>
+</body>
+</html>

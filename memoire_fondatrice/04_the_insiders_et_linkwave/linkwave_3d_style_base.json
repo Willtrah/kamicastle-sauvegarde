@@ -1,0 +1,45 @@
+{
+  "version": 8,
+  "name": "LinkWave 3D Style",
+  "sources": {
+    "mapbox": {
+      "type": "vector",
+      "url": "mapbox://mapbox.mapbox-streets-v8"
+    }
+  },
+  "sprite": "mapbox://sprites/mapbox/bright-v8",
+  "glyphs": "mapbox://fonts/mapbox/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#ffffff"
+      }
+    },
+    {
+      "id": "3d-buildings",
+      "type": "fill-extrusion",
+      "source": "mapbox",
+      "source-layer": "building",
+      "filter": [
+        "==",
+        "extrude",
+        "true"
+      ],
+      "minzoom": 15,
+      "paint": {
+        "fill-extrusion-color": "#14151a",
+        "fill-extrusion-height": [
+          "get",
+          "height"
+        ],
+        "fill-extrusion-base": [
+          "get",
+          "min_height"
+        ],
+        "fill-extrusion-opacity": 0.9
+      }
+    }
+  ]
+}

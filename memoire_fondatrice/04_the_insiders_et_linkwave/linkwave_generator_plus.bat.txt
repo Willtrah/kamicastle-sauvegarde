@@ -1,0 +1,5 @@
+
+@echo off
+cd /d %~dp0
+python linkwave_generator_plus.py
+pause

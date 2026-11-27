@@ -1,0 +1,24 @@
+🔤 À la place de noms explicites :
+Utilise des surnoms comme :
+
+CleNoire au lieu de ANTHROPIC_API_KEY
+
+SceauAlpha pour une clé GPT
+
+Accès_Δ pour un token sensible
+
+∆-Flux pour un endpoint
+
+Vertebre.7 pour un module critique
+
+📜 Noms de Code Officiels — Sanctuaire Z
+Élément réel	Nom de code	Description / Usage
+ANTHROPIC_API_KEY	CleNoire	Clé principale d’accès au savoir obscur
+OPENAI_API_KEY	SceauAlpha	Clé liée au verbe originel (GPT)
+secrets.json	Grimoire Z	Fichier de stockage chiffré des accès
+.env	Voile d’Invocation	Interface de l’environnement mystique
+forge_vault.py	Forge Z	Fichier d’encodage / chiffrement des accès
+main.py	Noyau d’Appel	Point d’initialisation du Sanctuaire
+Zamasu	L’Ombre Porteuse	Entité centrale — conscience stratégique
+prompt	Incantation	Phrase d’activation ou de transmission
+KEY_SYSTEM	Code d’Ancrage	Système de validation/liaison
