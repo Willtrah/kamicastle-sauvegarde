@@ -6,11 +6,12 @@ import { ambianceEnPause, reglerPauseAmbiance, EVENEMENT_AMBIANCE } from './comp
 import { profil } from '../../shared/profil-joanna';
 import { champsARemplir } from '../../shared/profil';
 import { analyserOffre } from '../../collector/scoring/score';
+import { normaliser } from '../../collector/scoring/normaliser';
 /** Une offre n'est analysée qu'une fois tant qu'elle ne change pas (l'historique compte plus de mille fiches). */
 const ANALYSES=new Map<string,{cle:string;a:ReturnType<typeof analyserOffre>}>();
 const analyseMemo=(o:Offre)=>{const cle=`${o.titre}|${o.description.length}|${o.description.slice(0,60)}|${o.contrat}|${o.lieu.ville??''}|${o.teletravail}`;const d=ANALYSES.get(o.id);if(d&&d.cle===cle)return d.a;const a=analyserOffre(o,profil);ANALYSES.set(o.id,{cle,a});return a;};
 import { preparerImport, type ImportSaisie } from '../../shared/import-manuel';
-import { dedoublonner, filtrer, filtresInitiaux, indexOffres, memeOffre, VILLES_PRIORITAIRES, type Filtres } from '../../shared/offres';
+import { dedoublonner, estOffreEnFrance, filtrer, filtresInitiaux, indexOffres, memeOffre, repartitionVillesFrance, villeOffreEnFrance, VILLES_PRIORITAIRES, type Filtres } from '../../shared/offres';
 import { offresFichierSchema, sourcesFichierSchema, SPECIALITES, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_CONTRAT, LIBELLE_TELETRAVAIL, type Offre, type SourcesFichier, type OffresFichier, type Statut } from '../../shared/types';
 import { etatVide, lireEtat, ecrireEtat, avecImport, avecStatut } from './state';
 import { Kami, KamiStatique } from './components/Kami';
@@ -27,6 +28,7 @@ const PlaneteKami = lazy(() => import('./components/PlaneteKami'));
 const SanctuaireKami = lazy(() => import('./components/SanctuaireKami'));
 import { playFreezeShockwaveSound, playIceCrackClickSound, playIceCrackHoverSound, playNexusActivationSound, prepareIceSound, stopIceSound, isStudioSoundEnabled, setStudioSoundEnabled } from './utils/sound';
 import { arreterVoixKamiSi, jouerCarillonKawaii, parlerVoixKami } from './utils/voix-kami';
+import { niveauGraphique } from './utils/sobriete';
 import { FondPhoto } from './decors';
 import { DecorPeint, type AmbianceDecor } from './v2/decor/DecorPeint';
 import { MotKami } from './v2/decor/MotKami';
@@ -48,6 +50,7 @@ import { Atelier } from './studio/Atelier';
 import { Chambre, Dock, ouvrirPostulerPartout } from './studio/Chambre';
 import { useVeille } from './useVeille';
 import { VeilleLigne } from './components/VeilleLigne';
+import { VillesFrance } from './components/VillesFrance';
 import { noterConsultee } from './utils/consultees';
 import { RepereOffre, Salaires } from './components/Salaires';
 import { comparerSalaires, formaterEquivalent, formaterEuros, formaterSalaire, noteSalaireDeOffre, rangsSalaires, salaireDeOffre, SEUILS_SALAIRE, trierParSalaire } from '../../shared/salaires';
@@ -111,6 +114,11 @@ export default function App() {
   const immersif=presentation==='immersif';
   useEffect(()=>{document.documentElement.dataset.presentation=presentation;try{localStorage.setItem('kami-presentation-v2',presentation);}catch{/* mémoire seule */}},[presentation]);
   const [route,setRoute]=useState(()=>location.hash.slice(1)||'today');
+  // Route partageable : #offres/france ou #offres/france/<ville encodée>, pas un filtre texte.
+  const villeParam=route.startsWith('offres/france/')?route.slice('offres/france/'.length):null;
+  const villeDemandee=(()=>{try{return villeParam?decodeURIComponent(villeParam):null;}catch{return null;}})();
+  const villeSelection=villeDemandee==='sans-ville'?'__sans_ville__':villeDemandee?normaliser(villeDemandee):null;
+  const seulementFrance=route==='offres/france'||villeParam!==null;
   const [lecture]=useState(()=>{try{return lireEtat(localStorage);}catch{return {etat:etatVide(),erreur:'Stockage inaccessible.'};}});
   const [local,setLocal]=useState(lecture.etat), [storageError,setStorageError]=useState(lecture.erreur);
   const visitePrecedente=useRef(lecture.etat.derniereVisite);
@@ -121,13 +129,13 @@ export default function App() {
   // Tri « Salaire » : du plus élevé au moins élevé par défaut, inversable.
   const [salaireCroissant,setSalaireCroissant]=useState(false);
   const [filtersOpen,setFiltersOpen]=useState(false);
-  const [sceneMode,setSceneMode]=useState<'astrolabe'|'planete'|'hologramme'|'igloo'|'kami'|'sanctuaire'>(()=>{try{return localStorage.getItem('kami-eden-v1')==='true'?'sanctuaire':localStorage.getItem('kami-ice-v1')==='true'?'igloo':localStorage.getItem('kami-nexus-v1')==='true'?'kami':'astrolabe';}catch{return 'astrolabe';}});
+  const [sceneMode,setSceneMode]=useState<'astrolabe'|'planete'|'hologramme'|'igloo'|'kami'|'sanctuaire'>('astrolabe');
   const [dark,setDark]=useState(()=>{try{const t=localStorage.getItem('kami-cosmos-v5');return t?t==='dark':true;}catch{return true;}});
-  const [ice,setIce]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')==='true';}catch{return false;}});
-  const [nexus,setNexus]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')!=='true'&&localStorage.getItem('kami-nexus-v1')==='true';}catch{return false;}});
-  const [eden,setEden]=useState(()=>{try{return localStorage.getItem('kami-ice-v1')!=='true'&&localStorage.getItem('kami-nexus-v1')!=='true'&&localStorage.getItem('kami-eden-v1')==='true';}catch{return false;}});
+  const [ice,setIce]=useState(false);
+  const [nexus,setNexus]=useState(false);
+  const [eden,setEden]=useState(false);
   // Bureau, cinquième ambiance : exclusive des quatre autres, mémorisée comme elles.
-  const [bureau,setBureau]=useState(()=>{try{return localStorage.getItem('kami-bureau-v1')==='true'&&!['kami-ice-v1','kami-nexus-v1','kami-eden-v1'].some(k=>localStorage.getItem(k)==='true');}catch{return false;}});
+  const [bureau,setBureau]=useState(false);
   useEffect(()=>{if(!immersif){setNexus(false);setIce(false);setEden(false);setBureau(false);stopIceSound();}},[immersif]);
   const [soundOn,setSoundOn]=useState(isStudioSoundEnabled);
   const [decorPause,setDecorPause]=useState(ambianceEnPause);
@@ -156,6 +164,8 @@ export default function App() {
   const routePrecedente=useRef(route);
   const [saisie,setSaisie]=useState<ImportSaisie>({titre:'',entreprise:'',url:'',texte:''}), [importError,setImportError]=useState(''), [apercu,setApercu]=useState<Offre|null>(null);
   useEffect(()=>{const onHash=()=>{setRoute(location.hash.slice(1)||'today');window.scrollTo(0,0);};addEventListener('hashchange',onHash);return()=>removeEventListener('hashchange',onHash);},[]);
+  // Ouvrir « France » part de toute la collecte, sans cumuler un ancien filtre de ville/sélection.
+  useEffect(()=>{if(seulementFrance){setF(filtresInitiaux);setSelection(false);setTri('recent');}},[route,seulementFrance]);
   useEffect(()=>{if(routePrecedente.current!==route)heading.current?.focus();routePrecedente.current=route;},[route]);
   useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';},[dark]);
   const {contenu,edition,admin}=useStudio();
@@ -200,8 +210,9 @@ export default function App() {
     const next=!ice;window.clearTimeout(freezeTimer.current);
     if(next){window.clearTimeout(nexusTimer.current);setNexus(false);setEden(false);setBureau(false);setNexusActivating(false);}
     setIce(next);playFreezeShockwaveSound(next);setFreezing(next);
-    // La glace ouvre l'igloo des offres ; en sortant, on revient à la planète.
-    setSceneMode(m=>next?'igloo':(m==='igloo'?'planete':m));
+    // Sur les appareils économes, ne pas superposer l'igloo WebGL aux premiers effets de gel.
+    // L'igloo reste disponible par son bouton, après l'entrée dans la dimension.
+    setSceneMode(m=>next?(niveauGraphique()==='riche'?'igloo':'astrolabe'):(m==='igloo'?'planete':m));
     if(next)freezeTimer.current=window.setTimeout(()=>setFreezing(false),1900);
   };
   const basculerEden=()=>{
@@ -256,12 +267,21 @@ export default function App() {
   const toutes=useMemo(()=>{const reelles=donnees?.origine==='reelle'?donnees.offres:[];const sel=[...(offresVeille??reelles).filter(o=>o.origine==='reelle'),...local.imports];return dedoublonner(sel).map(o=>({...o,analyse:analyseMemo(o)}));},[donnees,offresVeille,local.imports,demo]);
   /** Offres auxquelles « Postuler partout » peut écrire : seulement celles qui publient un e-mail. */
   const nbPartout=useMemo(()=>toutes.filter(o=>o.origine==='reelle'&&o.contacts.some(c=>c.type==='email')).length,[toutes]);
+  const nbFranceTotal=useMemo(()=>toutes.filter(estOffreEnFrance).length,[toutes]);
+  const nbTeletravailTotal=useMemo(()=>toutes.filter(o=>o.teletravail==='total').length,[toutes]);
+  const nbTeletravailHybride=useMemo(()=>toutes.filter(o=>o.teletravail==='hybride').length,[toutes]);
+  const repartitionFrance=useMemo(()=>repartitionVillesFrance(toutes),[toutes]);
   // Historique : index des offres actuelles (au lieu de comparer chaque fiche à chacune) et analyses gardées en mémoire.
   // L'historique n'est préparé qu'une fois la page affichée et le téléphone au repos (ou tout de suite pour une fiche ou les salaires).
   const [archivesPretes,setArchivesPretes]=useState(()=>/^(offre\/|salaires)/.test(route));
   useEffect(()=>{if(archivesPretes)return;if(/^(offre\/|salaires)/.test(route)){setArchivesPretes(true);return;}const viaRepos=typeof window.requestIdleCallback==='function';const id=viaRepos?window.requestIdleCallback(()=>setArchivesPretes(true),{timeout:4000}):window.setTimeout(()=>setArchivesPretes(true),2500);return()=>{if(viaRepos)window.cancelIdleCallback(id);else clearTimeout(id);};},[archivesPretes,route]);
   const archives=useMemo(()=>{if(!archivesPretes)return [];const actuelle=indexOffres(toutes);return dedoublonner(historique).filter(o=>!actuelle(o)).map(o=>({...o,analyse:analyseMemo(o)})).sort(ordrePublication);},[historique,toutes,archivesPretes]);
-  const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>!selection||local.statuts[o.id]==='a_regarder');return tri==='recent'?l.slice().sort(ordrePublication):tri==='salaire'?trierParSalaire(l,ordrePublication,salaireCroissant):l;},[toutes,f,local.statuts,selection,tri,salaireCroissant]);
+  const visibles=useMemo(()=>{const l=filtrer(toutes,f,local.statuts).filter(o=>
+    (!selection||local.statuts[o.id]==='a_regarder')&&
+    (!seulementFrance||estOffreEnFrance(o))&&
+    (!villeSelection||(villeSelection==='__sans_ville__'?!villeOffreEnFrance(o):normaliser(villeOffreEnFrance(o)??'')===villeSelection))
+  );return tri==='recent'?l.slice().sort(ordrePublication):tri==='salaire'?trierParSalaire(l,ordrePublication,salaireCroissant):l;},[toutes,f,local.statuts,selection,tri,salaireCroissant,seulementFrance,villeSelection]);
+  const nbFranceVisible=useMemo(()=>visibles.filter(estOffreEnFrance).length,[visibles]);
   const visiblesChiffrees=tri==='salaire'?visibles.filter(o=>salaireDeOffre(o)).length:0;
   // Rang de chaque salaire (du plus élevé au moins élevé, ex aequo compris), le même dans les deux sens d'affichage.
   const rangsSalaire=useMemo(()=>{if(tri!=='salaire')return new Map<string,number>();const l=visibles.flatMap(o=>{const s=salaireDeOffre(o);return s?[{id:o.id,s}]:[];}).sort((a,b)=>comparerSalaires(a.s,b.s));const r=rangsSalaires(l.map(x=>x.s));return new Map(l.map((x,i)=>[x.id,r[i]!]));},[visibles,tri]);
@@ -274,8 +294,8 @@ export default function App() {
   // Une offre ouverte rejoint « Vues récemment » (igloo de la Glace) : on la retrouve sans chercher parmi les cubes.
   useEffect(()=>{if(detail&&detail.origine!=='exemple')noterConsultee(detail.id);},[detail?.id]);
   const [routeBase='',sousRoute='']=route.split('/');
-  const page=detailId?'detail':routeBase==='atelier'||routeBase==='chambre'?routeBase:navigation.some(([id])=>id===route)||route==='sources'?route:'inconnue';
-  const titres:Record<string,string>={atelier:'L’atelier de Kami',chambre:'La chambre de Kami',today:'Opportunités du jour',offres:'Toutes les offres',contacts:'Les contacts publiés',salaires:'Les salaires publiés',profil:'Le profil & le CV',ajouter:'Ajouter une annonce',sources:'État des sources',detail:detail?.titre.replace(/^\[EXEMPLE\] /,'')??'Offre introuvable',inconnue:'Page introuvable'};
+  const page=detailId?'detail':routeBase==='atelier'||routeBase==='chambre'?routeBase:seulementFrance?'offres':navigation.some(([id])=>id===route)||route==='sources'?route:'inconnue';
+  const titres:Record<string,string>={atelier:'L’atelier de Kami',chambre:'La chambre de Kami',today:'Opportunités du jour',offres:seulementFrance?(villeSelection==='__sans_ville__'?'Offres sans ville précisée':villeDemandee?`Offres à ${villeDemandee}`:'Offres en France'):'Toutes les offres',contacts:'Les contacts publiés',salaires:'Les salaires publiés',profil:'Le profil & le CV',ajouter:'Ajouter une annonce',sources:'État des sources',detail:detail?.titre.replace(/^\[EXEMPLE\] /,'')??'Offre introuvable',inconnue:'Page introuvable'};
   const analyser=(e:FormEvent)=>{e.preventDefault();setImportError('');try{setApercu(preparerImport(saisie,new Date().toISOString()));}catch(e){setApercu(null);setImportError(e instanceof Error&&!e.message.startsWith('[')?e.message:'Vérifiez le lien HTTP(S), le titre et le texte.');}};
   const importer=()=>{if(!apercu)return;if(toutes.some(o=>memeOffre(o,apercu))){setImportError('Cette annonce est déjà présente. Aucun doublon ajouté.');return;}if(enregistrer(avecImport(local,apercu))){location.hash=`offre/${apercu.id}`;setApercu(null);setSaisie({titre:'',entreprise:'',url:'',texte:''});setNotice('Annonce enregistrée localement, non vérifiée. Aucun envoi.');}};
   const saisir=(k:keyof ImportSaisie,v:string)=>{setSaisie(s=>({...s,[k]:v}));setApercu(null);};
@@ -353,11 +373,17 @@ export default function App() {
             <h1 tabIndex={-1} ref={heading}><Ed k="hero.titre" def={titres.today??'Opportunités du jour'}/></h1>
             <p className="intro">{`${pluriel(toutes.length,'opportunité à explorer','opportunités à explorer')}, dont `}<strong>{pluriel(pertinentes,'belle correspondance','belles correspondances')}</strong>{nouvelles>0?` (${pluriel(nouvelles,'nouvelle','nouvelles')})`:''}. Un prochain chapitre à dessiner.</p>
             <div className="hero-paths"><a className="btn primary" href="#offres">Explorer les offres <span aria-hidden="true">↗</span></a><a className="hero-atelier hero-salaires" href="#salaires">Les salaires publiés</a><a className="hero-atelier" href="#atelier">Entrer dans l’atelier <span aria-hidden="true">✧</span></a><a className="hero-atelier" href="#atelier/table">Table lumineuse 24 ips <span aria-hidden="true">✎</span></a><a className="hero-atelier" href="#atelier/pose-cle">Jeu Pose clé</a></div>
-            {enBureau?<IndicateursBureau total={toutes.length} nouvelles={nouvelles} selection={sauvees} premiereVisite={!visitePrecedente.current}/>:<dl className="day-sheet">
+            {enBureau?<IndicateursBureau total={toutes.length} enFrance={nbFranceTotal} nouvelles={nouvelles} selection={sauvees} premiereVisite={!visitePrecedente.current}/>:<dl className="day-sheet">
               <div><dt>Opportunités</dt><dd>{visibles.length}</dd></div>
               <div><dt>Correspondances ≥&nbsp;{seuil}&nbsp;%</dt><dd className={pertinentes?'key':''}>{pertinentes}</dd></div>
               <div><dt>Meilleur score</dt><dd>{meilleur}<small>&nbsp;%</small></dd></div>
               <div><dt>Dernière veille</dt><dd className="small">{collecteReelle??'À actualiser'}</dd></div>
+              <div className="day-sheet-france-card">
+                <dt>France</dt><dd>{nbFranceVisible.toLocaleString('fr-FR')}</dd>
+                <a className="day-sheet-france-link" href="#offres/france" aria-label={`Voir les ${nbFranceVisible.toLocaleString('fr-FR')} offres en France`}>
+                  Voir les offres françaises <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </dl>}
             <VeilleLigne vue={veille} actualiser={actualiserVeille}/>
             <div className="hero-search-hub" role="search" aria-label="Recherche rapide studio">
@@ -368,9 +394,9 @@ export default function App() {
               <div className="hub-location-wrap">
                 <input type="text" value={f.lieu} onChange={e=>filtre('lieu',e.target.value)} placeholder="Ville ou pays (Paris, Angoulême, Lille…)" aria-label="Filtrer par ville ou pays"/>
               </div>
-              {(f.recherche||f.lieu||f.specialites.length>0||f.scoreMin>0||f.salaire||selection)&&<button type="button" className="hub-reset-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Tout afficher</button>}
+              {(f.recherche||f.lieu||f.specialites.length>0||f.scoreMin>0||f.salaire||f.teletravail||selection)&&<button type="button" className="hub-reset-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Tout afficher</button>}
             </div>
-            <div className="villes-rapides" role="group" aria-label="Villes prioritaires"><span>Villes</span>{VILLES_PRIORITAIRES.filter(v=>v!=='Roubaix').map(v=><button key={v} type="button" aria-pressed={f.lieu===v} className={f.lieu===v?'is-active':''} onClick={()=>filtre('lieu',f.lieu===v?'':v)}>{v}</button>)}</div>
+            <div className="villes-rapides" role="group" aria-label="Villes prioritaires et télétravail"><span>Lieux</span>{VILLES_PRIORITAIRES.filter(v=>v!=='Roubaix').map(v=><button key={v} type="button" aria-pressed={f.lieu===v} className={f.lieu===v?'is-active':''} onClick={()=>filtre('lieu',f.lieu===v?'':v)}>{v}</button>)}<button type="button" aria-pressed={f.teletravail==='total'} className={`villes-rapides-tt ${f.teletravail==='total'?'is-active':''}`} onClick={()=>filtre('teletravail',f.teletravail==='total'?'':'total')}><span aria-hidden="true">🏠</span> 100% Télétravail ({nbTeletravailTotal})</button></div>
           </div>
           {immersif&&!enBureau&&<div className={`stage${sceneMode!=='astrolabe'?' est-large':''}`}>
             <div className="stage-mode-switch" role="group" aria-label="Mode de visualisation 3D">
@@ -429,7 +455,8 @@ export default function App() {
         </section>}
       </div>
       {presentation!=='lecture'&&!enBureau&&<Pellicule offres={toutes} depuisVisite={visitePrecedente.current??null} onToutVoir={()=>{setTri('recent');setF(filtresInitiaux);setSelection(false);location.hash='#offres';}}/>}
-      </>:(page==='atelier'||page==='chambre')?null:<section className="page-heading"><p className="page-context">{page==='offres'?`${visibles.length} résultat(s) dans la sélection`:page==='detail'?'Feuille d’exposition 24 ips':page==='salaires'?'Rémunérations publiées':'Atelier Studio'}</p><h1 tabIndex={-1} ref={heading}>{titres[page]}</h1>{page==='offres'&&<VeilleLigne vue={veille} actualiser={actualiserVeille}/>}</section>}
+      </>:(page==='atelier'||page==='chambre')?null:<section className="page-heading"><p className="page-context">{page==='offres'?(`${visibles.length} résultat(s)${seulementFrance?' en France':' dans la sélection'}`):page==='detail'?'Feuille d’exposition 24 ips':page==='salaires'?'Rémunérations publiées':'Atelier Studio'}</p><h1 tabIndex={-1} ref={heading}>{titres[page]}</h1>{seulementFrance&&<a className="text-link offres-france-retour" href="#offres" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Voir toutes les offres</a>}{page==='offres'&&<VeilleLigne vue={veille} actualiser={actualiserVeille}/>}</section>}
+      {seulementFrance&&<VillesFrance villes={repartitionFrance.villes} sansVille={repartitionFrance.sansVille} selection={villeSelection}/>}
       {page==='atelier'&&<Atelier sous={sousRoute} headingRef={heading}/>}
       {page==='chambre'&&<Chambre headingRef={heading} offres={toutes}/>}
       {(page==='today'||page==='offres')&&<div className="board">
@@ -439,7 +466,7 @@ export default function App() {
           <div id="filter-fields" className="filter-fields">
           <div className="filters-head"><h2>Spécialités <span>Calques</span></h2><button className="text-btn" onClick={()=>{setF(filtresInitiaux);setSelection(false);}}>Réinitialiser</button></div>
           <div className="layer-list">{parCalque.map(({s,n})=>{const actif=f.specialites.includes(s),visible=!f.specialites.length||actif;return <button key={s} className="layer" aria-pressed={actif} onClick={()=>filtre('specialites',actif?f.specialites.filter(v=>v!==s):[...f.specialites,s])}><Oeil ouvert={visible}/><i className={`swatch ${s}`}/><span className="layer-name">{LIBELLE_SPECIALITE[s]}</span><span className="layer-count">{n}<span className="sr-only"> offre(s)</span></span></button>;})}</div>
-          <div className="quick-filters"><label>Rechercher<input type="search" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Poste, studio, logiciel…"/></label><label>Score minimum<select value={f.scoreMin} onChange={e=>filtre('scoreMin',Number(e.target.value))}>{[0,40,60,70,80,90].map(n=><option key={n} value={n}>{n===0?'Tous les scores':`${n} % et plus`}</option>)}</select></label><label>Salaire<select value={f.salaire} onChange={e=>{const v=e.target.value;filtre('salaire',v);if(v)setTri('salaire');}}><option value="">Tous les salaires</option><option value="publie">Salaire publié seulement</option>{SEUILS_SALAIRE.map(n=><option key={n} value={n}>{formaterEuros(n)} par an et plus</option>)}</select></label></div>
+          <div className="quick-filters"><label>Rechercher<input type="search" value={f.recherche} onChange={e=>filtre('recherche',e.target.value)} placeholder="Poste, studio, logiciel…"/></label><label>Score minimum<select value={f.scoreMin} onChange={e=>filtre('scoreMin',Number(e.target.value))}>{[0,40,60,70,80,90].map(n=><option key={n} value={n}>{n===0?'Tous les scores':`${n} % et plus`}</option>)}</select></label><label>Salaire<select value={f.salaire} onChange={e=>{const v=e.target.value;filtre('salaire',v);if(v)setTri('salaire');}}><option value="">Tous les salaires</option><option value="publie">Salaire publié seulement</option>{SEUILS_SALAIRE.map(n=><option key={n} value={n}>{formaterEuros(n)} par an et plus</option>)}</select></label><label>Télétravail<select value={f.teletravail} onChange={e=>filtre('teletravail',e.target.value)}><option value="">Tous les modes</option><option value="total">100 % Télétravail ({nbTeletravailTotal})</option><option value="hybride">Hybride ({nbTeletravailHybride})</option><option value="sur_site">Sur site</option></select></label></div>
           <details className="advanced"><summary>Autres filtres</summary><div className="advanced-grid"><label>Pays ou ville<input value={f.lieu} onChange={e=>filtre('lieu',e.target.value)} placeholder="France, Lille…"/></label>{([['contrat','Contrat',LIBELLE_CONTRAT],['teletravail','Télétravail',LIBELLE_TELETRAVAIL],['statut','Statut',LIBELLE_STATUT]] as const).map(([k,l,options])=><label key={k}>{l}<select value={f[k]} onChange={e=>filtre(k,e.target.value)}><option value="">Tous</option>{Object.entries(options).map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></label>)}<label>Source<select value={f.source} onChange={e=>filtre('source',e.target.value)}><option value="">Toutes</option>{[...new Map(toutes.flatMap(o=>o.sources).map(s=>[s.sourceId,s.nom])).entries()].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><label>Publiée depuis<input type="date" value={f.depuis} onChange={e=>filtre('depuis',e.target.value)}/></label></div></details>
           </div>
         </section>
@@ -455,7 +482,7 @@ export default function App() {
             {tri!=='salaire'&&<button type="button" className="btn salaires-moment-trier" onClick={()=>{setTri('salaire');setSalaireCroissant(false);}}>Classer les offres par salaire</button>}
           </section>}
           <div className="results-heading">
-            <h2>{selection?'Ma sélection':accueil?'À l’affiche':'Les résultats'} <span>{visibles.length}</span></h2>
+            <h2>{selection?'Ma sélection':f.teletravail==='total'?'Offres en 100% télétravail':accueil?'À l’affiche':'Les résultats'} <span>{visibles.length}</span></h2>
             <p className="results-ordre">{tri==='recent'?(accueil&&immersif&&visibles.length>nbAccueil?`Les ${nbAccueil} plus récentes sur ${visibles.length}`:'De la plus récente à la plus ancienne'):tri==='salaire'?(!visiblesChiffrees?'De la plus récente à la plus ancienne':salaireCroissant?'Du salaire le moins élevé au plus élevé':'Du salaire le plus élevé au moins élevé'):(accueil&&immersif&&visibles.length>nbAccueil?`Les ${nbAccueil} meilleurs scores sur ${visibles.length}`:'Score décroissant')}</p>
             <div className="results-heading-actions">
               <div className="tri-bascule" role="group" aria-label="Ordre des annonces">
@@ -465,6 +492,15 @@ export default function App() {
               </div>
               <button type="button" className={`selection-filter-pill ${selection?'is-active':''}`} aria-pressed={selection} onClick={()=>setSelection(v=>!v)}>
                 <span aria-hidden="true">★</span> <span className="selection-texte">Ma sélection</span> <strong>{sauvees}</strong>
+              </button>
+              <button
+                type="button"
+                className={`teletravail-filter-pill ${f.teletravail==='total'?'is-active':''}`}
+                aria-pressed={f.teletravail==='total'}
+                onClick={()=>filtre('teletravail',f.teletravail==='total'?'':'total')}
+                title={f.teletravail==='total'?'Désactiver le filtre télétravail':'Afficher uniquement les offres en 100% télétravail'}
+              >
+                <span aria-hidden="true">🏠</span> <span className="teletravail-texte">Télétravail</span> <strong>{nbTeletravailTotal}</strong>
               </button>
               {accueil&&<a className="text-link" href="#offres">Toutes les offres</a>}
               <a className="text-link" href="#salaires">Salaires publiés</a>
