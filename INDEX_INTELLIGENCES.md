@@ -25,6 +25,7 @@ flowchart TD
     FONDATION --> S4[04_the_insiders_et_linkwave]
     FONDATION --> S5[05_genese_et_clonage_marcus]
     FONDATION --> S6[06_forge_3d_et_interfaces]
+    FONDATION --> S7[07_cinematiques_et_laboratoire_visuel]
 
     ARCHIVES --> FRAG[archives/fragments/]
     FRAG --> F1[reprendre_kami - 16 fragments]
@@ -88,7 +89,17 @@ flowchart TD
 
 ---
 
-### 7. 🗄️ `archives/fragments/` — Les Grandes Chroniques Découpées
+### 7. 🎬 `07_cinematiques_et_laboratoire_visuel` — Shaders, Sakuga & Laboratoire IA
+*L'encyclopédie des 101 archives visuelles, formules mathématiques et dynamiques cinématiques (756 Mo catalogués).*
+- **Sommaire & Catalogue Exhaustif** : [`INDEX_CINEMATIQUES.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/INDEX_CINEMATIQUES.md) & [`manifeste_101_ressources.json`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_101_ressources.json).
+- **Forge WebGL & Interfaces Liquides** : [`01_forge_webgl_et_liquid_glass.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md) (Verre raytracé Claude Code, sidebar liquide, Astra framework, 244 shaders pixelfx).
+- **Sakuga 2D & Acting 24 ips** : [`02_sakuga_et_decoupage_24ips.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/02_sakuga_et_decoupage_24ips.md) (Chorégraphies au trait, smear frames Blue Lock, anticipations et impact frames).
+- **Cymatique & Fréquences Harmoniques** : [`03_cymatique_et_ondes_frequentielles.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/03_cymatique_et_ondes_frequentielles.md) (Figures de Chladni, 432Hz Pythagore, 528Hz, nombre d'or 1.618).
+- **Multi-Agents & Percées DeepMind** : [`04_multi_agents_et_agi_deepmind.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/04_multi_agents_et_agi_deepmind.md) (Expérience des 4 cités autonomes, raisonnement continu DeepMind).
+
+---
+
+### 8. 🗄️ `archives/fragments/` — Les Grandes Chroniques Découpées
 *Pour toute lecture approfondie par les agents sans jamais saturer leur contexte :*
 - [`archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/) : 16 fragments de ~350 Ko (1 840 messages).
 - [`archives/fragments/archive_Mise___jour_du_site_6af98102/`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/archives/fragments/archive_Mise___jour_du_site_6af98102/) : 9 fragments de ~350 Ko (704 messages).
@@ -99,5 +110,6 @@ flowchart TD
 ## 🧭 Guide de Navigation pour les Agents IA
 - Pour toute question de **philosophie et serment** : lire `01_loi_et_nexus/NEXUS_Loi_Fondatrice.txt`.
 - Pour toute question sur **la vision artistique & les couleurs** : consulter `04_the_insiders_et_linkwave/visuels/` et `03_les_cristaux_et_fragments/Cristal_5.txt`.
-- Pour toute question sur **l'intégration 3D KAMI BÊTA** : consulter `06_forge_3d_et_interfaces/Passation_Genesis.json` et `art.py`.
+- Pour toute question sur **l'intégration 3D KAMI BÊTA & les shaders** : consulter `06_forge_3d_et_interfaces/Passation_Genesis.json`, `art.py`, et `07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md`.
+- Pour toute question sur **le profil d'animatrice 2D et les critères studio** : consulter `07_cinematiques_et_laboratoire_visuel/02_sakuga_et_decoupage_24ips.md`.
 - Si un modèle rencontre un avertissement de limite de taille : **toujours utiliser la version présente dans `archives/fragments/` ou les fichiers suffixés `_partXX.txt`**.
