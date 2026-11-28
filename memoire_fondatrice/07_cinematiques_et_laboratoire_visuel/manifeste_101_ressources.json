@@ -22,7 +22,9 @@
       "https://github.com/OpenBMB/AgentVerse",
       "https://github.com/camel-ai/camel"
     ],
-    "recette_integration_kami": "Structure d’arbitrage éthique et garde-fous (Loi Fondatrice Nexus) pour les sous-agents de tri."
+    "recette_integration_kami": "Structure d’arbitrage éthique et garde-fous (Loi Fondatrice Nexus) pour les sous-agents de tri.",
+    "gdrive_id": "1R6WYv_7qblxKvaVr6_dKn5514EbxHNVZ",
+    "gdrive_url": "https://drive.google.com/file/d/1R6WYv_7qblxKvaVr6_dKn5514EbxHNVZ/view?usp=drivesdk"
   },
   {
     "id": "res_002",
@@ -46,7 +48,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/motiondivision/motion"
     ],
-    "recette_integration_kami": "Appliquer un filtre SVG liquide feDisplacementMap et transition cubic-bezier(0.34, 1.56, 0.64, 1) sur la sélection de menu des dimensions."
+    "recette_integration_kami": "Appliquer un filtre SVG liquide feDisplacementMap et transition cubic-bezier(0.34, 1.56, 0.64, 1) sur la sélection de menu des dimensions.",
+    "gdrive_id": "1NfOWgf_-XxBEEp0kDHdNARRnTVxs6OZ9",
+    "gdrive_url": "https://drive.google.com/file/d/1NfOWgf_-XxBEEp0kDHdNARRnTVxs6OZ9/view?usp=drivesdk"
   },
   {
     "id": "res_003",
@@ -70,7 +74,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/motiondivision/motion"
     ],
-    "recette_integration_kami": "Appliquer un filtre SVG liquide feDisplacementMap et transition cubic-bezier(0.34, 1.56, 0.64, 1) sur la sélection de menu des dimensions."
+    "recette_integration_kami": "Appliquer un filtre SVG liquide feDisplacementMap et transition cubic-bezier(0.34, 1.56, 0.64, 1) sur la sélection de menu des dimensions.",
+    "gdrive_id": "1fKrpagBHt-acvDmZHNwUVlrPqGkH5yLR",
+    "gdrive_url": "https://drive.google.com/file/d/1fKrpagBHt-acvDmZHNwUVlrPqGkH5yLR/view?usp=drivesdk"
   },
   {
     "id": "res_004",
@@ -92,7 +98,9 @@
       "Line of Action"
     ],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert."
+    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert.",
+    "gdrive_id": "1gHrBQ9Yh7cmz_6EVWUyqCvC0gXljmhHl",
+    "gdrive_url": "https://drive.google.com/file/d/1gHrBQ9Yh7cmz_6EVWUyqCvC0gXljmhHl/view?usp=drivesdk"
   },
   {
     "id": "res_005",
@@ -110,7 +118,9 @@
     "thumbnail": "miniatures/res_005.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1_pEqmpppLA4TORq5WX-0fnZ5H-uwDjqU",
+    "gdrive_url": "https://drive.google.com/file/d/1_pEqmpppLA4TORq5WX-0fnZ5H-uwDjqU/view?usp=drivesdk"
   },
   {
     "id": "res_006",
@@ -128,7 +138,9 @@
     "thumbnail": "miniatures/res_006.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "12a2Py6g3GlFS-pwtmStv7A9pY2xuJnjx",
+    "gdrive_url": "https://drive.google.com/file/d/12a2Py6g3GlFS-pwtmStv7A9pY2xuJnjx/view?usp=drivesdk"
   },
   {
     "id": "res_007",
@@ -146,7 +158,9 @@
     "thumbnail": "miniatures/res_007.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1tKIkzQbcMTMaIZDFWQn0Disvz55zkE3a",
+    "gdrive_url": "https://drive.google.com/file/d/1tKIkzQbcMTMaIZDFWQn0Disvz55zkE3a/view?usp=drivesdk"
   },
   {
     "id": "res_008",
@@ -164,7 +178,9 @@
     "thumbnail": "miniatures/res_008.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1Qlngi-eEHDMvisb7aUa946qWpKeQxjW7",
+    "gdrive_url": "https://drive.google.com/file/d/1Qlngi-eEHDMvisb7aUa946qWpKeQxjW7/view?usp=drivesdk"
   },
   {
     "id": "res_009",
@@ -182,7 +198,9 @@
     "thumbnail": "miniatures/res_009.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1PtDTtGwt1l7HXlEw56gpMiNAC66pKxIT",
+    "gdrive_url": "https://drive.google.com/file/d/1PtDTtGwt1l7HXlEw56gpMiNAC66pKxIT/view?usp=drivesdk"
   },
   {
     "id": "res_010",
@@ -206,7 +224,9 @@
     "depots_sources_ou_pistes": [
       "TVPaint / OpenToonz / ClipStudio vector layers"
     ],
-    "recette_integration_kami": "Paramétrer la feuille d’exposition du profil Joanna Albert pour mettre en valeur les décompositions de mouvement sur 12 et 24 ips."
+    "recette_integration_kami": "Paramétrer la feuille d’exposition du profil Joanna Albert pour mettre en valeur les décompositions de mouvement sur 12 et 24 ips.",
+    "gdrive_id": "1mtDvjWLp6FOajRw3_TnV8W8XgKlb_Z1Z",
+    "gdrive_url": "https://drive.google.com/file/d/1mtDvjWLp6FOajRw3_TnV8W8XgKlb_Z1Z/view?usp=drivesdk"
   },
   {
     "id": "res_011",
@@ -230,7 +250,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/ashima/webgl-noise"
     ],
-    "recette_integration_kami": "Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vivant."
+    "recette_integration_kami": "Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vivant.",
+    "gdrive_id": "15eF0ylT5IUZyLNFalJV2-WbO6wdpvI49",
+    "gdrive_url": "https://drive.google.com/file/d/15eF0ylT5IUZyLNFalJV2-WbO6wdpvI49/view?usp=drivesdk"
   },
   {
     "id": "res_012",
@@ -254,7 +276,9 @@
     "depots_sources_ou_pistes": [
       "TVPaint / OpenToonz / ClipStudio vector layers"
     ],
-    "recette_integration_kami": "Paramétrer la feuille d’exposition du profil Joanna Albert pour mettre en valeur les décompositions de mouvement sur 12 et 24 ips."
+    "recette_integration_kami": "Paramétrer la feuille d’exposition du profil Joanna Albert pour mettre en valeur les décompositions de mouvement sur 12 et 24 ips.",
+    "gdrive_id": "14VYCkqUm2qjuz8IFBXK3cxeG37VXkXwf",
+    "gdrive_url": "https://drive.google.com/file/d/14VYCkqUm2qjuz8IFBXK3cxeG37VXkXwf/view?usp=drivesdk"
   },
   {
     "id": "res_013",
@@ -278,7 +302,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/ashima/webgl-noise"
     ],
-    "recette_integration_kami": "Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vivant."
+    "recette_integration_kami": "Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vivant.",
+    "gdrive_id": "1-VcPrkxpNwj3dY5ULCOWp2s6ppvYdBAI",
+    "gdrive_url": "https://drive.google.com/file/d/1-VcPrkxpNwj3dY5ULCOWp2s6ppvYdBAI/view?usp=drivesdk"
   },
   {
     "id": "res_014",
@@ -302,7 +328,9 @@
     "depots_sources_ou_pistes": [
       "memoire_fondatrice/06_forge_3d_et_interfaces/art.py"
     ],
-    "recette_integration_kami": "Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour un affichage interactif."
+    "recette_integration_kami": "Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour un affichage interactif.",
+    "gdrive_id": "1DfzNhICcFcOmBSen4e-NdIVGGF-bPkkz",
+    "gdrive_url": "https://drive.google.com/file/d/1DfzNhICcFcOmBSen4e-NdIVGGF-bPkkz/view?usp=drivesdk"
   },
   {
     "id": "res_015",
@@ -320,7 +348,9 @@
     "thumbnail": "miniatures/res_015.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1XVWYwdWjbaYiBX3medas_KRDimHQxcyE",
+    "gdrive_url": "https://drive.google.com/file/d/1XVWYwdWjbaYiBX3medas_KRDimHQxcyE/view?usp=drivesdk"
   },
   {
     "id": "res_016",
@@ -342,7 +372,9 @@
       "Line of Action"
     ],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert."
+    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert.",
+    "gdrive_id": "1oniLbRYLyFLRVfYzezrfXSVgeXDo_OZA",
+    "gdrive_url": "https://drive.google.com/file/d/1oniLbRYLyFLRVfYzezrfXSVgeXDo_OZA/view?usp=drivesdk"
   },
   {
     "id": "res_017",
@@ -372,7 +404,9 @@
       "https://github.com/actarian/glsl-sdf-primitives",
       "https://github.com/mrdoob/three.js"
     ],
-    "recette_integration_kami": "Appliquer un filtre SVG liquide feDisplacementMap et transition cubic-bezier(0.34, 1.56, 0.64, 1) sur la sélection de menu des dimensions."
+    "recette_integration_kami": "Appliquer un filtre SVG liquide feDisplacementMap et transition cubic-bezier(0.34, 1.56, 0.64, 1) sur la sélection de menu des dimensions.",
+    "gdrive_id": "1yh5HKt0roJKYr2nzqiR9y2ZeARwYfLgc",
+    "gdrive_url": "https://drive.google.com/file/d/1yh5HKt0roJKYr2nzqiR9y2ZeARwYfLgc/view?usp=drivesdk"
   },
   {
     "id": "res_018",
@@ -390,7 +424,9 @@
     "thumbnail": "miniatures/res_018.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1Pna5veLNZ7lHIHAvKyhq6XGxsMIz1cjy",
+    "gdrive_url": "https://drive.google.com/file/d/1Pna5veLNZ7lHIHAvKyhq6XGxsMIz1cjy/view?usp=drivesdk"
   },
   {
     "id": "res_019",
@@ -408,7 +444,9 @@
     "thumbnail": "miniatures/res_019.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1iotYrpj4N5a181BWahdltPEVHOE2o3TB",
+    "gdrive_url": "https://drive.google.com/file/d/1iotYrpj4N5a181BWahdltPEVHOE2o3TB/view?usp=drivesdk"
   },
   {
     "id": "res_020",
@@ -433,7 +471,9 @@
       "https://github.com/pmndrs/react-three-fiber",
       "https://github.com/vanruesc/postprocessing"
     ],
-    "recette_integration_kami": "Standardiser la boucle de rendu Three.js d’Astrolabe.tsx avec Composer PostProcessing à 60fps constants sur GPU mobile."
+    "recette_integration_kami": "Standardiser la boucle de rendu Three.js d’Astrolabe.tsx avec Composer PostProcessing à 60fps constants sur GPU mobile.",
+    "gdrive_id": "1jSDwk5SPio0fitB0q2y49cBK9GVltKES",
+    "gdrive_url": "https://drive.google.com/file/d/1jSDwk5SPio0fitB0q2y49cBK9GVltKES/view?usp=drivesdk"
   },
   {
     "id": "res_021",
@@ -455,7 +495,9 @@
       "Line of Action"
     ],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert."
+    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert.",
+    "gdrive_id": "1uMh5Vwpi7wTg8fq9cQt3mCgoEYXcrCNX",
+    "gdrive_url": "https://drive.google.com/file/d/1uMh5Vwpi7wTg8fq9cQt3mCgoEYXcrCNX/view?usp=drivesdk"
   },
   {
     "id": "res_022",
@@ -473,7 +515,9 @@
     "thumbnail": "miniatures/res_022.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1-2K8vrwFgpKhHhoMqVwuGzo1VaQ8eJ0w",
+    "gdrive_url": "https://drive.google.com/file/d/1-2K8vrwFgpKhHhoMqVwuGzo1VaQ8eJ0w/view?usp=drivesdk"
   },
   {
     "id": "res_023",
@@ -497,7 +541,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/ashima/webgl-noise"
     ],
-    "recette_integration_kami": "Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vivant."
+    "recette_integration_kami": "Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vivant.",
+    "gdrive_id": "1mtDDcNe1NiJq9nfbTYAQUAqRJrXu2RoH",
+    "gdrive_url": "https://drive.google.com/file/d/1mtDDcNe1NiJq9nfbTYAQUAqRJrXu2RoH/view?usp=drivesdk"
   },
   {
     "id": "res_024",
@@ -515,7 +561,9 @@
     "thumbnail": "miniatures/res_024.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1J5XPogmoFJj-CVyB3_CwQzUbBw1hQ2_p",
+    "gdrive_url": "https://drive.google.com/file/d/1J5XPogmoFJj-CVyB3_CwQzUbBw1hQ2_p/view?usp=drivesdk"
   },
   {
     "id": "res_025",
@@ -533,7 +581,9 @@
     "thumbnail": "miniatures/res_025.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1ZKYlS39uY7XWLjPC-K0ed0wWdakfcSQr",
+    "gdrive_url": "https://drive.google.com/file/d/1ZKYlS39uY7XWLjPC-K0ed0wWdakfcSQr/view?usp=drivesdk"
   },
   {
     "id": "res_026",
@@ -551,7 +601,9 @@
     "thumbnail": "miniatures/res_026.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "19NASJnIU0c04D_DOol4d5cJ5xnEBaSPP",
+    "gdrive_url": "https://drive.google.com/file/d/19NASJnIU0c04D_DOol4d5cJ5xnEBaSPP/view?usp=drivesdk"
   },
   {
     "id": "res_027",
@@ -569,7 +621,9 @@
     "thumbnail": "miniatures/res_027.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1_uRM92OSGFzDNLzQ9NlPKa56cmVfj4-1",
+    "gdrive_url": "https://drive.google.com/file/d/1_uRM92OSGFzDNLzQ9NlPKa56cmVfj4-1/view?usp=drivesdk"
   },
   {
     "id": "res_028",
@@ -587,7 +641,9 @@
     "thumbnail": "miniatures/res_028.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1LQFh3EEYTtuQU_7n551LWUn2Hd3SHahU",
+    "gdrive_url": "https://drive.google.com/file/d/1LQFh3EEYTtuQU_7n551LWUn2Hd3SHahU/view?usp=drivesdk"
   },
   {
     "id": "res_029",
@@ -605,7 +661,9 @@
     "thumbnail": "miniatures/res_029.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "17Ss7TRD5PSLXfcrQty4Oygq9wZ-GlwZi",
+    "gdrive_url": "https://drive.google.com/file/d/17Ss7TRD5PSLXfcrQty4Oygq9wZ-GlwZi/view?usp=drivesdk"
   },
   {
     "id": "res_030",
@@ -627,7 +685,9 @@
       "Line of Action"
     ],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert."
+    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert.",
+    "gdrive_id": "19MhwhHHvzqKn_0X_m3iRjH6-bZ2DvxRW",
+    "gdrive_url": "https://drive.google.com/file/d/19MhwhHHvzqKn_0X_m3iRjH6-bZ2DvxRW/view?usp=drivesdk"
   },
   {
     "id": "res_031",
@@ -645,7 +705,9 @@
     "thumbnail": "miniatures/res_031.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "186kCQ9FjFzNuX_j4aAsIr8Ljx9PAfzDL",
+    "gdrive_url": "https://drive.google.com/file/d/186kCQ9FjFzNuX_j4aAsIr8Ljx9PAfzDL/view?usp=drivesdk"
   },
   {
     "id": "res_032",
@@ -663,7 +725,9 @@
     "thumbnail": "miniatures/res_032.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1GEJBNZQull2QfBiVo7veRouOlwskSwWk",
+    "gdrive_url": "https://drive.google.com/file/d/1GEJBNZQull2QfBiVo7veRouOlwskSwWk/view?usp=drivesdk"
   },
   {
     "id": "res_033",
@@ -681,7 +745,9 @@
     "thumbnail": "miniatures/res_033.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1R9i_EUB4d3YvI8BDVPRmi2t747AQ1MSK",
+    "gdrive_url": "https://drive.google.com/file/d/1R9i_EUB4d3YvI8BDVPRmi2t747AQ1MSK/view?usp=drivesdk"
   },
   {
     "id": "res_034",
@@ -705,7 +771,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/google-deepmind"
     ],
-    "recette_integration_kami": "Déployer la double vérification sur les connecteurs de veille pour éliminer 100% des annonces obsolètes."
+    "recette_integration_kami": "Déployer la double vérification sur les connecteurs de veille pour éliminer 100% des annonces obsolètes.",
+    "gdrive_id": "1q0zrIICkvNRY_G30nQ4b1EpvxCATBd4o",
+    "gdrive_url": "https://drive.google.com/file/d/1q0zrIICkvNRY_G30nQ4b1EpvxCATBd4o/view?usp=drivesdk"
   },
   {
     "id": "res_035",
@@ -723,7 +791,9 @@
     "thumbnail": "miniatures/res_035.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1OXuc3WfJ5eMrEBh3kX70hEDQfS1A9-Qh",
+    "gdrive_url": "https://drive.google.com/file/d/1OXuc3WfJ5eMrEBh3kX70hEDQfS1A9-Qh/view?usp=drivesdk"
   },
   {
     "id": "res_036",
@@ -741,7 +811,9 @@
     "thumbnail": "miniatures/res_036.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1enlEUN1w3-ov_iglcr_5D55P8mnySGdM",
+    "gdrive_url": "https://drive.google.com/file/d/1enlEUN1w3-ov_iglcr_5D55P8mnySGdM/view?usp=drivesdk"
   },
   {
     "id": "res_037",
@@ -759,7 +831,9 @@
     "thumbnail": "miniatures/res_037.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1fh44u3WxRJ3JCMKms-p7LxdhiVv6S95f",
+    "gdrive_url": "https://drive.google.com/file/d/1fh44u3WxRJ3JCMKms-p7LxdhiVv6S95f/view?usp=drivesdk"
   },
   {
     "id": "res_038",
@@ -777,7 +851,9 @@
     "thumbnail": "miniatures/res_038.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1BJBtteqT9ePwET--0h9bkOlsPxsLpklf",
+    "gdrive_url": "https://drive.google.com/file/d/1BJBtteqT9ePwET--0h9bkOlsPxsLpklf/view?usp=drivesdk"
   },
   {
     "id": "res_039",
@@ -795,7 +871,9 @@
     "thumbnail": "miniatures/res_039.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "177vctY6b2iezlyAy1zqRYqX48TIu9O9K",
+    "gdrive_url": "https://drive.google.com/file/d/177vctY6b2iezlyAy1zqRYqX48TIu9O9K/view?usp=drivesdk"
   },
   {
     "id": "res_040",
@@ -813,7 +891,9 @@
     "thumbnail": "miniatures/res_040.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1bxQRHRonnUhQ-7-O-fTdxndD7NPBHLHp",
+    "gdrive_url": "https://drive.google.com/file/d/1bxQRHRonnUhQ-7-O-fTdxndD7NPBHLHp/view?usp=drivesdk"
   },
   {
     "id": "res_041",
@@ -831,7 +911,9 @@
     "thumbnail": "miniatures/res_041.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1xpctCZIGoxvqktx_F74pLeyUqMlH13Bz",
+    "gdrive_url": "https://drive.google.com/file/d/1xpctCZIGoxvqktx_F74pLeyUqMlH13Bz/view?usp=drivesdk"
   },
   {
     "id": "res_042",
@@ -853,7 +935,9 @@
       "Line of Action"
     ],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert."
+    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert.",
+    "gdrive_id": "1aZtNIl3xDjjazL54Gea7nhvxIKnpwY61",
+    "gdrive_url": "https://drive.google.com/file/d/1aZtNIl3xDjjazL54Gea7nhvxIKnpwY61/view?usp=drivesdk"
   },
   {
     "id": "res_043",
@@ -877,7 +961,9 @@
     "depots_sources_ou_pistes": [
       "memoire_fondatrice/06_forge_3d_et_interfaces/art.py"
     ],
-    "recette_integration_kami": "Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour un affichage interactif."
+    "recette_integration_kami": "Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour un affichage interactif.",
+    "gdrive_id": "1GNvei32Pc-JB4tC7hfHn6rvOG8OUCq0D",
+    "gdrive_url": "https://drive.google.com/file/d/1GNvei32Pc-JB4tC7hfHn6rvOG8OUCq0D/view?usp=drivesdk"
   },
   {
     "id": "res_044",
@@ -895,7 +981,9 @@
     "thumbnail": "miniatures/res_044.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1Mk-TAVqSvKtTRj_a7RYu3qGaSQ1Td5gB",
+    "gdrive_url": "https://drive.google.com/file/d/1Mk-TAVqSvKtTRj_a7RYu3qGaSQ1Td5gB/view?usp=drivesdk"
   },
   {
     "id": "res_045",
@@ -913,7 +1001,9 @@
     "thumbnail": "miniatures/res_045.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "121AGu-wUhMnH40iQCd8ds4VGwBC-2xsH",
+    "gdrive_url": "https://drive.google.com/file/d/121AGu-wUhMnH40iQCd8ds4VGwBC-2xsH/view?usp=drivesdk"
   },
   {
     "id": "res_046",
@@ -935,7 +1025,9 @@
       "Line of Action"
     ],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert."
+    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert.",
+    "gdrive_id": "1JuWrhmH-nfNi4kRjpOOdobI7ggZEzRU-",
+    "gdrive_url": "https://drive.google.com/file/d/1JuWrhmH-nfNi4kRjpOOdobI7ggZEzRU-/view?usp=drivesdk"
   },
   {
     "id": "res_047",
@@ -959,7 +1051,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/ashima/webgl-noise"
     ],
-    "recette_integration_kami": "Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vivant."
+    "recette_integration_kami": "Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vivant.",
+    "gdrive_id": "1xO1MeYPbV1qJslggIV0Lfj74nD3igMFc",
+    "gdrive_url": "https://drive.google.com/file/d/1xO1MeYPbV1qJslggIV0Lfj74nD3igMFc/view?usp=drivesdk"
   },
   {
     "id": "res_048",
@@ -977,7 +1071,9 @@
     "thumbnail": "miniatures/res_048.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1A4bugjgFyeqFjvZy6yOIE7Df81eNVNUf",
+    "gdrive_url": "https://drive.google.com/file/d/1A4bugjgFyeqFjvZy6yOIE7Df81eNVNUf/view?usp=drivesdk"
   },
   {
     "id": "res_049",
@@ -999,7 +1095,9 @@
       "Line of Action"
     ],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert."
+    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert.",
+    "gdrive_id": "1Obep1sF6WhFsYLV2Gwn4S4peh2uRDyxu",
+    "gdrive_url": "https://drive.google.com/file/d/1Obep1sF6WhFsYLV2Gwn4S4peh2uRDyxu/view?usp=drivesdk"
   },
   {
     "id": "res_050",
@@ -1017,7 +1115,9 @@
     "thumbnail": "miniatures/res_050.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1hLYoST5kb2lMy4Yzcf1nPAU-PJ7GWaIE",
+    "gdrive_url": "https://drive.google.com/file/d/1hLYoST5kb2lMy4Yzcf1nPAU-PJ7GWaIE/view?usp=drivesdk"
   },
   {
     "id": "res_051",
@@ -1041,7 +1141,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/victorqribeiro/chladni"
     ],
-    "recette_integration_kami": "Générer la forme géométrique Chladni en temps réel en fonction des sons ambiants de l’Astrolabe via AnalyserNode."
+    "recette_integration_kami": "Générer la forme géométrique Chladni en temps réel en fonction des sons ambiants de l’Astrolabe via AnalyserNode.",
+    "gdrive_id": "1pSy2NQ6--utdxYm8QhTOreN7PVc93yL9",
+    "gdrive_url": "https://drive.google.com/file/d/1pSy2NQ6--utdxYm8QhTOreN7PVc93yL9/view?usp=drivesdk"
   },
   {
     "id": "res_052",
@@ -1059,7 +1161,9 @@
     "thumbnail": "miniatures/res_052.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1-iVed4dnF6wFtT1fxfGOzarzbFOaeBRU",
+    "gdrive_url": "https://drive.google.com/file/d/1-iVed4dnF6wFtT1fxfGOzarzbFOaeBRU/view?usp=drivesdk"
   },
   {
     "id": "res_053",
@@ -1077,7 +1181,9 @@
     "thumbnail": "miniatures/res_053.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1d4RpYseghAdVjqd411YOTi7_k9i1k3WT",
+    "gdrive_url": "https://drive.google.com/file/d/1d4RpYseghAdVjqd411YOTi7_k9i1k3WT/view?usp=drivesdk"
   },
   {
     "id": "res_054",
@@ -1095,7 +1201,9 @@
     "thumbnail": "miniatures/res_054.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1R2hOJnjLXq9EXgoQ0FV2Th2gQu-8ocSp",
+    "gdrive_url": "https://drive.google.com/file/d/1R2hOJnjLXq9EXgoQ0FV2Th2gQu-8ocSp/view?usp=drivesdk"
   },
   {
     "id": "res_055",
@@ -1113,7 +1221,9 @@
     "thumbnail": "miniatures/res_055.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1zsdh5vxn6YWn5C2JrVPE41x8MnTIAphK",
+    "gdrive_url": "https://drive.google.com/file/d/1zsdh5vxn6YWn5C2JrVPE41x8MnTIAphK/view?usp=drivesdk"
   },
   {
     "id": "res_056",
@@ -1131,7 +1241,9 @@
     "thumbnail": "miniatures/res_056.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1TnmVpIu0FfoOdmPZNkKhmawuKVLo_jf7",
+    "gdrive_url": "https://drive.google.com/file/d/1TnmVpIu0FfoOdmPZNkKhmawuKVLo_jf7/view?usp=drivesdk"
   },
   {
     "id": "res_057",
@@ -1153,7 +1265,9 @@
       "Line of Action"
     ],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert."
+    "recette_integration_kami": "Référence de fluidité et découpage pour Joanna Albert.",
+    "gdrive_id": "1T4Fm-06xGaoplg54lUG4ccGazAeOXW57",
+    "gdrive_url": "https://drive.google.com/file/d/1T4Fm-06xGaoplg54lUG4ccGazAeOXW57/view?usp=drivesdk"
   },
   {
     "id": "res_058",
@@ -1171,7 +1285,9 @@
     "thumbnail": "miniatures/res_058.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1DfHGPbC_KQXMrYLUCyP_sndYtLr0g0Hs",
+    "gdrive_url": "https://drive.google.com/file/d/1DfHGPbC_KQXMrYLUCyP_sndYtLr0g0Hs/view?usp=drivesdk"
   },
   {
     "id": "res_059",
@@ -1189,7 +1305,9 @@
     "thumbnail": "miniatures/res_059.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1FPeqfJlQuRMZUf2CUiK9hXT9bZ50Kvz0",
+    "gdrive_url": "https://drive.google.com/file/d/1FPeqfJlQuRMZUf2CUiK9hXT9bZ50Kvz0/view?usp=drivesdk"
   },
   {
     "id": "res_060",
@@ -1207,7 +1325,9 @@
     "thumbnail": "miniatures/res_060.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1w_S0HKYKC4-C77seRG3CItIl8N1Fndy-",
+    "gdrive_url": "https://drive.google.com/file/d/1w_S0HKYKC4-C77seRG3CItIl8N1Fndy-/view?usp=drivesdk"
   },
   {
     "id": "res_061",
@@ -1225,7 +1345,9 @@
     "thumbnail": "miniatures/res_061.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1cOyAStvKLt6YpbyQm9KdyUBmEa1M5VW5",
+    "gdrive_url": "https://drive.google.com/file/d/1cOyAStvKLt6YpbyQm9KdyUBmEa1M5VW5/view?usp=drivesdk"
   },
   {
     "id": "res_062",
@@ -1249,7 +1371,9 @@
     "depots_sources_ou_pistes": [
       "memoire_fondatrice/06_forge_3d_et_interfaces/art.py"
     ],
-    "recette_integration_kami": "Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour un affichage interactif."
+    "recette_integration_kami": "Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour un affichage interactif.",
+    "gdrive_id": "1aToKZeuec_skThuhfBJArnDi6N8xmMbq",
+    "gdrive_url": "https://drive.google.com/file/d/1aToKZeuec_skThuhfBJArnDi6N8xmMbq/view?usp=drivesdk"
   },
   {
     "id": "res_063",
@@ -1267,7 +1391,9 @@
     "thumbnail": "miniatures/res_063.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1OKMg1q8TSaGh5_ZW1RhSMuCC2NZ7TU84",
+    "gdrive_url": "https://drive.google.com/file/d/1OKMg1q8TSaGh5_ZW1RhSMuCC2NZ7TU84/view?usp=drivesdk"
   },
   {
     "id": "res_064",
@@ -1285,7 +1411,9 @@
     "thumbnail": "miniatures/res_064.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1dzBUVeva4oYfJkR4QoE5Wbw91DroWh4Y",
+    "gdrive_url": "https://drive.google.com/file/d/1dzBUVeva4oYfJkR4QoE5Wbw91DroWh4Y/view?usp=drivesdk"
   },
   {
     "id": "res_065",
@@ -1303,7 +1431,9 @@
     "thumbnail": "miniatures/res_065.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "195wr794qyKsDvPjczbEt2eiv4dhBMUK-",
+    "gdrive_url": "https://drive.google.com/file/d/195wr794qyKsDvPjczbEt2eiv4dhBMUK-/view?usp=drivesdk"
   },
   {
     "id": "res_066",
@@ -1327,7 +1457,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/victorqribeiro/chladni"
     ],
-    "recette_integration_kami": "Générer la forme géométrique Chladni en temps réel en fonction des sons ambiants de l’Astrolabe via AnalyserNode."
+    "recette_integration_kami": "Générer la forme géométrique Chladni en temps réel en fonction des sons ambiants de l’Astrolabe via AnalyserNode.",
+    "gdrive_id": "1uMmC6HmdA5aQpaPTXY08UFHcOJ1ZnWXl",
+    "gdrive_url": "https://drive.google.com/file/d/1uMmC6HmdA5aQpaPTXY08UFHcOJ1ZnWXl/view?usp=drivesdk"
   },
   {
     "id": "res_067",
@@ -1345,7 +1477,9 @@
     "thumbnail": "miniatures/res_067.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1IRawyzbc19MCcdg5EnhhC0YXUxUWvqA6",
+    "gdrive_url": "https://drive.google.com/file/d/1IRawyzbc19MCcdg5EnhhC0YXUxUWvqA6/view?usp=drivesdk"
   },
   {
     "id": "res_068",
@@ -1363,7 +1497,9 @@
     "thumbnail": "miniatures/res_068.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1ZhaK5jwS1y-IqrS8icoZtN9macL60wl5",
+    "gdrive_url": "https://drive.google.com/file/d/1ZhaK5jwS1y-IqrS8icoZtN9macL60wl5/view?usp=drivesdk"
   },
   {
     "id": "res_069",
@@ -1381,7 +1517,9 @@
     "thumbnail": "miniatures/res_069.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "13S60TMwZJU4ah8AKU1VazAuikeIy15A0",
+    "gdrive_url": "https://drive.google.com/file/d/13S60TMwZJU4ah8AKU1VazAuikeIy15A0/view?usp=drivesdk"
   },
   {
     "id": "res_070",
@@ -1399,7 +1537,9 @@
     "thumbnail": "miniatures/res_070.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1kpCNJYQH3NVbUL4spWG8pI1mYW_1AILN",
+    "gdrive_url": "https://drive.google.com/file/d/1kpCNJYQH3NVbUL4spWG8pI1mYW_1AILN/view?usp=drivesdk"
   },
   {
     "id": "res_071",
@@ -1417,7 +1557,9 @@
     "thumbnail": "miniatures/res_071.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1OCZMF8BbGT8Qg9fdI4833X5HeIbSJ_21",
+    "gdrive_url": "https://drive.google.com/file/d/1OCZMF8BbGT8Qg9fdI4833X5HeIbSJ_21/view?usp=drivesdk"
   },
   {
     "id": "res_072",
@@ -1435,7 +1577,9 @@
     "thumbnail": "miniatures/res_072.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1HOwc9aI7XH-detWVckBqbisIbDt0M428",
+    "gdrive_url": "https://drive.google.com/file/d/1HOwc9aI7XH-detWVckBqbisIbDt0M428/view?usp=drivesdk"
   },
   {
     "id": "res_073",
@@ -1453,7 +1597,9 @@
     "thumbnail": "miniatures/res_073.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1evYNnYp0pcQypvIljM3F_WDljH3w-ceo",
+    "gdrive_url": "https://drive.google.com/file/d/1evYNnYp0pcQypvIljM3F_WDljH3w-ceo/view?usp=drivesdk"
   },
   {
     "id": "res_074",
@@ -1471,7 +1617,9 @@
     "thumbnail": "miniatures/res_074.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1ANTxF4nP98XsXNTyPoPmPuaGijbESleI",
+    "gdrive_url": "https://drive.google.com/file/d/1ANTxF4nP98XsXNTyPoPmPuaGijbESleI/view?usp=drivesdk"
   },
   {
     "id": "res_075",
@@ -1489,7 +1637,9 @@
     "thumbnail": "miniatures/res_075.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1FrXUlXxQNTIKPjALHbirwy2tgOO99q0w",
+    "gdrive_url": "https://drive.google.com/file/d/1FrXUlXxQNTIKPjALHbirwy2tgOO99q0w/view?usp=drivesdk"
   },
   {
     "id": "res_076",
@@ -1507,7 +1657,9 @@
     "thumbnail": "miniatures/res_076.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1trzi5_i5_YnOQ6ECltmi2bdJMip9nR-X",
+    "gdrive_url": "https://drive.google.com/file/d/1trzi5_i5_YnOQ6ECltmi2bdJMip9nR-X/view?usp=drivesdk"
   },
   {
     "id": "res_077",
@@ -1525,7 +1677,9 @@
     "thumbnail": "miniatures/res_077.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1jDvGPXk6Rj-ULsbYSHngRblXVCSzvGrI",
+    "gdrive_url": "https://drive.google.com/file/d/1jDvGPXk6Rj-ULsbYSHngRblXVCSzvGrI/view?usp=drivesdk"
   },
   {
     "id": "res_078",
@@ -1543,7 +1697,9 @@
     "thumbnail": "miniatures/res_078.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1wZIDdRG3nw95JChiatkyQpHNL6nhILhu",
+    "gdrive_url": "https://drive.google.com/file/d/1wZIDdRG3nw95JChiatkyQpHNL6nhILhu/view?usp=drivesdk"
   },
   {
     "id": "res_079",
@@ -1561,7 +1717,9 @@
     "thumbnail": "miniatures/res_079.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1r-36founHrWBxZs9Cz5RvGxjoaxXS1Jo",
+    "gdrive_url": "https://drive.google.com/file/d/1r-36founHrWBxZs9Cz5RvGxjoaxXS1Jo/view?usp=drivesdk"
   },
   {
     "id": "res_080",
@@ -1579,7 +1737,9 @@
     "thumbnail": "miniatures/res_080.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1STZ1I1p0m1G1BaKqx0q6N1MIjKPjtMPu",
+    "gdrive_url": "https://drive.google.com/file/d/1STZ1I1p0m1G1BaKqx0q6N1MIjKPjtMPu/view?usp=drivesdk"
   },
   {
     "id": "res_081",
@@ -1603,7 +1763,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "140xrYqNumyzY4FRYPTH-lWdUGYWerdq4",
+    "gdrive_url": "https://drive.google.com/file/d/140xrYqNumyzY4FRYPTH-lWdUGYWerdq4/view?usp=drivesdk"
   },
   {
     "id": "res_082",
@@ -1627,7 +1789,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "1CJT27YXl0PFLih3b9JTIF3ciDcNQvgAt",
+    "gdrive_url": "https://drive.google.com/file/d/1CJT27YXl0PFLih3b9JTIF3ciDcNQvgAt/view?usp=drivesdk"
   },
   {
     "id": "res_083",
@@ -1651,7 +1815,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "1fpmHqfnYgW86iYbBfmjFAW3cs48oscWH",
+    "gdrive_url": "https://drive.google.com/file/d/1fpmHqfnYgW86iYbBfmjFAW3cs48oscWH/view?usp=drivesdk"
   },
   {
     "id": "res_084",
@@ -1675,7 +1841,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "1otR0tD3GnlW5JQU7gfgHB66jRVW1YkMQ",
+    "gdrive_url": "https://drive.google.com/file/d/1otR0tD3GnlW5JQU7gfgHB66jRVW1YkMQ/view?usp=drivesdk"
   },
   {
     "id": "res_085",
@@ -1699,7 +1867,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "1gHTyE3GC6N76Lm-JjXp9XR_tdZD49_MB",
+    "gdrive_url": "https://drive.google.com/file/d/1gHTyE3GC6N76Lm-JjXp9XR_tdZD49_MB/view?usp=drivesdk"
   },
   {
     "id": "res_086",
@@ -1723,7 +1893,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "1ClcH6mobEe3sc6vxzoQ79ZJJXzMJccX5",
+    "gdrive_url": "https://drive.google.com/file/d/1ClcH6mobEe3sc6vxzoQ79ZJJXzMJccX5/view?usp=drivesdk"
   },
   {
     "id": "res_087",
@@ -1747,7 +1919,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "1Do5muC4_sX7I-lMI9FF_ARVSazepBd-V",
+    "gdrive_url": "https://drive.google.com/file/d/1Do5muC4_sX7I-lMI9FF_ARVSazepBd-V/view?usp=drivesdk"
   },
   {
     "id": "res_088",
@@ -1771,7 +1945,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "10D5T-HvsB1BA4C2BsN6Ly7FoQkJn8v1T",
+    "gdrive_url": "https://drive.google.com/file/d/10D5T-HvsB1BA4C2BsN6Ly7FoQkJn8v1T/view?usp=drivesdk"
   },
   {
     "id": "res_089",
@@ -1795,7 +1971,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "1IUbW4TL-DrDw1Tsy8K_7uCUuJkWiY1mq",
+    "gdrive_url": "https://drive.google.com/file/d/1IUbW4TL-DrDw1Tsy8K_7uCUuJkWiY1mq/view?usp=drivesdk"
   },
   {
     "id": "res_090",
@@ -1819,7 +1997,9 @@
     "depots_sources_ou_pistes": [
       "https://github.com/huggingface/diffusers"
     ],
-    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs."
+    "recette_integration_kami": "Génération vidéo par diffusion pour les transitions d’écrans immersifs.",
+    "gdrive_id": "1_V8FsQm9XBI-hwSKFc_SQyIXnxVmfaQf",
+    "gdrive_url": "https://drive.google.com/file/d/1_V8FsQm9XBI-hwSKFc_SQyIXnxVmfaQf/view?usp=drivesdk"
   },
   {
     "id": "res_091",
@@ -1844,7 +2024,9 @@
       "https://github.com/topics/pixel-art-shaders",
       "MIT 244 pixel art library"
     ],
-    "recette_integration_kami": "Importer les routines d’étincelles et cristaux pour l’activation du Nexus et le givre de la dimension Glace."
+    "recette_integration_kami": "Importer les routines d’étincelles et cristaux pour l’activation du Nexus et le givre de la dimension Glace.",
+    "gdrive_id": "1U6_AjF02TThFOvyt7mpWvgbBO5SGky3p",
+    "gdrive_url": "https://drive.google.com/file/d/1U6_AjF02TThFOvyt7mpWvgbBO5SGky3p/view?usp=drivesdk"
   },
   {
     "id": "res_092",
@@ -1862,7 +2044,9 @@
     "thumbnail": "miniatures/res_092.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "10PFwl9SOPCJtJX98B9GYdwEAGQZKnDFg",
+    "gdrive_url": "https://drive.google.com/file/d/10PFwl9SOPCJtJX98B9GYdwEAGQZKnDFg/view?usp=drivesdk"
   },
   {
     "id": "res_093",
@@ -1880,7 +2064,9 @@
     "thumbnail": "miniatures/res_093.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1R5-SuT8LWZq15W4_MT8XfImIbSy_56QZ",
+    "gdrive_url": "https://drive.google.com/file/d/1R5-SuT8LWZq15W4_MT8XfImIbSy_56QZ/view?usp=drivesdk"
   },
   {
     "id": "res_094",
@@ -1898,7 +2084,9 @@
     "thumbnail": "miniatures/res_094.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "16IPuzNHyXf0fM6to-kBqa6comNlfcUK8",
+    "gdrive_url": "https://drive.google.com/file/d/16IPuzNHyXf0fM6to-kBqa6comNlfcUK8/view?usp=drivesdk"
   },
   {
     "id": "res_095",
@@ -1916,7 +2104,9 @@
     "thumbnail": "miniatures/res_095.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1cpFzd1vs2_5rMHvImTq6RQSs1XyTvYpT",
+    "gdrive_url": "https://drive.google.com/file/d/1cpFzd1vs2_5rMHvImTq6RQSs1XyTvYpT/view?usp=drivesdk"
   },
   {
     "id": "res_096",
@@ -1934,7 +2124,9 @@
     "thumbnail": "miniatures/res_096.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1kQK8TdEjcXF-dqvolDE-45stOaSca_dX",
+    "gdrive_url": "https://drive.google.com/file/d/1kQK8TdEjcXF-dqvolDE-45stOaSca_dX/view?usp=drivesdk"
   },
   {
     "id": "res_097",
@@ -1952,7 +2144,9 @@
     "thumbnail": "miniatures/res_097.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1FfAmHinXnju5VqNSgxDN610lgMsxqKed",
+    "gdrive_url": "https://drive.google.com/file/d/1FfAmHinXnju5VqNSgxDN610lgMsxqKed/view?usp=drivesdk"
   },
   {
     "id": "res_098",
@@ -1976,7 +2170,9 @@
     "depots_sources_ou_pistes": [
       "memoire_fondatrice/06_forge_3d_et_interfaces/art.py"
     ],
-    "recette_integration_kami": "Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour un affichage interactif."
+    "recette_integration_kami": "Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour un affichage interactif.",
+    "gdrive_id": "1p0SfSyJlvanwZrKp1E91Dk_PUA5-hw2N",
+    "gdrive_url": "https://drive.google.com/file/d/1p0SfSyJlvanwZrKp1E91Dk_PUA5-hw2N/view?usp=drivesdk"
   },
   {
     "id": "res_099",
@@ -1994,7 +2190,9 @@
     "thumbnail": "miniatures/res_099.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1WVJcTysuH6DrIoUyXR2QXCQH6nz1P0tC",
+    "gdrive_url": "https://drive.google.com/file/d/1WVJcTysuH6DrIoUyXR2QXCQH6nz1P0tC/view?usp=drivesdk"
   },
   {
     "id": "res_100",
@@ -2012,7 +2210,9 @@
     "thumbnail": "miniatures/res_100.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1b7A5OBMVJewbbvfmmn5sPKmnwyjgmWuZ",
+    "gdrive_url": "https://drive.google.com/file/d/1b7A5OBMVJewbbvfmmn5sPKmnwyjgmWuZ/view?usp=drivesdk"
   },
   {
     "id": "res_101",
@@ -2030,7 +2230,9 @@
     "thumbnail": "miniatures/res_101.webp",
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
-    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+    "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance.",
+    "gdrive_id": "1mtmZ9R9sK_0DCn58BkCHJ-s9v8nM5dHF",
+    "gdrive_url": "https://drive.google.com/file/d/1mtmZ9R9sK_0DCn58BkCHJ-s9v8nM5dHF/view?usp=drivesdk"
   },
   {
     "id": "res_102",
@@ -2058,6 +2260,8 @@
       "https://github.com/doyubkim/fluid-engine-dev",
       "Voronoi 3D shattering"
     ],
-    "recette_integration_kami": "Animation de transition du menu d’accueil vers la Chambre de Kami : brisure d’une vitre en polyèdres Voronoi 3D puis plongée fluide de la caméra vers le panneau cible."
+    "recette_integration_kami": "Animation de transition du menu d’accueil vers la Chambre de Kami : brisure d’une vitre en polyèdres Voronoi 3D puis plongée fluide de la caméra vers le panneau cible.",
+    "gdrive_id": "1Hh9PJIeyaODcpYBoXlyCniFTBKAZglLb",
+    "gdrive_url": "https://drive.google.com/file/d/1Hh9PJIeyaODcpYBoXlyCniFTBKAZglLb/view?usp=drivesdk"
   }
 ]
