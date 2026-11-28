@@ -1,0 +1,697 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ElementType, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import {
+  CONTENU_DEFAUT, ajouterIdee, changerCle, demanderAssistante, majIdee, normaliserIdees, cleMemorisee, majMur, memoriserCle, normaliserCarnet, normaliserContenu, oublierCle, ouvrirChambre, reglagesPlanete,
+  lireContenuPublic, sauverCarnet, sauverSite, supprimerOeuvre, televerser,
+  type Carnet, type Contenu, type Echec, type Idee, type MetaOeuvre, type MurItem, type Note,
+} from './api';
+
+/** Modifications envoyées au serveur : mêmes noms que côté PHP (api.php → appliquer_site). */
+export type Patch = {
+  site?: Partial<Omit<Contenu['site'], 'liens'>> & { liens?: Partial<Contenu['site']['liens']> };
+  theme?: Partial<Contenu['theme']>;
+  textes?: Record<string, string | null>;
+  commissions?: Partial<Contenu['commissions']>;
+};
+
+export type EtatSauvegarde = 'repos' | 'envoi' | 'ok' | 'erreur';
+
+interface StudioCtx {
+  contenu: Contenu;
+  charge: boolean;
+  indisponible: boolean;
+  admin: boolean;
+  edition: boolean;
+  setEdition: (b: boolean) => void;
+  carnet: Carnet;
+  idees: Idee[];
+  etat: EtatSauvegarde;
+  derniereSauvegarde: number | null;
+  ouvrir: (cle: string, durable: boolean) => Promise<{ ok: true } | Echec>;
+  fermer: () => void;
+  patcher: (p: Patch, immediat?: boolean) => void;
+  texte: (cle: string, defaut: string) => string;
+  ecrireTexte: (cle: string, valeur: string, defaut: string) => void;
+  ajouterOeuvre: (blob: Blob, nom: string, meta: MetaOeuvre, extra?: { mini?: Blob; w?: number; h?: number }, progression?: (p: number) => void) => Promise<{ ok: true; item: MurItem } | Echec>;
+  modifierOeuvres: (patch: { ordre?: string[]; items?: Record<string, Partial<Pick<MurItem, 'titre' | 'cat' | 'public'>>> }) => Promise<boolean>;
+  retirerOeuvre: (id: string) => Promise<boolean>;
+  enregistrerCarnet: (notes: Note[]) => Promise<boolean>;
+  envoyerIdee: (texte: string, source: Idee['source']) => Promise<boolean>;
+  changerEtatIdee: (id: string, patch: { fait?: boolean; supprimer?: boolean }) => Promise<boolean>;
+  nouvelleCle: (cle: string) => Promise<boolean>;
+  /** Raisonnement avancé de la planète : lire l'état (sans argument) ou le régler. */
+  planete: (corps?: Parameters<typeof reglagesPlanete>[1]) => ReturnType<typeof reglagesPlanete>;
+  /** L'assistante de la chambre (raisonnement avancé) : propose des changements, n'écrit rien. */
+  assistante: (corps: unknown, signal?: AbortSignal) => ReturnType<typeof demanderAssistante>;
+  /** Un appel qui demande la clé de la chambre (mémoire de Kami, accès GitHub, évolutions). Sans clé : { ok: false, err: 'cle' }. */
+  avecCle: <T>(f: (cle: string) => Promise<T>) => Promise<T | Echec>;
+}
+
+const Ctx = createContext<StudioCtx | null>(null);
+export function useStudio(): StudioCtx {
+  const c = useContext(Ctx);
+  if (!c) throw new Error('useStudio hors de <StudioProvider>');
+  return c;
+}
+
+const CACHE = 'kami-contenu-v1';
+function lireCache(): Contenu {
+  try { const t = localStorage.getItem(CACHE); if (t) return normaliserContenu(JSON.parse(t)); } catch { /* cache absent */ }
+  return CONTENU_DEFAUT;
+}
+function ecrireCache(c: Contenu) {
+  try {
+    // Le cache ne sert qu'à éviter un flash de couleurs : jamais d'œuvres privées dedans.
+    localStorage.setItem(CACHE, JSON.stringify({ ...c, mur: c.mur.filter(m => m.public) }));
+  } catch { /* stockage plein ou bloqué */ }
+}
+
+function fusion<T>(a: T, b: unknown): T {
+  if (b === null || typeof b !== 'object' || Array.isArray(b)) return (b as T) ?? a;
+  const base = (a && typeof a === 'object' && !Array.isArray(a) ? a : {}) as Record<string, unknown>;
+  const sortie: Record<string, unknown> = { ...base };
+  for (const [k, v] of Object.entries(b as Record<string, unknown>)) {
+    sortie[k] = v && typeof v === 'object' && !Array.isArray(v) ? fusion(base[k], v) : v;
+  }
+  return sortie as T;
+}
+
+function appliquerLocal(c: Contenu, p: Patch): Contenu {
+  const n: Contenu = { ...c, site: fusion(c.site, p.site), theme: fusion(c.theme, p.theme), commissions: fusion(c.commissions, p.commissions) };
+  if (p.textes) {
+    const t = { ...c.textes };
+    for (const [k, v] of Object.entries(p.textes)) { if (v === null || v === '') delete t[k]; else t[k] = v; }
+    n.textes = t;
+  }
+  return n;
+}
+
+export function StudioProvider({ children }: { children: ReactNode }) {
+  const [contenu, setContenu] = useState<Contenu>(lireCache);
+  const [charge, setCharge] = useState(false);
+  const [indisponible, setIndisponible] = useState(false);
+  const [admin, setAdmin] = useState(false);
+  const [edition, setEditionEtat] = useState(false);
+  const [carnet, setCarnet] = useState<Carnet>({ notes: [] });
+  const [idees, setIdees] = useState<Idee[]>([]);
+  const [etat, setEtat] = useState<EtatSauvegarde>('repos');
+  const [derniereSauvegarde, setDerniere] = useState<number | null>(null);
+  const cle = useRef<string>('');
+  const file = useRef<Patch>({});
+  const minuteur = useRef<number | undefined>(undefined);
+  const contenuRef = useRef(contenu);
+  contenuRef.current = contenu;
+
+  const recevoir = useCallback((brut: unknown, garderLocal = false) => {
+    if (garderLocal && Object.keys(file.current).length) return;
+    const c = normaliserContenu(brut);
+    setContenu(c);
+    ecrireCache(c);
+  }, []);
+
+  // Chargement du contenu public, puis reconnexion silencieuse si la clé est mémorisée sur l'appareil.
+  useEffect(() => {
+    let vivant = true;
+    (async () => {
+      const r = await lireContenuPublic();
+      if (!vivant) return;
+      if (r.ok) recevoir(r.contenu); else setIndisponible(true);
+      setCharge(true);
+      const m = cleMemorisee();
+      if (m && r.ok) {
+        const o = await ouvrirChambre(m.cle);
+        if (!vivant) return;
+        if (o.ok) { cle.current = m.cle; recevoir(o.contenu); setCarnet(normaliserCarnet(o.carnet)); setIdees(normaliserIdees(o.idees)); setAdmin(true); }
+        else if (o.err === 'cle') oublierCle();
+      }
+    })();
+    return () => { vivant = false; };
+  }, [recevoir]);
+
+  const envoyer = useCallback(async () => {
+    window.clearTimeout(minuteur.current);
+    const patch = file.current;
+    if (!Object.keys(patch).length || !cle.current) return;
+    file.current = {};
+    setEtat('envoi');
+    const r = await sauverSite(cle.current, patch);
+    if (r.ok) { setEtat('ok'); setDerniere(Date.now()); recevoir(r.contenu, true); } else setEtat('erreur');
+  }, [recevoir]);
+
+  const patcher = useCallback((p: Patch, immediat = false) => {
+    setContenu(c => { const n = appliquerLocal(c, p); ecrireCache(n); return n; });
+    file.current = fusion(file.current, p) as Patch;
+    window.clearTimeout(minuteur.current);
+    if (immediat) void envoyer(); else minuteur.current = window.setTimeout(() => void envoyer(), 700);
+  }, [envoyer]);
+
+  const ouvrir = useCallback<StudioCtx['ouvrir']>(async (saisie, durable) => {
+    const r = await ouvrirChambre(saisie);
+    if (!r.ok) return r;
+    cle.current = saisie;
+    memoriserCle(saisie, durable);
+    recevoir(r.contenu);
+    setCarnet(normaliserCarnet(r.carnet));
+    setIdees(normaliserIdees(r.idees));
+    setAdmin(true);
+    return { ok: true };
+  }, [recevoir]);
+
+  const fermer = useCallback(() => {
+    void envoyer();
+    cle.current = '';
+    oublierCle();
+    setAdmin(false);
+    setEditionEtat(false);
+    setCarnet({ notes: [] });
+    setIdees([]);
+    // On revient à la vue publique.
+    void lireContenuPublic().then(r => { if (r.ok) recevoir(r.contenu); });
+  }, [envoyer, recevoir]);
+
+  const texte = useCallback((k: string, defaut: string) => contenu.textes[k] ?? defaut, [contenu.textes]);
+
+  const ecrireTexte = useCallback((k: string, valeur: string, defaut: string) => {
+    const v = valeur.trim();
+    if (k.startsWith('site.')) { patcher({ site: { [k.slice(5)]: v } as Patch['site'] }, true); return; }
+    patcher({ textes: { [k]: v === '' || v === defaut ? null : v } }, true);
+  }, [patcher]);
+
+  const ajouterOeuvre = useCallback<StudioCtx['ajouterOeuvre']>(async (blob, nom, meta, extra, progression) => {
+    if (!cle.current) return { ok: false, err: 'cle' };
+    const r = await televerser(cle.current, blob, nom, meta, extra, progression);
+    if (!r.ok) return r;
+    recevoir(r.contenu);
+    return { ok: true, item: r.item };
+  }, [recevoir]);
+
+  const modifierOeuvres = useCallback<StudioCtx['modifierOeuvres']>(async patch => {
+    if (!cle.current) return false;
+    // Effet immédiat à l'écran, puis confirmation du serveur.
+    setContenu(c => {
+      let mur = c.mur.map(m => (patch.items?.[m.id] ? { ...m, ...patch.items[m.id] } : m));
+      if (patch.ordre) {
+        const parId = new Map(mur.map(m => [m.id, m]));
+        const ordonne = patch.ordre.map(id => parId.get(id)).filter(Boolean) as MurItem[];
+        mur = [...ordonne, ...mur.filter(m => !patch.ordre!.includes(m.id))];
+      }
+      return { ...c, mur };
+    });
+    setEtat('envoi');
+    const r = await majMur(cle.current, patch);
+    if (r.ok) { setEtat('ok'); setDerniere(Date.now()); recevoir(r.contenu, true); return true; }
+    setEtat('erreur');
+    return false;
+  }, [recevoir]);
+
+  const retirerOeuvre = useCallback<StudioCtx['retirerOeuvre']>(async id => {
+    if (!cle.current) return false;
+    const r = await supprimerOeuvre(cle.current, id);
+    if (r.ok) { recevoir(r.contenu); setEtat('ok'); setDerniere(Date.now()); return true; }
+    setEtat('erreur');
+    return false;
+  }, [recevoir]);
+
+  const enregistrerCarnet = useCallback<StudioCtx['enregistrerCarnet']>(async notes => {
+    if (!cle.current) return false;
+    setCarnet({ notes });
+    setEtat('envoi');
+    const r = await sauverCarnet(cle.current, notes);
+    if (r.ok) { setEtat('ok'); setDerniere(Date.now()); setCarnet(normaliserCarnet(r.carnet)); return true; }
+    setEtat('erreur');
+    return false;
+  }, []);
+
+  const envoyerIdee = useCallback<StudioCtx['envoyerIdee']>(async (texte, source) => {
+    if (!cle.current) return false;
+    const r = await ajouterIdee(cle.current, texte, source);
+    if (!r.ok) return false;
+    setIdees(normaliserIdees(r.idees));
+    return true;
+  }, []);
+
+  const changerEtatIdee = useCallback<StudioCtx['changerEtatIdee']>(async (id, patch) => {
+    if (!cle.current) return false;
+    setIdees(l => (patch.supprimer ? l.filter(i => i.id !== id) : l.map(i => (i.id === id ? { ...i, ...(patch.fait !== undefined ? { fait: patch.fait } : {}) } : i))));
+    const r = await majIdee(cle.current, id, patch);
+    if (!r.ok) return false;
+    setIdees(normaliserIdees(r.idees));
+    return true;
+  }, []);
+
+  const nouvelleCle = useCallback<StudioCtx['nouvelleCle']>(async nouvelle => {
+    if (!cle.current) return false;
+    const r = await changerCle(cle.current, nouvelle);
+    if (!r.ok) return false;
+    cle.current = nouvelle;
+    const m = cleMemorisee();
+    memoriserCle(nouvelle, m?.durable ?? false);
+    return true;
+  }, []);
+
+  const planete = useCallback<StudioCtx['planete']>(async corps => {
+    if (!cle.current) return { ok: false, err: 'cle' };
+    return reglagesPlanete(cle.current, corps);
+  }, []);
+
+  const avecCle = useCallback(<T,>(f: (c: string) => Promise<T>): Promise<T | Echec> => (cle.current ? f(cle.current) : Promise.resolve({ ok: false, err: 'cle' } as Echec)), []);
+  const assistante = useCallback<StudioCtx['assistante']>(async (corps, signal) => {
+    if (!cle.current) return { ok: false, err: 'cle' };
+    return demanderAssistante(cle.current, corps, signal);
+  }, []);
+
+  const setEdition = useCallback((b: boolean) => { setEditionEtat(b); if (!b) void envoyer(); }, [envoyer]);
+
+  // Avant de quitter la page, on termine l'enregistrement en cours.
+  useEffect(() => {
+    const quitter = () => { void envoyer(); };
+    document.addEventListener('visibilitychange', quitter);
+    window.addEventListener('pagehide', quitter);
+    return () => { document.removeEventListener('visibilitychange', quitter); window.removeEventListener('pagehide', quitter); };
+  }, [envoyer]);
+
+  const valeur = useMemo<StudioCtx>(() => ({
+    contenu, charge, indisponible, admin, edition, setEdition, carnet, idees, etat, derniereSauvegarde,
+    ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete, assistante, avecCle,
+  }), [contenu, charge, indisponible, admin, edition, setEdition, carnet, idees, etat, derniereSauvegarde, ouvrir, fermer, patcher, texte, ecrireTexte, ajouterOeuvre, modifierOeuvres, retirerOeuvre, enregistrerCarnet, envoyerIdee, changerEtatIdee, nouvelleCle, planete, assistante, avecCle]);
+
+  return <Ctx.Provider value={valeur}>{children}</Ctx.Provider>;
+}
+
+/**
+ * Texte du site que Joanna peut réécrire elle-même.
+ * Hors édition : un texte normal. En édition : on clique et on tape, Entrée valide, Échap annule.
+ */
+export function Ed({ k, def, as, className }: { k: string; def: string; as?: ElementType; className?: string }) {
+  const { contenu, edition, ecrireTexte } = useStudio();
+  const Balise = (as ?? 'span') as ElementType;
+  const valeur = k.startsWith('site.') ? ((contenu.site as unknown as Record<string, string>)[k.slice(5)] || def) : (contenu.textes[k] ?? def);
+  if (!edition) return <Balise className={className}>{valeur}</Balise>;
+  const touche = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+    if (e.key === 'Escape') { e.currentTarget.textContent = valeur; e.currentTarget.blur(); }
+    e.stopPropagation();
+  };
+  return (
+    <Balise
+      className={`${className ?? ''} ed-champ`.trim()}
+      contentEditable
+      suppressContentEditableWarning
+      spellCheck
+      role="textbox"
+      aria-label="Texte modifiable"
+      data-ed={k}
+      onKeyDown={touche}
+      onKeyUp={(e: KeyboardEvent<HTMLElement>) => e.stopPropagation()}
+      onClick={(e: MouseEvent<HTMLElement>) => e.stopPropagation()}
+      onBlur={(e: FocusEvent<HTMLElement>) => { const t = (e.currentTarget.textContent ?? '').trim(); if (t !== valeur) ecrireTexte(k, t, def); }}
+    >{valeur}</Balise>
+  );
+}
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useStudio } from './Studio';
+import './retouche-psd.css';
+
+const SessionPSD = createContext<{ ouvrir: () => void; ouverte: boolean } | null>(null);
+export function useSessionPSD() {
+  const session = useContext(SessionPSD);
+  if (!session) throw new Error('La session PSD doit être dans SessionPSDProvider.');
+  return session;
+}
+
+/** Monté au-dessus des routes : réduire ou changer de rubrique ne détruit jamais l'iframe. */
+export function SessionPSDProvider({ children }: { children: ReactNode }) {
+  const { admin } = useStudio();
+  const [ouverte, setOuverte] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [confirmation, setConfirmation] = useState(false);
+  const [message, setMessage] = useState('');
+  const espace = useRef<HTMLDivElement>(null);
+  const boutonReduire = useRef<HTMLButtonElement>(null);
+  const boutonReprendre = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (!admin) { setOuverte(false); setVisible(false); setConfirmation(false); } }, [admin]);
+  useEffect(() => {
+    if (!ouverte || !admin) return;
+    const prevenir = (e: BeforeUnloadEvent) => { e.preventDefault(); };
+    window.addEventListener('beforeunload', prevenir);
+    return () => window.removeEventListener('beforeunload', prevenir);
+  }, [ouverte, admin]);
+  useEffect(() => {
+    if (!ouverte) return;
+    if (visible) boutonReduire.current?.focus(); else boutonReprendre.current?.focus();
+  }, [visible, ouverte]);
+  const agrandir = async () => {
+    try {
+      if (!espace.current?.requestFullscreen) throw new Error('indisponible');
+      await espace.current.requestFullscreen();
+    } catch { setMessage('Le plein écran n’est pas disponible sur ce navigateur.'); }
+  };
+  const reduire = async (): Promise<boolean> => {
+    if (document.fullscreenElement === espace.current) {
+      try { await document.exitFullscreen(); }
+      catch { setMessage('Quitte le plein écran avant de réduire l’éditeur.'); return false; }
+    }
+    setVisible(false); return true;
+  };
+  const terminer = async () => {
+    if (!await reduire()) return;
+    setOuverte(false); setConfirmation(false); setMessage('');
+  };
+  return <SessionPSD.Provider value={{ ouverte: ouverte && admin, ouvrir: () => { if (admin) { setOuverte(true); setVisible(true); } } }}>
+    {children}
+    {admin && ouverte && <>
+      {!visible && <button type="button" ref={boutonReprendre} className="session-psd-reprendre" onClick={() => setVisible(true)}>Reprendre mon PSD</button>}
+      <div className="session-psd-fenetre" hidden={!visible} role="dialog" aria-modal="false" aria-label="Session Photopea" ref={espace}>
+        <header><strong>Retouche PSD</strong><div className="session-psd-commandes">
+          <button type="button" onClick={() => void agrandir()}>Plein écran</button>
+          <button type="button" ref={boutonReduire} onClick={() => void reduire()}>Réduire et garder ouvert</button>
+          <button type="button" onClick={() => setConfirmation(true)}>Fermer l’éditeur</button>
+        </div></header>
+        <p>Réduis l’éditeur pour changer de rubrique sans perdre tes documents. Télécharge ton PSD avant de fermer, de verrouiller la chambre ou de quitter le site.</p>
+        {confirmation && <div className="retouche-psd-confirmation" role="group" aria-label="Fermer Photopea">
+          <p>As-tu téléchargé ton travail ? Les documents ouverts ne seront pas conservés après fermeture.</p>
+          <button type="button" onClick={() => void terminer()}>Fermer l’éditeur maintenant</button>
+          <button type="button" onClick={() => setConfirmation(false)}>Continuer à travailler</button>
+        </div>}
+        <iframe src="https://www.photopea.com/" title="Photopea — retouche PSD et calques" sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-modals" allow="fullscreen" allowFullScreen referrerPolicy="no-referrer" />
+        <span role="status">{message}</span>
+      </div>
+    </>}
+  </SessionPSD.Provider>;
+}
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as EvClavier, type ReactNode } from 'react';
+import { PLAQUES, type AmbianceDecor } from '../decor/DecorPeint';
+import './portail-dimensions.css';
+
+/**
+ * Le portail des dimensions (validé par Codex le 29 octobre 2026).
+ * Cinq châssis de théâtre, un par dimension, chacun avec son tableau et son vivant en miniature.
+ * - Survol, toucher, focus ou flèches : la dimension s'ouvre en aperçu. Rien ne change encore.
+ * - Seul le bouton d'entrée confirme. Sur la dimension actuelle : « Rester dans… », sans effet rejoué.
+ * - Entrée : le châssis choisi s'agrandit jusqu'au plein écran (0,58 s, puis un temps de pose), et la dimension prend le relais
+ *   (son propre effet d'entrée). En pause ou en mouvement réduit : changement immédiat, miniatures figées.
+ */
+export const ORDRE_DIMENSIONS: AmbianceDecor[] = ['nuit', 'nexus', 'glace', 'sakura', 'bureau'];
+const TEXTES: Record<AmbianceDecor, { phrase: string; vie: string; entrer: string; rester: string }> = {
+  nuit: { phrase: 'La pluie d’étoiles filantes du cosmos de Kami, comme au premier jour.', vie: 'pluie d’étoiles filantes, étincelles, constellations ; une étoile part de là où tu cliques.', entrer: 'Entrer sous les étoiles', rester: 'Rester sous les étoiles' },
+  nexus: { phrase: 'Planète de papier et maisons-studios.', vie: 'pluie de signes, portail qui s’ouvre, la Planète Kami.', entrer: 'Ouvrir le Nexus', rester: 'Rester dans le Nexus' },
+  glace: { phrase: 'Glacier de papier et lune froide.', vie: 'le gel envahit l’écran à l’entrée, le givre suit ta souris, neige, cristaux, l’Igloo des offres.', entrer: 'Entrer dans la Glace', rester: 'Rester dans la Glace' },
+  sakura: { phrase: 'Jardin de cerisiers au crépuscule.', vie: 'pétales, carpes koï qui suivent ton doigt, lucioles, l’Arbre de Kami.', entrer: 'Entrer dans Sakura', rester: 'Rester dans Sakura' },
+  bureau: { phrase: 'Studio de production au crépuscule. Sobre, pour lire et décider.', vie: 'la lumière du soir à travers le verre. Aucun effet.', entrer: 'Passer au Bureau', rester: 'Rester au Bureau' },
+};
+/** Durée de l'agrandissement du châssis choisi jusqu'au plein écran. */
+export const DUREE_ENTREE = 760;
+
+const media = (a: AmbianceDecor) => `${import.meta.env.BASE_URL}media/v2/${a}.webp?v=20261029b`;
+const reduit = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
+
+/** Graines déterministes : les miniatures sont identiques d'une ouverture à l'autre. */
+function semis(n: number, graine: number) {
+  let s = graine; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: n }, () => ({ x: r() * 100, y: r() * 100, d: r(), v: r() }));
+}
+const ETOILES = semis(36, 7), FILANTES = semis(5, 17), FLOCONS = semis(30, 11), PETALES = semis(22, 13);
+
+function Vivant({ a }: { a: AmbianceDecor }) {
+  if (a === 'nuit') return <span className="pd-vie pd-v-nuit">{ETOILES.map((p, i) => <i key={i} style={{ left: `${p.x}%`, top: `${p.y * .8}%`, animationDelay: `${-p.d * 3}s` }} />)}{FILANTES.map((p, i) => <b key={i} style={{ left: `${40 + p.x * .6}%`, top: `${p.y * .5}%`, animationDelay: `${p.d * 4}s` }} />)}</span>;
+  if (a === 'glace') return <span className="pd-vie pd-v-glace">{FLOCONS.map((p, i) => <i key={i} style={{ left: `${p.x}%`, animationDelay: `${-p.d * 7}s`, animationDuration: `${5 + p.v * 5}s` }} />)}</span>;
+  if (a === 'sakura') return <span className="pd-vie pd-v-sakura">{PETALES.map((p, i) => <i key={i} style={{ left: `${p.x}%`, animationDelay: `${-p.d * 8}s`, animationDuration: `${6 + p.v * 6}s` }} />)}</span>;
+  return <span className={`pd-vie pd-v-${a}`} />;
+}
+
+export function PortailDimensions({ titreId, ambiance, pause, onAmbiance, onFermer, reglages }: {
+  titreId: string;
+  ambiance: AmbianceDecor;
+  pause: boolean;
+  onAmbiance: (a: AmbianceDecor) => void;
+  onFermer: () => void;
+  /** La rangée de réglages (Papier clair, pause, son, présentation…), rendue par le tiroir. */
+  reglages: ReactNode;
+}) {
+  const [apercu, setApercu] = useState<AmbianceDecor>(ambiance);
+  const [entree, setEntree] = useState<{ a: AmbianceDecor; cadre: { top: number; left: number; width: number; height: number }; plein: boolean } | null>(null);
+  const [reglagesTel, setReglagesTel] = useState(false);
+  const minuteurs = useRef<number[]>([]);
+  const chassis = useRef<Partial<Record<AmbianceDecor, HTMLLIElement | null>>>({});
+  const panneauReglages = useRef<HTMLDivElement>(null);
+  const apercus = useRef<Partial<Record<AmbianceDecor, HTMLButtonElement | null>>>({});
+  // Onglet masqué : les miniatures se figent aussi.
+  const [cache, setCache] = useState(() => typeof document !== 'undefined' && document.hidden);
+  useEffect(() => { const v = () => setCache(document.hidden); document.addEventListener('visibilitychange', v); return () => document.removeEventListener('visibilitychange', v); }, []);
+  useEffect(() => () => { for (const m of minuteurs.current) clearTimeout(m); }, []);
+
+  const entrer = (a: AmbianceDecor) => {
+    if (entree) return;
+    if (a === ambiance) { onFermer(); return; } // « Rester dans… » : aucun effet rejoué
+    const el = chassis.current[a];
+    if (pause || reduit() || !el) { onAmbiance(a); onFermer(); return; }
+    const r = el.getBoundingClientRect();
+    setEntree({ a, cadre: { top: r.top, left: r.left, width: r.width, height: r.height }, plein: false });
+    // Deux images plus tard, le châssis part vers le plein écran (la transition CSS fait le reste).
+    requestAnimationFrame(() => requestAnimationFrame(() => setEntree(e => e && { ...e, plein: true })));
+    minuteurs.current.push(window.setTimeout(() => { onAmbiance(a); onFermer(); }, DUREE_ENTREE));
+  };
+
+  const fleches = (e: EvClavier, i: number) => {
+    const pas = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!pas) return;
+    e.preventDefault();
+    const suivant = ORDRE_DIMENSIONS[(i + pas + ORDRE_DIMENSIONS.length) % ORDRE_DIMENSIONS.length]!;
+    setApercu(suivant);
+    apercus.current[suivant]?.focus();
+  };
+
+  return (
+    <div className={`pd${pause || cache ? ' pd--fige' : ''}`}>
+      {/* Barre d'en-tête : collante au téléphone, « Fermer » et « Réglages » restent toujours accessibles. */}
+      <div className="pd-tete">
+        <h2 id={titreId}>Choisir une dimension</h2>
+        <p>Chaque dimension change le décor, la lumière et ce qui vit derrière tes offres. Choisis-en une pour y entrer.</p>
+        <button type="button" className="pd-btn pd-btn-reglages" aria-expanded={reglagesTel} aria-controls={`${titreId}-reglages`} onClick={() => setReglagesTel(v => { if (!v) requestAnimationFrame(() => panneauReglages.current?.querySelector<HTMLElement>('button, [href]')?.focus()); return !v; })}>Réglages</button>
+        <button type="button" className="pd-btn ambiance-fermer" onClick={onFermer}>Fermer</button>
+      </div>
+      {/* Chaque châssis : un bouton d'aperçu (aria-expanded) et, à côté, son détail avec le bouton d'entrée.
+          L'aperçu exploré est distinct de la dimension appliquée (« Dimension actuelle »). */}
+      <ul className="pd-chassis" aria-label="Dimensions">
+        {ORDRE_DIMENSIONS.map((a, i) => {
+          const ouvert = apercu === a, actuelle = ambiance === a, t = TEXTES[a], detail = `${titreId}-${a}`;
+          return (
+            <li key={a} ref={el => { chassis.current[a] = el; }}
+              className={`pd-dim${ouvert ? ' est-ouvert' : ''}${actuelle ? ' est-actuelle' : ''}`}
+              onMouseEnter={() => setApercu(a)}>
+              <span className="pd-plaque" aria-hidden="true" style={{ backgroundImage: `url("${media(a)}")`, '--cadrage': PLAQUES[a].cadrage, '--cadrage-tel': PLAQUES[a].cadrageTelephone } as CSSProperties} />
+              <Vivant a={a} />
+              <button type="button" ref={el => { apercus.current[a] = el; }} className="pd-apercu" data-ambiance={a}
+                aria-expanded={ouvert} aria-controls={detail}
+                onFocus={() => setApercu(a)} onClick={() => setApercu(a)} onKeyDown={e => fleches(e, i)}>
+                <span className="sr-only">Aperçu : {PLAQUES[a].nom}{actuelle ? ', dimension actuelle' : ''}</span>
+              </button>
+              <div className="pd-texte" id={detail}>
+                {actuelle && <span className="pd-etat" aria-hidden="true">Dimension actuelle</span>}
+                <span className="pd-nom" aria-hidden="true">{PLAQUES[a].nom}</span>
+                <div className="pd-plus" hidden={!ouvert}>
+                  <div>
+                    <p className="pd-phrase">{t.phrase}</p>
+                    <p className="pd-vit">Ce qui vit ici : {t.vie}</p>
+                    <button type="button" className="pd-btn pd-entrer" onClick={() => entrer(a)}>
+                      {actuelle ? t.rester : t.entrer}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {/* Après les châssis dans l'ordre du clavier (rangée du bas sur ordinateur). Au téléphone, le panneau
+          s'affiche sous l'en-tête et reçoit le focus quand on l'ouvre. */}
+      <div id={`${titreId}-reglages`} ref={panneauReglages} className={`pd-reglages${reglagesTel ? ' est-ouvert' : ''}`}>{reglages}</div>
+      {entree && (
+        <div className={`pd-entree${entree.plein ? ' est-plein' : ''}`} aria-hidden="true"
+          style={entree.plein ? undefined : { top: entree.cadre.top, left: entree.cadre.left, width: entree.cadre.width, height: entree.cadre.height }}>
+          <span className="pd-plaque" style={{ backgroundImage: `url("${media(entree.a)}")`, '--cadrage': PLAQUES[entree.a].cadrage, '--cadrage-tel': PLAQUES[entree.a].cadrageTelephone } as CSSProperties} />
+          <span className="pd-entree-nom">{PLAQUES[entree.a].nom}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import './decor-peint.css';
+
+/**
+ * Lot L4 de la V2 : le plateau peint.
+ * Une plaque peinte (papier découpé, GenTube) et son plan avant, découpé dans la même image
+ * le long de sa propre crête : même matière, même lumière. Le plan avant suit le pointeur
+ * un peu plus vite que la plaque (profondeur multiplane).
+ *
+ * Le décor ne gère ni les offres ni la navigation. Il reçoit l'ambiance, la pause et respecte
+ * le mouvement réduit ; il expose sa lumière, son accent et son ombre en variables CSS
+ * (--decor-lumiere, --decor-accent, --decor-ombre) sur la racine du document, pour que les
+ * feuilles d'offres reçoivent la même lumière.
+ */
+export type AmbianceDecor = 'nuit' | 'nexus' | 'glace' | 'sakura' | 'bureau';
+
+/** Bureau : une photographie d'architecture, immobile. Pas de plan avant, pas de parallaxe, pas de châssis. */
+export const estPhotographie = (a: AmbianceDecor) => a === 'bureau';
+
+export interface PlaqueDecor {
+  nom: string;
+  /** Cadrage de la plaque, bureau puis téléphone (object-position). */
+  cadrage: string;
+  cadrageTelephone: string;
+  lumiere: string;
+  accent: string;
+  ombre: string;
+}
+
+export const PLAQUES: Record<AmbianceDecor, PlaqueDecor> = {
+  // « Étoiles filantes » : le cosmos d'origine du site (demande du propriétaire, 29 oct. 2026). L'identifiant reste « nuit »
+  // pour garder les préférences enregistrées ; le tableau est une image du ciel vivant, sans plan avant.
+  nuit: { nom: 'Étoiles filantes', cadrage: '50% 50%', cadrageTelephone: '50% 50%', lumiere: '#C9B8FF', accent: '#EDE7FF', ombre: '#07061A' },
+  nexus: { nom: 'Nexus', cadrage: '4% 70%', cadrageTelephone: '84% 58%', lumiere: '#FF5A3C', accent: '#FF8A6B', ombre: '#120201' },
+  glace: { nom: 'Glace', cadrage: '70% 60%', cadrageTelephone: '94% 56%', lumiere: '#8FE8F0', accent: '#E8F4FF', ombre: '#04122A' },
+  sakura: { nom: 'Sakura', cadrage: '60% 62%', cadrageTelephone: '88% 58%', lumiere: '#F3C9E6', accent: '#F7B8D0', ombre: '#170A2A' },
+  bureau: { nom: 'Bureau', cadrage: '50% 55%', cadrageTelephone: '80% 50%', lumiere: '#E3B26B', accent: '#F2EEE6', ombre: '#0B0C10' },
+};
+
+/** Durée du changement de décor (châssis de théâtre), dessiné à 12 images par seconde. */
+export const DUREE_CHASSIS = 750;
+
+// ?v : les tableaux changent parfois (29 oct. : étoiles filantes sans traînées peintes) ; le paramètre évite une image en cache.
+const media = (fichier: string) => `${import.meta.env.BASE_URL}media/v2/${fichier}?v=20261029b`;
+
+function requeteMouvement(): MediaQueryList | null {
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)'); } catch { return null; }
+}
+
+/** Préférence « mouvement réduit », suivie en direct : un changement en cours de session s'applique tout de suite. */
+function useMouvementReduit(): boolean {
+  const [reduit, setReduit] = useState(() => requeteMouvement()?.matches ?? false);
+  useEffect(() => {
+    const q = requeteMouvement(); if (!q) return;
+    const suivre = () => setReduit(q.matches);
+    suivre();
+    q.addEventListener?.('change', suivre);
+    return () => q.removeEventListener?.('change', suivre);
+  }, []);
+  return reduit;
+import { lazy, Suspense, useMemo, useState, type RefObject } from 'react';
+import { CATEGORIES, CONTENU_DEFAUT, lecteurDepuisLien, lienSur, type CatId } from './api';
+import { Ed, useStudio } from './Studio';
+import { FeuxDeFee, Polaroid, Sceau, Visionneuse } from './Decors';
+
+const TableLumineuse = lazy(() => import('./TableLumineuse'));
+const PoseCle = lazy(() => import('./PoseCle'));
+
+// La table lumineuse apparaît dès qu'elle est prête (mettre TABLE_PRETE à true).
+const TABLE_PRETE = true;
+const ONGLETS = ([
+  ['', 'Le mur'],
+  ['table', 'Table lumineuse'],
+  ['pose-cle', 'Pose clé (jeu)'],
+  ['commissions', 'Commissions'],
+  ['apropos', 'À propos'],
+] as const).filter(([id]) => id !== 'table' || TABLE_PRETE);
+
+function Showreel({ url }: { url: string }) {
+  const [actif, setActif] = useState(false);
+  const lecteur = lecteurDepuisLien(url);
+  if (!lecteur) {
+    return <a className="showreel showreel-lien" href={lienSur(url)} target="_blank" rel="noopener noreferrer"><span className="showreel-play">▶</span><span><strong>Voir le showreel</strong><small>S’ouvre dans un nouvel onglet</small></span></a>;
+  }
+  return (
+    <figure className="showreel">
+      {actif
+        ? <iframe src={lecteur.src} title="Showreel de Kami" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+        : <button type="button" className="showreel-bouton" onClick={() => setActif(true)}><span className="showreel-play">▶</span><span><strong>Showreel</strong><small>Lancer la vidéo ({lecteur.fournisseur === 'vimeo' ? 'Vimeo' : 'YouTube'})</small></span></button>}
+    </figure>
+  );
+}
+
+function Mur() {
+  const { contenu, admin } = useStudio();
+  const publics = useMemo(() => contenu.mur.filter(m => m.public), [contenu.mur]);
+  const [filtre, setFiltre] = useState<CatId | 'tout'>('tout');
+  const [ouvert, setOuvert] = useState<number | null>(null);
+  const presentes = CATEGORIES.filter(c => publics.some(m => m.cat === c.id));
+  const visibles = filtre === 'tout' ? publics : publics.filter(m => m.cat === filtre);
+  const reel = lienSur(contenu.site.liens.reel);
+  return (
+    <section aria-label="Le mur d’œuvres">
+      {reel && <Showreel url={reel} />}
+      {publics.length > 0 && (
+        <div className="atelier-filtres" role="group" aria-label="Filtrer par univers">
+          <button type="button" className={filtre === 'tout' ? 'is-active' : ''} aria-pressed={filtre === 'tout'} onClick={() => setFiltre('tout')}>Tout <b>{publics.length}</b></button>
+          {presentes.map(c => (
+            <button key={c.id} type="button" className={filtre === c.id ? 'is-active' : ''} aria-pressed={filtre === c.id} onClick={() => setFiltre(c.id)}>
+              <span aria-hidden="true">{c.signe}</span> {c.nom} <b>{publics.filter(m => m.cat === c.id).length}</b>
+            </button>
+          ))}
+        </div>
+      )}
+      {visibles.length > 0 ? (
+        <div className="mur">
+          {visibles.map((m, i) => <Polaroid key={m.id} item={m} onOuvrir={() => setOuvert(i)} />)}
+        </div>
+      ) : (
+        <div className="mur-vide">
+          <Sceau className="mur-vide-sceau" />
+          <h2><Ed k="atelier.vide.titre" def="Les premières pièces arrivent" /></h2>
+          <p><Ed k="atelier.vide.texte" def="Dessins, cosplays, essais d’animation : ce mur se remplit au rythme de Kami." as="span" /></p>
+          {admin && <a className="btn primary" href="#chambre">Épingler ma première œuvre</a>}
+        </div>
+      )}
+      {ouvert !== null && <Visionneuse items={visibles} index={ouvert} onFermer={() => setOuvert(null)} onChanger={setOuvert} />}
+    </section>
+  );
+}
+
+function Commissions() {
+  const { contenu } = useStudio();
+  const c = contenu.commissions;
+  const insta = lienSur(contenu.site.liens.instagram);
+  const mail = contenu.site.liens.email;
+  return (
+    <section className="commissions" aria-label="Commissions">
+      <div className={`commissions-etat ${c.ouvert ? 'est-ouvert' : 'est-ferme'}`}>
+        <span className="commissions-voyant" aria-hidden="true" />
+        <div>
+          <strong>{c.ouvert ? 'Commissions ouvertes' : 'Commissions fermées pour le moment'}</strong>
+          {c.places && <small>{c.places}</small>}
+        </div>
+      </div>
+      {c.intro && <p className="commissions-intro">{c.intro}</p>}
+      {c.tarifs.length > 0 && (
+        <ul className="tarifs">
+          {c.tarifs.map(t => (
+            <li key={t.id}><div><h3>{t.titre}</h3>{t.note && <p>{t.note}</p>}</div><strong>{t.prix}</strong></li>
+          ))}
+        </ul>
+      )}
+      {c.conditions && <div className="panel commissions-conditions"><h3>Avant de commander</h3><p>{c.conditions}</p></div>}
+      {!c.intro && c.tarifs.length === 0 && !c.conditions && (
+        <p className="muted">Les tarifs seront affichés ici dès que Kami les aura posés.</p>
+      )}
+      <div className="commissions-actions">
+        {insta && <a className="btn primary" href={insta} target="_blank" rel="noopener noreferrer">Écrire sur Instagram</a>}
+        {mail && <a className="btn" href={`mailto:${mail}`}>{mail}</a>}
+      </div>
+    </section>
+  );
+}
+
+function Apropos() {
+  const { contenu } = useStudio();
+  const s = contenu.site;
+  return (
+    <section className="apropos" aria-label="À propos">
+      <div className="panel">
+        <h2><Ed k="atelier.apropos.titre" def="À propos" /></h2>
+        {s.bio
+          ? s.bio.split(/\n{2,}/).map((p, i) => <p key={i} className="apropos-texte">{p}</p>)
+          : <p className="muted"><Ed k="atelier.apropos.vide" def="Kami n’a pas encore écrit sa présentation." /></p>}
+        {s.dispo && <p className="apropos-dispo"><span aria-hidden="true">✦</span> {s.dispo}</p>}
+      </div>
+      <div className="panel apropos-cv">
+        <h2>Parcours</h2>
+        <p>Ses productions, ses logiciels et ses spécialités sont réunis dans le profil.</p>

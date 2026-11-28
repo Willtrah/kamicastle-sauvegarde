@@ -1,0 +1,57 @@
+﻿horodatage_utc;type;url;statut;details
+2026-11-10 13:58:36;reel;https://www.instagram.com/reel/Dfj_FGsTAVB/;echec;"Extracting cookies from chrome
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info"
+2026-11-10 13:58:38;reel;https://www.instagram.com/reel/DfeYDsmR91O/;echec;"Extracting cookies from chrome
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info"
+2026-11-10 13:58:39;reel;https://www.instagram.com/reel/Dd-jyhsuzCo/;echec;"Extracting cookies from chrome
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info"
+2026-11-10 13:58:40;reel;https://www.instagram.com/reel/DfW-F-foqaB/;echec;"Extracting cookies from chrome
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info"
+2026-11-10 13:58:41;reel;https://www.instagram.com/reel/DfS2zN8oPg-/;echec;"Extracting cookies from chrome
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info
+ERROR: Could not copy Chrome cookie database. See  https://github.com/yt-dlp/yt-dlp/issues/7271  for more info"
+2026-11-10 14:03:21;reel;https://www.instagram.com/reel/Dfj_FGsTAVB/;echec;"Extracting cookies from firefox
+ERROR: could not find firefox cookies database in 'C:\\Users\\SaidiFamily\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles', 'C:\\Users\\SaidiFamily\\AppData\\Local\\Packages\\Mozilla.Firefox_n80bbvh6b1yt2\\LocalCache\\Roaming\\Mozilla\\Firefox\\Profiles'"
+2026-11-10 14:03:22;reel;https://www.instagram.com/reel/DfeYDsmR91O/;echec;"Extracting cookies from firefox
+ERROR: could not find firefox cookies database in 'C:\\Users\\SaidiFamily\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles', 'C:\\Users\\SaidiFamily\\AppData\\Local\\Packages\\Mozilla.Firefox_n80bbvh6b1yt2\\LocalCache\\Roaming\\Mozilla\\Firefox\\Profiles'"
+2026-11-10 14:03:22;reel;https://www.instagram.com/reel/Dd-jyhsuzCo/;echec;"Extracting cookies from firefox
+ERROR: could not find firefox cookies database in 'C:\\Users\\SaidiFamily\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles', 'C:\\Users\\SaidiFamily\\AppData\\Local\\Packages\\Mozilla.Firefox_n80bbvh6b1yt2\\LocalCache\\Roaming\\Mozilla\\Firefox\\Profiles'"
+2026-11-10 14:03:23;reel;https://www.instagram.com/reel/DfW-F-foqaB/;echec;"Extracting cookies from firefox
+ERROR: could not find firefox cookies database in 'C:\\Users\\SaidiFamily\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles', 'C:\\Users\\SaidiFamily\\AppData\\Local\\Packages\\Mozilla.Firefox_n80bbvh6b1yt2\\LocalCache\\Roaming\\Mozilla\\Firefox\\Profiles'"
+2026-11-10 14:03:24;reel;https://www.instagram.com/reel/DfS2zN8oPg-/;echec;"Extracting cookies from firefox
+ERROR: could not find firefox cookies database in 'C:\\Users\\SaidiFamily\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles', 'C:\\Users\\SaidiFamily\\AppData\\Local\\Packages\\Mozilla.Firefox_n80bbvh6b1yt2\\LocalCache\\Roaming\\Mozilla\\Firefox\\Profiles'"
+2026-11-10 14:07:35;reel;https://www.instagram.com/reel/Dfj_FGsTAVB/;ok_ou_deja_telecharge;
+2026-11-10 14:07:57;reel;https://www.instagram.com/reel/DfeYDsmR91O/;ok_ou_deja_telecharge;
+2026-11-10 14:08:14;reel;https://www.instagram.com/reel/Dd-jyhsuzCo/;ok_ou_deja_telecharge;
+2026-11-10 14:08:36;reel;https://www.instagram.com/reel/DfW-F-foqaB/;ok_ou_deja_telecharge;
+2026-11-10 14:09:01;reel;https://www.instagram.com/reel/DfS2zN8oPg-/;ok_ou_deja_telecharge;
+2026-11-10 14:09:24;reel;https://www.instagram.com/reel/Dfgw-2iTd-h/;ok_ou_deja_telecharge;
+2026-11-10 14:09:41;reel;https://www.instagram.com/reel/DeV-dlAqbYZ/;ok_ou_deja_telecharge;
+2026-11-10 14:10:04;reel;https://www.instagram.com/reel/Dd_OlpNIjCH/;ok_ou_deja_telecharge;
+2026-11-10 14:10:22;reel;https://www.instagram.com/reel/DfIAhPguQCd/;ok_ou_deja_telecharge;
+2026-11-10 14:10:49;reel;https://www.instagram.com/reel/DfSX0a6uIcT/;ok_ou_deja_telecharge;
+2026-11-10 14:11:09;reel;https://www.instagram.com/reel/DfZ9kb8A4xl/;ok_ou_deja_telecharge;
+2026-11-10 14:11:18;reel;https://www.instagram.com/reel/Derdzbogbe2/;echec;"ing webpage
+ERROR: [Instagram] Derdzbogbe2: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= "
+2026-11-10 14:11:36;reel;https://www.instagram.com/reel/DekOVT2s44h/;ok_ou_deja_telecharge;
+2026-11-10 14:11:52;reel;https://www.instagram.com/reel/De0ksautmUQ/;ok_ou_deja_telecharge;
+2026-11-10 14:12:10;reel;https://www.instagram.com/reel/DfP2cybj42i/;ok_ou_deja_telecharge;
+2026-11-10 14:12:30;reel;https://www.instagram.com/reel/DfhJ2cNuzY4/;ok_ou_deja_telecharge;
+2026-11-10 14:12:46;reel;https://www.instagram.com/reel/Dcq1q4uMfPB/;ok_ou_deja_telecharge;
+2026-11-10 14:13:06;reel;https://www.instagram.com/reel/Dffm048k6tS/;ok_ou_deja_telecharge;
+2026-11-10 14:13:26;reel;https://www.instagram.com/reel/DfM5a5Bte_M/;ok_ou_deja_telecharge;
+2026-11-10 14:13:43;reel;https://www.instagram.com/reel/DfAdsppxp1L/;ok_ou_deja_telecharge;
+2026-11-10 14:14:00;reel;https://www.instagram.com/reel/DfVSMuGM1EP/;ok_ou_deja_telecharge;
+2026-11-10 14:14:16;reel;https://www.instagram.com/reel/DfaP0yckqZW/;ok_ou_deja_telecharge;
+2026-11-10 14:14:32;reel;https://www.instagram.com/reel/DfaREhwuKv4/;ok_ou_deja_telecharge;
+2026-11-10 14:14:53;reel;https://www.instagram.com/reel/DfXoKHusl6w/;ok_ou_deja_telecharge;
+2026-11-10 14:15:12;reel;https://www.instagram.com/reel/DfFqTgttb_C/;ok_ou_deja_telecharge;
+2026-11-10 14:15:29;reel;https://www.instagram.com/reel/Dd_O9cyvT_k/;ok_ou_deja_telecharge;
+2026-11-10 14:15:47;reel;https://www.instagram.com/reel/DfRwdvPu1Qb/;ok_ou_deja_telecharge;
+2026-11-10 14:16:07;reel;https://www.instagram.com/reel/DfX0rVrJoED/;ok_ou_deja_telecharge;
+2026-11-10 14:16:27;reel;https://www.instagram.com/reel/DfPfJKDD_GI/;ok_ou_deja_telecharge;
+2026-11-10 14:16:41;reel;https://www.instagram.com/reel/DfKaq6FthYJ/;ok_ou_deja_telecharge;

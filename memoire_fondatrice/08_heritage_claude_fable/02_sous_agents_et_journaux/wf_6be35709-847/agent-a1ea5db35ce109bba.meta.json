@@ -1,0 +1,1 @@
+{"agentType":"workflow-subagent","isBuiltIn":true,"description":"legendes:1","workflowPhase":"Grande lecture","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5"}

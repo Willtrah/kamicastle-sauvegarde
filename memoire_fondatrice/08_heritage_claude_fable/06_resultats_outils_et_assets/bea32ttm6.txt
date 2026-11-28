@@ -1,0 +1,850 @@
+   534 App.tsx
+    15 state.ts
+   111 useVeille.ts
+    74 veille.ts
+   703 studio/CandidaturesGroupe.tsx
+   378 studio/api.ts
+     5 ordre-publication.ts
+   227 ../../shared/types.ts
+    41 utils/cadence-toile.ts
+    73 utils/consultees.test.tsx
+    43 utils/consultees.ts
+   155 utils/sobriete.ts
+   334 utils/sound.ts
+   100 utils/voix-kami.test.ts
+   275 utils/voix-kami.ts
+  3068 total
+     1	import { z } from 'zod';
+     2	import { offreSchema, statutSchema, type Offre, type Statut } from '../../shared/types';
+     3	export const STORAGE_KEY = 'kami-local-v1';
+     4	const schema = z.object({ version: z.literal(1), imports: z.array(offreSchema), statuts: z.record(z.string(), statutSchema), derniereVisite: z.string().nullable() });
+     5	export type EtatLocal = z.infer<typeof schema>;
+     6	export const etatVide = (): EtatLocal => ({ version: 1, imports: [], statuts: {}, derniereVisite: null });
+     7	export function lireEtat(storage: Pick<Storage, 'getItem'>): { etat: EtatLocal; erreur: string | null } {
+     8	  try { const raw = storage.getItem(STORAGE_KEY); if (!raw) return { etat: etatVide(), erreur: null };
+     9	    const etat = schema.parse(JSON.parse(raw)); if (etat.imports.some(o => o.origine !== 'import_manuel')) throw new Error('Origine invalide');
+    10	    return { etat, erreur: null };
+    11	  } catch { return { etat: etatVide(), erreur: 'Données locales illisibles ou stockage indisponible. Elles ont été conservées ; aucun remplacement automatique.' }; }
+    12	}
+    13	export function ecrireEtat(storage: Pick<Storage, 'setItem'>, etat: EtatLocal): void { storage.setItem(STORAGE_KEY, JSON.stringify(schema.parse(etat))); }
+    14	export function avecStatut(etat: EtatLocal, id: string, statut: Statut): EtatLocal { return { ...etat, statuts: { ...etat.statuts, [id]: statut } }; }
+    15	export function avecImport(etat: EtatLocal, offre: Offre): EtatLocal { return { ...etat, imports: [...etat.imports, offre] }; }
+    16	import { useCallback, useEffect, useRef, useState } from 'react';
+    17	import { chargerVeille, demanderRafraichissement, type EtatVeille } from './veille';
+    18	
+    19	export interface VeilleVue {
+    20	  /** Le serveur de veille répond (sinon le site garde les annonces enregistrées à la mise en ligne). */
+    21	  disponible: boolean;
+    22	  maj: string | null;
+    23	  enCours: boolean;
+    24	  nbOffres: number;
+    25	  /** Phrase affichée un instant après une relecture ou un clic sur « Actualiser ». */
+    26	  evenement: string | null;
+    27	}
+    28	
+    29	const VIDE: VeilleVue = { disponible: false, maj: null, enCours: false, nbOffres: 0, evenement: null };
+    30	const accord = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;
+    31	
+    32	/**
+    33	 * Charge la veille au démarrage, demande une relecture si elle date de plus de six heures,
+    34	 * puis suit le résultat : les annonces changent sous les yeux, sans recharger la page.
+    35	 */
+    36	export function useVeille(onEtat: (e: EtatVeille) => void): { vue: VeilleVue; actualiser: () => void } {
+    37	  const [vue, setVue] = useState<VeilleVue>(VIDE);
+    38	  const rappel = useRef(onEtat);
+    39	  useEffect(() => { rappel.current = onEtat; });
+    40	  const controleur = useRef<AbortController | null>(null);
+    41	  const minuteurs = useRef<number[]>([]);
+    42	  const derniere = useRef<{ maj: string | null; ids: Set<string> }>({ maj: null, ids: new Set() });
+    43	
+    44	  const annoncer = useCallback((texte: string) => {
+    45	    setVue(v => ({ ...v, evenement: texte }));
+    46	    minuteurs.current.push(window.setTimeout(() => setVue(v => (v.evenement === texte ? { ...v, evenement: null } : v)), 14000));
+    47	  }, []);
+    48	
+    49	  const appliquer = useCallback((e: EtatVeille, apresRelecture: boolean) => {
+    50	    const ids = new Set(e.offres.offres.map(o => o.id));
+    51	    const avant = derniere.current;
+    52	    let texte: string | null = null;
+    53	    if (apresRelecture && avant.maj !== null) {
+    54	      const nouvelles = [...ids].filter(id => !avant.ids.has(id)).length;
+    55	      const retirees = [...avant.ids].filter(id => !ids.has(id)).length;
+    56	      const nouv = nouvelles ? accord(nouvelles, 'nouvelle annonce', 'nouvelles annonces') : 'aucune nouvelle annonce';
+    57	      const ret = retirees ? `, ${accord(retirees, 'annonce retirée', 'annonces retirées')} (non retrouvées dans cette collecte ; voir l’historique)` : '';
+    58	      texte = nouvelles || retirees ? `Veille actualisée : ${nouv}${ret}.` : 'Veille actualisée : tout est à jour, rien ne change.';
+    59	    }
+    60	    derniere.current = { maj: e.maj, ids };
+    61	    rappel.current(e);
+    62	    setVue({ disponible: true, maj: e.maj, enCours: e.enCours, nbOffres: e.offres.offres.length, evenement: null });
+    63	    if (texte) annoncer(texte);
+    64	  }, [annoncer]);
+    65	
+    66	  /** Revient voir toutes les quelques secondes jusqu'à ce que la relecture soit terminée (environ 10 s en tout). */
+    67	  const suivre = useCallback((signal: AbortSignal, depart: string | null) => {
+    68	    const delais = [6000, 9000, 14000, 20000, 30000, 45000, 60000];
+    69	    const tour = (i: number) => {
+    70	      minuteurs.current.push(window.setTimeout(() => {
+    71	        void chargerVeille(signal).then(e => {
+    72	          if (signal.aborted) return;
+    73	          if (e && e.maj !== depart) { appliquer(e, true); return; }
+    74	          if (i + 1 < delais.length) tour(i + 1);
+    75	          else { setVue(v => ({ ...v, enCours: false })); annoncer('La lecture prend plus de temps que prévu : le site garde les annonces déjà vérifiées.'); }
+    76	        });
+    77	      }, delais[i] ?? 20000));
+    78	    };
+    79	    tour(0);
+    80	  }, [appliquer, annoncer]);
+    81	
+    82	  useEffect(() => {
+    83	    const c = new AbortController();
+    84	    controleur.current = c;
+    85	    void (async () => {
+    86	      const e = await chargerVeille(c.signal);
+    87	      if (c.signal.aborted) return;
+    88	      if (e) {
+    89	        appliquer(e, false);
+    90	        if (e.enCours) { suivre(c.signal, e.maj); return; }
+    91	        if (e.ageSec <= e.intervalle) return;
+    92	      }
+    93	      // Rien de lu encore, ou lecture ancienne : on demande une relecture (le serveur décide s'il y a lieu).
+    94	      const r = await demanderRafraichissement(false, c.signal);
+    95	      if (c.signal.aborted) return;
+    96	      if (r === 'demarre' || r === 'en_cours') {
+    97	        setVue(v => ({ ...v, disponible: true, enCours: true }));
+    98	        suivre(c.signal, e?.maj ?? null);
+    99	      }
+   100	    })();
+   101	    return () => {
+   102	      c.abort();
+   103	      minuteurs.current.forEach(t => window.clearTimeout(t));
+   104	      minuteurs.current = [];
+   105	    };
+   106	  }, [appliquer, suivre]);
+   107	
+   108	  const actualiser = useCallback(() => {
+   109	    const c = controleur.current;
+   110	    if (!c || c.signal.aborted) return;
+   111	    setVue(v => ({ ...v, evenement: null }));
+   112	    void demanderRafraichissement(true, c.signal).then(r => {
+   113	      if (c.signal.aborted) return;
+   114	      if (r === 'demarre' || r === 'en_cours') {
+   115	        setVue(v => ({ ...v, enCours: true }));
+   116	        suivre(c.signal, derniere.current.maj);
+   117	      } else if (r === 'frais') {
+   118	        annoncer('Déjà à jour : la veille vient d’être relue (au plus une fois tous les quarts d’heure).');
+   119	      } else {
+   120	        annoncer('La veille ne répond pas pour l’instant.');
+   121	      }
+   122	    });
+   123	  }, [suivre, annoncer]);
+   124	
+   125	  return { vue, actualiser };
+   126	}
+   127	import { useEffect, useId, useMemo, useRef, useState } from 'react';
+   128	import type { OffreAnalysee } from '../../../shared/types';
+   129	import {
+   130	  construireLettre,
+   131	  compterMots,
+   132	  LIBELLE_TON,
+   133	  TONS_LETTRE,
+   134	  type ConsignesLettre,
+   135	  type TonLettre,
+   136	} from '../../../shared/lettres';
+   137	import { profil } from '../../../shared/profil-joanna';
+   138	import { normaliserCle } from './api';
+   139	import { ajouterSegment, IconeMicro, MESSAGES_DICTEE, useDictee } from './BoiteIdees';
+   140	import { useStudio } from './Studio';
+   141	import { lireEtat } from '../state';
+   142	import './candidatures-groupe.css';
+   143	
+   144	const INTERVALLE_SERVEUR_SEC = 90;
+   145	
+   146	type Etat = 'brouillon' | 'attente' | 'envoi' | 'accepte' | 'incertain' | 'refuse' | 'doublon' | 'annule';
+   147	type Dossier = {
+   148	  offre: OffreAnalysee;
+   149	  emails: string[];
+   150	  email: string;
+   151	  texte: string;
+   152	  preuves: string[];
+   153	  choisi: boolean;
+   154	  relu: boolean;
+   155	  id: string;
+   156	  etat: Etat;
+   157	  tente: boolean;
+   158	  message: string;
+   159	  /** Figé avant le premier POST : un nouvel essai garde exactement le même contenu et identifiant. */
+   160	  piece?: { nom: string; taille: number } | null;
+   161	};
+   162	type DossierServeur = Omit<Dossier, 'offre' | 'emails' | 'preuves'> & { offre: string; titre: string; entreprise: string };
+   163	type FileServeur = { id: string; revision: number; etat: 'brouillon' | 'active' | 'pause' | 'annulee' | 'terminee'; dossiers: DossierServeur[]; cv: { nom: string; taille: number } | null; prochainEnvoi: number; restants: number; estimationSecondes: number; cronActif?: boolean };
+   164	type Reponse = { ok?: boolean; err?: string; file?: FileServeur };
+   165	
+   166	export function emailsCandidature(offre: OffreAnalysee): string[] {
+   167	  if (offre.origine !== 'reelle') return [];
+   168	  return [...new Set(offre.contacts.filter(c => c.type === 'email' && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(c.valeur)).map(c => c.valeur))];
+   169	}
+   170	function lienCandidature(offre: OffreAnalysee): string | null {
+   171	  const lien = offre.contacts.find(c => c.type === 'lien_candidature')?.valeur || offre.urlOrigine;
+   172	  try { const url = new URL(lien); return /^https?:$/.test(url.protocol) && !url.username && !url.password ? url.href : null; } catch { return null; }
+   173	}
+   174	/** Même normalisation que candidature_preparer() : l'objet ne peut être falsifié par le client. */
+   175	export function objetCandidature(titre: string): string {
+   176	  return `Candidature — ${Array.from(titre.replace(/[\r\n\x00-\x1f]/g, ' ')).slice(0, 180).join('')}`;
+   177	}
+   178	export function estimerDureeFile(nombre: number): string {
+   179	  if (nombre <= 1) return 'au prochain créneau disponible';
+   180	  const secondes = (nombre - 1) * INTERVALLE_SERVEUR_SEC;
+   181	  const minutes = Math.ceil(secondes / 60);
+   182	  return `au moins ${minutes} minutes`;
+   183	}
+   184	function erreurCandidature(code: string | undefined): string {
+   185	  const messages: Record<string, string> = {
+   186	    cle: 'Rouvre ta chambre avant de continuer.',
+   187	    patience: 'Le plafond de cadence serveur est atteint. Aucun autre envoi n’a été lancé.',
+   188	    destinataire: 'Cette offre ou ce contact n’est plus autorisé dans le catalogue. Consulte son annonce d’origine.',
+   189	    doublon: 'Une candidature est déjà enregistrée pour cette offre. Aucun doublon envoyé.',
+   190	    verification_requise: 'Une tentative existe déjà. Vérifie ton courrier avant toute autre candidature à cette offre.',
+   191	    transport: 'Le transport n’a pas accepté cet email. La tentative reste enregistrée ; vérifie ton courrier.',
+   192	    cv: 'Le CV doit être un PDF de 5 Mo maximum.',
+   193	    texte: 'La lettre est vide ou trop longue.',
+   194	    bac: 'Cette version de test ne peut pas envoyer de candidature.',
+   195	    confirmation: 'La confirmation de cette candidature est incomplète.',
+   196	    conflit: 'La file a changé dans une autre fenêtre. Actualise son état avant de poursuivre.',
+   197	    file_active: 'Mets fin à la file en cours avant de modifier ses lettres.',
+   198	    relecture: 'Relis les lettres et leurs destinataires avant de lancer la file.',
+   199	  };
+   200	  return messages[code || ''] || 'L’envoi n’est pas confirmé. La série s’est arrêtée ; vérifie ton courrier avant de réessayer.';
+   201	}
+   202	
+   203	/**
+   204	 * Point d'entrée privé : passer le catalogue ACTIF analysé, jamais les archives.
+   205	 * Aucun envoi à l'ouverture ni depuis un message de l'assistante. Joanna peut sélectionner
+   206	 * 100 % des offres éligibles sans plafond artificiel, personnaliser ses lettres avec Super Kami,
+   207	 * relire puis confirmer l'envoi dans une file progressive respectant la cadence Namecheap (90 s).
+   208	 */
+   209	export function CandidaturesGroupe({
+   210	  offres,
+   211	  preparerAuMontage = false,
+   212	  postulerPartout = false,
+   213	}: {
+   214	  offres: readonly OffreAnalysee[];
+   215	  preparerAuMontage?: boolean;
+   216	  /** Ouvre directement la feuille « Postuler partout » (bouton des offres ou carte de la chambre). */
+   217	  postulerPartout?: boolean;
+   218	}) {
+   219	  const { admin, avecCle } = useStudio();
+   220	  const uid = useId();
+   221	  const catalogue = useMemo(() => [...new Map(offres.filter(o => o.origine === 'reelle').map(o => [o.id, o])).values()], [offres]);
+   222	  const eligibles = useMemo(() => catalogue.filter(o => emailsCandidature(o).length > 0), [catalogue]);
+   223	  const externes = useMemo(() => catalogue.filter(o => emailsCandidature(o).length === 0), [catalogue]);
+   224	  const [dossiers, setDossiers] = useState<Dossier[]>([]);
+   225	  const [cv, setCv] = useState<File | null>(null);
+   226	  const [cvEnCours, setCvEnCours] = useState(false);
+   227	  const [apercu, setApercu] = useState(false);
+   228	  const [confirme, setConfirme] = useState(false);
+   229	  const [occupe, setOccupe] = useState(false);
+   230	  const [message, setMessage] = useState('');
+   231	  const [fileServeur, setFileServeur] = useState<FileServeur | null>(null);
+   232	  const [charge, setCharge] = useState(false);
+   233	  const [sale, setSale] = useState(false);
+   234	  const [cvModifie, setCvModifie] = useState(false);
+   235	
+   236	  // Studio Super Kami intégré pour personnaliser toutes les lettres d'un coup
+   237	  const [tonGlobal, setTonGlobal] = useState<TonLettre>('naturel');
+   238	  const [demandeLibre, setDemandeLibre] = useState('');
+   239	  const [inclure, setInclure] = useState('');
+   240	  const [eviter, setEviter] = useState('');
+   241	  const [studioKamiOuvert, setStudioKamiOuvert] = useState(false);
+   242	  /** « Postuler partout » : une feuille de confirmation unique, ou la démo qui n'envoie rien. */
+   243	  const [feuille, setFeuille] = useState<'fermee' | 'confirmer' | 'demo' | 'rafale'>(postulerPartout ? 'confirmer' : 'fermee');
+   244	  const [rafaleIndex, setRafaleIndex] = useState(0);
+   245	  const [faitesRafale, setFaitesRafale] = useState<ReadonlySet<string>>(() => {
+   246	    try { const { etat } = lireEtat(localStorage); return new Set(Object.entries(etat.statuts).filter(([, st]) => st === 'postule' || st === 'ecartee').map(([id]) => id)); } catch { return new Set(); }
+   247	  });
+   248	  const [copiee, setCopiee] = useState(false);
+   249	  const [demoPas, setDemoPas] = useState(0);
+   250	
+   251	  const dictee = useDictee(segment => {
+   252	    setDemandeLibre(actuel => ajouterSegment(actuel, segment));
+   253	  });
+   254	
+   255	  const vivant = useRef(true);
+   256	  const verrou = useRef(false);
+   257	  const requete = useRef<AbortController | null>(null);
+   258	  const lectureCv = useRef(0);
+   259	  const fichier = useRef<HTMLInputElement>(null);
+   260	  const annonce = useRef<HTMLDivElement>(null);
+   261	  const autoPrepareFait = useRef(false);
+   262	  const avecCleRef = useRef(avecCle); avecCleRef.current = avecCle;
+   263	  const catalogueRef = useRef(catalogue); catalogueRef.current = catalogue;
+   264	  const derniereVersion = useRef(0);
+   265	  const sauvegarde = useRef<Promise<FileServeur | null> | null>(null);
+   266	  const donneesCourantes = useRef({ dossiers, cv, cvModifie }); donneesCourantes.current = { dossiers, cv, cvModifie };
+   267	
+   268	  const appliquerFile = (file: FileServeur) => {
+   269	    derniereVersion.current = file.revision;
+   270	    setFileServeur(file);
+   271	    setDossiers(file.dossiers.map(d => {
+   272	      const offre = catalogueRef.current.find(o => o.id === d.offre) ?? { id: d.offre, titre: d.titre, entreprise: d.entreprise, origine: 'reelle', contacts: [{ type: 'email', valeur: d.email }], urlOrigine: '' } as OffreAnalysee;
+   273	      return { ...d, offre, emails: emailsCandidature(offre), preuves: ['Profil de Joanna'] };
+   274	    }));
+   275	  };
+   276	  const appeler = async (operation: string, donnees?: unknown, piece?: File | null): Promise<FileServeur> => {
+   277	    const resultat = await avecCleRef.current(async cle => {
+   278	      const corps = new FormData(); corps.set('operation', operation);
+   279	      if (donnees !== undefined) corps.set('donnees', JSON.stringify(donnees));
+   280	      if (piece) corps.set('cv', piece);
+   281	      const r = await fetch('/chambre/api.php?a=candidatures_file', { method: 'POST', headers: { 'X-Kami-Cle': normaliserCle(cle) }, body: corps, cache: 'no-store' });
+   282	      return await r.json() as Reponse;
+   283	    });
+   284	    if (!resultat.ok || !('file' in resultat) || !resultat.file) throw new Error(erreurCandidature(resultat.err));
+   285	    return resultat.file;
+   286	  };
+   287	  const enregistrer = async (): Promise<FileServeur | null> => {
+   288	    if (sauvegarde.current) { await sauvegarde.current; }
+   289	    const courant = donneesCourantes.current;
+   290	    const travail = appeler('sauver', { revision: derniereVersion.current, dossiers: courant.dossiers.map(d => ({ id: d.id, offre: d.offre.id, email: d.email, texte: d.texte, choisi: d.choisi, relu: d.relu })), retirerCv: courant.cvModifie && !courant.cv }, courant.cvModifie ? courant.cv : null)
+   291	      .then(file => {
+   292	        derniereVersion.current = file.revision;
+   293	        if (vivant.current) { setFileServeur(file); if (donneesCourantes.current.dossiers === courant.dossiers && donneesCourantes.current.cv === courant.cv) { setSale(false); setCvModifie(false); } }
+   294	        return file;
+   295	      }).catch((e: unknown) => { if (vivant.current) setMessage(e instanceof Error ? e.message : 'Enregistrement impossible.'); return null; })
+   296	      .finally(() => { if (sauvegarde.current === travail) sauvegarde.current = null; });
+   297	    sauvegarde.current = travail; return travail;
+   298	  };
+   299	  const enregistrerRef = useRef(enregistrer); enregistrerRef.current = enregistrer;
+   300	
+   301	  useEffect(() => {
+   302	    vivant.current = true;
+   303	    return () => {
+   304	      vivant.current = false; lectureCv.current += 1; requete.current?.abort();
+   305	    };
+   306	  }, []);
+   307	  useEffect(() => {
+   308	    if (admin) return;
+   309	    requete.current?.abort(); lectureCv.current += 1;
+   310	    setDossiers([]); setCv(null); setApercu(false); setConfirme(false);
+   311	    if (fichier.current) fichier.current.value = '';
+   312	  }, [admin]);
+   313	  useEffect(() => {
+   314	    if (!admin) return;
+   315	    let present = true;
+   316	    void appeler('etat').then(file => { if (present) { appliquerFile(file); setCharge(true); } }).catch((e: unknown) => { if (present) setMessage(e instanceof Error ? e.message : 'La file est indisponible.'); });
+   317	    return () => { present = false; };
+   318	  }, [admin]);
+   319	  useEffect(() => {
+   320	    if (!sale || !charge || !admin || occupe) return;
+   321	    const timer = window.setTimeout(() => { void enregistrerRef.current(); }, 600);
+   322	    return () => window.clearTimeout(timer);
+   323	  }, [dossiers, cv, sale, charge, admin, occupe]);
+   324	  useEffect(() => {
+   325	    if (!admin || fileServeur?.etat !== 'active') return;
+   326	    let present = true; let enCours = false;
+   327	    const avancer = async () => {
+   328	      if (enCours || document.hidden) return;
+   329	      enCours = true;
+   330	      try { const file = await appeler('avancer'); if (present) appliquerFile(file); }
+   331	      catch (e: unknown) { if (present) setMessage(e instanceof Error ? e.message : 'Suivi interrompu. Actualise la file avant toute nouvelle action.'); }
+   332	      finally { enCours = false; }
+   333	    };
+   334	    void avancer();
+   335	    const timer = window.setInterval(() => void avancer(), 15000);
+   336	    return () => { present = false; window.clearInterval(timer); };
+   337	  }, [admin, fileServeur?.etat]);
+   338	
+   339	  const consignesCourantes = (): ConsignesLettre | undefined => {
+   340	    const net: ConsignesLettre = {
+   341	      ...(inclure.trim() ? { inclure: inclure.trim() } : {}),
+   342	      ...(eviter.trim() ? { eviter: eviter.trim() } : {}),
+   343	      ...(demandeLibre.trim() ? { demandeLibre: demandeLibre.trim() } : {}),
+   344	    };
+   345	    return net.inclure || net.eviter || net.demandeLibre ? net : undefined;
+   346	  };
+   347	
+   348	  const preparer = () => {
+   349	    if (verrou.current || !admin || !charge || fileServeur?.etat === 'active' || fileServeur?.etat === 'pause') return;
+   350	    const consignes = consignesCourantes();
+   351	    setSale(true);
+   352	    // Fusion par offre : toutes les offres éligibles sont préparées et sélectionnées sans plafond.
+   353	    setDossiers(anciens => {
+   354	      const presents = new Set(anciens.map(d => d.offre.id));
+   355	      const ajouts = eligibles.filter(o => !presents.has(o.id)).map((offre): Dossier => {
+   356	        const emails = emailsCandidature(offre);
+   357	        const lettre = construireLettre(offre, profil, tonGlobal, consignes);
+   358	        return {
+   359	          offre,
+   360	          emails,
+   361	          email: emails[0]!,
+   362	          texte: lettre.texte,
+   363	          preuves: lettre.preuves,
+   364	          choisi: true,
+   365	          relu: false,
+   366	          id: crypto.randomUUID(),
+   367	          etat: 'brouillon',
+   368	          tente: false,
+   369	          message: '',
+   370	        };
+   371	      });
+   372	      return [...anciens, ...ajouts];
+   373	    });
+   374	    setApercu(false); setConfirme(false);
+   375	    setMessage(
+   376	      `Les ${eligibles.length} lettres personnalisées sont prêtes. Relis ou ajuste avec Super Kami avant l’aperçu final.`,
+   377	    );
+   378	  };
+   379	
+   380	  useEffect(() => {
+   381	    if (preparerAuMontage && charge && admin && eligibles.length > 0 && !autoPrepareFait.current && dossiers.length === 0) {
+   382	      autoPrepareFait.current = true;
+   383	      preparer();
+   384	    }
+   385	  });
+   386	
+   387	  const recomposerSelectionAvecKami = () => {
+   388	    if (verrou.current || occupe || fileServeur?.etat === 'active' || fileServeur?.etat === 'pause') return;
+   389	    setSale(true);
+   390	    if (dictee.ecoute) dictee.arreter();
+   391	    const consignes = consignesCourantes();
+   392	    const modifiees = dossiers.filter(d => d.choisi && d.etat === 'brouillon').length;
+   393	    setDossiers(anciens =>
+   394	      anciens.map(d => {
+   395	        if (!d.choisi || d.etat !== 'brouillon') return d;
+   396	        const lettre = construireLettre(d.offre, profil, tonGlobal, consignes);
+   397	        return { ...d, texte: lettre.texte, preuves: lettre.preuves, relu: false };
+   398	      }),
+   399	    );
+   400	    setApercu(false); setConfirme(false);
+   401	    setMessage(
+   402	      modifiees > 0
+   403	        ? `Super Kami a recomposé ${modifiees} lettre${modifiees > 1 ? 's' : ''} selon ton ton « ${LIBELLE_TON[tonGlobal]} »${consignes ? ' et les éléments attestés de ton profil' : ''}.`
+   404	        : 'Sélectionne au moins un brouillon non envoyé pour que Super Kami le recompose.',
+   405	    );
+   406	  };
+   407	
+   408	  const selection = dossiers.filter(d => d.choisi && d.etat === 'brouillon');
+   409	  const nombre = selection.length;
+   410	  const prets = nombre > 0 && selection.every(d => d.relu && d.texte.trim().length > 0);
+   411	  const acceptes = dossiers.filter(d => d.etat === 'accepte').length;
+   412	
+   413	  const modifier = (id: string, patch: Partial<Pick<Dossier, 'choisi' | 'email' | 'texte' | 'relu'>>) => {
+   414	    if (verrou.current || fileServeur?.etat === 'active' || fileServeur?.etat === 'pause') return;
+   415	    setSale(true);
+   416	    setDossiers(ds => ds.map(d => d.id !== id ? d : {
+   417	      ...d, ...patch, ...(patch.email !== undefined || patch.texte !== undefined ? { relu: false } : {}),
+   418	    }));
+   419	    setApercu(false); setConfirme(false);
+   420	  };
+   421	  const choisirCv = async (piece: File | undefined) => {
+   422	    const generation = ++lectureCv.current;
+   423	    setSale(true); setCvModifie(true);
+   424	    setCv(null); setApercu(false); setConfirme(false); setCvEnCours(!!piece);
+   425	    if (!piece) { setCvEnCours(false); return; }
+   426	    try {
+   427	      const entete = await piece.slice(0, 5).text();
+   428	      if (!vivant.current || generation !== lectureCv.current) return;
+   429	      if (piece.size > 5 * 1024 * 1024 || entete !== '%PDF-') {
+   430	        setMessage('Choisis un vrai fichier PDF de 5 Mo maximum.');
+   431	        if (fichier.current) fichier.current.value = '';
+   432	      } else { setCv(piece); setMessage(`CV prêt : ${piece.name}. Il sera joint aux nouvelles candidatures de ce lot.`); }
+   433	    } catch { if (vivant.current && generation === lectureCv.current) setMessage('Ce fichier n’a pas pu être lu. Choisis-le à nouveau.'); }
+   434	    finally { if (vivant.current && generation === lectureCv.current) setCvEnCours(false); }
+   435	  };
+   436	
+   437	  const envoyer = async () => {
+   438	    if (!admin || verrou.current || !confirme || !apercu || !prets || cvEnCours) return;
+   439	    verrou.current = true; setOccupe(true); setConfirme(false);
+   440	    try {
+   441	      const sauvegardee = await enregistrer();
+   442	      if (!sauvegardee) return;
+   443	      const file = await appeler('lancer', { revision: sauvegardee.revision, confirme: 'oui' });
+   444	      if (vivant.current) { appliquerFile(file); setApercu(false); setSale(false); setMessage('Ta sélection est enregistrée et autorisée. Les candidatures partent une par une, au rythme disponible.'); }
+   445	    } catch (e: unknown) { if (vivant.current) setMessage(e instanceof Error ? e.message : 'Le lancement n’est pas confirmé. Actualise la file avant de recommencer.'); }
+   446	    finally { verrou.current = false; if (vivant.current) setOccupe(false); }
+   447	  };
+   448	  const commanderFile = async (operation: 'pause' | 'reprendre' | 'annuler' | 'etat') => {
+   449	    if (verrou.current) return;
+   450	    verrou.current = true; setOccupe(true);
+   451	    try {
+   452	      const file = await appeler(operation);
+   453	      if (vivant.current) { appliquerFile(file); setSale(false); setMessage(operation === 'annuler' ? 'Les prochains envois sont annulés. Un message déjà transmis ne peut pas être rappelé.' : operation === 'pause' ? 'Pause enregistrée. Aucun nouveau message ne partira après celui déjà commencé.' : operation === 'reprendre' ? 'La file reprend avec les candidatures déjà autorisées.' : 'État de la file actualisé.'); }
+   454	    } catch (e: unknown) { if (vivant.current) setMessage(e instanceof Error ? e.message : 'Action non confirmée.'); }
+   455	    finally { verrou.current = false; if (vivant.current) setOccupe(false); }
+   456	  };
+   457	  const fileFigee = fileServeur?.etat === 'active' || fileServeur?.etat === 'pause';
+   458	  const bloque = occupe || fileFigee || !charge;
+   459	
+   460	  // ── Postuler partout : un appui, une confirmation, et la file part (relecture une par une facultative). ──
+   461	  const partout = useMemo(() => eligibles.filter(o => !dossiers.some(d => d.offre.id === o.id && d.etat !== 'brouillon')), [eligibles, dossiers]);
+   462	  const nomCv = cv?.name ?? (cvModifie ? null : fileServeur?.cv?.nom ?? null);
+   463	  const envoyerPartout = async () => {
+   464	    if (!admin || verrou.current || fileFigee || !charge || !partout.length || cvEnCours) return;
+   465	    verrou.current = true; setOccupe(true);
+   466	    try {
+   467	      const consignes = consignesCourantes();
+   468	      const cibles = new Set(partout.map(o => o.id));
+   469	      const presents = new Set(dossiers.map(d => d.offre.id));
+   470	      const complets: Dossier[] = [
+   471	        ...dossiers.map(d => (d.etat === 'brouillon' ? { ...d, choisi: cibles.has(d.offre.id) } : d)),
+   472	        ...partout.filter(o => !presents.has(o.id)).map((offre): Dossier => {
+   473	          const emails = emailsCandidature(offre);
+   474	          const lettre = construireLettre(offre, profil, tonGlobal, consignes);
+   475	          return { offre, emails, email: emails[0]!, texte: lettre.texte, preuves: lettre.preuves, choisi: true, relu: false, id: crypto.randomUUID(), etat: 'brouillon', tente: false, message: '' };
+   476	        }),
+   477	      ];
+   478	      setDossiers(complets);
+   479	      donneesCourantes.current = { ...donneesCourantes.current, dossiers: complets };
+   480	      const sauvee = await enregistrer();
+   481	      if (!sauvee) return;
+   482	      const file = await appeler('lancer', { revision: sauvee.revision, confirme: 'oui', express: 'oui' });
+   483	      if (vivant.current) {
+   484	        appliquerFile(file); setSale(false); setFeuille('fermee'); setApercu(false); setConfirme(false);
+   485	        setMessage(`C’est parti : ${partout.length} candidature${partout.length > 1 ? 's partent' : ' part'} une par une depuis joanna@kamicastle.art.`);
+   486	      }
+   487	    } catch (e: unknown) { if (vivant.current) setMessage(e instanceof Error ? e.message : 'Le lancement n’est pas confirmé. Actualise la file avant de recommencer.'); }
+   488	    finally { verrou.current = false; if (vivant.current) setOccupe(false); }
+   489	  };
+   490	  const relireAvant = () => {
+   491	    setFeuille('fermee');
+   492	    preparer();
+   493	    window.setTimeout(() => annonce.current?.focus(), 0);
+   494	  };
+   495	  // La démo déroule les départs sur l'écran seulement : aucun appel au serveur.
+   496	  useEffect(() => {
+   497	    if (feuille !== 'demo') { setDemoPas(0); return; }
+   498	    if (demoPas >= partout.length) return;
+   499	    const t = window.setTimeout(() => setDemoPas(n => n + 1), demoPas === 0 ? 700 : 450);
+   500	    return () => window.clearTimeout(t);
+   501	  }, [feuille, demoPas, partout.length]);
+   502	  // ── Rafale des formulaires : les offres sans adresse publiée, une par une, lettre copiée d'avance. ──
+   503	  const formulaires = useMemo(() => externes.filter(o => !faitesRafale.has(o.id)), [externes, faitesRafale]);
+   504	  const [listeRafale, setListeRafale] = useState<readonly OffreAnalysee[]>([]);
+   505	  const enCours = listeRafale[rafaleIndex];
+   506	  const lettreRafale = useMemo(() => (enCours ? construireLettre(enCours, profil, tonGlobal).texte : ''), [enCours, tonGlobal]);
+   507	  const lienRafale = enCours ? (enCours.contacts.find(c => c.type === 'lien_candidature')?.valeur || enCours.urlOrigine) : '';
+   508	  const ouvrirRafale = () => { setListeRafale(formulaires); setRafaleIndex(0); setCopiee(false); setFeuille('rafale'); };
+   509	  const copierEtOuvrir = async () => {
+   510	    if (!enCours) return;
+   511	    try { await navigator.clipboard.writeText(lettreRafale); setCopiee(true); } catch { setCopiee(false); }
+   512	    window.open(lienRafale, '_blank', 'noopener,noreferrer');
+   513	  };
+   514	  const suivanteRafale = (faite: boolean) => {
+   515	    if (faite && enCours) {
+   516	      setFaitesRafale(prev => new Set(prev).add(enCours.id));
+   517	      // App tient le suivi local : il enregistre « Postulé à la main » pour cette offre.
+   518	      window.dispatchEvent(new CustomEvent('kami:statut', { detail: { id: enCours.id, statut: 'postule' } }));
+   519	    }
+   520	    setCopiee(false);
+   521	    setRafaleIndex(i => i + 1);
+   522	  };
+   523	  const consentis = dossiers.filter(d => d.etat !== 'brouillon' && d.etat !== 'annule').length;
+   524	  const partis = dossiers.filter(d => ['accepte', 'incertain', 'refuse', 'doublon'].includes(d.etat)).length;
+   525	  const lettreDemo = useMemo(() => (feuille === 'demo' && partout[0] ? construireLettre(partout[0], profil, tonGlobal).texte : ''), [feuille, partout, tonGlobal]);
+   526	
+   527	  if (!admin) return <p className="candidatures-groupe-verrou">Ouvre ta chambre pour préparer tes candidatures avec Super Kami.</p>;
+   528	
+   529	  return <section className="candidatures-groupe" aria-labelledby={`${uid}-titre`}>
+   530	    <div className="cg-express">
+   531	      {fileFigee ? (
+   532	        <div className="cg-express-suivi" role="status">
+   533	          <strong>{partis} / {consentis} envoyée{partis > 1 ? 's' : ''}</strong>
+   534	          <span className="cg-express-barre" aria-hidden="true"><i style={{ width: `${consentis ? Math.round((partis / consentis) * 100) : 0}%` }} /></span>
+   535	          <small>{fileServeur?.etat === 'pause' ? 'En pause.' : fileServeur?.cronActif ? 'Le serveur continue même si tu fermes le site.' : 'Garde la chambre ouverte : l’envoi automatique du serveur n’est pas encore installé.'}</small>
+   536	        </div>
+   537	      ) : (
+   538	        <>
+   539	          <button type="button" className="postuler-bouton cg-express-bouton" disabled={bloque || !partout.length} onClick={() => setFeuille('confirmer')}>
+   540	            <span className="postuler-aura" aria-hidden="true" />
+   541	            <span className="postuler-texte">Postuler partout ({partout.length})</span>
+   542	          </button>
+   543	          <button type="button" className="cg-express-demo" disabled={!partout.length} onClick={() => setFeuille('demo')}>Voir la démo</button>
+   544	          <p className="cg-express-note">{partout.length ? 'Une lettre personnalisée par studio, envoyée depuis joanna@kamicastle.art.' : 'Aucune nouvelle offre avec un email publié pour l’instant.'}</p>
+   545	          {formulaires.length > 0 && (
+   546	            <div className="cg-express-formulaires">
+   547	              <button type="button" className="cg-express-demo" onClick={ouvrirRafale}>Enchaîner les formulaires ({formulaires.length})</button>
+   548	              <span>Les offres sans adresse : la lettre est copiée, tu colles, tu envoies, suivante.</span>
+   549	            </div>
+   550	          )}
+   551	        </>
+   552	      )}
+   553	    </div>
+   554	
+   555	    {feuille === 'confirmer' && !fileFigee && (
+   556	      <div className="cg-feuille" role="dialog" aria-modal="false" aria-labelledby={`${uid}-feuille`}>
+   557	        <h3 id={`${uid}-feuille`}>Postuler partout</h3>
+   558	        <p className="cg-feuille-chiffre"><strong>{partout.length}</strong> candidature{partout.length > 1 ? 's' : ''}, une lettre personnalisée par studio, envoyée{partout.length > 1 ? 's' : ''} depuis <strong>joanna@kamicastle.art</strong>.</p>
+   559	        <ul className="cg-feuille-details">
+   560	          <li>Studios : {partout.slice(0, 6).map(o => o.entreprise).join(', ')}{partout.length > 6 ? ` et ${partout.length - 6} autres` : ''}.</li>
+   561	          <li>CV joint : {cvEnCours ? 'lecture…' : nomCv ?? 'aucun'}. <label className="cg-feuille-cv">{nomCv ? 'Changer' : 'Joindre mon CV (PDF)'}<input type="file" accept="application/pdf,.pdf" onChange={e => void choisirCv(e.target.files?.[0])} /></label></li>
+   562	          <li>Départs un par un, {estimerDureeFile(partout.length)} au total : c’est la limite de l’hébergement pour que les mails n’arrivent pas en spam.</li>
+   563	        </ul>
+   564	        <div className="cg-feuille-actions">
+   565	          <button type="button" className="postuler-bouton cg-express-bouton" disabled={occupe || !charge || !partout.length || cvEnCours} onClick={() => void envoyerPartout()}>
+   566	            <span className="postuler-aura" aria-hidden="true" />
+   567	            <span className="postuler-texte">{occupe ? 'Lancement…' : `Envoyer les ${partout.length} candidatures`}</span>
+   568	          </button>
+   569	          <button type="button" className="cg-feuille-lien" disabled={occupe} onClick={relireAvant}>Relire avant d’envoyer</button>
+   570	          <button type="button" className="cg-feuille-lien" disabled={occupe} onClick={() => setFeuille('fermee')}>Annuler</button>
+   571	        </div>
+   572	      </div>
+   573	    )}
+   574	
+   575	    {feuille === 'rafale' && (
+   576	      <div className="cg-feuille cg-rafale" role="dialog" aria-modal="false" aria-labelledby={`${uid}-rafale`}>
+   577	        {enCours ? <>
+   578	          <p className="cg-rafale-compte">{rafaleIndex + 1} / {listeRafale.length}</p>
+   579	          <span className="cg-express-barre" aria-hidden="true"><i style={{ width: `${Math.round((rafaleIndex / listeRafale.length) * 100)}%` }} /></span>
+   580	          <h3 id={`${uid}-rafale`}>{enCours.entreprise}</h3>
+   581	          <p className="cg-rafale-titre">{enCours.titre}{/linkedin\.|indeed\.|glassdoor\./i.test(lienRafale) ? ' · formulaire non contrôlé par la veille' : ''}</p>
+   582	          <div className="cg-feuille-actions">
+   583	            <button type="button" className="postuler-bouton cg-express-bouton" onClick={() => void copierEtOuvrir()}>
+   584	              <span className="postuler-aura" aria-hidden="true" />
+   585	              <span className="postuler-texte">Copier la lettre et ouvrir le formulaire</span>
+   586	            </button>
+   587	          </div>
+   588	          <p className="cg-rafale-etat" role="status">{copiee ? 'Lettre copiée : colle-la dans le formulaire, joins ton CV, envoie.' : ''}</p>
+   589	          <details className="cg-demo-lettre"><summary>Voir la lettre</summary><pre>{lettreRafale}</pre></details>
+   590	          <div className="cg-feuille-actions">
+   591	            <button type="button" className="cg-feuille-lien cg-rafale-fait" onClick={() => suivanteRafale(true)}>C’est envoyé, suivante</button>
+   592	            <button type="button" className="cg-feuille-lien" onClick={() => suivanteRafale(false)}>Passer</button>
+   593	            <button type="button" className="cg-feuille-lien" onClick={() => setFeuille('fermee')}>Arrêter</button>
+   594	          </div>
+   595	        </> : <>
+   596	          <h3 id={`${uid}-rafale`}>Rafale terminée</h3>
+   597	          <p className="cg-feuille-chiffre">{listeRafale.filter(o => faitesRafale.has(o.id)).length} formulaire{listeRafale.filter(o => faitesRafale.has(o.id)).length > 1 ? 's' : ''} marqué{listeRafale.filter(o => faitesRafale.has(o.id)).length > 1 ? 's' : ''} « Postulé à la main ».</p>
+   598	          <div className="cg-feuille-actions"><button type="button" className="cg-feuille-lien" onClick={() => setFeuille('fermee')}>Fermer</button></div>
+   599	        </>}
+   600	      </div>
+   601	    )}
+   602	
+   603	    {feuille === 'demo' && (
+   604	      <div className="cg-feuille cg-demo" role="dialog" aria-modal="false" aria-labelledby={`${uid}-demo`}>
+   605	        <h3 id={`${uid}-demo`}>Démo : rien n’est envoyé</h3>
+   606	        <p className="cg-feuille-chiffre">Voilà ce qui se passerait avec « Postuler partout » : <strong>{Math.min(demoPas, partout.length)} / {partout.length}</strong> parties.</p>
+   607	        <span className="cg-express-barre" aria-hidden="true"><i style={{ width: `${partout.length ? Math.round((Math.min(demoPas, partout.length) / partout.length) * 100) : 0}%` }} /></span>
+   608	        <ol className="cg-demo-liste">
+   609	          {partout.map((o, i) => (
+   610	            <li key={o.id} className={i < demoPas ? 'est-parti' : ''}>
+   611	              <span>{o.entreprise}</span><small>{emailsCandidature(o)[0]}</small><em>{i < demoPas ? 'Partie (démo)' : 'En attente'}</em>
+   612	            </li>
+   613	          ))}
+   614	        </ol>
+   615	        {lettreDemo && <details className="cg-demo-lettre"><summary>Exemple de lettre : {partout[0]?.entreprise}</summary><pre>{lettreDemo}</pre></details>}
+   616	        <div className="cg-feuille-actions">
+   617	          <button type="button" className="cg-feuille-lien" onClick={() => setFeuille('fermee')}>Fermer la démo</button>
+   618	          <button type="button" className="cg-feuille-lien" onClick={() => setDemoPas(0)}>Rejouer</button>
+   619	        </div>
+   620	      </div>
+   621	    )}
+   622	
+   623	    <header className="cg-entete">
+   624	      <span className="cg-surtitre">Super Kami · Mes candidatures</span>
+   625	      <h2 id={`${uid}-titre`}>Tes prochains départs</h2>
+   626	      <p>Je prépare une lettre personnalisée pour <strong>chaque offre éligible</strong> à partir de ton profil. Tu choisis, tu relis, puis tu confirmes la sélection. Chaque candidature partira séparément depuis <strong>joanna@kamicastle.art</strong>.</p>
+   627	      <ol className="cg-etapes" aria-label="Étapes"><li>Préparer</li><li>Relire</li><li>Lancer</li></ol>
+   628	      <div className="cg-chiffres">
+   629	        <span><strong>{eligibles.length}</strong> avec email publié</span>
+   630	        <span><strong>{externes.length}</strong> via leur site</span>
+   631	        <span><strong>{acceptes}</strong> acceptées par le transport</span>
+   632	      </div>
+   633	      <div className="cg-entete-actions">
+   634	        <button type="button" className="cg-principal" disabled={bloque || !eligibles.length} onClick={preparer}>
+   635	          {dossiers.length ? 'Ajouter les nouvelles offres éligibles' : `Préparer les lettres des offres éligibles`}
+   636	        </button>
+   637	        {dossiers.length > 0 && (
+   638	          <button
+   639	            type="button"
+   640	            className="cg-bouton-kami"
+   641	            disabled={bloque}
+   642	            aria-expanded={studioKamiOuvert}
+   643	            onClick={() => setStudioKamiOuvert(v => !v)}
+   644	          >
+   645	            ✦ Parler à Super Kami pour personnaliser mes lettres
+   646	          </button>
+   647	        )}
+   648	      </div>
+   649	    </header>
+   650	
+   651	    <div ref={annonce} tabIndex={-1} className="cg-retour" role="status" aria-live="polite">{message}</div>
+   652	    {!charge && <p>Je retrouve tes candidatures enregistrées… <button type="button" onClick={() => void appeler('etat').then(file => { appliquerFile(file); setCharge(true); setMessage('État retrouvé.'); }).catch((e: unknown) => setMessage(e instanceof Error ? e.message : 'La file reste indisponible.'))}>Réessayer</button></p>}
+   653	    {fileServeur && <div className="cg-suivi">
+   654	      <p>{sale ? 'Modifications en cours d’enregistrement…' : 'Enregistré dans ta chambre privée.'} {fileServeur.etat === 'terminee' && 'La file est terminée.'}{fileServeur.etat === 'annulee' && 'Les prochains envois ont été annulés.'}</p>
+   655	      {sale && <button type="button" disabled={occupe} onClick={() => void enregistrer()}>Enregistrer maintenant</button>}
+   656	      <button type="button" disabled={occupe || sale} onClick={() => void commanderFile('etat')}>Actualiser le suivi</button>
+   657	      {fileFigee && <>
+   658	        <p><strong>{fileServeur.restants} candidature{fileServeur.restants > 1 ? 's' : ''} en attente</strong> · {fileServeur.etat === 'pause' ? 'en pause' : `durée minimale estimée : ${Math.max(1, Math.ceil(fileServeur.estimationSecondes / 60))} min`}. La cadence tient compte des autres envois depuis le site ; elle ne garantit pas la réception.</p>
+   659	        <p>{fileServeur.cronActif ? 'Le suivi serveur est actif : après fermeture de cette page, la file est traitée toutes les cinq minutes.' : 'Garde cette page ouverte et visible pour faire avancer la file. En la quittant, tu conserves toute la sélection ; elle reprendra à ta prochaine ouverture.'}</p>
+   660	        <div className="cg-outils-boutons">
+   661	          <button type="button" disabled={occupe} onClick={() => void commanderFile(fileServeur.etat === 'active' ? 'pause' : 'reprendre')}>{fileServeur.etat === 'active' ? 'Mettre en pause' : 'Reprendre la file'}</button>
+   662	          <button type="button" disabled={occupe} onClick={() => void commanderFile('annuler')}>Annuler les prochains envois</button>
+   663	        </div>
+   664	        <p>Une transmission déjà commencée peut se terminer ; elle ne peut pas être rappelée.</p>
+   665	      </>}
+   666	    </div>}
+   667	    {dossiers.length > 0 && <>
+   668	      {studioKamiOuvert && (
+   669	        <section className="cg-kami-studio" aria-label="Personnaliser les lettres avec Super Kami">
+   670	          <div className="cg-kami-entete">
+   671	            <div>
+   672	              <h3>✦ Dis à Super Kami comment rédiger tes lettres</h3>
+   673	              <p>Indique les compétences ou productions à mettre en avant et celles à retirer. Je prépare des brouillons factuels à partir de ton CV ; aucune compétence inconnue n’est ajoutée. Pour une réécriture libre par IA, utilise le bouton Lettre de l’offre.</p>
+   674	            </div>
+   675	            <div className="cg-kami-tons" role="group" aria-label="Ton des lettres">
+   676	              {TONS_LETTRE.map(ton => (
+   677	                <button
+   678	                  type="button"
+   679	                  key={ton}
+   680	                  aria-pressed={tonGlobal === ton}
+   681	                  onClick={() => setTonGlobal(ton)}
+   682	                >
+   683	                  {LIBELLE_TON[ton]}
+   684	                </button>
+   685	              ))}
+   686	            </div>
+   687	          </div>
+   688	
+   689	          <div className="cg-kami-champs">
+   690	            <label className="cg-kami-label">
+   691	              <span>Ta consigne libre à Super Kami (clavier ou micro)</span>
+   692	              <div className="cg-kami-micro-ligne">
+   693	                <input
+   694	                  type="text"
+   695	                  value={demandeLibre}
+   696	                  onChange={e => setDemandeLibre(e.target.value)}
+   697	                  placeholder="Ex. : Mets en avant mon acting et Harmony, mais ne parle pas de ma production en cours…"
+   698	                />
+   699	                <button
+   700	                  type="button"
+   701	                  className={dictee.ecoute ? 'cg-micro ecoute' : 'cg-micro'}
+   702	                  onClick={dictee.ecoute ? dictee.arreter : dictee.demarrer}
+   703	                  disabled={!dictee.disponible}
+   704	                  aria-pressed={dictee.ecoute}
+   705	                >
+   706	                  <IconeMicro />
+   707	                  <span>{dictee.ecoute ? 'Écoute…' : 'Dicter'}</span>
+   708	                </button>
+   709	              </div>
+   710	            </label>
+   711	            {dictee.provisoire && <p className="cg-kami-note">{dictee.provisoire}</p>}
+   712	            {dictee.erreur && <p className="cg-kami-note" role="alert">{MESSAGES_DICTEE[dictee.erreur]}</p>}
+   713	
+   714	            <div className="cg-kami-duo">
+   715	              <label className="cg-kami-label">
+   716	                <span>Ce que je veux voir dans mes lettres</span>
+   717	                <input
+   718	                  type="text"
+   719	                  value={inclure}
+   720	                  onChange={e => setInclure(e.target.value)}
+   721	                  placeholder="Ex. : acting, Toon Boom Harmony, Wakfu…"
+   722	                />
+   723	              </label>
+   724	              <label className="cg-kami-label">
+   725	                <span>Ce que je ne veux pas voir</span>
+   726	                <input
+   727	                  type="text"
+   728	                  value={eviter}
+   729	                  onChange={e => setEviter(e.target.value)}
+   730	                  placeholder="Ex. : lip-sync, production en cours…"
+   731	                />
+   732	              </label>
+   733	            </div>
+   734	          </div>
+   735	
+   736	          <div className="cg-kami-actions">
+   737	            <button type="button" className="cg-principal" disabled={bloque} onClick={recomposerSelectionAvecKami}>
+   738	              ✦ Adapter les {nombre} lettre{nombre > 1 ? 's' : ''} sélectionnée{nombre > 1 ? 's' : ''}
+   739	            </button>
+   740	          </div>
+   741	        </section>
+   742	      )}
+   743	
+   744	      <div className="cg-outils">
+   745	        <label htmlFor={`${uid}-cv`}>CV commun, facultatif · PDF, 5 Mo maximum</label>
+   746	        <input ref={fichier} id={`${uid}-cv`} type="file" accept="application/pdf,.pdf" disabled={bloque} onChange={e => void choisirCv(e.target.files?.[0])} />
+   747	        <p>{cv ? `${cv.name} · ${Math.ceil(cv.size / 1024)} Ko` : fileServeur?.cv ? `${fileServeur.cv.nom} · enregistré` : 'Sans pièce jointe.'} Les lettres, les choix et le CV sont conservés dans ta chambre privée après enregistrement.</p>
+   748	        <p>
+   749	          <strong>{nombre}/{dossiers.length}</strong> sélectionnées pour l’envoi (aucun plafond de sélection — durée estimée de la file progressive : <strong>{estimerDureeFile(nombre)}</strong> à raison d’un départ toutes les {INTERVALLE_SERVEUR_SEC} s).
+   750	        </p>
+   751	        <div className="cg-outils-boutons">
+   752	          <button
+   753	            type="button"
+   754	            disabled={bloque}
+   755	            onClick={() => {
+   756	              setSale(true); setDossiers(ds => ds.map(d => (d.etat !== 'brouillon' ? d : { ...d, choisi: true })));
+   757	              setApercu(false); setConfirme(false);
+   758	            }}
+   759	          >
+   760	            Tout sélectionner ({dossiers.filter(d => d.etat === 'brouillon').length})
+   761	          </button>
+   762	          <button
+   763	            type="button"
+   764	            disabled={bloque}
+   765	            onClick={() => {
+   766	              setSale(true); setDossiers(ds => ds.map(d => ({ ...d, choisi: false })));
+   767	              setApercu(false); setConfirme(false);
+   768	            }}
+   769	          >
+   770	            Tout désélectionner
+   771	          </button>
+   772	          <button
+   773	            type="button"
+   774	            disabled={bloque || nombre === 0}
+   775	            onClick={() => {
+   776	              setSale(true); setDossiers(ds => ds.map(d => (d.choisi && d.etat === 'brouillon' && d.texte.trim() ? { ...d, relu: true } : d)));
+   777	              setApercu(false); setConfirme(false);
+   778	              setMessage(`Les ${nombre} lettres sélectionnées sont marquées comme relues. Tu peux ouvrir le récapitulatif final.`);
+   779	            }}
+   780	          >
+   781	            Valider les {nombre} lettres sélectionnées comme relues
+   782	          </button>
+   783	        </div>
+   784	      </div>
+   785	      <ol className="cg-liste">
+   786	        {dossiers.map((d, index) => <li key={d.id} className={`cg-dossier cg-etat-${d.etat}`}>
+   787	          <div className="cg-ligne-titre">
+   788	            <label className="cg-selection"><input type="checkbox" checked={d.choisi && d.etat !== 'accepte' && d.etat !== 'doublon'} disabled={bloque || d.etat !== 'brouillon'} onChange={e => modifier(d.id, { choisi: e.target.checked })} /><span>Sélectionner <strong>{d.offre.entreprise}</strong></span></label>
+   789	            <span className="cg-numero">{String(index + 1).padStart(2, '0')}</span>
+   790	          </div>
+   791	          <h3>{d.offre.titre}</h3>
+   792	          <p className="cg-statut">{d.message || 'Brouillon · à relire'}</p>
+   793	          <details>
+   794	            <summary>Relire le destinataire et la lettre · {compterMots(d.texte)} mots{d.relu ? ' · relue' : ''}</summary>
+   795	            <label htmlFor={`${uid}-email-${index}`}>À · email publié dans cette annonce</label>
+   796	            <select id={`${uid}-email-${index}`} value={d.email} disabled={bloque || d.etat !== 'brouillon'} onChange={e => modifier(d.id, { email: e.target.value })}>{d.emails.map(email => <option key={email} value={email}>{email}</option>)}</select>
+   797	            <p className="cg-objet"><strong>Objet :</strong> {objetCandidature(d.offre.titre)}</p>
+   798	            <label htmlFor={`${uid}-texte-${index}`}>Ta lettre personnalisée</label>
+   799	            <textarea id={`${uid}-texte-${index}`} rows={10} maxLength={7000} value={d.texte} disabled={bloque || d.etat !== 'brouillon'} onChange={e => modifier(d.id, { texte: e.target.value })} />
+   800	            <p className="cg-preuves">D’après ton profil : {d.preuves.join(' · ')}</p>
+   801	            {d.tente && <p>Cette tentative garde son texte, son destinataire, son identifiant et {d.piece ? `son CV (${d.piece.nom})` : 'son absence de pièce jointe'} pour éviter un double envoi.</p>}
+   802	            <label className="cg-selection"><input type="checkbox" checked={d.relu} disabled={bloque || !d.texte.trim() || d.etat !== 'brouillon'} onChange={e => modifier(d.id, { relu: e.target.checked })} /><span>J’ai relu cette lettre et son destinataire.</span></label>
+   803	            {lienCandidature(d.offre) && <a href={lienCandidature(d.offre)!} target="_blank" rel="noopener noreferrer">Consulter l’annonce d’origine ↗</a>}
+   804	          </details>
+   805	        </li>)}
+   806	      </ol>
+   807	      {!fileFigee && <button type="button" className="cg-principal" disabled={bloque || !prets || cvEnCours} onClick={() => { setApercu(true); setConfirme(false); }}>Voir le récapitulatif de {nombre} candidature{nombre > 1 ? 's' : ''}</button>}
+   808	      {!prets && nombre > 0 && <p>Relis et valide chaque lettre sélectionnée pour ouvrir le récapitulatif.</p>}
+   809	      {apercu && <div className="cg-confirmation">
+   810	        <h3>Dernière relecture avant le départ</h3>
+   811	        <p><strong>Expéditrice :</strong> Joanna Albert &lt;joanna@kamicastle.art&gt;</p>
+   812	        <p>Un email distinct sera envoyé à chacun des {nombre} destinataires ci-dessous, sans copie aux autres entreprises ({estimerDureeFile(nombre)}).</p>
+   813	        {selection.map(d => <details key={d.id} open>
+   814	          <summary>{d.offre.entreprise} · {d.email}</summary>
+   815	          <p><strong>Objet :</strong> {objetCandidature(d.offre.titre)}</p>
+   816	          <p><strong>CV :</strong> {cv?.name || fileServeur?.cv?.nom || 'Aucune pièce jointe'}</p>
+   817	          <p className="cg-lettre-apercu">{d.texte}</p>
+   818	        </details>)}
+   819	        <label className="cg-selection"><input type="checkbox" checked={confirme} disabled={bloque} onChange={e => setConfirme(e.target.checked)} /><span>J’autorise l’envoi réel des {nombre} candidatures ci-dessus, avec ces destinataires, ces lettres et ces pièces jointes.</span></label>
+   820	        <button type="button" className="cg-principal" disabled={!confirme || occupe || !prets || cvEnCours} onClick={() => void envoyer()}>Confirmer et envoyer {nombre} candidature{nombre > 1 ? 's' : ''}</button>
+   821	      </div>}
+   822	
+   823	    </>}
+   824	    {externes.length > 0 && <details className="cg-externes"><summary>{externes.length} offres à candidater sur leur site</summary><p>Aucun email de candidature n’est publié pour ces offres. Super Kami n’invente aucune adresse et ne remplit pas les formulaires externes.</p><ul>{externes.map(o => <li key={o.id}>{lienCandidature(o) ? <a href={lienCandidature(o)!} target="_blank" rel="noopener noreferrer">{o.entreprise} · {o.titre} ↗</a> : <span>{o.entreprise} · {o.titre}</span>}</li>)}</ul></details>}
+   825	    {catalogue.length === 0 && <p>Aucune offre active disponible pour le moment. Actualise la veille depuis la page Offres.</p>}
+   826	  </section>;
+   827	}
+   828	
+   829	export default CandidaturesGroupe;
+   830	/** Une collecte récente ne rend pas une ancienne publication nouvelle. */
+   831	export function ordrePublication(a: { id: string; datePublication?: string | null; dateCollecte: string }, b: { id: string; datePublication?: string | null; dateCollecte: string }): number {
+   832	  const date = (o: typeof a) => { const p = Date.parse(o.datePublication ?? ''); return Number.isFinite(p) ? p : (Date.parse(o.dateCollecte) || 0); };
+   833	  return date(b) - date(a) || a.id.localeCompare(b.id);
+   834	}

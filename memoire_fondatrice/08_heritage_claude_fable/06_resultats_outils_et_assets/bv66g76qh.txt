@@ -1,0 +1,1134 @@
+     1	import { useEffect, useRef, useState } from 'react';
+     2	import { createPortal } from 'react-dom';
+     3	import type { OffreAnalysee } from '../../../shared/types';
+     4	import { profil } from '../../../shared/profil-joanna';
+     5	import {
+     6	  construireLettre,
+     7	  compterMots,
+     8	  LIBELLE_TON,
+     9	  nettoyerTitre,
+    10	  TONS_LETTRE,
+    11	  type ConsignesLettre,
+    12	  type TonLettre,
+    13	} from '../../../shared/lettres';
+    14	import { enregistrerBrouillon, lireBrouillon, type StockageBrouillons } from '../../../shared/lettres-brouillons';
+    15	import { ajouterSegment, IconeMicro, MESSAGES_DICTEE, useDictee } from '../studio/BoiteIdees';
+    16	import { useStudio } from '../studio/Studio';
+    17	import { normaliserCle } from '../studio/api';
+    18	import SuperKamiAvatar from '../studio/SuperKamiAvatar';
+    19	import './lettre.css';
+    20	import { EnvoiCandidature } from './Candidature';
+    21	
+    22	/** Export historique conservé pour les autres écrans et les reprises d'IA. */
+    23	export function genererLettre(offre: OffreAnalysee, consignes?: ConsignesLettre): string {
+    24	  return construireLettre(offre, profil, 'naturel', consignes).texte;
+    25	}
+    26	
+    27	function stockageLocal(): StockageBrouillons | null {
+    28	  try { return window.localStorage; } catch { return null; }
+    29	}
+    30	type Edition = { texte: string; ton: TonLettre; consignes?: ConsignesLettre };
+    31	type EtatSauvegarde = 'proposition' | 'sauve' | 'erreur';
+    32	type PropositionKami = { texte: string; conseil: string; sources: string[]; consignes?: ConsignesLettre; ton: TonLettre };
+    33	
+    34	const SUGGESTIONS_INCLURE = [
+    35	  'Mon goût pour l’acting et le jeu des personnages',
+    36	  'Ma régularité sur Toon Boom Harmony en production',
+    37	  'Mon énergie pour le travail d’équipe en studio',
+    38	];
+    39	
+    40	const SUGGESTIONS_EVITER = [
+    41	  'production',
+    42	  'lip-sync',
+    43	  'rigging 2D',
+    44	];
+    45	
+    46	/** Raison lisible d'un refus du service de rédaction (catégories fermées renvoyées par le serveur, jamais son texte). */
+    47	export function raisonFournisseur(diagnostic: unknown): string {
+    48	  if (!diagnostic || typeof diagnostic !== 'object') return '';
+    49	  const d = diagnostic as { http?: unknown; curl?: unknown; type?: unknown };
+    50	  const http = typeof d.http === 'number' ? d.http : 0;
+    51	  const type = typeof d.type === 'string' ? d.type : '';
+    52	  if (http === 401 || http === 403 || type === 'authentication_error' || type === 'permission_error') return ' Cause : la clé Anthropic de Planète Kami est refusée.';
+    53	  if (http === 429 || type === 'rate_limit_error') return ' Cause : trop de demandes en peu de temps chez Anthropic. Réessaie dans une minute.';
+    54	  if (http === 529 || type === 'overloaded_error') return ' Cause : le service Anthropic est surchargé. Réessaie dans un moment.';
+    55	  if (d.curl === 28) return ' Cause : Anthropic a mis trop de temps à répondre.';
+    56	  if (http === 400 || type === 'invalid_request_error') return ' Cause : Anthropic a refusé la demande (crédit du compte ou réglage à vérifier).';
+    57	  if (http >= 500) return ' Cause : incident temporaire chez Anthropic.';
+    58	  return '';
+    59	}
+    60	
+    61	export function LettreDialogue({ offre, onFermer }: { offre: OffreAnalysee; onFermer: () => void }) {
+    62	  // Changer d'offre monte une session distincte, jamais le texte de l'offre précédente.
+    63	  return <EditeurLettre key={offre.id} offre={offre} onFermer={onFermer} />;
+    64	}
+    65	
+    66	function EditeurLettre({ offre, onFermer }: { offre: OffreAnalysee; onFermer: () => void }) {
+    67	  const { admin, avecCle } = useStudio();
+    68	  const [session] = useState(() => {
+    69	    const sauvegarde = lireBrouillon(stockageLocal(), offre.id);
+    70	    return {
+    71	      edition: {
+    72	        texte: sauvegarde?.texte ?? genererLettre(offre),
+    73	        ton: sauvegarde?.ton ?? 'naturel',
+    74	        consignes: sauvegarde?.consignes,
+    75	      } as Edition,
+    76	      restaure: sauvegarde !== null,
+    77	    };
+    78	  });
+    79	  const [edition, setEdition] = useState<Edition>(session.edition);
+    80	  const [sauvegarde, setSauvegarde] = useState<EtatSauvegarde>(session.restaure ? 'sauve' : 'proposition');
+    81	  const [message, setMessage] = useState('');
+    82	  const [remplacement, setRemplacement] = useState<TonLettre | null>(null);
+    83	  const [historique, setHistorique] = useState({ retour: 0, avance: 0 });
+    84	  const [kamiOuvert, setKamiOuvert] = useState(admin);
+    85	  const [demandeLibre, setDemandeLibre] = useState(session.edition.consignes?.demandeLibre ?? '');
+    86	  const [inclure, setInclure] = useState(session.edition.consignes?.inclure ?? '');
+    87	  const [eviter, setEviter] = useState(session.edition.consignes?.eviter ?? '');
+    88	  const [retourKami, setRetourKami] = useState<string | null>(null);
+    89	  const [composition, setComposition] = useState(false);
+    90	  const [apercuKami, setApercuKami] = useState<PropositionKami | null>(null);
+    91	  const requete = useRef<AbortController | null>(null);
+    92	  const consigneZone = useRef<HTMLTextAreaElement>(null);
+    93	  const apercuZone = useRef<HTMLDivElement>(null);
+    94	
+    95	  const dictee = useDictee(segment => {
+    96	    setDemandeLibre(actuel => ajouterSegment(actuel, segment).slice(0, 1600));
+    97	  });
+    98	
+    99	  const zone = useRef<HTMLTextAreaElement>(null);
+   100	  const dialogue = useRef<HTMLDivElement>(null);
+   101	  const fermeRef = useRef(onFermer);
+   102	  const editionRef = useRef(edition);
+   103	  const copies = useRef<number | undefined>(undefined);
+   104	  const retour = useRef<Edition[]>([]);
+   105	  const avance = useRef<Edition[]>([]);
+   106	  const derniereSaisie = useRef(0);
+   107	  fermeRef.current = onFermer;
+   108	  editionRef.current = edition;
+   109	
+   110	  useEffect(() => {
+   111	    const precedent = document.activeElement;
+   112	    const debordement = document.body.style.overflow;
+   113	    document.body.style.overflow = 'hidden';
+   114	    (consigneZone.current ?? zone.current)?.focus({ preventScroll: true });
+   115	    const clavier = (event: KeyboardEvent) => {
+   116	      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); fermeRef.current(); return; }
+   117	      if (event.key !== 'Tab') return;
+   118	      const actifs = Array.from(dialogue.current?.querySelectorAll<HTMLElement>('button:not([disabled]), textarea, summary, a[href], input:not([disabled]), select:not([disabled]), [tabindex="0"]') ?? [])
+   119	        .filter(element => element.getClientRects().length > 0);
+   120	      const premier = actifs[0]; const dernier = actifs.at(-1);
+   121	      if (event.shiftKey && (document.activeElement === premier || !dialogue.current?.contains(document.activeElement))) { event.preventDefault(); dernier?.focus(); }
+   122	      else if (!event.shiftKey && (document.activeElement === dernier || !dialogue.current?.contains(document.activeElement))) { event.preventDefault(); premier?.focus(); }
+   123	    };
+   124	    // Capture : Échap ferme cette feuille avant une éventuelle fiche d'offre en dessous.
+   125	    document.addEventListener('keydown', clavier, true);
+   126	    return () => {
+   127	      clearTimeout(copies.current);
+   128	      requete.current?.abort();
+   129	      document.removeEventListener('keydown', clavier, true);
+   130	      document.body.style.overflow = debordement;
+   131	      if (precedent instanceof HTMLElement && precedent.isConnected) precedent.focus({ preventScroll: true });
+   132	    };
+   133	  }, []);
+   134	
+   135	  useEffect(() => {
+   136	    if (admin) return;
+   137	    requete.current?.abort();
+   138	    requete.current = null;
+   139	    setComposition(false);
+   140	    setApercuKami(null);
+   141	    setRetourKami(null);
+   142	    setKamiOuvert(false);
+   143	    dictee.arreter();
+   144	  }, [admin, dictee.arreter]);
+   145	
+   146	  const consignesActuelles = (): ConsignesLettre | undefined => {
+   147	    const net: ConsignesLettre = {
+   148	      ...(inclure.trim() ? { inclure: inclure.trim() } : {}),
+   149	      ...(eviter.trim() ? { eviter: eviter.trim() } : {}),
+   150	      ...(demandeLibre.trim() ? { demandeLibre: demandeLibre.trim() } : {}),
+   151	    };
+   152	    return net.inclure || net.eviter || net.demandeLibre ? net : undefined;
+   153	  };
+   154	
+   155	  const memoriser = (suivante: Edition) => {
+   156	    editionRef.current = suivante;
+   157	    setEdition(suivante);
+   158	    // Écriture synchrone après chaque geste : fermer aussitôt ne perd pas le dernier mot.
+   159	    setSauvegarde(enregistrerBrouillon(stockageLocal(), offre.id, suivante.texte, suivante.ton, new Date(), suivante.consignes) ? 'sauve' : 'erreur');
+   160	    setMessage('');
+   161	  };
+   162	  const compteurHistorique = () => setHistorique({ retour: retour.current.length, avance: avance.current.length });
+   163	  const modifier = (suivante: Edition, saisie = false) => {
+   164	    const maintenant = Date.now();
+   165	    if (!saisie || maintenant - derniereSaisie.current > 650 || !retour.current.length) {
+   166	      retour.current.push(editionRef.current);
+   167	      if (retour.current.length > 60) retour.current.shift();
+   168	    }
+   169	    derniereSaisie.current = saisie ? maintenant : 0;
+   170	    avance.current = [];
+   171	    memoriser(suivante);
+   172	    compteurHistorique();
+   173	  };
+   174	  const parcourir = (sens: 'retour' | 'avance') => {
+   175	    const origine = sens === 'retour' ? retour.current : avance.current;
+   176	    const destination = sens === 'retour' ? avance.current : retour.current;
+   177	    const precedente = origine.pop();
+   178	    if (!precedente) return;
+   179	    destination.push(editionRef.current);
+   180	    derniereSaisie.current = 0;
+   181	    memoriser(precedente);
+   182	    compteurHistorique();
+   183	    zone.current?.focus();
+   184	  };
+   185	
+   186	  const composerAvecKami = async () => {
+   187	    if (!admin || requete.current) return;
+   188	    if (dictee.ecoute) dictee.arreter();
+   189	    const consignes = consignesActuelles();
+   190	    const consigne = [consignes?.demandeLibre, consignes?.inclure && `À mettre en avant : ${consignes.inclure}`, consignes?.eviter && `À éviter : ${consignes.eviter}`].filter(Boolean).join('\n');
+   191	    if (!consigne.trim()) { consigneZone.current?.focus(); return; }
+   192	    const controle = new AbortController();
+   193	    const editionDemandee = editionRef.current;
+   194	    // Le serveur abandonne à 85 s : la page attend un peu plus pour recevoir sa réponse.
+   195	    const delai = window.setTimeout(() => controle.abort(), 95_000);
+   196	    requete.current = controle;
+   197	    setComposition(true); setRetourKami(null); setApercuKami(null);
+   198	    // Mémoriser la demande ne remplace jamais le texte en cours.
+   199	    memoriser({ ...editionRef.current, consignes });
+   200	    try {
+   201	      const resultat = await avecCle(async cle => {
+   202	        const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-Kami-Cle': normaliserCle(cle) };
+   203	        if (import.meta.env.DEV) headers['X-Kami-Bac'] = 'test';
+   204	        const reponse = await fetch(new URL('chambre/api.php?a=lettre-proposer', document.baseURI), {
+   205	          method: 'POST', headers, cache: 'no-store', signal: controle.signal,
+   206	          body: JSON.stringify({ offreId: offre.id, consigne, texteActuel: editionDemandee.texte.slice(0, 6000), ton: editionDemandee.ton, consentement: true }),
+   207	        });
+   208	        const json: unknown = await reponse.json();
+   209	        return json;
+   210	      });
+   211	      if (controle.signal.aborted) return;
+   212	      const contenu = resultat && typeof resultat === 'object' ? resultat as Record<string, unknown> : {};
+   213	      if (contenu.ok !== true) {
+   214	        const erreur = contenu.err;
+   215	        setRetourKami(erreur === 'cle' ? 'Ouvre ta chambre avec ta clé pour retrouver Super Kami.' : erreur === 'lettre_quota' ? 'La pause du jour est atteinte. Ta lettre reste ici, tu peux la modifier à la main.' : erreur === 'lettre_offre_absente' ? 'Cette annonce n’est plus dans le catalogue. Tu peux conserver et modifier ta lettre.' : `La rédaction avec Super Kami est indisponible pour le moment. Ta lettre reste intacte ; la proposition classique est toujours disponible.${raisonFournisseur(contenu.diagnostic)}`);
+   216	        return;
+   217	      }
+   218	      if (typeof contenu.texte !== 'string' || !contenu.texte.trim() || contenu.texte.length > 2500 || typeof contenu.conseil !== 'string' || !Array.isArray(contenu.sources) || !contenu.sources.every((s: unknown) => typeof s === 'string')) throw new Error('reponse');
+   219	      setApercuKami({ texte: contenu.texte, conseil: contenu.conseil, sources: contenu.sources, consignes, ton: editionDemandee.ton });
+   220	      window.setTimeout(() => apercuZone.current?.focus({ preventScroll: true }), 0);
+   221	    } catch {
+   222	      if (!controle.signal.aborted) setRetourKami('Je n’ai pas pu terminer cette proposition. Ta lettre reste intacte. Réessaie ou continue à la main.');
+   223	    } finally {
+   224	      window.clearTimeout(delai);
+   225	      if (requete.current === controle) { requete.current = null; setComposition(false); }
+   226	    }
+   227	  };
+   228	
+   229	  const copier = async () => {
+   230	    try {
+   231	      await navigator.clipboard.writeText(edition.texte);
+   232	      setMessage('Lettre copiée.');
+   233	      clearTimeout(copies.current);
+   234	      copies.current = window.setTimeout(() => setMessage(''), 2500);
+   235	    } catch {
+   236	      zone.current?.focus(); zone.current?.select();
+   237	      setMessage('Texte sélectionné. Utilise Copier sur ton appareil.');
+   238	    }
+   239	  };
+   240	  const telecharger = () => {
+   241	    const url = URL.createObjectURL(new Blob([edition.texte], { type: 'text/plain;charset=utf-8' }));
+   242	    const lien = document.createElement('a');
+   243	    const studio = offre.entreprise.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').slice(0, 55);
+   244	    lien.href = url; lien.download = `lettre-joanna-${studio || 'candidature'}.txt`;
+   245	    document.body.append(lien); lien.click(); lien.remove();
+   246	    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+   247	  };
+   248	  const proposition = construireLettre(offre, profil, edition.ton);
+   249	  const mots = compterMots(edition.texte);
+   250	  const aConsignes = Boolean(inclure.trim() || eviter.trim() || demandeLibre.trim());
+   251	
+   252	  return createPortal(
+   253	    <div className="lettre-fond" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onFermer(); }}>
+   254	      <div ref={dialogue} className="lettre" role="dialog" aria-modal="true" aria-labelledby="lettre-titre" aria-describedby="lettre-aide">
+   255	        <header className="lettre-entete">
+   256	          <div className="lettre-entete-texte">
+   257	            <div className="lettre-kicker">
+   258	              <span className="lettre-orbe" aria-hidden="true" />
+   259	              <span>L’atelier des lettres</span>
+   260	            </div>
+   261	            <h2 id="lettre-titre">Quelques mots, à ta façon.</h2>
+   262	            <p id="lettre-aide" className="lettre-aide">{nettoyerTitre(offre.titre)}<span>{offre.entreprise}</span></p>
+   263	          </div>
+   264	          <button type="button" className="lettre-fermer" onClick={onFermer} aria-label="Fermer la lettre">×</button>
+   265	        </header>
+   266	
+   267	        <div className="lettre-outils">
+   268	          <div className="lettre-tons" role="group" aria-label="Ton de la proposition">
+   269	            {TONS_LETTRE.map(ton => (
+   270	              <button
+   271	                type="button"
+   272	                key={ton}
+   273	                aria-pressed={edition.ton === ton}
+   274	                onClick={() => { if (ton !== edition.ton) setRemplacement(ton); }}
+   275	              >
+   276	                {LIBELLE_TON[ton]}
+   277	              </button>
+   278	            ))}
+   279	            {admin && <button
+   280	              type="button"
+   281	              className={`lettre-bouton-kami${kamiOuvert || aConsignes ? ' actif' : ''}`}
+   282	              aria-expanded={kamiOuvert}
+   283	              onClick={() => setKamiOuvert(v => !v)}
+   284	            >
+   285	              Parler à Kami
+   286	            </button>}
+   287	          </div>
+   288	          <div className="lettre-historique" role="group" aria-label="Historique du texte">
+   289	            <button type="button" disabled={!historique.retour} onClick={() => parcourir('retour')} aria-label="Annuler la dernière modification" title="Annuler">↶</button>
+   290	            <button type="button" disabled={!historique.avance} onClick={() => parcourir('avance')} aria-label="Rétablir la modification" title="Rétablir">↷</button>
+   291	          </div>
+   292	        </div>
+   293	
+   294	        {!admin && <p className="lettre-acces">Ta lettre classique est prête à modifier. Ouvre ta chambre pour la composer avec Super Kami.</p>}
+   295	        {admin && kamiOuvert && (
+   296	          <section className="lettre-kami-studio" aria-label="Guider Super Kami pour personnaliser la lettre">
+   297	            <div className="lettre-kami-bulle">
+   298	              <div className="lettre-kami-avatar"><SuperKamiAvatar evolue actif={composition} parle={dictee.parle} /></div>
+   299	              <div>
+   300	                <strong>On trouve les mots ensemble ?</strong>
+   301	                <p>Dis-moi ce que tu veux mettre en avant, ce que tu préfères éviter. Je prépare une lettre courte à partir de ton parcours et de cette annonce.</p>
+   302	              </div>
+   303	            </div>
+   304	
+   305	            <div className="lettre-kami-dictee">
+   306	              <label className="lettre-kami-champ" htmlFor="lettre-demande">Ce que je veux, ce que je ne veux pas</label>
+   307	                <div className="lettre-kami-input-bar">
+   308	                  <textarea
+   309	                    id="lettre-demande"
+   310	                    ref={consigneZone}
+   311	                    rows={3}
+   312	                    maxLength={1600}
+   313	                    value={demandeLibre}
+   314	                    onChange={e => setDemandeLibre(e.target.value)}
+   315	                    placeholder="J’aimerais un ton simple, parler de mon acting et de Harmony, sans citer ma production en cours…"
+   316	                    aria-describedby="lettre-confidentialite"
+   317	                  />
+   318	                  <button
+   319	                    type="button"
+   320	                    className={`lettre-micro-btn${dictee.ecoute ? ' ecoute' : ''}`}
+   321	                    onClick={dictee.ecoute ? dictee.arreter : dictee.demarrer}
+   322	                    disabled={!dictee.disponible || composition}
+   323	                    aria-pressed={dictee.ecoute}
+   324	                    title={dictee.ecoute ? 'Arrêter la dictée vocale' : 'Dicter à Super Kami au micro'}
+   325	                  >
+   326	                    <IconeMicro />
+   327	                    <span>{dictee.ecoute ? 'Arrêter' : 'Dicter'}</span>
+   328	                  </button>
+   329	                </div>
+   330	              <p className="lettre-kami-note">{dictee.disponible ? 'La dictée utilise le service vocal de ton navigateur. Tu peux relire avant de demander la lettre.' : 'La dictée n’est pas disponible dans ce navigateur. Tu peux écrire ici.'}</p>
+   331	              {dictee.provisoire && <p className="lettre-kami-provisoire">{dictee.provisoire}</p>}
+   332	              {dictee.erreur && <p className="lettre-kami-erreur" role="alert">{MESSAGES_DICTEE[dictee.erreur]}</p>}
+   333	            </div>
+   334	
+   335	            <details className="lettre-kami-precisions"><summary>Préciser mes envies</summary><div className="lettre-kami-grille">
+   336	              <div className="lettre-kami-col">
+   337	                <label className="lettre-kami-champ">
+   338	                  <span>Ce que je veux voir dans la lettre</span>
+   339	                  <input
+   340	                    type="text"
+   341	                    maxLength={350}
+   342	                    value={inclure}
+   343	                    onChange={e => setInclure(e.target.value)}
+   344	                    placeholder="Ex. : mon sens du rythme, mon goût pour l'acting…"
+   345	                  />
+   346	                </label>
+   347	                <div className="lettre-kami-puces">
+   348	                  {SUGGESTIONS_INCLURE.map(sug => (
+   349	                    <button
+   350	                      type="button"
+   351	                      key={sug}
+   352	                      onClick={() => setInclure(actuel => (actuel.includes(sug) ? actuel : actuel ? `${actuel}, ${sug}` : sug))}
+   353	                    >
+   354	                      + {sug}
+   355	                    </button>
+   356	                  ))}
+   357	                </div>
+   358	              </div>
+   359	
+   360	              <div className="lettre-kami-col">
+   361	                <label className="lettre-kami-champ">
+   362	                  <span>Ce que je ne veux pas voir</span>
+   363	                  <input
+   364	                    type="text"
+   365	                    maxLength={350}
+   366	                    value={eviter}
+   367	                    onChange={e => setEviter(e.target.value)}
+   368	                    placeholder="Ex. : lip-sync, production en cours, rigging…"
+   369	                  />
+   370	                </label>
+   371	                <div className="lettre-kami-puces eviter">
+   372	                  {SUGGESTIONS_EVITER.map(mot => (
+   373	                    <button
+   374	                      type="button"
+   375	                      key={mot}
+   376	                      onClick={() => setEviter(actuel => (actuel.includes(mot) ? actuel : actuel ? `${actuel}, ${mot}` : mot))}
+   377	                    >
+   378	                      − Sans {mot}
+   379	                    </button>
+   380	                  ))}
+   381	                </div>
+   382	              </div>
+   383	            </div></details>
+   384	
+   385	            <p id="lettre-confidentialite" className="lettre-kami-note">En demandant une proposition, tu transmets tes consignes, cette lettre, l’annonce et les faits de ton profil à Anthropic. Aucun e-mail de ta boîte n’est lu.</p>
+   386	            <div className="lettre-kami-actions">
+   387	              <button type="button" className="lettre-kami-composer" onClick={() => void composerAvecKami()} disabled={composition || !aConsignes}>
+   388	                {composition ? 'Kami cherche les mots…' : 'Préparer ma lettre avec Kami'}
+   389	              </button>
+   390	              {composition && <button type="button" onClick={() => { requete.current?.abort(); requete.current = null; setComposition(false); setRetourKami('Demande interrompue. Ta lettre n’a pas changé.'); }}>Interrompre</button>}
+   391	              {aConsignes && (
+   392	                <button
+   393	                  type="button"
+   394	                  onClick={() => {
+   395	                    setDemandeLibre('');
+   396	                    setInclure('');
+   397	                    setEviter('');
+   398	                    setRetourKami(null);
+   399	                    setApercuKami(null);
+   400	                    memoriser({ ...editionRef.current, consignes: undefined });
+   401	                  }}
+   402	                  disabled={composition}
+   403	                >
+   404	                  Effacer mes consignes
+   405	                </button>
+   406	              )}
+   407	              <p className="lettre-kami-statut" role="status" aria-live="polite">{composition ? 'Je prépare une proposition. Tu pourras la relire avant de la garder.' : retourKami}</p>
+   408	            </div>
+   409	            {apercuKami && <div className="lettre-kami-apercu" ref={apercuZone} tabIndex={-1} aria-label="Proposition de Super Kami">
+   410	              <h3>Voilà ma proposition.</h3>
+   411	              <p>{apercuKami.conseil}</p>
+   412	              <div className="lettre-kami-texte">{apercuKami.texte}</div>
+   413	              <details><summary>Les faits du profil utilisés</summary><ul>{apercuKami.sources.map(source => <li key={source}>{source}</li>)}</ul></details>
+   414	              <div className="lettre-kami-actions">
+   415	                <button type="button" className="lettre-kami-composer" onClick={() => { modifier({ texte: apercuKami.texte, ton: apercuKami.ton, consignes: apercuKami.consignes }); setApercuKami(null); setRetourKami('Proposition ajoutée à ta feuille. Relis-la et ajuste les derniers mots ; tu peux aussi annuler.'); zone.current?.focus(); }}>Garder cette proposition</button>
+   416	                <button type="button" onClick={() => { setApercuKami(null); consigneZone.current?.focus(); }}>Revoir mes consignes</button>
+   417	              </div>
+   418	            </div>}
+   419	          </section>
+   420	        )}
+   421	
+   422	        {remplacement !== null && <div className="lettre-confirmation" role="group" aria-label="Confirmer le remplacement du texte">
+   423	          <p>Remplacer le texte par la proposition « {LIBELLE_TON[remplacement].toLowerCase()} » ? Tu pourras annuler ce changement.</p>
+   424	          <button type="button" onClick={() => { modifier({ texte: construireLettre(offre, profil, remplacement).texte, ton: remplacement, consignes: consignesActuelles() }); setRemplacement(null); zone.current?.focus(); }}>Remplacer le texte</button>
+   425	          <button type="button" onClick={() => setRemplacement(null)}>Garder mon texte</button>
+   426	        </div>}
+   427	
+   428	        <div className="lettre-feuille">
+   429	          <div className="lettre-feuille-entete">
+   430	            <label className="lettre-label" htmlFor="lettre-texte">Feuille de candidature — prête à relire et modifier</label>
+   431	            <span className="lettre-signature-badge">Signée {profil.identite.prenom_nom}</span>
+   432	          </div>
+   433	          <textarea id="lettre-texte" ref={zone} value={edition.texte} spellCheck lang="fr" rows={13}
+   434	            onChange={event => modifier({ ...edition, texte: event.target.value }, true)}
+   435	            onKeyDown={event => {
+   436	              if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+   437	              if (event.key.toLowerCase() === 'z') { event.preventDefault(); parcourir(event.shiftKey ? 'avance' : 'retour'); }
+   438	              else if (event.key.toLowerCase() === 'y') { event.preventDefault(); parcourir('avance'); }
+   439	            }} />
+   440	          <div className="lettre-meta"><span className={mots > 110 ? 'lettre-compteur long' : 'lettre-compteur'}>{mots} mots{mots > 110 ? ' · Tu peux encore raccourcir.' : ' · L’essentiel suffit.'}</span>
+   441	            <button type="button" onClick={() => setRemplacement(edition.ton)}>Repartir de la proposition</button></div>
+   442	        </div>
+   443	        <details className="lettre-sources"><summary>Les repères du profil pour cette offre</summary>
+   444	          <ul>{proposition.preuves.map(preuve => <li key={preuve}>{preuve}</li>)}</ul>
+   445	          <p>Extraits du profil de Joanna, à comparer avec ta lettre. La proposition classique est un modèle local. Vérifie tes ajouts avant de candidater.</p>
+   446	        </details>
+   447	        <EnvoiCandidature offre={offre} texte={edition.texte} />
+   448	        <footer className="lettre-pied">
+   449	          <p className={sauvegarde === 'erreur' ? 'lettre-sauvegarde erreur' : 'lettre-sauvegarde'}>{sauvegarde === 'sauve' ? 'Brouillon conservé sur cet appareil.' : sauvegarde === 'erreur' ? 'Sauvegarde indisponible : copie ou télécharge ton texte avant de fermer.' : 'À relire et à personnaliser. Aucun envoi sans ta confirmation.'}</p>
+   450	          <div className="lettre-actions">
+   451	            <button type="button" className="lettre-copier" onClick={() => void copier()} disabled={!edition.texte.trim()}>Copier le message</button>
+   452	            <button type="button" onClick={telecharger} disabled={!edition.texte.trim()}>Fichier texte</button>
+   453	            <button type="button" onClick={() => window.print()} disabled={!edition.texte.trim()}>Imprimer / PDF</button>
+   454	          </div>
+   455	          <p className="lettre-message" role="status" aria-live="polite">{message}</p>
+   456	        </footer>
+   457	        <div className="lettre-impression"><p className="lettre-objet">Candidature — {nettoyerTitre(offre.titre)}<br />{offre.entreprise}</p><p>{edition.texte}</p></div>
+   458	      </div>
+   459	    </div>, document.body,
+   460	  );
+   461	}
+   462	import { useMemo, useState, type CSSProperties } from 'react';
+   463	import type { OffreAnalysee } from '../../../shared/types';
+   464	import { casseTitre } from '../../../shared/texte-fr';
+   465	import { detecterLangueAnnonce } from '../../../collector/scoring/extraire';
+   466	import {
+   467	  DATE_TAUX, comparerSalaires, formaterEquivalent, formaterEuros, formaterSalaire, mediane, milieuAnnuel, noteSalaireDeOffre, rangsSalaires,
+   468	  salaireDeOffre, type SalaireDetecte,
+   469	} from '../../../shared/salaires';
+   470	import { CONSTATS_MARCHE, REPERES_FRANCE, ecartAuRepere, libelleUnite, repereDansPeriode, repereDuPoste, type Repere } from '../../../shared/reperes-salaires';
+   471	import { ordrePublication } from '../ordre-publication';
+   472	import './salaires.css';
+   473	
+   474	/**
+   475	 * Les salaires publiés (demande du propriétaire, 4 novembre 2026) : les annonces qui chiffrent leur rémunération,
+   476	 * classées du plus élevé au moins élevé (ou l'inverse), puis la liste des annonces qui ne la chiffrent pas, avec ce
+   477	 * qu'elles en disent (« selon profil », « à négocier »…). Rien n'est deviné : le montant affiché est celui de l'annonce
+   478	 * (son texte, ou le champ salaire du site d'annonces), et sa source reste consultable. L'équivalent annuel en euros
+   479	 * ne sert qu'à comparer. En France, chaque salaire est situé par rapport aux minima officiels (shared/reperes-salaires.ts).
+   480	 */
+   481	type Ordre = 'decroissant' | 'croissant';
+   482	type Perimetre = 'toutes' | 'metiers';
+   483	type Zone = 'partout' | 'france' | 'europe';
+   484	/** Les premières annonces sans montant ; les autres s'affichent d'un geste. */
+   485	const PREMIERES_SANS = 30;
+   486	const CODES_FRANCE = new Set(['FR', 'RE', 'GP', 'MQ', 'GF', 'YT', 'PF', 'NC', 'PM', 'BL', 'MF', 'WF']);
+   487	const CODES_EUROPE = new Set([...CODES_FRANCE, 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+   488	  'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'CH', 'GB', 'AD', 'MC', 'SM', 'RS', 'BA', 'ME', 'MK', 'AL', 'UA']);
+   489	
+   490	const nettoyerTitre = (t: string) => casseTitre(t.replace(/^\[EXEMPLE\]\s*/i, ''));
+   491	const nettoyerStudio = (s: string) => s.replace(/\s*\(fictif\)/gi, '');
+   492	const lieuDe = (o: OffreAnalysee) => [o.lieu.ville, o.lieu.pays].filter(Boolean).join(', ');
+   493	const studioEtLieu = (o: OffreAnalysee) => [nettoyerStudio(o.entreprise), lieuDe(o)].filter(Boolean).join(', ');
+   494	const langueDe = (o: OffreAnalysee) => { const l = detecterLangueAnnonce(o.description); return l === 'autre' ? undefined : l; };
+   495	const pluriel = (n: number, un: string, plusieurs: string) => `${n}\u00a0${n > 1 ? plusieurs : un}`;
+   496	const enFrance = (o: OffreAnalysee) => CODES_FRANCE.has((o.lieu.codePays ?? '').toUpperCase()) || /\bfrance\b/i.test(o.lieu.pays ?? '');
+   497	const enEurope = (o: OffreAnalysee) => CODES_EUROPE.has((o.lieu.codePays ?? '').toUpperCase()) || enFrance(o);
+   498	/** Une échelle ronde, commune à toutes les lignes : de 0 à la dizaine de milliers au-dessus du plus haut salaire. */
+   499	const echelleDe = (max: number) => Math.max(30000, Math.ceil(max / 10000) * 10000);
+   500	
+   501	/** « 12 % au-dessus du minimum conventionnel d'animateur » : l'annonce française située par rapport à son minimum officiel. */
+   502	function phraseEcart(s: SalaireDetecte, r: Repere): string | null {
+   503	  const e = ecartAuRepere(s, r);
+   504	  if (e === null) return null;
+   505	  return e === 0 ? `au niveau du ${r.court}` : e > 0 ? `${e}\u00a0% au-dessus du ${r.court}` : `${-e}\u00a0% sous le ${r.court}`;
+   506	}
+   507	
+   508	/** D'où vient le montant : « Phrase de l’annonce », « Champ salaire d’Adzuna », « Champ salaire de la fiche de l’annonce ». */
+   509	function origineMontant(s: SalaireDetecte): string {
+   510	  if (s.origine !== 'champ') return 'Phrase de l’annonce';
+   511	  if (!s.champ) return 'Champ salaire du site d’annonces';
+   512	  if (/^fiche\b/i.test(s.champ)) return `Champ salaire de la ${s.champ}`;
+   513	  return `Champ salaire ${/^[aeiouyàâéèêîïôûh]/i.test(s.champ) ? 'd’' : 'de '}${s.champ}`;
+   514	}
+   515	
+   516	interface Ligne { o: OffreAnalysee; s: SalaireDetecte; passee: boolean; repere: Repere | null; rang: number }
+   517	
+   518	/** Sur la fiche détaillée d'une annonce française : son minimum officiel, et l'écart du salaire publié s'il y en a un. */
+   519	export function RepereOffre({ offre: o }: { offre: OffreAnalysee }) {
+   520	  if (!enFrance(o)) return null;
+   521	  const r = repereDuPoste(o.titre, o.contrat, o.analyse.specialites);
+   522	  if (!r) return null;
+   523	  const s = salaireDeOffre(o);
+   524	  const phrase = s ? phraseEcart(s, r) : null;
+   525	  const ref = s ? repereDansPeriode(r, s.periode) : null;
+   526	  return (
+   527	    <p className="detail-repere">
+   528	      {s && phrase && ref !== null
+   529	        ? <>{phrase.charAt(0).toUpperCase() + phrase.slice(1)} ({formaterEuros(ref)} brut {libelleUnite(s.periode)}).</>
+   530	        : <>Repère{'\u202f'}: {r.court}, {formaterEuros(r.montant)}{r.brut === false ? '' : ' brut'} {libelleUnite(r.unite)}.</>}
+   531	      {' '}<a className="text-link" href="#salaires">Voir les repères</a>
+   532	    </p>
+   533	  );
+   534	}
+   535	
+   536	export function Salaires({ offres, archives = [] }: { offres: OffreAnalysee[]; archives?: OffreAnalysee[] }) {
+   537	  const [ordre, setOrdre] = useState<Ordre>('decroissant');
+   538	  const [perimetre, setPerimetre] = useState<Perimetre>('toutes');
+   539	  const [zone, setZone] = useState<Zone>('partout');
+   540	  const [avecPassees, setAvecPassees] = useState(false);
+   541	  const [toutVoir, setToutVoir] = useState(false);
+   542	
+   543	  const reelles = useMemo(() => offres.filter(o => o.origine !== 'exemple'), [offres]);
+   544	  const passees = useMemo(() => archives.filter(o => o.origine !== 'exemple' && salaireDeOffre(o)), [archives]);
+   545	  const garder = useMemo(() => (o: OffreAnalysee) =>
+   546	    (perimetre === 'toutes' || o.analyse.specialites.length > 0) && (zone === 'partout' || (zone === 'france' ? enFrance(o) : enEurope(o))), [perimetre, zone]);
+   547	  const retenues = useMemo(() => reelles.filter(garder), [reelles, garder]);
+   548	
+   549	  const { lignes, sans } = useMemo(() => {
+   550	    const base: Omit<Ligne, 'rang'>[] = [];
+   551	    const sans: { o: OffreAnalysee; note: string | null; repere: Repere | null }[] = [];
+   552	    for (const o of retenues) {
+   553	      const s = salaireDeOffre(o);
+   554	      const repere = enFrance(o) ? repereDuPoste(o.titre, o.contrat, o.analyse.specialites) : null;
+   555	      if (s) base.push({ o, s, passee: false, repere }); else sans.push({ o, note: noteSalaireDeOffre(o), repere });
+   556	    }
+   557	    if (avecPassees) {
+   558	      for (const o of passees.filter(garder)) base.push({ o, s: salaireDeOffre(o)!, passee: true, repere: enFrance(o) ? repereDuPoste(o.titre, o.contrat, o.analyse.specialites) : null });
+   559	    }
+   560	    base.sort((a, b) => comparerSalaires(a.s, b.s) || Number(a.passee) - Number(b.passee) || ordrePublication(a.o, b.o));
+   561	    const rangs = rangsSalaires(base.map(l => l.s));
+   562	    // Celles qui disent un mot de leur rémunération d'abord, puis les plus récentes.
+   563	    sans.sort((a, b) => Number(b.note !== null) - Number(a.note !== null) || ordrePublication(a.o, b.o));
+   564	    return { lignes: base.map((l, i) => ({ ...l, rang: rangs[i]! })), sans };
+   565	  }, [retenues, passees, avecPassees, garder]);
+   566	
+   567	  const affichees = ordre === 'croissant' ? [...lignes].reverse() : lignes;
+   568	  const actuelles = lignes.filter(l => !l.passee);
+   569	  const echelle = echelleDe(Math.max(0, ...lignes.map(l => l.s.annuelMax)));
+   570	  // Une médiane n'a de sens qu'à partir de trois salaires ; en dessous, le SMIC sert de repère.
+   571	  const francaises = actuelles.filter(l => enFrance(l.o));
+   572	  const medianeAnnuelle = actuelles.length >= 3 ? mediane(actuelles.map(l => milieuAnnuel(l.s))) : null;
+   573	  const medianeFrance = francaises.length >= 3 ? mediane(francaises.map(l => milieuAnnuel(l.s))) : null;
+   574	  const smic = REPERES_FRANCE.smic;
+   575	  const pct = (n: number) => `${Math.min(100, Math.max(0, n / echelle * 100)).toFixed(2)}%`;
+   576	  const sansVisibles = toutVoir ? sans : sans.slice(0, PREMIERES_SANS);
+   577	  const reste = sans.length - sansVisibles.length;
+   578	  const plusHaut = actuelles[0];
+   579	
+   580	  return (
+   581	    <div className="salaires">
+   582	      <p className="intro">
+   583	        {actuelles.length
+   584	          ? <>{pluriel(actuelles.length, 'annonce', 'annonces')} sur {retenues.length} {actuelles.length > 1 ? 'publient' : 'publie'} un salaire. Chaque montant vient de l’annonce (son texte, ou le champ salaire du site d’annonces), et sa source reste consultable.</>
+   585	          : <>Aucune annonce de cette sélection ne publie de salaire pour l’instant.</>}
+   586	      </p>
+   587	
+   588	      {actuelles.length > 0 && (
+   589	        <dl className="salaires-chiffres-cles">
+   590	          <div><dt>Salaires publiés</dt><dd>{actuelles.length}<small> sur {retenues.length}</small></dd></div>
+   591	          {medianeAnnuelle !== null && <div><dt>Salaire médian</dt><dd>{formaterEuros(medianeAnnuelle)}<small> par an</small></dd></div>}
+   592	          {plusHaut && <div><dt>Le plus élevé</dt><dd>{plusHaut.s.annuelMin === plusHaut.s.annuelMax ? formaterEuros(plusHaut.s.annuelMax) : <>{formaterEuros(plusHaut.s.annuelMin).replace(/\u00a0€$/, '')} à {formaterEuros(plusHaut.s.annuelMax)}</>}<small> par an</small></dd></div>}
+   593	          {medianeFrance !== null
+   594	            ? <div><dt>Médiane en France</dt><dd>{formaterEuros(medianeFrance)}<small> par an</small></dd></div>
+   595	            : Number.isFinite(smic.annuel) ? <div><dt>SMIC en France</dt><dd>{formaterEuros(smic.annuel)}<small> brut par an</small></dd></div> : null}
+   596	        </dl>
+   597	      )}
+   598	
+   599	      <div className="salaires-outils">
+   600	        <div className="tri-bascule" role="group" aria-label="Annonces prises en compte">
+   601	          <button type="button" aria-pressed={perimetre === 'toutes'} onClick={() => setPerimetre('toutes')}>Toutes les annonces</button>
+   602	          <button type="button" aria-pressed={perimetre === 'metiers'} onClick={() => setPerimetre('metiers')}>Mes spécialités</button>
+   603	        </div>
+   604	        <div className="tri-bascule" role="group" aria-label="Lieu des annonces">
+   605	          <button type="button" aria-pressed={zone === 'partout'} onClick={() => setZone('partout')}>Partout</button>
+   606	          <button type="button" aria-pressed={zone === 'france'} onClick={() => setZone('france')}>France</button>
+   607	          <button type="button" aria-pressed={zone === 'europe'} onClick={() => setZone('europe')}>Europe</button>
+   608	        </div>
+   609	        {passees.length > 0 && (
+   610	          <label className="salaires-passees">
+   611	            <input type="checkbox" checked={avecPassees} onChange={e => setAvecPassees(e.target.checked)} />
+   612	            Ajouter les annonces passées ({pluriel(passees.length, 'salaire', 'salaires')})
+   613	          </label>
+   614	        )}
+   615	      </div>
+   616	
+   617	      <section className="panel salaires-feuille" aria-labelledby="salaires-indiques">
+   618	        <div className="salaires-entete">
+   619	          <h2 id="salaires-indiques">Salaires indiqués <span className="salaires-compte">{lignes.length}</span></h2>
+   620	          {lignes.length > 1 && (
+   621	            <div className="tri-bascule" role="group" aria-label="Ordre des salaires">
+   622	              <button type="button" aria-pressed={ordre === 'decroissant'} onClick={() => setOrdre('decroissant')}>Plus élevé d’abord</button>
+   623	              <button type="button" aria-pressed={ordre === 'croissant'} onClick={() => setOrdre('croissant')}>Moins élevé d’abord</button>
+   624	            </div>
+   625	          )}
+   626	        </div>
+   627	        {lignes.length > 0
+   628	          ? <>
+   629	              <p className="salaires-convention">
+   630	                {ordre === 'decroissant' ? 'Du plus élevé au moins élevé' : 'Du moins élevé au plus élevé'}, d’après un équivalent annuel indicatif en euros{'\u202f'}: 12 mois, 52 semaines, 218 jours ou 1 607 heures par an, taux de la BCE du {DATE_TAUX}. Les barres partagent la même échelle, de 0 à {formaterEuros(echelle)} par an{smic.annuel < echelle ? <>{'\u202f'}; le trait vertical marque le SMIC annuel français ({formaterEuros(smic.annuel)} brut)</> : null}.
+   631	              </p>
+   632	              <ol className="salaires-liste">
+   633	                {affichees.map(({ o, s, rang, passee, repere }) => (
+   634	                  <li key={o.id} className={`salaire${passee ? ' est-passee' : ''}`}>
+   635	                    <span className="salaire-rang" aria-hidden="true">{rang}</span>
+   636	                    <div className="salaire-annonce">
+   637	                      <h3 className="salaire-titre"><a href={`#offre/${encodeURIComponent(o.id)}`}>{nettoyerTitre(o.titre)}</a></h3>
+   638	                      <p className="salaire-studio">{studioEtLieu(o)}</p>
+   639	                      {passee && <p className="salaire-passee">Annonce passée, à revérifier</p>}
+   640	                    </div>
+   641	                    <div className="salaire-chiffres">
+   642	                      <p className="salaire-montant">{formaterSalaire(s)}</p>
+   643	                      {(s.devise !== 'EUR' || s.periode !== 'an') && <p className="salaire-equivalent">soit {formaterEquivalent(s)}</p>}
+   644	                      {s.plusieurs && <p className="salaire-equivalent">réunit plusieurs fourchettes de l’annonce</p>}
+   645	                      {repere && phraseEcart(s, repere) && <p className="salaire-repere-texte">{phraseEcart(s, repere)}</p>}
+   646	                      <span className="salaire-echelle" aria-hidden="true">
+   647	                        <i className="salaire-plage" style={{ '--debut': pct(s.annuelMin), '--fin': pct(s.annuelMax) } as CSSProperties} />
+   648	                        {smic.annuel < echelle && <b className="salaire-smic" style={{ '--x': pct(smic.annuel) } as CSSProperties} />}
+   649	                      </span>
+   650	                    </div>
+   651	                    <details className="salaire-source">
+   652	                      <summary>{origineMontant(s)}</summary>
+   653	                      {s.extrait
+   654	                        ? <blockquote lang={langueDe(o)}>{s.extrait}</blockquote>
+   655	                        : <p className="salaire-champ-note">Montant rempli par l’employeur dans les champs de l’annonce, sans phrase à citer.</p>}
+   656	                    </details>
+   657	                  </li>
+   658	                ))}
+   659	              </ol>
+   660	            </>
+   661	          : <p className="salaires-vide">
+   662	              {(perimetre !== 'toutes' || zone !== 'partout') && reelles.some(o => salaireDeOffre(o))
+   663	                ? <>Aucune annonce de cette sélection ne publie de salaire pour l’instant. <button type="button" className="text-btn" onClick={() => { setPerimetre('toutes'); setZone('partout'); }}>Voir toutes les annonces</button></>
+   664	                : 'Aucun salaire publié pour l’instant. La veille relit les annonces toutes les six heures.'}
+   665	            </p>}
+   666	      </section>
+   667	
+   668	      <section className="panel salaires-sans" aria-labelledby="salaires-non-indiques">
+   669	        <h2 id="salaires-non-indiques">Salaires non indiqués <span className="salaires-compte">{sans.length}</span></h2>
+   670	        {sans.length > 0
+   671	          ? <>
+   672	              <p className="salaires-convention">Ces annonces ne donnent aucun montant. Quand elles disent quelque chose de la rémunération, c’est noté{'\u202f'}; en France, le minimum officiel du poste sert de repère.</p>
+   673	              <ul className="salaires-sans-liste">
+   674	                {sansVisibles.map(({ o, note, repere }) => (
+   675	                  <li key={o.id}>
+   676	                    <a href={`#offre/${encodeURIComponent(o.id)}`}>{nettoyerTitre(o.titre)}</a>
+   677	                    <span className="salaires-sans-studio">{studioEtLieu(o)}</span>
+   678	                    {(note || repere) && (
+   679	                      <span className="salaires-sans-notes">
+   680	                        {note && <span className="salaires-note">{note}</span>}
+   681	                        {repere && <span className="salaires-note salaires-note-repere">{repere.court.charAt(0).toUpperCase() + repere.court.slice(1)}{'\u202f'}: {formaterEuros(repere.montant)}{repere.brut === false ? '' : ' brut'} {libelleUnite(repere.unite)}</span>}
+   682	                      </span>
+   683	                    )}
+   684	                  </li>
+   685	                ))}
+   686	              </ul>
+   687	              {reste > 0 && <button type="button" className="btn salaires-plus" onClick={() => setToutVoir(true)}>{reste === 1 ? 'Afficher la dernière annonce' : `Afficher les ${reste}\u00a0autres annonces`}</button>}
+   688	            </>
+   689	          : <p className="salaires-vide">Toutes les annonces de cette sélection publient un salaire.</p>}
+   690	      </section>
+   691	
+   692	      <section className="panel salaires-reperes" aria-labelledby="salaires-reperes-titre">
+   693	        <h2 id="salaires-reperes-titre">Repères officiels en France</h2>
+   694	        <p className="salaires-convention">{REPERES_FRANCE.intro}</p>
+   695	        <ul className="salaires-reperes-liste">
+   696	          {REPERES_FRANCE.tous.filter(r => Number.isFinite(r.montant)).map(r => (
+   697	            <li key={r.id}>
+   698	              <span className="salaires-repere-nom">{r.libelle}</span>
+   699	              <strong className="salaires-repere-montant">{formaterEuros(r.montant)}{r.brut === false ? '' : ' brut'} {libelleUnite(r.unite)}</strong>
+   700	              <span className="salaires-repere-source">{r.note ? `${r.note} ` : ''}Source{'\u202f'}: <a href={r.url} target="_blank" rel="noopener noreferrer">{r.source}</a>, {r.date}.</span>
+   701	            </li>
+   702	          ))}
+   703	        </ul>
+   704	        <h3 className="salaires-reperes-sous-titre">Ce que gagnent les métiers de l’animation</h3>
+   705	        <p className="salaires-convention">Des moyennes et des médianes observées, ou des minima syndicaux étrangers{'\u202f'}: un ordre de grandeur pour situer une annonce, jamais un minimum français.</p>
+   706	        <ul className="salaires-reperes-liste">
+   707	          {CONSTATS_MARCHE.map(c => (
+   708	            <li key={c.id}>
+   709	              <span className="salaires-repere-nom">{c.pays}{'\u202f'}: {c.libelle}</span>
+   710	              <strong className="salaires-repere-montant">{c.valeur}</strong>
+   711	              <span className="salaires-repere-source">Source{'\u202f'}: <a href={c.url} target="_blank" rel="noopener noreferrer">{c.source}</a>, {c.date}.</span>
+   712	            </li>
+   713	          ))}
+   714	        </ul>
+   715	      </section>
+   716	    </div>
+   717	  );
+   718	}
+   719	import { useEffect, useMemo, useRef, useState } from 'react';
+   720	import { dprScene } from '../utils/sobriete';
+   721	import { SPECIALITES, type OffreAnalysee, type Specialite } from '../../../shared/types';
+   722	
+   723	const vertex = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+   724	// Sphère analytique 3D & anneau orbital proportionnel aux disciplines :
+   725	// Noir stylé profond ("Men in Black / Indestructibles"), reflets plongeants sur le noir,
+   726	// et sillons bleus signatures qui filent vers la droite.
+   727	const fragment = `precision highp float;
+   728	uniform vec2 resolution;uniform vec2 pointer;uniform float time;uniform float light;uniform float ice;
+   729	uniform vec3 shares;uniform float selected;
+   730	float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+   731	void main(){
+   732	 vec2 uv=(gl_FragCoord.xy-.5*resolution)/resolution.y;
+   733	 // Noir vivant stylé avec reflets plongeants saphir & obsidienne (ou Dimension de Glace Kaguya)
+   734	 vec3 col=mix(vec3(.022,.022,.05),vec3(.018,.065,.14),ice);
+   735	 col+=mix(vec3(.04,.09,.22),vec3(.12,.46,.78),ice)*exp(-length(uv-vec2(.16,.08))*2.9);
+   736	 col+=mix(vec3(.07,.025,.14),vec3(.08,.32,.62),ice)*exp(-length(uv-vec2(-.32,-.16))*3.6);
+   737	 // Reflet plongeant sous la sphère
+   738	 float plunge=exp(-pow(uv.x*2.4,2.))*smoothstep(.05,-.48,uv.y)*exp(-abs(uv.y+.24)*4.5);
+   739	 col+=mix(vec3(.12,.38,.78),vec3(.38,.86,1.),ice)*plunge*(.38+ice*.28);
+   740	 for(int k=0;k<3;k++){
+   741	  float d=float(k)+1.;vec2 p=uv*(42.+d*21.)+pointer*d*.42;
+   742	  vec2 cell=floor(p),f=fract(p)-.5;float h=hash(cell+d);
+   743	  float star=step(.988-ice*.008,h)*exp(-length(f)*(100.-ice*28.)/d)*(.3+d*.17);
+   744	  col+=mix(vec3(.68,.82,.99),vec3(.86,.97,1.),ice)*star;
+   745	 }
+   746	 vec2 p=uv-vec2(.01,.02)-pointer*.024;
+   747	 vec3 ro=vec3(pointer.x*.13,pointer.y*.1,4.0);
+   748	 vec3 rd=normalize(vec3(p,-2.55));
+   749	 vec3 normal=normalize(vec3(.25+pointer.x*.06,.77,-.6));
+   750	 float t=-dot(ro,normal)/dot(rd,normal);vec3 hit=ro+t*rd;
+   751	 float ringR=length(hit);float band=exp(-pow((ringR-.91)*42.,2.));
+   752	 float fine=exp(-pow((ringR-1.04)*230.,2.));
+   753	 float angle=atan(hit.z,hit.x);float arcs=.2+.8*pow(.5+.5*sin(angle*1.4-time*.06),6.);
+   754	 float b=dot(ro,rd);float disc=b*b-dot(ro,ro)+.32;
+   755	 float sphereT=disc>0.?-b-sqrt(disc):100.;
+   756	 float phase=fract(angle/6.28318+.5+time*.012);
+   757	 float sector=phase<shares.x?0.:(phase<shares.x+shares.y?1.:2.);
+   758	 // Secteurs : Or Champagne / Bleu Saphir Signature / Rose Cramoisi (cristallisés en mode glace)
+   759	 vec3 baseRing=sector<.5?vec3(.95,.83,.61):(sector<1.5?vec3(.22,.74,.98):vec3(.96,.36,.58));
+   760	 vec3 iceRing=sector<.5?vec3(.78,.95,1.):(sector<1.5?vec3(.32,.86,1.):vec3(.62,.78,1.));
+   761	 vec3 ringColor=mix(baseRing,iceRing,ice*.75);
+   762	 float edge=min(min(abs(phase-shares.x),abs(phase-shares.x-shares.y)),min(phase,1.-phase));
+   763	 float separation=smoothstep(.001,.008,edge);
+   764	 float emphasis=selected<-.5?1.:(abs(sector-selected)<.1?1.5:.42);
+   765	 if(disc>0.){
+   766	  vec3 q=ro+sphereT*rd;vec3 n=normalize(q);vec3 v=-rd;
+   767	  vec3 l=normalize(vec3(-.85,1.25,1.1));
+   768	  float diffuse=max(dot(n,l),0.);float fresnel=pow(1.-max(dot(n,v),0.),3.4-ice*.8);
+   769	  vec3 h=normalize(l+v);float spec=pow(max(dot(n,h),0.),95.+ice*45.);
+   770	  float lines=pow(.5+.5*sin((q.y+sin(q.x*5.)*.025)*210.),14.);
+   771	  float marble=sin(q.y*31.+sin(q.x*13.+time*.055)*1.7+sin(q.z*21.)*.6);
+   772	  float frostVeins=pow(abs(sin(q.x*24.+sin(q.y*19.)*2.2)*cos(q.z*22.+q.y*14.)),8.);
+   773	  vec3 c=mix(vec3(.015,.016,.038),vec3(.04,.16,.32),ice)+diffuse*mix(mix(vec3(.06,.09,.21),vec3(.18,.12,.34),marble*.5+.5),vec3(.28,.72,.96),ice*.82);
+   774	  c+=mix(vec3(.24,.72,.98),vec3(.72,.96,1.),ice)*fresnel*(.38+.68*diffuse+ice*.35);
+   775	  c+=vec3(.92,.98,1.)*spec*(.92+ice*.55);
+   776	  c+=vec3(.32,.58,.92)*lines*.08*diffuse;
+   777	  c+=vec3(.85,.98,1.)*frostVeins*ice*.42;
+   778	  float arc=exp(-pow((n.x+n.y*.5+.19)*34.,2.))*pow(max(n.z,0.),2.);
+   779	  c+=mix(vec3(.22,.68,.98),vec3(.82,.97,1.),ice)*arc*(.32+ice*.28);
+   780	  col=c;
+   781	 }
+   782	 if(t>0.&&t<sphereT){col+=ringColor*(band*(.42+arcs)*1.28*separation*emphasis+fine*.28);}
+   783	 // Tâche / sillon bleu signature qui file vers la droite (->)
+   784	 float cycle=mod(time+1.5,6.5);float run=clamp(cycle/1.25,0.,1.);
+   785	 vec2 head=vec2(-.75+run*1.55,.18+run*.14);vec2 delta=uv-head;
+   786	 float along=dot(delta,normalize(vec2(-1.55,-.14))),across=abs(dot(delta,normalize(vec2(-.14,1.55))));
+   787	 float meteor=exp(-across*720.)*exp(-max(along,0.)*11.)*step(0.,along)*step(cycle,1.25);
+   788	 col+=mix(vec3(.28,.78,1.),vec3(.82,.98,1.),ice)*meteor*.88;
+   789	 float grain=(hash(gl_FragCoord.xy)-.5)/255.;col+=grain;
+   790	 col*=1.-smoothstep(.46,1.18,length(uv))*.52;
+   791	 if(light>.5&&ice<.5){col=mix(vec3(.95,.93,.98),vec3(.24,.36,.62),clamp(length(col)*1.3,0.,1.));}
+   792	 gl_FragColor=vec4(col,1.);
+   793	}`;
+   794	
+   795	export function SigneKami({ className = '' }: { className?: string }) {
+   796	  return <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2v28M2 16h28" stroke="currentColor" strokeWidth="1.2"/><path d="m16 7 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" stroke="currentColor" strokeWidth="1.2"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg>;
+   797	}
+   798	
+   799	export function Observatoire({ offres, dark, ice = false, selected, onSelect }: { offres: OffreAnalysee[]; dark: boolean; ice?: boolean; selected?: Specialite; onSelect:(s:Specialite)=>void }) {
+   800	  const wrap = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null);
+   801	  const [paused,setPaused]=useState(false);
+   802	  const categories=useMemo(()=>SPECIALITES.map((id,i)=>({id,label:['Cut-out 2D','Layout & Posing','Vidéo Mapping'][i],count:offres.filter(o=>o.analyse.specialites.includes(id)).length})),[offres]);
+   803	  const total=categories.reduce((n,c)=>n+c.count,0);
+   804	  const parameters=useRef({shares:[1/3,1/3,1/3],selected:-1});
+   805	  const redraw=useRef<(()=>void)|null>(null);
+   806	  useEffect(()=>{parameters.current={shares:categories.map(c=>total?c.count/total:1/3),selected:selected?SPECIALITES.indexOf(selected):-1};redraw.current?.();},[categories,total,selected]);
+   807	  useEffect(()=>{
+   808	    const el=canvas.current, zone=wrap.current;if(!el||!zone)return;
+   809	    const gl=el.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
+   810	    if(!gl){zone.dataset.render='fallback';return;}
+   811	    const shaders:WebGLShader[]=[];
+   812	    const shader=(type:number,source:string)=>{const s=gl.createShader(type);if(!s)throw Error('shader');shaders.push(s);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error('compilation');return s;};
+   813	    const program=gl.createProgram();if(!program)return;
+   814	    let buffer:WebGLBuffer|null=null;
+   815	    try{gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('liaison');buffer=gl.createBuffer();}
+   816	    catch{shaders.forEach(s=>gl.deleteShader(s));gl.deleteProgram(program);zone.dataset.render='fallback';return;}
+   817	    gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+   818	    const a=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+   819	    const r=gl.getUniformLocation(program,'resolution'),p=gl.getUniformLocation(program,'pointer'),t=gl.getUniformLocation(program,'time'),l=gl.getUniformLocation(program,'light'),iceLoc=gl.getUniformLocation(program,'ice'),s=gl.getUniformLocation(program,'shares'),active=gl.getUniformLocation(program,'selected');
+   820	    const reduce=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
+   821	    let raf=0,inside=true,lost=false,rect:DOMRect|null=null,last=0,clock=4;
+   822	    let x=0,y=0,tx=0,ty=0;
+   823	    const draw=(now:number)=>{
+   824	      raf=0;if(lost||document.hidden||!inside)return;
+   825	      const frozen=reduce.matches||paused;
+   826	      const dt=last?Math.min(40,now-last):16.67;last=now;
+   827	      if(!frozen){clock+=dt/1000;const k=1-Math.pow(.9,dt/16.67);x+=(tx-x)*k;y+=(ty-y)*k;}else{x=y=0;}
+   828	      gl.viewport(0,0,el.width,el.height);gl.uniform2f(r,el.width,el.height);gl.uniform2f(p,x,y);gl.uniform1f(t,frozen?4:clock);gl.uniform1f(l,dark?0:1);gl.uniform1f(iceLoc,ice?1:0);gl.uniform3fv(s,parameters.current.shares);gl.uniform1f(active,parameters.current.selected);gl.drawArrays(gl.TRIANGLES,0,6);
+   829	      zone.dataset.render='webgl';if(!frozen)raf=requestAnimationFrame(draw);
+   830	    };
+   831	    const start=()=>{cancelAnimationFrame(raf);raf=0;last=0;if(inside&&!document.hidden&&!lost)raf=requestAnimationFrame(draw);};
+   832	    redraw.current=start;
+   833	    const resize=()=>{rect=null;const dpr=dprScene(1.5);el.width=Math.round(zone.clientWidth*dpr);el.height=Math.round(zone.clientHeight*dpr);start();};
+   834	    const move=(e:PointerEvent)=>{if(!fine.matches||reduce.matches||paused||e.pointerType==='touch')return;rect??=zone.getBoundingClientRect();tx=(e.clientX-rect.left)/rect.width*2-1;ty=1-(e.clientY-rect.top)/rect.height*2;};
+   835	    const leave=()=>{tx=ty=0;rect=null;};
+   836	    const scroll=()=>{rect=null;};
+   837	    const lostContext=(e:Event)=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);zone.dataset.render='fallback';};
+   838	    const restored=()=>{zone.dataset.render='fallback';};
+   839	    const ro=new ResizeObserver(resize);ro.observe(zone);
+   840	    const io=new IntersectionObserver(([entry])=>{inside=Boolean(entry?.isIntersecting);start();},{threshold:.01});io.observe(zone);
+   841	    zone.addEventListener('pointermove',move,{passive:true});zone.addEventListener('pointerleave',leave,{passive:true});
+   842	    document.addEventListener('visibilitychange',start);window.addEventListener('scroll',scroll,{passive:true});reduce.addEventListener('change',start);
+   843	    el.addEventListener('webglcontextlost',lostContext);el.addEventListener('webglcontextrestored',restored);resize();
+   844	    return()=>{redraw.current=null;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();zone.removeEventListener('pointermove',move);zone.removeEventListener('pointerleave',leave);document.removeEventListener('visibilitychange',start);window.removeEventListener('scroll',scroll);reduce.removeEventListener('change',start);el.removeEventListener('webglcontextlost',lostContext);el.removeEventListener('webglcontextrestored',restored);gl.deleteBuffer(buffer);shaders.forEach(s=>gl.deleteShader(s));gl.deleteProgram(program);};
+   845	  },[dark,ice,paused]);
+   846	  return <div className="observatory-planet-stage" ref={wrap} data-render="fallback">
+   847	    <div className="orb-fallback" aria-hidden="true"><i/><b/></div>
+   848	    <canvas ref={canvas} aria-hidden="true"/>
+   849	    <svg className="orbit-lines" viewBox="0 0 640 320" aria-hidden="true"><path d="M90 88 320 160 530 225M320 160 510 56"/><circle cx="320" cy="160" r="3"/><circle cx="320" cy="160" r="126" strokeDasharray="1 14"/></svg>
+   850	    <p id="orbit-description" className="sr-only">Les segments d’anneau sont proportionnels au nombre d’offres liées à chaque discipline. Choisissez un repère pour filtrer la liste.</p>
+   851	    <div className="orbit-pills-layer">
+   852	      {categories.map((c,i)=><button key={c.id} type="button" className={`orbit-offer orbit-offer-${i} ${c.id}`} aria-pressed={selected===c.id} aria-describedby="orbit-description" onClick={()=>onSelect(c.id)}><span className="orbit-dot"/><span><small>Discipline</small><strong>{c.label}</strong></span><b>{c.count}<span>{c.count>1?'offres':'offre'}</span></b></button>)}
+   853	    </div>
+   854	    <div className="observatory-caption"><span aria-live="polite">{selected?`${categories.find(c=>c.id===selected)?.label} · filtre actif`:'Anneaux proportionnels aux spécialités · WebGL 3D'}</span><button type="button" className="motion-control" aria-pressed={paused} onClick={()=>setPaused(v=>!v)} aria-label={paused?'Animer la scène':'Mettre la scène en pause'}><span aria-hidden="true">{paused?'▷':'Ⅱ'}</span></button></div>
+   855	  </div>;
+   856	}
+   857	import { useEffect, useMemo, useRef, useState } from 'react';
+   858	import type { OffreAnalysee } from '../../../shared/types';
+   859	import { LIBELLE_CONTRAT } from '../../../shared/types';
+   860	import { depuis } from './VeilleLigne';
+   861	import './pellicule.css';
+   862	
+   863	/**
+   864	 * « La pellicule » : les dernières annonces trouvées par la veille, dans l'ordre où elles ont été
+   865	 * découvertes, sans aucun score. Une annonce = une image de la bande. On fait défiler, on clique.
+   866	 * dateCollecte = le moment où la veille a vu l'annonce pour la première fois.
+   867	 */
+   868	
+   869	const MAX_IMAGES = 14;
+   870	const propre = (t: string) => t.replace(/^\[EXEMPLE\]\s*/i, '').replace(/\s*\(fictif\)/gi, '');
+   871	
+   872	function jourDe(iso: string, maintenant: number): number {
+   873	  const a = new Date(iso); const b = new Date(maintenant);
+   874	  const debut = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+   875	  return Math.round((debut(b) - debut(a)) / 86400000);
+   876	}
+   877	const etiquette = (j: number) => j <= 0 ? 'Aujourd’hui' : j === 1 ? 'Hier' : j < 7 ? 'Cette semaine' : 'Plus tôt';
+   878	
+   879	export function ordreRecent(a: OffreAnalysee, b: OffreAnalysee): number {
+   880	  return b.dateCollecte.localeCompare(a.dateCollecte)
+   881	    || (b.datePublication ?? '').localeCompare(a.datePublication ?? '')
+   882	    || a.id.localeCompare(b.id);
+   883	}
+   884	
+   885	interface Props {
+   886	  offres: OffreAnalysee[];
+   887	  depuisVisite: string | null;
+   888	  onToutVoir: () => void;
+   889	}
+   890	
+   891	export function Pellicule({ offres, depuisVisite, onToutVoir }: Props) {
+   892	  const rail = useRef<HTMLDivElement | null>(null);
+   893	  const [, battre] = useState(0);
+   894	  useEffect(() => { const t = window.setInterval(() => battre(n => n + 1), 60000); return () => window.clearInterval(t); }, []);
+   895	
+   896	  const maintenant = Date.now();
+   897	  const images = useMemo(() => {
+   898	    const triees = offres.filter(o => o.origine !== 'exemple').slice().sort(ordreRecent).slice(0, MAX_IMAGES);
+   899	    let precedent = '';
+   900	    return triees.map((o, i) => {
+   901	      const groupe = etiquette(jourDe(o.dateCollecte, Date.now()));
+   902	      const amorce = groupe !== precedent; precedent = groupe;
+   903	      return { o, i, groupe, amorce };
+   904	    });
+   905	  }, [offres]);
+   906	
+   907	  const [bords, setBords] = useState({ debut: true, fin: false });
+   908	  const majBords = () => {
+   909	    const el = rail.current; if (!el) return;
+   910	    setBords({ debut: el.scrollLeft < 8, fin: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8 });
+   911	  };
+   912	  useEffect(() => { majBords(); }, [images.length]);
+   913	
+   914	  const defiler = (sens: 1 | -1) => {
+   915	    const el = rail.current; if (!el) return;
+   916	    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   917	    el.scrollBy({ left: sens * Math.max(260, el.clientWidth * 0.8), behavior: reduit ? 'auto' : 'smooth' });
+   918	  };
+   919	
+   920	  if (images.length === 0) return null;
+   921	  // Première visite : on ne marque « nouvelles » que les trouvailles des deux derniers jours.
+   922	  const estNeuve = (o: OffreAnalysee) => depuisVisite ? o.dateCollecte > depuisVisite : jourDe(o.dateCollecte, maintenant) <= 1;
+   923	  const nouvelles = images.filter(({ o }) => estNeuve(o)).length;
+   924	
+   925	  return (
+   926	    <section className="pellicule" aria-labelledby="pellicule-titre">
+   927	      <header className="pellicule-entete">
+   928	        <div>
+   929	          <p className="pellicule-kicker"><span className="pellicule-rec" aria-hidden="true" />Fraîchement repérées</p>
+   930	          <h2 id="pellicule-titre">Les dernières trouvailles</h2>
+   931	          <p className="pellicule-sous">
+   932	            Dans l’ordre où la veille les a découvertes{nouvelles > 0 ? <> · <strong>{nouvelles} nouvelle{nouvelles > 1 ? 's' : ''} {depuisVisite ? 'depuis ta dernière visite' : 'ces deux derniers jours'}</strong></> : null}.
+   933	          </p>
+   934	        </div>
+   935	        <div className="pellicule-commandes">
+   936	          <button type="button" onClick={() => defiler(-1)} disabled={bords.debut} aria-label="Images plus récentes">‹</button>
+   937	          <button type="button" onClick={() => defiler(1)} disabled={bords.fin} aria-label="Images plus anciennes">›</button>
+   938	        </div>
+   939	      </header>
+   940	
+   941	      <div className="pellicule-film">
+   942	        <div className="pellicule-rail" ref={rail} onScroll={majBords} tabIndex={0} role="list" aria-label="Annonces, de la plus récente à la plus ancienne">
+   943	          {images.map(({ o, i, groupe, amorce }) => {
+   944	            const neuve = estNeuve(o);
+   945	            const lieu = [o.lieu.ville, o.lieu.pays].filter(Boolean).join(', ');
+   946	            return (
+   947	              <div className="pellicule-element" role="listitem" key={o.id}>
+   948	                {amorce && <div className="pellicule-amorce" aria-hidden="true"><span>{groupe}</span></div>}
+   949	                <a className={`pellicule-image${neuve ? ' est-neuve' : ''}`} href={`#offre/${o.id}`} style={{ ['--i' as string]: i }}>
+   950	                  <span className="pellicule-perfo haut" aria-hidden="true" />
+   951	                  <span className="pellicule-corps">
+   952	                    <span className="pellicule-meta">
+   953	                      <span className="pellicule-numero">{String(i + 1).padStart(2, '0')}</span>
+   954	                      <span className="pellicule-temps">{neuve && <i className="pellicule-point" aria-hidden="true" />}Trouvée {depuis(o.dateCollecte, maintenant)}</span>
+   955	                    </span>
+   956	                    <strong className="pellicule-studio">{propre(o.entreprise)}</strong>
+   957	                    <span className="pellicule-titre">{propre(o.titre)}</span>
+   958	                    <span className="pellicule-pastilles">
+   959	                      {lieu && <span>{lieu}</span>}
+   960	                      {o.contrat !== 'Inconnu' && <span>{LIBELLE_CONTRAT[o.contrat]}</span>}
+   961	                    </span>
+   962	                    <span className="pellicule-voir">Voir l’annonce <span aria-hidden="true">→</span></span>
+   963	                  </span>
+   964	                  <span className="pellicule-perfo bas" aria-hidden="true" />
+   965	                </a>
+   966	              </div>
+   967	            );
+   968	          })}
+   969	          <div className="pellicule-element" role="listitem">
+   970	            <button type="button" className="pellicule-image pellicule-fin" onClick={onToutVoir}>
+   971	              <span className="pellicule-perfo haut" aria-hidden="true" />
+   972	              <span className="pellicule-corps">
+   973	                <strong className="pellicule-studio">Toutes les annonces</strong>
+   974	                <span className="pellicule-titre">Les voir toutes, de la plus récente à la plus ancienne</span>
+   975	                <span className="pellicule-voir">Tout voir <span aria-hidden="true">→</span></span>
+   976	              </span>
+   977	              <span className="pellicule-perfo bas" aria-hidden="true" />
+   978	            </button>
+   979	          </div>
+   980	        </div>
+   981	        <span className={`pellicule-fondu gauche${bords.debut ? ' est-cache' : ''}`} aria-hidden="true" />
+   982	        <span className={`pellicule-fondu droite${bords.fin ? ' est-cache' : ''}`} aria-hidden="true" />
+   983	      </div>
+   984	    </section>
+   985	  );
+   986	}
+   987	import { useEffect, useState } from 'react';
+   988	import './signature-kami.css';
+   989	
+   990	export interface SignatureKamiProps {
+   991	  poseCle: boolean;
+   992	  animation?: boolean;
+   993	  className?: string;
+   994	}
+   995	
+   996	const DUREE = 2000;
+   997	
+   998	/**
+   999	 * Signature en papier articulé, distincte de l'astrolabe et des scènes fonctionnelles.
+  1000	 * L'animation se joue une fois par jour local, sans bloquer aucun contrôle. Un geste
+  1001	 * quelconque la termine : le SVG n'ajoute donc ni faux bouton ni arrêt de tabulation.
+  1002	 * Le ref de réservation survit au double montage des effets de React StrictMode.
+  1003	 */
+  1004	export function SignatureKami({ poseCle, animation = true, className = '' }: SignatureKamiProps) {
+  1005	  const [joue, setJoue] = useState(animation);
+  1006	
+  1007	  useEffect(() => {
+  1008	    if (!animation) {
+  1009	      setJoue(false);
+  1010	      return;
+  1011	    }
+  1012	    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  1013	    if (media.matches || document.hidden) {
+  1014	      setJoue(false);
+  1015	      return;
+  1016	    }
+  1017	
+  1018	    setJoue(true);
+  1019	    let minuterie = window.setTimeout(() => setJoue(false), DUREE);
+  1020	    // Rejoue périodiquement la marionnette en papier découpé 24 poses pour qu'elle reste vivante
+  1021	    const boucle = window.setInterval(() => {
+  1022	      if (!document.hidden && !media.matches) {
+  1023	        setJoue(true);
+  1024	        window.clearTimeout(minuterie);
+  1025	        minuterie = window.setTimeout(() => setJoue(false), DUREE);
+  1026	      }
+  1027	    }, 6800);
+  1028	
+  1029	    const preference = () => { if (media.matches) setJoue(false); };
+  1030	    const visibilite = () => { if (document.hidden) setJoue(false); };
+  1031	    document.addEventListener('visibilitychange', visibilite);
+  1032	    media.addEventListener('change', preference);
+  1033	    return () => {
+  1034	      window.clearTimeout(minuterie);
+  1035	      window.clearInterval(boucle);
+  1036	      document.removeEventListener('visibilitychange', visibilite);
+  1037	      media.removeEventListener('change', preference);
+  1038	    };
+  1039	  }, [animation]);
+  1040	
+  1041	  return (
+  1042	    <span
+  1043	      className={`signature-kami ${poseCle ? 'signature-kami--cle' : 'signature-kami--attente'}${joue ? ' signature-kami--joue' : ''} ${className}`}
+  1044	      onPointerEnter={() => { if (animation) setJoue(true); }}
+  1045	    >
+  1046	      <svg viewBox="0 0 304 112" role="img" aria-label="Kami" focusable="false">
+  1047	        {/* Les articulations sont en coordonnées de viewBox : pièces échangeables. */}
+  1048	        <g className="signature-kami__lettre signature-kami__k">
+  1049	          <path className="signature-kami__papier" d="M14 19 29 17 31 94 15 96Z" />
+  1050	          <g className="signature-kami__bras-pose">
+  1051	            <g className="signature-kami__bras">
+  1052	              <path className="signature-kami__accent" d="M23 52 65 19 76 30 34 65Z" />
+  1053	              <path className="signature-kami__pli" d="m32 56 32-25" />
+  1054	            </g>
+  1055	          </g>
+  1056	          <path className="signature-kami__papier" d="m25 51 54 39-11 12-47-38Z" />
+  1057	          <circle className="signature-kami__attache" cx="27" cy="58" r="3.1" />
+  1058	          <path className="signature-kami__fente" d="m25.5 57 3 2" />
+  1059	        </g>
+  1060	        <g className="signature-kami__lettre signature-kami__a">
+  1061	          <path className="signature-kami__papier" fillRule="evenodd" d="M113 42Q96 42 90 55Q84 67 90 82Q96 96 112 95Q124 95 131 86L132 94 146 92 144 43 130 44 130 50Q123 42 113 42ZM114 55Q104 55 102 64Q99 76 107 81Q115 87 124 79Q131 71 126 61Q123 55 114 55Z" />
+  1062	          <circle className="signature-kami__attache" cx="137" cy="50" r="2.5" />
+  1063	        </g>
+  1064	        <g className="signature-kami__lettre signature-kami__m">
+  1065	          <path className="signature-kami__papier" d="m162 44 14-1 1 6q7-8 17-8 13 0 18 10 9-11 21-10 18 0 19 23l1 29-15 1-1-29q0-11-8-11-11 0-11 12l1 27-15 1-1-30q0-10-8-10-9 0-13 10l1 29-15 1Z" />
+  1066	          <path className="signature-kami__pli" d="m208 63 1 22" />
+  1067	          <circle className="signature-kami__attache" cx="171" cy="50" r="2.5" />
+  1068	        </g>
+  1069	        <g className="signature-kami__i-pose">
+  1070	          <g className="signature-kami__lettre signature-kami__i">
+  1071	            <path className="signature-kami__papier" d="m269 44 15-2 2 51-15 1Z" />
+  1072	            <path className="signature-kami__accent" d="m269 17 16 1-1 15-16-1Z" />
+  1073	            <circle className="signature-kami__attache" cx="277" cy="50" r="2.5" />
+  1074	          </g>
+  1075	        </g>
+  1076	      </svg>
+  1077	    </span>
+  1078	  );
+  1079	}
+  1080	import { useEffect, useRef, useState, type CSSProperties } from 'react';
+  1081	import './voix-irisee.css';
+  1082	
+  1083	/**
+  1084	 * Kit vocal commun aux discussions avec Kami (planète de l'accueil, chambre) : micro en verre au halo irisé,
+  1085	 * scène d'écoute avec une onde de 24 traits (24 images) et le texte entendu en direct, bouton d'envoi rond.
+  1086	 * Même langage que la fenêtre de Kami (KamiBaladeuse). L'onde suit les mots reconnus : pas de second accès au micro.
+  1087	 */
+  1088	
+  1089	/** Énergie de la voix entre 0 et 1 : relancée quand le texte entendu change, elle retombe doucement. */
+  1090	export function useEnergieVoix(texte: string, actif: boolean): number {
+  1091	  const [energie, setEnergie] = useState(0);
+  1092	  const avant = useRef(texte.length);
+  1093	  useEffect(() => {
+  1094	    const d = Math.abs(texte.length - avant.current);
+  1095	    avant.current = texte.length;
+  1096	    if (actif && d > 0) setEnergie(e => Math.min(1, 0.55 + e * 0.5 + Math.min(0.3, d / 20)));
+  1097	  }, [texte, actif]);
+  1098	  useEffect(() => {
+  1099	    if (!actif) { setEnergie(0); return; }
+  1100	    if (energie <= 0.02) return;
+  1101	    const t = window.setTimeout(() => setEnergie(e => (e < 0.04 ? 0 : e * 0.82)), 90);
+  1102	    return () => window.clearTimeout(t);
+  1103	  }, [actif, energie]);
+  1104	  return energie;
+  1105	}
+  1106	
+  1107	export const styleVoix = (energie: number) => ({ '--voix': energie.toFixed(2) } as CSSProperties);
+  1108	
+  1109	export function MicroIrise({ ecoute, onClick, disabled, labelRepos, labelEcoute, className = '' }: {
+  1110	  ecoute: boolean; onClick: () => void; disabled?: boolean; labelRepos: string; labelEcoute: string; className?: string;
+  1111	}) {
+  1112	  return (
+  1113	    <button type="button" className={`vi-micro${ecoute ? ' est-ecoute' : ''} ${className}`.trim()} onClick={onClick}
+  1114	      disabled={disabled} aria-pressed={ecoute} aria-label={ecoute ? labelEcoute : labelRepos}>
+  1115	      <span className="vi-halo" aria-hidden="true" />
+  1116	      {ecoute
+  1117	        ? <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="7.5" width="9" height="9" rx="2.2" /></svg>
+  1118	        : <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3" /><path d="M5.5 11.2a6.5 6.5 0 0 0 13 0M12 17.7V21" /></svg>}
+  1119	    </button>
+  1120	  );
+  1121	}
+  1122	
+  1123	/** À poser dans un conteneur `.vi-champ` (position relative) par-dessus le champ, pendant l'écoute. */
+  1124	export function SceneEcoute({ entendu, attente = 'Je t’écoute…' }: { entendu: string; attente?: string }) {
+  1125	  return (
+  1126	    <div className="vi-scene" aria-hidden="true">
+  1127	      <span className="vi-onde">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ '--i': i } as CSSProperties} />)}</span>
+  1128	      <span className={`vi-texte${entendu ? ' a-du-texte' : ''}`}><span>{entendu || attente}</span></span>
+  1129	    </div>
+  1130	  );
+  1131	}
+  1132	
+  1133	export const IconeEnvoyer = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5" /></svg>;
+  1134	export const IconeVoix = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>;

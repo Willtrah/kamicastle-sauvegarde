@@ -1,0 +1,1 @@
+{"agentType":"workflow-subagent","isBuiltIn":true,"description":"scene-3d","workflowPhase":"Scene 3D","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"opus","pickedEffortModel":"claude-fable-5-2"}

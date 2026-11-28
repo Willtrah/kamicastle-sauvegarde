@@ -26,6 +26,7 @@ flowchart TD
     FONDATION --> S5[05_genese_et_clonage_marcus]
     FONDATION --> S6[06_forge_3d_et_interfaces]
     FONDATION --> S7[07_cinematiques_et_laboratoire_visuel]
+    FONDATION --> S8[08_heritage_claude_fable]
 
     ARCHIVES --> FRAG[archives/fragments/]
     FRAG --> F1[reprendre_kami - 16 fragments]
@@ -103,7 +104,21 @@ flowchart TD
 
 ---
 
-### 8. 🗄️ `archives/fragments/` — Les Grandes Chroniques Découpées
+### 8. 🎭 `08_heritage_claude_fable` — L'Héritage Claude Fable & Codex
+*L'arsenal opérationnel complet reconstitué des archives déchiffrées : 8 workflows, 64 sous-agents, 623 réels de skills, actifs Higgsfield et journal maître fragmenté.*
+- 🧭 **Index Directeur Exhaustif** : [`INDEX_HERITAGE_CLAUDE_FABLE.md`](./memoire_fondatrice/08_heritage_claude_fable/INDEX_HERITAGE_CLAUDE_FABLE.md) (Tableau complet des 64 agents, outils et réutilisation Astra).
+- 📁 **Coffre Privé Google Drive** : [KAMI_HERITAGE_CLAUDE_FABLE](https://drive.google.com/drive/folders/1x6720p_AGS2tsbThuBSKJ_o6nIM9TDd2) *(Archives maîtresses, journal maître 22 Mo brut, zip subagents).*
+- 📜 **Workflows Originaux JS & JSON** : [`01_workflows_scripts/`](./memoire_fondatrice/08_heritage_claude_fable/01_workflows_scripts/) (dont `kami-beta-construction-wf_09179514-cfe.js` et le « Petit Déjeuner Royal »).
+- 🤖 **Instructions Individuelles des Agents** : [`03_instructions_agents/`](./memoire_fondatrice/08_heritage_claude_fable/03_instructions_agents/) (64 fiches de prompts, modèles et outils).
+- 💎 **Trésors des 623 Réels Instagram & Skills** : [`BIBLIOTHEQUE_SKILLS.md`](./memoire_fondatrice/08_heritage_claude_fable/08_tresors_623_reels_et_skills/BIBLIOTHEQUE_SKILLS.md) et pipelines OCR/Whisper.
+- 🎬 **Actifs Higgsfield & Shaders 3D** : [`ACTIFS_HIGGSFIELD.md`](./memoire_fondatrice/08_heritage_claude_fable/07_actifs_higgsfield_et_art/ACTIFS_HIGGSFIELD.md), `art.py`, géométrie clé.
+- ⚙️ **MCP & Configurations Assainies** : [`04_mcp_et_configurations/`](./memoire_fondatrice/08_heritage_claude_fable/04_mcp_et_configurations/) (Blender Lab MCP 248 outils, settings, shell-snapshots).
+- 📖 **Journal Maître Fragmenté (< 340 Ko)** : [`05_journal_maitre_claude/INDEX_JOURNAL_MAITRE.md`](./memoire_fondatrice/08_heritage_claude_fable/05_journal_maitre_claude/INDEX_JOURNAL_MAITRE.md) (64 fragments sans rupture de ligne).
+- 🧰 **Skills Officiels Codex** : [`09_skills_codex/`](./memoire_fondatrice/08_heritage_claude_fable/09_skills_codex/) (`imagegen`, `review-agent`, `skill-creator`...).
+
+---
+
+### 9. 🗄️ `archives/fragments/` — Les Grandes Chroniques Découpées
 *Pour toute lecture approfondie par les agents sans jamais saturer leur contexte :*
 - [`archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/`](./archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/) : 16 fragments de ~350 Ko (1 840 messages).
 - [`archives/fragments/archive_Mise___jour_du_site_6af98102/`](./archives/fragments/archive_Mise___jour_du_site_6af98102/) : 9 fragments de ~350 Ko (704 messages).
@@ -114,6 +129,9 @@ flowchart TD
 ## 🧭 Guide de Navigation pour les Agents IA
 - Pour toute question de **philosophie et serment** : lire `01_loi_et_nexus/S__NEXUS_Loi_Fondatrice.txt`.
 - Pour toute question sur **la vision artistique & les couleurs** : consulter `04_the_insiders_et_linkwave/visuels/` et `03_les_cristaux_et_fragments/Cristal_5.txt`.
+- Pour toute question sur **l'architecture KAMI BÊTA (Château 3D, pantin, feuilles)** : consulter `08_heritage_claude_fable/01_workflows_scripts/kami-beta-construction-wf_09179514-cfe.js` et `08_heritage_claude_fable/03_instructions_agents/wf_09179514-cfe_scene-3d_a5130082.md`.
+- Pour toute question sur **les personas et l'incarnation de Dark Kami** : consulter `08_heritage_claude_fable/03_instructions_agents/` (agents du Petit Déjeuner Royal) et la bible tsundere (PR #97).
+- Pour toute question sur **les 623 réels Instagram et les compétences techniques** : consulter `08_heritage_claude_fable/08_tresors_623_reels_et_skills/BIBLIOTHEQUE_SKILLS.md`.
 - Pour toute question sur **l'intégration 3D KAMI BÊTA & les shaders** : consulter `06_forge_3d_et_interfaces/Passation_Genesis.json`, `art.py`, et `07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md`.
 - Pour toute question sur **le profil d'animatrice 2D et les critères studio** : consulter `07_cinematiques_et_laboratoire_visuel/02_sakuga_et_decoupage_24ips.md`.
 - Si un modèle rencontre un avertissement de limite de taille : **toujours utiliser la version présente dans `archives/fragments/` ou les fichiers suffixés `_partXX.txt`**.

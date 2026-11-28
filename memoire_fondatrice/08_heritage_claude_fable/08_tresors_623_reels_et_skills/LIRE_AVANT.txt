@@ -1,0 +1,4 @@
+Ouvre catalogue.html pour parcourir les medias.
+Les nouveaux originaux sont inclus dans ce dossier. Les liens des medias precedents pointent aussi vers leurs fichiers Higgsfield.
+La progression ulterieure reste dans le JSON GitHub accessible depuis le catalogue. Les lignes planned sont un programme, pas des resultats termines.
+Le dossier est un instantane de production, pas une livraison du site.

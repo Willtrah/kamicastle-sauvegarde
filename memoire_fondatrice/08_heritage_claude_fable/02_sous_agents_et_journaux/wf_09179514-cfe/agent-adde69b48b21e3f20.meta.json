@@ -1,0 +1,1 @@
+{"agentType":"workflow-subagent","isBuiltIn":true,"description":"coque-et-feuilles","workflowPhase":"Coque et feuilles","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"opus","pickedEffortModel":"claude-fable-5-2"}

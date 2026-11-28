@@ -1,0 +1,585 @@
+import { useState, type CSSProperties } from 'react';
+import { LettreDialogue } from '../../components/Lettre';
+import { BoutonPostuler } from '../../components/BoutonPostuler';
+import { dateLisible } from '../../components/Offre';
+import type { OffreAnalysee, Statut } from '../../../../shared/types';
+import { LIBELLE_CONTRAT, LIBELLE_SPECIALITE, LIBELLE_STATUT, LIBELLE_TELETRAVAIL } from '../../../../shared/types';
+import { formaterEquivalent, formaterSalaire, salaireDeOffre } from '../../../../shared/salaires';
+import './fiche.css';
+
+/**
+ * Lot L2/L3 de la V2 : la fiche d'offre, version « feuille d'exposition ».
+ * Lecture d'abord : spécialité, titre entier, studio, puis lieu · contrat · télétravail · date · source.
+ * Une seule ligne d'atout et une seule ligne à vérifier, tirées de l'analyse (jamais de texte de remplissage),
+ * précédées du salaire quand l'annonce en publie un (shared/salaires.ts : rien n'est deviné).
+ * En tri par salaire, le montant passe en tête de fiche, avec son rang, comme le score en tri par score.
+ * Le score n'apparaît qu'en tri par score (demande du propriétaire) : repère latéral contenu et feuille de 24 images.
+ * L'action principale est « Postuler » (aura, possibilités immédiates) ; « Voir la fiche » et « Garder » à côté.
+ */
+const nettoyerTitre = (t: string) => t.replace(/^\[EXEMPLE\]\s*/i, '');
+const nettoyerStudio = (s: string) => s.replace(/\s*\(fictif\)/gi, '');
+
+export function FicheOffre({
+  offre: o, statut, nouveau, afficherScore = false, salaireEnAvant = false, rang, onStatut,
+}: {
+  offre: OffreAnalysee;
+  statut: Statut;
+  nouveau: boolean;
+  afficherScore?: boolean;
+  /** Tri par salaire : le montant en tête de fiche, avec son rang. */
+  salaireEnAvant?: boolean;
+  rang?: number;
+  onStatut?: (s: Statut) => void;
+}) {
+  const a = o.analyse;
+  const spec = a.specialitePrincipale;
+  const lien = `#offre/${encodeURIComponent(o.id)}`;
+  const garde = statut === 'a_regarder';
+  const [lettre, setLettre] = useState(false);
+  const lieu = [o.lieu.ville, o.lieu.pays].filter(Boolean).join(', ') || 'Lieu non précisé';
+  const date = `${o.datePublication ? 'Publiée le' : 'Repérée le'} ${dateLisible(o.datePublication ?? o.dateCollecte)}`;
+  const source = o.sources[0]?.nom;
+  const atout = a.pointsForts[0];
+  const aVerifier = a.manques[0]?.message;
+  const salaire = salaireDeOffre(o);
+  const titreId = `fiche-${o.id}`;
+
+  return (
+    <article className={`fiche ${spec ?? 'hors'}${afficherScore && a.poseCle ? ' fiche--cle' : ''}`} aria-labelledby={titreId}>
+      <span className="fiche-reperes" aria-hidden="true"><i /><i /></span>
+      <div className="fiche-corps">
+        {salaireEnAvant && salaire && (
+          <div className="fiche-salaire-tete">
+            {rang !== undefined && <span className="fiche-salaire-rang"><span className="sr-only">Rang </span>{rang}</span>}
+            <span className="fiche-salaire-chiffres">
+              <strong>{formaterSalaire(salaire)}</strong>
+              {(salaire.devise !== 'EUR' || salaire.periode !== 'an') && <span className="fiche-salaire-equivalent">soit {formaterEquivalent(salaire)}</span>}
+            </span>
+          </div>
+        )}
+        {afficherScore && (
+          <div className="fiche-score" aria-label={`Correspondance ${a.score} %${a.poseCle ? ', pose clé' : ''}`}>
+            <strong>{a.score}<small>&nbsp;%</small></strong>
+            <span className="fiche-score-libelle" aria-hidden="true">{a.poseCle ? 'Pose clé' : 'Correspondance'}</span>
+            <span className="fiche-images" aria-hidden="true">
+              {Array.from({ length: 24 }, (_, i) => <i key={i} className={i < a.framesSur24 ? 'on' : ''} style={{ '--i': i } as CSSProperties} />)}
+            </span>
+          </div>
+        )}
+        <p className="fiche-tete">
+          <span className="fiche-specialite"><i className={`swatch ${spec ?? ''}`} aria-hidden="true" />{spec ? LIBELLE_SPECIALITE[spec] : 'Studio et pipeline'}</span>
+          {nouveau && <span className="fiche-nouvelle">Nouvelle</span>}
+          {statut !== 'nouvelle' && statut !== 'a_regarder' && <span className="fiche-statut">{LIBELLE_STATUT[statut]}</span>}
+        </p>
+        <h3 id={titreId} className="fiche-titre"><a href={lien}>{nettoyerTitre(o.titre)}</a></h3>
+        <p className="fiche-studio">{nettoyerStudio(o.entreprise)}</p>
+        <p className="fiche-meta">{[lieu, LIBELLE_CONTRAT[o.contrat], LIBELLE_TELETRAVAIL[o.teletravail], date, source].filter(Boolean).join(' · ')}</p>
+        {((salaire && !salaireEnAvant) || atout || aVerifier) && (
+          <dl className="fiche-raisons">
+            {salaire && !salaireEnAvant && <div className="fiche-salaire"><dt>Salaire</dt><dd>{formaterSalaire(salaire)}</dd></div>}
+            {atout && <div><dt>Atout</dt><dd>{atout}</dd></div>}
+            {aVerifier && <div><dt>À vérifier</dt><dd>{aVerifier}</dd></div>}
+          </dl>
+        )}
+        <div className="fiche-actions">
+          <BoutonPostuler offre={o} garde={garde} onGarder={onStatut ? () => onStatut('a_regarder') : undefined} onLettre={() => setLettre(true)} />
+          <a className="fiche-ouvrir" href={lien}>Voir la fiche<span className="sr-only"> : {nettoyerTitre(o.titre)}</span></a>
+          {onStatut && (
+            <button type="button" className={`fiche-garder${garde ? ' est-garde' : ''}`} aria-pressed={garde}
+              onClick={() => onStatut(garde ? 'nouvelle' : 'a_regarder')}>
+              <span aria-hidden="true">{garde ? '★' : '☆'}</span> {garde ? 'Gardée' : 'Garder'}<span className="sr-only"> : {nettoyerTitre(o.titre)}</span>
+            </button>
+          )}
+        </div>
+      </div>
+      {lettre && <LettreDialogue offre={o} onFermer={() => setLettre(false)} />}
+    </article>
+  );
+}
+import { useEffect, useState } from 'react';
+import type { VeilleVue } from '../useVeille';
+import './veille.css';
+
+/** « à l'instant », « il y a 12 min », « il y a 3 h », « hier »… */
+export function depuis(iso: string | null, maintenant = Date.now()): string {
+  if (!iso) return 'jamais';
+  const t = new Date(iso).getTime();
+  if (Number.isNaN(t)) return 'récemment';
+  const s = Math.max(0, Math.round((maintenant - t) / 1000));
+  if (s < 90) return 'à l’instant';
+  const min = Math.round(s / 60);
+  if (min < 60) return `il y a ${min} min`;
+  const h = Math.round(min / 60);
+  if (h < 24) return `il y a ${h} h`;
+  const j = Math.round(h / 24);
+  return j === 1 ? 'hier' : `il y a ${j} jours`;
+}
+
+export function VeilleLigne({ vue, actualiser }: { vue: VeilleVue; actualiser: () => void }) {
+  const [, battre] = useState(0);
+  // Le « il y a X min » reste juste sans recharger la page.
+  useEffect(() => {
+    const t = window.setInterval(() => battre(n => n + 1), 30000);
+    return () => window.clearInterval(t);
+  }, []);
+  if (!vue.disponible) return null;
+  const n = vue.nbOffres;
+  return (
+    <div className={`veille-ligne${vue.enCours ? ' est-en-cours' : ''}`} role="status" aria-live="polite">
+      <span className="veille-pouls" aria-hidden="true" />
+      <p className="veille-texte">
+        <strong>Veille automatique</strong>
+        <span className="veille-sep" aria-hidden="true">·</span>
+        {vue.enCours
+          ? <span>lecture des sources en cours…</span>
+          : <span>{n === 0 ? 'aucune annonce vérifiée pour l’instant' : `${n} annonce${n > 1 ? 's' : ''} vérifiée${n > 1 ? 's' : ''}`}, relue {depuis(vue.maj)}</span>}
+      </p>
+      <button type="button" className="veille-bouton" onClick={actualiser} disabled={vue.enCours} title="Relire les sources maintenant">
+        <span aria-hidden="true">↻</span> {vue.enCours ? 'Lecture…' : 'Actualiser'}
+      </button>
+      <a className="veille-lien" href="#sources">Sources</a>
+      {vue.evenement && <p className="veille-evenement">{vue.evenement}</p>}
+    </div>
+  );
+}
+import type { ReactNode } from 'react';
+import './modes.css';
+
+export type VarianteMode = 'nexus' | 'glace' | 'eden' | 'clair' | 'holo' | 'neutre';
+
+/**
+ * Interrupteur de mode : toujours un titre et un état lisible « OFF » / « ON ».
+ * Tous les modes démarrent sur OFF ; c'est la personne qui décide de les allumer.
+ */
+export function InterrupteurMode({ titre, etat, onChange, icone, detail, variante = 'neutre', compact = false, className = '' }: {
+  titre: string; etat: boolean; onChange: () => void; icone?: ReactNode; detail?: string; variante?: VarianteMode; compact?: boolean; className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={etat}
+      className={`mode-switch mode-${variante}${etat ? ' est-actif' : ''}${compact ? ' compact' : ''} ${className}`.trim()}
+      onClick={onChange}
+      title={detail ? `${titre} — ${detail}` : titre}
+    >
+      {icone && <span className="mode-switch-icone" aria-hidden="true">{icone}</span>}
+      <span className="mode-switch-texte">
+        <strong>{titre}</strong>
+        {detail && !compact && <small>{detail}</small>}
+      </span>
+      <span className="mode-switch-etat">
+        <span className="mode-switch-piste" aria-hidden="true"><i /></span>
+        <b>{etat ? 'ON' : 'OFF'}</b>
+      </span>
+    </button>
+  );
+}
+export type Presentation = 'lecture' | 'studio' | 'immersif';
+export function lirePresentation(): Presentation {
+  try { const v = localStorage.getItem('kami-presentation-v2'); if (v === 'studio' || v === 'lecture') return v; } catch { /* préférence en mémoire */ }
+  return 'immersif';
+}
+/** Les trois présentations partagent les annonces et les corrections courantes.
+ * Ne pas servir un ancien build avec des données ou des API devenues obsolètes. */
+export function PresentationSite({ value, onChange }: { value: Presentation; onChange: (v: Presentation) => void }) {
+  return <label className="presentation-site">Présentation
+    <select value={value} onChange={e => { const v=e.target.value; if(v.startsWith("historique-")){location.assign(v+".html");return;} onChange(v as Presentation); }}>
+      <option value="immersif">Actuelle · Immersion</option>
+      <option value="historique-20261018">Archive · Cosmos du 18 octobre</option>
+      <option value="historique-20261025">Archive · Cosmos du 25 octobre</option>
+      <option value="lecture">Lecture simplifiée · option</option>
+      <option value="studio">Studio · présentation sobre</option>
+
+    </select>
+    <small>Version actuelle, archives datées et vues sobres</small>
+  </label>;
+}
+
+/** Outils de l'atelier, avec le même trait que la navigation.
+ * Les intitulés des boutons portent le sens ; les dessins sont décoratifs. */
+export function GlypheAtelier({ type }: { type: 'cutout' | 'layout' | 'mapping' | 'flore' | 'pantin' | 'pose' }) {
+  return <svg className={`glyphe-atelier glyphe-atelier--${type}`} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {type === 'cutout' && <><path className="glyphe-piece-a" d="m9 7 12 2 3 17-16-2Z" fill="currentColor" fillOpacity=".07"/><path className="glyphe-piece-b" d="M12 12c5-5 10 3 5 6-5 3-8-1-5-6Z"/><circle cx="16" cy="16" r="1.8"/><path d="M6 4 4 10m21 13 3 5"/></>}
+    {type === 'layout' && <><path d="M3 11V5h7m12 0h7v6M3 22v6h7m12 0h7v-6M7 22 24 9"/><path className="glyphe-piece-b" d="m9 18 9 2-1-9m4-3 3 1-1 3"/><circle className="glyphe-piece-a" cx="12" cy="13" r="2"/></>}
+    {type === 'mapping' && <><path className="glyphe-piece-a" d="m8 12 20-8v24L8 20Z" fill="currentColor" fillOpacity=".06"/><rect x="3" y="12" width="7" height="8" rx="1"/><path className="glyphe-piece-b" d="m10 16 18-7m-18 7 18 7M6 20v6m-3 0h6"/><circle cx="6.5" cy="16" r="1.2"/></>}
+    {type === 'flore' && <><path className="glyphe-piece-a" d="M16 28c-2-8 0-15 5-23M16 22C5 22 6 12 6 12c9 0 10 7 10 10Zm1-9C29 14 27 5 27 5c-7 0-10 5-10 8Z"/><path className="glyphe-piece-b" d="m11 17 4 4m7-12-5 4"/></>}
+    {type === 'pantin' && <><circle className="glyphe-piece-a" cx="17" cy="6" r="3"/><path className="glyphe-piece-b" d="m14 11 6 1-2 10-7-1Zm-1 3-7 4-3-5m16 1 7-4 3 3M13 22l-3 6m7-6 4 6"/><circle cx="15" cy="21" r="1.5"/><circle cx="15" cy="13" r="1.5"/></>}
+    {type === 'pose' && <><path className="glyphe-piece-a" d="M6 11C11 1 28 5 27 17S8 31 5 21C2 13 7 8 13 6"/><path className="glyphe-piece-b" d="m10 16 4 4 9-10"/><circle cx="27" cy="5" r="1" fill="currentColor"/></>}
+  </svg>;
+}
+import React from 'react';
+/** Même filet de sécurité sur les deux URL, sans écraser le stockage. */
+export class ErreurApplication extends React.Component<React.PropsWithChildren,{erreur:boolean}>{
+ override state={erreur:false};
+ static getDerivedStateFromError(){return {erreur:true};}
+ override render(){return this.state.erreur?<main className="shell"><h1>Données incompatibles</h1><p role="alert">Le chargement a été arrêté pour préserver les annonces locales. Aucun remplacement de données n’a eu lieu.</p><button className="btn" onClick={()=>location.reload()}>Réessayer le chargement</button></main>:this.props.children;}
+}
+import { TEINTES_NEXUS, teinteSuivante, type TeinteNexus } from '../nexus';
+import './bouton-teinte.css';
+
+/**
+ * Le bouton-pastille de la teinte du Nexus : un point rouge braise ou bleu électrique et son nom.
+ * Un appui passe à l'autre teinte pour ce visiteur (gardée dans son navigateur, voir `ecrireTeinteVisiteur`).
+ * Il reste là même quand le Nexus est éteint, pour choisir sa teinte à l'avance.
+ * `barre` : barre du haut du site, habit du bouton de son ; `studio` : en-tête de Kami Studio ; `holo` : hologramme.
+ * Dans la barre et le studio, un petit écran ne garde que le point, le nom passe en infobulle.
+ */
+export function BoutonTeinte({ teinte, onTeinte, variante }: {
+  teinte: TeinteNexus;
+  onTeinte: (t: TeinteNexus) => void;
+  variante: 'barre' | 'studio' | 'holo';
+}) {
+  const choix = TEINTES_NEXUS.find(t => t.id === teinte);
+  const habit = variante === 'barre' ? 'studio-sound' : variante === 'studio' ? 'mode' : 'holo-teinte-choix';
+  return (
+    <button
+      type="button"
+      className={`${habit} teinte-pastille teinte-${variante}`}
+      aria-pressed={teinte === 'bleu'}
+      aria-label={`Teinte du Nexus : ${teinte}`}
+      onClick={() => onTeinte(teinteSuivante(teinte))}
+    >
+      <i className="teinte-point" aria-hidden="true" style={{ background: choix?.puces[0] }} />
+      <span className="teinte-etiquette" aria-hidden="true">{choix?.nom ?? 'Nexus'}</span>
+    </button>
+  );
+}
+import { useEffect, useRef } from 'react';
+
+/** Reflet de banc multiplane : lecture de géométrie à l'entrée/invalidation,
+ * jamais dans la boucle de rendu ; arrêt réel au repos, en tactile et en reduced. */
+export function useMatiereCarte(maxDeg = 2) {
+  const elRef = useRef<HTMLElement>(null);
+  const glRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = elRef.current;
+    const gl = glRef.current;
+    if (!el || !gl) return;
+    const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+    const fin = matchMedia('(hover: hover) and (pointer: fine)');
+    let rect: DOMRect | null = null;
+    let raf = 0, precedent = 0;
+    let x = 50, y = 50, tx = 50, ty = 50;
+    const arreter = () => {
+      cancelAnimationFrame(raf); raf = 0; precedent = 0;
+      el.style.removeProperty('transform');
+      el.style.removeProperty('will-change');
+      gl.style.opacity = '0';
+      x = y = tx = ty = 50;
+      rect = null;
+    };
+    const dessiner = (t: number) => {
+      raf = 0;
+      const pas = precedent ? Math.min(40, t - precedent) : 16.67;
+      precedent = t;
+      const k = 1 - Math.pow(.88, pas / 16.67);
+      x += (tx - x) * k; y += (ty - y) * k;
+      el.style.transform = `perspective(1200px) rotateX(${((50-y)/50*maxDeg).toFixed(2)}deg) rotateY(${((x-50)/50*maxDeg).toFixed(2)}deg)`;
+      gl.style.setProperty('--carte-x', `${x.toFixed(2)}%`);
+      gl.style.setProperty('--carte-y', `${(y*.4).toFixed(2)}%`);
+      if (Math.abs(x-tx) + Math.abs(y-ty) > .05) raf = requestAnimationFrame(dessiner);
+      else { precedent = 0; el.style.removeProperty('will-change'); }
+    };
+    const bouger = (e: PointerEvent) => {
+      if (reduit.matches || !fin.matches || e.pointerType === 'touch' || document.hidden) return;
+      rect ??= el.getBoundingClientRect();
+      tx = Math.max(0, Math.min(100, (e.clientX-rect.left) / Math.max(1,rect.width)*100));
+      ty = Math.max(0, Math.min(100, (e.clientY-rect.top) / Math.max(1,rect.height)*100));
+      gl.style.opacity = '1';
+      if (!raf) { el.style.willChange = 'transform'; raf = requestAnimationFrame(dessiner); }
+    };
+    const invalider = () => { rect = null; };
+    const cacher = () => { if (document.hidden) arreter(); };
+    el.addEventListener('pointermove', bouger, { passive: true });
+    el.addEventListener('pointerleave', arreter);
+    el.addEventListener('pointercancel', arreter);
+    window.addEventListener('scroll', invalider, { passive: true, capture: true });
+    window.addEventListener('resize', invalider, { passive: true });
+    window.addEventListener('blur', arreter);
+    document.addEventListener('visibilitychange', cacher);
+    reduit.addEventListener('change', arreter);
+    fin.addEventListener('change', arreter);
+    const observation = new ResizeObserver(invalider);
+    observation.observe(el);
+    return () => {
+      arreter(); observation.disconnect();
+      el.removeEventListener('pointermove', bouger);
+      el.removeEventListener('pointerleave', arreter);
+      el.removeEventListener('pointercancel', arreter);
+      window.removeEventListener('scroll', invalider, true);
+      window.removeEventListener('resize', invalider);
+      window.removeEventListener('blur', arreter);
+      document.removeEventListener('visibilitychange', cacher);
+      reduit.removeEventListener('change', arreter);
+      fin.removeEventListener('change', arreter);
+    };
+  }, [maxDeg]);
+  return { elRef, glRef };
+}
+/**
+ * Offres consultées récemment (dans ce navigateur seulement) : pour retrouver une annonce qui a plu.
+ * Rien ne part sur le serveur ; la liste garde les dernières ouvertes, la plus récente d'abord.
+ */
+export const CLE_CONSULTEES = 'kami-consultees-v1';
+export const MAX_CONSULTEES = 6;
+export const EVENEMENT_CONSULTEES = 'kami-consultees';
+
+export interface Consultee { id: string; le: number }
+
+export function lireConsultees(): Consultee[] {
+  try {
+    const brut = JSON.parse(localStorage.getItem(CLE_CONSULTEES) ?? '[]') as unknown;
+    if (!Array.isArray(brut)) return [];
+    return brut
+      .filter((x): x is Consultee => Boolean(x) && typeof (x as Consultee).id === 'string' && typeof (x as Consultee).le === 'number')
+      .slice(0, MAX_CONSULTEES);
+  } catch {
+    return [];
+  }
+}
+
+/** Note l'ouverture d'une offre : elle passe en tête, sans doublon. */
+export function noterConsultee(id: string, maintenant = Date.now()): Consultee[] {
+  if (!id) return lireConsultees();
+  const liste = [{ id, le: maintenant }, ...lireConsultees().filter(c => c.id !== id)].slice(0, MAX_CONSULTEES);
+  try {
+    localStorage.setItem(CLE_CONSULTEES, JSON.stringify(liste));
+  } catch { /* stockage indisponible : la liste vit le temps de la page */ }
+  try { window.dispatchEvent(new CustomEvent(EVENEMENT_CONSULTEES)); } catch { /* sans fenêtre */ }
+  return liste;
+}
+
+/** « vue à l'instant », « vue il y a 12 min », « vue hier »… */
+export function depuisQuand(le: number, maintenant = Date.now()): string {
+  const min = Math.max(0, Math.round((maintenant - le) / 60000));
+  if (min < 1) return 'vue à l’instant';
+  if (min < 60) return `vue il y a ${min} min`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return `vue il y a ${h} h`;
+  const j = Math.floor(h / 24);
+  return j === 1 ? 'vue hier' : `vue il y a ${j} jours`;
+}
+import { useEffect, useState } from 'react';
+import './signature-kami.css';
+
+export interface SignatureKamiProps {
+  poseCle: boolean;
+  animation?: boolean;
+  className?: string;
+}
+
+const DUREE = 2000;
+
+/**
+ * Signature en papier articulé, distincte de l'astrolabe et des scènes fonctionnelles.
+ * L'animation se joue une fois par jour local, sans bloquer aucun contrôle. Un geste
+ * quelconque la termine : le SVG n'ajoute donc ni faux bouton ni arrêt de tabulation.
+ * Le ref de réservation survit au double montage des effets de React StrictMode.
+ */
+export function SignatureKami({ poseCle, animation = true, className = '' }: SignatureKamiProps) {
+  const [joue, setJoue] = useState(animation);
+
+  useEffect(() => {
+    if (!animation) {
+      setJoue(false);
+      return;
+    }
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (media.matches || document.hidden) {
+      setJoue(false);
+      return;
+    }
+
+    setJoue(true);
+    let minuterie = window.setTimeout(() => setJoue(false), DUREE);
+    // Rejoue périodiquement la marionnette en papier découpé 24 poses pour qu'elle reste vivante
+    const boucle = window.setInterval(() => {
+      if (!document.hidden && !media.matches) {
+        setJoue(true);
+        window.clearTimeout(minuterie);
+        minuterie = window.setTimeout(() => setJoue(false), DUREE);
+      }
+    }, 6800);
+
+    const preference = () => { if (media.matches) setJoue(false); };
+    const visibilite = () => { if (document.hidden) setJoue(false); };
+    document.addEventListener('visibilitychange', visibilite);
+    media.addEventListener('change', preference);
+    return () => {
+      window.clearTimeout(minuterie);
+      window.clearInterval(boucle);
+      document.removeEventListener('visibilitychange', visibilite);
+      media.removeEventListener('change', preference);
+    };
+  }, [animation]);
+
+  return (
+    <span
+      className={`signature-kami ${poseCle ? 'signature-kami--cle' : 'signature-kami--attente'}${joue ? ' signature-kami--joue' : ''} ${className}`}
+      onPointerEnter={() => { if (animation) setJoue(true); }}
+    >
+      <svg viewBox="0 0 304 112" role="img" aria-label="Kami" focusable="false">
+        {/* Les articulations sont en coordonnées de viewBox : pièces échangeables. */}
+        <g className="signature-kami__lettre signature-kami__k">
+          <path className="signature-kami__papier" d="M14 19 29 17 31 94 15 96Z" />
+          <g className="signature-kami__bras-pose">
+            <g className="signature-kami__bras">
+              <path className="signature-kami__accent" d="M23 52 65 19 76 30 34 65Z" />
+              <path className="signature-kami__pli" d="m32 56 32-25" />
+            </g>
+          </g>
+          <path className="signature-kami__papier" d="m25 51 54 39-11 12-47-38Z" />
+          <circle className="signature-kami__attache" cx="27" cy="58" r="3.1" />
+          <path className="signature-kami__fente" d="m25.5 57 3 2" />
+        </g>
+        <g className="signature-kami__lettre signature-kami__a">
+          <path className="signature-kami__papier" fillRule="evenodd" d="M113 42Q96 42 90 55Q84 67 90 82Q96 96 112 95Q124 95 131 86L132 94 146 92 144 43 130 44 130 50Q123 42 113 42ZM114 55Q104 55 102 64Q99 76 107 81Q115 87 124 79Q131 71 126 61Q123 55 114 55Z" />
+          <circle className="signature-kami__attache" cx="137" cy="50" r="2.5" />
+        </g>
+        <g className="signature-kami__lettre signature-kami__m">
+          <path className="signature-kami__papier" d="m162 44 14-1 1 6q7-8 17-8 13 0 18 10 9-11 21-10 18 0 19 23l1 29-15 1-1-29q0-11-8-11-11 0-11 12l1 27-15 1-1-30q0-10-8-10-9 0-13 10l1 29-15 1Z" />
+          <path className="signature-kami__pli" d="m208 63 1 22" />
+          <circle className="signature-kami__attache" cx="171" cy="50" r="2.5" />
+        </g>
+        <g className="signature-kami__i-pose">
+          <g className="signature-kami__lettre signature-kami__i">
+            <path className="signature-kami__papier" d="m269 44 15-2 2 51-15 1Z" />
+            <path className="signature-kami__accent" d="m269 17 16 1-1 15-16-1Z" />
+            <circle className="signature-kami__attache" cx="277" cy="50" r="2.5" />
+          </g>
+        </g>
+      </svg>
+    </span>
+  );
+}
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { OffreAnalysee } from '../../../shared/types';
+import { LIBELLE_CONTRAT } from '../../../shared/types';
+import { depuis } from './VeilleLigne';
+import './pellicule.css';
+
+/**
+ * « La pellicule » : les dernières annonces trouvées par la veille, dans l'ordre où elles ont été
+ * découvertes, sans aucun score. Une annonce = une image de la bande. On fait défiler, on clique.
+ * dateCollecte = le moment où la veille a vu l'annonce pour la première fois.
+ */
+
+const MAX_IMAGES = 14;
+const propre = (t: string) => t.replace(/^\[EXEMPLE\]\s*/i, '').replace(/\s*\(fictif\)/gi, '');
+
+function jourDe(iso: string, maintenant: number): number {
+  const a = new Date(iso); const b = new Date(maintenant);
+  const debut = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  return Math.round((debut(b) - debut(a)) / 86400000);
+}
+const etiquette = (j: number) => j <= 0 ? 'Aujourd’hui' : j === 1 ? 'Hier' : j < 7 ? 'Cette semaine' : 'Plus tôt';
+
+export function ordreRecent(a: OffreAnalysee, b: OffreAnalysee): number {
+  return b.dateCollecte.localeCompare(a.dateCollecte)
+    || (b.datePublication ?? '').localeCompare(a.datePublication ?? '')
+    || a.id.localeCompare(b.id);
+}
+
+interface Props {
+  offres: OffreAnalysee[];
+  depuisVisite: string | null;
+  onToutVoir: () => void;
+}
+
+export function Pellicule({ offres, depuisVisite, onToutVoir }: Props) {
+  const rail = useRef<HTMLDivElement | null>(null);
+  const [, battre] = useState(0);
+  useEffect(() => { const t = window.setInterval(() => battre(n => n + 1), 60000); return () => window.clearInterval(t); }, []);
+
+  const maintenant = Date.now();
+  const images = useMemo(() => {
+    const triees = offres.filter(o => o.origine !== 'exemple').slice().sort(ordreRecent).slice(0, MAX_IMAGES);
+    let precedent = '';
+    return triees.map((o, i) => {
+      const groupe = etiquette(jourDe(o.dateCollecte, Date.now()));
+      const amorce = groupe !== precedent; precedent = groupe;
+      return { o, i, groupe, amorce };
+    });
+  }, [offres]);
+
+  const [bords, setBords] = useState({ debut: true, fin: false });
+  const majBords = () => {
+    const el = rail.current; if (!el) return;
+    setBords({ debut: el.scrollLeft < 8, fin: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8 });
+  };
+  useEffect(() => { majBords(); }, [images.length]);
+
+  const defiler = (sens: 1 | -1) => {
+    const el = rail.current; if (!el) return;
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: sens * Math.max(260, el.clientWidth * 0.8), behavior: reduit ? 'auto' : 'smooth' });
+  };
+
+  if (images.length === 0) return null;
+  // Première visite : on ne marque « nouvelles » que les trouvailles des deux derniers jours.
+  const estNeuve = (o: OffreAnalysee) => depuisVisite ? o.dateCollecte > depuisVisite : jourDe(o.dateCollecte, maintenant) <= 1;
+  const nouvelles = images.filter(({ o }) => estNeuve(o)).length;
+
+  return (
+    <section className="pellicule" aria-labelledby="pellicule-titre">
+      <header className="pellicule-entete">
+        <div>
+          <p className="pellicule-kicker"><span className="pellicule-rec" aria-hidden="true" />Fraîchement repérées</p>
+          <h2 id="pellicule-titre">Les dernières trouvailles</h2>
+          <p className="pellicule-sous">
+            Dans l’ordre où la veille les a découvertes{nouvelles > 0 ? <> · <strong>{nouvelles} nouvelle{nouvelles > 1 ? 's' : ''} {depuisVisite ? 'depuis ta dernière visite' : 'ces deux derniers jours'}</strong></> : null}.
+          </p>
+        </div>
+        <div className="pellicule-commandes">
+          <button type="button" onClick={() => defiler(-1)} disabled={bords.debut} aria-label="Images plus récentes">‹</button>
+          <button type="button" onClick={() => defiler(1)} disabled={bords.fin} aria-label="Images plus anciennes">›</button>
+        </div>
+      </header>
+
+      <div className="pellicule-film">
+        <div className="pellicule-rail" ref={rail} onScroll={majBords} tabIndex={0} role="list" aria-label="Annonces, de la plus récente à la plus ancienne">
+          {images.map(({ o, i, groupe, amorce }) => {
+            const neuve = estNeuve(o);
+            const lieu = [o.lieu.ville, o.lieu.pays].filter(Boolean).join(', ');
+            return (
+              <div className="pellicule-element" role="listitem" key={o.id}>
+                {amorce && <div className="pellicule-amorce" aria-hidden="true"><span>{groupe}</span></div>}
+                <a className={`pellicule-image${neuve ? ' est-neuve' : ''}`} href={`#offre/${o.id}`} style={{ ['--i' as string]: i }}>
+                  <span className="pellicule-perfo haut" aria-hidden="true" />
+                  <span className="pellicule-corps">
+                    <span className="pellicule-meta">
+                      <span className="pellicule-numero">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="pellicule-temps">{neuve && <i className="pellicule-point" aria-hidden="true" />}Trouvée {depuis(o.dateCollecte, maintenant)}</span>
+                    </span>
+                    <strong className="pellicule-studio">{propre(o.entreprise)}</strong>
+                    <span className="pellicule-titre">{propre(o.titre)}</span>
+                    <span className="pellicule-pastilles">
+                      {lieu && <span>{lieu}</span>}
+                      {o.contrat !== 'Inconnu' && <span>{LIBELLE_CONTRAT[o.contrat]}</span>}
+                    </span>
+                    <span className="pellicule-voir">Voir l’annonce <span aria-hidden="true">→</span></span>
+                  </span>
+                  <span className="pellicule-perfo bas" aria-hidden="true" />
+                </a>
+              </div>
+            );
+          })}
+          <div className="pellicule-element" role="listitem">
+            <button type="button" className="pellicule-image pellicule-fin" onClick={onToutVoir}>
+              <span className="pellicule-perfo haut" aria-hidden="true" />
+              <span className="pellicule-corps">
+                <strong className="pellicule-studio">Toutes les annonces</strong>
+                <span className="pellicule-titre">Les voir toutes, de la plus récente à la plus ancienne</span>
+                <span className="pellicule-voir">Tout voir <span aria-hidden="true">→</span></span>
+              </span>
+              <span className="pellicule-perfo bas" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <span className={`pellicule-fondu gauche${bords.debut ? ' est-cache' : ''}`} aria-hidden="true" />
+        <span className={`pellicule-fondu droite${bords.fin ? ' est-cache' : ''}`} aria-hidden="true" />
+      </div>
+    </section>
+  );
+}

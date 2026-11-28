@@ -1,0 +1,949 @@
+     1	import { useCallback, useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type PointerEvent } from 'react';
+     2	import { useStudio } from './Studio';
+     3	import { LARGEUR, HAUTEUR, MAX_IMAGES, MAX_TRAITS, MAX_POINTS, MAX_EXPOSITION, STOCKAGE_TABLE, TAILLE_SAUVEGARDE, borner, creerImage, copierTraits, lireProjet, dessinerImage, dessinerTrait, exporterSVG, dureeFilm, debutDessin, dessinAuTemps, exporterExposition, type ImageTable, type Point, type ProjetTable, type Trait } from './tableModel';
+     4	import './table-lumineuse.css';
+     5	
+     6	type Historique = { avant: Trait[][]; apres: Trait[][] };
+     7	const NUANCIER = [ ['#35304d', 'Encre'], ['#a66cd7', 'Iris'], ['#da678e', 'Sakura'], ['#498caa', 'Lagon'], ['#67957b', 'Sauge'], ['#bc8551', 'Miel'] ] as const;
+     8	const creerCanvas = () => { const c = document.createElement('canvas'); c.width = LARGEUR; c.height = HAUTEUR; return c; };
+     9	const enBlob = (canvas: HTMLCanvasElement) => new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Le dessin n’a pas pu être exporté.')), 'image/png'));
+    10	function telecharger(blob: Blob, nom: string) {
+    11	  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    12	  a.href = url; a.download = nom; a.click(); window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+    13	}
+    14	
+    15	function Vignette({ image }: { image: ImageTable }) {
+    16	  const ref = useRef<HTMLCanvasElement>(null);
+    17	  useEffect(() => { const c = ref.current; const ctx = c?.getContext('2d'); if (!c || !ctx) return; ctx.setTransform(.1, 0, 0, .1, 0, 0); dessinerImage(ctx, image.traits); }, [image]);
+    18	  return <canvas ref={ref} width={96} height={60} aria-hidden="true" />;
+    19	}
+    20	
+    21	/** Crée un petit flipbook 6 poses 24 ips pré-dessiné pour montrer immédiatement la pelure d'oignon et l'animation. */
+    22	function creerFilmDemo(): ImageTable[] {
+    23	  return Array.from({ length: 6 }, (_, f) => {
+    24	    const phase = (f / 6) * Math.PI * 2;
+    25	    const cx = LARGEUR * (0.28 + (f / 5) * 0.44);
+    26	    const cy = HAUTEUR * 0.52 - Math.abs(Math.sin(phase)) * 110;
+    27	    const r = 34 + Math.sin(phase) * 6;
+    28	    const etoile: Point[] = [];
+    29	    for (let i = 0; i <= 8; i++) {
+    30	      const a = (i / 8) * Math.PI * 2 + f * 0.28;
+    31	      const rad = i % 2 === 0 ? r : r * 0.42;
+    32	      etoile.push({ x: borner(cx + Math.cos(a) * rad, 20, LARGEUR - 20), y: borner(cy + Math.sin(a) * rad, 20, HAUTEUR - 20), p: 0.78 });
+    33	    }
+    34	    const ruban: Point[] = Array.from({ length: 14 }, (__, k) => {
+    35	      const t = k / 13;
+    36	      return {
+    37	        x: borner(LARGEUR * (0.16 + t * 0.68), 20, LARGEUR - 20),
+    38	        y: borner(HAUTEUR * 0.72 + Math.sin(t * Math.PI * 2 + phase) * 28, 20, HAUTEUR - 20),
+    39	        p: 0.65,
+    40	      };
+    41	    });
+    42	    return creerImage([
+    43	      { outil: 'stylo', couleur: '#da678e', taille: 5, points: etoile },
+    44	      { outil: 'stylo', couleur: '#a66cd7', taille: 4, points: ruban },
+    45	    ]);
+    46	  });
+    47	}
+    48	
+    49	/** Atelier autonome : aucun envoi ni enregistrement serveur avant le clic « Épingler ». */
+    50	export default function TableLumineuse() {
+    51	  const { admin, ajouterOeuvre } = useStudio();
+    52	  const [images, setImages] = useState<ImageTable[]>(() => creerFilmDemo());
+    53	  const [index, setIndex] = useState(0);
+    54	  const [titre, setTitre] = useState('Mon petit film');
+    55	  const [outil, setOutil] = useState<Trait['outil']>('stylo');
+    56	  const [couleur, setCouleur] = useState<string>(NUANCIER[0][0]);
+    57	  const [taille, setTaille] = useState(5);
+    58	  const [pelure, setPelure] = useState(true);
+    59	  const [ips, setIps] = useState(24);
+    60	  const [boucle, setBoucle] = useState(true);
+    61	  const [lecture, setLecture] = useState(false);
+    62	  const [reduit, setReduit] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    63	  const [copie, setCopie] = useState<{ traits: Trait[]; exposition: number } | null>(null);
+    64	  const [reprise, setReprise] = useState<ProjetTable | null>(null);
+    65	  const [modifie, setModifie] = useState(false);
+    66	  const [message, setMessage] = useState('Trace une idée, puis duplique l’image pour la faire bouger.');
+    67	  const [travail, setTravail] = useState<'video' | 'mur' | 'projet' | null>(null);
+    68	  const [importation, setImportation] = useState<ProjetTable | null>(null);
+    69	  const [publier, setPublier] = useState(false);
+    70	  const [publicMur, setPublicMur] = useState(false);
+    71	  const [confirmation, setConfirmation] = useState<'effacer' | 'supprimer' | 'nouveau' | 'reprendre' | 'importer' | null>(null);
+    72	  const [revision, setRevision] = useState(0);
+    73	  const canvas = useRef<HTMLCanvasElement>(null);
+    74	  const fichierProjet = useRef<HTMLInputElement>(null);
+    75	  const courant = useRef<Trait | null>(null);
+    76	  const historique = useRef(new Map<string, Historique>());
+    77	  const couches = useRef<HTMLCanvasElement[]>([]);
+    78	  const geometrie = useRef<DOMRect | null>(null);
+    79	  const pointeur = useRef<number | null>(null);
+    80	  const positionClavier = useRef<Point>({ x: LARGEUR / 2, y: HAUTEUR / 2, p: .7 });
+    81	  const focusClavier = useRef(false);
+    82	  const dessinRaf = useRef(0);
+    83	  const peinture = useRef<() => void>(() => {});
+    84	  const vivant = useRef(true);
+    85	  const interrompreExport = useRef<(() => void) | null>(null);
+    86	  const image = images[index] ?? images[0]!;
+    87	  const bloque = lecture || travail !== null;
+    88	  const histoire = historique.current.get(image.id);
+    89	  const duree = dureeFilm(images);
+    90	  void revision; // Les piles restent hors du modèle sauvegardé ; ce compteur actualise leurs boutons.
+    91	
+    92	  const demanderDessin = useCallback(() => {
+    93	    if (!dessinRaf.current) dessinRaf.current = requestAnimationFrame(() => { dessinRaf.current = 0; peinture.current(); });
+    94	  }, []);
+    95	
+    96	  peinture.current = () => {
+    97	    const ctx = canvas.current?.getContext('2d'); if (!ctx) return;
+    98	    if (!couches.current.length) couches.current = [creerCanvas(), creerCanvas(), creerCanvas()];
+    99	    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#fffdf9'; ctx.fillRect(0, 0, LARGEUR, HAUTEUR);
+   100	    const fantome = (n: number, teinte: string, couche: HTMLCanvasElement) => {
+   101	      const voisine = images[n]; const g = couche.getContext('2d'); if (!voisine || !g) return;
+   102	      dessinerImage(g, voisine.traits); g.globalCompositeOperation = 'source-in'; g.fillStyle = teinte; g.fillRect(0, 0, LARGEUR, HAUTEUR); g.globalCompositeOperation = 'source-over';
+   103	      ctx.globalAlpha = .22; ctx.drawImage(couche, 0, 0); ctx.globalAlpha = 1;
+   104	    };
+   105	    if (pelure && !lecture) { fantome(index - 1, '#d53e71', couches.current[0]!); fantome(index + 1, '#2d86ba', couches.current[1]!); }
+   106	    const couche = couches.current[2]!; const g = couche.getContext('2d');
+   107	    if (g) { dessinerImage(g, image.traits); if (courant.current) dessinerTrait(g, courant.current); ctx.drawImage(couche, 0, 0); }
+   108	    if (focusClavier.current && !lecture) {
+   109	      const p = positionClavier.current; ctx.strokeStyle = '#6c4499'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(p.x, p.y, 11, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+   110	    }
+   111	  };
+   112	
+   113	  useEffect(() => { demanderDessin(); }, [images, index, pelure, lecture, demanderDessin]);
+   114	  useEffect(() => {
+   115	    vivant.current = true;
+   116	    try { const texte = localStorage.getItem(STOCKAGE_TABLE); if (texte) { const projet = lireProjet(texte); if (projet) setReprise(projet); else setMessage('L’ancienne sauvegarde est illisible. Elle reste conservée sur cet appareil.'); } } catch { setMessage('Le stockage local est indisponible. Tu peux toujours exporter tes dessins.'); }
+   117	    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+   118	    const mouvement = () => { setReduit(media.matches); if (media.matches) setLecture(false); };
+   119	    const visibilite = () => { if (document.hidden) { setLecture(false); interrompreExport.current?.(); } };
+   120	    media.addEventListener('change', mouvement); document.addEventListener('visibilitychange', visibilite);
+   121	    return () => { vivant.current = false; cancelAnimationFrame(dessinRaf.current); dessinRaf.current = 0; interrompreExport.current?.(); media.removeEventListener('change', mouvement); document.removeEventListener('visibilitychange', visibilite); couches.current = []; };
+   122	  }, []);
+   123	  useEffect(() => {
+   124	    if (!modifie) return;
+   125	    const sortir = (e: BeforeUnloadEvent) => { e.preventDefault(); };
+   126	    window.addEventListener('beforeunload', sortir); return () => window.removeEventListener('beforeunload', sortir);
+   127	  }, [modifie]);
+   128	  useEffect(() => {
+   129	    if (!lecture || reduit) return;
+   130	    const debut = performance.now(); const premier = debutDessin(images, index); let raf = 0;
+   131	    const jouer = (maintenant: number) => {
+   132	      const frame = premier + Math.floor((maintenant - debut) / (1000 / ips));
+   133	      if (!boucle && frame >= duree) { setIndex(images.length - 1); setLecture(false); return; }
+   134	      setIndex(dessinAuTemps(images, frame % duree)); raf = requestAnimationFrame(jouer);
+   135	    };
+   136	    raf = requestAnimationFrame(jouer); return () => cancelAnimationFrame(raf);
+   137	    // L'index initial devient la tête de lecture ; il ne doit pas relancer l'horloge à chaque image.
+   138	    // eslint-disable-next-line react-hooks/exhaustive-deps
+   139	  }, [lecture, ips, boucle, images, duree, reduit]);
+   140	
+   141	  const remplacer = (traits: Trait[], garderHistorique = true) => {
+   142	    if (garderHistorique) { const h = historique.current.get(image.id) ?? { avant: [], apres: [] }; h.avant.push(image.traits); if (h.avant.length > 30) h.avant.shift(); h.apres = []; historique.current.set(image.id, h); }
+   143	    setImages(liste => liste.map(i => i.id === image.id ? { ...i, traits } : i)); setModifie(true); setRevision(n => n + 1);
+   144	  };
+   145	  const finirTrait = () => { const trait = courant.current; courant.current = null; pointeur.current = null; if (trait?.points.length) remplacer([...image.traits, trait]); demanderDessin(); };
+   146	  const debutTrait = (p: Point) => {
+   147	    if (bloque) return;
+   148	    if (image.traits.length >= MAX_TRAITS) { setMessage('Cette image a beaucoup de traits. Passe à une nouvelle image ou annule un trait.'); return; }
+   149	    courant.current = { outil, couleur, taille: outil === 'gomme' ? taille * 3 : taille, points: [p] }; demanderDessin();
+   150	  };
+   151	  const ajouterPoint = (p: Point) => {
+   152	    const trait = courant.current; if (!trait || trait.points.length >= MAX_POINTS) return;
+   153	    const dernier = trait.points[trait.points.length - 1]!;
+   154	    if (Math.hypot(p.x - dernier.x, p.y - dernier.y) > .7) trait.points.push(p);
+   155	    demanderDessin();
+   156	  };
+   157	  const point = (e: { clientX: number; clientY: number; pressure: number; pointerType: string }): Point => {
+   158	    const rect = geometrie.current!;
+   159	    return { x: borner((e.clientX - rect.left) / rect.width * LARGEUR, 0, LARGEUR), y: borner((e.clientY - rect.top) / rect.height * HAUTEUR, 0, HAUTEUR), p: e.pointerType === 'pen' ? borner(e.pressure || .1, .1, 1) : .7 };
+   160	  };
+   161	  const commencer = (e: PointerEvent<HTMLCanvasElement>) => {
+   162	    if (bloque || !e.isPrimary || e.button !== 0 || courant.current) return;
+   163	    e.preventDefault(); geometrie.current = e.currentTarget.getBoundingClientRect(); e.currentTarget.setPointerCapture(e.pointerId); pointeur.current = e.pointerId; focusClavier.current = false; debutTrait(point(e));
+   164	  };
+   165	  const tracer = (e: PointerEvent<HTMLCanvasElement>) => {
+   166	    if (!courant.current || e.pointerId !== pointeur.current || !geometrie.current) return;
+   167	    const evenements = e.nativeEvent.getCoalescedEvents?.() ?? [e.nativeEvent];
+   168	    for (const evenement of evenements) ajouterPoint(point(evenement));
+   169	  };
+   170	  const annuler = (retablir = false) => {
+   171	    if (bloque) return; const h = historique.current.get(image.id); if (!h) return;
+   172	    const source = retablir ? h.apres : h.avant; const cible = retablir ? h.avant : h.apres; const traits = source.pop();
+   173	    if (traits) { cible.push(image.traits); remplacer(traits, false); }
+   174	  };
+   175	  const clavier = (e: KeyboardEvent<HTMLCanvasElement>) => {
+   176	    if (bloque) return;
+   177	    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); annuler(e.shiftKey); return; }
+   178	    if (e.key === 'Escape') { courant.current = null; demanderDessin(); return; }
+   179	    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (courant.current) finirTrait(); else debutTrait({ ...positionClavier.current }); return; }
+   180	    const pas = e.shiftKey ? 24 : 8; const p = positionClavier.current;
+   181	    if (e.key === 'ArrowLeft') p.x = borner(p.x - pas, 0, LARGEUR);
+   182	    else if (e.key === 'ArrowRight') p.x = borner(p.x + pas, 0, LARGEUR);
+   183	    else if (e.key === 'ArrowUp') p.y = borner(p.y - pas, 0, HAUTEUR);
+   184	    else if (e.key === 'ArrowDown') p.y = borner(p.y + pas, 0, HAUTEUR);
+   185	    else return;
+   186	    e.preventDefault(); ajouterPoint({ ...p }); demanderDessin();
+   187	  };
+   188	  const inserer = (traits: Trait[] = [], exposition = 1) => {
+   189	    if (images.length >= MAX_IMAGES || bloque) return; const nouvelle = creerImage(copierTraits(traits), exposition);
+   190	    setImages(l => [...l.slice(0, index + 1), nouvelle, ...l.slice(index + 1)]); setIndex(index + 1); setModifie(true);
+   191	  };
+   192	  const confirmer = () => {
+   193	    if (bloque) return;
+   194	    if (confirmation === 'effacer') remplacer([]);
+   195	    if (confirmation === 'supprimer' && images.length > 1) { historique.current.delete(image.id); setImages(l => l.filter(i => i.id !== image.id)); setIndex(Math.max(0, index - 1)); setModifie(true); }
+   196	    if (confirmation === 'nouveau') { setImages([creerImage()]); setIndex(0); setTitre('Mon petit film'); historique.current.clear(); setModifie(false); }
+   197	    if (confirmation === 'reprendre' && reprise) { setImages(reprise.images); setIndex(0); setTitre(reprise.titre); setIps(reprise.ips); historique.current.clear(); setModifie(false); setMessage('Ton dernier film est ouvert. La sauvegarde reste disponible.'); }
+   198	    if (confirmation === 'importer' && importation) { setImages(importation.images); setIndex(0); setTitre(importation.titre); setIps(importation.ips); historique.current.clear(); setCopie(null); setModifie(true); setMessage('Projet ouvert. La sauvegarde de cet appareil reste intacte jusqu’à ton prochain enregistrement.'); }
+   199	    setImportation(null);
+   200	    setConfirmation(null);
+   201	  };
+   202	  const sauvegarder = () => {
+   203	    const projet: ProjetTable = { v: 2, titre, ips, images, date: new Date().toISOString() }; const texte = JSON.stringify(projet);
+   204	    if (texte.length > TAILLE_SAUVEGARDE || !lireProjet(texte)) { setMessage('Ce film est trop détaillé pour le stockage local. Exporte-le en vidéo ou en images.'); return; }
+   205	    try { localStorage.setItem(STOCKAGE_TABLE, texte); setReprise(projet); setModifie(false); setMessage('Film enregistré sur cet appareil. Utilise « Reprendre » pour le retrouver.'); } catch { setMessage('Le stockage de cet appareil est plein ou bloqué. Exporte ton dessin pour le conserver.'); }
+   206	  };
+   207	  const exporterProjet = () => {
+   208	    const texte = JSON.stringify({ v: 2, titre, ips, images, date: new Date().toISOString() });
+   209	    if (!lireProjet(texte)) { setMessage('Le projet dépasse les limites de transfert. Garde une copie PNG ou vidéo.'); return; }
+   210	    telecharger(new Blob([texte], { type: 'application/json' }), 'kami-projet.json');
+   211	    setMessage('Projet téléchargé avec ses dessins et leur timing. « Ouvrir un projet » permet de le reprendre sur un autre appareil.');
+   212	  };
+   213	  const ouvrirProjet = async (e: ChangeEvent<HTMLInputElement>) => {
+   214	    const fichier = e.currentTarget.files?.[0]; e.currentTarget.value = '';
+   215	    if (!fichier || bloque) return;
+   216	    if (fichier.size > TAILLE_SAUVEGARDE * 2) { setMessage('Ce fichier est trop volumineux pour la table.'); return; }
+   217	    setTravail('projet');
+   218	    try {
+   219	      const projet = lireProjet(await fichier.text());
+   220	      if (!vivant.current) return;
+   221	      if (!projet) { setMessage('Ce fichier n’est pas un projet Kami valide. Le travail affiché reste intact.'); return; }
+   222	      setImportation(projet); setConfirmation('importer');
+   223	    } catch { if (vivant.current) setMessage('Impossible de lire ce projet. Le travail affiché reste intact.'); }
+   224	    finally { if (vivant.current) setTravail(null); }
+   225	  };
+   226	  const instantane = () => {
+   227	    const sortie = creerCanvas(); const c = sortie.getContext('2d')!; const traits = creerCanvas(); dessinerImage(traits.getContext('2d')!, image.traits);
+   228	    c.fillStyle = '#fffdf9'; c.fillRect(0, 0, LARGEUR, HAUTEUR); c.drawImage(traits, 0, 0); return sortie;
+   229	  };
+   230	  const exportImage = async (format: 'png' | 'svg') => {
+   231	    try { const blob = format === 'svg' ? new Blob([exporterSVG(image.traits)], { type: 'image/svg+xml' }) : await enBlob(instantane()); telecharger(blob, `kami-image-${String(index + 1).padStart(2, '0')}.${format}`); setMessage(`Image ${index + 1} exportée en ${format.toUpperCase()}.`); } catch { setMessage('L’export n’a pas abouti. Essaie l’autre format.'); }
+   232	  };
+   233	  const webm = typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement.prototype.captureStream === 'function' && MediaRecorder.isTypeSupported('video/webm');
+   234	  const exporterFilm = async () => {
+   235	    if (!webm || bloque) return; setTravail('video'); setLecture(false); setMessage('Préparation du film… Garde cet onglet ouvert.');
+   236	    const sortie = creerCanvas(); const couche = creerCanvas(); const ctx = sortie.getContext('2d')!; const c = couche.getContext('2d')!;
+   237	    const piste = sortie.captureStream(ips); let recorder: MediaRecorder | null = null; let raf = 0; let interrompu = false;
+   238	    try {
+   239	      const blob = await new Promise<Blob>((resolve, reject) => {
+   240	        recorder = new MediaRecorder(piste, { mimeType: 'video/webm', videoBitsPerSecond: 2_000_000 }); const morceaux: Blob[] = [];
+   241	        recorder.ondataavailable = e => { if (e.data.size) morceaux.push(e.data); };
+   242	        recorder.onerror = () => reject(new Error('Export vidéo indisponible'));
+   243	        recorder.onstop = () => interrompu ? reject(new Error('Export interrompu')) : resolve(new Blob(morceaux, { type: 'video/webm' }));
+   244	        interrompreExport.current = () => { interrompu = true; if (recorder?.state !== 'inactive') recorder?.stop(); };
+   245	        const debut = performance.now(); const dureeExport = Math.max(1, Math.ceil(ips / duree)) * duree / ips * 1000;
+   246	        let derniere = -1;
+   247	        const dessiner = (temps: number) => {
+   248	          if (interrompu) return;
+   249	          const frame = dessinAuTemps(images, Math.floor((temps - debut) / 1000 * ips) % duree);
+   250	          if (frame !== derniere) { dessinerImage(c, images[frame]!.traits); ctx.fillStyle = '#fffdf9'; ctx.fillRect(0, 0, LARGEUR, HAUTEUR); ctx.drawImage(couche, 0, 0); derniere = frame; }
+   251	          if (temps - debut >= dureeExport) { if (recorder?.state === 'recording') recorder.stop(); return; }
+   252	          raf = requestAnimationFrame(dessiner);
+   253	        };
+   254	        recorder.start(); dessiner(debut);
+   255	      });
+   256	      if (vivant.current) { telecharger(blob, 'kami-petit-film.webm'); setMessage('Film WebM exporté. Les films très courts sont répétés pour durer au moins une seconde.'); }
+   257	    } catch { if (vivant.current) setMessage(interrompu ? 'Export interrompu. Tu peux le relancer.' : 'Ce navigateur ne permet pas cet export vidéo. Les exports PNG et SVG restent disponibles.'); }
+   258	    finally { cancelAnimationFrame(raf); piste.getTracks().forEach(t => t.stop()); interrompreExport.current = null; if (vivant.current) setTravail(null); }
+   259	  };
+   260	  const epingler = async () => {
+   261	    if (!admin || bloque || !titre.trim()) return; setTravail('mur');
+   262	    try {
+   263	      const blob = await enBlob(instantane());
+   264	      const resultat = await ajouterOeuvre(blob, 'table-lumineuse.png', { titre: titre.trim(), cat: 'dessin', public: publicMur }, { w: LARGEUR, h: HAUTEUR });
+   265	      if (!vivant.current) return;
+   266	      if (resultat.ok) { setPublier(false); setMessage(publicMur ? 'Dessin épinglé sur ton mur public.' : 'Dessin conservé dans ta chambre, en privé.'); }
+   267	      else setMessage('Le dessin n’a pas été épinglé. Vérifie ta connexion à la chambre, puis réessaie.');
+   268	    } catch { if (vivant.current) setMessage('Le dessin n’a pas pu être préparé. Ton film reste intact.'); }
+   269	    finally { if (vivant.current) setTravail(null); }
+   270	  };
+   271	
+   272	  return <section className="table-lumiere" aria-labelledby="table-titre">
+   273	    <header className="table-entete"><div><h2 id="table-titre">Une idée. Quelques images. Un mouvement.</h2><p>Pose tes dessins, règle leur durée, affine le rythme.</p></div><span className="table-cadence" aria-label={`${ips} images par seconde`}>{ips}<small>images / s</small></span></header>
+   274	    <div className="table-nom"><label htmlFor="table-nom-film">Titre du film</label><input id="table-nom-film" value={titre} maxLength={80} disabled={bloque} onChange={e => { setTitre(e.target.value); setModifie(true); }} /><span>{modifie ? 'Modifications non enregistrées' : reprise ? 'Sauvegarde locale disponible' : 'Création sur cet appareil'}</span></div>
+   275	    <div className="table-outils" aria-label="Outils de dessin">
+   276	      <div className="table-groupe" role="group" aria-label="Instrument"><button type="button" aria-pressed={outil === 'stylo'} disabled={bloque} onClick={() => setOutil('stylo')}>✎ Stylo</button><button type="button" aria-pressed={outil === 'gomme'} disabled={bloque} onClick={() => setOutil('gomme')}>Gomme</button></div>
+   277	      <div className="table-nuancier" role="group" aria-label="Couleur du trait">{NUANCIER.map(([hex, nom]) => <button key={hex} type="button" aria-label={nom} title={nom} aria-pressed={couleur === hex} disabled={bloque} onClick={() => { setCouleur(hex); setOutil('stylo'); }}><span style={{ backgroundColor: hex }} /></button>)}</div>
+   278	      <label className="table-epaisseur">Trait <input aria-label="Épaisseur du trait" type="range" min="1" max="16" value={taille} disabled={bloque} onChange={e => setTaille(Number(e.target.value))} /><output>{taille}</output></label>
+   279	      <div className="table-groupe"><button type="button" disabled={bloque || !histoire?.avant.length} onClick={() => annuler()}>↶ Annuler</button><button type="button" disabled={bloque || !histoire?.apres.length} onClick={() => annuler(true)}>↷ Rétablir</button></div>
+   280	    </div>
+   281	    <div className="table-plan"><span className="table-perforations" aria-hidden="true" /><canvas ref={canvas} width={LARGEUR} height={HAUTEUR} tabIndex={bloque ? -1 : 0} aria-label={`Surface de dessin, image ${index + 1} sur ${images.length}`} aria-describedby="table-aide-clavier" onPointerDown={commencer} onPointerMove={tracer} onPointerUp={e => { if (e.pointerId === pointeur.current) finirTrait(); }} onPointerCancel={finirTrait} onLostPointerCapture={finirTrait} onFocus={() => { focusClavier.current = true; demanderDessin(); }} onBlur={() => { focusClavier.current = false; if (courant.current) finirTrait(); demanderDessin(); }} onKeyDown={clavier} /><div className="table-legende"><span><b>{String(index + 1).padStart(2, '0')}</b> / {String(images.length).padStart(2, '0')}</span><label><input type="checkbox" checked={pelure} onChange={e => setPelure(e.target.checked)} disabled={lecture} /> Pelure d’oignon</label><span className="table-voisines"><i /> Avant <i /> Après</span></div></div>
+   282	    <div className="table-transport"><div className="table-groupe"><button type="button" disabled={bloque || index === 0} aria-label="Image précédente" onClick={() => setIndex(n => Math.max(0, n - 1))}>←</button><button className="table-jouer" type="button" disabled={travail !== null || reduit || images.length < 2} aria-pressed={lecture} onClick={() => { if (courant.current) finirTrait(); setLecture(v => !v); }}>{lecture ? 'Ⅱ Pause' : '▷ Lire le film'}</button><button type="button" disabled={bloque || index >= images.length - 1} aria-label="Image suivante" onClick={() => setIndex(n => Math.min(images.length - 1, n + 1))}>→</button></div><label>Cadence <select aria-label="Cadence de lecture" value={ips} disabled={bloque} onChange={e => { setIps(Number(e.target.value)); setModifie(true); }}><option value={6}>6 images / s</option><option value={12}>12 images / s</option><option value={24}>24 images / s</option></select></label><label><input type="checkbox" checked={boucle} onChange={e => setBoucle(e.target.checked)} disabled={travail !== null} /> En boucle</label><label>Tenir le dessin <input type="number" aria-label="Durée du dessin en images" min={1} max={MAX_EXPOSITION} step={1} inputMode="numeric" value={image.exposition} disabled={bloque} onChange={e => { const valeur = e.target.valueAsNumber; if (!Number.isInteger(valeur)) return; setImages(l => l.map(i => i.id === image.id ? { ...i, exposition: borner(valeur, 1, MAX_EXPOSITION) } : i)); setModifie(true); }} /> images</label><span>{(duree / ips).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} s</span></div>
+   283	    {reduit && <p className="table-information">Mouvement réduit activé : parcours les images avec les flèches. L’export du film reste disponible.</p>}
+   284	    <div className="table-frise" role="group" aria-label="Images du film">{images.map((i, n) => <button key={i.id} type="button" className={n === index ? 'est-selectionnee' : ''} aria-pressed={n === index} aria-label={`Sélectionner le dessin ${n + 1}, tenu ${i.exposition} image${i.exposition > 1 ? 's' : ''}`} disabled={bloque} onClick={() => setIndex(n)}><Vignette image={i} /><span>{String(n + 1).padStart(2, '0')} · {i.exposition} im.</span></button>)}</div>
+   285	    <div className="table-actions-images"><button type="button" disabled={bloque || images.length >= MAX_IMAGES} onClick={() => inserer()}>＋ Image vide</button><button type="button" disabled={bloque || images.length >= MAX_IMAGES} onClick={() => inserer(image.traits, image.exposition)}>Dupliquer</button><button type="button" disabled={bloque} onClick={() => { setCopie({ traits: copierTraits(image.traits), exposition: image.exposition }); setMessage(`Image ${index + 1} copiée. « Coller après » en crée une copie à l’endroit choisi.`); }}>Copier</button><button type="button" disabled={bloque || !copie || images.length >= MAX_IMAGES} onClick={() => { if (copie) inserer(copie.traits, copie.exposition); }}>Coller après</button><button type="button" disabled={bloque || !image.traits.length} onClick={() => setConfirmation('effacer')}>Effacer les traits</button><button type="button" disabled={bloque || images.length < 2} onClick={() => setConfirmation('supprimer')}>Supprimer l’image</button><span>{images.length} / {MAX_IMAGES} images</span></div>
+   286	    {confirmation && <div className="table-confirmation" role="group" aria-label="Confirmation"><p>{confirmation === 'effacer' ? 'Effacer les traits de cette image ? Tu pourras les rétablir.' : confirmation === 'supprimer' ? 'Supprimer cette image du film ?' : confirmation === 'importer' ? 'Ouvrir ce projet et remplacer le travail affiché ? Exporte ou enregistre ton travail avant de confirmer.' : confirmation === 'reprendre' ? 'Ouvrir le film enregistré et remplacer le travail affiché ?' : 'Commencer un nouveau film ? Exporte ou enregistre celui-ci pour le conserver.'}</p><button type="button" disabled={bloque} onClick={confirmer}>Confirmer</button><button type="button" onClick={() => { setConfirmation(null); setImportation(null); }}>Garder mon travail</button></div>}
+   287	    <footer className="table-sortie"><div><button type="button" className="table-principal" disabled={bloque} onClick={sauvegarder}>Enregistrer sur cet appareil</button><button type="button" disabled={bloque || !reprise} onClick={() => setConfirmation('reprendre')}>Reprendre</button><button type="button" disabled={bloque} onClick={() => setConfirmation('nouveau')}>Nouveau film</button></div><div><button type="button" disabled={bloque} onClick={() => void exportImage('png')}>Image PNG</button><button type="button" disabled={bloque} onClick={() => void exportImage('svg')}>Dessin SVG</button><button type="button" disabled={bloque || !webm} onClick={() => void exporterFilm()}>{travail === 'video' ? 'Export en cours…' : 'Film WebM'}</button>{admin && <button type="button" disabled={bloque} onClick={() => setPublier(v => !v)}>Épingler ce dessin</button>}</div></footer>
+   288	    <div className="table-transfert" role="group" aria-label="Transférer le projet et son timing">
+   289	      <input ref={fichierProjet} type="file" accept=".json,application/json" hidden onChange={e => void ouvrirProjet(e)} />
+   290	      <button type="button" disabled={bloque} onClick={exporterProjet}>Télécharger le projet</button>
+   291	      <button type="button" disabled={bloque} onClick={() => fichierProjet.current?.click()}>Ouvrir un projet</button>
+   292	      <button type="button" disabled={bloque} onClick={() => telecharger(new Blob([exporterExposition(images, ips)], { type: 'text/csv;charset=utf-8' }), 'kami-exposition.csv')}>Feuille d’exposition CSV</button>
+   293	      <p>Le projet JSON se rouvre dans Kami. Le CSV décrit le timing ; il ne contient pas les dessins. Ces fichiers restent sur ton appareil jusqu’à ce que tu choisisses de les partager.</p>
+   294	    </div>
+   295	    {!webm && <p className="table-information">L’export vidéo n’est pas pris en charge ici. Les images PNG et SVG restent disponibles.</p>}
+   296	    {publier && admin && <div className="table-epingler"><h3>Épingler l’image {index + 1}</h3><p>Le dessin actuel sera ajouté à ta chambre. Le film reste sur cet appareil.</p><label><input type="checkbox" checked={publicMur} onChange={e => setPublicMur(e.target.checked)} disabled={travail !== null} /> Afficher aussi sur le mur public</label><button type="button" disabled={bloque || !titre.trim()} onClick={() => void epingler()}>{travail === 'mur' ? 'Enregistrement…' : publicMur ? 'Épingler au mur public' : 'Conserver en privé'}</button><button type="button" disabled={travail !== null} onClick={() => setPublier(false)}>Annuler</button></div>}
+   297	    <p className="table-message" role="status" aria-live="polite">{message}</p>
+   298	    <details className="table-aide"><summary>Quelques gestes pour commencer</summary><p>Le stylet tient compte de la pression. La gomme efface uniquement l’image sélectionnée. Le rose montre l’image d’avant, le bleu celle d’après. Rien n’est envoyé sans ton accord.</p><p id="table-aide-clavier">Au clavier : place le focus sur la feuille, déplace le curseur avec les flèches, appuie sur Entrée pour commencer ou terminer un trait. Maj + flèche fait un grand pas. Échap abandonne le trait. Ctrl / ⌘ + Z annule.</p><p>48 dessins au maximum, chacun tenu de 1 à 240 images. À 24 images/s, une pose tenue 12 images dure une demi-seconde. « Enregistrer » conserve un film sur cet appareil ; le projet JSON permet de le rouvrir ailleurs, y compris les anciennes sauvegardes. Le brouillon en cours est perdu si tu quittes l’atelier sans l’enregistrer.</p></details>
+   299	  </section>;
+   300	}
+   301	/** Géométrie locale de la table : coordonnées fixes pour retrouver le dessin sur tout écran. */
+   302	export const LARGEUR = 960;
+   303	export const HAUTEUR = 600;
+   304	export const MAX_IMAGES = 48;
+   305	export const MAX_TRAITS = 120;
+   306	export const MAX_POINTS = 1800;
+   307	export const STOCKAGE_TABLE = 'kami-table-lumineuse-v1';
+   308	export const TAILLE_SAUVEGARDE = 1_800_000;
+   309	export const MAX_EXPOSITION = 240;
+   310	
+   311	export interface Point { x: number; y: number; p: number }
+   312	export interface Trait { outil: 'stylo' | 'gomme'; couleur: string; taille: number; points: Point[] }
+   313	export interface ImageTable { id: string; traits: Trait[]; exposition: number }
+   314	export interface ProjetTable { v: 2; titre: string; ips: number; images: ImageTable[]; date: string }
+   315	export const borner = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+   316	export const creerImage = (traits: Trait[] = [], exposition = 1): ImageTable => ({ id: crypto.randomUUID(), traits, exposition });
+   317	export const copierTraits = (traits: Trait[]): Trait[] => traits.map(t => ({ ...t, points: t.points.map(p => ({ ...p })) }));
+   318	
+   319	/** Les dessins et les images de lecture sont distincts : une pose peut être tenue. */
+   320	export const dureeFilm = (images: readonly ImageTable[]) => images.reduce((total, image) => total + image.exposition, 0);
+   321	export const debutDessin = (images: readonly ImageTable[], index: number) => dureeFilm(images.slice(0, index));
+   322	export function dessinAuTemps(images: readonly ImageTable[], temps: number): number {
+   323	  let fin = 0;
+   324	  for (let i = 0; i < images.length; i++) { fin += images[i]!.exposition; if (temps < fin) return i; }
+   325	  return Math.max(0, images.length - 1);
+   326	}
+   327	
+   328	/** Tableau de timing lisible, pas un fichier natif Harmony ou TVPaint. */
+   329	export function exporterExposition(images: readonly ImageTable[], ips: number): string {
+   330	  let debut = 1;
+   331	  const lignes = images.map((image, index) => {
+   332	    const fin = debut + image.exposition - 1;
+   333	    const ligne = `${index + 1};${debut};${fin};${image.exposition};${ips}`;
+   334	    debut = fin + 1; return ligne;
+   335	  });
+   336	  return '\uFEFF' + ['Dessin;Première image;Dernière image;Durée en images;Images par seconde', ...lignes].join('\r\n');
+   337	}
+   338	
+   339	/** On vérifie le contenu du navigateur avant de le dessiner : ni HTML, ni dimension arbitraire. */
+   340	export function lireProjet(texte: string): ProjetTable | null {
+   341	  if (texte.length > TAILLE_SAUVEGARDE) return null;
+   342	  try {
+   343	    const brut: unknown = JSON.parse(texte);
+   344	    if (!brut || typeof brut !== 'object') return null;
+   345	    const p = brut as Record<string, unknown>;
+   346	    if ((p.v !== 1 && p.v !== 2) || !Array.isArray(p.images) || p.images.length < 1 || p.images.length > MAX_IMAGES) return null;
+   347	    let total = 0;
+   348	    const ids = new Set<string>();
+   349	    const images: ImageTable[] = [];
+   350	    for (const entree of p.images) {
+   351	      if (!entree || typeof entree !== 'object') return null;
+   352	      const image = entree as Record<string, unknown>;
+   353	      if (typeof image.id !== 'string' || image.id.length > 80 || ids.has(image.id) || !Array.isArray(image.traits) || image.traits.length > MAX_TRAITS) return null;
+   354	      const exposition = p.v === 1 ? 1 : image.exposition;
+   355	      if (typeof exposition !== 'number' || !Number.isInteger(exposition) || exposition < 1 || exposition > MAX_EXPOSITION) return null;
+   356	      ids.add(image.id);
+   357	      const traits: Trait[] = [];
+   358	      for (const entreeTrait of image.traits) {
+   359	        if (!entreeTrait || typeof entreeTrait !== 'object') return null;
+   360	        const t = entreeTrait as Record<string, unknown>;
+   361	        if ((t.outil !== 'stylo' && t.outil !== 'gomme') || typeof t.couleur !== 'string' || !/^#[0-9a-f]{6}$/i.test(t.couleur) || typeof t.taille !== 'number' || !Number.isFinite(t.taille) || t.taille < 1 || t.taille > 48 || !Array.isArray(t.points) || !t.points.length || t.points.length > MAX_POINTS) return null;
+   362	        const points: Point[] = [];
+   363	        for (const entreePoint of t.points) {
+   364	          if (!entreePoint || typeof entreePoint !== 'object') return null;
+   365	          const point = entreePoint as Record<string, unknown>;
+   366	          if (typeof point.x !== 'number' || typeof point.y !== 'number' || typeof point.p !== 'number' || ![point.x, point.y, point.p].every(Number.isFinite)) return null;
+   367	          points.push({ x: borner(point.x, 0, LARGEUR), y: borner(point.y, 0, HAUTEUR), p: borner(point.p, 0.1, 1) });
+   368	        }
+   369	        total += points.length;
+   370	        if (total > 45_000) return null;
+   371	        traits.push({ outil: t.outil, couleur: t.couleur, taille: t.taille, points });
+   372	      }
+   373	      images.push({ id: image.id, traits, exposition });
+   374	    }
+   375	    return { v: 2, titre: typeof p.titre === 'string' ? p.titre.slice(0, 80) : 'Mon petit film', ips: [6, 12, 24].includes(Number(p.ips)) ? Number(p.ips) : 24, images, date: typeof p.date === 'string' ? p.date.slice(0, 40) : '' };
+   376	  } catch { return null; }
+   377	}
+   378	
+   379	function largeur(t: Trait, p: number) { return t.taille * (0.35 + 0.65 * p); }
+   380	
+   381	/** Lissage quadratique entre les milieux ; la pression fait varier l'épaisseur, même à l'export. */
+   382	export function dessinerTrait(ctx: CanvasRenderingContext2D, t: Trait) {
+   383	  const debut = t.points[0];
+   384	  if (!debut) return;
+   385	  ctx.globalCompositeOperation = t.outil === 'gomme' ? 'destination-out' : 'source-over';
+   386	  ctx.fillStyle = t.couleur; ctx.strokeStyle = t.couleur;
+   387	  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+   388	  ctx.beginPath(); ctx.arc(debut.x, debut.y, largeur(t, debut.p) / 2, 0, Math.PI * 2); ctx.fill();
+   389	  let x = debut.x; let y = debut.y;
+   390	  for (let i = 1; i < t.points.length; i++) {
+   391	    const precedent = t.points[i - 1]!; const point = t.points[i]!;
+   392	    const fin = i === t.points.length - 1;
+   393	    const nx = fin ? point.x : (precedent.x + point.x) / 2;
+   394	    const ny = fin ? point.y : (precedent.y + point.y) / 2;
+   395	    ctx.lineWidth = largeur(t, (precedent.p + point.p) / 2);
+   396	    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(precedent.x, precedent.y, nx, ny); ctx.stroke();
+   397	    x = nx; y = ny;
+   398	  }
+   399	  ctx.globalCompositeOperation = 'source-over';
+   400	}
+   401	
+   402	export function dessinerImage(ctx: CanvasRenderingContext2D, traits: Trait[]) {
+   403	  ctx.clearRect(0, 0, LARGEUR, HAUTEUR);
+   404	  for (const trait of traits) dessinerTrait(ctx, trait);
+   405	}
+   406	
+   407	const chiffre = (n: number) => Math.round(n * 100) / 100;
+   408	function traitSVG(t: Trait, couleur = t.couleur) {
+   409	  const debut = t.points[0]; if (!debut) return '';
+   410	  let code = `<circle cx="${chiffre(debut.x)}" cy="${chiffre(debut.y)}" r="${chiffre(largeur(t, debut.p) / 2)}" fill="${couleur}"/>`;
+   411	  let x = debut.x; let y = debut.y;
+   412	  for (let i = 1; i < t.points.length; i++) {
+   413	    const a = t.points[i - 1]!; const b = t.points[i]!;
+   414	    const nx = i === t.points.length - 1 ? b.x : (a.x + b.x) / 2;
+   415	    const ny = i === t.points.length - 1 ? b.y : (a.y + b.y) / 2;
+   416	    code += `<path d="M${chiffre(x)} ${chiffre(y)} Q${chiffre(a.x)} ${chiffre(a.y)} ${chiffre(nx)} ${chiffre(ny)}" fill="none" stroke="${couleur}" stroke-width="${chiffre(largeur(t, (a.p + b.p) / 2))}" stroke-linecap="round"/>`;
+   417	    x = nx; y = ny;
+   418	  }
+   419	  return code;
+   420	}
+   421	
+   422	/** Les masques effacent seulement les traits antérieurs, comme une vraie gomme sur le canvas. */
+   423	export function exporterSVG(traits: Trait[]) {
+   424	  let contenu = ''; let definitions = ''; let i = 0;
+   425	  for (const trait of traits) {
+   426	    if (trait.outil === 'gomme') {
+   427	      const id = `gomme-${i++}`;
+   428	      definitions += `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${LARGEUR}" height="${HAUTEUR}"><rect width="100%" height="100%" fill="white"/>${traitSVG(trait, '#000000')}</mask>`;
+   429	      contenu = `<g mask="url(#${id})">${contenu}</g>`;
+   430	    } else contenu += traitSVG(trait);
+   431	  }
+   432	  return `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGEUR}" height="${HAUTEUR}" viewBox="0 0 ${LARGEUR} ${HAUTEUR}"><title>Dessin de la table lumineuse Kami</title><defs>${definitions}</defs><rect width="100%" height="100%" fill="#fffdf9"/>${contenu}</svg>`;
+   433	}
+   434	/* La feuille est l'objet principal : une porcelaine lumineuse, des outils calmes, un ruban d'images. */
+   435	.table-lumiere { --tl-encre: #eee8fc; --tl-secondaire: #c5badb; --tl-ligne: rgba(202,180,246,.23); --tl-fond: rgba(27,18,50,.92); color: var(--tl-encre); background: var(--tl-fond); border: 1px solid var(--tl-ligne); border-radius: 24px; padding: clamp(14px, 2.6vw, 28px); box-shadow: 0 24px 70px rgba(12,6,25,.16); min-width: 0; }
+   436	.table-lumiere *, .pantin-atelier * { box-sizing: border-box; }
+   437	.table-entete { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+   438	.table-lumiere .table-entete h2 { font: 400 clamp(1.8rem,3vw,2.7rem)/1.1 'Instrument Serif', Georgia, serif; letter-spacing: -.025em; color: var(--tl-encre); margin: 0 0 8px; }
+   439	.table-entete p { margin: 0; color: var(--tl-secondaire); font-size: .9rem; }
+   440	.table-cadence { display: grid; flex: none; text-align: center; font: 400 2.3rem/1 'Instrument Serif', Georgia, serif; color: #e8c6e5; }
+   441	.table-cadence small { font: 500 .65rem/1.8 'Space Grotesk', sans-serif; color: var(--tl-secondaire); }
+   442	.table-lumiere button, .table-lumiere select, .pantin-atelier button, .pantin-atelier select { min-height: 44px; border: 1px solid var(--tl-ligne, rgba(202,180,246,.28)); border-radius: 11px; background: rgba(255,255,255,.035); color: var(--tl-encre, #eee8fc); font: 500 .8rem/1.25 'Space Grotesk', sans-serif; padding: 9px 13px; cursor: pointer; transition: border-color .16s, background-color .16s; }
+   443	.table-lumiere button:hover:not(:disabled), .pantin-atelier button:hover:not(:disabled) { border-color: #c5a4e9; background: rgba(203,174,239,.12); }
+   444	.table-lumiere button:disabled, .pantin-atelier button:disabled { opacity: .42; cursor: default; }
+   445	.table-lumiere button[aria-pressed="true"], .pantin-atelier button[aria-pressed="true"] { background: #d4b9f0; border-color: #d4b9f0; color: #2b173f; }
+   446	.table-lumiere :is(button,select,input,summary,canvas):focus-visible, .pantin-atelier :is(button,input,summary):focus-visible { outline: 3px solid #dbb7f6; outline-offset: 3px; }
+   447	.table-lumiere .table-principal, .table-lumiere .table-jouer { background: #dfc7ee; color: #30183e; border-color: #dfc7ee; font-weight: 700; }
+   448	.table-nom { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+   449	.table-nom label, .table-nom span { font-size: .75rem; color: var(--tl-secondaire); }
+   450	.table-nom input { color: var(--tl-encre); background: rgba(255,255,255,.035); border: 1px solid var(--tl-ligne); border-radius: 10px; padding: 10px 12px; font-size: 16px; min-height: 44px; min-width: 0; width: min(280px,100%); }
+   451	.table-nom span { margin-left: auto; }
+   452	.table-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 0 0 16px; }
+   453	.table-groupe { display: flex; flex-wrap: wrap; gap: 5px; }
+   454	.table-nuancier { display: flex; align-items: center; gap: 1px; }
+   455	.table-lumiere .table-nuancier button { width: 44px; min-width: 44px; padding: 9px; border-color: transparent; border-radius: 50%; background: transparent; }
+   456	.table-nuancier button span { display: block; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+   457	.table-lumiere .table-nuancier button[aria-pressed="true"] { border-color: #ead6ff; background: rgba(234,214,255,.09); }
+   458	.table-epaisseur { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--tl-secondaire); }
+   459	.table-lumiere input[type="range"] { width: 92px; min-height: 44px; padding: 0; accent-color: #c9a4e7; }
+   460	.table-epaisseur output { min-width: 20px; font-variant-numeric: tabular-nums; }
+   461	.table-plan { position: relative; background: #fffdf9; border: 8px solid #e7ddec; border-radius: 13px; overflow: hidden; box-shadow: 0 0 0 1px #fff6, 0 10px 40px #160b3a40; }
+   462	.table-plan canvas { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; touch-action: none; cursor: crosshair; }
+   463	.table-plan canvas:focus-visible { outline-offset: -5px; outline-color: #9058b7; }
+   464	.table-perforations { display: block; height: 18px; background: radial-gradient(ellipse at center, #b8a7c1 0 3px, transparent 3.7px) center / 56px 16px repeat-x; border-bottom: 1px solid #dacee4; }
+   465	.table-legende { color: #685371; border-top: 1px solid #e8ddeb; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; font-size: .73rem; font-variant-numeric: tabular-nums; }
+   466	.table-legende b { color: #35233f; }
+   467	.table-legende label { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; }
+   468	.table-lumiere input[type="checkbox"] { width: 18px; height: 18px; accent-color: #9260b9; flex: none; }
+   469	.table-voisines { display: flex; align-items: center; gap: 5px; }
+   470	.table-voisines i { width: 6px; height: 6px; border-radius: 50%; background: #ce4a78; }
+   471	.table-voisines i:nth-of-type(2) { background: #3786ad; margin-left: 8px; }
+   472	.table-transport { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 16px 0; color: var(--tl-secondaire); font-size: .78rem; }
+   473	.table-transport label { display: inline-flex; align-items: center; gap: 7px; }
+   474	.table-transport > span { margin-left: auto; font-variant-numeric: tabular-nums; }
+   475	.table-transport select { background-color: #2c2041; }
+   476	.table-frise { display: flex; gap: 8px; overflow-x: auto; padding: 6px 3px 12px; scrollbar-color: #9576b8 transparent; scrollbar-width: thin; }
+   477	.table-lumiere .table-frise button { padding: 4px; flex: 0 0 104px; border-radius: 8px; background: #261b3a; }
+   478	.table-frise button canvas { display: block; width: 96px; height: 60px; border-radius: 4px; background: #fffdf9; }
+   479	.table-frise button span { display: block; padding: 5px 0 2px; font-size: .68rem; font-variant-numeric: tabular-nums; }
+   480	.table-lumiere .table-frise button.est-selectionnee { border-color: #ead6ff; box-shadow: 0 0 0 1px #ead6ff; background: #d4b9f0; color: #2b173f; }
+   481	.table-actions-images { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-bottom: 18px; }
+   482	.table-actions-images > span { color: var(--tl-secondaire); font-size: .7rem; margin-left: auto; }
+   483	.table-sortie { padding-top: 18px; border-top: 1px solid var(--tl-ligne); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+   484	.table-sortie > div { display: flex; gap: 6px; flex-wrap: wrap; }
+   485	.table-message { color: var(--tl-secondaire); font-size: .82rem; min-height: 2.5em; margin: 16px 0 0; line-height: 1.6; }
+   486	.table-lumiere .table-information { color: var(--tl-secondaire); font-size: .8rem; margin: 0 0 12px; }
+   487	.table-confirmation, .table-epingler { background: rgba(214,172,226,.08); padding: 16px; border: 1px solid var(--tl-ligne); border-radius: 12px; margin-bottom: 16px; }
+   488	.table-confirmation p, .table-epingler p { margin: 0 0 12px; color: var(--tl-encre); font-size: .85rem; }
+   489	.table-confirmation button + button, .table-epingler button + button { margin-left: 6px; }
+   490	.table-epingler { margin: 16px 0 0; }
+   491	.table-epingler h3 { margin: 0 0 10px; font-size: 1rem; }
+   492	.table-epingler label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .85rem; margin-bottom: 12px; }
+   493	.table-aide { border-top: 1px solid var(--tl-ligne); color: var(--tl-secondaire); font-size: .8rem; }
+   494	.table-aide summary { min-height: 44px; padding: 14px 0; cursor: pointer; }
+   495	.table-aide p { max-width: 75ch; margin: 4px 0 14px; line-height: 1.7; }
+   496	html[data-theme="light"] .table-lumiere { --tl-fond: rgba(252,247,255,.96); --tl-encre: #372449; --tl-secondaire: #665171; --tl-ligne: rgba(105,68,137,.24); box-shadow: 0 18px 50px #41285a10; }
+   497	html[data-theme="light"] .table-cadence { color: #75488f; }
+   498	html[data-theme="light"] .table-transport select { background-color: #f6eefb; }
+   499	html[data-theme="light"] .table-lumiere .table-frise button { background: #ede1f6; }
+   500	html[data-theme="light"] .table-lumiere .table-frise button.est-selectionnee { background: #d4b9f0; border-color: #785095; box-shadow: 0 0 0 1px #785095; }
+   501	html[data-theme="light"] .table-lumiere .table-nuancier button[aria-pressed="true"] { border-color: #785095; }
+   502	@media (max-width: 620px) {
+   503	  .table-lumiere { border-radius: 18px; padding: 13px; }
+   504	  .table-entete { gap: 10px; margin-bottom: 18px; }
+   505	  .table-lumiere .table-entete h2 { font-size: 1.85rem; }
+   506	  .table-entete p { font-size: .8rem; }
+   507	  .table-cadence { font-size: 1.8rem; }
+   508	  .table-nom { display: grid; grid-template-columns: 1fr; gap: 5px; }
+   509	  .table-nom input { width: 100%; }
+   510	  .table-nom span { margin-left: 0; }
+   511	  .table-outils { gap: 6px; }
+   512	  .table-nuancier { order: 3; }
+   513	  .table-epaisseur { margin-left: auto; }
+   514	  .table-outils > .table-groupe:last-child { order: 4; }
+   515	  .table-plan { border-width: 4px; }
+   516	  .table-legende { padding: 5px 7px; }
+   517	  .table-voisines { display: none; }
+   518	  .table-transport { gap: 8px; }
+   519	  .table-transport > .table-groupe { width: 100%; }
+   520	  .table-transport .table-jouer { flex: 1; }
+   521	  .table-sortie > div { width: 100%; }
+   522	  .table-lumiere .table-principal { width: 100%; }
+   523	  .table-actions-images > span { width: 100%; text-align: right; }
+   524	}
+   525	@media (prefers-reduced-motion: reduce) { .table-lumiere *, .pantin-atelier * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+   526	
+   527	/* M07 — temps d'exposition et projet transférable. */
+   528	.table-transport input[type="number"] { width:76px; min-height:44px; font:inherit; color:var(--ink); background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:8px; }
+   529	.table-transfert { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-block:20px; padding-top:20px; border-top:1px solid var(--line); }
+   530	.table-transfert button { min-height:44px; padding:10px 14px; font:inherit; color:var(--ink); background:var(--sheet); border:1px solid var(--line); border-radius:10px; cursor:pointer; }
+   531	.table-transfert button:disabled { opacity:.5; cursor:default; }
+   532	.table-transfert p { flex:1 0 100%; margin:4px 0; font-size:.85rem; line-height:1.6; color:var(--graphite); }
+   533	.table-transfert button:focus-visible { outline:2px solid var(--cobalt); outline-offset:3px; }
+   534	import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+   535	import { useStudio } from './Studio';
+   536	import { demanderCoaching } from './api';
+   537	import { exporterDossier, type AnalyseTravail } from './coachingModel';
+   538	import './mon-travail.css';
+   539	
+   540	type Reference = { apercu: string; data: string };
+   541	type Resultat = { analyse: AnalyseTravail; modele: string; cout: number; brief: string; logiciel: string; ips: number; contraintes: string };
+   542	const ERREURS: Record<string, string> = {
+   543	  non_configure: 'Le raisonnement avancé doit être activé dans La clé.', cle: 'Rouvre la chambre pour continuer.', cle_refusee: 'La clé du service IA est refusée. Vérifie-la dans La clé.',
+   544	  accord: 'Confirme ce que tu acceptes d’envoyer.', brief: 'Précise ta consigne et sa cadence.', image: 'Cette référence n’a pas pu être utilisée. Essaie une autre image.',
+   545	  plafond: 'Le quota quotidien du site est atteint.', patience: 'Le quota horaire est atteint. Réessaie plus tard.', occupe: 'Le service IA est occupé. Ton dossier reste ici.',
+   546	  reponse: 'La réponse est incomplète. Aucun changement n’a été appliqué à ton travail.', reseau: 'La connexion n’a pas abouti. Ton dossier reste ici.', delai: 'L’attente est arrêtée. Une analyse déjà commencée peut rester facturée.',
+   547	};
+   548	
+   549	/** Réencodage local : pas d'URL distante, pas de métadonnées EXIF transmises. */
+   550	async function preparerReference(fichier: File): Promise<Reference> {
+   551	  if (!['image/jpeg', 'image/png', 'image/webp'].includes(fichier.type) || fichier.size > 8_000_000) throw new Error('Choisis une image JPEG, PNG ou WebP de moins de 8 Mo.');
+   552	  const image = await createImageBitmap(fichier, { imageOrientation: 'from-image' });
+   553	  try {
+   554	    const canvas = document.createElement('canvas');
+   555	    let facteur = Math.min(1, 1280 / Math.max(image.width, image.height));
+   556	    for (let essai = 0; essai < 5; essai++) {
+   557	      canvas.width = Math.max(1, Math.round(image.width * facteur)); canvas.height = Math.max(1, Math.round(image.height * facteur));
+   558	      const ctx = canvas.getContext('2d'); if (!ctx) throw new Error('L’aperçu est indisponible sur ce navigateur.');
+   559	      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+   560	      const apercu = canvas.toDataURL('image/jpeg', .72);
+   561	      const data = apercu.split(',')[1] ?? '';
+   562	      if (apercu.startsWith('data:image/jpeg;base64,') && data.length > 0 && data.length <= 240000) return { apercu, data };
+   563	      facteur *= .7;
+   564	    }
+   565	    throw new Error('Cette référence est trop détaillée pour cet envoi. Choisis un cadrage plus petit.');
+   566	  } finally { image.close(); }
+   567	}
+   568	
+   569	export default function MonTravail({ ouvrirCle }: { ouvrirCle: () => void }) {
+   570	  const { avecCle, planete } = useStudio();
+   571	  const [brief, setBrief] = useState('');
+   572	  const [logiciel, setLogiciel] = useState('Toon Boom Harmony');
+   573	  const [contraintes, setContraintes] = useState('');
+   574	  const [ips, setIps] = useState(24);
+   575	  const [reference, setReference] = useState<Reference | null>(null);
+   576	  const [accord, setAccord] = useState(false);
+   577	  const [preparation, setPreparation] = useState(false);
+   578	  const [occupe, setOccupe] = useState(false);
+   579	  const [avance, setAvance] = useState<boolean | null>(null);
+   580	  const [message, setMessage] = useState('');
+   581	  const [resultat, setResultat] = useState<Resultat | null>(null);
+   582	  const controle = useRef<AbortController | null>(null);
+   583	  const imageRevision = useRef(0);
+   584	  const vivant = useRef(true);
+   585	  useEffect(() => {
+   586	    vivant.current = true;
+   587	    void planete().then(r => { if (vivant.current && r.ok) setAvance(r.planete.actif); });
+   588	    return () => { vivant.current = false; imageRevision.current++; controle.current?.abort(); };
+   589	  }, [planete]);
+   590	  const choisirImage = async (e: ChangeEvent<HTMLInputElement>) => {
+   591	    const fichier = e.currentTarget.files?.[0]; e.currentTarget.value = '';
+   592	    if (!fichier) return;
+   593	    const revision = ++imageRevision.current; setPreparation(true); setMessage('Préparation de la référence sur ton appareil…');
+   594	    try { const ref = await preparerReference(fichier); if (vivant.current && revision === imageRevision.current) { setReference(ref); setAccord(false); setMessage('Référence prête. Aucun envoi n’a encore été fait.'); } }
+   595	    catch (e) { if (vivant.current && revision === imageRevision.current) setMessage(e instanceof Error ? e.message : 'Impossible de préparer cette référence.'); }
+   596	    finally { if (vivant.current && revision === imageRevision.current) setPreparation(false); }
+   597	  };
+   598	  const analyser = async (e: FormEvent) => {
+   599	    e.preventDefault(); if (occupe || preparation || !accord || brief.trim().length < 10) return;
+   600	    const courant = new AbortController(); controle.current = courant; setOccupe(true); setMessage('Super Kami examine ton dossier…');
+   601	    const delai = window.setTimeout(() => courant.abort(), 110000);
+   602	    const demande = { brief, logiciel, contraintes, ips, accord, ...(reference ? { image: { type: 'image/jpeg' as const, data: reference.data } } : {}) };
+   603	    try {
+   604	      const r = await avecCle(cle => demanderCoaching(cle, demande, courant.signal));
+   605	      if (!vivant.current || controle.current !== courant) return;
+   606	      if (courant.signal.aborted) { setMessage(ERREURS.delai!); return; }
+   607	      if (r.ok) { setResultat({ ...r, brief, logiciel, ips, contraintes }); setMessage('Analyse prête. Les indications de timing sont des propositions à essayer.'); }
+   608	      else setMessage(ERREURS[r.err] ?? 'Le service ne répond pas pour le moment. Ton dossier reste ici.');
+   609	    } catch { if (vivant.current) setMessage(ERREURS.reseau!); }
+   610	    finally { window.clearTimeout(delai); if (controle.current === courant) { controle.current = null; if (vivant.current) setOccupe(false); } }
+   611	  };
+   612	  const telecharger = () => {
+   613	    if (!resultat) return;
+   614	    const url = URL.createObjectURL(new Blob([exporterDossier(resultat.brief, resultat.logiciel, resultat.ips, resultat.analyse, resultat.contraintes)], { type: 'text/markdown;charset=utf-8' }));
+   615	    const lien = document.createElement('a'); lien.href = url; lien.download = 'kami-mon-travail.md'; lien.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+   616	  };
+   617	  return <section className="mon-travail" aria-labelledby="travail-titre">
+   618	    <header><p className="muted">Conseil de production</p><h2 id="travail-titre">Un plan à faire avancer.</h2><p>Montre une pose, explique ton intention. Super Kami te propose une méthode, des points de contrôle et un timing à essayer.</p></header>
+   619	    {avance === false && <div className="travail-configuration"><p>Active le raisonnement avancé pour analyser un dossier.</p><button type="button" className="btn" onClick={ouvrirCle}>Ouvrir La clé</button></div>}
+   620	    <form onSubmit={e => void analyser(e)}>
+   621	      <label>Ce que tu veux réaliser<textarea value={brief} minLength={10} maxLength={3000} required rows={5} disabled={occupe} onChange={e => setBrief(e.target.value)} placeholder="Le personnage doit se retourner, hésiter puis tendre le bras. Aide-moi à trouver les poses et le rythme." /></label>
+   622	      <div className="travail-parametres"><label>Logiciel et version<input value={logiciel} maxLength={120} disabled={occupe} onChange={e => setLogiciel(e.target.value)} /></label>
+   623	        <label>Cadence<select value={ips} disabled={occupe} onChange={e => setIps(Number(e.target.value))}>{[6, 12, 24, 25, 30, 60].map(f => <option key={f} value={f}>{f} images/s</option>)}</select></label></div>
+   624	      <label>Contraintes et livraison<textarea value={contraintes} maxLength={1200} rows={3} disabled={occupe} onChange={e => setContraintes(e.target.value)} placeholder="Durée du plan, éléments imposés, blocage actuel, échéance…" /></label>
+   625	      <div className="travail-reference"><label>Une référence autorisée, si tu en as une<input type="file" accept="image/jpeg,image/png,image/webp" disabled={occupe || preparation} onChange={e => void choisirImage(e)} /></label>
+   626	        {reference && <><img src={reference.apercu} alt="Référence sélectionnée pour le dossier" /><button type="button" className="btn" disabled={occupe || preparation} onClick={() => { imageRevision.current++; setReference(null); setAccord(false); }}>Retirer la référence</button></>}
+   627	        <p>Une image fixe permet d’examiner une pose, pas de juger tout un mouvement. La référence est préparée localement et n’est envoyée qu’au clic d’analyse.</p></div>
+   628	      <label className="travail-accord"><input type="checkbox" checked={accord} disabled={occupe} onChange={e => setAccord(e.target.checked)} /> J’autorise l’envoi de cette consigne{reference ? ' et de cette référence' : ''} à Anthropic. J’ai les droits nécessaires pour les partager.</label>
+   629	      <p className="travail-facturation">L’analyse utilise l’API Anthropic, facturée à l’usage, avec les quotas du site. Le dossier n’est pas enregistré automatiquement : télécharge les conseils pour les conserver.</p>
+   630	      <div className="travail-actions"><button type="submit" className="btn primary" disabled={occupe || preparation || !accord || brief.trim().length < 10 || avance === false}>{occupe ? 'Analyse en cours…' : 'Analyser avec Super Kami'}</button>
+   631	        {occupe && <button type="button" className="btn" onClick={() => controle.current?.abort()}>Arrêter l’attente</button>}</div>
+   632	      {occupe && <p>Arrêter l’attente ne garantit pas l’annulation d’une analyse déjà facturée.</p>}
+   633	    </form>
+   634	    <p role="status" aria-live="polite">{message}</p>
+   635	    {resultat && <article className="travail-resultat" aria-label="Conseils sur le dossier envoyé">
+   636	      <header><h3>{resultat.analyse.objectif}</h3><p>{resultat.modele} · coût calculé avec les tarifs du site : {resultat.cout.toLocaleString('fr-FR', { maximumFractionDigits: 4 })} USD</p><button type="button" className="btn" onClick={telecharger}>Télécharger les conseils</button></header>
+   637	      <details><summary>Le dossier analysé</summary><p>{resultat.brief}</p><p>{resultat.logiciel} · {resultat.ips} images/s</p><p>{resultat.contraintes}</p></details>
+   638	      <h4>Ce que la référence permet d’observer</h4><ul>{resultat.analyse.observations.map((o, i) => <li key={i}>{o.fait}{o.incertitude && <small>À confirmer : {o.incertitude}</small>}</li>)}</ul>
+   639	      <h4>Les étapes à essayer</h4><ol>{resultat.analyse.etapes.map((e, i) => <li key={i}><strong>{e.action}</strong><p>{e.resultat}</p></li>)}</ol>
+   640	      {resultat.analyse.timing.length > 0 && <><h4>Timing proposé</h4><div className="travail-timing"><table><thead><tr><th>Images</th><th>Pose</th><th>Intention</th></tr></thead><tbody>{resultat.analyse.timing.map((t, i) => <tr key={i}><td>{t.debut}–{t.fin}</td><td>{t.pose}</td><td>{t.note}</td></tr>)}</tbody></table></div></>}
+   641	      <h4>Contrôles de livraison</h4><ul>{resultat.analyse.controles.map((c, i) => <li key={i}>{c}</li>)}</ul>
+   642	      <h4>Limites de cette analyse</h4><ul>{resultat.analyse.limites.map((l, i) => <li key={i}>{l}</li>)}</ul>
+   643	    </article>}
+   644	  </section>;
+   645	}
+   646	export interface AnalyseTravail {
+   647	  objectif: string;
+   648	  observations: { fait: string; incertitude: string }[];
+   649	  etapes: { action: string; resultat: string }[];
+   650	  timing: { pose: string; debut: number; fin: number; note: string }[];
+   651	  controles: string[];
+   652	  limites: string[];
+   653	}
+   654	export interface DemandeCoaching {
+   655	  brief: string; logiciel: string; contraintes: string; ips: number; accord: boolean;
+   656	  image?: { type: 'image/jpeg'; data: string };
+   657	}
+   658	export function analyseValide(v: unknown): v is AnalyseTravail {
+   659	  if (!v || typeof v !== 'object') return false;
+   660	  const a = v as Record<string, unknown>;
+   661	  const objets = (x: unknown, champs: string[]) => Array.isArray(x) && x.length <= 12 && x.every(o => o && typeof o === 'object' && champs.every(c => typeof o[c] === 'string'));
+   662	  const textes = (x: unknown) => Array.isArray(x) && x.length <= 12 && x.every(s => typeof s === 'string');
+   663	  return typeof a.objectif === 'string' && objets(a.observations, ['fait', 'incertitude']) && objets(a.etapes, ['action', 'resultat'])
+   664	    && objets(a.timing, ['pose', 'note']) && (a.timing as Record<string, unknown>[]).every(t => Number.isInteger(t.debut) && Number.isInteger(t.fin) && Number(t.debut) >= 1 && Number(t.fin) >= Number(t.debut) && Number(t.fin) <= 14400)
+   665	    && textes(a.controles) && textes(a.limites);
+   666	}
+   667	
+   668	/** Copie autonome du dossier sans fichier de référence ou clé. */
+   669	export function exporterDossier(brief: string, logiciel: string, ips: number, analyse: AnalyseTravail, contraintes = ''): string {
+   670	  return [`# Mon travail — ${logiciel || 'Animation'}`, '', brief, '', `Cadence : ${ips} images/s`, '', '## Contraintes', contraintes, '', '## Objectif', analyse.objectif,
+   671	    '', '## Observations', ...analyse.observations.map(o => `- ${o.fait}${o.incertitude ? ` (À confirmer : ${o.incertitude})` : ''}`),
+   672	    '', '## Étapes', ...analyse.etapes.map((e, i) => `${i + 1}. ${e.action}\n   Résultat attendu : ${e.resultat}`),
+   673	    '', '## Timing proposé', ...analyse.timing.map(t => `- Images ${t.debut}–${t.fin} : ${t.pose}. ${t.note}`),
+   674	    '', '## Contrôles', ...analyse.controles.map(c => `- ${c}`), '', '## Limites', ...analyse.limites.map(l => `- ${l}`)].join('\n');
+   675	}
+   676	.mon-travail { min-width:0; color:var(--ink); }
+   677	.mon-travail h2 { font:italic 400 clamp(2rem,4vw,3.2rem)/1.1 'Instrument Serif',serif; margin:10px 0 18px; }
+   678	.mon-travail p { line-height:1.65; }
+   679	.mon-travail form { display:grid; gap:22px; margin-block:26px; }
+   680	.mon-travail label { display:grid; gap:8px; font-weight:500; }
+   681	.mon-travail input:not([type=checkbox]),.mon-travail select,.mon-travail textarea { width:100%; max-width:100%; min-height:44px; box-sizing:border-box; border:1px solid var(--line); border-radius:12px; background:var(--sheet); color:var(--ink); padding:12px; font:inherit; font-size:1rem; }
+   682	.mon-travail textarea { resize:vertical; }
+   683	.travail-parametres { display:grid; grid-template-columns:minmax(0,1fr) 160px; gap:18px; }
+   684	.travail-reference { padding:22px; border:1px dashed var(--line); border-radius:18px; }
+   685	.travail-reference img { display:block; max-width:100%; max-height:360px; object-fit:contain; margin-block:18px; }
+   686	.mon-travail .travail-accord { display:flex; align-items:flex-start; gap:12px; line-height:1.6; font-size:.9rem; }
+   687	.travail-accord input { width:22px; height:22px; flex:none; margin-top:3px; }
+   688	.travail-actions { display:flex; flex-wrap:wrap; gap:12px; }
+   689	.travail-facturation,.travail-reference p,.travail-resultat header p { color:var(--graphite); font-size:.85rem; }
+   690	.travail-resultat { padding:28px; border:1px solid var(--line); border-radius:20px; background:var(--sheet); }
+   691	.travail-resultat h3 { font-size:1.4rem; line-height:1.4; }.travail-resultat h4 { margin:28px 0 12px; font-size:1.05rem; }
+   692	.travail-resultat li { margin-block:12px; line-height:1.6; }.travail-resultat li small { display:block; color:var(--graphite); }
+   693	.travail-resultat li p { margin:4px 0 0; }.travail-resultat summary { min-height:44px; display:flex; align-items:center; cursor:pointer; }
+   694	.travail-timing { overflow-x:auto; }.travail-timing table { width:100%; border-collapse:collapse; font-size:.9rem; }
+   695	.travail-timing th,.travail-timing td { padding:12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+   696	.mon-travail .btn { min-height:44px; white-space:normal; }.mon-travail :focus-visible { outline:2px solid var(--cobalt); outline-offset:3px; }
+   697	@media(max-width:600px) { .travail-parametres { grid-template-columns:1fr; }.travail-resultat { padding:20px; } }
+   698	import { useSessionPSD } from './SessionPSD';
+   699	
+   700	export default function RetouchePSD() {
+   701	  const { ouverte, ouvrir } = useSessionPSD();
+   702	  return <section className="retouche-psd" aria-labelledby="retouche-psd-titre">
+   703	    <header><p className="retouche-psd-repere">Images et références</p><h2 id="retouche-psd-titre">Tes calques, dans l’atelier.</h2>
+   704	      <p>Prépare un personnage, retouche une référence ou compose tes poses dans Photopea, un éditeur compatible PSD.</p></header>
+   705	    <div className="retouche-psd-accueil">
+   706	      <div className="retouche-psd-calques" aria-hidden="true"><span /><span /><span /></div>
+   707	      <div><h3>Un espace de retouche avec calques et masques</h3>
+   708	        <p>Photopea est un service externe, chargé seulement quand tu l’ouvres. Ouvre un fichier autorisé, puis utilise « Fichier → Enregistrer en PSD » pour conserver ses calques.</p>
+   709	        <p>La version gratuite peut afficher des publicités. Le site ne lui transmet pas automatiquement tes œuvres, ta clé de chambre ou tes échanges avec Super Kami.</p>
+   710	        <button type="button" className="btn primary" onClick={ouvrir}>{ouverte ? 'Retrouver ma session Photopea' : 'Ouvrir Photopea dans l’atelier'}</button>
+   711	        <p>Tu peux réduire la session et naviguer dans le site : l’éditeur reste ouvert. Verrouiller la chambre ferme la session.</p>
+   712	      </div>
+   713	    </div>
+   714	    <p className="retouche-psd-liens"><a href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer">Ouvrir dans un onglet séparé</a>
+   715	      <a href="https://www.photopea.com/learn/opening-saving" target="_blank" rel="noopener noreferrer">Ouvrir et enregistrer un document</a>
+   716	      <a href="https://www.photopea.com/privacy.html" target="_blank" rel="noopener noreferrer">Confidentialité de Photopea</a></p>
+   717	  </section>;
+   718	}
+   719	import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+   720	import { useStudio } from './Studio';
+   721	import './retouche-psd.css';
+   722	
+   723	const SessionPSD = createContext<{ ouvrir: () => void; ouverte: boolean } | null>(null);
+   724	export function useSessionPSD() {
+   725	  const session = useContext(SessionPSD);
+   726	  if (!session) throw new Error('La session PSD doit être dans SessionPSDProvider.');
+   727	  return session;
+   728	}
+   729	
+   730	/** Monté au-dessus des routes : réduire ou changer de rubrique ne détruit jamais l'iframe. */
+   731	export function SessionPSDProvider({ children }: { children: ReactNode }) {
+   732	  const { admin } = useStudio();
+   733	  const [ouverte, setOuverte] = useState(false);
+   734	  const [visible, setVisible] = useState(false);
+   735	  const [confirmation, setConfirmation] = useState(false);
+   736	  const [message, setMessage] = useState('');
+   737	  const espace = useRef<HTMLDivElement>(null);
+   738	  const boutonReduire = useRef<HTMLButtonElement>(null);
+   739	  const boutonReprendre = useRef<HTMLButtonElement>(null);
+   740	  useEffect(() => { if (!admin) { setOuverte(false); setVisible(false); setConfirmation(false); } }, [admin]);
+   741	  useEffect(() => {
+   742	    if (!ouverte || !admin) return;
+   743	    const prevenir = (e: BeforeUnloadEvent) => { e.preventDefault(); };
+   744	    window.addEventListener('beforeunload', prevenir);
+   745	    return () => window.removeEventListener('beforeunload', prevenir);
+   746	  }, [ouverte, admin]);
+   747	  useEffect(() => {
+   748	    if (!ouverte) return;
+   749	    if (visible) boutonReduire.current?.focus(); else boutonReprendre.current?.focus();
+   750	  }, [visible, ouverte]);
+   751	  const agrandir = async () => {
+   752	    try {
+   753	      if (!espace.current?.requestFullscreen) throw new Error('indisponible');
+   754	      await espace.current.requestFullscreen();
+   755	    } catch { setMessage('Le plein écran n’est pas disponible sur ce navigateur.'); }
+   756	  };
+   757	  const reduire = async (): Promise<boolean> => {
+   758	    if (document.fullscreenElement === espace.current) {
+   759	      try { await document.exitFullscreen(); }
+   760	      catch { setMessage('Quitte le plein écran avant de réduire l’éditeur.'); return false; }
+   761	    }
+   762	    setVisible(false); return true;
+   763	  };
+   764	  const terminer = async () => {
+   765	    if (!await reduire()) return;
+   766	    setOuverte(false); setConfirmation(false); setMessage('');
+   767	  };
+   768	  return <SessionPSD.Provider value={{ ouverte: ouverte && admin, ouvrir: () => { if (admin) { setOuverte(true); setVisible(true); } } }}>
+   769	    {children}
+   770	    {admin && ouverte && <>
+   771	      {!visible && <button type="button" ref={boutonReprendre} className="session-psd-reprendre" onClick={() => setVisible(true)}>Reprendre mon PSD</button>}
+   772	      <div className="session-psd-fenetre" hidden={!visible} role="dialog" aria-modal="false" aria-label="Session Photopea" ref={espace}>
+   773	        <header><strong>Retouche PSD</strong><div className="session-psd-commandes">
+   774	          <button type="button" onClick={() => void agrandir()}>Plein écran</button>
+   775	          <button type="button" ref={boutonReduire} onClick={() => void reduire()}>Réduire et garder ouvert</button>
+   776	          <button type="button" onClick={() => setConfirmation(true)}>Fermer l’éditeur</button>
+   777	        </div></header>
+   778	        <p>Réduis l’éditeur pour changer de rubrique sans perdre tes documents. Télécharge ton PSD avant de fermer, de verrouiller la chambre ou de quitter le site.</p>
+   779	        {confirmation && <div className="retouche-psd-confirmation" role="group" aria-label="Fermer Photopea">
+   780	          <p>As-tu téléchargé ton travail ? Les documents ouverts ne seront pas conservés après fermeture.</p>
+   781	          <button type="button" onClick={() => void terminer()}>Fermer l’éditeur maintenant</button>
+   782	          <button type="button" onClick={() => setConfirmation(false)}>Continuer à travailler</button>
+   783	        </div>}
+   784	        <iframe src="https://www.photopea.com/" title="Photopea — retouche PSD et calques" sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-modals" allow="fullscreen" allowFullScreen referrerPolicy="no-referrer" />
+   785	        <span role="status">{message}</span>
+   786	      </div>
+   787	    </>}
+   788	  </SessionPSD.Provider>;
+   789	}
+   790	.retouche-psd { min-width:0; color:var(--ink); }
+   791	.retouche-psd-repere { color:var(--graphite); font-size:.85rem; }
+   792	.retouche-psd h2 { font:italic 400 clamp(2rem,4vw,3.2rem)/1.1 'Instrument Serif',serif; margin:8px 0 18px; }
+   793	.retouche-psd p { line-height:1.65; }
+   794	.retouche-psd-accueil { display:grid; grid-template-columns:110px minmax(0,1fr); gap:28px; padding:28px; border:1px solid var(--line); border-radius:20px; background:var(--sheet); margin-block:24px; }
+   795	.retouche-psd-calques { position:relative; align-self:center; height:120px; }
+   796	.retouche-psd-calques span { position:absolute; width:80px; height:80px; border:1px solid var(--kraft); border-radius:8px; background:var(--sheet); transform:rotate(-12deg); }
+   797	.retouche-psd-calques span:nth-child(2) { top:14px; left:10px; border-color:var(--cobalt); transform:rotate(2deg); }
+   798	.retouche-psd-calques span:nth-child(3) { top:28px; left:20px; transform:rotate(12deg); }
+   799	.retouche-psd-commandes,.retouche-psd-confirmation { display:flex; flex-wrap:wrap; gap:12px; margin-block:20px; }
+   800	.retouche-psd-confirmation p { flex:1 0 100%; margin:0; }
+   801	.retouche-psd-espace { height:78dvh; min-height:480px; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--sheet); }
+   802	.retouche-psd-espace:fullscreen { height:100dvh; width:100%; border:0; border-radius:0; }
+   803	.retouche-psd-espace iframe { display:block; width:100%; height:100%; border:0; }
+   804	.retouche-psd-note { font-size:.88rem; color:var(--graphite); }
+   805	.retouche-psd-liens { display:flex; flex-wrap:wrap; gap:8px 24px; }
+   806	.retouche-psd-liens a { display:inline-flex; align-items:center; min-height:44px; color:var(--cobalt); }
+   807	.retouche-psd .btn { min-height:44px; white-space:normal; }
+   808	@media(max-width:600px) {
+   809	  .retouche-psd-accueil { grid-template-columns:minmax(0,1fr); padding:22px; gap:12px; }
+   810	  .retouche-psd-calques { height:100px; }
+   811	}
+   812	.session-psd-fenetre { position:fixed; inset:12px 12px 88px; z-index:10000; display:flex; flex-direction:column; gap:10px; padding:14px; border:1px solid var(--line); border-radius:18px; background:var(--sheet); color:var(--ink); box-shadow:0 12px 60px #0006; }
+   813	.session-psd-fenetre[hidden] { display:none!important; }
+   814	.session-psd-fenetre > header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+   815	.session-psd-fenetre p { margin:0; font-size:.85rem; line-height:1.5; }
+   816	.session-psd-fenetre iframe { flex:1; min-height:0; width:100%; border:0; }
+   817	.session-psd-commandes { display:flex; flex-wrap:wrap; gap:8px; }
+   818	.session-psd-fenetre button,.session-psd-reprendre { min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; font:inherit; color:var(--ink); background:var(--sheet); cursor:pointer; }
+   819	.session-psd-fenetre button:focus-visible,.session-psd-reprendre:focus-visible { outline:2px solid var(--cobalt); outline-offset:3px; }
+   820	.session-psd-reprendre { position:fixed; right:16px; top:10px; z-index:1100; box-shadow:0 4px 16px #0003; }
+   821	.session-psd-fenetre:fullscreen { inset:0; width:100%; height:100dvh; border:0; border-radius:0; }
+   822	import { useEffect, useRef, useState, type ReactNode } from 'react';
+   823	import { createPortal } from 'react-dom';
+   824	import { nomCategorie, urlMedia, type MurItem } from './api';
+   825	
+   826	/** Guirlande lumineuse : des festons, des ampoules qui scintillent doucement. Suit les couleurs de la palette. */
+   827	export function FeuxDeFee({ className = '' }: { className?: string }) {
+   828	  const W = 1200, H = 100, festons = 6;
+   829	  const ampoules: { x: number; y: number; i: number }[] = [];
+   830	  let chemin = 'M0 8';
+   831	  for (let f = 0; f < festons; f++) {
+   832	    const x0 = (f * W) / festons, x1 = ((f + 1) * W) / festons, cx = (x0 + x1) / 2, cy = 84;
+   833	    chemin += ` Q${cx} ${cy} ${x1} 8`;
+   834	    for (let j = 1; j <= 4; j++) {
+   835	      const t = j / 5;
+   836	      ampoules.push({
+   837	        x: (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1,
+   838	        y: (1 - t) ** 2 * 8 + 2 * (1 - t) * t * cy + t * t * 8 + 4,
+   839	        i: ampoules.length,
+   840	      });
+   841	    }
+   842	  }
+   843	  return (
+   844	    <svg className={`feux-de-fee ${className}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+   845	      <defs>
+   846	        {['warm', 'hot', 'cool', 'violet'].map(c => (
+   847	          <radialGradient key={c} id={`halo-${c}`}>
+   848	            <stop offset="0%" style={{ stopColor: `var(--pal-${c})`, stopOpacity: 0.85 }} />
+   849	            <stop offset="100%" style={{ stopColor: `var(--pal-${c})`, stopOpacity: 0 }} />
+   850	          </radialGradient>
+   851	        ))}
+   852	      </defs>
+   853	      <path d={chemin} className="fil" />
+   854	      {ampoules.map(a => {
+   855	        const c = ['warm', 'hot', 'cool', 'violet'][a.i % 4];
+   856	        return (
+   857	          <g key={a.i} transform={`translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`} className="ampoule" style={{ ['--i' as string]: a.i }}>
+   858	            <circle r="17" fill={`url(#halo-${c})`} className="halo" />
+   859	            <rect x="-1.8" y="-4.5" width="3.6" height="4.5" rx="1" className="culot" />
+   860	            <ellipse cy="4" rx="4.2" ry="5.6" fill={`var(--pal-${c})`} className="verre" />
+   861	            <ellipse cx="-1.3" cy="2.4" rx="1.2" ry="1.8" fill="#fff" opacity="0.7" />
+   862	          </g>
+   863	        );
+   864	      })}
+   865	    </svg>
+   866	  );
+   867	}
+   868	
+   869	/** Petit sceau Kami : une étoile à quatre branches dans un cercle, comme la boussole du site. */
+   870	export function Sceau({ className = '' }: { className?: string }) {
+   871	  return (
+   872	    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+   873	      <circle cx="32" cy="32" r="29" stroke="currentColor" strokeWidth="1" strokeDasharray="2 5" opacity="0.7" />
+   874	      <circle cx="32" cy="32" r="22" stroke="currentColor" strokeWidth="1.2" opacity="0.9" />
+   875	      <path d="M32 6v52M6 32h52" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+   876	      <path d="m32 13 5.6 13.4L51 32l-13.4 5.6L32 51l-5.6-13.4L13 32l13.4-5.6Z" stroke="currentColor" strokeWidth="1.5" fill="currentColor" fillOpacity="0.14" />
+   877	      <circle cx="32" cy="32" r="3" fill="currentColor" />
+   878	    </svg>
+   879	  );
+   880	}
+   881	
+   882	/** Inclinaison douce et stable d'un polaroïd, tirée de son identifiant. */
+   883	export function inclinaison(id: string): { tilt: number; ruban: number } {
+   884	  let h = 0;
+   885	  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+   886	  return { tilt: ((h % 9) - 4) * 0.55, ruban: ((((h >> 4) % 7) - 3) * 2.2) };
+   887	}
+   888	
+   889	export function Polaroid({ item, onOuvrir, children, className = '' }: { item: MurItem; onOuvrir?: () => void; children?: ReactNode; className?: string }) {
+   890	  const { tilt, ruban } = inclinaison(item.id);
+   891	  const src = urlMedia(item.mini || item.fichier);
+   892	  const ratio = item.w > 0 && item.h > 0 ? item.w / item.h : 1;
+   893	  const corps = (
+   894	    <>
+   895	      <span className="polaroid-ruban" aria-hidden="true" />
+   896	      <span className="polaroid-vitre" style={{ aspectRatio: String(Math.min(Math.max(ratio, 0.55), 1.9)) }}>
+   897	        {item.mini || item.type !== 'video'
+   898	          ? <img src={src} alt={item.titre || `${nomCategorie(item.cat)} de Kami`} loading="lazy" decoding="async" draggable={false} />
+   899	          : <video src={urlMedia(item.fichier)} muted playsInline preload="metadata" />}
+   900	        {item.type !== 'image' && <span className="polaroid-badge">{item.type === 'gif' ? 'GIF' : '▶ vidéo'}</span>}
+   901	      </span>
+   902	      <span className="polaroid-legende">{item.titre || <i>{nomCategorie(item.cat)}</i>}</span>
+   903	    </>
+   904	  );
+   905	  return (
+   906	    <figure className={`polaroid ${className}`} style={{ ['--tilt' as string]: `${tilt}deg`, ['--ruban' as string]: `${ruban}deg` }}>
+   907	      {onOuvrir
+   908	        ? <button type="button" className="polaroid-bouton" onClick={onOuvrir} aria-label={`Agrandir : ${item.titre || nomCategorie(item.cat)}`}>{corps}</button>
+   909	        : <div className="polaroid-bouton">{corps}</div>}
+   910	      {children}
+   911	    </figure>
+   912	  );
+   913	}
+   914	
+   915	/** Visionneuse plein écran : flèches, Échap, clic en dehors. */
+   916	export function Visionneuse({ items, index, onFermer, onChanger }: { items: MurItem[]; index: number; onFermer: () => void; onChanger: (i: number) => void }) {
+   917	  const item = items[index];
+   918	  const fermer = useRef<HTMLButtonElement>(null);
+   919	  const [pret, setPret] = useState(false);
+   920	  useEffect(() => {
+   921	    const avant = document.activeElement as HTMLElement | null;
+   922	    fermer.current?.focus();
+   923	    const touche = (e: KeyboardEvent) => {
+   924	      if (e.key === 'Escape') onFermer();
+   925	      if (e.key === 'ArrowRight') onChanger((index + 1) % items.length);
+   926	      if (e.key === 'ArrowLeft') onChanger((index - 1 + items.length) % items.length);
+   927	    };
+   928	    document.addEventListener('keydown', touche);
+   929	    const debordement = document.body.style.overflow;
+   930	    document.body.style.overflow = 'hidden';
+   931	    return () => { document.removeEventListener('keydown', touche); document.body.style.overflow = debordement; avant?.focus?.(); };
+   932	  }, [index, items.length, onChanger, onFermer]);
+   933	  useEffect(() => { setPret(false); }, [index]);
+   934	  if (!item) return null;
+   935	  return createPortal(
+   936	    <div className="visionneuse" role="dialog" aria-modal="true" aria-label={item.titre || 'Œuvre'} onClick={onFermer}>
+   937	      <button ref={fermer} type="button" className="visionneuse-fermer" onClick={onFermer} aria-label="Fermer">✕</button>
+   938	      {items.length > 1 && <button type="button" className="visionneuse-nav precedent" onClick={e => { e.stopPropagation(); onChanger((index - 1 + items.length) % items.length); }} aria-label="Précédente">‹</button>}
+   939	      <figure className="visionneuse-cadre" onClick={e => e.stopPropagation()}>
+   940	        {item.type === 'video'
+   941	          ? <video key={item.id} src={urlMedia(item.fichier)} poster={urlMedia(item.mini)} controls autoPlay loop playsInline />
+   942	          : <img key={item.id} src={urlMedia(item.fichier)} alt={item.titre || nomCategorie(item.cat)} className={pret ? 'est-pret' : ''} onLoad={() => setPret(true)} />}
+   943	        <figcaption><strong>{item.titre || nomCategorie(item.cat)}</strong><span>{nomCategorie(item.cat)} · {index + 1} / {items.length}</span></figcaption>
+   944	      </figure>
+   945	      {items.length > 1 && <button type="button" className="visionneuse-nav suivant" onClick={e => { e.stopPropagation(); onChanger((index + 1) % items.length); }} aria-label="Suivante">›</button>}
+   946	    </div>,
+   947	    document.body,
+   948	  );
+   949	}
