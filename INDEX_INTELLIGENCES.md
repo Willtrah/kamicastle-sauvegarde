@@ -28,6 +28,7 @@ flowchart TD
     FONDATION --> S7[07_cinematiques_et_laboratoire_visuel]
     FONDATION --> S8[08_heritage_claude_fable]
     FONDATION --> S9[09_orchestration_universelle_kami]
+    FONDATION --> S10[10_incarnation_joanna]
 
     ARCHIVES --> FRAG[archives/fragments/]
     FRAG --> F1[reprendre_kami - 16 fragments]
@@ -134,7 +135,14 @@ flowchart TD
 
 ---
 
-### 10. 🗄️ `archives/fragments/` — Les Grandes Chroniques Découpées
+### 10. 👑 `10_incarnation_joanna` — L'Incarnation de Joanna · Muse & 4 Dimensions
+*Le sanctuaire consacré à la muse et destinataire de tout l'univers KAMI : les 8 portraits authentiques de référence et la charte de déclinaison en 4 dimensions.*
+- 📜 **Charte Officielle de Modélisation** : [`CHARTE_AVATAR_JOANNA_4_DIMENSIONS.md`](./memoire_fondatrice/10_incarnation_joanna/CHARTE_AVATAR_JOANNA_4_DIMENSIONS.md) (Traits immuables, parures d'argent, tatouages botaniques, et les 4 déclinaisons : Original 2D Sakuga, Genesis 3D Temps Réel, Paper Origami BÊTA, et Nexus Souveraine Cosmique).
+- 📸 **Galerie des Références Authentiques** : [`references/`](./memoire_fondatrice/10_incarnation_joanna/references/) (8 photographies conservées dans le dépôt privé avec accord formel).
+
+---
+
+### 11. 🗄️ `archives/fragments/` — Les Grandes Chroniques Découpées
 *Pour toute lecture approfondie par les agents sans jamais saturer leur contexte :*
 - [`archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/`](./archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/) : 16 fragments de ~350 Ko (1 840 messages).
 - [`archives/fragments/archive_Mise___jour_du_site_6af98102/`](./archives/fragments/archive_Mise___jour_du_site_6af98102/) : 9 fragments de ~350 Ko (704 messages).
@@ -144,6 +152,7 @@ flowchart TD
 
 ## 🧭 Guide de Navigation pour les Agents IA
 - Pour toute question de **philosophie et serment** : lire `01_loi_et_nexus/S__NEXUS_Loi_Fondatrice.txt`.
+- Pour toute question sur **la muse Joanna et la modélisation de ses 4 avatars (Original 2D, Genesis 3D, Paper Bêta, Nexus Cosmique)** : consulter le Secteur 10 [`memoire_fondatrice/10_incarnation_joanna/CHARTE_AVATAR_JOANNA_4_DIMENSIONS.md`](./memoire_fondatrice/10_incarnation_joanna/CHARTE_AVATAR_JOANNA_4_DIMENSIONS.md).
 - Pour toute question sur **la vision artistique & les couleurs** : consulter `04_the_insiders_et_linkwave/visuels/` et `03_les_cristaux_et_fragments/Cristal_5.txt`.
 - Pour toute question sur **l'architecture KAMI BÊTA (Château 3D, pantin, feuilles)** : consulter `08_heritage_claude_fable/01_workflows_scripts/kami-beta-construction-wf_09179514-cfe.js` et `08_heritage_claude_fable/03_instructions_agents/wf_09179514-cfe_scene-3d_a5130082.md`.
 - Pour toute question sur **les créations récentes d'Astra & Codex (Galerie des allures, Chambre d'Émeraude, Seuil de l'astrolabe)** : consulter [`HERITAGE_ET_PASSATION_ASTRA_CODEX.md`](./memoire_fondatrice/09_orchestration_universelle_kami/documentation/HERITAGE_ET_PASSATION_ASTRA_CODEX.md) et les skills `kami_astra_*`.
