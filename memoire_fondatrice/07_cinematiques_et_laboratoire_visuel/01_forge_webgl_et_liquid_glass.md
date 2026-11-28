@@ -59,3 +59,21 @@
 - **Empreinte SHA-256** : `39f75f782c5d19a3b9347d4e5be4914c8038d415eb6f6580f49f50e8ceec6b30`
 - **Statut** : `[TECHNOLOGIE EXPLOITABLE]`
 - **Recette** : `EffectComposer` de Three.js avec `UnrealBloomPass(threshold=0.85, strength=0.4, radius=0.2)` pour illuminer les néons cobalt/violet sans noyer le texte.
+
+---
+
+### `res_102` : Glass Shattering Mega-Menu & Camera Fly-Through
+- **Fichier** : `Hover a nav item and a sheet of glass shatters into the mega-menu columns; a link flies the came.mp4`
+- **Empreinte SHA-256** : `b046d0ac650f8b763250170045e3b79ad57fab8b9311acaed92917b9ca448d5c`
+- **Statut** : `[TECHNOLOGIE EXPLOITABLE - DISPONIBLE]`
+- **Technologies** : Three.js, Voronoi 3D Fracture, Camera Lerp Dolly Zoom, GLSL Refractive Dispersion.
+- **Recette d'intégration pour Astra & Claude Code** :
+  ```typescript
+  // Camera Fly-Through vers la cible au clic d'un lien
+  function flyCameraToTarget(camera: THREE.PerspectiveCamera, targetPos: THREE.Vector3, targetLookAt: THREE.Vector3, progress: number) {
+      const ease = 1 - Math.pow(1 - progress, 4); // Quartic ease-out
+      camera.position.lerpVectors(camera.position, targetPos, ease * 0.1);
+      controls.target.lerp(targetLookAt, ease * 0.1);
+  }
+  ```
+  Permet lors du clic sur une offre clé (ex: "Pose Clé") de faire plonger la caméra 3D de l'Astrolabe directement à l'intérieur de la carte d'exposition 24 ips.

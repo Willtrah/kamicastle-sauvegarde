@@ -14,9 +14,9 @@ Ce secteur est le hub d’ingénierie créative pour **Astra**, **Claude Code**,
 
 ---
 
-## 📊 Synthèse d’Exploitabilité des 101 Fichiers
+## 📊 Synthèse d’Exploitabilité des 102 Fichiers
 
-- ⚙️ **Technologies Directement Exploitables / Code & Shaders** : 13 ressources
+- ⚙️ **Technologies Directement Exploitables / Code & Shaders** : 14 ressources
 - 🎨 **Démonstrations Visuelles, Acting 2D & Inspirations Cinématiques** : 88 ressources
 
 ---
@@ -126,3 +126,4 @@ Ce secteur est le hub d’ingénierie créative pour **Astra**, **Claude Code**,
 | `res_099` | <img src="miniatures/res_099.webp" width="90" alt="res_099"/> | **✨ Send this to yourself and lock in the energ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `4bab8401...b85c6f` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
 | `res_100` | <img src="miniatures/res_100.webp" width="90" alt="res_100"/> | **쓰다듬어도 결재는 안 빨라집니다.비서 마티니 · Dungeon of the Yea** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `39d1ec08...12b68b` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
 | `res_101` | <img src="miniatures/res_101.webp" width="90" alt="res_101"/> | **🎧 WHAT IF SOUND COULD CHANGE THE WAY YOU EXPE** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `6f8351d1...e6c931` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_102` | <img src="miniatures/res_102.webp" width="90" alt="res_102"/> | **Hover a nav item and a sheet of glass shatter** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `b046d0ac...448d5c` | Animation de transition Voronoi 3D fracture et plongée caméra vers la carte... |

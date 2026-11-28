@@ -2031,5 +2031,33 @@
     "technologies_detectees": [],
     "depots_sources_ou_pistes": [],
     "recette_integration_kami": "Inspiration visuelle pour la direction artistique et l’ambiance."
+  },
+  {
+    "id": "res_102",
+    "filename": "Hover a nav item and a sheet of glass shatters into the mega-menu columns; a link flies the came.mp4",
+    "sha256": "b046d0ac650f8b763250170045e3b79ad57fab8b9311acaed92917b9ca448d5c",
+    "size_mb": 2.61,
+    "duration_sec": 16.11,
+    "resolution": "720x1280",
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "category": "Forge WebGL, Interfaces Liquides & Creative Dev",
+    "sector_id": "01_forge_webgl",
+    "nature": "technologie_exploitable",
+    "thumbnail": "miniatures/res_102.webp",
+    "technologies_detectees": [
+      "Three.js",
+      "Voronoi Fracture / Shatter",
+      "Camera Lerp Fly-Through",
+      "GLSL Glass Refraction",
+      "Mega-Menu Morphing"
+    ],
+    "depots_sources_ou_pistes": [
+      "https://github.com/mrdoob/three.js",
+      "https://github.com/doyubkim/fluid-engine-dev",
+      "Voronoi 3D shattering"
+    ],
+    "recette_integration_kami": "Animation de transition du menu d’accueil vers la Chambre de Kami : brisure d’une vitre en polyèdres Voronoi 3D puis plongée fluide de la caméra vers le panneau cible."
   }
 ]
