@@ -2263,5 +2263,85 @@
     "recette_integration_kami": "Animation de transition du menu d’accueil vers la Chambre de Kami : brisure d’une vitre en polyèdres Voronoi 3D puis plongée fluide de la caméra vers le panneau cible.",
     "gdrive_id": "1Hh9PJIeyaODcpYBoXlyCniFTBKAZglLb",
     "gdrive_url": "https://drive.google.com/file/d/1Hh9PJIeyaODcpYBoXlyCniFTBKAZglLb/view?usp=drivesdk"
+  },
+  {
+    "id": "res_103",
+    "filename": "ASCII art dragon made with AI- the dragon awakens in pure text and code 🐉A celestial dance of t.mp4",
+    "category": "Shaders, WebGL & Interfaces Liquides",
+    "sector_id": "01_shaders_webgl",
+    "nature": "technologie_exploitable",
+    "technologies_detectees": [
+      "ASCII Shading Generator",
+      "Procedural Text Animation",
+      "Canvas Terminal Rendering"
+    ],
+    "depots_sources_ou_pistes": [
+      "https://github.com/Willtrah/kamicastle-sauvegarde/tree/main/memoire_fondatrice/06_forge_3d_et_interfaces/art.py"
+    ],
+    "recette_integration_kami": "Harmonisation avec art.py de Marcus : affichage matriciel en terminal et pop-up KAMI BÊTA.",
+    "gdrive_id": "1kQjLaTQu60ODOQle_asAn-hkFz65UE-4",
+    "gdrive_url": "https://drive.google.com/file/d/1kQjLaTQu60ODOQle_asAn-hkFz65UE-4/view?usp=drivesdk",
+    "sha256": "c4cf00a68613d36a6ce53c89bb393eece69b6a2293d34a2d3d571a0e1029e99c",
+    "size_mb": 7.92,
+    "duration_sec": 17.11,
+    "video_codec": "h264",
+    "resolution": "720x1280",
+    "fps": 30.0,
+    "audio_codec": "aac",
+    "thumbnail": "miniatures/res_103.webp"
+  },
+  {
+    "id": "res_104",
+    "filename": "CSS blur isn’t glass. This is.Left- backdrop-filter- blur(). Right- a real water surface in WebG.mp4",
+    "category": "Shaders, WebGL & Interfaces Liquides",
+    "sector_id": "01_shaders_webgl",
+    "nature": "technologie_exploitable",
+    "technologies_detectees": [
+      "Raytraced Fluid Refraction",
+      "Physical Water Surface Shader",
+      "Normal Map Distortion"
+    ],
+    "depots_sources_ou_pistes": [
+      "https://github.com/pmndrs/drei",
+      "https://threejs.org/examples/#webgl_materials_physical_transmission"
+    ],
+    "recette_integration_kami": "Remplacement du backdrop-filter standard de ChateauPapier par un shader liquide de transmission d'émeraude.",
+    "gdrive_id": "13ZMfhapCqM4AkWiDvrEiLB5EbAMPrh4-",
+    "gdrive_url": "https://drive.google.com/file/d/13ZMfhapCqM4AkWiDvrEiLB5EbAMPrh4-/view?usp=drivesdk",
+    "sha256": "82a9e8c0a945c31eba699dd372a24c99ee56fa174020e60f612a01df98349a7c",
+    "size_mb": 4.47,
+    "duration_sec": 17.32,
+    "video_codec": "h264",
+    "resolution": "720x1280",
+    "fps": 30.0,
+    "audio_codec": "aac",
+    "thumbnail": "miniatures/res_104.webp"
+  },
+  {
+    "id": "res_105",
+    "filename": "Walk through a forest made of 70,000 letters.The wired wood from my myconet parallax pack- six l.mp4",
+    "category": "Shaders, WebGL & Interfaces Liquides",
+    "sector_id": "01_shaders_webgl",
+    "nature": "technologie_exploitable",
+    "technologies_detectees": [
+      "Instanced Font Geometry",
+      "Volumetric Parallax Field",
+      "Glyph Depth Fog"
+    ],
+    "depots_sources_ou_pistes": [
+      "https://threejs.org/examples/#webgl_instancing_dynamic",
+      "https://github.com/mrdoob/three.js"
+    ],
+    "recette_integration_kami": "Traversée de la Forêt de Papier dans la Galerie des allures : nuages de glyphes 3D texturés.",
+    "gdrive_id": "1088djK9Kb9JszaFwayYm0hMUWi5QW4Lq",
+    "gdrive_url": "https://drive.google.com/file/d/1088djK9Kb9JszaFwayYm0hMUWi5QW4Lq/view?usp=drivesdk",
+    "sha256": "8fd49f3aa1afd6e3c0741639fe87c67ace0f856ee28f5b67547e66357afc60f7",
+    "size_mb": 4.72,
+    "duration_sec": 15.02,
+    "video_codec": "h264",
+    "resolution": "720x1280",
+    "fps": 30.0,
+    "audio_codec": "aac",
+    "thumbnail": "miniatures/res_105.webp"
   }
 ]

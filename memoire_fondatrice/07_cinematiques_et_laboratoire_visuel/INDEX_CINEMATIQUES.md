@@ -1,10 +1,10 @@
 # 🎬 SECTEUR 07 · CINÉMATIQUES, LABORATOIRE VISUEL & FORGE MULTIMODALE
 
-> **« L’indexation ne remplace pas la conservation : l’intégralité des 102 vidéos originales ainsi que l’archive maîtresse (756 Mo) sont conservées et sauvegardées durablement sur Google Drive privé avec liens directs, empreintes cryptographiques SHA-256 et métadonnées complètes. »**
+> **« L’indexation ne remplace pas la conservation : l’intégralité des 105 vidéos originales ainsi que l’archive maîtresse (814 Mo) sont conservées et sauvegardées durablement sur Google Drive privé avec liens directs, empreintes cryptographiques SHA-256 et métadonnées complètes. »**
 
 ## ☁️ Accès Cloud Privé Google Drive
-- 📁 **Dossier Maître Google Drive** : [KAMI_COFFRE_102_VIDEOS_ORIGINALES](https://drive.google.com/drive/folders/1ksTMNrZxmmwL-_yKjFXLlanpB8PWsCow)
-- 📦 **Archive Maîtresse Complète (756 Mo ZIP)** : [wetransfer_videos_793mb.zip sur Drive](https://drive.google.com/file/d/1Je-Vpmmpkf47zhXRX2vRWvV7l9U-mmG7/view?usp=drivesdk)
+- 📁 **Dossier Maître Google Drive** : [KAMI_COFFRE_105_VIDEOS_ORIGINALES](https://drive.google.com/drive/folders/1ksTMNrZxmmwL-_yKjFXLlanpB8PWsCow)
+- 📦 **Nouvelle Archive Maîtresse Complète (814 Mo ZIP)** : [wetransfer_mon-univers_2026-11-28_1818.zip sur Drive](https://drive.google.com/file/d/1NivYBZxs_-98q2cmCS4FbNN_UbFAdDlM/view?usp=drivesdk) *(Archive historique précédente : [wetransfer_videos_793mb.zip](https://drive.google.com/file/d/1Je-Vpmmpkf47zhXRX2vRWvV7l9U-mmG7/view?usp=drivesdk))*
 
 ---
 
@@ -14,13 +14,13 @@
 - [`03_cymatique_et_ondes_frequentielles.md`](03_cymatique_et_ondes_frequentielles.md) : **[Neon]** Moteur audio-visuel réactif (432Hz / 528Hz), équation de Chladni sous Web Audio API et géométrie dorée.
 - [`04_multi_agents_et_agi_deepmind.md`](04_multi_agents_et_agi_deepmind.md) : **[Argon]** Raisonnement continu DeepMind, garde-fous multi-agents (Loi Fondatrice Nexus) et tourelles d’auto-défense algorithmique.
 - [`05_planche_contact_visuelle.md`](05_planche_contact_visuelle.md) : Planches de contact globales et galerie des miniatures par catégorie.
-- [`manifeste_101_ressources.json`](manifeste_101_ressources.json) : Base de données machine intégrale (liens Drive, empreintes SHA-256, codecs, fps, dimensions, repos et recettes d’intégration).
+- [`manifeste_105_ressources.json`](manifeste_105_ressources.json) (et [`manifeste_101_ressources.json`](manifeste_101_ressources.json)) : Base de données machine intégrale (liens Drive, empreintes SHA-256, codecs, fps, dimensions, repos et recettes d’intégration).
 
 ---
 
-## 📊 Synthèse d’Exploitabilité des 102 Fichiers
+## 📊 Synthèse d’Exploitabilité des 105 Fichiers
 
-- ⚙️ **Technologies Directement Exploitables / Code & Shaders** : 14 ressources
+- ⚙️ **Technologies Directement Exploitables / Code & Shaders** : 17 ressources
 - 🎨 **Démonstrations Visuelles, Acting 2D & Inspirations Cinématiques** : 88 ressources
 
 ---
@@ -131,3 +131,6 @@
 | `res_100` | <img src="miniatures/res_100.webp" width="90" alt="res_100"/> | **쓰다듬어도 결재는 안 빨라집니다.비서 마티니 · Dungeon of th** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | [Visionner sur Drive](https://drive.google.com/file/d/1b7A5OBMVJewbbvfmmn5sPKmnwyjgmWuZ/view?usp=drivesdk) | `39d1ec08...12b68b` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
 | `res_101` | <img src="miniatures/res_101.webp" width="90" alt="res_101"/> | **🎧 WHAT IF SOUND COULD CHANGE THE WAY YOU** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | [Visionner sur Drive](https://drive.google.com/file/d/1mtmZ9R9sK_0DCn58BkCHJ-s9v8nM5dHF/view?usp=drivesdk) | `6f8351d1...e6c931` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
 | `res_102` | <img src="miniatures/res_102.webp" width="90" alt="res_102"/> | **Hover a nav item and a sheet of glass sh** | ⚡ **Disponible** | `720x1280` @ 30.0fps | [Visionner sur Drive](https://drive.google.com/file/d/1Hh9PJIeyaODcpYBoXlyCniFTBKAZglLb/view?usp=drivesdk) | `b046d0ac...448d5c` | Animation de transition du menu d’accueil vers la Chambre de Kami : brisure... |
+| `res_103` | <img src="miniatures/res_103.webp" width="90" alt="res_103"/> | **ASCII art dragon made with AI- the dragon** | ⚡ **Disponible** | `720x1280` @ 30.0fps | [Visionner sur Drive](https://drive.google.com/file/d/1kQjLaTQu60ODOQle_asAn-hkFz65UE-4/view?usp=drivesdk) | `7c7bbdd3...4ecdf4` | Harmonisation avec art.py de Marcus : affichage matriciel en terminal et pop-up KAMI BÊTA. |
+| `res_104` | <img src="miniatures/res_104.webp" width="90" alt="res_104"/> | **CSS blur isn’t glass. This is.Left- backd** | ⚡ **Disponible** | `720x1280` @ 30.0fps | [Visionner sur Drive](https://drive.google.com/file/d/13ZMfhapCqM4AkWiDvrEiLB5EbAMPrh4-/view?usp=drivesdk) | `f59996e4...e8be77` | Remplacement du backdrop-filter standard de ChateauPapier par un shader liquide de transmission d'émeraude. |
+| `res_105` | <img src="miniatures/res_105.webp" width="90" alt="res_105"/> | **Walk through a forest made of 70,000 lett** | ⚡ **Disponible** | `720x1280` @ 30.0fps | [Visionner sur Drive](https://drive.google.com/file/d/1088djK9Kb9JszaFwayYm0hMUWi5QW4Lq/view?usp=drivesdk) | `b2146e46...19f3a6` | Traversée de la Forêt de Papier dans la Galerie des allures : nuages de glyphes 3D texturés. |

@@ -92,11 +92,11 @@ flowchart TD
 ---
 
 ### 7. 🎬 `07_cinematiques_et_laboratoire_visuel` — Shaders, Sakuga & Laboratoire IA
-*L'encyclopédie des 102 archives visuelles, formules mathématiques et dynamiques cinématiques (759 Mo préservés et hébergés).*
-- 📁 **Coffre Privé Google Drive** : [KAMI_COFFRE_102_VIDEOS_ORIGINALES](https://drive.google.com/drive/folders/1ksTMNrZxmmwL-_yKjFXLlanpB8PWsCow) *(Accessible indépendamment de tout environnement local)*
-- 📦 **Archive Maîtresse Complète (756 Mo ZIP)** : [wetransfer_videos_793mb.zip](https://drive.google.com/file/d/1Je-Vpmmpkf47zhXRX2vRWvV7l9U-mmG7/view?usp=drivesdk)
+*L'encyclopédie des 105 archives visuelles, formules mathématiques et dynamiques cinématiques (814 Mo préservés et hébergés).*
+- 📁 **Coffre Privé Google Drive** : [KAMI_COFFRE_105_VIDEOS_ORIGINALES](https://drive.google.com/drive/folders/1ksTMNrZxmmwL-_yKjFXLlanpB8PWsCow) *(Accessible indépendamment de tout environnement local)*
+- 📦 **Nouvelle Archive Maîtresse Complète (814 Mo ZIP)** : [wetransfer_mon-univers_2026-11-28_1818.zip](https://drive.google.com/file/d/1NivYBZxs_-98q2cmCS4FbNN_UbFAdDlM/view?usp=drivesdk) *(Archive historique précédente : [wetransfer_videos_793mb.zip](https://drive.google.com/file/d/1Je-Vpmmpkf47zhXRX2vRWvV7l9U-mmG7/view?usp=drivesdk))*
 - 🛠️ **Feuille de Route d’Exploitation Astra** : [`FEUILLE_DE_ROUTE_ASTRA.md`](./memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/FEUILLE_DE_ROUTE_ASTRA.md) (Matrice 3 niveaux : Immédiat, Reverse-Engineering, Inspirations).
-- **Sommaire & Catalogue Exhaustif** : [`INDEX_CINEMATIQUES.md`](./memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/INDEX_CINEMATIQUES.md) & [`manifeste_101_ressources.json`](./memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_101_ressources.json).
+- **Sommaire & Catalogue Exhaustif** : [`INDEX_CINEMATIQUES.md`](./memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/INDEX_CINEMATIQUES.md) & [`manifeste_105_ressources.json`](./memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json).
 - **Forge WebGL & Interfaces Liquides** : [`01_forge_webgl_et_liquid_glass.md`](./memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md) (Verre raytracé Claude Code, Voronoi 3D shattering, sidebar liquide, Astra framework, 244 shaders pixelfx).
 - **Sakuga 2D & Acting 24 ips** : [`02_sakuga_et_decoupage_24ips.md`](./memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/02_sakuga_et_decoupage_24ips.md) (Chorégraphies au trait, smear frames Blue Lock, anticipations et impact frames).
 - **Cymatique & Fréquences Harmoniques** : [`03_cymatique_et_ondes_frequentielles.md`](./memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/03_cymatique_et_ondes_frequentielles.md) (Figures de Chladni, 432Hz Pythagore, 528Hz, nombre d'or 1.618).
