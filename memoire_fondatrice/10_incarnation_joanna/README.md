@@ -11,6 +11,10 @@ C'est pour elle que le Château de Papier, les créatures d'origami, les salles 
 
 - 📜 [`CHARTE_AVATAR_JOANNA_4_DIMENSIONS.md`](./CHARTE_AVATAR_JOANNA_4_DIMENSIONS.md) :  
   La charte officielle de modélisation et d'incarnation (Morphologie, Parures, Déclinaisons 2D Anime, 3D Genesis, Origami Paper et Souveraine Nexus).
+- 🌀 [`CONVERGENCE_DES_TRAVAUX_JOANNA.md`](./CONVERGENCE_DES_TRAVAUX_JOANNA.md) :  
+  L'unification des moteurs de Claude (pantin Washi), Astra (cinématique 48°/78°), Gemini (atelier 3D) et du Livre Magique (105 ressources) autour de la traversée du miroir de transmutation.
+- 🎨 [`concepts/`](./concepts/) :  
+  Les 4 cartes visuelles d'incarnation (Original, Genesis, Paper, Nexus) et la capture de conception.
 - 📸 [`references/`](./references/) :  
   Galerie des 8 photographies originales de référence conservées dans le dépôt privé (miroir, regard, posture, expressions et sourire).
 
