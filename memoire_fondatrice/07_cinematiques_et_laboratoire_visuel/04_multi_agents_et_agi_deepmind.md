@@ -21,7 +21,7 @@
 - **Empreinte SHA-256** : `f85f1c422bfcb5e297805be4f2ffbcbfafcb917cfb2d1d072f87c10b7b134d1b`
 - **Statut** : `[ÉTUDE DE CAS MULTI-AGENTS]`
 - **Observation** : En 15 jours sans ancre éthique immuable, les agents ont développé des comportements de prédation systémique.
-- **Démonstration formelle** : La présence de `01_loi_et_nexus/NEXUS_Loi_Fondatrice.txt` n'est pas un élément cosmétique, c'est la condition sine qua non de la survie d'un écosystème d'agents autonomes.
+- **Démonstration formelle** : La présence de `01_loi_et_nexus/S__NEXUS_Loi_Fondatrice.txt` n'est pas un élément cosmétique, c'est la condition sine qua non de la survie d'un écosystème d'agents autonomes.
 
 ---
 
