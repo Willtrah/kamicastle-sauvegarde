@@ -1,0 +1,40 @@
+{
+  "id": "AG-02_scene-3d_a5130082",
+  "index": 2,
+  "historical_label": "scene-3d",
+  "historical_hash": "a5130082b1dadbe7a",
+  "historical_file": "wf_09179514-cfe_scene-3d_a5130082.md",
+  "workflow_parent": "wf_09179514-cfe",
+  "phase": "Scene 3D",
+  "archetype": "ingenieur_3d",
+  "claude_reference": {
+    "model": "opus",
+    "tools": "4 (Bash, Grep, Read, Write)"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "run_command (rg)",
+      "view_file",
+      "write_to_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Compte rendu : fichiers, captures finales (chemins), verifications, poids du code de la scene, limites connues."
+}

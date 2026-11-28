@@ -1,0 +1,41 @@
+{
+  "id": "AG-59_verif_1_6_a76ae7f6",
+  "index": 59,
+  "historical_label": "verif:1/6",
+  "historical_hash": "a76ae7f61f484263c",
+  "historical_file": "wf_b3e09533-133_verif_1_6_a76ae7f6.md",
+  "workflow_parent": "wf_b3e09533-133",
+  "phase": "Verification",
+  "archetype": "auditeur_qualite",
+  "claude_reference": {
+    "model": "opus",
+    "tools": "3 (ToolSearch, WebFetch, WebSearch)"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "lookup_skill",
+      "browse",
+      "google_search",
+      "run_command",
+      "view_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "]"
+}

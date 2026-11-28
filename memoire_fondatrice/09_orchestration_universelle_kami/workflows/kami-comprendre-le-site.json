@@ -1,0 +1,33 @@
+{
+  "id": "WF-05",
+  "slug": "kami-comprendre-le-site",
+  "title": "Cartographie Anatomique du Code Source",
+  "description": "Lecture sobre et cartographie de App.tsx, Atelier.tsx et des flux de données sans saturer la fenêtre de contexte.",
+  "historical_source": "01_workflows_scripts/kami-comprendre-le-site-wf_88ff0199-cd7.js",
+  "phases": [
+    {
+      "name": "Cartographie",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "carte:coque",
+        "carte:veille"
+      ],
+      "target_deliverables": [
+        "01-coque-navigation.md",
+        "02-composants-veille.md"
+      ]
+    },
+    {
+      "name": "Critique",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "critique-architecture"
+      ],
+      "target_deliverables": [
+        "RAPPORT_ARCHITECTURE.md"
+      ]
+    }
+  ]
+}

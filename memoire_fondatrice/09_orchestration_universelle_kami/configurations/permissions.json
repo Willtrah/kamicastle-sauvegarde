@@ -1,0 +1,18 @@
+{
+  "allow_git_write": false,
+  "allow_original_mutation": false,
+  "enforce_beta_query_param": true,
+  "beta_flag": "?version=beta",
+  "beta_data_attribute": "data-kami-version=\"beta\"",
+  "forbidden_patterns": [
+    "git commit",
+    "git push",
+    "git reset --hard",
+    "git clean -fd",
+    "rm -rf /home/antigravity/Willtrah/kamicastle-site/source/client/src/index.html"
+  ],
+  "protected_resources": [
+    "/home/antigravity/Willtrah/kamicastle-site/source/client/src/data/offres.json",
+    "/home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/08_heritage_claude_fable"
+  ]
+}

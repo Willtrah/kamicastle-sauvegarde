@@ -1,0 +1,30 @@
+{
+  "default_provider": "google_gemini",
+  "tiers": {
+    "high_reasoning": {
+      "model": "pro",
+      "historical_equivalent": "claude-opus-5-5",
+      "description": "Modèle à haute capacité de raisonnement, création architecturale, relecture adverse et synthèse royale.",
+      "max_output_tokens": 8192,
+      "temperature": 0.4
+    },
+    "fast_execution": {
+      "model": "flash",
+      "historical_equivalent": "claude-sonnet-3-5",
+      "description": "Modèle rapide et économe pour l'analyse de masse, OCR, lecture des lots et cartographie.",
+      "max_output_tokens": 8192,
+      "temperature": 0.2
+    },
+    "utility": {
+      "model": "flash_lite",
+      "historical_equivalent": "claude-haiku-3-5",
+      "description": "Modèle ultra-léger pour le filtrage rapide, le hachage et les vérifications d'intégrité.",
+      "max_output_tokens": 4096,
+      "temperature": 0.0
+    }
+  },
+  "fallbacks": {
+    "pro": "flash",
+    "flash": "flash_lite"
+  }
+}

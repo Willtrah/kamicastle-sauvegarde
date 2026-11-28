@@ -1,0 +1,43 @@
+{
+  "id": "AG-01_coque-et-feuilles_adde69b4",
+  "index": 1,
+  "historical_label": "coque-et-feuilles",
+  "historical_hash": "adde69b48b21e3f20",
+  "historical_file": "wf_09179514-cfe_coque-et-feuilles_adde69b4.md",
+  "workflow_parent": "wf_09179514-cfe",
+  "phase": "Coque et feuilles",
+  "archetype": "architecte_ui_css",
+  "claude_reference": {
+    "model": "opus",
+    "tools": "8 (Bash, Edit, Grep, PowerShell, Read, StructuredOutput, Write, mcp__ccd_turn__update_plan)"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "replace_file_content",
+      "run_command (rg)",
+      "view_file",
+      "orchestrator_schema_validator",
+      "write_to_file",
+      "adapter_mcp__ccd_turn__update_plan"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Compte rendu : fichiers touches, ce qui a ete retire et pourquoi, chemins des captures finales, verifications lancees et leur resultat, limites connues."
+}

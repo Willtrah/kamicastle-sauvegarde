@@ -1,0 +1,54 @@
+{
+  "id": "WF-04",
+  "slug": "kami-bibliotheque-reels",
+  "title": "Dépouillement des 12 Lots de Reels & Skills",
+  "description": "Analyse OCR et transcription vocale des 623 réels Instagram, classement et extraction des compétences exploitables dans la bibliothèque de skills.",
+  "historical_source": "01_workflows_scripts/kami-bibliotheque-reels-wf_b3e09533-133.js",
+  "phases": [
+    {
+      "name": "Lecture des lots",
+      "model_tier": "fast_execution",
+      "gemini_model": "flash",
+      "agents": [
+        "lot:001",
+        "lot:002",
+        "lot:003",
+        "lot:004",
+        "lot:005",
+        "lot:006",
+        "lot:007",
+        "lot:008",
+        "lot:009",
+        "lot:010",
+        "lot:011",
+        "lot:012"
+      ],
+      "target_deliverables": [
+        "lots_notes.json"
+      ]
+    },
+    {
+      "name": "Vérification",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "verif:1/6",
+        "verif:2/6"
+      ],
+      "target_deliverables": [
+        "verifications.json"
+      ]
+    },
+    {
+      "name": "Rédaction",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "bibliotheque:redacteur"
+      ],
+      "target_deliverables": [
+        "BIBLIOTHEQUE_SKILLS.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "WF-09",
+  "slug": "kami-cartographie-anatomique",
+  "title": "Cartographie Anatomique Multi-Fichiers (Session Historique)",
+  "description": "Cartographie approfondie des trois pôles du site : Coque et navigation, Composants de veille, et Atelier de création / jeu pose-clé.",
+  "historical_source": "02_sous_agents_et_journaux/wf_becc4818-1a1/",
+  "phases": [
+    {
+      "name": "Cartographie",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "carte:coque",
+        "carte:veille",
+        "carte:atelier"
+      ],
+      "target_deliverables": [
+        "carte_coque.md",
+        "carte_veille.md",
+        "carte_atelier.md"
+      ]
+    }
+  ]
+}

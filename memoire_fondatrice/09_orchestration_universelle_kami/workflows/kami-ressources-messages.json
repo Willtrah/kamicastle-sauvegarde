@@ -1,0 +1,20 @@
+{
+  "id": "WF-08",
+  "slug": "kami-ressources-messages",
+  "title": "Analyse des Messages & Retours Utilisateurs",
+  "description": "Traitement qualitatif des retours de veille, demandes de recruteurs et messages de la communauté pour alimenter le produit.",
+  "historical_source": "01_workflows_scripts/kami-ressources-messages-wf_b7a1d352-86d.js",
+  "phases": [
+    {
+      "name": "Ressources des messages",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "ressources-messages"
+      ],
+      "target_deliverables": [
+        "messages_analyse.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "AG-43_recherche_transformations_a779024e",
+  "index": 43,
+  "historical_label": "recherche:transformations",
+  "historical_hash": "a779024e2acd64786",
+  "historical_file": "wf_6be35709-847_recherche_transformations_a779024e.md",
+  "workflow_parent": "wf_6be35709-847",
+  "phase": "Grande lecture",
+  "archetype": "chercheur_web_metier",
+  "claude_reference": {
+    "model": "opus",
+    "tools": "8 (Bash, Edit, Grep, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write)"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "replace_file_content",
+      "run_command (rg)",
+      "orchestrator_schema_validator",
+      "lookup_skill",
+      "browse",
+      "google_search",
+      "write_to_file",
+      "view_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": true
+  },
+  "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+}

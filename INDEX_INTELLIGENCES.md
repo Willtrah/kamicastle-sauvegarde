@@ -27,6 +27,7 @@ flowchart TD
     FONDATION --> S6[06_forge_3d_et_interfaces]
     FONDATION --> S7[07_cinematiques_et_laboratoire_visuel]
     FONDATION --> S8[08_heritage_claude_fable]
+    FONDATION --> S9[09_orchestration_universelle_kami]
 
     ARCHIVES --> FRAG[archives/fragments/]
     FRAG --> F1[reprendre_kami - 16 fragments]
@@ -118,7 +119,21 @@ flowchart TD
 
 ---
 
-### 9. 🗄️ `archives/fragments/` — Les Grandes Chroniques Découpées
+### 9. 🏛️ `09_orchestration_universelle_kami` — L'Orchestration Universelle Kami (Genesis IX)
+*L'armée agentique complète de 64 agents opérationnels, 9 workflows exécutables et le moteur d'orchestration multi-modèles (Gemini, Claude, Codex, Astra) pour KAMI BÊTA et Dark Kami.*
+- 🧭 **Index Directeur Opérationnel** : [`INDEX_ORCHESTRATION_UNIVERSELLE.md`](./memoire_fondatrice/09_orchestration_universelle_kami/INDEX_ORCHESTRATION_UNIVERSELLE.md).
+- 👥 **Registre des 64 Agents Reconstruits** : [`agents/`](./memoire_fondatrice/09_orchestration_universelle_kami/agents/) (Fiches JSON + Markdown avec mapping des modèles Gemini et outils Antigravity).
+- 📜 **Les 9 Workflows Transposés & Exécutables** : [`workflows/`](./memoire_fondatrice/09_orchestration_universelle_kami/workflows/) (dont `kami_beta_construction.py`, `kami_petit_dejeuner_royal.py` et leurs schémas JSON).
+- 👑 **Le Petit Déjeuner Royal Opérationnel** : [`PETIT_DEJEUNER_ROYAL_SYSTEME.md`](./memoire_fondatrice/09_orchestration_universelle_kami/documentation/PETIT_DEJEUNER_ROYAL_SYSTEME.md) (L'assemblée des 38 agents : 5 inventeurs, 3 juges critiques, synthèse sans boucles d'audit stériles).
+- ⚙️ **Moteur d'Orchestration DAG & CLI** : [`orchestrator/`](./memoire_fondatrice/09_orchestration_universelle_kami/orchestrator/) (`engine.py`, `planner.py`, `state.py`, `budget.py`, `cli.py` / binaire `kami-orchestrator`).
+- 🔄 **Matrice de Correspondance Claude ➔ Gemini** : [`matrix_claude_gemini.md`](./memoire_fondatrice/09_orchestration_universelle_kami/registry/matrix_claude_gemini.md) (64 agents et 9 workflows analysés).
+- 🧰 **Compétences & Outils Packagés** : [`skills/`](./memoire_fondatrice/09_orchestration_universelle_kami/skills/) (Three.js pop-up, FFmpeg planches contact, token economizer, et skill Antigravity `kami-orchestrator`).
+- 🛡️ **Garde-fous & Sécurité** : [`permissions.json`](./memoire_fondatrice/09_orchestration_universelle_kami/configurations/permissions.json) (Protection du catalogue 833 offres, préservation de l'Original, activation sous `?version=beta`).
+- 🚀 **Preuve d'Activation Réelle Multi-Agent** : [`MISSION_ACTIVATION_REELLE_BETA_DARK_KAMI.md`](./memoire_fondatrice/09_orchestration_universelle_kami/exemples/MISSION_ACTIVATION_REELLE_BETA_DARK_KAMI.md) & livrable interactif [`PortailDimensionsChateau.html`](./memoire_fondatrice/09_orchestration_universelle_kami/exemples/PortailDimensionsChateau.html).
+
+---
+
+### 10. 🗄️ `archives/fragments/` — Les Grandes Chroniques Découpées
 *Pour toute lecture approfondie par les agents sans jamais saturer leur contexte :*
 - [`archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/`](./archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/) : 16 fragments de ~350 Ko (1 840 messages).
 - [`archives/fragments/archive_Mise___jour_du_site_6af98102/`](./archives/fragments/archive_Mise___jour_du_site_6af98102/) : 9 fragments de ~350 Ko (704 messages).
@@ -130,7 +145,8 @@ flowchart TD
 - Pour toute question de **philosophie et serment** : lire `01_loi_et_nexus/S__NEXUS_Loi_Fondatrice.txt`.
 - Pour toute question sur **la vision artistique & les couleurs** : consulter `04_the_insiders_et_linkwave/visuels/` et `03_les_cristaux_et_fragments/Cristal_5.txt`.
 - Pour toute question sur **l'architecture KAMI BÊTA (Château 3D, pantin, feuilles)** : consulter `08_heritage_claude_fable/01_workflows_scripts/kami-beta-construction-wf_09179514-cfe.js` et `08_heritage_claude_fable/03_instructions_agents/wf_09179514-cfe_scene-3d_a5130082.md`.
-- Pour toute question sur **les personas et l'incarnation de Dark Kami** : consulter `08_heritage_claude_fable/03_instructions_agents/` (agents du Petit Déjeuner Royal) et la bible tsundere (PR #97).
+- Pour toute question sur **l'exécution de missions multi-agents et les workflows opérationnels** : consulter le Secteur 09 [`09_orchestration_universelle_kami/INDEX_ORCHESTRATION_UNIVERSELLE.md`](./memoire_fondatrice/09_orchestration_universelle_kami/INDEX_ORCHESTRATION_UNIVERSELLE.md) ou lancer la commande `kami-orchestrator`.
+- Pour toute question sur **les personas et l'incarnation de Dark Kami** : consulter `08_heritage_claude_fable/03_instructions_agents/` (agents du Petit Déjeuner Royal), la bible tsundere (PR #97) et le prototype [`PortailDimensionsChateau.html`](./memoire_fondatrice/09_orchestration_universelle_kami/exemples/PortailDimensionsChateau.html).
 - Pour toute question sur **les 623 réels Instagram et les compétences techniques** : consulter `08_heritage_claude_fable/08_tresors_623_reels_et_skills/BIBLIOTHEQUE_SKILLS.md`.
 - Pour toute question sur **l'intégration 3D KAMI BÊTA & les shaders** : consulter `06_forge_3d_et_interfaces/Passation_Genesis.json`, `art.py`, et `07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md`.
 - Pour toute question sur **le profil d'animatrice 2D et les critères studio** : consulter `07_cinematiques_et_laboratoire_visuel/02_sakuga_et_decoupage_24ips.md`.

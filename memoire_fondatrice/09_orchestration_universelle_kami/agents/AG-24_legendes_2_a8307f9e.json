@@ -1,0 +1,40 @@
+{
+  "id": "AG-24_legendes_2_a8307f9e",
+  "index": 24,
+  "historical_label": "legendes:2",
+  "historical_hash": "a8307f9e5b94cc3c6",
+  "historical_file": "wf_6be35709-847_legendes_2_a8307f9e.md",
+  "workflow_parent": "wf_6be35709-847",
+  "phase": "Grande lecture",
+  "archetype": "artisan_visuel",
+  "claude_reference": {
+    "model": "sonnet",
+    "tools": "3 (Read, StructuredOutput, Write)"
+  },
+  "gemini_operational": {
+    "model_primary": "flash",
+    "model_fallback": "flash_lite",
+    "tier": "fast_execution",
+    "native_tools": [
+      "view_file",
+      "orchestrator_schema_validator",
+      "write_to_file",
+      "run_command"
+    ],
+    "quota_budget_category": "medium"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+}

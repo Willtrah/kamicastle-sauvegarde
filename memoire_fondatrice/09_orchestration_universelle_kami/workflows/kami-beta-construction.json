@@ -1,0 +1,49 @@
+{
+  "id": "WF-01",
+  "slug": "kami-beta-construction",
+  "title": "Construction Maîtresse KAMI BÊTA « Château de papier »",
+  "description": "Construire la BÊTA Château de papier : coque et feuilles (CSS tokens, bascule ?version=beta), scène 3D Three.js (pop-up, 6 portes, pantin cut-out), relecture adverse et recette.",
+  "historical_source": "01_workflows_scripts/kami-beta-construction-wf_09179514-cfe.js",
+  "phases": [
+    {
+      "name": "Coque et feuilles",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "coque-et-feuilles"
+      ],
+      "target_deliverables": [
+        "ChateauPapier.tsx",
+        "types.ts",
+        "AccueilChateau.tsx",
+        "feuilles.css"
+      ]
+    },
+    {
+      "name": "Scène 3D",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "scene-3d"
+      ],
+      "target_deliverables": [
+        "Chateau3D.tsx",
+        "scene.ts",
+        "pantin.ts",
+        "glyphes.ts",
+        "beta-labo.html"
+      ]
+    },
+    {
+      "name": "Relecture et recette",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "relecture-recette"
+      ],
+      "target_deliverables": [
+        "RAPPORT_RECETTE_BETA.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "AG-63_carte_coque_a862f46c",
+  "index": 63,
+  "historical_label": "carte:coque",
+  "historical_hash": "a862f46c39123755a",
+  "historical_file": "wf_becc4818-1a1_carte_coque_a862f46c.md",
+  "workflow_parent": "wf_becc4818-1a1",
+  "phase": "Cartographie",
+  "archetype": "architecte_ui_css",
+  "claude_reference": {
+    "model": "opus",
+    "tools": "4 (Bash, Read, StructuredOutput, Write)"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "view_file",
+      "orchestrator_schema_validator",
+      "write_to_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": true
+  },
+  "adapted_instructions": "Réessayez"
+}

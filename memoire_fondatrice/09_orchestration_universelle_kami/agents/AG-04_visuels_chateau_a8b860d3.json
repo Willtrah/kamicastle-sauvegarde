@@ -1,0 +1,40 @@
+{
+  "id": "AG-04_visuels_chateau_a8b860d3",
+  "index": 4,
+  "historical_label": "visuels:chateau",
+  "historical_hash": "a8b860d3790049457",
+  "historical_file": "wf_4f65bef4-0f0_visuels_chateau_a8b860d3.md",
+  "workflow_parent": "wf_4f65bef4-0f0",
+  "phase": "Fabrication",
+  "archetype": "artisan_visuel",
+  "claude_reference": {
+    "model": "opus",
+    "tools": "4 (Glob, PowerShell, Read, Write)"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command (find/glob)",
+      "run_command",
+      "view_file",
+      "write_to_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Réessayez"
+}

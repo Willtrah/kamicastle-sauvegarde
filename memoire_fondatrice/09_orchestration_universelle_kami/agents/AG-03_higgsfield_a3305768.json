@@ -1,0 +1,43 @@
+{
+  "id": "AG-03_higgsfield_a3305768",
+  "index": 3,
+  "historical_label": "higgsfield",
+  "historical_hash": "a3305768187fc7772",
+  "historical_file": "wf_238e2d9f-24b_higgsfield_a3305768.md",
+  "workflow_parent": "wf_238e2d9f-24b",
+  "phase": "Production Higgsfield",
+  "archetype": "realisateur_ia_video",
+  "claude_reference": {
+    "model": "sonnet",
+    "tools": "6 (Read, StructuredOutput, ToolSearch, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__balance, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__generate_image, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__models_explore)"
+  },
+  "gemini_operational": {
+    "model_primary": "flash",
+    "model_fallback": "flash_lite",
+    "tier": "fast_execution",
+    "native_tools": [
+      "view_file",
+      "orchestrator_schema_validator",
+      "lookup_skill",
+      "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__balance",
+      "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__generate_image",
+      "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__models_explore",
+      "run_command"
+    ],
+    "quota_budget_category": "medium"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "oublie pas de renta  higgsfield on l'a illimité pour 3j"
+}

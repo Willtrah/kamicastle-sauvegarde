@@ -1,0 +1,42 @@
+{
+  "id": "AG-22_kami_style_a232bb52",
+  "index": 22,
+  "historical_label": "kami:style",
+  "historical_hash": "a232bb52ffe541617",
+  "historical_file": "wf_6be35709-847_kami_style_a232bb52.md",
+  "workflow_parent": "wf_6be35709-847",
+  "phase": "Grande lecture",
+  "archetype": "architecte_ui_css",
+  "claude_reference": {
+    "model": "sonnet",
+    "tools": "14 (Bash, Skill, StructuredOutput, ToolSearch, Write, mcp__Claude_Browser__browser_batch, mcp__Claude_Browser__computer, mcp__Claude_Browser__find, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__navigate, mcp__Claude_Browser__preview_start, mcp__Claude_Browser__resize_window, mcp__Claude_Browser__tabs_close)"
+  },
+  "gemini_operational": {
+    "model_primary": "flash",
+    "model_fallback": "flash_lite",
+    "tier": "fast_execution",
+    "native_tools": [
+      "run_command",
+      "lookup_skill",
+      "orchestrator_schema_validator",
+      "write_to_file",
+      "browse",
+      "view_file"
+    ],
+    "quota_budget_category": "medium"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+}

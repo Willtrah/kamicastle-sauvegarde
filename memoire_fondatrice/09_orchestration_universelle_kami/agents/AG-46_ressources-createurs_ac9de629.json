@@ -1,0 +1,44 @@
+{
+  "id": "AG-46_ressources-createurs_ac9de629",
+  "index": 46,
+  "historical_label": "ressources-createurs",
+  "historical_hash": "ac9de629f859e0b73",
+  "historical_file": "wf_a611d28e-aff_ressources-createurs_ac9de629.md",
+  "workflow_parent": "wf_a611d28e-aff",
+  "phase": "Ressources des créateurs",
+  "archetype": "artisan_visuel",
+  "claude_reference": {
+    "model": "opus",
+    "tools": "8 (Grep, PowerShell, Read, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write)"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command (rg)",
+      "run_command",
+      "view_file",
+      "orchestrator_schema_validator",
+      "lookup_skill",
+      "browse",
+      "google_search",
+      "write_to_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "pour gagner du temps repère bien la liste de skill ou compétence qui t'intéresses retiens le nom de l'auteur regarde mes interactions avec lui tu pourras + facilement trouver ce que tu cherches"
+}

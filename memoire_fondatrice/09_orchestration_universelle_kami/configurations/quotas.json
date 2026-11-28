@@ -1,0 +1,12 @@
+{
+  "max_turns_per_mission": 50,
+  "max_tokens_per_phase": 500000,
+  "max_parallel_agents": 6,
+  "timeout_seconds_per_agent": 300,
+  "token_saving_strategies": [
+    "partial_file_reads",
+    "ast_symbol_lookups",
+    "compact_json_summaries",
+    "checkpoint_recovery"
+  ]
+}

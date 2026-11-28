@@ -1,0 +1,38 @@
+{
+  "id": "AG-62_carte_atelier_ad59dca8",
+  "index": 62,
+  "historical_label": "carte:atelier",
+  "historical_hash": "ad59dca809a200441",
+  "historical_file": "wf_becc4818-1a1_carte_atelier_ad59dca8.md",
+  "workflow_parent": "wf_becc4818-1a1",
+  "phase": "Cartographie",
+  "archetype": "cartographe_code",
+  "claude_reference": {
+    "model": "opus",
+    "tools": "2 (Bash, Read)"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "view_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": true
+  },
+  "adapted_instructions": "Réessayez"
+}

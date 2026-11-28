@@ -1,0 +1,20 @@
+{
+  "id": "WF-07",
+  "slug": "kami-ressources-createurs",
+  "title": "Indexation & Relations Créateurs Techniques",
+  "description": "Indexation et suivi des créateurs repérés dans les réels Instagram et gestion des ressources et tutoriels associés.",
+  "historical_source": "01_workflows_scripts/kami-ressources-createurs-wf_a611d28e-aff.js",
+  "phases": [
+    {
+      "name": "Ressources des créateurs",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "ressources-createurs"
+      ],
+      "target_deliverables": [
+        "createurs_repertoire.json"
+      ]
+    }
+  ]
+}

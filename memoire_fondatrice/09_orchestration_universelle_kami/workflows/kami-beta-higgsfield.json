@@ -1,0 +1,21 @@
+{
+  "id": "WF-03",
+  "slug": "kami-beta-higgsfield",
+  "title": "Production Higgsfield & Boucles Audiovisuelles",
+  "description": "Pilotage des requêtes vidéo Seedance 2.0 et images Nano Banana Pro pour les ciels des 5 dimensions et transitions de portes.",
+  "historical_source": "01_workflows_scripts/kami-beta-higgsfield-wf_238e2d9f-24b.js",
+  "phases": [
+    {
+      "name": "Production Higgsfield",
+      "model_tier": "fast_execution",
+      "gemini_model": "flash",
+      "agents": [
+        "higgsfield"
+      ],
+      "target_deliverables": [
+        "ACTIFS_HIGGSFIELD.md",
+        "boucles_ciels.mp4"
+      ]
+    }
+  ]
+}

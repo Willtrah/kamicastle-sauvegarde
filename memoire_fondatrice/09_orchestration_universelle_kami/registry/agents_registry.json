@@ -1,0 +1,2602 @@
+{
+  "version": "1.0.0",
+  "total_agents": 64,
+  "agents": [
+    {
+      "id": "AG-01_coque-et-feuilles_adde69b4",
+      "index": 1,
+      "historical_label": "coque-et-feuilles",
+      "historical_hash": "adde69b48b21e3f20",
+      "historical_file": "wf_09179514-cfe_coque-et-feuilles_adde69b4.md",
+      "workflow_parent": "wf_09179514-cfe",
+      "phase": "Coque et feuilles",
+      "archetype": "architecte_ui_css",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "8 (Bash, Edit, Grep, PowerShell, Read, StructuredOutput, Write, mcp__ccd_turn__update_plan)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "replace_file_content",
+          "run_command (rg)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file",
+          "adapter_mcp__ccd_turn__update_plan"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Compte rendu : fichiers touches, ce qui a ete retire et pourquoi, chemins des captures finales, verifications lancees et leur resultat, limites connues."
+    },
+    {
+      "id": "AG-02_scene-3d_a5130082",
+      "index": 2,
+      "historical_label": "scene-3d",
+      "historical_hash": "a5130082b1dadbe7a",
+      "historical_file": "wf_09179514-cfe_scene-3d_a5130082.md",
+      "workflow_parent": "wf_09179514-cfe",
+      "phase": "Scene 3D",
+      "archetype": "ingenieur_3d",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "4 (Bash, Grep, Read, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "run_command (rg)",
+          "view_file",
+          "write_to_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Compte rendu : fichiers, captures finales (chemins), verifications, poids du code de la scene, limites connues."
+    },
+    {
+      "id": "AG-03_higgsfield_a3305768",
+      "index": 3,
+      "historical_label": "higgsfield",
+      "historical_hash": "a3305768187fc7772",
+      "historical_file": "wf_238e2d9f-24b_higgsfield_a3305768.md",
+      "workflow_parent": "wf_238e2d9f-24b",
+      "phase": "Production Higgsfield",
+      "archetype": "realisateur_ia_video",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "6 (Read, StructuredOutput, ToolSearch, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__balance, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__generate_image, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__models_explore)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "view_file",
+          "orchestrator_schema_validator",
+          "lookup_skill",
+          "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__balance",
+          "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__generate_image",
+          "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__models_explore",
+          "run_command"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "oublie pas de renta  higgsfield on l'a illimité pour 3j"
+    },
+    {
+      "id": "AG-04_visuels_chateau_a8b860d3",
+      "index": 4,
+      "historical_label": "visuels:chateau",
+      "historical_hash": "a8b860d3790049457",
+      "historical_file": "wf_4f65bef4-0f0_visuels_chateau_a8b860d3.md",
+      "workflow_parent": "wf_4f65bef4-0f0",
+      "phase": "Fabrication",
+      "archetype": "artisan_visuel",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "4 (Glob, PowerShell, Read, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "run_command",
+          "view_file",
+          "write_to_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Réessayez"
+    },
+    {
+      "id": "AG-05_visuels_ciels_a5128f7e",
+      "index": 5,
+      "historical_label": "visuels:ciels",
+      "historical_hash": "a5128f7ef199ba938",
+      "historical_file": "wf_4f65bef4-0f0_visuels_ciels_a5128f7e.md",
+      "workflow_parent": "wf_4f65bef4-0f0",
+      "phase": "Fabrication",
+      "archetype": "artisan_visuel",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "7 (Bash, Read, ToolSearch, Write, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__balance, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__generate_image, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__models_explore)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "lookup_skill",
+          "write_to_file",
+          "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__balance",
+          "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__generate_image",
+          "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__models_explore"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Réessayez"
+    },
+    {
+      "id": "AG-06_carnet_a7b7649c",
+      "index": 6,
+      "historical_label": "carnet",
+      "historical_hash": "a7b7649cb6b3194fc",
+      "historical_file": "wf_6be35709-847_carnet_a7b7649c.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Carnet",
+      "archetype": "synthetiseur_strategique",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "5 (Bash, Edit, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "replace_file_content",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "</pasted_content id=\"7a16\">"
+    },
+    {
+      "id": "AG-07_condense_ac9d4862",
+      "index": 7,
+      "historical_label": "condense",
+      "historical_hash": "ac9d4862b3ac1de2f",
+      "historical_file": "wf_6be35709-847_condense_ac9d4862.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Condensé",
+      "archetype": "synthetiseur_strategique",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "6 (Glob, Grep, PowerShell, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "run_command (rg)",
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-08_contre-epreuve_a6ec84ad",
+      "index": 8,
+      "historical_label": "contre-epreuve",
+      "historical_hash": "a6ec84ade74857e4c",
+      "historical_file": "wf_6be35709-847_contre-epreuve_a6ec84ad.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Carnet",
+      "archetype": "auditeur_qualite",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "7 (Bash, Edit, Read, StructuredOutput, ToolSearch, WebFetch, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "replace_file_content",
+          "view_file",
+          "orchestrator_schema_validator",
+          "lookup_skill",
+          "browse",
+          "write_to_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "</pasted_content id=\"7a16\">"
+    },
+    {
+      "id": "AG-09_higgsfield_revue_a358e351",
+      "index": 9,
+      "historical_label": "higgsfield:revue",
+      "historical_hash": "a358e351f518aa9a3",
+      "historical_file": "wf_6be35709-847_higgsfield_revue_a358e351.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "realisateur_ia_video",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "9 (Bash, Glob, Grep, PowerShell, Read, StructuredOutput, ToolSearch, Write, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__show_generations)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "run_command (find/glob)",
+          "run_command (rg)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "lookup_skill",
+          "write_to_file",
+          "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__show_generations"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-10_higgsfield_revue_a86ac2ca",
+      "index": 10,
+      "historical_label": "higgsfield:revue",
+      "historical_hash": "a86ac2ca2987b849f",
+      "historical_file": "wf_6be35709-847_higgsfield_revue_a86ac2ca.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "realisateur_ia_video",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "6 (Bash, Grep, PowerShell, Read, ToolSearch, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__show_generations)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "run_command (rg)",
+          "view_file",
+          "lookup_skill",
+          "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__show_generations"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-11_idees_alliee_a22d655f",
+      "index": 11,
+      "historical_label": "idees:alliee",
+      "historical_hash": "a22d655f379ed4138",
+      "historical_file": "wf_6be35709-847_idees_alliee_a22d655f.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Idées",
+      "archetype": "inventeur_creatif",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Bash, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "</pasted_content id=\"7a16\">"
+    },
+    {
+      "id": "AG-12_idees_alliee_a6b141e2",
+      "index": 12,
+      "historical_label": "idees:alliee",
+      "historical_hash": "a6b141e2992965618",
+      "historical_file": "wf_6be35709-847_idees_alliee_a6b141e2.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Idées",
+      "archetype": "inventeur_creatif",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "1 (Read)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "view_file",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "so.... bonne apétit ^^"
+    },
+    {
+      "id": "AG-13_idees_animatrice_a76e42cc",
+      "index": 13,
+      "historical_label": "idees:animatrice",
+      "historical_hash": "a76e42cc1644afd23",
+      "historical_file": "wf_6be35709-847_idees_animatrice_a76e42cc.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Idées",
+      "archetype": "inventeur_creatif",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "2 (Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "so.... bonne apétit ^^"
+    },
+    {
+      "id": "AG-14_idees_animatrice_a943b8d2",
+      "index": 14,
+      "historical_label": "idees:animatrice",
+      "historical_hash": "a943b8d2b405bdc2d",
+      "historical_file": "wf_6be35709-847_idees_animatrice_a943b8d2.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Idées",
+      "archetype": "inventeur_creatif",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "2 (Glob, Read)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-15_idees_ingenieur_a4fe8f84",
+      "index": 15,
+      "historical_label": "idees:ingenieur",
+      "historical_hash": "a4fe8f84b9ae1ba55",
+      "historical_file": "wf_6be35709-847_idees_ingenieur_a4fe8f84.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Idées",
+      "archetype": "inventeur_creatif",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "2 (Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "</pasted_content id=\"7a16\">"
+    },
+    {
+      "id": "AG-16_idees_magicien_a476b8fd",
+      "index": 16,
+      "historical_label": "idees:magicien",
+      "historical_hash": "a476b8fd6b5a0a839",
+      "historical_file": "wf_6be35709-847_idees_magicien_a476b8fd.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Idées",
+      "archetype": "inventeur_creatif",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "4 (Glob, Grep, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "run_command (rg)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "so.... bonne apétit ^^"
+    },
+    {
+      "id": "AG-17_idees_magicien_aa790170",
+      "index": 17,
+      "historical_label": "idees:magicien",
+      "historical_hash": "aa79017092b05f9c2",
+      "historical_file": "wf_6be35709-847_idees_magicien_aa790170.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Idées",
+      "archetype": "inventeur_creatif",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Grep, Read)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "run_command (rg)",
+          "view_file",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-18_idees_poete_abd255d3",
+      "index": 18,
+      "historical_label": "idees:poete",
+      "historical_hash": "abd255d3d6ca8daf6",
+      "historical_file": "wf_6be35709-847_idees_poete_abd255d3.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Idées",
+      "archetype": "inventeur_creatif",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "2 (Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "</pasted_content id=\"7a16\">"
+    },
+    {
+      "id": "AG-19_juge_eblouissement_af22894d",
+      "index": 19,
+      "historical_label": "juge:eblouissement",
+      "historical_hash": "af22894d52651e595",
+      "historical_file": "wf_6be35709-847_juge_eblouissement_af22894d.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Jugement",
+      "archetype": "critique_arbitre",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "2 (Bash, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "orchestrator_schema_validator",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "</pasted_content id=\"7a16\">"
+    },
+    {
+      "id": "AG-20_juge_faisabilite_ae9bb303",
+      "index": 20,
+      "historical_label": "juge:faisabilite",
+      "historical_hash": "ae9bb303a93568f8d",
+      "historical_file": "wf_6be35709-847_juge_faisabilite_ae9bb303.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Jugement",
+      "archetype": "critique_arbitre",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "2 (Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "</pasted_content id=\"7a16\">"
+    },
+    {
+      "id": "AG-21_juge_utilite_a82cf057",
+      "index": 21,
+      "historical_label": "juge:utilite",
+      "historical_hash": "a82cf0576cb2c9818",
+      "historical_file": "wf_6be35709-847_juge_utilite_a82cf057.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Jugement",
+      "archetype": "critique_arbitre",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "2 (Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "</pasted_content id=\"7a16\">"
+    },
+    {
+      "id": "AG-22_kami_style_a232bb52",
+      "index": 22,
+      "historical_label": "kami:style",
+      "historical_hash": "a232bb52ffe541617",
+      "historical_file": "wf_6be35709-847_kami_style_a232bb52.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "architecte_ui_css",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "14 (Bash, Skill, StructuredOutput, ToolSearch, Write, mcp__Claude_Browser__browser_batch, mcp__Claude_Browser__computer, mcp__Claude_Browser__find, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__navigate, mcp__Claude_Browser__preview_start, mcp__Claude_Browser__resize_window, mcp__Claude_Browser__tabs_close)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "lookup_skill",
+          "orchestrator_schema_validator",
+          "write_to_file",
+          "browse",
+          "view_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-23_legendes_1_a1ea5db3",
+      "index": 23,
+      "historical_label": "legendes:1",
+      "historical_hash": "a1ea5db35ce109bba",
+      "historical_file": "wf_6be35709-847_legendes_1_a1ea5db3.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "artisan_visuel",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-24_legendes_2_a8307f9e",
+      "index": 24,
+      "historical_label": "legendes:2",
+      "historical_hash": "a8307f9e5b94cc3c6",
+      "historical_file": "wf_6be35709-847_legendes_2_a8307f9e.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "artisan_visuel",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "3 (Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file",
+          "run_command"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-25_lot_001_ad1dd0d5",
+      "index": 25,
+      "historical_label": "lot:001",
+      "historical_hash": "ad1dd0d5f94e96a3f",
+      "historical_file": "wf_6be35709-847_lot_001_ad1dd0d5.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-26_lot_002_a53e2e18",
+      "index": 26,
+      "historical_label": "lot:002",
+      "historical_hash": "a53e2e18c3a820339",
+      "historical_file": "wf_6be35709-847_lot_002_a53e2e18.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-27_lot_003_a3e0a034",
+      "index": 27,
+      "historical_label": "lot:003",
+      "historical_hash": "a3e0a0340e43e8729",
+      "historical_file": "wf_6be35709-847_lot_003_a3e0a034.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-28_lot_004_a774bf51",
+      "index": 28,
+      "historical_label": "lot:004",
+      "historical_hash": "a774bf5198902611a",
+      "historical_file": "wf_6be35709-847_lot_004_a774bf51.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-29_lot_005_a708e16c",
+      "index": 29,
+      "historical_label": "lot:005",
+      "historical_hash": "a708e16cdec7d45e8",
+      "historical_file": "wf_6be35709-847_lot_005_a708e16c.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-30_lot_006_a60f62ec",
+      "index": 30,
+      "historical_label": "lot:006",
+      "historical_hash": "a60f62ecf6a4fff61",
+      "historical_file": "wf_6be35709-847_lot_006_a60f62ec.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "5 (Bash, Edit, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "replace_file_content",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-31_lot_007_a6b5055a",
+      "index": 31,
+      "historical_label": "lot:007",
+      "historical_hash": "a6b5055aec6cba231",
+      "historical_file": "wf_6be35709-847_lot_007_a6b5055a.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-32_lot_008_ab2d85a0",
+      "index": 32,
+      "historical_label": "lot:008",
+      "historical_hash": "ab2d85a0500d8f722",
+      "historical_file": "wf_6be35709-847_lot_008_ab2d85a0.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-33_lot_009_aef7cea2",
+      "index": 33,
+      "historical_label": "lot:009",
+      "historical_hash": "aef7cea29aa24a6f7",
+      "historical_file": "wf_6be35709-847_lot_009_aef7cea2.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-34_lot_010_a16d941a",
+      "index": 34,
+      "historical_label": "lot:010",
+      "historical_hash": "a16d941aecbd843d2",
+      "historical_file": "wf_6be35709-847_lot_010_a16d941a.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-35_lot_011_ae534a80",
+      "index": 35,
+      "historical_label": "lot:011",
+      "historical_hash": "ae534a8027d885435",
+      "historical_file": "wf_6be35709-847_lot_011_ae534a80.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-36_lot_012_a49da6fc",
+      "index": 36,
+      "historical_label": "lot:012",
+      "historical_hash": "a49da6fcea8d7c8b8",
+      "historical_file": "wf_6be35709-847_lot_012_a49da6fc.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "3 (Bash, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-37_proprietaire_souhaits_a64a672a",
+      "index": 37,
+      "historical_label": "proprietaire:souhaits",
+      "historical_hash": "a64a672acd4754408",
+      "historical_file": "wf_6be35709-847_proprietaire_souhaits_a64a672a.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "artisan_visuel",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "3 (Bash, Read, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "write_to_file"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-38_proprietaire_souhaits_af3e2b7a",
+      "index": 38,
+      "historical_label": "proprietaire:souhaits",
+      "historical_hash": "af3e2b7ac5c849196",
+      "historical_file": "wf_6be35709-847_proprietaire_souhaits_af3e2b7a.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "artisan_visuel",
+      "claude_reference": {
+        "model": "sonnet",
+        "tools": "4 (Bash, Edit, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "flash",
+        "model_fallback": "flash_lite",
+        "tier": "fast_execution",
+        "native_tools": [
+          "run_command",
+          "replace_file_content",
+          "view_file",
+          "orchestrator_schema_validator"
+        ],
+        "quota_budget_category": "medium"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-39_recherche_metier-papier_aa6a53a1",
+      "index": 39,
+      "historical_label": "recherche:metier-papier",
+      "historical_hash": "aa6a53a1a2af416de",
+      "historical_file": "wf_6be35709-847_recherche_metier-papier_aa6a53a1.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "chercheur_web_metier",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "7 (Bash, Edit, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "replace_file_content",
+          "orchestrator_schema_validator",
+          "lookup_skill",
+          "browse",
+          "google_search",
+          "write_to_file",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-40_recherche_recruteurs_aa519003",
+      "index": 40,
+      "historical_label": "recherche:recruteurs",
+      "historical_hash": "aa519003656b35302",
+      "historical_file": "wf_6be35709-847_recherche_recruteurs_aa519003.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "chercheur_web_metier",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "7 (Bash, Grep, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "run_command (rg)",
+          "orchestrator_schema_validator",
+          "lookup_skill",
+          "browse",
+          "google_search",
+          "write_to_file",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-41_recherche_sites-primes_a16c0721",
+      "index": 41,
+      "historical_label": "recherche:sites-primes",
+      "historical_hash": "a16c07218708bc178",
+      "historical_file": "wf_6be35709-847_recherche_sites-primes_a16c0721.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "chercheur_web_metier",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "6 (Bash, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "orchestrator_schema_validator",
+          "lookup_skill",
+          "browse",
+          "google_search",
+          "write_to_file",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-42_recherche_techniques-3d_a96838fd",
+      "index": 42,
+      "historical_label": "recherche:techniques-3d",
+      "historical_hash": "a96838fd1d8911fd2",
+      "historical_file": "wf_6be35709-847_recherche_techniques-3d_a96838fd.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "ingenieur_3d",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "9 (Bash, Edit, Grep, Read, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "replace_file_content",
+          "run_command (rg)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "lookup_skill",
+          "browse",
+          "google_search",
+          "write_to_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-43_recherche_transformations_a779024e",
+      "index": 43,
+      "historical_label": "recherche:transformations",
+      "historical_hash": "a779024e2acd64786",
+      "historical_file": "wf_6be35709-847_recherche_transformations_a779024e.md",
+      "workflow_parent": "wf_6be35709-847",
+      "phase": "Grande lecture",
+      "archetype": "chercheur_web_metier",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "8 (Bash, Edit, Grep, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "replace_file_content",
+          "run_command (rg)",
+          "orchestrator_schema_validator",
+          "lookup_skill",
+          "browse",
+          "google_search",
+          "write_to_file",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "On va dire que c'est on petit déjeuner royale avant que tu commences à construire ces châteaux divins."
+    },
+    {
+      "id": "AG-44_carte_coque_a3398023",
+      "index": 44,
+      "historical_label": "carte:coque",
+      "historical_hash": "a33980236a93b3ee9",
+      "historical_file": "wf_88ff0199-cd7_carte_coque_a3398023.md",
+      "workflow_parent": "wf_88ff0199-cd7",
+      "phase": "Cartographie",
+      "archetype": "architecte_ui_css",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "2 (Bash, Read)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "GO"
+    },
+    {
+      "id": "AG-45_carte_veille_ae7e3362",
+      "index": 45,
+      "historical_label": "carte:veille",
+      "historical_hash": "ae7e33626b7d987aa",
+      "historical_file": "wf_88ff0199-cd7_carte_veille_ae7e3362.md",
+      "workflow_parent": "wf_88ff0199-cd7",
+      "phase": "Cartographie",
+      "archetype": "cartographe_code",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Bash, Grep, Read)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "run_command (rg)",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "GO"
+    },
+    {
+      "id": "AG-46_ressources-createurs_ac9de629",
+      "index": 46,
+      "historical_label": "ressources-createurs",
+      "historical_hash": "ac9de629f859e0b73",
+      "historical_file": "wf_a611d28e-aff_ressources-createurs_ac9de629.md",
+      "workflow_parent": "wf_a611d28e-aff",
+      "phase": "Ressources des créateurs",
+      "archetype": "artisan_visuel",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "8 (Grep, PowerShell, Read, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (rg)",
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "lookup_skill",
+          "browse",
+          "google_search",
+          "write_to_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "pour gagner du temps repère bien la liste de skill ou compétence qui t'intéresses retiens le nom de l'auteur regarde mes interactions avec lui tu pourras + facilement trouver ce que tu cherches"
+    },
+    {
+      "id": "AG-47_lot_001_afa4195b",
+      "index": 47,
+      "historical_label": "lot:001",
+      "historical_hash": "afa4195b16bf4767a",
+      "historical_file": "wf_b3e09533-133_lot_001_afa4195b.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"001\"."
+    },
+    {
+      "id": "AG-48_lot_002_a2ae1acf",
+      "index": 48,
+      "historical_label": "lot:002",
+      "historical_hash": "a2ae1acf93fae96cf",
+      "historical_file": "wf_b3e09533-133_lot_002_a2ae1acf.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"002\"."
+    },
+    {
+      "id": "AG-49_lot_003_a8614771",
+      "index": 49,
+      "historical_label": "lot:003",
+      "historical_hash": "a8614771e5c7b551e",
+      "historical_file": "wf_b3e09533-133_lot_003_a8614771.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"003\"."
+    },
+    {
+      "id": "AG-50_lot_004_acf6635e",
+      "index": 50,
+      "historical_label": "lot:004",
+      "historical_hash": "acf6635ef7fa179eb",
+      "historical_file": "wf_b3e09533-133_lot_004_acf6635e.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"004\"."
+    },
+    {
+      "id": "AG-51_lot_005_a61df527",
+      "index": 51,
+      "historical_label": "lot:005",
+      "historical_hash": "a61df52753e3e899b",
+      "historical_file": "wf_b3e09533-133_lot_005_a61df527.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"005\"."
+    },
+    {
+      "id": "AG-52_lot_006_a4e8b4a7",
+      "index": 52,
+      "historical_label": "lot:006",
+      "historical_hash": "a4e8b4a7da513380e",
+      "historical_file": "wf_b3e09533-133_lot_006_a4e8b4a7.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"006\"."
+    },
+    {
+      "id": "AG-53_lot_007_a62ceec4",
+      "index": 53,
+      "historical_label": "lot:007",
+      "historical_hash": "a62ceec4b810daf41",
+      "historical_file": "wf_b3e09533-133_lot_007_a62ceec4.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"007\"."
+    },
+    {
+      "id": "AG-54_lot_008_adccc437",
+      "index": 54,
+      "historical_label": "lot:008",
+      "historical_hash": "adccc4373ad841043",
+      "historical_file": "wf_b3e09533-133_lot_008_adccc437.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"008\"."
+    },
+    {
+      "id": "AG-55_lot_009_a54d94d5",
+      "index": 55,
+      "historical_label": "lot:009",
+      "historical_hash": "a54d94d5f813fde1d",
+      "historical_file": "wf_b3e09533-133_lot_009_a54d94d5.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"009\"."
+    },
+    {
+      "id": "AG-56_lot_010_ad570335",
+      "index": 56,
+      "historical_label": "lot:010",
+      "historical_hash": "ad5703352d3833210",
+      "historical_file": "wf_b3e09533-133_lot_010_ad570335.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"010\"."
+    },
+    {
+      "id": "AG-57_lot_011_a9a353c1",
+      "index": 57,
+      "historical_label": "lot:011",
+      "historical_hash": "a9a353c12b22c62ef",
+      "historical_file": "wf_b3e09533-133_lot_011_a9a353c1.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"011\"."
+    },
+    {
+      "id": "AG-58_lot_012_a108ed59",
+      "index": 58,
+      "historical_label": "lot:012",
+      "historical_hash": "a108ed593575dd0b0",
+      "historical_file": "wf_b3e09533-133_lot_012_a108ed59.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Lecture des lots",
+      "archetype": "extracteur_reels_ocr",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (Glob, Read, StructuredOutput)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command (find/glob)",
+          "view_file",
+          "orchestrator_schema_validator",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Renvoie lot = \"012\"."
+    },
+    {
+      "id": "AG-59_verif_1_6_a76ae7f6",
+      "index": 59,
+      "historical_label": "verif:1/6",
+      "historical_hash": "a76ae7f61f484263c",
+      "historical_file": "wf_b3e09533-133_verif_1_6_a76ae7f6.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Verification",
+      "archetype": "auditeur_qualite",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (ToolSearch, WebFetch, WebSearch)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "lookup_skill",
+          "browse",
+          "google_search",
+          "run_command",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "]"
+    },
+    {
+      "id": "AG-60_verif_2_6_a92e5c4b",
+      "index": 60,
+      "historical_label": "verif:2/6",
+      "historical_hash": "a92e5c4bfb750c965",
+      "historical_file": "wf_b3e09533-133_verif_2_6_a92e5c4b.md",
+      "workflow_parent": "wf_b3e09533-133",
+      "phase": "Verification",
+      "archetype": "auditeur_qualite",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "3 (ToolSearch, WebFetch, WebSearch)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "lookup_skill",
+          "browse",
+          "google_search",
+          "run_command",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "]"
+    },
+    {
+      "id": "AG-61_ressources-messages_a64c2aee",
+      "index": 61,
+      "historical_label": "ressources-messages",
+      "historical_hash": "a64c2aeea1ffede9d",
+      "historical_file": "wf_b7a1d352-86d_ressources-messages_a64c2aee.md",
+      "workflow_parent": "wf_b7a1d352-86d",
+      "phase": "Ressources des messages",
+      "archetype": "artisan_visuel",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "5 (Read, ToolSearch, WebFetch, WebSearch, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "view_file",
+          "lookup_skill",
+          "browse",
+          "google_search",
+          "write_to_file",
+          "run_command"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": false
+      },
+      "adapted_instructions": "Réessayez"
+    },
+    {
+      "id": "AG-62_carte_atelier_ad59dca8",
+      "index": 62,
+      "historical_label": "carte:atelier",
+      "historical_hash": "ad59dca809a200441",
+      "historical_file": "wf_becc4818-1a1_carte_atelier_ad59dca8.md",
+      "workflow_parent": "wf_becc4818-1a1",
+      "phase": "Cartographie",
+      "archetype": "cartographe_code",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "2 (Bash, Read)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "view_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "Réessayez"
+    },
+    {
+      "id": "AG-63_carte_coque_a862f46c",
+      "index": 63,
+      "historical_label": "carte:coque",
+      "historical_hash": "a862f46c39123755a",
+      "historical_file": "wf_becc4818-1a1_carte_coque_a862f46c.md",
+      "workflow_parent": "wf_becc4818-1a1",
+      "phase": "Cartographie",
+      "archetype": "architecte_ui_css",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "Réessayez"
+    },
+    {
+      "id": "AG-64_carte_veille_a06f6ce7",
+      "index": 64,
+      "historical_label": "carte:veille",
+      "historical_hash": "a06f6ce73c7efa94e",
+      "historical_file": "wf_becc4818-1a1_carte_veille_a06f6ce7.md",
+      "workflow_parent": "wf_becc4818-1a1",
+      "phase": "Cartographie",
+      "archetype": "cartographe_code",
+      "claude_reference": {
+        "model": "opus",
+        "tools": "4 (Bash, Read, StructuredOutput, Write)"
+      },
+      "gemini_operational": {
+        "model_primary": "pro",
+        "model_fallback": "flash",
+        "tier": "high_reasoning",
+        "native_tools": [
+          "run_command",
+          "view_file",
+          "orchestrator_schema_validator",
+          "write_to_file"
+        ],
+        "quota_budget_category": "high"
+      },
+      "environment": {
+        "os": "linux-ubuntu-24.04",
+        "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+        "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+        "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+        "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+      },
+      "permissions": {
+        "allow_git_write": false,
+        "allow_original_mutation": false,
+        "beta_mode_only": true,
+        "sandbox_read_only": true
+      },
+      "adapted_instructions": "Réessayez"
+    }
+  ]
+}

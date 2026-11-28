@@ -1,0 +1,43 @@
+{
+  "id": "AG-05_visuels_ciels_a5128f7e",
+  "index": 5,
+  "historical_label": "visuels:ciels",
+  "historical_hash": "a5128f7ef199ba938",
+  "historical_file": "wf_4f65bef4-0f0_visuels_ciels_a5128f7e.md",
+  "workflow_parent": "wf_4f65bef4-0f0",
+  "phase": "Fabrication",
+  "archetype": "artisan_visuel",
+  "claude_reference": {
+    "model": "opus",
+    "tools": "7 (Bash, Read, ToolSearch, Write, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__balance, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__generate_image, mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__models_explore)"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "view_file",
+      "lookup_skill",
+      "write_to_file",
+      "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__balance",
+      "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__generate_image",
+      "adapter_mcp__b7994bb2-75cc-435c-b2e8-1773b14bcf06__models_explore"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Réessayez"
+}
