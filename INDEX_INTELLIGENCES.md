@@ -90,12 +90,16 @@ flowchart TD
 ---
 
 ### 7. 🎬 `07_cinematiques_et_laboratoire_visuel` — Shaders, Sakuga & Laboratoire IA
-*L'encyclopédie des 101 archives visuelles, formules mathématiques et dynamiques cinématiques (756 Mo catalogués).*
+*L'encyclopédie des 102 archives visuelles, formules mathématiques et dynamiques cinématiques (759 Mo préservés et hébergés).*
+- 📁 **Coffre Privé Google Drive** : [KAMI_COFFRE_102_VIDEOS_ORIGINALES](https://drive.google.com/drive/folders/1ksTMNrZxmmwL-_yKjFXLlanpB8PWsCow) *(Accessible indépendamment de tout environnement local)*
+- 📦 **Archive Maîtresse Complète (756 Mo ZIP)** : [wetransfer_videos_793mb.zip](https://drive.google.com/file/d/1Je-Vpmmpkf47zhXRX2vRWvV7l9U-mmG7/view?usp=drivesdk)
+- 🛠️ **Feuille de Route d’Exploitation Astra** : [`FEUILLE_DE_ROUTE_ASTRA.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/FEUILLE_DE_ROUTE_ASTRA.md) (Matrice 3 niveaux : Immédiat, Reverse-Engineering, Inspirations).
 - **Sommaire & Catalogue Exhaustif** : [`INDEX_CINEMATIQUES.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/INDEX_CINEMATIQUES.md) & [`manifeste_101_ressources.json`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_101_ressources.json).
-- **Forge WebGL & Interfaces Liquides** : [`01_forge_webgl_et_liquid_glass.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md) (Verre raytracé Claude Code, sidebar liquide, Astra framework, 244 shaders pixelfx).
+- **Forge WebGL & Interfaces Liquides** : [`01_forge_webgl_et_liquid_glass.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md) (Verre raytracé Claude Code, Voronoi 3D shattering, sidebar liquide, Astra framework, 244 shaders pixelfx).
 - **Sakuga 2D & Acting 24 ips** : [`02_sakuga_et_decoupage_24ips.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/02_sakuga_et_decoupage_24ips.md) (Chorégraphies au trait, smear frames Blue Lock, anticipations et impact frames).
 - **Cymatique & Fréquences Harmoniques** : [`03_cymatique_et_ondes_frequentielles.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/03_cymatique_et_ondes_frequentielles.md) (Figures de Chladni, 432Hz Pythagore, 528Hz, nombre d'or 1.618).
 - **Multi-Agents & Percées DeepMind** : [`04_multi_agents_et_agi_deepmind.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/04_multi_agents_et_agi_deepmind.md) (Expérience des 4 cités autonomes, raisonnement continu DeepMind).
+- **Galerie Visuelle** : [`05_planche_contact_visuelle.md`](file:///home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/05_planche_contact_visuelle.md) (6 planches de contact par secteur).
 
 ---
 
