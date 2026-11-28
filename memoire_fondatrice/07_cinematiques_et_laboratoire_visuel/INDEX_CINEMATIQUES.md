@@ -1,132 +1,128 @@
 # 🎬 SECTEUR 07 · CINÉMATIQUES, LABORATOIRE VISUEL & FORGE MULTIMODALE
 
-> **« Rends tout accessible aux intelligences : comprendre leur histoire, leur physique et leur géométrie avant de décider comment les exploiter. »**
+> **« L’indexation ne remplace pas la conservation : chaque ressource possède son empreinte cryptographique SHA-256, son analyse technique approfondie et son statut de faisabilité (technologie exploitable vs inspiration visuelle). »**
 
-Ce secteur regroupe l'indexation exhaustive des **101 archives visuelles et cinématiques** issues du coffre WeTransfer `Google Deepmind vient de franchir l’impossible !` (756 Mo au total).
-Chaque ressource est décortiquée selon sa valeur pour le Sanctuaire de KAMI, ses ambiances (Nexus, Glace, Sakura, Bureau) et le profil d'animation 2D de Joanna Albert.
+Ce secteur est le hub d’ingénierie créative pour **Astra**, **Claude Code**, **Neon** et **Argon** afin d’alimenter KAMI BÊTA et Dark Kami.
 
-## 🧭 Sommaire des Dossiers d'Exploitation Technique
-- [`01_forge_webgl_et_liquid_glass.md`](01_forge_webgl_et_liquid_glass.md) : Interfaces en verre liquide raytracé, frameworks 3D WebGL (Astra), scripts Python ASCII & 244 shaders pixelfx.
-- [`02_sakuga_et_decoupage_24ips.md`](02_sakuga_et_decoupage_24ips.md) : Dynamique de combat, chorégraphies Sakuga, acting 24 ips (Blue Lock, Gojo vs Sukuna, hand-to-hand).
-- [`03_cymatique_et_ondes_frequentielles.md`](03_cymatique_et_ondes_frequentielles.md) : Résonances harmoniques (432Hz / 528Hz), figures de Chladni, nombre d'or (1.618) et fractales procédurales.
-- [`04_multi_agents_et_agi_deepmind.md`](04_multi_agents_et_agi_deepmind.md) : Percées Google DeepMind, simulations de villes autonomes multi-agents et auto-défense algorithmique.
-- [`manifeste_101_ressources.json`](manifeste_101_ressources.json) : Base de données machine intégrale des 101 ressources.
-
----
-
-## 📊 Répartition Statistique des 101 Fichiers
-
-- **IA Avancée, Multi-Agents & Révolution DeepMind** : 3 fichiers
-- **Forge WebGL, Interfaces Liquides & Creative Dev** : 17 fichiers
-- **Sakuga, Animation 2D & Acting 24 ips** : 17 fichiers
-- **VFX, Motion Graphics & Expérimentations Visuelles** : 34 fichiers
-- **Cymatique, Fréquences, Géométrie Sacrée & Shaders** : 20 fichiers
-- **Clips Expérimentaux HuggingFace GenAI** : 10 fichiers
+## 🧭 Sommaire des Dossiers Techniques & Recettes
+- [`01_forge_webgl_et_liquid_glass.md`](01_forge_webgl_et_liquid_glass.md) : **[Astra & Claude Code]** Shaders de verre liquide raytracé, pipeline PostProcessing Three.js, framework 3D et 244 shaders pixelfx.
+- [`02_sakuga_et_decoupage_24ips.md`](02_sakuga_et_decoupage_24ips.md) : **[Animation 2D Studio]** Décomposition dynamique 24 ips (Blue Lock, Gojo vs Sukuna), smear frames et feuille d’exposition Joanna Albert.
+- [`03_cymatique_et_ondes_frequentielles.md`](03_cymatique_et_ondes_frequentielles.md) : **[Neon]** Moteur audio-visuel réactif (432Hz / 528Hz), équation de Chladni sous Web Audio API et géométrie dorée.
+- [`04_multi_agents_et_agi_deepmind.md`](04_multi_agents_et_agi_deepmind.md) : **[Argon]** Raisonnement continu DeepMind, garde-fous multi-agents (Loi Fondatrice Nexus) et tourelles d’auto-défense algorithmique.
+- [`05_planche_contact_visuelle.md`](05_planche_contact_visuelle.md) : Planches de contact globales et galerie des miniatures par catégorie.
+- [`manifeste_101_ressources.json`](manifeste_101_ressources.json) : Base de données machine intégrale (empreintes SHA-256, codecs, fps, dimensions, repos et recettes d’intégration).
 
 ---
 
-## 🗂️ Catalogue Exhaustif des Ressources
+## 📊 Synthèse d’Exploitabilité des 101 Fichiers
 
-| ID | Titre / Fichier | Catégorie | Poids | Destination / Exploitation KAMI |
-|:---|:---|:---|:---|:---|
-| `res_001` | **4 IA, 4 villes, 15 jours sans aucun humain 👀Grok - 183 crimes, et plus un seul agent en vie au .mp4** | IA Avancée, Multi-Agents & Révolution DeepMind | 15.2 Mo | Intelligence Collective & Sentinel |
-| `res_002` | **A dark glass sidebar whose accent bar stretches like liquid between items, and every item flies  (1).mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 1.23 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_003` | **A dark glass sidebar whose accent bar stretches like liquid between items, and every item flies .mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 1.23 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_004` | **A perfect loop. How many times did you watch it 👇#satisfying #oddlysatisfying #loop #animation .mp4** | Sakuga, Animation 2D & Acting 24 ips | 0.61 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_005` | **AQN0oPvbkPxa1ST4yj38YnO91yiiXPgZCDHs-k1jSJOWRbur5kETnYkXvXSpv2og-5rCEW81-0ii9fZEpPse9FYFvuNwlYkN.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 9.08 Mo | VFX & Expérimentations |
-| `res_006` | **AQNQhNy3BcTzwqWat24gW72HCBLR6yknnJaupZ_LxtTdxsjoc3bQ0NPDiOjSWirFROwo-zUEQO67tzMQst2gKCj4J2zxUvKG.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 6.75 Mo | VFX & Expérimentations |
-| `res_007` | **AQO5trNcu6BJff5Ru9o4HTLyXXSkZEIqiatDkWbNJaT-QbumIkvKOIAosjODRxaYqBmUHVomHOZbMiIwBJHC9Sp1HCEcrxJX.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 13.17 Mo | VFX & Expérimentations |
-| `res_008` | **AQP6UY_HlLtQFZv-e4gwG7dSg5zYX_DwUD5ATPpHTPE_4rSt50PKWlIFvm6a8uk7Kz6MZfZMed9PCYOvBVg_eCRN2ibcXTcV.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 8.8 Mo | VFX & Expérimentations |
-| `res_009` | **Alors ça c’est terrifiant 🤯 #claude #chatgpt #telephone #iphone.mp4** | IA Avancée, Multi-Agents & Révolution DeepMind | 8.63 Mo | Intelligence Collective & Sentinel |
-| `res_010` | **BLUELOCK ANIMATION CAP293 (ANIMATION).mp4** | Sakuga, Animation 2D & Acting 24 ips | 17.68 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_011` | **Bloom 🌸 #cinema4d #motion #gradients #animation #loop.mp4** | Sakuga, Animation 2D & Acting 24 ips | 4.98 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_012` | **Bluelock 293 yoichi isagi Last goal versus PXG.mp4** | Sakuga, Animation 2D & Acting 24 ips | 3.01 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_013` | **Bubble bath #Cinema4d #gradient #animation #proceduralart.mp4** | Sakuga, Animation 2D & Acting 24 ips | 8.69 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_014` | **Built a small auto-defense system in Python ⚙️🎯Each turret scans its lane, selects the nearest .mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 0.97 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_015` | **CHRONO VEIL - THE ARCHITECTURE OF TIMETime doesnt just pass. It transforms.A universe of lumino.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 5.95 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_016` | **Choreography hand to hand practice#2danimation #sakuga #handdrawn #choreography #rkgk.mp4** | Sakuga, Animation 2D & Acting 24 ips | 1.6 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_017` | **Claude Code made every frame of this liquid glass reel from code, with real ray-traced 3D glass .mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 1.08 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_018` | **Colour picker trend #arttrends #trendingart.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 0.3 Mo | VFX & Expérimentations |
-| `res_019` | **Comment the word “BUILD” for a full in depth guide on how to make interactive websites just like.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 2.76 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_020` | **Comment ‘Astra’ to receive the exact framework I use to create 3D websites!Your online presence .mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 2.05 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_021` | **Comprenez lInfini de Gojo #anime #jujutsukaisen #gojo.mp4** | Sakuga, Animation 2D & Acting 24 ips | 5.04 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_022` | **Countdown Part 1 — 3, 2, 1, GO, shown six different ways.カウントダウンの演出 その1。同じ 3・2・1・GO でも、出し方で緊張感が変.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 0.53 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_023` | **Disco balls #cinema4d #animation #gradients #proceduralart #motion.mp4** | Sakuga, Animation 2D & Acting 24 ips | 7.42 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_024` | **EchoPepperPlops 1K335#electronicmusic #experimentalvideo https---henriroger.com-.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 4.5 Mo | VFX & Expérimentations |
-| `res_025` | **EchoPepperPlops 1K60#electronicmusicYoutube Playlist https---shorturl.at-Cg.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 5.35 Mo | VFX & Expérimentations |
-| `res_026` | **EchoPepperPlops 1K97#electronicmusic #experimentalvideo Youtube Playlist https---shorturl.at-C.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 4.47 Mo | VFX & Expérimentations |
-| `res_027` | **Enter the Spectrum 🌀A realtime audio-visual experiment where you can float through WebGL gradie.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 2.05 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_028` | **From Eple by Röyksopp.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 23.63 Mo | VFX & Expérimentations |
-| `res_029` | **GREY SHRIKE THRUSH Visual Bird Sound 🐦 Philip Island Australia 🇦🇺 #sidefxhoudini #synesthesia.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 1.54 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_030` | **Get ready for epic stickman fights, powerful sword battles and action-packed animations.#StickWa.mp4** | Sakuga, Animation 2D & Acting 24 ips | 4.58 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_031` | **Get this Wallpaper... Link in Bio ✨ 💖 .#wallpapers #colorfull #opticalart #music #digitalart.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 2.09 Mo | VFX & Expérimentations |
-| `res_032` | **Get this Wallpaper.... Link in Bio ✨💕 .#colorfull #music #wallpapers #fractals.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 3.04 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_033` | **Get this as Wallpaper... Link in Bio 💖✨ .#music #mandala #color #wallpaper #digitalart.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 4.56 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_034` | **Google Deepmind vient de franchir l’impossible !.mp4** | IA Avancée, Multi-Agents & Révolution DeepMind | 7.87 Mo | Intelligence Collective & Sentinel |
-| `res_035` | **Gravity has doors. Every comet here is trying to leave the planet, and there are only two ways o.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 7.71 Mo | VFX & Expérimentations |
-| `res_036` | **Hello (Sound on 🙃)#psybass #trippyart #psychedelicart #dubstep #flow.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 6.83 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_037` | **How do games make cards reveal feel epic ✨Ever opened a pack  and it felt dull No problem here’s.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 3.67 Mo | VFX & Expérimentations |
-| `res_038` | **I might -- by ariiolib - @a3zakm11 --#visual #edit #aftereffects #y2k #metalheart.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 6.32 Mo | VFX & Expérimentations |
-| `res_039` | **If this is your first time viewing stereoscopic art, start with your phone very close to your fa.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 5.97 Mo | VFX & Expérimentations |
-| `res_040` | **Infinite complexity hidden inside a simple equation. ♾️✨Welcome to the mesmerizing world of the .mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 10.59 Mo | VFX & Expérimentations |
-| `res_041` | **Interactive Tennis Ball Ui 🎾Follow for more @code_x_sg Comment “Code” for source code 🧑🏻_💻!!.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 0.8 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_042` | **Lady Gaga - Judas [Sukuna Vs Satoru Gojo] Lyrics Englis - Español..mp4** | Sakuga, Animation 2D & Acting 24 ips | 23.25 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_043` | **London at night, drawn in 315 lines of Python. 🇬🇧🌉Big Ben (the clock really tells the time), .mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 3.78 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_044` | **Long before anyone argued about tuning, this number was already being counted.Grímnismál gives V.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 13.72 Mo | VFX & Expérimentations |
-| `res_045` | **Macro ink explosions, filmed inside Petri dishes under volumetric lighting.A series of fast, imm.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 11.72 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_046` | **Mental Breakdown Animation TestA work-in-progress animation for UNREASON X.#UNREASONX #GameDev #.mp4** | Sakuga, Animation 2D & Acting 24 ips | 2.13 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_047` | **Motion Graphics - After Effects Animated Gradient Music- Go Slowly - In Rainbow - Radiohead.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 1.91 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_048` | **NAGIS 5-STAGE FAKE VOLLEY - Bastard Munchen vs. Manshine City - NELTrack is called FLOORS MUST .mp4** | Sakuga, Animation 2D & Acting 24 ips | 30.0 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_049` | **Part 2 - Sukunas Blade Reaches Gojo - 🔥🥶 Gojo Vs SukunaJjk Fan Animation 🔥#jujutsukaisen #ju.mp4** | Sakuga, Animation 2D & Acting 24 ips | 8.16 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_050` | **Première réunion avec mes nouveaux collègues après avoir licencié toute la boîte.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 2.69 Mo | VFX & Expérimentations |
-| `res_051` | **STOP SCROLLING! 👀✨ What if sound could create patterns you’ve never imaginedThis is CYMATICS — .mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 9.5 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_052` | **Sampled from スカーレット警察のゲットーパトロール24時 by IOSYSOriginal composition by ZUN - Team Shanghai Alice..mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 1.83 Mo | VFX & Expérimentations |
-| `res_053` | **Sharingan eye edit 💥 #oc #digitalart #originalcharacter #naruto #clipstudiopaint.mp4** | Sakuga, Animation 2D & Acting 24 ips | 1.29 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_054` | **Slice — Chrome Extensionhttps---chromewebstore.google.com-detail-slice-bccfkhominfnpbioppakcajop.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 4.46 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_055` | **Slipjoint Moonpool.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 9.46 Mo | VFX & Expérimentations |
-| `res_056` | **Stop saying make it look premium. Say the name.Backgrounds Part 1 — six backgrounds, six names.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 0.77 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_057` | **Sukuna vs Jujutsu kaisen....1997년 개봉한 영화 Titanic은 잭과 로즈의 운명적인 사랑을 통해 비극 속에서도 오래 남는 감정의 깊이를 보여주는.mp4** | Sakuga, Animation 2D & Acting 24 ips | 21.76 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_058` | **TVアニメ 『佐々木とピーちゃん Season2』 第1 話は1時間スペシャル! 新キャラクターのキャストが解禁! さらにOP主題歌&メインPVも公開!.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 10.31 Mo | VFX & Expérimentations |
-| `res_059` | **Take 10 seconds for yourself. 🌿Put on headphones, take a slow deep breath, and let the 432Hz fr.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 9.18 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_060` | **Teleport Part 2- six more ways to vanish and reappear. 2–4 read as tech, 1, 5 and 6 as raw speed.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 0.55 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_061` | **The architecture of a psychedelic collapse..mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 79.29 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_062` | **Tokyo at night, drawn entirely with Python and ASCII characters 🗼🌙A crescent moon rises over M.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 2.51 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_063` | **VID-20250112-WA0012.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 7.42 Mo | VFX & Expérimentations |
-| `res_064` | **Video by marcocido.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 48.43 Mo | VFX & Expérimentations |
-| `res_065` | **Viewport Vs Render 🎬Into the void. 🌌A loop of light and particles, built in Cinema 4D and rend.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 2.23 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_066` | **WHERE DO YOU FEEL THIS VIBRATION 👀✨Don’t just watch the cymatics — feel the sound.Put on your h.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 4.16 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_067` | **What if gravity switched off for 5 seconds 🌍 Rush hour, one crosswalk, five seconds without the.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 7.74 Mo | VFX & Expérimentations |
-| `res_068` | **What if the sound you create could reveal its own visual languageThis sound was created in Bitwi.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 2.47 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_069` | **What if you were 1 trillion times faster Light speed stops you first 🔥 #whatif #physics.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 9.27 Mo | VFX & Expérimentations |
-| `res_070` | **Why do sunflowers, pine cones and perfect solids all obey the same number — 1.618#goldenratio #f.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 4.15 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_071` | **Write me for the code. ⚡Some Of Us Have To Fall To Learn How To Fly.⚡ 🪽He was made of light,unt.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 0.79 Mo | VFX & Expérimentations |
-| `res_072` | **Your brain decides which way this turns.Can you reverse the spin #OpticalIllusion #ReverseSpin.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 5.48 Mo | VFX & Expérimentations |
-| `res_073` | **[HDR - no AI] An endless cat & mouse chase through a multi-dimensional warp zone while guitars w.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 23.52 Mo | VFX & Expérimentations |
-| `res_074` | **[HDR - no ai] Back at it feeding your eyes the tastiest vivid colors your screen can display, em.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 22.31 Mo | VFX & Expérimentations |
-| `res_075` | **[HDR - not AI] MY BROKEN RTX 5090 IS FINALLY REPLACED AND READY TO RENDER MORE  OF MY ART AND WO.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 7.64 Mo | VFX & Expérimentations |
-| `res_076` | **corner cut 3d#generativeart.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 0.73 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_077` | **corrupted -- 07 windows 98 polar grid mapping #aftereffects #motiongraphics #vfx #glitchart #bso.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 5.06 Mo | VFX & Expérimentations |
-| `res_078` | **crucian carpHankkofloppe by Wighnomy BrothersThis work is based on ギンブナ 🐟 CT scan 🦴 Crucian.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 2.59 Mo | VFX & Expérimentations |
-| `res_079` | **ego deathSong- ego~death_chapter333 by @paxenimzi This was an older project, one of my favs tho .mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 9.43 Mo | VFX & Expérimentations |
-| `res_080` | **head sliceMusic- Monkeys Spinning Monkeys by Kevin MacLeodSource- https---incompetech.comLicense.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 5.15 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_081` | **hf_20261111_125001_5ae8a80e-4dc7-4573-97f7-74928b63ceb5.mp4** | Clips Expérimentaux HuggingFace GenAI | 7.94 Mo | Laboratoire GenAI & Transitions |
-| `res_082` | **hf_20261111_153904_9c280f95-4da1-4f2e-b6fd-3568571c196f.mp4** | Clips Expérimentaux HuggingFace GenAI | 4.15 Mo | Laboratoire GenAI & Transitions |
-| `res_083` | **hf_20261112_063633_b8bddf0f-502f-4d36-ae1e-b4e2f1e1831e.mp4** | Clips Expérimentaux HuggingFace GenAI | 1.56 Mo | Laboratoire GenAI & Transitions |
-| `res_084` | **hf_20261112_065003_d53b599e-5470-4228-bbb9-b6525c63da0c.mp4** | Clips Expérimentaux HuggingFace GenAI | 3.67 Mo | Laboratoire GenAI & Transitions |
-| `res_085` | **hf_20261112_065819_d7573b51-9f56-4aa0-b025-7388d2cae4e9.mp4** | Clips Expérimentaux HuggingFace GenAI | 1.44 Mo | Laboratoire GenAI & Transitions |
-| `res_086` | **hf_20261112_070640_fec2685d-e2e2-4276-a9c9-636359a35bc7.mp4** | Clips Expérimentaux HuggingFace GenAI | 1.56 Mo | Laboratoire GenAI & Transitions |
-| `res_087` | **hf_20261112_094931_4e62b50c-4fdf-48e1-8d79-0433274b32c7.mp4** | Clips Expérimentaux HuggingFace GenAI | 9.89 Mo | Laboratoire GenAI & Transitions |
-| `res_088` | **hf_20261112_163624_9fbd98a9-2a5f-465a-8f10-bbfad961d26e.mp4** | Clips Expérimentaux HuggingFace GenAI | 3.17 Mo | Laboratoire GenAI & Transitions |
-| `res_089` | **hf_20261112_174706_0f74464e-2259-4b4e-a85e-f9c1238d7d4c.mp4** | Clips Expérimentaux HuggingFace GenAI | 1.95 Mo | Laboratoire GenAI & Transitions |
-| `res_090` | **hf_20261112_195809_31804c64-e0ab-4514-bd84-3c747793a32a (1).mp4** | Clips Expérimentaux HuggingFace GenAI | 11.92 Mo | Laboratoire GenAI & Transitions |
-| `res_091` | **pixelfx is a free, MIT-licensed library of 244 pixel art effects, and every one is a small piece.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 5.08 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_092` | **rage#generativeart.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 3.36 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_093` | **rose curve#generativeart #mathart.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 0.82 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_094` | **skeleton collapse3D Model- Skeleton by Diego Luján Garcíahttps---sketchfab.com-3d-models-skele.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 1.18 Mo | VFX & Expérimentations |
-| `res_095` | **will mappa cook.mp4** | Sakuga, Animation 2D & Acting 24 ips | 11.86 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_096` | **wip animblender 3.6.mp4** | Sakuga, Animation 2D & Acting 24 ips | 2.6 Mo | Feuille d’expo 24 ips & Calques Studio |
-| `res_097` | **yet another rose curvehttps---youtu.be-pn6g25bKu6A#generativeart #mathart.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 3.01 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_098` | **بس شوية كود ✨🐍....#foryou #جامعة_الحسين_بن_طلال #python #jordan.mp4** | Forge WebGL, Interfaces Liquides & Creative Dev | 5.63 Mo | Atelier 3D, Shaders & UI Glass |
-| `res_099` | **✨ Send this to yourself and lock in the energy.528 Hz is often called the frequency of transform.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 14.69 Mo | Cosmos, Ambiances & Audio WebGL |
-| `res_100` | **쓰다듬어도 결재는 안 빨라집니다.비서 마티니 · Dungeon of the YearAI-assisted art.#인디게임 #게임개발 #indiedev #gamedev.mp4** | VFX, Motion Graphics & Expérimentations Visuelles | 1.47 Mo | VFX & Expérimentations |
-| `res_101` | **🎧 WHAT IF SOUND COULD CHANGE THE WAY YOU EXPERIENCE SILENCE 🌊✨Have you ever wondered how sound.mp4** | Cymatique, Fréquences, Géométrie Sacrée & Shaders | 10.34 Mo | Cosmos, Ambiances & Audio WebGL |
+- ⚙️ **Technologies Directement Exploitables / Code & Shaders** : 13 ressources
+- 🎨 **Démonstrations Visuelles, Acting 2D & Inspirations Cinématiques** : 88 ressources
+
+---
+
+## 🗂️ Catalogue Cryptographique & Technique Exhaustif
+
+| ID | Miniature | Titre / Fichier | Statut | Résolution / FPS | Empreinte SHA-256 | Recette KAMI |
+|:---|:---|:---|:---|:---|:---|:---|
+| `res_001` | <img src="miniatures/res_001.webp" width="90" alt="res_001"/> | **4 IA, 4 villes, 15 jours sans aucun humain 👀G** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `4a52edc4...4451a6` | Structure d’arbitrage éthique et garde-fous (Loi Fondatrice Nexus) pour les sous... |
+| `res_002` | <img src="miniatures/res_002.webp" width="90" alt="res_002"/> | **A dark glass sidebar whose accent bar stretch** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `d3649aef...e8c510` | Appliquer un filtre SVG liquide feDisplacementMap et transition cubic-bezier(0.3... |
+| `res_003` | <img src="miniatures/res_003.webp" width="90" alt="res_003"/> | **A dark glass sidebar whose accent bar stretch** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `d3649aef...e8c510` | Appliquer un filtre SVG liquide feDisplacementMap et transition cubic-bezier(0.3... |
+| `res_004` | <img src="miniatures/res_004.webp" width="90" alt="res_004"/> | **A perfect loop. How many times did you watch ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `fce1bdce...826861` | Référence de fluidité et découpage pour Joanna Albert.... |
+| `res_005` | <img src="miniatures/res_005.webp" width="90" alt="res_005"/> | **AQN0oPvbkPxa1ST4yj38YnO91yiiXPgZCDHs-k1jSJOWR** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `5c556886...d5ce0b` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_006` | <img src="miniatures/res_006.webp" width="90" alt="res_006"/> | **AQNQhNy3BcTzwqWat24gW72HCBLR6yknnJaupZ_LxtTdx** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `441e81ae...f6fc09` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_007` | <img src="miniatures/res_007.webp" width="90" alt="res_007"/> | **AQO5trNcu6BJff5Ru9o4HTLyXXSkZEIqiatDkWbNJaT-Q** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `65cc7530...3e9314` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_008` | <img src="miniatures/res_008.webp" width="90" alt="res_008"/> | **AQP6UY_HlLtQFZv-e4gwG7dSg5zYX_DwUD5ATPpHTPE_4** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `d9626ab2...6616b2` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_009` | <img src="miniatures/res_009.webp" width="90" alt="res_009"/> | **Alors ça c’est terrifiant 🤯 #claude #chatgpt ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `4d89bafa...e1e9a4` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_010` | <img src="miniatures/res_010.webp" width="90" alt="res_010"/> | **BLUELOCK ANIMATION CAP293 (ANIMATION).mp4** | 🎭 *Inspiration* | `854x480` @ 30.0fps | `44cc17c3...e615c6` | Paramétrer la feuille d’exposition du profil Joanna Albert pour mettre en valeur... |
+| `res_011` | <img src="miniatures/res_011.webp" width="90" alt="res_011"/> | **Bloom 🌸 #cinema4d #motion #gradients #animati** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `698f92d6...dd71a8` | Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vi... |
+| `res_012` | <img src="miniatures/res_012.webp" width="90" alt="res_012"/> | **Bluelock 293 yoichi isagi Last goal versus PX** | 🎭 *Inspiration* | `640x358` @ 30.0fps | `d9641fde...a93242` | Paramétrer la feuille d’exposition du profil Joanna Albert pour mettre en valeur... |
+| `res_013` | <img src="miniatures/res_013.webp" width="90" alt="res_013"/> | **Bubble bath #Cinema4d #gradient #animation #p** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `2a63ebcf...e81a5a` | Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vi... |
+| `res_014` | <img src="miniatures/res_014.webp" width="90" alt="res_014"/> | **Built a small auto-defense system in Python ⚙** | ⚡ **Disponible** | `720x1280` @ 24.0fps | `0871c06e...3008c4` | Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour u... |
+| `res_015` | <img src="miniatures/res_015.webp" width="90" alt="res_015"/> | **CHRONO VEIL - THE ARCHITECTURE OF TIMETime do** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `2ec8b9a5...064ca3` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_016` | <img src="miniatures/res_016.webp" width="90" alt="res_016"/> | **Choreography hand to hand practice#2danimatio** | 🎭 *Inspiration* | `1280x720` @ 30.0fps | `25776d41...98fafc` | Référence de fluidité et découpage pour Joanna Albert.... |
+| `res_017` | <img src="miniatures/res_017.webp" width="90" alt="res_017"/> | **Claude Code made every frame of this liquid g** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `aad09348...4bf6ac` | Appliquer un filtre SVG liquide feDisplacementMap et transition cubic-bezier(0.3... |
+| `res_018` | <img src="miniatures/res_018.webp" width="90" alt="res_018"/> | **Colour picker trend #arttrends #trendingart.m** | 🎭 *Inspiration* | `1100x720` @ 30.0fps | `ae504968...62623c` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_019` | <img src="miniatures/res_019.webp" width="90" alt="res_019"/> | **Comment the word “BUILD” for a full in depth ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `4827d8fc...890fdd` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_020` | <img src="miniatures/res_020.webp" width="90" alt="res_020"/> | **Comment ‘Astra’ to receive the exact framewor** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `41925ef0...0f7311` | Standardiser la boucle de rendu Three.js d’Astrolabe.tsx avec Composer PostProce... |
+| `res_021` | <img src="miniatures/res_021.webp" width="90" alt="res_021"/> | **Comprenez lInfini de Gojo #anime #jujutsukais** | 🎭 *Inspiration* | `480x854` @ 30.0fps | `6f494a69...8c22cd` | Référence de fluidité et découpage pour Joanna Albert.... |
+| `res_022` | <img src="miniatures/res_022.webp" width="90" alt="res_022"/> | **Countdown Part 1 — 3, 2, 1, GO, shown six dif** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `211da37c...8086ef` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_023` | <img src="miniatures/res_023.webp" width="90" alt="res_023"/> | **Disco balls #cinema4d #animation #gradients #** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `524dbc66...2d7ff8` | Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vi... |
+| `res_024` | <img src="miniatures/res_024.webp" width="90" alt="res_024"/> | **EchoPepperPlops 1K335#electronicmusic #experi** | 🎭 *Inspiration* | `720x720` @ 25.0fps | `b9a0b492...96c1d9` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_025` | <img src="miniatures/res_025.webp" width="90" alt="res_025"/> | **EchoPepperPlops 1K60#electronicmusicYoutube P** | 🎭 *Inspiration* | `720x720` @ 30.0fps | `fda1e52a...0a06ff` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_026` | <img src="miniatures/res_026.webp" width="90" alt="res_026"/> | **EchoPepperPlops 1K97#electronicmusic #experim** | 🎭 *Inspiration* | `720x720` @ 30.0fps | `0b6dc0e7...15ac07` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_027` | <img src="miniatures/res_027.webp" width="90" alt="res_027"/> | **Enter the Spectrum 🌀A realtime audio-visual e** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `7396edc4...d63475` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_028` | <img src="miniatures/res_028.webp" width="90" alt="res_028"/> | **From Eple by Röyksopp.mp4** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `3612e56f...9fa845` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_029` | <img src="miniatures/res_029.webp" width="90" alt="res_029"/> | **GREY SHRIKE THRUSH Visual Bird Sound 🐦 Philip** | 🎭 *Inspiration* | `720x1280` @ 24.0fps | `b6643c2a...38a14c` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_030` | <img src="miniatures/res_030.webp" width="90" alt="res_030"/> | **Get ready for epic stickman fights, powerful ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `00f3cdf3...7c692d` | Référence de fluidité et découpage pour Joanna Albert.... |
+| `res_031` | <img src="miniatures/res_031.webp" width="90" alt="res_031"/> | **Get this Wallpaper... Link in Bio ✨ 💖 .#wallp** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `ae5af10a...034221` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_032` | <img src="miniatures/res_032.webp" width="90" alt="res_032"/> | **Get this Wallpaper.... Link in Bio ✨💕 .#color** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `d4a96a39...cc8eb1` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_033` | <img src="miniatures/res_033.webp" width="90" alt="res_033"/> | **Get this as Wallpaper... Link in Bio 💖✨ .#mus** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `770beea4...d59260` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_034` | <img src="miniatures/res_034.webp" width="90" alt="res_034"/> | **Google Deepmind vient de franchir l’impossibl** | ⚡ **Disponible** | `480x854` @ 30.0fps | `49dc0597...bd2f39` | Déployer la double vérification sur les connecteurs de veille pour éliminer 100%... |
+| `res_035` | <img src="miniatures/res_035.webp" width="90" alt="res_035"/> | **Gravity has doors. Every comet here is trying** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `526628bf...b15e3a` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_036` | <img src="miniatures/res_036.webp" width="90" alt="res_036"/> | **Hello (Sound on 🙃)#psybass #trippyart #psyche** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `7584787e...de249e` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_037` | <img src="miniatures/res_037.webp" width="90" alt="res_037"/> | **How do games make cards reveal feel epic ✨Eve** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `8c6ea280...0549e6` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_038` | <img src="miniatures/res_038.webp" width="90" alt="res_038"/> | **I might -- by ariiolib - @a3zakm11 --#visual ** | 🎭 *Inspiration* | `1276x718` @ 30.0fps | `64037a36...bca248` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_039` | <img src="miniatures/res_039.webp" width="90" alt="res_039"/> | **If this is your first time viewing stereoscop** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `4b2bcc2f...d8d099` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_040` | <img src="miniatures/res_040.webp" width="90" alt="res_040"/> | **Infinite complexity hidden inside a simple eq** | 🎭 *Inspiration* | `716x1274` @ 30.0fps | `d48c9106...84a726` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_041` | <img src="miniatures/res_041.webp" width="90" alt="res_041"/> | **Interactive Tennis Ball Ui 🎾Follow for more @** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `faae4fa7...995230` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_042` | <img src="miniatures/res_042.webp" width="90" alt="res_042"/> | **Lady Gaga - Judas [Sukuna Vs Satoru Gojo] Lyr** | 🎭 *Inspiration* | `640x360` @ 60.0fps | `add09f80...d84cc3` | Référence de fluidité et découpage pour Joanna Albert.... |
+| `res_043` | <img src="miniatures/res_043.webp" width="90" alt="res_043"/> | **London at night, drawn in 315 lines of Python** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `0ae6061b...ac4c33` | Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour u... |
+| `res_044` | <img src="miniatures/res_044.webp" width="90" alt="res_044"/> | **Long before anyone argued about tuning, this ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `6f1ce0d4...eaf40c` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_045` | <img src="miniatures/res_045.webp" width="90" alt="res_045"/> | **Macro ink explosions, filmed inside Petri dis** | 🎭 *Inspiration* | `720x1280` @ 25.0fps | `65583230...477a74` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_046` | <img src="miniatures/res_046.webp" width="90" alt="res_046"/> | **Mental Breakdown Animation TestA work-in-prog** | 🎭 *Inspiration* | `720x1280` @ 24.0fps | `e2101e87...e91cae` | Référence de fluidité et découpage pour Joanna Albert.... |
+| `res_047` | <img src="miniatures/res_047.webp" width="90" alt="res_047"/> | **Motion Graphics - After Effects Animated Grad** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `305ef8bb...6e4206` | Portage des bruits de Perlin et simplex en fragment shader WebGL pour le fond vi... |
+| `res_048` | <img src="miniatures/res_048.webp" width="90" alt="res_048"/> | **NAGIS 5-STAGE FAKE VOLLEY - Bastard Munchen v** | 🎭 *Inspiration* | `1280x720` @ 24.0fps | `827f1c5d...906d37` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_049` | <img src="miniatures/res_049.webp" width="90" alt="res_049"/> | **Part 2 - Sukunas Blade Reaches Gojo - 🔥🥶 Gojo** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `b07bfaf8...46eeae` | Référence de fluidité et découpage pour Joanna Albert.... |
+| `res_050` | <img src="miniatures/res_050.webp" width="90" alt="res_050"/> | **Première réunion avec mes nouveaux collègues ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `00ced92c...46d391` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_051` | <img src="miniatures/res_051.webp" width="90" alt="res_051"/> | **STOP SCROLLING! 👀✨ What if sound could create** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `36fc5b99...cff156` | Générer la forme géométrique Chladni en temps réel en fonction des sons ambiants... |
+| `res_052` | <img src="miniatures/res_052.webp" width="90" alt="res_052"/> | **Sampled from スカーレット警察のゲットーパトロール24時 by IOSYSOr** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `4db44435...3ec13b` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_053` | <img src="miniatures/res_053.webp" width="90" alt="res_053"/> | **Sharingan eye edit 💥 #oc #digitalart #origina** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `5b95d312...5791f4` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_054` | <img src="miniatures/res_054.webp" width="90" alt="res_054"/> | **Slice — Chrome Extensionhttps---chromewebstor** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `f62c7223...f862c8` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_055` | <img src="miniatures/res_055.webp" width="90" alt="res_055"/> | **Slipjoint Moonpool.mp4** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `92acff9c...c1b123` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_056` | <img src="miniatures/res_056.webp" width="90" alt="res_056"/> | **Stop saying make it look premium. Say the nam** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `bea0a148...52fddb` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_057` | <img src="miniatures/res_057.webp" width="90" alt="res_057"/> | **Sukuna vs Jujutsu kaisen....1997년 개봉한 영화 Tita** | 🎭 *Inspiration* | `1020x576` @ 30.0fps | `3c3df434...c93e78` | Référence de fluidité et découpage pour Joanna Albert.... |
+| `res_058` | <img src="miniatures/res_058.webp" width="90" alt="res_058"/> | **TVアニメ 『佐々木とピーちゃん Season2』 第1 話は1時間スペシャル! 新キャラ** | 🎭 *Inspiration* | `720x720` @ 30.0fps | `da178e56...a5ab9f` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_059` | <img src="miniatures/res_059.webp" width="90" alt="res_059"/> | **Take 10 seconds for yourself. 🌿Put on headpho** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `db66797b...7ad2b6` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_060` | <img src="miniatures/res_060.webp" width="90" alt="res_060"/> | **Teleport Part 2- six more ways to vanish and ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `b65848a8...2c987c` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_061` | <img src="miniatures/res_061.webp" width="90" alt="res_061"/> | **The architecture of a psychedelic collapse..m** | 🎭 *Inspiration* | `1280x720` @ 30.0fps | `46ef62bc...dbc484` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_062` | <img src="miniatures/res_062.webp" width="90" alt="res_062"/> | **Tokyo at night, drawn entirely with Python an** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `6ebc3197...0acd9a` | Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour u... |
+| `res_063` | <img src="miniatures/res_063.webp" width="90" alt="res_063"/> | **VID-20250112-WA0012.mp4** | 🎭 *Inspiration* | `384x848` @ 30.0fps | `3cad500b...8be792` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_064` | <img src="miniatures/res_064.webp" width="90" alt="res_064"/> | **Video by marcocido.mp4** | 🎭 *Inspiration* | `1920x1080` @ 24.0fps | `e502ab20...ef7deb` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_065` | <img src="miniatures/res_065.webp" width="90" alt="res_065"/> | **Viewport Vs Render 🎬Into the void. 🌌A loop of** | 🎭 *Inspiration* | `720x900` @ 30.0fps | `e127bd1a...558d13` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_066` | <img src="miniatures/res_066.webp" width="90" alt="res_066"/> | **WHERE DO YOU FEEL THIS VIBRATION 👀✨Don’t just** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `0b23ec6b...e2f3cf` | Générer la forme géométrique Chladni en temps réel en fonction des sons ambiants... |
+| `res_067` | <img src="miniatures/res_067.webp" width="90" alt="res_067"/> | **What if gravity switched off for 5 seconds 🌍 ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `6a557d47...4e619e` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_068` | <img src="miniatures/res_068.webp" width="90" alt="res_068"/> | **What if the sound you create could reveal its** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `d03f5b14...6a0b5b` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_069` | <img src="miniatures/res_069.webp" width="90" alt="res_069"/> | **What if you were 1 trillion times faster Ligh** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `05a05b63...377c77` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_070` | <img src="miniatures/res_070.webp" width="90" alt="res_070"/> | **Why do sunflowers, pine cones and perfect sol** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `8d0cc206...57d18b` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_071` | <img src="miniatures/res_071.webp" width="90" alt="res_071"/> | **Write me for the code. ⚡Some Of Us Have To Fa** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `838cd807...f84727` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_072` | <img src="miniatures/res_072.webp" width="90" alt="res_072"/> | **Your brain decides which way this turns.Can y** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `63f91661...90ffa9` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_073` | <img src="miniatures/res_073.webp" width="90" alt="res_073"/> | **[HDR - no AI] An endless cat & mouse chase th** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `d459566d...4e317a` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_074` | <img src="miniatures/res_074.webp" width="90" alt="res_074"/> | **[HDR - no ai] Back at it feeding your eyes th** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `553c8d88...45d289` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_075` | <img src="miniatures/res_075.webp" width="90" alt="res_075"/> | **[HDR - not AI] MY BROKEN RTX 5090 IS FINALLY ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `9aa92b3c...22976b` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_076` | <img src="miniatures/res_076.webp" width="90" alt="res_076"/> | **corner cut 3d#generativeart.mp4** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `3a1c6f2f...4db06b` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_077` | <img src="miniatures/res_077.webp" width="90" alt="res_077"/> | **corrupted -- 07 windows 98 polar grid mapping** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `cfdccabd...23d174` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_078` | <img src="miniatures/res_078.webp" width="90" alt="res_078"/> | **crucian carpHankkofloppe by Wighnomy Brothers** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `4e3317e2...eae4f8` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_079` | <img src="miniatures/res_079.webp" width="90" alt="res_079"/> | **ego deathSong- ego~death_chapter333 by @paxen** | 🎭 *Inspiration* | `1280x720` @ 21.0fps | `a3a0804f...2f6e47` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_080` | <img src="miniatures/res_080.webp" width="90" alt="res_080"/> | **head sliceMusic- Monkeys Spinning Monkeys by ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `3de3929f...ceb103` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_081` | <img src="miniatures/res_081.webp" width="90" alt="res_081"/> | **hf_20261111_125001_5ae8a80e-4dc7-4573-97f7-74** | 🎭 *Inspiration* | `1920x1080` @ 24.0fps | `78a8cdc7...7aae55` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_082` | <img src="miniatures/res_082.webp" width="90" alt="res_082"/> | **hf_20261111_153904_9c280f95-4da1-4f2e-b6fd-35** | 🎭 *Inspiration* | `1920x1080` @ 24.0fps | `a01cd1b0...ed5bff` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_083` | <img src="miniatures/res_083.webp" width="90" alt="res_083"/> | **hf_20261112_063633_b8bddf0f-502f-4d36-ae1e-b4** | 🎭 *Inspiration* | `1920x1080` @ 24.0fps | `39b0e390...35120d` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_084` | <img src="miniatures/res_084.webp" width="90" alt="res_084"/> | **hf_20261112_065003_d53b599e-5470-4228-bbb9-b6** | 🎭 *Inspiration* | `1920x1080` @ 24.0fps | `01844875...d32cf2` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_085` | <img src="miniatures/res_085.webp" width="90" alt="res_085"/> | **hf_20261112_065819_d7573b51-9f56-4aa0-b025-73** | 🎭 *Inspiration* | `1920x1080` @ 24.0fps | `7f20bd74...21e65e` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_086` | <img src="miniatures/res_086.webp" width="90" alt="res_086"/> | **hf_20261112_070640_fec2685d-e2e2-4276-a9c9-63** | 🎭 *Inspiration* | `1920x1080` @ 24.0fps | `3af347cb...fc3d7d` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_087` | <img src="miniatures/res_087.webp" width="90" alt="res_087"/> | **hf_20261112_094931_4e62b50c-4fdf-48e1-8d79-04** | 🎭 *Inspiration* | `1920x1080` @ 24.0fps | `bebda99b...779b9a` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_088` | <img src="miniatures/res_088.webp" width="90" alt="res_088"/> | **hf_20261112_163624_9fbd98a9-2a5f-465a-8f10-bb** | 🎭 *Inspiration* | `1280x720` @ 24.0fps | `476745c3...6208fb` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_089` | <img src="miniatures/res_089.webp" width="90" alt="res_089"/> | **hf_20261112_174706_0f74464e-2259-4b4e-a85e-f9** | 🎭 *Inspiration* | `1280x720` @ 24.0fps | `a81cefd5...c507ea` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_090` | <img src="miniatures/res_090.webp" width="90" alt="res_090"/> | **hf_20261112_195809_31804c64-e0ab-4514-bd84-3c** | 🎭 *Inspiration* | `1280x720` @ 24.0fps | `e107b553...525a4f` | Génération vidéo par diffusion pour les transitions d’écrans immersifs.... |
+| `res_091` | <img src="miniatures/res_091.webp" width="90" alt="res_091"/> | **pixelfx is a free, MIT-licensed library of 24** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `5279df55...0424bb` | Importer les routines d’étincelles et cristaux pour l’activation du Nexus et le ... |
+| `res_092` | <img src="miniatures/res_092.webp" width="90" alt="res_092"/> | **rage#generativeart.mp4** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `bfba63ac...008aeb` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_093` | <img src="miniatures/res_093.webp" width="90" alt="res_093"/> | **rose curve#generativeart #mathart.mp4** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `5f332b91...781797` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_094` | <img src="miniatures/res_094.webp" width="90" alt="res_094"/> | **skeleton collapse3D Model- Skeleton by Diego ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `fa367eaf...9b37df` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_095` | <img src="miniatures/res_095.webp" width="90" alt="res_095"/> | **will mappa cook.mp4** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `1f66ff54...d5427a` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_096` | <img src="miniatures/res_096.webp" width="90" alt="res_096"/> | **wip animblender 3.6.mp4** | 🎭 *Inspiration* | `1280x720` @ 29.97fps | `c286eac6...51c65f` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_097` | <img src="miniatures/res_097.webp" width="90" alt="res_097"/> | **yet another rose curvehttps---youtu.be-pn6g25** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `6a01b795...4596dc` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_098` | <img src="miniatures/res_098.webp" width="90" alt="res_098"/> | **بس شوية كود ✨🐍....#foryou #جامعة_الحسين_بن_طل** | ⚡ **Disponible** | `720x1280` @ 30.0fps | `19f29e1a...330f15` | Connecter le générateur ASCII de art.py au terminal de la Chambre de Kami pour u... |
+| `res_099` | <img src="miniatures/res_099.webp" width="90" alt="res_099"/> | **✨ Send this to yourself and lock in the energ** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `4bab8401...b85c6f` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_100` | <img src="miniatures/res_100.webp" width="90" alt="res_100"/> | **쓰다듬어도 결재는 안 빨라집니다.비서 마티니 · Dungeon of the Yea** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `39d1ec08...12b68b` | Inspiration visuelle pour la direction artistique et l’ambiance.... |
+| `res_101` | <img src="miniatures/res_101.webp" width="90" alt="res_101"/> | **🎧 WHAT IF SOUND COULD CHANGE THE WAY YOU EXPE** | 🎭 *Inspiration* | `720x1280` @ 30.0fps | `6f8351d1...e6c931` | Inspiration visuelle pour la direction artistique et l’ambiance.... |

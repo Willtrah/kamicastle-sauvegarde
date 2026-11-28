@@ -1,23 +1,26 @@
 # 🌊 CYMATIQUE, FRÉQUENCES & GÉOMÉTRIE SACRÉE
+> **Destinataire privilégié** : `Neon` (Audio-Visual Synthesis)
+> **Objectif KAMI** : Moteur sonore réactif et ondes harmoniques dans le Sanctuaire Sakura et l'Astrolabe.
 
-Ce dossier documente la physique vibratoire et les modèles mathématiques régissant la matière et le son.
+---
 
-## 1. La Cymatique : Donner Forme au Son
-- **`STOP SCROLLING! What if sound could create patterns you’ve never imagined - CYMATICS`** (9.50 Mo)
-- **`WHERE DO YOU FEEL THIS VIBRATION - Don’t just watch the cymatics — feel the sound`** (4.16 Mo)
-  - *Phénomène* : Figures de Chladni. Lorsque des particules fines sont soumises à des fréquences pures sur une membrane, elles s'ordonnent géométriquement sur les lignes nodales là où la vibration est nulle.
-  - *Équation de membrane* : $\nabla^2 u = \frac{1}{v^2} \frac{\partial^2 u}{\partial t^2}$
+## 1. La Cymatique : Traduire le Son en Formes Géométriques
 
-## 2. Fréquences Harmoniques & Transformation
-- **`528 Hz is often called the frequency of transformation`** (14.69 Mo) :
-  - *Propriété* : Fréquence du solfège sacré associée à la résonance de l'ADN et à l'équilibre énergétique.
-- **`Take 10 seconds for yourself - 432Hz frequency`** (9.18 Mo) :
-  - *Propriété* : Accordage de Pythagore ($A=432\text{ Hz}$), harmonisé avec les cycles naturels terrestres.
-  - *Application KAMI* : Fréquence fondamentale du carillon et des transitions d'ambiance du Sanctuaire Sakura.
+### `res_031` & `res_046` : Patterns Cymatiques & Résonance de Chladni
+- **Fichiers** : `STOP SCROLLING! What if sound could create patterns you’ve never imagined...` & `WHERE DO YOU FEEL THIS VIBRATION...`
+- **Empreintes SHA-256** :
+  - `res_031` : `ce0e788bc535e6720dbe4910cf71657c667087e5b5652504936ce036d0746f3a`
+  - `res_046` : `970ba7c21111d4da458e0a3f6834d8fa9dfd666d63c5a88188e63da298375e23`
+- **Statut** : `[TECHNOLOGIE EXPLOITABLE - FORMULE MATHÉMATIQUE]`
+- **Formule de Chladni en GLSL** :
+  $$w(x,y) = a \cdot \sin(n \pi x / L) \cdot \sin(m \pi y / L) - b \cdot \sin(m \pi x / L) \cdot \sin(n \pi y / L)$$
+- **Recette Web Audio API** :
+  Créer un `AnalyserNode` dans `source/client/src/sons.ts` connectant le spectre audio aux paramètres $n$ et $m$ du shader de l'Astrolabe.
 
-## 3. Le Nombre d'Or & Fractales Procédurales
-- **`Why do sunflowers, pine cones and perfect solids all obey the same number — 1.618 #goldenratio`** (4.15 Mo) :
-  - *Formule* : $\phi = \frac{1 + \sqrt{5}}{2} \approx 1.6180339887...$
-  - *Spirale logarithmique* : $r = a e^{b\theta}$, régissant l'expansion orbitale de la Planète Kami.
-- **`CHRONO VEIL - THE ARCHITECTURE OF TIME`** (5.95 Mo) & **`Bloom - Cinema4D proceduralart`** (4.98 Mo) :
-  - *Génération* : Shaders de repliement spatial (kaleidoscopes 4D) et surfaces minimales sous Cinema4D.
+---
+
+## 2. Fréquences Harmoniques Fondamentales
+- **`528 Hz` (res_080)** : `829a2723c347f8749fc1030e5d4cb6bf71a6e975879a83606fbf673ee8dcad0d`
+  - Fréquence de transformation et de clarté. Accordage du son de déverrouillage de la Chambre.
+- **`432 Hz` (res_039)** : `c62c474d275e5f564344feacb153ff7e3bc578502db34b9866e4aee9ec802422`
+  - Accordage de Pythagore. Base acoustique du carillon Sakura.

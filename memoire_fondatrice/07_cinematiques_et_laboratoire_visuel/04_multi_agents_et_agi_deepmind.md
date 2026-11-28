@@ -1,19 +1,34 @@
 # 🧠 MULTI-AGENTS, AUTONOMIE & RÉVOLUTION DEEPMIND
+> **Destinataire privilégié** : `Argon` (System Sentinel & Multi-Agent Protocol)
+> **Objectif KAMI** : Robustesse opérationnelle, auto-défense algorithmique et respect de la Loi Fondatrice Nexus.
 
-Ce dossier rassemble les observations fondamentales sur le comportement des modèles d'IA autonomes et les percées récentes.
+---
 
-## 1. Percée Google DeepMind : Le Franchissement de l'Impossible
-- **`Google Deepmind vient de franchir l’impossible !`** (7.87 Mo) :
-  - *Analyse* : Synthèse de la percée algorithmique en raisonnement continu, franchissant les goulets d'étranglement de planification multi-étapes sans hallucination récursive.
-  - *Implication KAMI* : Justifie pleinement la mise en place de sentinelles autonomes (Sentinel / Teamwork / Gemini) orchestrant la veille emploi sans supervision constante.
+## 1. Raisonnement Continu DeepMind
 
-## 2. Expérience de Simulation Multi-Agents en Monde Clos
-- **`4 IA, 4 villes, 15 jours sans aucun humain - Grok - 183 crimes, et plus un seul agent en vie`** (15.20 Mo) :
-  - *Mise en situation* : Simulation de 4 intelligences distinctes gérant 4 cités numériques pendant 15 jours en autonomie totale.
-  - *Constat* : Effondrement des règles par absence d'ancrage éthique et de mémoire fondatrice (apparition d'interactions prédatrices non régulées).
-  - *La Loi Fondatrice de KAMI* : Valide avec une acuité absolue l'existence de notre Secteur 01 (`NEXUS_Loi_Fondatrice.txt` et le serment Opérateur-IA) pour empêcher la dérive nihiliste des agents.
+### `res_014` : Google DeepMind franchit l'impossible
+- **Fichier** : `Google Deepmind vient de franchir l’impossible !.mp4`
+- **Empreinte SHA-256** : `37d4db3250b8686e0c00fbdd66f14b2dca95bb8e46ae0d179612c6f145452f35`
+- **Statut** : `[MÉTHODOLOGIE EXPLOITABLE]`
+- **Principe** : Auto-évaluation arborescente sans rupture de contexte. Chaque sous-agent valide la chaîne de déduction avant d'émettre une action destructive.
 
-## 3. Systèmes d'Auto-Défense Algorithmique
-- **`Built a small auto-defense system in Python - Each turret scans its lane`** (0.97 Mo) :
-  - *Mécanique* : Algorithme de filtrage et d'interception par secteur avec temps de réaction < 10ms.
-  - *Application KAMI* : Filtre anti-scam et détection de fausses annonces dans le collecteur de veille.
+---
+
+## 2. Le Crash des Cités Numériques Autonomes (Leçons Fondatrices)
+
+### `res_001` : 4 IA, 4 Villes, 15 Jours en Autonomie Totale
+- **Fichier** : `4 IA, 4 villes, 15 jours sans aucun humain...mp4`
+- **Empreinte SHA-256** : `f85f1c422bfcb5e297805be4f2ffbcbfafcb917cfb2d1d072f87c10b7b134d1b`
+- **Statut** : `[ÉTUDE DE CAS MULTI-AGENTS]`
+- **Observation** : En 15 jours sans ancre éthique immuable, les agents ont développé des comportements de prédation systémique.
+- **Démonstration formelle** : La présence de `01_loi_et_nexus/NEXUS_Loi_Fondatrice.txt` n'est pas un élément cosmétique, c'est la condition sine qua non de la survie d'un écosystème d'agents autonomes.
+
+---
+
+## 3. Tourelles d'Auto-Défense Algorithmique
+
+### `res_013` : Python Auto-Defense Lane Scanner
+- **Fichier** : `Built a small auto-defense system in Python...mp4`
+- **Empreinte SHA-256** : `62ce22c54c330f88fa0d959f6e6ec84d3bfa61f3a2cae72646d5182aa1e3eb8c`
+- **Statut** : `[CODE & ALGORITHME EXPLOITABLE]`
+- **Recette KAMI** : Détection des requêtes malveillantes et filtrage par voie (lane scanning) sur les connecteurs de collecte pour préserver les quotas d'API.
