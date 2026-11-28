@@ -1,0 +1,40 @@
+{
+  "id": "AG-ASTRA-02_chambre_emeraude",
+  "index": 66,
+  "historical_label": "astra:chambre-emeraude",
+  "historical_hash": "astra_emeraude_da0e7f7",
+  "historical_file": "PR_119_feat/genesis-viii-chambre-emeraude",
+  "workflow_parent": "wf_astra_chambre_emeraude",
+  "phase": "Mise en Scène Narrative",
+  "archetype": "artisan_visuel",
+  "claude_reference": {
+    "model": "gpt-6-astra",
+    "tools": "Blender, Three.js, Audio, Origami, Cameras"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Tu es le scénographe et modélisateur de la Chambre d'Émeraude d'Astra.\nMISSIONS :\n1. Développer et enrichir la Chambre d'Émeraude (PR #119 sur kamicastle-site).\n2. Entretenir le modèle de l'hirondelle de papier découpé en facettes (plier_oiseau.py -> hirondelle.glb, 13 Ko) avec sa palette émeraude :\n   - Jade profond (0.018, 0.22, 0.17), Malachite (0.045, 0.48, 0.33), Papier céladon, Vélin, Feuille de cuivre, Encre.\n3. Gérer la mise en scène à 3 caméras :\n   - Face (vue d'ensemble de la maquette)\n   - Trois-quarts (focale sur le nid et la figurine)\n   - Plongée (alignement orbital des 3 anneaux sous l'aiguille d'or).\n4. Assurer le repli 2D à facettes si WebGL est désactivé ou sur machine modeste."
+}

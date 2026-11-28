@@ -8,11 +8,11 @@
 
 ## 1. 🌐 Vue d'Ensemble & Ambition du Secteur 09
 
-Le **Secteur 09** concrétise l'émancipation technologique du projet KAMI BÊTA et Dark Kami. Alors que le Secteur 08 conservait pieusement l'héritage historique de Claude Fable et Codex dans son jus Windows originel, le Secteur 09 transpose, modernise et active l'intégralité de cette force créative dans l'environnement de production **Google Antigravity & Gemini** :
+Le **Secteur 09** concrétise l'émancipation technologique du projet KAMI BÊTA et Dark Kami. Alors que le Secteur 08 conservait pieusement l'héritage historique de Claude Fable et Codex dans son jus Windows originel, le Secteur 09 transpose, modernise et active l'intégralité de cette force créative — issue à la fois de **Claude Fable 5.2** et d'**Astra / Codex** — dans l'environnement de production **Google Antigravity & Gemini** :
 
-1. **64 Agents Historiques Reconstruits & Opérationnels** : Fiches d'identité, prompts adaptés à Gemini (suppression des harnesses propriétaires, chemins Linux Ubuntu, outils natifs Antigravity).
-2. **9 Workflows Transposés & Exécutables** : Moteur de phases DAG, validation des schémas JSON, dépendances strictes et conditions d'arrêt.
-3. **Le Petit Déjeuner Royal Opérationnel** : L'assemblée créative des 38 agents prête à concevoir et arbitrer les créations sans boucle d'audit stérile.
+1. **72 Agents Historiques Reconstruits & Opérationnels** (64 Claude Fable + 8 Astra) : Fiches d'identité, prompts adaptés à Gemini (suppression des harnesses propriétaires, chemins Linux Ubuntu, outils natifs Antigravity).
+2. **13 Workflows Transposés & Exécutables** (9 Claude Fable + 4 Astra) : Moteur de phases DAG, validation des schémas JSON, dépendances strictes et conditions d'arrêt.
+3. **Le Petit Déjeuner Royal & l'Atelier Astra Opérationnels** : L'assemblée créative des 38 agents alliée à la Galerie des allures (cinématique 48°/78°), à la Chambre d'Émeraude (origami d'hirondelle 3D) et à la passerelle double moteur Web / Godot 4.x.
 4. **Moteur d'Orchestration Universel (`kami-orchestrator`)** : Appariement sémantique des compétences, distribution des tâches, mémoire persistante (`state.json`), points de reprise (`checkpoints`), et gestion rigoureuse des quotas de jetons.
 5. **Indépendance Vis-à-vis des Fournisseurs** : Architecture modulaire compatible Gemini Flash, Gemini Pro, Claude, Codex, Astra, Neon ou Argon.
 
@@ -102,6 +102,10 @@ Les 64 agents sont indexés dans [`agents/README.md`](./agents/README.md). Ils s
 | **`WF-07`** | [`kami-ressources-createurs`](./workflows/kami_ressources_createurs.md) | Répertoire et suivi des créateurs | `pro` | Répertoire des influenceurs techniques |
 | **`WF-08`** | [`kami-ressources-messages`](./workflows/kami_ressources_messages.md) | Traitement des retours utilisateurs | `pro` | Analyse des besoins veille |
 | **`WF-09`** | [`kami-cartographie-anatomique`](./workflows/kami_cartographie_anatomique.md) | Cartographie coque, veille et atelier | `pro` | Cartes AST des 3 composants centraux |
+| **`WF-10`** | [`kami-astra-galerie-des-allures`](./workflows/kami_astra_galerie_des_allures.md) | Cinématique allures (48°/78°) ➔ Joystick ➔ Épreuves | `pro` | `La_Galerie_des_allures.html`, `cadence.mjs` |
+| **`WF-11`** | [`kami-astra-chambre-emeraude`](./workflows/kami_astra_chambre_emeraude.md) | Plis origami ➔ 3 caméras ➔ Voix et sas astrolabe | `pro` | `hirondelle.glb`, `chambre-emeraude.html` |
+| **`WF-12`** | [`kami-astra-atelier-3d-godot`](./workflows/kami_astra_atelier_3d_godot.md) | Rigging procédural Blender ➔ Export Godot 4.x | `pro` | `generate_humanoid.py`, `player.gd` |
+| **`WF-13`** | [`kami-astra-incarnation-duale`](./workflows/kami_astra_incarnation_duale.md) | Planète Kami vs Dark Kami ➔ Voix WebSpeech | `pro` | Dialogues et mémoire locale de visite |
 
 ---
 

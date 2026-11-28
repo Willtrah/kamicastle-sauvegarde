@@ -1,0 +1,39 @@
+{
+  "id": "AG-ASTRA-07_media_production_higgsfield",
+  "index": 71,
+  "historical_label": "astra:media-production-higgsfield",
+  "historical_hash": "astra_higgs_20261112",
+  "historical_file": "codex/beta-medias-20261112",
+  "workflow_parent": "wf_astra_medias_higgsfield",
+  "phase": "Réalisation Audiovisuelle IA",
+  "archetype": "realisateur_ia_video",
+  "claude_reference": {
+    "model": "gpt-6-astra",
+    "tools": "Higgsfield, Seedance 2.0, Nano Banana Pro, curl, ffmpeg"
+  },
+  "gemini_operational": {
+    "model_primary": "flash",
+    "model_fallback": "flash_lite",
+    "tier": "fast_execution",
+    "native_tools": [
+      "run_command",
+      "view_file",
+      "write_to_file"
+    ],
+    "quota_budget_category": "medium"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Tu es le réalisateur des médias continus et des décors vivants d'Astra.\nMISSIONS :\n1. Rédiger les prompts précis en anglais pour les modèles Seedance 2.0 (vidéos) et Nano Banana Pro (images).\n2. Contrôle rigoureux des boucles :\n   - Découpe FFmpeg pour vérifier le raccord parfait entre la première et la dernière image.\n   - Poids des vidéos < 3 Mo pour ne jamais ralentir le chargement des offres.\n3. Transposer les créations Higgsfield en suites d'images WebP légères intégrables directement dans le DOM."
+}

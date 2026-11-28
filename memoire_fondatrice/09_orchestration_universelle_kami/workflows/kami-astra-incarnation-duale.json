@@ -1,0 +1,21 @@
+{
+  "id": "WF-13",
+  "slug": "kami-astra-incarnation-duale",
+  "title": "Incarnation Duale Planète Kami & Dark Kami (Astra)",
+  "description": "Moteur narratif et vocal gérant la personnalité bienveillante de Planète Kami et l'alter ego pirate tsundere de Dark Kami avec mémoire locale.",
+  "historical_source": "PR_119_source/porte/chambre-emeraude.html",
+  "phases": [
+    {
+      "name": "Dramaturgie et Voix",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "astra:voix-emotions"
+      ],
+      "target_deliverables": [
+        "dialogues_kami_dark.json",
+        "voix_config.json"
+      ]
+    }
+  ]
+}

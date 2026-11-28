@@ -1,29 +1,7 @@
 {
-  "version": "1.0.0",
-  "total_workflows": 9,
+  "version": "1.1.0",
+  "total_workflows": 13,
   "workflows": [
-    {
-      "id": "WF-02",
-      "slug": "kami-beta-atelier-des-visuels",
-      "title": "Atelier des Visuels & Fabrication 3D",
-      "description": "Fabrication visuelle des décors et textures papier, modélisation Blender Cycles, cadrages caméras et génération des ciels.",
-      "historical_source": "01_workflows_scripts/kami-beta-atelier-des-visuels-wf_4f65bef4-0f0.js",
-      "phases": [
-        {
-          "name": "Fabrication",
-          "model_tier": "high_reasoning",
-          "gemini_model": "pro",
-          "agents": [
-            "visuels:chateau",
-            "visuels:ciels"
-          ],
-          "target_deliverables": [
-            "textures_papier.png",
-            "ciels_dimensions.json"
-          ]
-        }
-      ]
-    },
     {
       "id": "WF-01",
       "slug": "kami-beta-construction",
@@ -69,6 +47,28 @@
           ],
           "target_deliverables": [
             "RAPPORT_RECETTE_BETA.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WF-02",
+      "slug": "kami-beta-atelier-des-visuels",
+      "title": "Atelier des Visuels & Fabrication 3D",
+      "description": "Fabrication visuelle des décors et textures papier, modélisation Blender Cycles, cadrages caméras et génération des ciels.",
+      "historical_source": "01_workflows_scripts/kami-beta-atelier-des-visuels-wf_4f65bef4-0f0.js",
+      "phases": [
+        {
+          "name": "Fabrication",
+          "model_tier": "high_reasoning",
+          "gemini_model": "pro",
+          "agents": [
+            "visuels:chateau",
+            "visuels:ciels"
+          ],
+          "target_deliverables": [
+            "textures_papier.png",
+            "ciels_dimensions.json"
           ]
         }
       ]
@@ -144,30 +144,6 @@
           ],
           "target_deliverables": [
             "BIBLIOTHEQUE_SKILLS.md"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "WF-09",
-      "slug": "kami-cartographie-anatomique",
-      "title": "Cartographie Anatomique Multi-Fichiers (Session Historique)",
-      "description": "Cartographie approfondie des trois pôles du site : Coque et navigation, Composants de veille, et Atelier de création / jeu pose-clé.",
-      "historical_source": "02_sous_agents_et_journaux/wf_becc4818-1a1/",
-      "phases": [
-        {
-          "name": "Cartographie",
-          "model_tier": "high_reasoning",
-          "gemini_model": "pro",
-          "agents": [
-            "carte:coque",
-            "carte:veille",
-            "carte:atelier"
-          ],
-          "target_deliverables": [
-            "carte_coque.md",
-            "carte_veille.md",
-            "carte_atelier.md"
           ]
         }
       ]
@@ -333,6 +309,153 @@
           ],
           "target_deliverables": [
             "messages_analyse.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WF-09",
+      "slug": "kami-cartographie-anatomique",
+      "title": "Cartographie Anatomique Multi-Fichiers (Session Historique)",
+      "description": "Cartographie approfondie des trois pôles du site : Coque et navigation, Composants de veille, et Atelier de création / jeu pose-clé.",
+      "historical_source": "02_sous_agents_et_journaux/wf_becc4818-1a1/",
+      "phases": [
+        {
+          "name": "Cartographie",
+          "model_tier": "high_reasoning",
+          "gemini_model": "pro",
+          "agents": [
+            "carte:coque",
+            "carte:veille",
+            "carte:atelier"
+          ],
+          "target_deliverables": [
+            "carte_coque.md",
+            "carte_veille.md",
+            "carte_atelier.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WF-10",
+      "slug": "kami-astra-galerie-des-allures",
+      "title": "La Galerie des Allures & Cinématique Corporelle (Astra)",
+      "description": "Construction, contrôle et métrologie des allures corporelles du pantin (marche 48°, course 78°), joystick tactile virtuel et épreuves multi-stations.",
+      "historical_source": "PR_121_feat/genesis-vii-galerie-des-allures",
+      "phases": [
+        {
+          "name": "Cinématique et Allures",
+          "model_tier": "high_reasoning",
+          "gemini_model": "pro",
+          "agents": [
+            "astra:galerie-des-allures"
+          ],
+          "target_deliverables": [
+            "cadence.mjs",
+            "monde.mjs",
+            "La_Galerie_des_allures.html"
+          ]
+        },
+        {
+          "name": "Contrôle Qualité Mobile",
+          "model_tier": "high_reasoning",
+          "gemini_model": "pro",
+          "agents": [
+            "astra:protecteur-catalogue-chateau"
+          ],
+          "target_deliverables": [
+            "VALIDATION_REPORT.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WF-11",
+      "slug": "kami-astra-chambre-emeraude",
+      "title": "La Chambre d'Émeraude & Vol de l'Hirondelle (Astra)",
+      "description": "Mise en scène de la chambre narrative, alignement orbital des 3 anneaux, pliage d'origami sous Blender (hirondelle.glb) et accès privé par l'astrolabe.",
+      "historical_source": "PR_119_feat/genesis-viii-chambre-emeraude",
+      "phases": [
+        {
+          "name": "Plis et Maquette",
+          "model_tier": "high_reasoning",
+          "gemini_model": "pro",
+          "agents": [
+            "astra:chambre-emeraude"
+          ],
+          "target_deliverables": [
+            "plier_oiseau.py",
+            "hirondelle.glb",
+            "maquette.mjs"
+          ]
+        },
+        {
+          "name": "Seuil et Accès",
+          "model_tier": "high_reasoning",
+          "gemini_model": "pro",
+          "agents": [
+            "astra:astrolabe-gardien"
+          ],
+          "target_deliverables": [
+            "astrolabe.webp",
+            "chambre-emeraude.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WF-12",
+      "slug": "kami-astra-atelier-3d-godot",
+      "title": "Atelier 3D & Passerelle Double Moteur Web / Godot 4 (Astra)",
+      "description": "Génération procédurale de personnages humanoïdes sous Blender headless, export GLTF compressé, et contrôleur de joueur Godot 4.x.",
+      "historical_source": "PR_117_feat/atelier-3d-pipeline",
+      "phases": [
+        {
+          "name": "Génération et Rigging",
+          "model_tier": "high_reasoning",
+          "gemini_model": "pro",
+          "agents": [
+            "astra:procedural-avatar-blender"
+          ],
+          "target_deliverables": [
+            "generate_humanoid.py",
+            "character.glb",
+            "character_optimized.glb"
+          ]
+        },
+        {
+          "name": "Intégration Godot",
+          "model_tier": "high_reasoning",
+          "gemini_model": "pro",
+          "agents": [
+            "astra:godot-web-bridge"
+          ],
+          "target_deliverables": [
+            "player.gd",
+            "door.gd",
+            "main.tscn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WF-13",
+      "slug": "kami-astra-incarnation-duale",
+      "title": "Incarnation Duale Planète Kami & Dark Kami (Astra)",
+      "description": "Moteur narratif et vocal gérant la personnalité bienveillante de Planète Kami et l'alter ego pirate tsundere de Dark Kami avec mémoire locale.",
+      "historical_source": "PR_119_source/porte/chambre-emeraude.html",
+      "phases": [
+        {
+          "name": "Dramaturgie et Voix",
+          "model_tier": "high_reasoning",
+          "gemini_model": "pro",
+          "agents": [
+            "astra:voix-emotions"
+          ],
+          "target_deliverables": [
+            "dialogues_kami_dark.json",
+            "voix_config.json"
           ]
         }
       ]

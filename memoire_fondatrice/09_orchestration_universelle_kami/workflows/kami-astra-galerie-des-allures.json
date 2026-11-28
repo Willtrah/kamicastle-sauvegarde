@@ -1,0 +1,33 @@
+{
+  "id": "WF-10",
+  "slug": "kami-astra-galerie-des-allures",
+  "title": "La Galerie des Allures & Cinématique Corporelle (Astra)",
+  "description": "Construction, contrôle et métrologie des allures corporelles du pantin (marche 48°, course 78°), joystick tactile virtuel et épreuves multi-stations.",
+  "historical_source": "PR_121_feat/genesis-vii-galerie-des-allures",
+  "phases": [
+    {
+      "name": "Cinématique et Allures",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "astra:galerie-des-allures"
+      ],
+      "target_deliverables": [
+        "cadence.mjs",
+        "monde.mjs",
+        "La_Galerie_des_allures.html"
+      ]
+    },
+    {
+      "name": "Contrôle Qualité Mobile",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "astra:protecteur-catalogue-chateau"
+      ],
+      "target_deliverables": [
+        "VALIDATION_REPORT.md"
+      ]
+    }
+  ]
+}

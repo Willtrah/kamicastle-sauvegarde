@@ -5,7 +5,7 @@
     "workflow": "wf_09179514-cfe",
     "phase": "Coque et feuilles",
     "archetype": "architecte_ui_css",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -24,7 +24,7 @@
     "workflow": "wf_09179514-cfe",
     "phase": "Scene 3D",
     "archetype": "ingenieur_3d",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -40,7 +40,7 @@
     "workflow": "wf_238e2d9f-24b",
     "phase": "Production Higgsfield",
     "archetype": "realisateur_ia_video",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -59,7 +59,7 @@
     "workflow": "wf_4f65bef4-0f0",
     "phase": "Fabrication",
     "archetype": "artisan_visuel",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -75,7 +75,7 @@
     "workflow": "wf_4f65bef4-0f0",
     "phase": "Fabrication",
     "archetype": "artisan_visuel",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -94,7 +94,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Carnet",
     "archetype": "synthetiseur_strategique",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -111,7 +111,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Condensé",
     "archetype": "synthetiseur_strategique",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -129,7 +129,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Carnet",
     "archetype": "auditeur_qualite",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -148,7 +148,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "realisateur_ia_video",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -168,7 +168,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "realisateur_ia_video",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -185,7 +185,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Idées",
     "archetype": "inventeur_creatif",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -200,7 +200,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Idées",
     "archetype": "inventeur_creatif",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -214,7 +214,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Idées",
     "archetype": "inventeur_creatif",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -229,7 +229,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Idées",
     "archetype": "inventeur_creatif",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -244,7 +244,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Idées",
     "archetype": "inventeur_creatif",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -259,7 +259,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Idées",
     "archetype": "inventeur_creatif",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -276,7 +276,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Idées",
     "archetype": "inventeur_creatif",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -292,7 +292,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Idées",
     "archetype": "inventeur_creatif",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -307,7 +307,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Jugement",
     "archetype": "critique_arbitre",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -322,7 +322,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Jugement",
     "archetype": "critique_arbitre",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -337,7 +337,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Jugement",
     "archetype": "critique_arbitre",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -352,7 +352,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "architecte_ui_css",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -370,7 +370,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "artisan_visuel",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -386,7 +386,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "artisan_visuel",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -402,7 +402,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -418,7 +418,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -434,7 +434,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -450,7 +450,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -466,7 +466,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -482,7 +482,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -499,7 +499,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -515,7 +515,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -531,7 +531,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -547,7 +547,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -563,7 +563,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -579,7 +579,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -594,7 +594,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "artisan_visuel",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -609,7 +609,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "artisan_visuel",
-    "claude_model": "sonnet",
+    "original_model": "sonnet",
     "gemini_model": "flash",
     "gemini_fallback": "flash_lite",
     "tools_mapping": [
@@ -625,7 +625,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "chercheur_web_metier",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -645,7 +645,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "chercheur_web_metier",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -665,7 +665,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "chercheur_web_metier",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -684,7 +684,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "ingenieur_3d",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -705,7 +705,7 @@
     "workflow": "wf_6be35709-847",
     "phase": "Grande lecture",
     "archetype": "chercheur_web_metier",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -726,7 +726,7 @@
     "workflow": "wf_88ff0199-cd7",
     "phase": "Cartographie",
     "archetype": "architecte_ui_css",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -740,7 +740,7 @@
     "workflow": "wf_88ff0199-cd7",
     "phase": "Cartographie",
     "archetype": "cartographe_code",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -755,7 +755,7 @@
     "workflow": "wf_a611d28e-aff",
     "phase": "Ressources des créateurs",
     "archetype": "artisan_visuel",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -775,7 +775,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -791,7 +791,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -807,7 +807,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -823,7 +823,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -839,7 +839,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -855,7 +855,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -871,7 +871,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -887,7 +887,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -903,7 +903,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -919,7 +919,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -935,7 +935,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -951,7 +951,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Lecture des lots",
     "archetype": "extracteur_reels_ocr",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -967,7 +967,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Verification",
     "archetype": "auditeur_qualite",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -984,7 +984,7 @@
     "workflow": "wf_b3e09533-133",
     "phase": "Verification",
     "archetype": "auditeur_qualite",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -1001,7 +1001,7 @@
     "workflow": "wf_b7a1d352-86d",
     "phase": "Ressources des messages",
     "archetype": "artisan_visuel",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -1019,7 +1019,7 @@
     "workflow": "wf_becc4818-1a1",
     "phase": "Cartographie",
     "archetype": "cartographe_code",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -1033,7 +1033,7 @@
     "workflow": "wf_becc4818-1a1",
     "phase": "Cartographie",
     "archetype": "architecte_ui_css",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -1049,7 +1049,7 @@
     "workflow": "wf_becc4818-1a1",
     "phase": "Cartographie",
     "archetype": "cartographe_code",
-    "claude_model": "opus",
+    "original_model": "opus",
     "gemini_model": "pro",
     "gemini_fallback": "flash",
     "tools_mapping": [
@@ -1057,6 +1057,130 @@
       "view_file",
       "orchestrator_schema_validator",
       "write_to_file"
+    ]
+  },
+  {
+    "id": "AG-ASTRA-01_galerie_des_allures",
+    "historical_label": "astra:galerie-des-allures",
+    "workflow": "wf_astra_galerie_allures",
+    "phase": "Cinématique et Allures",
+    "archetype": "ingenieur_3d",
+    "original_model": "gpt-6-astra",
+    "gemini_model": "pro",
+    "gemini_fallback": "flash",
+    "tools_mapping": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ]
+  },
+  {
+    "id": "AG-ASTRA-02_chambre_emeraude",
+    "historical_label": "astra:chambre-emeraude",
+    "workflow": "wf_astra_chambre_emeraude",
+    "phase": "Mise en Scène Narrative",
+    "archetype": "artisan_visuel",
+    "original_model": "gpt-6-astra",
+    "gemini_model": "pro",
+    "gemini_fallback": "flash",
+    "tools_mapping": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ]
+  },
+  {
+    "id": "AG-ASTRA-03_incarnation_voix_emotions",
+    "historical_label": "astra:voix-emotions",
+    "workflow": "wf_astra_incarnation_duale",
+    "phase": "Incarnation Vocale et Émotionnelle",
+    "archetype": "inventeur_creatif",
+    "original_model": "gpt-6-astra",
+    "gemini_model": "pro",
+    "gemini_fallback": "flash",
+    "tools_mapping": [
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ]
+  },
+  {
+    "id": "AG-ASTRA-04_godot_web_bridge",
+    "historical_label": "astra:godot-web-bridge",
+    "workflow": "wf_astra_atelier_3d_godot",
+    "phase": "Intégration Double Moteur",
+    "archetype": "ingenieur_3d",
+    "original_model": "gpt-6-astra",
+    "gemini_model": "pro",
+    "gemini_fallback": "flash",
+    "tools_mapping": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ]
+  },
+  {
+    "id": "AG-ASTRA-05_procedural_avatar_blender",
+    "historical_label": "astra:procedural-avatar-blender",
+    "workflow": "wf_astra_atelier_3d_godot",
+    "phase": "Modélisation et Rigging Procédural",
+    "archetype": "ingenieur_3d",
+    "original_model": "gpt-6-astra",
+    "gemini_model": "pro",
+    "gemini_fallback": "flash",
+    "tools_mapping": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ]
+  },
+  {
+    "id": "AG-ASTRA-06_astrolabe_gardien",
+    "historical_label": "astra:astrolabe-gardien",
+    "workflow": "wf_astra_chambre_emeraude",
+    "phase": "Sécurité et Accès Orbital",
+    "archetype": "auditeur_qualite",
+    "original_model": "gpt-6-astra",
+    "gemini_model": "pro",
+    "gemini_fallback": "flash",
+    "tools_mapping": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ]
+  },
+  {
+    "id": "AG-ASTRA-07_media_production_higgsfield",
+    "historical_label": "astra:media-production-higgsfield",
+    "workflow": "wf_astra_medias_higgsfield",
+    "phase": "Réalisation Audiovisuelle IA",
+    "archetype": "realisateur_ia_video",
+    "original_model": "gpt-6-astra",
+    "gemini_model": "flash",
+    "gemini_fallback": "flash_lite",
+    "tools_mapping": [
+      "run_command",
+      "view_file",
+      "write_to_file"
+    ]
+  },
+  {
+    "id": "AG-ASTRA-08_protecteur_catalogue_chateau",
+    "historical_label": "astra:protecteur-catalogue-chateau",
+    "workflow": "wf_astra_protection_patrimoine",
+    "phase": "Sentinelle d'Intégrité",
+    "archetype": "auditeur_qualite",
+    "original_model": "gpt-6-astra",
+    "gemini_model": "pro",
+    "gemini_fallback": "flash",
+    "tools_mapping": [
+      "run_command",
+      "view_file"
     ]
   }
 ]

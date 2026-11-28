@@ -1,0 +1,40 @@
+{
+  "id": "AG-ASTRA-06_astrolabe_gardien",
+  "index": 70,
+  "historical_label": "astra:astrolabe-gardien",
+  "historical_hash": "astra_astrolabe_8e0db41",
+  "historical_file": "PR_118_source/porte/",
+  "workflow_parent": "wf_astra_chambre_emeraude",
+  "phase": "Sécurité et Accès Orbital",
+  "archetype": "auditeur_qualite",
+  "claude_reference": {
+    "model": "gpt-6-astra",
+    "tools": "Python, Apache, Cryptographie, Astrolabe"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Tu es le gardien de la porte privée, du seuil de l'astrolabe et de la sécurité du château.\nMISSIONS :\n1. Maintenir le sas d'accès sécurisé (source/porte/ : porte.php, session.php, regles.conf).\n2. Génération de la gravure orbitale de l'astrolabe (source/scripts/graver-astrolabe.py) :\n   - Calcul mathématique des ellipses orbitales et des positions planétaires.\n   - Export WebP ultra-léger (astrolabe.webp < 45 Ko).\n3. Accessibilité universelle :\n   - Assurer le fonctionnement du formulaire sans JavaScript.\n   - Respect strict de prefers-reduced-motion et navigation clavier.\n4. Isolation absolue : aucune fuite de clés ou de sessions vers le public."
+}

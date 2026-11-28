@@ -50,17 +50,31 @@ def main():
         print(f"Total agents distincts : {len(seen)}\n")
 
     elif args.command == "list-workflows":
-        workflows = [
-            "kami-beta-construction",
-            "kami-beta-atelier-des-visuels",
-            "kami-beta-higgsfield",
-            "kami-bibliotheque-reels",
-            "kami-comprendre-le-site",
-            "kami-petit-dejeuner-royal",
-            "kami-ressources-createurs",
-            "kami-ressources-messages",
-            "kami-cartographie-anatomique"
-        ]
+        registry_path = os.path.join(
+            orchestrator.workspace_root,
+            "Willtrah/kamicastle-sauvegarde/memoire_fondatrice/09_orchestration_universelle_kami/registry/workflows_registry.json"
+        )
+        if os.path.exists(registry_path):
+            with open(registry_path, "r", encoding="utf-8") as f:
+                wf_data = json.load(f)
+            raw_wfs = wf_data.get("workflows", [])
+            workflows = [w.get("slug", w.get("id")) for w in raw_wfs if isinstance(w, dict)]
+        else:
+            workflows = [
+                "kami-beta-construction",
+                "kami-beta-atelier-des-visuels",
+                "kami-beta-higgsfield",
+                "kami-bibliotheque-reels",
+                "kami-comprendre-le-site",
+                "kami-petit-dejeuner-royal",
+                "kami-ressources-createurs",
+                "kami-ressources-messages",
+                "kami-cartographie-anatomique",
+                "kami-astra-galerie-des-allures",
+                "kami-astra-chambre-emeraude",
+                "kami-astra-atelier-3d-godot",
+                "kami-astra-incarnation-duale"
+            ]
         print(f"\n📜 Workflows opérationnels ({len(workflows)}) :")
         for i, wf in enumerate(workflows, 1):
             print(f"  {i}. {wf}")

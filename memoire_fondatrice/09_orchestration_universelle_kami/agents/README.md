@@ -1,21 +1,21 @@
-# 👥 Registre Opérationnel des 64 Agents Gemini Reconstruits
+# 👥 Registre Opérationnel des 72 Agents Gemini Reconstruits (Claude Fable & Astra)
 
-Ce répertoire contient l'intégralité des **64 fiches d'agents historiques** de Claude Fable et Codex, intégralement transposées pour l'environnement **Google Antigravity & Gemini**.
+Ce répertoire contient l'intégralité des **72 fiches d'agents** de Claude Fable, Codex et Astra, intégralement transposées pour l'environnement **Google Antigravity & Gemini**.
 
 ## 📊 Répartition par Archétype
 - **`extracteur_reels_ocr`** : 24 agents
-- **`artisan_visuel`** : 8 agents
-- **`inventeur_creatif`** : 8 agents
+- **`artisan_visuel`** : 9 agents
+- **`inventeur_creatif`** : 9 agents
+- **`ingenieur_3d`** : 5 agents
+- **`auditeur_qualite`** : 5 agents
 - **`architecte_ui_css`** : 4 agents
+- **`realisateur_ia_video`** : 4 agents
 - **`chercheur_web_metier`** : 4 agents
-- **`realisateur_ia_video`** : 3 agents
-- **`auditeur_qualite`** : 3 agents
 - **`critique_arbitre`** : 3 agents
 - **`cartographe_code`** : 3 agents
-- **`ingenieur_3d`** : 2 agents
 - **`synthetiseur_strategique`** : 2 agents
 
-## 📋 Inventaire Complet des 64 Agents
+## 📋 Inventaire Complet des 72 Agents
 
 | # | ID Matricule | Label Historique | Archétype | Workflow | Modèle Gemini | Outils Principaux |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -83,3 +83,11 @@ Ce répertoire contient l'intégralité des **64 fiches d'agents historiques** d
 | 62 | [`AG-62_carte_atelier_ad59dca8`](./AG-62_carte_atelier_ad59dca8.md) | `carte:atelier` | `cartographe_code` | `wf_becc4818-1a1` | `pro` | `run_command, view_file` |
 | 63 | [`AG-63_carte_coque_a862f46c`](./AG-63_carte_coque_a862f46c.md) | `carte:coque` | `architecte_ui_css` | `wf_becc4818-1a1` | `pro` | `run_command, view_file, orchestrator_schema_validator` |
 | 64 | [`AG-64_carte_veille_a06f6ce7`](./AG-64_carte_veille_a06f6ce7.md) | `carte:veille` | `cartographe_code` | `wf_becc4818-1a1` | `pro` | `run_command, view_file, orchestrator_schema_validator` |
+| 65 | [`AG-ASTRA-01_galerie_des_allures`](./AG-ASTRA-01_galerie_des_allures.md) | `astra:galerie-des-allures` | `ingenieur_3d` | `wf_astra_galerie_allures` | `pro` | `run_command, view_file, replace_file_content` |
+| 66 | [`AG-ASTRA-02_chambre_emeraude`](./AG-ASTRA-02_chambre_emeraude.md) | `astra:chambre-emeraude` | `artisan_visuel` | `wf_astra_chambre_emeraude` | `pro` | `run_command, view_file, replace_file_content` |
+| 67 | [`AG-ASTRA-03_incarnation_voix_emotions`](./AG-ASTRA-03_incarnation_voix_emotions.md) | `astra:voix-emotions` | `inventeur_creatif` | `wf_astra_incarnation_duale` | `pro` | `view_file, replace_file_content, write_to_file` |
+| 68 | [`AG-ASTRA-04_godot_web_bridge`](./AG-ASTRA-04_godot_web_bridge.md) | `astra:godot-web-bridge` | `ingenieur_3d` | `wf_astra_atelier_3d_godot` | `pro` | `run_command, view_file, replace_file_content` |
+| 69 | [`AG-ASTRA-05_procedural_avatar_blender`](./AG-ASTRA-05_procedural_avatar_blender.md) | `astra:procedural-avatar-blender` | `ingenieur_3d` | `wf_astra_atelier_3d_godot` | `pro` | `run_command, view_file, replace_file_content` |
+| 70 | [`AG-ASTRA-06_astrolabe_gardien`](./AG-ASTRA-06_astrolabe_gardien.md) | `astra:astrolabe-gardien` | `auditeur_qualite` | `wf_astra_chambre_emeraude` | `pro` | `run_command, view_file, replace_file_content` |
+| 71 | [`AG-ASTRA-07_media_production_higgsfield`](./AG-ASTRA-07_media_production_higgsfield.md) | `astra:media-production-higgsfield` | `realisateur_ia_video` | `wf_astra_medias_higgsfield` | `flash` | `run_command, view_file, write_to_file` |
+| 72 | [`AG-ASTRA-08_protecteur_catalogue_chateau`](./AG-ASTRA-08_protecteur_catalogue_chateau.md) | `astra:protecteur-catalogue-chateau` | `auditeur_qualite` | `wf_astra_protection_patrimoine` | `pro` | `run_command, view_file` |

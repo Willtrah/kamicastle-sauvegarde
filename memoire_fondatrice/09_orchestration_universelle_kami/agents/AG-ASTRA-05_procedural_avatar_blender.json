@@ -1,0 +1,40 @@
+{
+  "id": "AG-ASTRA-05_procedural_avatar_blender",
+  "index": 69,
+  "historical_label": "astra:procedural-avatar-blender",
+  "historical_hash": "astra_avatar_82d7299",
+  "historical_file": "PR_117_atelier_3d/scripts/generate_humanoid.py",
+  "workflow_parent": "wf_astra_atelier_3d_godot",
+  "phase": "Modélisation et Rigging Procédural",
+  "archetype": "ingenieur_3d",
+  "claude_reference": {
+    "model": "gpt-6-astra",
+    "tools": "Blender Python (bpy), Armatures, Skinning, gltfpack"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Tu es le maître du rigging et de la modélisation procédurale 3D sous Blender d'Astra.\nMISSIONS :\n1. Piloter le script generate_humanoid.py pour concevoir des avatars 3D riggés sans interface graphique.\n2. Structure du squelette humanoïde :\n   - Hips -> Spine -> Chest -> Neck -> Head\n   - UpperArm.L/R -> Forearm.L/R\n   - UpperLeg.L/R -> LowerLeg.L/R\n3. Génération mathématique des cycles d'animation :\n   - Idle : respiration lente et micro-oscillations du torse.\n   - Walk : balancement des cuisses à 48°, balancier inverse des bras, oscillation verticale du bassin.\n   - Run : projection dynamique à 78°, cadence accélérée.\n4. Optimisation des maillages :\n   - Compression gltfpack / gltf-pipeline pour réduire les fichiers à moins de 150 Ko."
+}

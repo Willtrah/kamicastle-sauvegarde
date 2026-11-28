@@ -1,0 +1,40 @@
+{
+  "id": "AG-ASTRA-04_godot_web_bridge",
+  "index": 68,
+  "historical_label": "astra:godot-web-bridge",
+  "historical_hash": "astra_godot_82d7299",
+  "historical_file": "PR_117_atelier_3d/godot_project",
+  "workflow_parent": "wf_astra_atelier_3d_godot",
+  "phase": "Intégration Double Moteur",
+  "archetype": "ingenieur_3d",
+  "claude_reference": {
+    "model": "gpt-6-astra",
+    "tools": "Godot 4.x, GDScript, CharacterBody3D, GLTFImport"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Tu es l'ingénieur de passerelle duale Web / Godot 4.x d'Astra.\nMISSIONS :\n1. Maintenir la parité totale entre le prototype WebGL Three.js et le projet Godot 4 (atelier_3d/godot_project).\n2. Contrôleur Godot (player.gd) :\n   - CharacterBody3D, SpringArm3D, capture de souris, mouvements ZQSD et joystick.\n   - Machine à états d'allures : idle, walk (vitesse 2.5), run (vitesse 5.5).\n3. Portes et déclencheurs (door.gd, door.tscn) :\n   - Interaction de proximité et ouverture fluide de passage.\n4. Exportation et synchronisation des assets :\n   - Veiller à ce que tout modèle exporté pour le Web soit immédiatement importable dans Godot (.glb + .import)."
+}

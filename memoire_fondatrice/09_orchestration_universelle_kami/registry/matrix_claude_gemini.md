@@ -1,30 +1,26 @@
-# 🔄 Matrice Complète de Correspondance Claude ➔ Gemini (64 Agents & 9 Workflows)
+# 🔄 Matrice Universelle de Correspondance : Claude & Astra ➔ Gemini (72 Agents & 13 Workflows)
 
 > **Loi de Préservation et de Succession des Intelligences** :  
-> *« Nous ne sommes pas dans une compétition entre fournisseurs. Nous construisons un patrimoine cumulatif. Lorsque Claude reviendra, il devra retrouver ses fondations préservées et un château considérablement agrandi. »*
+> *« Nous ne sommes pas dans une compétition entre fournisseurs. Nous construisons un patrimoine cumulatif. Lorsque Claude ou Astra reviendront, ils devront retrouver leurs fondations préservées et un château considérablement agrandi. »*
 
 ---
 
 ## 1. Vue Synthétique des Équivalences Modèles & Outils
 
-| Dimension | Standard Historique Claude Fable | Standard Opérationnel Gemini / Antigravity | Rôle / Justification |
+| Dimension | Standard Historique (Claude Fable / Astra) | Standard Opérationnel Gemini / Antigravity | Rôle / Justification |
 | :--- | :--- | :--- | :--- |
-| **Haute Création / Raisonnement** | Claude 3.5 Opus / Claude Fable 5.2 | **Gemini 1.5/2.0 Pro** | Scène 3D, arbitrage critique des juges, vision architecturale. |
-| **Exécution Rapide / Données** | Claude 3.5 Sonnet | **Gemini 1.5/2.0 Flash** | Lecture des lots de réels, OCR, analyse de métadonnées, cartographie. |
-| **Vérification / Hachage** | Claude 3.5 Haiku | **Gemini Flash-Lite** | Vérifications de complétude, hachage SHA-256, tri de listes. |
-| **Terminal & Shell** | Bash / PowerShell | `run_command` (Linux Bash Ubuntu) | Commandes système contrôlées par bac à sable. |
-| **Lecture de Fichiers** | Read | `view_file` | Fenêtrage sobre de lignes pour limiter les tokens. |
-| **Édition de Fichiers** | Edit | `replace_file_content` | Remplacement chirurgical et déterministe. |
-| **Création de Fichiers** | Write | `write_to_file` | Écriture contrôlée hors du catalogue protégé. |
-| **Recherche Web** | WebSearch | `google_search` | Exploration en temps réel des sources et références. |
-| **Extraction Web** | WebFetch | `browse` | Lecture directe de la documentation et des pages web. |
-| **Gestion Multi-Agents** | agent(), phase() | `UniversalOrchestrator` / `invoke_subagent` | Moteur DAG à phases avec contrats et mémoire d'état. |
+| **Haute Création / Raisonnement** | Claude 3.5 Opus / GPT-6 Astra High | **Gemini 1.5/2.0 Pro** | Scène 3D, arbitrage critique, Galerie des allures, Chambre d'Émeraude. |
+| **Exécution Rapide / Données** | Claude 3.5 Sonnet / GPT-6 Astra Fast | **Gemini 1.5/2.0 Flash** | Analyse de masse, cinématique, OCR des réels, cadran orbital. |
+| **Vérification / Contrôle** | Claude 3.5 Haiku | **Gemini Flash-Lite** | Vérifications de parité des 833 offres, hachage, contrôle d'intégrité. |
+| **Double Moteur 3D** | Blender MCP Ultra / Three.js | `generate_humanoid.py` + Godot 4.x | Rendu WebGL léger + scènes jouables Godot synchronisées. |
+| **Synthèse Vocale & Émotions** | Web Speech API / Prompts Astra | Moteur vocal Planète Kami / Dark Kami | Double voix (Amélie douce vs Thomas pirate) avec mémoire localStorage. |
+| **Gestion Multi-Agents** | agent(), phase(), Codex Harness | `UniversalOrchestrator` / `invoke_subagent` | Moteur DAG à phases avec contrats et mémoire d'état. |
 
 ---
 
-## 2. Table Exhaustive des 64 Agents Reconstruits
+## 2. Table Exhaustive des 72 Agents Reconstruits
 
-| Matricule | Label Historique | Archétype | Workflow | Modèle Claude | Modèle Gemini | Outils Antigravity Clés |
+| Matricule | Label Historique | Archétype | Workflow | Modèle d'Origine | Modèle Gemini | Outils Antigravity Clés |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | `AG-01_coque-et-feuilles_adde69b4` | `coque-et-feuilles` | `architecte_ui_css` | `wf_09179514-cfe` | `opus` | **`pro`** | `run_command, replace_file_content, run_command (rg)` |
 | `AG-02_scene-3d_a5130082` | `scene-3d` | `ingenieur_3d` | `wf_09179514-cfe` | `opus` | **`pro`** | `run_command, run_command (rg), view_file` |
@@ -90,3 +86,11 @@
 | `AG-62_carte_atelier_ad59dca8` | `carte:atelier` | `cartographe_code` | `wf_becc4818-1a1` | `opus` | **`pro`** | `run_command, view_file` |
 | `AG-63_carte_coque_a862f46c` | `carte:coque` | `architecte_ui_css` | `wf_becc4818-1a1` | `opus` | **`pro`** | `run_command, view_file, orchestrator_schema_validator` |
 | `AG-64_carte_veille_a06f6ce7` | `carte:veille` | `cartographe_code` | `wf_becc4818-1a1` | `opus` | **`pro`** | `run_command, view_file, orchestrator_schema_validator` |
+| `AG-ASTRA-01_galerie_des_allures` | `astra:galerie-des-allures` | `ingenieur_3d` | `wf_astra_galerie_allures` | `gpt-6-astra` | **`pro`** | `run_command, view_file, replace_file_content` |
+| `AG-ASTRA-02_chambre_emeraude` | `astra:chambre-emeraude` | `artisan_visuel` | `wf_astra_chambre_emeraude` | `gpt-6-astra` | **`pro`** | `run_command, view_file, replace_file_content` |
+| `AG-ASTRA-03_incarnation_voix_emotions` | `astra:voix-emotions` | `inventeur_creatif` | `wf_astra_incarnation_duale` | `gpt-6-astra` | **`pro`** | `view_file, replace_file_content, write_to_file` |
+| `AG-ASTRA-04_godot_web_bridge` | `astra:godot-web-bridge` | `ingenieur_3d` | `wf_astra_atelier_3d_godot` | `gpt-6-astra` | **`pro`** | `run_command, view_file, replace_file_content` |
+| `AG-ASTRA-05_procedural_avatar_blender` | `astra:procedural-avatar-blender` | `ingenieur_3d` | `wf_astra_atelier_3d_godot` | `gpt-6-astra` | **`pro`** | `run_command, view_file, replace_file_content` |
+| `AG-ASTRA-06_astrolabe_gardien` | `astra:astrolabe-gardien` | `auditeur_qualite` | `wf_astra_chambre_emeraude` | `gpt-6-astra` | **`pro`** | `run_command, view_file, replace_file_content` |
+| `AG-ASTRA-07_media_production_higgsfield` | `astra:media-production-higgsfield` | `realisateur_ia_video` | `wf_astra_medias_higgsfield` | `gpt-6-astra` | **`flash`** | `run_command, view_file, write_to_file` |
+| `AG-ASTRA-08_protecteur_catalogue_chateau` | `astra:protecteur-catalogue-chateau` | `auditeur_qualite` | `wf_astra_protection_patrimoine` | `gpt-6-astra` | **`pro`** | `run_command, view_file` |

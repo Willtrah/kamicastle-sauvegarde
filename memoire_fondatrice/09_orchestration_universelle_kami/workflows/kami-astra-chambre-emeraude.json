@@ -1,0 +1,34 @@
+{
+  "id": "WF-11",
+  "slug": "kami-astra-chambre-emeraude",
+  "title": "La Chambre d'Émeraude & Vol de l'Hirondelle (Astra)",
+  "description": "Mise en scène de la chambre narrative, alignement orbital des 3 anneaux, pliage d'origami sous Blender (hirondelle.glb) et accès privé par l'astrolabe.",
+  "historical_source": "PR_119_feat/genesis-viii-chambre-emeraude",
+  "phases": [
+    {
+      "name": "Plis et Maquette",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "astra:chambre-emeraude"
+      ],
+      "target_deliverables": [
+        "plier_oiseau.py",
+        "hirondelle.glb",
+        "maquette.mjs"
+      ]
+    },
+    {
+      "name": "Seuil et Accès",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "astra:astrolabe-gardien"
+      ],
+      "target_deliverables": [
+        "astrolabe.webp",
+        "chambre-emeraude.html"
+      ]
+    }
+  ]
+}

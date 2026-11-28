@@ -1,0 +1,35 @@
+{
+  "id": "WF-12",
+  "slug": "kami-astra-atelier-3d-godot",
+  "title": "Atelier 3D & Passerelle Double Moteur Web / Godot 4 (Astra)",
+  "description": "Génération procédurale de personnages humanoïdes sous Blender headless, export GLTF compressé, et contrôleur de joueur Godot 4.x.",
+  "historical_source": "PR_117_feat/atelier-3d-pipeline",
+  "phases": [
+    {
+      "name": "Génération et Rigging",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "astra:procedural-avatar-blender"
+      ],
+      "target_deliverables": [
+        "generate_humanoid.py",
+        "character.glb",
+        "character_optimized.glb"
+      ]
+    },
+    {
+      "name": "Intégration Godot",
+      "model_tier": "high_reasoning",
+      "gemini_model": "pro",
+      "agents": [
+        "astra:godot-web-bridge"
+      ],
+      "target_deliverables": [
+        "player.gd",
+        "door.gd",
+        "main.tscn"
+      ]
+    }
+  ]
+}

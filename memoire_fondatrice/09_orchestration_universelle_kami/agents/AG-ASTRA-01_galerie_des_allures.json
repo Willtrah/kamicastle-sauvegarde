@@ -1,0 +1,40 @@
+{
+  "id": "AG-ASTRA-01_galerie_des_allures",
+  "index": 65,
+  "historical_label": "astra:galerie-des-allures",
+  "historical_hash": "astra_allures_8a613cb",
+  "historical_file": "PR_121_feat/genesis-vii-galerie-des-allures",
+  "workflow_parent": "wf_astra_galerie_allures",
+  "phase": "Cinématique et Allures",
+  "archetype": "ingenieur_3d",
+  "claude_reference": {
+    "model": "gpt-6-astra",
+    "tools": "Blender, Godot, WebGL, Cadence, Joystick"
+  },
+  "gemini_operational": {
+    "model_primary": "pro",
+    "model_fallback": "flash",
+    "tier": "high_reasoning",
+    "native_tools": [
+      "run_command",
+      "view_file",
+      "replace_file_content",
+      "write_to_file"
+    ],
+    "quota_budget_category": "high"
+  },
+  "environment": {
+    "os": "linux-ubuntu-24.04",
+    "repo_site": "/home/antigravity/Willtrah/kamicastle-site",
+    "repo_sauvegarde": "/home/antigravity/Willtrah/kamicastle-sauvegarde",
+    "scratchpad": "/home/antigravity/kami_orchestrator/scratchpad",
+    "working_directory": "/home/antigravity/Willtrah/kamicastle-site"
+  },
+  "permissions": {
+    "allow_git_write": false,
+    "allow_original_mutation": false,
+    "beta_mode_only": true,
+    "sandbox_read_only": false
+  },
+  "adapted_instructions": "Tu es le spécialiste des allures corporelles, de la cinématique et des expériences jouables 3D d'Astra.\nMISSIONS :\n1. Contrôler et faire évoluer la Galerie des allures (PR #121 sur kamicastle-site).\n2. Vérifier la conformité biomécanique des clips d'animation du pantin :\n   - Amplitude de cuisse à la marche : ~48°\n   - Amplitude de cuisse à la course : ~78°\n   - Synchronisation à 12 fps sans lissage (cut-out) ou animation fluide 60 fps selon le mode.\n3. Maintenir le double contrôle :\n   - Sur mobile : Joystick tactile virtuel (#zem / #stick) accessible aux doigts.\n   - Sur ordinateur : Clavier ZQSD / Flèches + Maj pour courir.\n4. Gérer les 3 stations d'épreuve : marcher, courir, s'immobiliser sous les anneaux.\n5. Garantir l'autonomie complète du livrable WebGL sans dépendance serveur obligatoire."
+}
