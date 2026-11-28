@@ -1,0 +1,12 @@
+# Configuration des clés d'API pour la Vigie EGO (Venice & Perplexity)
+# Copier ce fichier vers un fichier local non suivi (.env) ou exporter dans le shell :
+# export VENICE_API_KEY="vnc_..."
+# export PERPLEXITY_API_KEY="pplx-..."
+
+# Clé API Venice AI (https://venice.ai/settings/api)
+# Accès aux modèles souverains non censurés (Llama 3.3, DeepSeek R1, Flux) avec recherche web intégrée
+VENICE_API_KEY=""
+
+# Clé API Perplexity AI (https://www.perplexity.ai/settings/api)
+# Accès aux modèles Sonar (sonar, sonar-pro, sonar-reasoning) avec citations directes
+PERPLEXITY_API_KEY=""

@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "kami-ego-unified": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "memoire_fondatrice.09_orchestration_universelle_kami.mcp_ego.ego_unified_mcp_server"
+      ],
+      "env": {
+        "VENICE_API_KEY": "${VENICE_API_KEY}",
+        "PERPLEXITY_API_KEY": "${PERPLEXITY_API_KEY}",
+        "PYTHONPATH": "/home/antigravity/Willtrah/kamicastle-sauvegarde"
+      },
+      "description": "Serveur MCP Unifié EGO (Venice AI recherche non censurée + Perplexity Sonar recherche live avec citations & arbitrage 5 Piliers)"
+    },
+    "kami-ego-venice": {
+      "command": "python3",
+      "args": [
+        "/home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/09_orchestration_universelle_kami/mcp_ego/venice_mcp_server.py"
+      ],
+      "env": {
+        "VENICE_API_KEY": "${VENICE_API_KEY}"
+      },
+      "description": "Serveur MCP dédié Venice AI (Web Search non censuré, Llama 3.3, DeepSeek R1, Flux)"
+    },
+    "kami-ego-perplexity": {
+      "command": "python3",
+      "args": [
+        "/home/antigravity/Willtrah/kamicastle-sauvegarde/memoire_fondatrice/09_orchestration_universelle_kami/mcp_ego/perplexity_mcp_server.py"
+      ],
+      "env": {
+        "PERPLEXITY_API_KEY": "${PERPLEXITY_API_KEY}"
+      },
+      "description": "Serveur MCP dédié Perplexity AI (Sonar recherche en temps réel, citations web et Sonar Reasoning)"
+    }
+  }
+}
