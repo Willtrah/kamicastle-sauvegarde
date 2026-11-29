@@ -1,0 +1,3 @@
+- [Blender sur ce PC](blender-setup-pc.md) — headless only, CLI tools + Cycles CPU, extension patched
+- [Mission BÊTA Kami](kami-beta-mission.md) — repo, branch claude/beta-fable, tool paths, deadlines, identity cues
+- [Façon de travailler du propriétaire](kami-owner-working-style.md) — full autonomy, French, limits that still hold

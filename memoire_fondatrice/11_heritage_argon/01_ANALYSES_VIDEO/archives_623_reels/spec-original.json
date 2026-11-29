@@ -1,0 +1,9 @@
+{
+  "shots": [
+    { "url": "http://127.0.0.1:5173/", "out": "C:/Users/SAIDIF~1/AppData/Local/Temp/claude/ab4be128f082d76c/a2d8cd6a-d634-4f39-8394-e6eb07cd9184/scratchpad/captures/orig-bureau.jpg", "width": 1440, "height": 900, "wait": 6000 },
+    { "url": "http://127.0.0.1:5173/", "out": "C:/Users/SAIDIF~1/AppData/Local/Temp/claude/ab4be128f082d76c/a2d8cd6a-d634-4f39-8394-e6eb07cd9184/scratchpad/captures/orig-bureau-page.jpg", "width": 1440, "height": 900, "wait": 6000, "fullPage": true },
+    { "url": "http://127.0.0.1:5173/", "out": "C:/Users/SAIDIF~1/AppData/Local/Temp/claude/ab4be128f082d76c/a2d8cd6a-d634-4f39-8394-e6eb07cd9184/scratchpad/captures/orig-mobile.jpg", "mobile": true, "wait": 6000 },
+    { "url": "http://127.0.0.1:5173/?version=beta", "out": "C:/Users/SAIDIF~1/AppData/Local/Temp/claude/ab4be128f082d76c/a2d8cd6a-d634-4f39-8394-e6eb07cd9184/scratchpad/captures/banc-bureau.jpg", "width": 1440, "height": 900, "wait": 6000 },
+    { "url": "http://127.0.0.1:5173/?version=beta", "out": "C:/Users/SAIDIF~1/AppData/Local/Temp/claude/ab4be128f082d76c/a2d8cd6a-d634-4f39-8394-e6eb07cd9184/scratchpad/captures/banc-mobile.jpg", "mobile": true, "wait": 6000 }
+  ]
+}
