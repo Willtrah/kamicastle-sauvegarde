@@ -4,8 +4,8 @@ Ce secteur prépare le chantier BÊTA de Google. La mémoire provient de `main@a
 
 | État | Travail et point de reprise |
 | --- | --- |
-| Effectif | Branches et PR ouvertes des deux dépôts repérées. La coque de Claude est [sur la PR 90](https://github.com/Willtrah/kamicastle-site/pull/90). Argon possède la base des Reels, les mesures et les planches. [Sa reprise](../11_heritage_argon/REPRISE_ARGON_COMPTE_2.md) corrige son index. |
-| En cours | Cartographier les branches empilées, contrôler le code appelant et les matériaux des secteurs 07 à 11. |
+| Effectif | [Carte de l’existant](01_CARTOGRAPHIE_ARCHITECTURALE/EXISTANT.md) et [35 composants sourcés](02_PATRIMOINE_REUTILISABLE/CATALOGUE.md) disponibles. La coque de Claude est [sur la PR 90](https://github.com/Willtrah/kamicastle-site/pull/90). Argon possède la base des Reels, les mesures et les planches. [Sa reprise](../11_heritage_argon/REPRISE_ARGON_COMPTE_2.md) corrige son index. |
+| En cours | Prototyper le premier pli architectural et préparer les lots Google. |
 | Proposition | Greffer une première pièce sur le Château de papier et conserver une entrée sans 3D. |
 | Bloqué ou non attesté | Rendu sur appareil et continuité entre branches à éprouver. Les analyses écrites des 105 vidéos et les prototypes annoncés par l’index Argon restent à produire si un besoin précis apparaît. |
 | Prochaine action | Suivre les dépendances des [PR 115](https://github.com/Willtrah/kamicastle-site/pull/115), [119](https://github.com/Willtrah/kamicastle-site/pull/119) et [121](https://github.com/Willtrah/kamicastle-site/pull/121). La [PR 123](https://github.com/Willtrah/kamicastle-site/pull/123) concerne Renaissance / ORIGINAL. |
