@@ -4,7 +4,7 @@ Une graine tourne autour des deux Kami. Un cap gagnant produit cinq panneaux de 
 
 ## Ouvrir le jeu
 
-Dans ce dossier, assembler la version autonome avec Python 3.9+ puis ouvrir `Le_Pli_des_marees.html` dans un navigateur moderne. La page emporte son dessin, ses styles, le moteur et la scène.
+Télécharger [Le_Pli_des_marees.html](Le_Pli_des_marees.html) et ouvrir le fichier dans un navigateur moderne. Pour le reconstruire avec Python 3.9+, exécuter la commande suivante depuis ce dossier. La page emporte son dessin, ses styles, le moteur et la scène.
 
 ```sh
 python3 exporter.py Le_Pli_des_marees.html
@@ -26,17 +26,17 @@ Ouvrir `http://127.0.0.1:8000/index.html`. Le cap initial (0°, 185) manque la p
 | [passerelle.mjs](passerelle.mjs) | Valide un accomplissement et découpe la ligne de vol en parties de longueur égale. Module sans DOM ni stockage. |
 | [scene.mjs](scene.mjs) | Commandes, guides, rendu SVG, déplacement et conservation facultative sous une seule clé. À adapter au cycle de vie React dans le lot G01. |
 | [index.html](index.html) | Plan du jeu, paysage de papier, contrôles clavier, tactile et mode calme. |
-| [exporter.py](exporter.py) | Assemble les trois modules privés dans un HTML autonome ; aucune requête externe. |
+| [exporter.py](exporter.py) | Assemble les trois modules privés dans un HTML autonome. Aucune requête externe. |
 
-La conservation utilise un verrou d’origine quand disponible pour préserver le premier pli écrit entre deux onglets. La version, le type et les paramètres sont contrôlés à la lecture ; un prétendu succès est rejoué par le moteur. La figure représente une salle en plan et les cinq stations. La promenade libre 3D relève de G03.
+La conservation utilise un verrou d’origine quand disponible pour préserver le premier pli écrit entre deux onglets. La version, le type et les paramètres sont contrôlés à la lecture. Un prétendu succès est rejoué par le moteur. La figure représente une salle en plan et les cinq stations. La promenade libre 3D relève de G03.
 
 ## Recette
 
 ```sh
-node --test passerelle.test.mjs
+node --test passerelle.test.mjs parcours.test.mjs
 ```
 
-Trois vérifications de modèle passent sous Node 24.22.3. Pour la recette graphique, [recette_navigateur.py](recette_navigateur.py) exerce le rappel en vol, les cinq stations, l’oubli entre onglets, un format futur, le refus de stockage et le fichier autonome à 390 px. Si Playwright Python et Chromium sont déjà installés :
+Six tests passent sous Node 24.22.3. Trois vérifient le modèle. Trois exécutent la page assemblée avec un DOM simulé et contrôlent commandes, persistance et refus de stockage. Pour la recette graphique, [recette_navigateur.py](recette_navigateur.py) exerce le rappel en vol, les cinq stations, l’oubli entre onglets, un format futur, le refus de stockage et le fichier autonome à 390 px. Exécuter la recette avec Playwright Python et Chromium déjà installés.
 
 ```sh
 python3 recette_navigateur.py

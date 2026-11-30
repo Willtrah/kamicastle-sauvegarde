@@ -9,18 +9,18 @@
 ## Fichiers de construction
 
 - `source/docs/JOURNAL.md`, `source/MANIFEST.md`, `PLAN_PARTAGE.md` de la branche dédiée
-- Fichiers de preuve locaux ou autorisés dans la PR BÊTA ; identifiants synthétiques pour les parcours métier.
+- Fichiers de preuve locaux ou autorisés dans la PR BÊTA. Identifiants synthétiques pour les parcours métier.
 
 ## Exécution
 
-1. Relever base et tête de chaque lot, inspecter les chemins en conflit. Former une branche d’intégration dérivée de la PR 115. Prélever les commits de feature relus, exclure les fichiers de production, données et workflows ; toute fusion de PR reste une décision humaine.
+1. Relever base et tête de chaque lot, inspecter les chemins en conflit. Former une branche d’intégration dérivée de la PR 115. Prélever les commits de feature relus, exclure les fichiers de production, données et workflows. Toute fusion de PR reste une décision humaine.
 
-2. Sur le diff stabilisé, depuis `source` : `npm ci`, `npm run check`, `npm test`, `npm run build`. Comparer le blob du catalogue, les chemins API/porte et workflows avec la base de travail. La comparaison des 99 et 833 entrées sert à vérifier les sources, pas à remplacer la copie.
+2. Depuis `source`, exécuter successivement `npm ci`, `npm run check`, `npm test` et `npm run build` sur le diff stabilisé. Comparer le blob du catalogue, les chemins API/porte et workflows avec la base de travail. Les blobs des 99 et 833 entrées permettent d’identifier sans ambiguïté la copie utilisée.
 
-3. Recetter 390 px et bureau : six portes, liste/fiche d’offre, atelier, chambre, pont-levis ; bascule originale/BÊTA, clavier, plan sans WebGL, réduction du mouvement, mémoire refusée, refus de guidage et reprise d’un pli. Tester la tablette réelle seulement si disponible. Produire capture ou courte vidéo sans données personnelles.
+3. À 390 px et sur bureau, essayer les six portes, la liste et la fiche d’offre, l’atelier, la chambre et le pont-levis. Contrôler ensuite la bascule Original/BÊTA, le clavier, le plan sans WebGL, le mouvement réduit, le refus de stockage ou de guidage et la reprise d’un pli. Tester la tablette réelle seulement si disponible. Produire capture ou courte vidéo sans données personnelles.
 
 **Critères de réussite.** Une intelligence fraîche refait le parcours avec la fiche et le commit. Toute différence de parité est documentée, chaque fichier modifié a une mission propriétaire, et la PR de site reste en brouillon. Aucun déploiement n’est nécessaire à la preuve.
 
-**Conflits à surveiller.** Les PR d’exploitation et Renaissance peuvent évoluer pendant la refonte. Ne jamais forcer une tête qui a changé ; refaire uniquement les vérifications rendues caduques.
+**Conflits à surveiller.** Les PR d’exploitation et Renaissance peuvent évoluer pendant la refonte. Ne jamais forcer une tête qui a changé. Refaire uniquement les vérifications rendues caduques.
 
 **Résultat visible.** Une PR relisible accompagne un parcours démontrable et un relevé sincère des validations sur matériel.

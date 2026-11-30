@@ -21,7 +21,7 @@ flowchart TD
   T --> E["119 · Chambre d’Émeraude"]
 ```
 
-La PR 89 vise la branche Fable mais sa propre tête contient le registre des médias sans la coque. Le Livre de la PR 122 vise une branche documentaire. Les PR 116 et 120 visent le catalogue sur `main`. Le diff de Renaissance (123) contient aussi des actifs Google et des données d’emploi. Ces dépendances rendent une fusion générale inadaptée au chantier BÊTA.
+La PR 89 vise la branche Fable mais sa propre tête contient le registre des médias sans la coque. Le Livre de la PR 122 vise une branche documentaire. Les PR 116 et 120 visent le catalogue sur `main`. Le diff de Renaissance (123) contient aussi des actifs Google et des données d’emploi. Pour intégrer un élément de ces lignées, sélectionner le module ou l’actif au SHA indiqué.
 
 ## Ce que fait l’application
 
@@ -36,7 +36,7 @@ La PR 89 vise la branche Fable mais sa propre tête contient le registre des mé
 
 ### Point de vigilance sur les offres
 
-Décompte du tableau `offres` dans les fichiers Git : 99 dans `main` et le même blob dans la PR 115, 833 dans la PR 120. La copie mémoire [offres_833.json](https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/catalogue_retabli/offres_833.json) et la PR 120 ont le même blob `c117d011135c3b50bcfd6cd7fad1cadf9bb8aefa`. L’étape de parité doit comparer les parcours sur la même fixture. La quantité en ligne reste à la charge du chantier d’exploitation.
+Le tableau `offres` contient 99 entrées dans `main` du site et 833 dans la PR 120. La PR 115 reprend le même blob que `main`. La copie mémoire [offres_833.json](https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/catalogue_retabli/offres_833.json) et la PR 120 ont le même blob `c117d011135c3b50bcfd6cd7fad1cadf9bb8aefa`. L’étape de parité doit comparer les parcours sur la même fixture. La quantité en ligne reste à la charge du chantier d’exploitation.
 
 ## Ordres de passation qui orientent la construction
 

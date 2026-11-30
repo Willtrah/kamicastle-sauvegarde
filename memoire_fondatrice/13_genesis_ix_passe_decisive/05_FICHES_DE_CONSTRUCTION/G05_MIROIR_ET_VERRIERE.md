@@ -13,11 +13,11 @@
 
 ## Exécution
 
-1. Faire passer Paper → Genesis puis retour avec un bouton et deux silhouettes ancrées. Tester la restitution du contrôle avant toute réfraction. Définir Glace, Nuit, Sakura, Nexus et Bureau par une table de capacités ; conserver la route et les outils métier lors du changement.
+1. Faire passer Paper → Genesis puis retour avec un bouton et deux silhouettes ancrées. Tester la restitution du contrôle avant toute réfraction. Définir Glace, Nuit, Sakura, Nexus et Bureau par une table de capacités. Conserver la route et les outils métier lors du changement.
 
 2. Implémenter la passe et le masque C2. Ajouter un seul verre C3 correspondant à un couple de modes, puis la règle pure `tourner`. Si la salle suivante n’est pas chargée, garder le plan et proposer réessayer. Calme/économie conserve le bouton et le dessin.
 
-3. Porter une seule interaction de la Chambre. Pour le théâtre ASCII C5, réserver un lecteur de faits ; livrer un storyboard à trois vignettes avant toute seconde passe GPU. Vérifier l’absence de dispersion de média privé.
+3. Porter une seule interaction de la Chambre. Pour le théâtre ASCII C5, réserver un lecteur de faits. Livrer un storyboard à trois vignettes avant toute seconde passe GPU. Vérifier l’absence de dispersion de média privé.
 
 **Critères de réussite.** Même ancre et même porte au retour. En réduisant le mouvement, on peut encore accorder un anneau et changer de salle. Échec de chargement récupérable. L’état réel de chaque matière (esquisse ou rendu) est crédité.
 

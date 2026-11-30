@@ -99,6 +99,7 @@ function lireArchive(texte) {
   if (recu) {
     fait = recu; station = 0; dessinerPapier();
     dire('memo', 'Passerelle conservée sur cet appareil.');
+    dire('etat', 'Ta passerelle de cinq plis est de nouveau ouverte.');
   }
 }
 function archiveInconnue() {
@@ -132,7 +133,12 @@ async function changerArchive(oublier) {
       }
     });
   } catch {
-    dire('memo', 'Le stockage est inaccessible. Le pli reste disponible pour cette visite.');
+    if (oublier) {
+      effacerSeance();
+      dire('memo', 'Le pli a été retiré de la séance. Le stockage inaccessible empêche de vérifier sa copie sur cet appareil.');
+    } else {
+      dire('memo', 'Le stockage est inaccessible. Le pli reste disponible pour cette visite.');
+    }
   }
   boutons();
 }
