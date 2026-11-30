@@ -1,0 +1,52 @@
+(async()=>{
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// zone qui défile = la plus grande
+let sc=null,best=0;
+for(const e of document.querySelectorAll('*')){
+  const x=e.scrollHeight-e.clientHeight, o=getComputedStyle(e).overflowY;
+  if(x>80&&e.clientHeight>150&&/auto|scroll|overlay/.test(o)){
+    const s=x*Math.min(e.clientWidth,1200); if(s>best){best=s;sc=e;}
+  }
+}
+const root=sc||document.scrollingElement;
+const read=()=>((sc||document.body).innerText||'').split('\n').map(l=>l.trimEnd()).filter(l=>l.trim());
+const H=()=>root.scrollHeight, V=()=>sc?sc.clientHeight:innerHeight;
+const set=v=>sc?sc.scrollTop=v:scrollTo(0,v), get=()=>root.scrollTop;
+let acc=[];
+const merge=s=>{
+  if(!acc.length){acc=s.slice();return s.length;}
+  let k=0;
+  for(let n=Math.min(acc.length,s.length);n>=1;n--){
+    let ok=true;
+    for(let j=0;j<n;j++) if(acc[acc.length-n+j]!==s[j]){ok=false;break;}
+    if(ok){k=n;break;}
+  }
+  if(k===0&&acc.slice(-Math.max(s.length*3,60)).join('\n').includes(s.join('\n'))) return 0;
+  const a=s.slice(k); acc.push(...a); return a.length;
+};
+const t0=Date.now(), MAX=10*60*1000;
+console.log('Zone:',sc?sc.tagName+'.'+sc.className:'page');
+// 1. tout en haut (charge l'historique)
+let last=-1,same=0;
+for(let i=0;i<60&&same<3&&Date.now()-t0<MAX;i++){
+  set(0); await sleep(700);
+  same=(H()===last&&get()<=2)?same+1:0; last=H();
+}
+// 2. descente + capture
+const step=Math.max(80,V()*.6|0); let stag=0,bot=0;
+while(Date.now()-t0<MAX){
+  await sleep(350);
+  const add=merge(read());
+  console.log(Math.round(get()/Math.max(1,H()-V())*100)+'%',acc.length,'lignes');
+  if(get()+V()>=H()-2){bot++; if((bot>=3&&!add)||bot>=6)break;} else bot=0;
+  const b=get(); set(b+step); await sleep(30);
+  if(get()===b&&!add){if(++stag>=4)break;} else stag=0;
+}
+merge(read());
+const txt=acc.join('\n');
+const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'}));
+a.download='conversation.txt'; document.body.appendChild(a); a.click();
+console.log('FINI:',acc.length,'lignes,',txt.length,'caractères');
+if(txt.length<500) console.warn('Peu de texte : mauvaise zone lue ?');
+})();
