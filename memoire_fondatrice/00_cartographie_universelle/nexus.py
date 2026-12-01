@@ -20,6 +20,7 @@ BOOK = ROOT / "instructions" / "google"
 ORIGIN = "Willtrah/kamicastle-sauvegarde"
 SITE = "Willtrah/kamicastle-site"
 BOOK_BRANCH = "docs/livre-missions-google"
+BASE_GIT = "https://github.com/" + ORIGIN
 STATES = {"disponible": "Disponible", "en_cours": "En cours", "bloquee": "Bloquée", "terminee": "Terminée"}
 PRIORITIES = ("P0", "P1", "P2", "P3")
 HEX = r"[0-9a-f]{40}"
@@ -27,7 +28,6 @@ MARK = "\n\n<!-- nexus:event:v1 -->\n"
 META = "\n\n<!-- nexus:mission:v1 -->\n"
 END = "\n<!-- /nexus -->\n"
 FENCE = chr(96) * 3
-SAFE_PATH = re.compile(r"^[A-Za-z0-9_./-]+$")
 NUMBERED = re.compile(r"^([0-9]{3,6})_[^/]+\.md$")
 PRIVATE = re.compile(r"-----BEGIN .*PRIVATE KEY|github_pat_|gh[pousr]_[A-Za-z0-9]{15,}|sk-(?:or-|proj-)?[A-Za-z0-9_-]{16,}|AKIA[A-Z0-9]{16}|Bearer\s+\S{8,}|(?:password|passwd|secret|token|mot de passe|api[_ -]?key)\s*[:=]\s*\S+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|https?://[^/\s]+:[^/\s]+@", re.I)
 
@@ -88,7 +88,8 @@ def alias(s):
 
 
 def safe_path(s):
-    need(isinstance(s, str) and SAFE_PATH.fullmatch(s) and not s.startswith("/") and not any(p in (".", "..", "") for p in s.split("/")), "Chemin relatif Git attendu")
+    need(isinstance(s, str) and 0 < len(s) <= 650 and chr(92) not in s and not any(ord(c)<32 for c in s), "Chemin relatif Git attendu")
+    need(all(part not in ("",".","..",".git") for part in s.split("/")), "Composant de chemin Git invalide")
     return s
 
 
@@ -122,21 +123,53 @@ def unwrap(chunk):
 
 
 def apply_event(m, e):
-    need(e.get("schema") == 1 and e.get("kind") == "update" and e.get("id") == m["id"] and e.get("expected") == m["revision"], "Journal divergent. Reprendre depuis la révision Git de la mission.")
-    need(e.get("status") in STATES, "État inconnu dans le journal")
+    need(e.get("schema") == 1 and e.get("kind") == "update" and e.get("id") == m["id"], "Checkpoint incompatible")
+    need(e["previous"] == m["checkpoint"] and e.get("expected") == revision([e["basis"],e["previous"]]), "Journal divergent. Reprendre depuis Git.")
+    need(e.get("status") in STATES and re.fullmatch(r"[a-f0-9]{64}", e["basis"]), "État ou révision de base invalide")
+    alias(e["actor"])
+    if e["assignee"]:
+        alias(e["assignee"])
+    else:
+        need(e["status"]=="disponible", "Responsable requis pour la mission active")
+    note(e["environment"],140)
+    note(e["next"])
+    if e["handoff"]:
+        alias(e["handoff"])
+    for key in ("result","blocker"):
+        if e[key]:
+            note(e[key])
+    need(e["status"] != "bloquee" or e["blocker"], "Checkpoint bloqué sans motif")
+    receipts = e["proofs"]
+    need(isinstance(receipts,list) and (not e["result"] or receipts), "Résultat sans preuve")
+    for item in receipts:
+        _, kind, ref, _ = proof_parts(item["url"])
+        need(kind == item["kind"] and re.fullmatch(HEX,item["sha"]) and (kind=="pull" or ref==item["sha"]), "Preuve de journal incohérente")
+    need(e["status"]!="terminee" or (e["result"] and not e["blocker"] and any(p["kind"] in ("blob","commit") for p in receipts)), "Clôture sans résultat démontré")
+    if e["branch"]:
+        ref = e["branch"]
+        need(ref["repo"] in (ORIGIN,SITE) and re.fullmatch(HEX,ref["sha"]), "Référence de branche invalide")
+        branch_name(ref["branch"])
+    need(dt.datetime.fromisoformat(e["at"]).tzinfo is not None, "Date de checkpoint invalide")
     m.update(status=e["status"], next=e["next"], blocker=e.get("blocker"), assignee=e["assignee"], environment=e["environment"], qualifier=None)
     if e["result"]:
         m["result"] = e["result"]
     if e.get("handoff"):
         m["handoff"] = e["handoff"]
+    elif m["handoff"] and norm(e["actor"])==norm(m["handoff"]):
+        m["handoff"] = None
     m["history"].append(e)
-    m["revision"] = revision(e)
+    m["checkpoint"] = revision(e)
+    m["revision"] = revision([m["base_revision"],m["checkpoint"]])
 
 
 def initial(meta, path):
     ident = meta["id"]
     link = f"https://github.com/{ORIGIN}/blob/{meta['branch']}/instructions/google/{path.name}"
-    return dict(id=ident, title=meta["title"], priority=meta["priority"], team=meta["team"], assignee=meta["assignee"], status="disponible", scope=meta["scope"], instructions=meta["instructions"], next=meta["next"], resources=meta["resources"], source={"path":"instructions/google/"+path.name, "url":link}, book_state="Disponible", status_source=None, refs=[], prs=[], evidence=[], environment=None, blocker=None, result=None, qualifier=None, handoff=None, journal="Mission enregistrée dans le Livre via le Bureau.")
+    source = {"path":"instructions/google/"+path.name, "url":link}
+    if meta.get("source_sha"):
+        need(re.fullmatch(HEX,meta["source_sha"]), "Révision de consigne invalide")
+        source.update(sha=meta["source_sha"], blob=meta["source_blob"], url=f"{BASE_GIT}/blob/{meta['source_sha']}/{source['path']}")
+    return dict(id=ident, title=meta["title"], priority=meta["priority"], team=meta["team"], assignee=meta["assignee"], status=meta.get("status","disponible"), scope=meta["scope"], instructions=meta["instructions"], next=meta["next"], resources=meta["resources"], source=source, book_state=STATES[meta.get("status","disponible")], status_source=None, refs=[], prs=[], evidence=[], environment=None, blocker=meta.get("blocker"), result=None, qualifier=None, handoff=None, journal="Mission enregistrée dans le Livre via le Bureau.")
 
 
 def records():
@@ -161,11 +194,13 @@ def records():
             meta = unwrap(raw.split(META, 1)[1])
             need(meta.get("id") == ident, "Identifiant de fiche incohérent")
             m = initial(meta, path)
-            m["stale"] = False
+            m["stale"] = bool(meta.get("source_blob") and git_blob(raw.split(META,1)[0].encode()) != meta["source_blob"])
         else:
             pending.append(dict(id=ident, path=str(path.relative_to(ROOT))))
             continue
-        m["revision"] = revision(m)
+        m["base_revision"] = revision(dict(m,stale=False))
+        m["checkpoint"] = None
+        m["revision"] = revision([m["base_revision"],None])
         m["history"] = []
         for part in parts[1:]:
             apply_event(m, unwrap(part))
@@ -215,6 +250,7 @@ def verify_proof(value, options):
     clone = local_clone(options, repo)
     if clone:
         need(call(["git","cat-file","-t", ref], cwd=clone) == "commit", "Commit introuvable")
+        need(call(["git","for-each-ref","--format=%(refname)","--contains",ref,"refs/remotes/origin/"],cwd=clone), "Le commit doit appartenir à une branche distante récupérée")
         if path:
             need(call(["git","cat-file","-t", f"{ref}:{path}"], cwd=clone) == "blob", "Fichier de preuve introuvable")
     elif path:
@@ -279,9 +315,13 @@ def apply(d, args):
     with lock():
         assets, missions, pending = records()
         ids = {m["id"]:m for m in missions}
-        if d.get("kind") == "create":
-            need(ident not in ids and ident not in {m["id"] for m in pending}, "Identifiant déjà présent dans le Livre")
+        if d.get("kind") in ("create","index"):
+            adopting = d["kind"] == "index"
+            awaiting = {item["id"]:ROOT/item["path"] for item in pending}
+            need(ident not in ids and (ident in awaiting) == adopting, "Identifiant déjà enregistré ou fiche à indexer introuvable")
             keys = {"schema","kind","id","title","scope","instructions","priority","team","assignee","next","resources"}
+            if adopting:
+                keys.update(("source_blob","status","blocker"))
             need(not set(d)-keys, "Champ de création inconnu")
             title, scope = note(d["title"],100), note(d["scope"],400)
             need("\n" not in title and not re.search(r"[<>\[\]#\x60]",title), "Titre sur une ligne, sans balisage")
@@ -290,8 +330,21 @@ def apply(d, args):
             need(isinstance(rs,list) and len(rs) <= 50 and all(isinstance(k,str) and k in links(assets) for k in rs), "Identifiant Arsenal inconnu")
             need(d["priority"] in PRIORITIES, "Priorité inconnue")
             meta = dict(id=ident,title=title,priority=d["priority"],scope=scope,instructions=[note(s,2500) for s in steps],resources=list(dict.fromkeys(rs)),next=note(d["next"]),team=alias(d["team"]),assignee=alias(d["assignee"]) if d.get("assignee") else None,branch=branch)
-            path = BOOK / (ident + "_MISSION.md")
-            write(path, "# "+ident+" — "+title+META+wrapped(meta))
+            path = awaiting[ident] if adopting else BOOK / (ident + "_MISSION.md")
+            original = "# "+ident+" — "+title
+            if adopting:
+                original = path.read_bytes().decode("utf-8")
+                blob = git_blob(original.encode())
+                source_path = str(path.relative_to(ROOT))
+                need(d["source_blob"] == blob, "La consigne à indexer a changé")
+                sha = call(["git","rev-parse","HEAD"])
+                need(call(["git","rev-parse",sha+":"+source_path]) == blob, "Enregistrer d’abord la consigne originale dans Git")
+                state = d["status"]
+                need(state in ("disponible","en_cours","bloquee"), "Une clôture s’enregistre par un checkpoint avec preuve")
+                blocker = note(d.get("blocker") or "",required=False)
+                need(state!="bloquee" or blocker, "Motif requis pour un blocage")
+                meta.update(source_sha=sha,source_blob=blob,status=state,blocker=blocker or None)
+            write(path, original+META+wrapped(meta))
             return str(path.relative_to(ROOT))
         need(d.get("kind") == "update" and ident in ids, "Mission inconnue ou brouillon incompatible")
         allowed = {"schema","kind","id","expected","status","actor","environment","assignee","next","result","blocker","handoff","proofs","branch"}
@@ -301,7 +354,7 @@ def apply(d, args):
         state = d["status"]
         need(state in STATES, "Statut inconnu")
         actor = alias(d["actor"])
-        owner = alias(d["assignee"]) if d.get("assignee") else (m["assignee"] or actor)
+        owner = alias(d["assignee"]) if d.get("assignee") else (None if state=="disponible" else m["assignee"] or actor)
         result = note(d.get("result","") or "", required=False)
         blocker = note(d.get("blocker","") or "", required=False)
         need(state != "bloquee" or blocker, "Une mission bloquée exige un motif")
@@ -311,13 +364,13 @@ def apply(d, args):
         need(not result or urls, "Tout nouveau résultat exige une preuve GitHub")
         proofs = [verify_proof(u,args) for u in dict.fromkeys(urls)]
         need(state != "terminee" or any(p["kind"] in ("blob","commit") for p in proofs), "Clôture : lier au moins un fichier ou commit immuable vérifié")
-        e = dict(schema=1,kind="update",id=ident,expected=m["revision"],status=state,actor=actor,environment=note(d["environment"],140),assignee=owner,next=note(d["next"]),result=result or None,blocker=blocker or None,handoff=alias(d["handoff"]) if d.get("handoff") else None,proofs=proofs,branch=verify_branch(d["branch"],args) if d.get("branch") else None,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+        e = dict(schema=1,kind="update",id=ident,expected=m["revision"],basis=m["base_revision"],previous=m["checkpoint"],status=state,actor=actor,environment=note(d["environment"],140),assignee=owner,next=note(d["next"]),result=result or None,blocker=blocker or None,handoff=alias(d["handoff"]) if d.get("handoff") else None,proofs=proofs,branch=verify_branch(d["branch"],args) if d.get("branch") else None,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
         path = ROOT / m["source"]["path"]
         write(path,path.read_bytes().decode("utf-8")+MARK+wrapped(e))
         return str(path.relative_to(ROOT))
 
 
-def remote_audit(assets):
+def remote_audit(assets, missions):
     changes, trees = [], {}
     for key,s in assets["sources"].items():
         repo,sha = s["repo"],s["sha"]
@@ -330,21 +383,72 @@ def remote_audit(assets):
     for r in assets["resources"]:
         if trees[r["ref"]].get(r["path"]) != (r["type"], r["object"]):
             changes.append({"resource":r["id"],"status":"objet_non_confirme"})
+    baseline = {p["url"]:(p["sha"],"merged" if "fusionnée" in p["label"] else "open" if "ouverte" in p["label"] else "closed") for m in missions for p in m["prs"]}
+    for m in missions:
+        for e in m["history"]:
+            for item in e["proofs"]:
+                if item["kind"] == "pull":
+                    baseline[item["url"]] = (item["sha"],item["state"])
+                else:
+                    verify_proof(item["url"],argparse.Namespace(memory=None,site=None))
+    for address, expected in baseline.items():
+        repo, _, number, _ = proof_parts(address)
+        data = gh(repo,"pulls/"+number)
+        actual = (data["head"]["sha"], "merged" if data["merged_at"] else data["state"])
+        if actual != expected:
+            changes.append({"pr":address,"status":"pr_modifiee","actual":actual})
     return changes
 
 
 def cli():
     p = argparse.ArgumentParser(description=__doc__)
     cmd = p.add_subparsers(dest="cmd", required=True)
-    ls = cmd.add_parser("list"); ls.add_argument("--status", choices=STATES); ls.add_argument("--agent"); ls.add_argument("--blocked",action="store_true")
-    show = cmd.add_parser("show"); show.add_argument("id")
-    ar = cmd.add_parser("search"); ar.add_argument("query",nargs="?",default=""); ar.add_argument("--mission"); ar.add_argument("--kind")
-    ch = cmd.add_parser("check"); ch.add_argument("--remote",action="store_true")
-    di = cmd.add_parser("discover"); di.add_argument("--remote",action="store_true")
-    dr = cmd.add_parser("draft"); dr.add_argument("id"); dr.add_argument("--actor",required=True); dr.add_argument("--environment",required=True); dr.add_argument("--status",choices=STATES,required=True); dr.add_argument("--next",required=True); dr.add_argument("--assignee"); dr.add_argument("--blocker"); dr.add_argument("--result"); dr.add_argument("--handoff"); dr.add_argument("--proof",action="append",default=[]); dr.add_argument("--branch")
-    cmd.add_parser("build")
-    do = cmd.add_parser("apply"); do.add_argument("file",help="Fichier JSON ou - pour stdin"); do.add_argument("--memory",type=Path); do.add_argument("--site",type=Path)
-    nw = cmd.add_parser("new"); nw.add_argument("id"); nw.add_argument("--title",required=True); nw.add_argument("--priority",choices=PRIORITIES,required=True); nw.add_argument("--team",required=True); nw.add_argument("--assignee"); nw.add_argument("--scope",required=True); nw.add_argument("--instruction",action="append",required=True); nw.add_argument("--next",required=True); nw.add_argument("--resource",action="append",default=[])
+    ls = cmd.add_parser("list",help="Filtrer les missions, leurs responsables et les relais")
+    ls.add_argument("--status", choices=STATES)
+    ls.add_argument("--agent")
+    ls.add_argument("--blocked",action="store_true")
+    show = cmd.add_parser("show",help="Lire une fiche avec preuves, journal et ressources")
+    show.add_argument("id")
+    ar = cmd.add_parser("search",help="Chercher dans les ressources épinglées")
+    ar.add_argument("query",nargs="?",default="")
+    ar.add_argument("--mission")
+    ar.add_argument("--kind")
+    ch = cmd.add_parser("check",help="Contrôler la cohérence du Bureau et de ses vues")
+    ch.add_argument("--remote",action="store_true")
+    di = cmd.add_parser("discover",help="Détecter les fiches numérotées nouvelles")
+    di.add_argument("--remote",action="store_true")
+    dr = cmd.add_parser("draft",help="Préparer un brouillon de checkpoint")
+    dr.add_argument("id")
+    dr.add_argument("--actor",required=True)
+    dr.add_argument("--environment",required=True)
+    dr.add_argument("--status",choices=STATES,required=True)
+    dr.add_argument("--next",required=True)
+    dr.add_argument("--assignee")
+    dr.add_argument("--blocker")
+    dr.add_argument("--result")
+    dr.add_argument("--handoff")
+    dr.add_argument("--proof",action="append",default=[])
+    dr.add_argument("--branch")
+    cmd.add_parser("build",help="Régénérer les vues humaines")
+    do = cmd.add_parser("apply",help="Appliquer un brouillon dans la fiche de la branche courante")
+    do.add_argument("file",help="Fichier JSON ou - pour stdin")
+    do.add_argument("--memory",type=Path)
+    do.add_argument("--site",type=Path)
+    def creation_args(nw):
+        nw.add_argument("id")
+        nw.add_argument("--title",required=True)
+        nw.add_argument("--priority",choices=PRIORITIES,required=True)
+        nw.add_argument("--team",required=True)
+        nw.add_argument("--assignee")
+        nw.add_argument("--scope",required=True)
+        nw.add_argument("--instruction",action="append",required=True)
+        nw.add_argument("--next",required=True)
+        nw.add_argument("--resource",action="append",default=[])
+    creation_args(cmd.add_parser("new",help="Préparer une nouvelle mission"))
+    adopt = cmd.add_parser("index",help="Rattacher au Bureau une fiche Markdown existante")
+    creation_args(adopt)
+    adopt.add_argument("--status", choices=("disponible","en_cours","bloquee"), required=True)
+    adopt.add_argument("--blocker")
     a = p.parse_args()
     assets, missions, pending = records()
     resources = links(assets)
@@ -362,14 +466,22 @@ def cli():
         words = norm(a.query).split()
         out = [dict(resources[k],source=assets["sources"][resources[k]["ref"]]) for k in keys if (not a.kind or norm(a.kind)==norm(resources[k]["kind"])) and all(w in norm(" ".join([resources[k]["title"],resources[k]["use"],resources[k]["path"],*resources[k]["tags"]])) for w in words)]
     elif a.cmd == "apply":
-        data = sys.stdin.read(100001) if a.file=="-" else Path(a.file).read_bytes()[:100001].decode()
+        if a.file=="-":
+            data = sys.stdin.read(100001)
+        else:
+            with Path(a.file).open(encoding="utf-8") as incoming:
+                data = incoming.read(100001)
         need(len(data)<=100000, "Brouillon trop volumineux")
         out = {"file":apply(json.loads(data),a),"next":"python3 nexus.py build"}
     elif a.cmd == "draft":
         m = mission(a.id)
-        out = dict(schema=1,kind="update",id=m["id"],expected=m["revision"],actor=a.actor,environment=a.environment,status=a.status,assignee=a.assignee or m["assignee"] or a.actor,next=a.next,blocker=a.blocker if a.blocker is not None else m["blocker"],result=a.result,handoff=a.handoff,proofs=a.proof,branch=a.branch)
-    elif a.cmd == "new":
+        out = dict(schema=1,kind="update",id=m["id"],expected=m["revision"],actor=a.actor,environment=a.environment,status=a.status,assignee=a.assignee or m["assignee"] or (a.actor if a.status!="disponible" else None),next=a.next,blocker=a.blocker if a.blocker is not None else m["blocker"],result=a.result,handoff=a.handoff,proofs=a.proof,branch=a.branch)
+    elif a.cmd in ("new","index"):
         out = dict(schema=1,kind="create",id=valid_id(a.id),title=a.title,priority=a.priority,team=a.team,assignee=a.assignee,scope=a.scope,instructions=a.instruction,next=a.next,resources=a.resource)
+        if a.cmd == "index":
+            target = next((ROOT/item["path"] for item in pending if item["id"]==a.id),None)
+            need(target,"Fiche à indexer introuvable")
+            out.update(kind="index",source_blob=git_blob(target.read_bytes()),status=a.status,blocker=a.blocker)
     elif a.cmd == "discover":
         out = {"a_indexer":pending}
         if a.remote:
@@ -386,9 +498,9 @@ def cli():
                 write(HERE/name, body)
             out = {"pages":list(pages),"missions":len(missions),"ressources":len(resources),"a_indexer":pending}
         else:
-            differences = remote_audit(assets) if a.remote else []
+            differences = remote_audit(assets,missions) if a.remote else []
             outdated = [name for name,body in pages.items() if not (HERE/name).is_file() or (HERE/name).read_bytes()!=body.encode()]
-            out = {"missions":len(missions),"ressources":len(resources),"consignes_modifiees":stale,"a_indexer":pending,"vues_a_regenerer":outdated,"ecarts_distants":differences}
+            out = {"missions":len(missions),"ressources":len(resources),"consignes_modifiees":stale,"a_indexer":pending,"vues_a_regenerer":outdated,"controle_distant":a.remote,"ecarts_distants":differences}
             print(dump(out))
             return int(bool(stale or pending or outdated or differences))
     print(dump(out))

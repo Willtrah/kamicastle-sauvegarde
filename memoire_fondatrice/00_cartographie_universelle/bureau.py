@@ -43,7 +43,7 @@ def history_lines(m):
     items = []
     for e in reversed(m["history"]):
         detail = [h(e["at"].replace("T"," ")[:19]+" UTC"), h(e["actor"]), h(STATES[e["status"]])]
-        body = [" · ".join(detail), "Responsable · "+h(e["assignee"]), "Environnement · "+h(e["environment"]), h(e["next"])]
+        body = [" · ".join(detail), "Responsable · "+h(e["assignee"] or "à attribuer"), "Environnement · "+h(e["environment"]), h(e["next"])]
         if e["handoff"]:
             body.append("Relais demandé à "+h(e["handoff"]))
         if e["blocker"]:
@@ -130,6 +130,24 @@ def native(assets, missions, pending, resources):
     return "\n".join(out)+"\n"
 
 
+def atlas(assets, resources):
+    groups = {}
+    for r in resources.values():
+        groups.setdefault(r["kind"], []).append(r)
+    sections = ["# Cartographie universelle du Nexus","",
+                f"{len(resources)} chemins vérifiés à leur révision Git le {assets['checked']}. Chaque entrée ouvre le fichier ou le répertoire inspecté. Les journaux de mission portent les résultats d’exécution.","",
+                "[Revenir aux missions](BUREAU.md) · [Données pour les agents](arsenal.json)",""]
+    for kind, entries in groups.items():
+        sections.extend(["## "+kind,"","| Ressource | Quand l’ouvrir | Branche · révision |","| --- | --- | --- |"])
+        for r in entries:
+            source = assets["sources"][r["ref"]]
+            branch = anchor(resource_branch(source),source["branch"])
+            sha = anchor(url(source),source["sha"][:10])
+            sections.append("| "+anchor(r["url"],r["title"])+" | "+md(r["use"])+" | "+branch+" · "+sha+" |")
+        sections.append("")
+    return "\n".join(sections)
+
+
 def products(assets, missions, pending, resources):
     need(len(resources) == len(assets["resources"]), "Identifiants Arsenal dupliqués")
     for m in missions:
@@ -156,5 +174,5 @@ def products(assets, missions, pending, resources):
               "PENDING":"<p>Fiches en attente d’indexation · "+h(", ".join(v["id"] for v in pending))+"</p>" if pending else "",
               "DATA":json.dumps(update_data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")}
     html = re.sub(r"@@([A-Z]+)@@",lambda m:values[m[1]],template)
-    return {"BUREAU.md":native(assets,missions,pending,resources),"Bureau_du_Nexus.html":html}
+    return {"BUREAU.md":native(assets,missions,pending,resources),"Bureau_du_Nexus.html":html,"CARTOGRAPHIE.md":atlas(assets,resources)}
 

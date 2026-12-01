@@ -90,6 +90,7 @@
         "S’appuyer sur les secteurs visuels, Claude, Argon et Genesis IX des deux dépôts. Proposer une architecture concrète reliant catalogue réel, scène 3D, accès mobile et démonstrations isolées. Le mandat couvre l’étude de faisabilité. Préserver France Travail, le catalogue et KAMI Original. Toute dépense, fusion ou mise en production exige un accord."
       ],
       "resources": [
+        "biblio-fiche",
         "chapitre-xi",
         "reels",
         "skills-art",
@@ -105,7 +106,12 @@
         "agents",
         "forge",
         "fable-chateau",
-        "serre"
+        "serre",
+        "heritage",
+        "claude-agents",
+        "claude-flux",
+        "skills",
+        "flux"
       ],
       "evidence": [],
       "refs": [],
@@ -142,6 +148,8 @@
         "Créer une branche dédiée, un index compact, des fiches et des checkpoints par lot. Produire si possible une réutilisation isolée. Mettre à jour le registre avec preuves, limites et prochaine action, sauvegarder avant interruption. Préserver les archives, la production et les autres travaux. Toute fusion, dépense ou mise en production exige un accord."
       ],
       "resources": [
+        "archeo-fiche",
+        "index-memoire",
         "archeo-journal",
         "archeo-index",
         "backup-studio",
