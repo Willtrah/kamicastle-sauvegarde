@@ -1,0 +1,192 @@
+{
+  "id": "01-liquid-glass",
+  "version": "1.0.0",
+  "titre": "Liquid Glass & Verre Vivant",
+  "sous_titre": "De la réfraction optique de Snell-Descartes au biseau 1 px et au givre de Kami",
+  "rayonnage": "matieres_lumiere",
+  "statut_ouvrage": "prototype_verifie",
+  "droits": {
+    "resume": "Synthèse originale rédigée par Google Antigravity à partir des sources techniques déjà indexées dans le patrimoine KAMI. Les vidéos privées originales restent sur Drive ; les algorithmes mathématiques et composants propres KAMI sont publiables.",
+    "publications_autorisees": true,
+    "limites": [
+      "Ne pas republier les vidéos MP4 originales ni extraits de dépôts tiers sans vérification de licence.",
+      "Les URLs Google Drive privées ne doivent pas être exposées dans la version publique du château.",
+      "L'identité visuelle de la veille emploi reste encadrée par DIRECTION_ARTISTIQUE.md (pas de glassmorphism généralisé hors BÊTA/Glace/Nexus)."
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-res-017",
+      "type": "video_105",
+      "titre": "Ray-traced 3D Liquid Glass généré en code (SDF + GLSL Raymarching)",
+      "createur": "Créateur anonyme (corpus 105 vidéos, fichier res_017, 720x1280 @ 30fps)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json#res_017",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-res-104",
+      "type": "video_105",
+      "titre": "CSS blur isn't glass — Réfraction WebGL physique vs backdrop-filter",
+      "createur": "Corpus 105 vidéos (res_104, 720x1280 @ 30fps)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json#res_104",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-res-002",
+      "type": "video_105",
+      "titre": "Dark glass sidebar avec barre liquide élastique SVG (feTurbulence / feDisplacementMap)",
+      "createur": "Corpus 105 vidéos (res_002 ; doublon détecté : res_003)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json#res_002",
+      "qualification": "observe",
+      "doublon_de": "res_003"
+    },
+    {
+      "id": "src-res-102",
+      "type": "video_105",
+      "titre": "Glass Shattering Mega-Menu (Voronoi 3D Fracture + Camera Lerp)",
+      "createur": "Corpus 105 vidéos (res_102, 720x1280 @ 30fps)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json#res_102",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-reel-76213610093",
+      "type": "reel_623",
+      "titre": "Hero Liquid Glass & Glassy Dashboard (framer-motion)",
+      "createur": "Corpus 623 Reels (Lot 003)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/11_heritage_argon/01_ANALYSES_VIDEO/CORPUS_623_REELS_SYNTHESE_EXHAUSTIVE.md#L543",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-reel-De16QLgPl9c",
+      "type": "reel_623",
+      "titre": "Carte de verre inclinée + ondes concentriques au clic",
+      "createur": "@code_x_sg (Corpus 623 Reels)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/11_heritage_argon/01_ANALYSES_VIDEO/CORPUS_623_REELS_SYNTHESE_EXHAUSTIVE.md#L343",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-verre-vivant",
+      "type": "code_repo",
+      "titre": "verre-vivant.css & RECETTE_GLACE_JOA014.md",
+      "createur": "Codex / Astra (kamicastle-site)",
+      "provenance": "kamicastle-site:source/client/src/v2/vivant/verre-vivant.css",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-bevel-m003",
+      "type": "code_repo",
+      "titre": "Reflet spéculaire biseauté 1 px (useEclairageStudio & mask-composite: exclude)",
+      "createur": "Astra / Codex (extrait par Antigravity Mission 003)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/studio-lighting-bevel.css",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-biblio-styles",
+      "type": "doc_repo",
+      "titre": "KAMI STYLE VAULT — Référence zakisheriff/Liquid-Glass & HyperFrames",
+      "createur": "PR #98 (kamicastle-site)",
+      "provenance": "kamicastle-site@docs/style-lab-2026-11-17:source/docs/BIBLIOTHEQUE_STYLES.md",
+      "qualification": "observe"
+    }
+  ],
+  "chapitres": [
+    {
+      "numero": 1,
+      "titre": "Pourquoi le simple flou CSS n'est pas du verre",
+      "qualification": "verifie",
+      "resume": "Un backdrop-filter: blur() applique un noyau gaussien uniforme : il adoucit l'arrière-plan mais ne dévie aucun rayon lumineux. Comme le montre res_104, la sensation de verre ou de liquide vient de trois phénomènes absents du flou plat : la réfraction sur les bords courbes (gradient de normale), le reflet de Fresnel rasant et une légère dispersion chromatique.",
+      "points_cles": [
+        "CSS blur() = convolution uniforme (coût bande passante GPU sur grandes zones, aucune déviation géométrique).",
+        "Verre physique = géométrie (SDF / biseau) + réfraction par la loi de Snell-Descartes + Fresnel rasant.",
+        "Règle d'anti-« vibecode » (De1oC7Wm7op) : ne pas inonder toute l'interface de cartes floues illisibles ; réserver le verre aux seuils, lentilles et dimensions Glace/Nexus."
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Les mathématiques optiques : SDF, Snell-Descartes et Fresnel",
+      "qualification": "verifie",
+      "resume": "Pour courber la lumière uniquement près du bord d'une carte ou d'un bouton, on modélise le panneau par une fonction de distance signée (SDF d'un rectangle arrondi). Le gradient de cette distance donne la normale de surface ; la loi de Snell-Descartes dévie le rayon incident selon l'indice de réfraction IOR (1.33 eau, 1.52 verre, 2.40 cristal), tandis que l'approximation de Schlick module la brillance spéculaire sur le biseau.",
+      "equations": [
+        "sdRoundBox(p, b, r) = length(max(|p| - b + r, 0)) + min(max(q.x, q.y), 0) - r",
+        "Snell-Descartes : n1 * sin(theta1) = n2 * sin(theta2) -> refract(I, N, eta) avec eta = n1 / n2",
+        "Fresnel (Schlick) : F(theta) = F0 + (1 - F0) * (1 - clamp(dot(-I, N), 0, 1))^5",
+        "Dispersion RGB : eta_R = eta * (1 - d), eta_G = eta, eta_B = eta * (1 + d)"
+      ],
+      "points_cles": [
+        "Au centre plat du panneau, la normale vaut (0, 0, 1) : zéro distorsion pour que le texte reste parfaitement net.",
+        "Sur le biseau arrondi (distance au bord <= epaisseur), la normale s'incline vers l'extérieur et crée l'effet loupe prismatique."
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "L'architecture à 3 niveaux & repli mobile sans rupture",
+      "qualification": "verifie",
+      "resume": "Plutôt que d'imposer un shader WebGL2 lourd partout, le Nexus déploie le Liquid Glass en trois niveaux progressifs : Niveau 1 (CSS verre-vivant + biseau 1 px mask-composite), Niveau 2 (Lentille Canvas 2D à normales SDF précalculées), Niveau 3 (Shader WebGL2 GLSL temps réel). En mode calme (prefers-reduced-motion) ou écran tactile modeste, le moteur bascule proprement vers le Niveau 1.",
+      "points_cles": [
+        "Niveau 1 : zéro shader, contraste garanti >= 4.5:1 via color-mix(), biseau 1 px animé uniquement par transform GPU.",
+        "Niveau 2 : vraie réfraction Snell + dispersion RGB sur Canvas 2D, compatible même si WebGL2 est désactivé.",
+        "Niveau 3 : shader GLSL fragment avec sdRoundBox + refract() + Fresnel Schlick en temps réel."
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "Usages réels vérifiés dans le Château Kami",
+      "qualification": "verifie",
+      "resume": "Le site KAMI exploite déjà une partie de cette chaîne en production/PR : verre-vivant.css règle dynamiquement la densité du verre selon les dimensions (56% en cosmos sombre, 68-70% en Sakura lumineux, 72-78% en Glace/Nexus). L'audit JOA-014 a démontré que transform-style: preserve-3d casse backdrop-filter sous Chromium et impose transform-style: flat sur les ancêtres.",
+      "points_cles": [
+        "verre-vivant.css : blur(22px) saturate(150%) + animation vitre-qui-gele 1.5s.",
+        "RECETTE_GLACE_JOA014.md : 1260 branches givrées pré-rendues en atlas 24 poses (0 allocation dans RAF).",
+        "Mission 003 (studio-lighting-bevel.css) : contour spéculaire 1 px par mask-composite: exclude, zéro flou plein écran."
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "Pistes ouvertes & précautions (hypothèses à prototyper)",
+      "qualification": "hypothese",
+      "resume": "Plusieurs effets observés dans les vidéos 105 et 623 Reels restent au stade d'hypothèses visuelles non encore mesurées sur téléphone réel : fracture Voronoi 3D de lame de verre (res_102), onglets élastiques SVG feDisplacementMap (res_002) et miroirs de transition Paper <-> Genesis (fiche G05).",
+      "points_cles": [
+        "Hypothèse G05 : utiliser le Niveau 3 / Niveau 2 uniquement sur le cadre du Miroir de Joanna pour matérialiser la traversée Paper <-> Genesis.",
+        "Hypothèse menu (res_002) : tester le filtre SVG gooey uniquement sur un sélecteur de 3 à 5 onglets, jamais sur les listes d'offres."
+      ]
+    },
+    {
+      "numero": 6,
+      "titre": "Traçabilité, déduplication & exploitation par les intelligences",
+      "qualification": "verifie",
+      "resume": "Lors de l'assemblage de cet ouvrage, l'indexation Gate of Babylon a identifié le doublon exact res_002 / res_003 dans le corpus des 105 vidéos ainsi que 43373179948_DfM5a5Bte_M / DfM5a5Bte_M dans les 623 Reels. Toute intelligence peut interroger bibliotheque_index.json via gate_of_babylon.mjs sans réanalyser les vidéos sources.",
+      "points_cles": [
+        "9 sources croisées (4 vidéos 105, 2 Reels 623, 2 implémentations vérifiées dans les dépôts, 1 registre PR #98).",
+        "Zéro duplication des vidéos Drive de 814 Mo sur GitHub."
+      ]
+    }
+  ],
+  "usages_chateau": [
+    {
+      "lieu": "Original / V2 Dimensions (Glace, Nuit, Sakura, Nexus)",
+      "fichier": "kamicastle-site:source/client/src/v2/vivant/verre-vivant.css",
+      "statut": "verifie"
+    },
+    {
+      "lieu": "Dimension de Glace (JOA-014 — FrostDendrites & transform-style: flat)",
+      "fichier": "kamicastle-site:source/docs/RECETTE_GLACE_JOA014.md",
+      "statut": "verifie"
+    },
+    {
+      "lieu": "Mission 003 — Éclairage biseauté 1 px (useEclairageStudio)",
+      "fichier": "kamicastle-sauvegarde:memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/studio-lighting-bevel.css",
+      "statut": "verifie"
+    }
+  ],
+  "inventions_derivees": [
+    {
+      "nom": "Lentille Liquid Glass 3 Niveaux (CSS Bevel / Canvas Snell / WebGL2 SDF)",
+      "destination": "Genesis IX Lot G05 (Miroir et Verrière) & Grande Bibliothèque (présentoir d'ouvrages)",
+      "statut": "prototype_isole_verifie"
+    },
+    {
+      "nom": "Sélecteur d'onglets à barre liquide bornée SVG gooey",
+      "destination": "Chambre d'Émeraude / Sélecteur de rayonnages",
+      "statut": "hypothese_a_prototyper"
+    }
+  ]
+}

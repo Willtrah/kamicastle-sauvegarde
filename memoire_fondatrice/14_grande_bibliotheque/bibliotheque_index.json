@@ -1,0 +1,99 @@
+{
+  "schema": "1.0.0",
+  "mission": "002_GRANDE_BIBLIOTHEQUE",
+  "mis_a_jour": "2026-12-01",
+  "responsable": "Google Antigravity",
+  "rayonnages": [
+    { "id": "matieres_lumiere", "titre": "Matières & Lumière", "etat": "actif", "nb_ouvrages": 1 },
+    { "id": "animation_24ips", "titre": "Animation 24 i/s & Sakuga", "etat": "planifie", "nb_ouvrages": 0 },
+    { "id": "geometrie_pliage", "titre": "Géométrie, Pliage & 3D", "etat": "planifie", "nb_ouvrages": 0 },
+    { "id": "interactions", "titre": "Interactions & Cinématique UI", "etat": "planifie", "nb_ouvrages": 0 },
+    { "id": "personnages", "titre": "Personnages & Incarnation", "etat": "planifie", "nb_ouvrages": 0 },
+    { "id": "architecture_chateau", "titre": "Architecture du Château", "etat": "planifie", "nb_ouvrages": 0 },
+    { "id": "intelligences", "titre": "Intelligences & Orchestration", "etat": "planifie", "nb_ouvrages": 0 }
+  ],
+  "ouvrages": [
+    {
+      "id": "01-liquid-glass",
+      "version": "1.0.0",
+      "titre": "Liquid Glass & Verre Vivant",
+      "sous_titre": "De la réfraction optique de Snell-Descartes au biseau 1 px et au givre de Kami",
+      "rayonnage": "matieres_lumiere",
+      "statut": "prototype_verifie",
+      "fichiers": {
+        "donnees": "ouvrages/01_liquid_glass/ouvrage.json",
+        "markdown": "ouvrages/01_liquid_glass/OUVRAGE_01_LIQUID_GLASS.md",
+        "liseuse_interactive": "ouvrages/01_liquid_glass/Ouvrage_01_Liquid_Glass.html"
+      },
+      "tags": ["liquid-glass", "refraction", "snell-descartes", "fresnel", "sdf", "webgl2", "backdrop-filter", "mask-composite", "verre-vivant", "glace"]
+    }
+  ],
+  "gate_of_babylon_techniques": [
+    {
+      "id": "tech-lg-css-verre-vivant",
+      "ouvrage_id": "01-liquid-glass",
+      "concept": "Verre dépoli adaptatif WCAG (backdrop-filter + color-mix)",
+      "qualification": "verifie",
+      "source_provenance": "kamicastle-site:source/client/src/v2/vivant/verre-vivant.css",
+      "contraintes": ["Nécessite transform-style: flat sur ancêtres (RECETTE_GLACE_JOA014)", "Densité renforcée sous Sakura (68-70%)"],
+      "fallback_mobile": "Fond opaque color-mix sans flou si @supports backdrop-filter absent"
+    },
+    {
+      "id": "tech-lg-bevel-mask-composite",
+      "ouvrage_id": "01-liquid-glass",
+      "concept": "Reflet spéculaire biseauté 1 px GPU-only sans backdrop-filter",
+      "qualification": "verifie",
+      "source_provenance": "kamicastle-sauvegarde:memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/studio-lighting-bevel.css",
+      "contraintes": ["Rejoint mask-composite: exclude + @supports fallback", "Friction 0.10 normalisée 60 Hz sans boucle RAF au repos"],
+      "fallback_mobile": "Désactivé sur (pointer: coarse) et prefers-reduced-motion: reduce"
+    },
+    {
+      "id": "tech-lg-gooey-svg-sidebar",
+      "ouvrage_id": "01-liquid-glass",
+      "concept": "Barre liquide élastique SVG feGaussianBlur + feColorMatrix",
+      "qualification": "observe",
+      "source_provenance": "kamicastle-sauvegarde:memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md (res_002, doublon res_003)",
+      "contraintes": ["Filtre SVG lourd sur grandes surfaces mobiles ; limiter aux petits sélecteurs d'onglets"],
+      "fallback_mobile": "Transition CSS transform simple"
+    },
+    {
+      "id": "tech-lg-snell-fresnel-sdf",
+      "ouvrage_id": "01-liquid-glass",
+      "concept": "Réfraction physique SDF + Snell-Descartes + Fresnel de Schlick + dispersion RGB",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/01_liquid_glass/glass-engine.mjs (synthèse mathématique issue de res_017 & res_104)",
+      "contraintes": ["WebGL2 requis pour temps réel HD ; coût pixel proportionnel à la résolution"],
+      "fallback_mobile": "Lentille Canvas 2D à normales SDF précalculées ou Niveau 1 CSS"
+    },
+    {
+      "id": "tech-lg-voronoi-shatter",
+      "ouvrage_id": "01-liquid-glass",
+      "concept": "Fracture Voronoi 3D d'une lame de verre + Camera Lerp Fly-Through",
+      "qualification": "observe",
+      "source_provenance": "manifeste_105_ressources.json:res_102",
+      "contraintes": ["Pré-calculer ou limiter le nombre de facettes (< 32) sur mobile"],
+      "fallback_mobile": "Fondu simple + apparition carte"
+    },
+    {
+      "id": "tech-biblio-audit-securise",
+      "ouvrage_id": "01-liquid-glass",
+      "concept": "Audit lecture seule archives & prévention secrets / ZipSlip",
+      "qualification": "verifie",
+      "source_provenance": "kamicastle-sauvegarde:memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/audit_archives_securise.py",
+      "contraintes": ["Plafond taille fichier, profondeur <= 2, zéro secret affiché"],
+      "fallback_mobile": "Outil CLI Python serveur/PC"
+    }
+  ],
+  "doublons_detectes": [
+    {
+      "doublon": "res_002 (1).mp4",
+      "original": "res_003 .mp4",
+      "preuve": "manifeste_105_ressources.json: même titre 'A dark glass sidebar whose accent bar stretches like liquid', même résolution 720x1280 @ 30fps, même technologies_detectees"
+    },
+    {
+      "doublon": "43373179948_DfM5a5Bte_M",
+      "original": "DfM5a5Bte_M",
+      "preuve": "BASE_623_REELS_PEPITES_ET_OUTILS.json / CORPUS_623_REELS_SYNTHESE_EXHAUSTIVE.md L697"
+    }
+  ]
+}
