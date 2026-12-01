@@ -1,0 +1,178 @@
+/* Styles réutilisables : éclairage volumétrique + reflet biseauté 1px + dopesheet 24 i/s.
+ * Provenance : joanna-albert-site.bundle@7a42f20 / 1b1af98 (constellation.css).
+ * Compatibilité : GPU-only transform, @supports fallback, désactivation stricte reduced-motion/tactile.
+ */
+
+:root {
+  --studio-key: #ff5c86;
+  --studio-violet: #9c85ff;
+  --studio-rough: #4d86d9;
+}
+
+.studio-light-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-light-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--light-x, 50%) var(--light-y, 25%),
+    rgba(156, 133, 255, 0.14) 0%,
+    rgba(255, 92, 134, 0.06) 45%,
+    transparent 75%
+  );
+  transition: opacity 220ms ease-out;
+  z-index: 0;
+}
+
+.studio-light-stage[data-active]::before {
+  opacity: 1;
+}
+
+.studio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(18, 13, 31, 0.84);
+}
+
+.studio-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--studio-key), var(--studio-violet));
+  opacity: 0.3;
+  transition: opacity 0.25s ease;
+  z-index: 2;
+}
+
+.studio-card:hover::before,
+.studio-card:focus-within::before {
+  opacity: 0.85;
+}
+
+.card-light-glow {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 150ms ease-out;
+  z-index: 3;
+}
+
+.card-light-glow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 180px;
+  background: radial-gradient(
+    ellipse,
+    rgb(236 226 255 / 85%) 0%,
+    rgb(156 133 255 / 40%) 24%,
+    rgb(255 92 134 / 16%) 48%,
+    transparent 70%
+  );
+  transform: translate3d(var(--light-x, 0px), var(--light-y, 0px), 0) translate(-50%, -50%);
+}
+
+.card-light-glow[data-active] {
+  opacity: 1;
+}
+
+.card-light-glow[data-moving]::after {
+  will-change: transform;
+}
+
+@supports not (mask-composite: exclude) {
+  .card-light-glow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse), (hover: none) {
+  .studio-light-stage::before,
+  .card-light-glow {
+    display: none;
+    transition: none;
+  }
+}
+
+/* Dopesheet 24 i/s */
+.dopesheet-row {
+  display: flex;
+  gap: 2px;
+  margin: 10px 0;
+}
+
+.dopesheet-frame {
+  position: relative;
+  height: 8px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+
+.dopesheet-frame:nth-child(1),
+.dopesheet-frame:nth-child(6),
+.dopesheet-frame:nth-child(12),
+.dopesheet-frame:nth-child(18),
+.dopesheet-frame:nth-child(24) {
+  height: 10px;
+  margin-top: -1px;
+}
+
+.dopesheet-frame.on {
+  background: var(--studio-key);
+  box-shadow: 0 0 6px rgba(255, 92, 134, 0.5), 0 0 2px rgba(255, 92, 134, 0.8);
+}
+
+.dopesheet-frame.on-mid {
+  background: var(--studio-rough);
+  box-shadow: 0 0 6px rgba(77, 134, 217, 0.5), 0 0 2px rgba(77, 134, 217, 0.8);
+}
+
+.dopesheet-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #f3f4f6;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-card:focus-within .dopesheet-frame::after {
+    animation: studio-frame 166.667ms steps(2, end) both;
+    animation-delay: calc(var(--frame-index, 0) * 41.666667ms);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .studio-card:hover .dopesheet-frame::after {
+    animation: studio-frame 166.667ms steps(2, end) both;
+    animation-delay: calc(var(--frame-index, 0) * 41.666667ms);
+  }
+}
+
+@keyframes studio-frame {
+  0% { opacity: 0; }
+  25%, 50% { opacity: 0.9; }
+  100% { opacity: 0; }
+}

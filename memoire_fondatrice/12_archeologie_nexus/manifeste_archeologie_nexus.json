@@ -1,0 +1,149 @@
+{
+  "mission": "003_ARCHEOLOGIE_NEXUS",
+  "date_verification": "2026-12-01",
+  "branche_livraison": "google/mission-003-archeologie-nexus",
+  "sources": [
+    {
+      "id": "backup_kami_joanna",
+      "branche": "backup/kami-joanna-2026-11-30",
+      "chemin": "archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30",
+      "sha256_kami_studio_zip": "ed2ee0159ad062f157d08b9eb4ae114116abc7b8197115da54b0f27a0e23fd0d",
+      "integrite_verifiee": true
+    },
+    {
+      "id": "backup_discussions",
+      "branche": "backup/antigravity-discussions-2026-11-30",
+      "chemin": "archives/discussions_antigravity_2026-11-30",
+      "integrite_verifiee": true
+    }
+  ],
+  "securite": {
+    "bad_archive_paths": 0,
+    "expositions_actives": [
+      {
+        "type": "API_KEY_OPENROUTER",
+        "source": "TOUS_LES_SKILLS_ET_CONFIGS_CLAUDE.zip::claude_config/paste-cache & projects/*.jsonl",
+        "sha256_prefix": "9f7cffceec",
+        "action": "REVOQUER_ET_ROTATION"
+      },
+      {
+        "type": "FTP_CREDENTIALS_PLAINTEXT",
+        "source": "discussions_antigravity_2026-11-30/codex_2026-10-27-09-59_01a17c96.txt",
+        "lignes": [9359, 9408, 10136, 10365, 10377, 10404],
+        "action": "ROTATION_MOT_DE_PASSE_FTP_CPANEL"
+      },
+      {
+        "type": "RSA_PRIVATE_KEY_SSL",
+        "source": "discussions_antigravity_2026-11-30/codex_2026-10-27-09-59_01a17c96.txt",
+        "lignes": [9706, 9746],
+        "deja_masquee_dans_git": true,
+        "action": "REGENERER_SI_ENCORE_ACTIVE"
+      }
+    ],
+    "exclusions_pii": ["CV_2026-10-06_Joanna_Albert.pdf", "chemins_locaux_windows", "logs_sessions_personnelles"]
+  },
+  "tresors_reutilisables": [
+    {
+      "id": "prim-compteur-24fps",
+      "nom": "createSmoothstep24fpsCounter (CompteurStudio)",
+      "categorie": "creation_abandonnee_reutilisable",
+      "provenance": "joanna-albert-site.bundle@cf9b776:client/src/constellation/Constellation.tsx#L30-62",
+      "destination": "composants_reutilisables/studio-motion-primitives.mjs",
+      "relie_a": ["002_GRANDE_BIBLIOTHEQUE", "GENESIS_IX"],
+      "verifie": true
+    },
+    {
+      "id": "prim-eclairage-volumetrique",
+      "nom": "createVolumetricSpotlightController (useEclairageStudio)",
+      "categorie": "creation_abandonnee_reutilisable",
+      "provenance": "joanna-albert-site.bundle@7a42f20:client/src/constellation/Constellation.tsx#L68-196",
+      "destination": "composants_reutilisables/studio-motion-primitives.mjs",
+      "relie_a": ["002_GRANDE_BIBLIOTHEQUE", "GENESIS_IX"],
+      "verifie": true
+    },
+    {
+      "id": "prim-cinema-camera",
+      "nom": "evaluateCinemaCamera (cinema-state.mjs)",
+      "categorie": "nouveaute_reutilisable",
+      "provenance": "KAMI_STUDIO_SOURCE_COMPLETE.zip:SITE_JOANNA/09_HERITAGE_CODEX_JAUNE/20261016_1447/kit_sites_premium/sauvegarde/etat-brut/dist/cinema-state.mjs",
+      "destination": "composants_reutilisables/studio-motion-primitives.mjs",
+      "relie_a": ["002_GRANDE_BIBLIOTHEQUE", "GENESIS_VI", "GENESIS_IX"],
+      "verifie": true
+    },
+    {
+      "id": "outil-audit-archives",
+      "nom": "audit_archives_securise.py",
+      "categorie": "nouvel_outil_reutilisable",
+      "provenance": "Mission 003 Lot 1",
+      "destination": "composants_reutilisables/audit_archives_securise.py",
+      "relie_a": ["002_GRANDE_BIBLIOTHEQUE"],
+      "verifie": true
+    },
+    {
+      "id": "skill-kami-da",
+      "nom": "kami-direction-artistique",
+      "categorie": "restaure_manquant",
+      "provenance": "JOANNA_APP_CODE_LEGER.zip:.agents/skills/kami-direction-artistique/SKILL.md",
+      "destination": "skills_portables/kami-direction-artistique.md",
+      "relie_a": ["KAMICASTLE_SITE_SOURCE", "002_GRANDE_BIBLIOTHEQUE"],
+      "verifie": true
+    },
+    {
+      "id": "skill-remarkable-site-nexus",
+      "nom": "create-remarkable-site-nexus",
+      "categorie": "nouveaute_portable",
+      "provenance": "TOUS_LES_SKILLS_ET_CONFIGS_CLAUDE.zip:gemini_skills/create-remarkable-site + SITE_JOANNA/kit_sites_premium",
+      "destination": "skills_portables/create-remarkable-site-nexus.md",
+      "relie_a": ["002_GRANDE_BIBLIOTHEQUE", "GENESIS_IX"],
+      "verifie": true
+    },
+    {
+      "id": "skill-antigravity-sdk",
+      "nom": "antigravity-sdk-orchestration",
+      "categorie": "nouveaute_portable",
+      "provenance": "TOUS_LES_SKILLS_ET_CONFIGS_CLAUDE.zip:gemini_plugins/google-antigravity-sdk",
+      "destination": "skills_portables/antigravity-sdk-orchestration.md",
+      "relie_a": ["002_GRANDE_BIBLIOTHEQUE", "SECTEUR_09_ORCHESTRATION"],
+      "verifie": true
+    },
+    {
+      "id": "skill-economie-zero-loss",
+      "nom": "economie-credits-et-zero-loss",
+      "categorie": "nouveaute_portable",
+      "provenance": "SITE_JOANNA/07_COORDINATION/BANQUE_CHARGE_ELITE.md + SALVE_SUBLIMATION_ESTHETIQUE.md + antigravity_c656acca.txt#L116421-117815",
+      "destination": "skills_portables/economie-credits-et-zero-loss.md",
+      "relie_a": ["SECTEUR_09_ORCHESTRATION", "LE_LIVRE_MAGIQUE"],
+      "verifie": true
+    },
+    {
+      "id": "skill-career-ops-ethique",
+      "nom": "career-ops-et-collecte-ethique",
+      "categorie": "nouveaute_portable",
+      "provenance": "TOUS_LES_SKILLS_ET_CONFIGS_CLAUDE.zip:gemini_skills/career-ops + web-scraping-guide",
+      "destination": "skills_portables/career-ops-et-collecte-ethique.md",
+      "relie_a": ["001_FRANCE_TRAVAIL", "GENESIS_V_ECHO_DU_FUTUR"],
+      "verifie": true
+    },
+    {
+      "id": "data-67-offres-kami-dist",
+      "nom": "67 fiches studio kami-* absentes de main et PR #120",
+      "categorie": "nouveaute_donnees",
+      "provenance": "SITE_WEB_EN_LIGNE_DIST.zip:data/offres.json",
+      "destination": "fiches/offres_kami_dist_oct25_index.json",
+      "relie_a": ["001_FRANCE_TRAVAIL"],
+      "verifie": true
+    }
+  ],
+  "demo_isolee": {
+    "chemin": "demo_isolee/archeologie_studio_demo.html",
+    "test_unitaire": "UNIT_TESTS_OK",
+    "test_chrome_playwright": {
+      "counter": "166",
+      "stage_active": "true",
+      "light_x": "359.01px",
+      "glow_active": "true",
+      "cinema_100": {"chap": 2, "z": 6.4, "ry": 6.12, "explode": 0, "paper": 1},
+      "erreurs_console": 0
+    }
+  }
+}

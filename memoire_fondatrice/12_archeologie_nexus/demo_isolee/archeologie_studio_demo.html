@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ouvrage Prototype #00 — Mouvement 24 i/s & Lumière Volumétrique (Archéologie du Nexus)</title>
+  <link rel="stylesheet" href="../composants_reutilisables/studio-lighting-bevel.css" />
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 0%, #1d1438 0%, #0d0917 60%, #07050d 100%);
+      color: #f3effd;
+      padding: 24px;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 10, 26, 0.72);
+    }
+    header { position: relative; z-index: 1; margin-bottom: 20px; }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(156, 133, 255, 0.16);
+      border: 1px solid rgba(156, 133, 255, 0.4);
+      color: #dfd6ff;
+    }
+    h1 { margin: 10px 0 6px; font-size: clamp(22px, 3vw, 30px); }
+    p.lead { margin: 0; color: #b9aed8; font-size: 14px; line-height: 1.5; }
+    .grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .studio-card { padding: 18px; }
+    .card-body { position: relative; z-index: 2; }
+    .kpi {
+      font-size: 40px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      margin: 6px 0;
+    }
+    .meta { font-size: 12px; color: #a79bc9; }
+    .controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 18px;
+    }
+    button {
+      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 92, 134, 0.55);
+      background: #b51f4f;
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    button:hover { background: #c9265a; }
+    input[type="range"] { flex: 1; min-width: 180px; accent-color: #9c85ff; }
+    pre.telemetry {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 12px;
+      color: #d7cdf6;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <main id="studio-surface" class="wrap studio-light-stage">
+    <header>
+      <span class="tag">Grande Bibliothèque · Ouvrage Prototype #00 (Isolé)</span>
+      <h1>Primitives Studio &amp; Cinématique retrouvées (Mission 003)</h1>
+      <p class="lead">
+        Démonstration autonome hors production : horloge finie 24 i/s (<code>CompteurStudio</code>),
+        éclairage volumétrique + reflet biseauté 1 px (<code>useEclairageStudio</code>), et caméra déterministe (<code>evaluateCinemaCamera</code>).
+        Bougez le curseur sur les cartes (desktop) ou actionnez les commandes ci-dessous.
+      </p>
+    </header>
+
+    <section class="grid" aria-label="Composants extraits">
+      <article class="studio-card" tabindex="0">
+        <div class="card-light-glow" aria-hidden="true"></div>
+        <div class="card-body">
+          <div class="meta">1. Horloge 24 i/s (<code>joanna-albert-site@cf9b776</code>)</div>
+          <div id="counter-value" class="kpi" aria-label="166">0</div>
+          <div class="dopesheet-row" id="dopesheet" aria-hidden="true"></div>
+          <p class="meta">Smoothstep sur 21,6 images (900 ms). Zéro boucle RAF au repos.</p>
+        </div>
+      </article>
+
+      <article class="studio-card" tabindex="0">
+        <div class="card-light-glow" aria-hidden="true"></div>
+        <div class="card-body">
+          <div class="meta">2. Éclairage Volumétrique (<code>joanna-albert-site@7a42f20</code>)</div>
+          <div id="light-readout" class="kpi" style="font-size:24px;margin-top:14px;">--light-x: repos</div>
+          <p class="meta">
+            Friction 0.10 à 60 Hz, géométrie mise en cache, traduction GPU <code>mask-composite: exclude</code>.
+            Désactivé sous <code>prefers-reduced-motion: reduce</code> ou écran tactile.
+          </p>
+        </div>
+      </article>
+
+      <article class="studio-card" tabindex="0">
+        <div class="card-light-glow" aria-hidden="true"></div>
+        <div class="card-body">
+          <div class="meta">3. Caméra &amp; Pliage (<code>cinema-state.mjs</code>)</div>
+          <label for="progress" class="meta" style="display:block;margin-top:8px;">
+            Progression chapitre (<span id="progress-pct">55</span> %)
+          </label>
+          <input id="progress" type="range" min="0" max="100" value="55" />
+          <pre id="cinema-out" class="telemetry"></pre>
+        </div>
+      </article>
+    </section>
+
+    <div class="controls">
+      <button id="replay-btn" type="button">Rejouer décompte 24 i/s (84 / 166 / 833)</button>
+      <button id="mobile-toggle" type="button" style="background:#312554;border-color:rgba(156,133,255,0.5);">Mode mobile caméra : OFF</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      createSmoothstep24fpsCounter,
+      createVolumetricSpotlightController,
+      evaluateCinemaCamera,
+    } from '../composants_reutilisables/studio-motion-primitives.mjs';
+
+    const surface = document.getElementById('studio-surface');
+    const counterEl = document.getElementById('counter-value');
+    const lightReadout = document.getElementById('light-readout');
+    const progressInput = document.getElementById('progress');
+    const progressPct = document.getElementById('progress-pct');
+    const cinemaOut = document.getElementById('cinema-out');
+    const dopesheet = document.getElementById('dopesheet');
+
+    // Construction dopesheet 24 frames (19/24 = pose clé exemple)
+    for (let i = 0; i < 24; i++) {
+      const f = document.createElement('span');
+      f.className = 'dopesheet-frame ' + (i < 19 ? (i % 6 === 0 || i === 18 ? 'on' : 'on-mid') : '');
+      f.style.setProperty('--frame-index', String(i));
+      dopesheet.appendChild(f);
+    }
+
+    const counter = createSmoothstep24fpsCounter({
+      onUpdate: (n) => { counterEl.textContent = String(n); },
+    });
+    const targets = [166, 833, 84];
+    let idx = 0;
+    counterEl.setAttribute('aria-label', String(targets[0]));
+    counter.animateTo(targets[0]);
+
+    document.getElementById('replay-btn').addEventListener('click', () => {
+      idx = (idx + 1) % targets.length;
+      counterEl.setAttribute('aria-label', String(targets[idx]));
+      counter.animateTo(targets[idx]);
+    });
+
+    createVolumetricSpotlightController({ surface });
+    surface.addEventListener('pointermove', () => {
+      const lx = surface.style.getPropertyValue('--light-x') || 'actif';
+      const ly = surface.style.getPropertyValue('--light-y') || '';
+      if (lx !== 'actif') lightReadout.textContent = `${lx} · ${ly}`;
+    }, { passive: true });
+
+    let mobile = false;
+    const renderCinema = () => {
+      const p = Number(progressInput.value) / 100;
+      progressPct.textContent = progressInput.value;
+      const st = evaluateCinemaCamera(p, { mobile });
+      cinemaOut.textContent = JSON.stringify({
+        chap: st.chapter,
+        z: +st.z.toFixed(2),
+        ry: +st.ry.toFixed(2),
+        explode: +st.explode.toFixed(2),
+        paper: +st.paper.toFixed(2),
+      }, null, 2);
+    };
+    progressInput.addEventListener('input', renderCinema);
+    document.getElementById('mobile-toggle').addEventListener('click', (e) => {
+      mobile = !mobile;
+      e.currentTarget.textContent = `Mode mobile caméra : ${mobile ? 'ON' : 'OFF'}`;
+      renderCinema();
+    });
+    renderCinema();
+  </script>
+</body>
+</html>
