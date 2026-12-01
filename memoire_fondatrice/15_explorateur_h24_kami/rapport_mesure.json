@@ -1,0 +1,375 @@
+{
+  "mission": "004_EXPLORATEUR_H24",
+  "date_mesure": "2026-12-01T21:44:20Z",
+  "principe": "Addition de capacités (API existantes + Explorateur), zéro substitution",
+  "baseline": {
+    "kamicastle_site_main_offres": 99,
+    "kamicastle_site_pr120_offres": 833,
+    "total_urls_connues": 850
+  },
+  "mesures": {
+    "sources_auditees": 7,
+    "connecteurs_candidats_valides": 5,
+    "ats_sortants_detectes_en_page": 0,
+    "offres_brutes_inspectees": 615,
+    "offres_pertinentes_trouvees": 19,
+    "doublons_deja_dans_baseline": 1,
+    "doublons_intra_collecte": 4,
+    "offres_inedites_pertinentes": 14
+  },
+  "apport_par_source": {
+    "workwithindies": 7,
+    "greenhouse-riotgames": 4,
+    "greenhouse-epicgames": 3
+  },
+  "connecteurs_candidats": [
+    {
+      "source_id": "workwithindies",
+      "url": "https://www.workwithindies.com/",
+      "type_connecteur": "html_directory_plus_jsonld",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "Pages publiques d'offres indie, attribution & lien canonique requis",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 24
+    },
+    {
+      "source_id": "smartrecruiters-ubisoft2",
+      "url": "https://api.smartrecruiters.com/v1/companies/Ubisoft2/postings?limit=100",
+      "type_connecteur": "smartrecruiters_json_v1",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": false
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "API publique SmartRecruiters Postings (Ubisoft)",
+      "statut": "bloquee_par_robots"
+    },
+    {
+      "source_id": "smartrecruiters-gameloft",
+      "url": "https://api.smartrecruiters.com/v1/companies/Gameloft/postings?limit=100",
+      "type_connecteur": "smartrecruiters_json_v1",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": false
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "API publique SmartRecruiters Postings (Gameloft)",
+      "statut": "bloquee_par_robots"
+    },
+    {
+      "source_id": "greenhouse-riotgames",
+      "url": "https://boards-api.greenhouse.io/v1/boards/riotgames/jobs",
+      "type_connecteur": "greenhouse_json_v1",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "API publique Greenhouse Job Board (Riot Games)",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 192
+    },
+    {
+      "source_id": "greenhouse-epicgames",
+      "url": "https://boards-api.greenhouse.io/v1/boards/epicgames/jobs",
+      "type_connecteur": "greenhouse_json_v1",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "API publique Greenhouse Job Board (Epic Games)",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 131
+    },
+    {
+      "source_id": "greenhouse-roblox",
+      "url": "https://boards-api.greenhouse.io/v1/boards/roblox/jobs",
+      "type_connecteur": "greenhouse_json_v1",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "API publique Greenhouse Job Board (Roblox)",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 260
+    },
+    {
+      "source_id": "jobicy-animation",
+      "url": "https://jobicy.com/api/v2/remote-jobs?count=50&tag=animation",
+      "type_connecteur": "jobicy_api_v2",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "API publique Jobicy v2 (attribution & lien canonique)",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 8
+    }
+  ],
+  "ats_sortants_detectes": [],
+  "offres_inedites": [
+    {
+      "id": "wwi-arc-forge-animator",
+      "titre": "Animator",
+      "entreprise": "Arc Forge",
+      "lieu": "Remote",
+      "teletravail": "total",
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/arc-forge-animator",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animator"
+      ]
+    },
+    {
+      "id": "wwi-dead-mage-pixel-art-animator",
+      "titre": "Pixel Art Animator",
+      "entreprise": "Dead Mage",
+      "lieu": "Remote",
+      "teletravail": "total",
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/dead-mage-pixel-art-animator",
+      "score_explorateur": 72,
+      "specialites": [
+        "cutout_2d"
+      ],
+      "signaux": [
+        "animator",
+        "pixel art animat"
+      ]
+    },
+    {
+      "id": "wwi-eleon-co-2d-artist",
+      "titre": "2D Artist",
+      "entreprise": "Eleon Co",
+      "lieu": "Remote",
+      "teletravail": "total",
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/eleon-co-2d-artist",
+      "score_explorateur": 72,
+      "specialites": [
+        "cutout_2d"
+      ],
+      "signaux": [
+        "2d",
+        "2d artist"
+      ]
+    },
+    {
+      "id": "wwi-gilgamesh-enterprises-inc-pixelart-animator",
+      "titre": "Pixelart Animator",
+      "entreprise": "Gilgamesh Enterprises Inc",
+      "lieu": "Remote",
+      "teletravail": "total",
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/gilgamesh-enterprises-inc-pixelart-animator",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animator"
+      ]
+    },
+    {
+      "id": "wwi-grim-prophecy-senior-animator",
+      "titre": "Senior Animator",
+      "entreprise": "Grim Prophecy",
+      "lieu": "Remote",
+      "teletravail": "total",
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/grim-prophecy-senior-animator",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animator"
+      ]
+    },
+    {
+      "id": "wwi-half-mermaid-senior-gameplay-animator",
+      "titre": "Senior Gameplay Animator",
+      "entreprise": "Half Mermaid",
+      "lieu": "Remote",
+      "teletravail": "total",
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/half-mermaid-senior-gameplay-animator",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animator"
+      ]
+    },
+    {
+      "id": "wwi-papercraft-games-2d-artist",
+      "titre": "2D Artist",
+      "entreprise": "Papercraft Games",
+      "lieu": "Remote",
+      "teletravail": "total",
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/papercraft-games-2d-artist",
+      "score_explorateur": 72,
+      "specialites": [
+        "cutout_2d"
+      ],
+      "signaux": [
+        "2d",
+        "2d artist"
+      ]
+    },
+    {
+      "id": "gh-riotgames-8356855",
+      "titre": "Animation Art Intern - Summer 2027",
+      "entreprise": "riotgames",
+      "lieu": "Los Angeles, USA",
+      "teletravail": "non_precise",
+      "datePublication": "2026-11-23",
+      "source_decouverte": "greenhouse-riotgames",
+      "urlOrigine": "https://www.riotgames.com/en/work-with-us/job/8356855?gh_jid=8356855",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animation"
+      ]
+    },
+    {
+      "id": "gh-riotgames-8356815",
+      "titre": "Motion Graphics Art Intern - Summer 2027",
+      "entreprise": "riotgames",
+      "lieu": "Los Angeles, USA",
+      "teletravail": "non_precise",
+      "datePublication": "2026-11-23",
+      "source_decouverte": "greenhouse-riotgames",
+      "urlOrigine": "https://www.riotgames.com/en/work-with-us/job/8356815?gh_jid=8356815",
+      "score_explorateur": 72,
+      "specialites": [
+        "video_mapping"
+      ],
+      "signaux": [
+        "motion",
+        "motion graphic"
+      ]
+    },
+    {
+      "id": "gh-riotgames-8279692",
+      "titre": "Principal Animation Artist - Unpublished R&D Product",
+      "entreprise": "riotgames",
+      "lieu": "Shanghai, China",
+      "teletravail": "non_precise",
+      "datePublication": "2026-11-23",
+      "source_decouverte": "greenhouse-riotgames",
+      "urlOrigine": "https://www.riotgames.com/en/work-with-us/job/8279692?gh_jid=8279692",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animation"
+      ]
+    },
+    {
+      "id": "gh-riotgames-8082804",
+      "titre": "Senior Technical Artist, Animation - Unpublished R&D Product",
+      "entreprise": "riotgames",
+      "lieu": "Shanghai, China",
+      "teletravail": "non_precise",
+      "datePublication": "2026-11-23",
+      "source_decouverte": "greenhouse-riotgames",
+      "urlOrigine": "https://www.riotgames.com/en/work-with-us/job/8082804?gh_jid=8082804",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animation"
+      ]
+    },
+    {
+      "id": "gh-epicgames-6203698004",
+      "titre": "Lead Technical Animator",
+      "entreprise": "epicgames",
+      "lieu": "BLANK,BLANK,Multiple Locations",
+      "teletravail": "non_precise",
+      "datePublication": "2026-11-25",
+      "source_decouverte": "greenhouse-epicgames",
+      "urlOrigine": "https://epicgames.com/careers/jobs/6203698004?gh_jid=6203698004",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animator"
+      ]
+    },
+    {
+      "id": "gh-epicgames-6242257004",
+      "titre": "Principal Animator",
+      "entreprise": "epicgames",
+      "lieu": "Cary,North Carolina,United States",
+      "teletravail": "non_precise",
+      "datePublication": "2026-11-25",
+      "source_decouverte": "greenhouse-epicgames",
+      "urlOrigine": "https://epicgames.com/careers/jobs/6242257004?gh_jid=6242257004",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animator"
+      ]
+    },
+    {
+      "id": "gh-epicgames-6001973004",
+      "titre": "Technical Designer in Animation",
+      "entreprise": "epicgames",
+      "lieu": "Cary,North Carolina,United States",
+      "teletravail": "non_precise",
+      "datePublication": "2026-11-25",
+      "source_decouverte": "greenhouse-epicgames",
+      "urlOrigine": "https://epicgames.com/careers/jobs/6001973004?gh_jid=6001973004",
+      "score_explorateur": 60,
+      "specialites": [
+        "animation_generale"
+      ],
+      "signaux": [
+        "animation"
+      ]
+    }
+  ]
+}
