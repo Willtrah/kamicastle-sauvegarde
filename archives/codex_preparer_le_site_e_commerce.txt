@@ -1,0 +1,49 @@
+========================================================================================
+ARCHIVE COMPLETE CODEX — Préparer le site e-commerce
+Lien de référence partagé : https://chatgpt.com/s/cx_6b0ed84b6844819181b146b3901d92ac
+Thread principal          : 01a12fd1-f802-7630-a6cc-676e2f605d60
+Nombre de sous-agents     : 32 (total threads : 33)
+Date d'extraction         : 2026-12-01 16:17:03 UTC
+Note de sécurité          : Images base64 omises, replacement_history omis, secrets masqués.
+========================================================================================
+
+SOMMAIRE :
+  00. [SESSION PRINCIPALE] Préparer le site e-commerce | id=01a12fd1-f802-7630-a6cc-676e2f605d60 | role=user | created=2026-10-12 11:14:12 UTC | events=4396
+  01. [SOUS-AGENT #01] Lorentz | id=01a133ce-9586-7343-823c-89bb40d24738 | role=subagent | created=2026-10-13 05:48:59 UTC | events=11
+  02. [SOUS-AGENT #02] Einstein | id=01a13914-eb16-77a2-a088-8ba30dd36951 | role=subagent | created=2026-10-14 06:23:54 UTC | events=9
+  03. [SOUS-AGENT #03] Carver | id=01a13915-0064-7841-bf95-b606369bc24b | role=subagent | created=2026-10-14 06:24:00 UTC | events=11
+  04. [SOUS-AGENT #04] Popper | id=01a1394e-5920-73d1-a6f5-efd819dde0f4 | role=subagent | created=2026-10-14 07:26:38 UTC | events=8
+  05. [SOUS-AGENT #05] Harvey | id=01a1394e-a473-7923-8fbf-58d3e2d19d78 | role=subagent | created=2026-10-14 07:26:57 UTC | events=10
+  06. [SOUS-AGENT #06] Ohm | id=01a14fe7-ef7b-7fd2-8dd3-cc8fc93eb65a | role=subagent | created=2026-10-18 16:46:02 UTC | events=14
+  07. [SOUS-AGENT #07] Beauvoir | id=01a14fe8-23cd-7640-a611-d6972f96bc53 | role=subagent | created=2026-10-18 16:46:16 UTC | events=8
+  08. [SOUS-AGENT #08] Gibbs | id=01a14fe8-4ac9-7b71-b99f-ac0f74b87f37 | role=subagent | created=2026-10-18 16:46:25 UTC | events=24
+  09. [SOUS-AGENT #09] Curie | id=01a16fdd-2b90-7a01-a7fc-c2d08769e687 | role=subagent | created=2026-10-24 21:42:08 UTC | events=17
+  10. [SOUS-AGENT #10] Russell | id=01a17128-8a3f-75b1-9340-d2481be7bf38 | role=subagent | created=2026-10-25 03:44:04 UTC | events=7
+  11. [SOUS-AGENT #11] Planck | id=01a17378-5397-7bc0-af86-b716151fe08a | role=subagent | created=2026-10-25 14:30:28 UTC | events=19
+  12. [SOUS-AGENT #12] Laplace | id=01a17379-04b3-70e1-bea0-13d59c10fcc4 | role=subagent | created=2026-10-25 14:31:13 UTC | events=22
+  13. [SOUS-AGENT #13] Socrates | id=01a175ac-0fc4-7e50-8aca-3bd62447a2f9 | role=subagent | created=2026-10-26 00:46:12 UTC | events=8
+  14. [SOUS-AGENT #14] Aristotle | id=01a175ac-3834-7a81-8afe-27f80db1e4b3 | role=subagent | created=2026-10-26 00:46:23 UTC | events=8
+  15. [SOUS-AGENT #15] Schrodinger | id=01a175ac-6059-7680-8f08-ef4984b09a8c | role=subagent | created=2026-10-26 00:46:33 UTC | events=10
+  16. [SOUS-AGENT #16] Feynman | id=01a19694-d52d-76e0-96f6-14dae782659a | role=subagent | created=2026-11-01 10:08:18 UTC | events=13
+  17. [SOUS-AGENT #17] Volta | id=01a19852-db98-7c92-bb73-61955114085b | role=subagent | created=2026-11-01 18:15:29 UTC | events=7
+  18. [SOUS-AGENT #18] Nietzsche | id=01a19991-8cba-7830-8bc0-7d14d3896285 | role=subagent | created=2026-11-02 00:03:35 UTC | events=15
+  19. [SOUS-AGENT #19] Mendel | id=01a19991-ccc5-7831-9453-7ad1569c27b3 | role=subagent | created=2026-11-02 00:03:51 UTC | events=17
+  20. [SOUS-AGENT #20] Descartes | id=01a19991-ffab-7d40-a3de-89f415bbce6a | role=subagent | created=2026-11-02 00:04:04 UTC | events=24
+  21. [SOUS-AGENT #21] Poincare | id=01a19bd5-5b97-75b1-b788-cf41cee6dce6 | role=subagent | created=2026-11-02 10:36:53 UTC | events=4
+  22. [SOUS-AGENT #22] Kuhn | id=01a19bfb-4a43-7bf1-8c8d-2653988bfa83 | role=subagent | created=2026-11-02 11:18:19 UTC | events=12
+  23. [SOUS-AGENT #23] Cicero | id=01a19bfb-942a-7472-bdbb-f39ae5c06170 | role=subagent | created=2026-11-02 11:18:38 UTC | events=4
+  24. [SOUS-AGENT #24] Ptolemy | id=01a19bfb-e680-72b3-ae46-627d5c4cbaa0 | role=subagent | created=2026-11-02 11:18:59 UTC | events=9
+  25. [SOUS-AGENT #25] Epicurus | id=01a19c44-a941-7f40-a4a5-8f3c68a03773 | role=subagent | created=2026-11-02 12:38:27 UTC | events=23
+  26. [SOUS-AGENT #26] Gauss | id=01a19c8c-914d-72e2-aaed-820a7d9354de | role=subagent | created=2026-11-02 13:57:00 UTC | events=34
+  27. [SOUS-AGENT #27] Parfit | id=01a19c8f-d836-7392-9cc3-4f4c48e7c083 | role=subagent | created=2026-11-02 14:00:35 UTC | events=17
+  28. [SOUS-AGENT #28] Euclid | id=01a19c90-6ed3-7e32-a7bc-364a23844ce2 | role=subagent | created=2026-11-02 14:01:13 UTC | events=16
+  29. [SOUS-AGENT #29] Galileo | id=01a19d80-b6a4-7e41-9b2e-86bb9b35decf | role=subagent | created=2026-11-02 18:23:40 UTC | events=11
+  30. [SOUS-AGENT #30] Archimedes | id=01a19d80-df24-7e83-9ffa-b32bae6df439 | role=subagent | created=2026-11-02 18:23:51 UTC | events=24
+  31. [SOUS-AGENT #31] Raman | id=01a19d81-0dbb-7d32-9d6e-ccd52007a977 | role=subagent | created=2026-11-02 18:24:03 UTC | events=19
+  32. [SOUS-AGENT #32] Guardian review | id=01a231fa-843f-7152-becf-185f9c8ce495 | role=guardian_review | created=2026-12-01 14:20:31 UTC | events=0
+========================================================================================
+
+NOTE : Le fichier complet (24.18 MiB / 25 349 961 octets) dépasse la limite de 20 Mo.
+Il a été découpé automatiquement en fragments numérotés sous :
+  - archives/fragments/codex_preparer_le_site_e_commerce/codex_preparer_le_site_e_commerce_part_001.txt (18.09 MiB)
+  - archives/fragments/codex_preparer_le_site_e_commerce/codex_preparer_le_site_e_commerce_part_002.txt (6.15 MiB)
