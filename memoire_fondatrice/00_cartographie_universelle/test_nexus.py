@@ -137,6 +137,24 @@ class Protocol(unittest.TestCase):
         self.assertEqual(self.run_cli("show","998")["source"]["blob"],nexus.git_blob(original))
         self.assertFalse(self.run_cli("discover")["a_indexer"])
 
+    def test_github_inbox_and_acknowledgement(self):
+        self.new()
+        d = dict(self.update(),handoff="Hydrogen")
+        queue = self.book / "transmissions"
+        queue.mkdir(exist_ok=True)
+        incoming = queue / "nexus-999-local.json"
+        incoming.write_text(json.dumps(d))
+        (queue/"invalide.json").write_text("{}")
+        self.git("add",str(queue))
+        self.git("commit","-m","Brouillons de test")
+        self.assertIn("invalide",[v["state"] for v in self.run_cli("inbox")])
+        scoped = ("inbox","--ref","HEAD","--agent","Hydrogen")
+        self.assertEqual(self.run_cli(*scoped)[0]["state"],"a_traiter")
+        self.run_cli("apply","-",data=d)
+        self.assertEqual(self.run_cli(*scoped)[0]["state"],"consigne")
+        incoming.write_text(json.dumps(dict(d,next="Autre proposition")))
+        self.assertEqual(self.run_cli("inbox","--agent","Hydrogen")[0]["state"],"a_reprendre")
+
     def test_stale_source_private_field_and_protected_branch(self):
         self.new()
         d = dict(self.update(),next="token="+"x"*20)

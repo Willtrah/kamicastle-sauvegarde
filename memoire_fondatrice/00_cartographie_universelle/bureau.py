@@ -4,7 +4,7 @@ import json
 import re
 from urllib.parse import quote
 
-from nexus import HERE, STATES, BOOK_BRANCH, ORIGIN, url, need
+from nexus import HERE, STATES, BOOK_BRANCH, BUREAU_BRANCH, QUEUE, ORIGIN, url, need
 
 BASE = "https://github.com/" + ORIGIN
 BOOK_URL = BASE + "/tree/" + BOOK_BRANCH + "/instructions/google"
@@ -106,7 +106,7 @@ def resource_card(r, assets, missions):
 
 def native(assets, missions, pending, resources):
     out = ["# Bureau des missions du Nexus","",f"{len(missions)} missions · {len(resources)} ressources · relevé GitHub du {assets['checked']}.",
-           "",f"[Livre vivant]({BOOK_URL}) · [Cartographie](CARTOGRAPHIE.md) · [Passation Hydrogen](HYDROGEN.md) · [Interface interactive à télécharger](Bureau_du_Nexus.html)","",
+           "",f"[Livre vivant]({BOOK_URL}) · [Cartographie](CARTOGRAPHIE.md) · [Transmissions](../../instructions/google/transmissions) · [Passation Hydrogen](HYDROGEN.md) · [Interface interactive à télécharger](Bureau_du_Nexus.html)","",
            "| Mission | Priorité | État du dernier journal | Responsable |","| --- | --- | --- | --- |"]
     for m in missions:
         out.append(f"| [{m['id']} · {md(m['title'])}](#mission-{m['id']}) | {m['priority']} | {STATES[m['status']]} | {md(m['assignee'] or m['team']+' · à attribuer')} |")
@@ -115,7 +115,7 @@ def native(assets, missions, pending, resources):
         if m["blocker"]: out.extend(["",f"**Blocage**  \n{md(m['blocker'])}"])
         if m["handoff"]: out.extend(["",f"**Passation**  \n{md(m['handoff'])}"])
         out.extend(["",md(m["result"] or "Aucun résultat consigné."),"",md(m["journal"])])
-        refs = [anchor(m["source"]["url"],"Instructions complètes")]
+        refs = [anchor(m["source"]["url"],"Instructions complètes"),anchor("../../"+m["source"]["path"],"Fiche et checkpoints sur cette branche")]
         if m["status_source"]: refs.append(anchor(resources[m["status_source"]]["url"],"Source du statut au relevé"))
         refs += [anchor(resources[k]["url"], resources[k]["title"]) for k in m["evidence"]]
         refs += [anchor(p["url"],p["label"]) for p in m["prs"]]
@@ -165,7 +165,7 @@ def products(assets, missions, pending, resources):
               "blocage":sum(bool(m["blocker"]) or m["status"]=="bloquee" for m in missions)}
     chips = "".join(f'<button type="button" class="stat" data-filter="{s}" aria-pressed="{"true" if s=="toutes" else "false"}">{t} <b>{counts[s]}</b></button>' for s,t in [("toutes","Toutes"),("disponible","Disponibles"),("en_cours","En cours"),("blocage","Avec blocage"),("terminee","Terminées")])
     date = assets["checked"].split("-")
-    values = {"BOOK":BOOK_URL,"FOCUS":focal,"DATE":assets["checked"],"DATEFR":f"{date[2]}.{date[1]}.{date[0]}","COUNT":str(len(missions)),"TOTAL":str(len(resources)),
+    values = {"INBOX":BASE+"/tree/"+BUREAU_BRANCH+"/"+QUEUE,"UPLOAD":BASE+"/upload/"+BUREAU_BRANCH+"/"+QUEUE,"BOOK":BOOK_URL,"FOCUS":focal,"DATE":assets["checked"],"DATEFR":f"{date[2]}.{date[1]}.{date[0]}","COUNT":str(len(missions)),"TOTAL":str(len(resources)),
               "FILTERS":chips, "OWNERS":opts(m["assignee"] or m["team"]+" · à attribuer" for m in missions),"KINDS":opts(r["kind"] for r in resources.values()),
               "TARGETS":"".join(f'<option value="{h(m["id"])}">{h(m["id"]+" · "+m["title"])}</option>' for m in missions),
               "ASSETOPTIONS":"".join(f'<option value="{h(r["id"])}">{h(r["title"])}</option>' for r in resources.values()),

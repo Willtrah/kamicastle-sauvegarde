@@ -35,7 +35,24 @@ Les commandes écrivent du JSON UTF-8 sur la sortie standard. Une liste vide pou
 git switch -c "hydrogen/bureau-$(date -u +%Y%m%d-%H%M%S)"
 ~~~
 
-**Depuis un téléphone.** Dans une fiche, choisir « Préparer une mise à jour ». Renseigner auteur, environnement, état et prochaine action. « Transmettre à » nomme le destinataire du relais. « Intelligence responsable » fixe le responsable du lot. Télécharger le JSON et le remettre à l’intelligence qui dispose du checkout. « Nouvelle mission » prépare un ordre avec ses instructions et ses ressources. Jusqu’au commit et au push, le document reste un brouillon.
+**Depuis un téléphone.** Dans une fiche, choisir « Préparer une mise à jour ». Renseigner auteur, environnement, état et prochaine action. « Transmettre à » nomme le destinataire du relais. « Intelligence responsable » fixe le responsable du lot. Télécharger le JSON, puis ouvrir « Déposer le JSON sur la branche du Bureau ». Sélectionner le fichier dans GitHub et confirmer le commit sur la branche dédiée affichée. Le lien transporte uniquement le chemin de dépôt. GitHub gère l’accès et le contenu du brouillon reste dans le fichier. « Nouvelle mission » prépare un ordre avec ses instructions et ses ressources. Jusqu’au commit et au push, le document reste un brouillon.
+
+**Recevoir depuis GitHub.** La [boîte des transmissions](../../instructions/google/transmissions) contient les brouillons réellement déposés. Depuis le répertoire du Bureau, récupérer la branche puis lister les destinations. Un agent travaillant dans une branche personnelle peut lire la boîte sans changer de branche.
+
+~~~sh
+git fetch origin refs/heads/feat/genesis-x-bureau-nexus:refs/remotes/origin/feat/genesis-x-bureau-nexus
+python3 nexus.py inbox --ref origin/feat/genesis-x-bureau-nexus
+python3 nexus.py inbox --ref origin/feat/genesis-x-bureau-nexus --agent Hydrogen
+~~~
+
+Choisir le champ `file` d’une transmission `a_traiter`, définir `FICHIER` avec ce chemin et récupérer son contenu à la révision inspectée.
+
+~~~sh
+releve=$(git rev-parse origin/feat/genesis-x-bureau-nexus)
+git show "$releve:$FICHIER" > /tmp/nexus-lot.json
+~~~
+
+`consigne` indique que le journal du checkout contient déjà l’empreinte du brouillon. `a_reprendre` signale un état de mission différent. `invalide` isole un document illisible. La boîte peut rester vide tant qu’aucun agent n’a transmis de brouillon.
 
 **Depuis le terminal.** Les commandes suivantes préparent un fichier local. Remplacer les variables par les faits du lot. Pour lever un blocage antérieur, fournir explicitement un motif vide avec `--blocker ''`.
 

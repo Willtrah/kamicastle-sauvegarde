@@ -21,6 +21,8 @@ ORIGIN = "Willtrah/kamicastle-sauvegarde"
 SITE = "Willtrah/kamicastle-site"
 BOOK_BRANCH = "docs/livre-missions-google"
 BASE_GIT = "https://github.com/" + ORIGIN
+BUREAU_BRANCH = "feat/genesis-x-bureau-nexus"
+QUEUE = "instructions/google/transmissions"
 STATES = {"disponible": "Disponible", "en_cours": "En cours", "bloquee": "Bloquée", "terminee": "Terminée"}
 PRIORITIES = ("P0", "P1", "P2", "P3")
 HEX = r"[0-9a-f]{40}"
@@ -194,6 +196,7 @@ def records():
             meta = unwrap(raw.split(META, 1)[1])
             need(meta.get("id") == ident, "Identifiant de fiche incohérent")
             m = initial(meta, path)
+            m["creation_request"] = meta.get("request")
             m["stale"] = bool(meta.get("source_blob") and git_blob(raw.split(META,1)[0].encode()) != meta["source_blob"])
         else:
             pending.append(dict(id=ident, path=str(path.relative_to(ROOT))))
@@ -330,6 +333,7 @@ def apply(d, args):
             need(isinstance(rs,list) and len(rs) <= 50 and all(isinstance(k,str) and k in links(assets) for k in rs), "Identifiant Arsenal inconnu")
             need(d["priority"] in PRIORITIES, "Priorité inconnue")
             meta = dict(id=ident,title=title,priority=d["priority"],scope=scope,instructions=[note(s,2500) for s in steps],resources=list(dict.fromkeys(rs)),next=note(d["next"]),team=alias(d["team"]),assignee=alias(d["assignee"]) if d.get("assignee") else None,branch=branch)
+            meta["request"] = revision(d)
             path = awaiting[ident] if adopting else BOOK / (ident + "_MISSION.md")
             original = "# "+ident+" — "+title
             if adopting:
@@ -364,10 +368,60 @@ def apply(d, args):
         need(not result or urls, "Tout nouveau résultat exige une preuve GitHub")
         proofs = [verify_proof(u,args) for u in dict.fromkeys(urls)]
         need(state != "terminee" or any(p["kind"] in ("blob","commit") for p in proofs), "Clôture : lier au moins un fichier ou commit immuable vérifié")
-        e = dict(schema=1,kind="update",id=ident,expected=m["revision"],basis=m["base_revision"],previous=m["checkpoint"],status=state,actor=actor,environment=note(d["environment"],140),assignee=owner,next=note(d["next"]),result=result or None,blocker=blocker or None,handoff=alias(d["handoff"]) if d.get("handoff") else None,proofs=proofs,branch=verify_branch(d["branch"],args) if d.get("branch") else None,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+        e = dict(schema=1,kind="update",id=ident,expected=m["revision"],basis=m["base_revision"],previous=m["checkpoint"],request=revision(d),status=state,actor=actor,environment=note(d["environment"],140),assignee=owner,next=note(d["next"]),result=result or None,blocker=blocker or None,handoff=alias(d["handoff"]) if d.get("handoff") else None,proofs=proofs,branch=verify_branch(d["branch"],args) if d.get("branch") else None,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
         path = ROOT / m["source"]["path"]
         write(path,path.read_bytes().decode("utf-8")+MARK+wrapped(e))
         return str(path.relative_to(ROOT))
+
+
+def inbox(missions, pending, ref=None, agent=None):
+    known = {m["id"]:m for m in missions}
+    unindexed = {m["id"] for m in pending}
+    consumed = {e.get("request") for m in missions for e in m["history"]}
+    consumed.update(m.get("creation_request") for m in missions)
+    entries = []
+    folder = ROOT / QUEUE
+    if ref:
+        branch_name(ref)
+        tree = call(["git","rev-parse","--verify","--end-of-options",ref+"^{tree}"])
+        listing = call(["git","ls-tree","-r","--name-only",tree,"--",QUEUE])
+        names = [name for name in listing.splitlines() if name.endswith(".json")]
+    else:
+        names = sorted(str(path.relative_to(ROOT)) for path in folder.glob("*.json"))
+    for name in names:
+        if not re.fullmatch(QUEUE+r"/[A-Za-z0-9._-]+[.]json",name):
+            continue
+        item = {"file":name,"state":"invalide"}
+        try:
+            if ref:
+                obj = tree+":"+name
+                need(int(call(["git","cat-file","-s",obj])) <= 100000,"Taille")
+                raw = call(["git","show",obj])
+            else:
+                path = ROOT/name
+                need(not path.is_symlink() and path.stat().st_size <= 100000,"Taille")
+                raw = path.read_text()
+            d = json.loads(raw)
+            need(isinstance(d,dict) and d.get("schema")==1 and d.get("kind") in ("create","update","index"),"Format")
+            ident = valid_id(d.get("id"))
+            recipient = d.get("handoff") or d.get("assignee") or d.get("team") or d.get("actor")
+            if recipient:
+                alias(recipient)
+            need(not PRIVATE.search(encode(d)),"Donnée privée")
+            current = known.get(ident)
+            if revision(d) in consumed:
+                state = "consigne"
+            elif d["kind"] == "update":
+                state = "a_traiter" if current and not current["stale"] and current["revision"]==d.get("expected") else "a_reprendre"
+            else:
+                available = not current and ((ident in unindexed) == (d["kind"] == "index"))
+                state = "a_traiter" if available else "a_reprendre"
+            item.update(id=ident,kind=d["kind"],recipient=recipient,state=state)
+        except (ValueError,TypeError,KeyError,OSError):
+            pass
+        if not agent or norm(agent) in norm(item.get("recipient") or ""):
+            entries.append(item)
+    return entries
 
 
 def remote_audit(assets, missions):
@@ -449,6 +503,9 @@ def cli():
     creation_args(adopt)
     adopt.add_argument("--status", choices=("disponible","en_cours","bloquee"), required=True)
     adopt.add_argument("--blocker")
+    inbox_cmd = cmd.add_parser("inbox",help="Lire les brouillons transmis sur GitHub ou dans le checkout")
+    inbox_cmd.add_argument("--ref",help="Référence Git récupérée, par exemple origin/"+BUREAU_BRANCH)
+    inbox_cmd.add_argument("--agent",help="Destinataire du brouillon")
     a = p.parse_args()
     assets, missions, pending = records()
     resources = links(assets)
@@ -482,6 +539,8 @@ def cli():
             target = next((ROOT/item["path"] for item in pending if item["id"]==a.id),None)
             need(target,"Fiche à indexer introuvable")
             out.update(kind="index",source_blob=git_blob(target.read_bytes()),status=a.status,blocker=a.blocker)
+    elif a.cmd == "inbox":
+        out = inbox(missions,pending,a.ref,a.agent)
     elif a.cmd == "discover":
         out = {"a_indexer":pending}
         if a.remote:
