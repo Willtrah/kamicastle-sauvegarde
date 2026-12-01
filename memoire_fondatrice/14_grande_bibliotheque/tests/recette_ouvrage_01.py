@@ -68,10 +68,11 @@ def run_suite(chromium_path=None):
             status3 = pg.text_content("#backend-badge")
             assert ("Niveau 3" in status3) or ("Niveau 2" in status3), status3
 
-            # Changer dimension Sakura & IOR 1.90
+            # Changer dimension Sakura & IOR 1.90 (compatible toutes versions Playwright sur <input type="range">)
             pg.locator('button[data-dim="sakura"]').click()
-            pg.locator("#ctrl-ior").fill("1.90")
-            pg.locator("#ctrl-ior").dispatch_event("input")
+            pg.locator("#ctrl-ior").evaluate(
+                "el => { el.value = '1.90'; el.dispatchEvent(new Event('input', { bubbles: true })); }"
+            )
             assert pg.text_content("#val-ior").strip() == "1.90"
 
             # Mode Calme -> repli Niveau 1 automatique depuis Niveau 3
