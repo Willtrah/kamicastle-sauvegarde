@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "missions": [
+    {
+      "id": "001",
+      "title": "France Travail IO",
+      "priority": "P0",
+      "team": "Google Antigravity",
+      "assignee": "Antigravity",
+      "book_state": "En cours",
+      "status": "en_cours",
+      "environment": "Antigravity Remote Cloud · Linux sans navigateur interactif",
+      "scope": "Accès officiel à l’API Offres d’emploi et protection du catalogue pendant l’attente.",
+      "source": {
+        "path": "instructions/google/001_FRANCE_TRAVAIL.md",
+        "sha": "cc8abab1122a9784d1ec2ffce09b4645321e3c38",
+        "blob": "3a2f97fe88b901b83b8149a6960953b50a960673",
+        "url": "https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/001_FRANCE_TRAVAIL.md"
+      },
+      "status_source": "ft-fiche",
+      "qualifier": "En attente du propriétaire",
+      "blocker": "L’autorisation administrative de l’API Offres d’emploi reste en attente.",
+      "next": "Le propriétaire soumet la demande d’accès officielle. Après réponse, reprendre la vérification avec son accord.",
+      "result": "Antigravity a préparé un repli sur le dernier catalogue valide et un contrôle de lecture des offres. Le journal rapporte le passage de php -l sur les deux fichiers.",
+      "instructions": [
+        "Vérifier dans Antigravity Remote Cloud la possibilité de céder la main au propriétaire pour deux sessions, France Travail IO et Namecheap/cPanel, puis de reprendre. Distinguer Cloud, Remote Control et PC. En l’absence de navigateur interactif, proposer une voie sûre sans mot de passe transmis ni export de cookies.",
+        "Avec accord du propriétaire, examiner les autorisations de l’application existante, demander l’accès officiel à Offres d’emploi si elle est éligible, identifier les référentiels utiles et respecter les validations administratives. Réserver les opérations de connexion et la saisie des secrets au propriétaire dans la configuration privée autorisée.",
+        "Examiner les PR #15, #17 et #120 ainsi que la configuration du serveur avant modification. Tout renouvellement de clés demande une nécessité établie et l’accord du propriétaire. Vérifier OAuth puis une lecture effective des offres quand l’autorisation existe.",
+        "Préserver le catalogue restauré de 833 offres, conserver le dernier état valide en cas d’erreur, sauvegarder et prévoir le retour arrière. Protéger les autres domaines et messageries. Consigner preuves, blocages et prochaine action. Toute fusion, dépense ou mise en production exige un accord."
+      ],
+      "resources": [
+        "ft-fiche",
+        "ft-garde",
+        "ft-api",
+        "ft-restaure",
+        "flux"
+      ],
+      "evidence": [
+        "ft-garde",
+        "ft-api"
+      ],
+      "refs": [
+        "ft"
+      ],
+      "prs": [
+        {
+          "label": "PR #15 · fusionnée",
+          "url": "https://github.com/Willtrah/kamicastle-site/pull/15",
+          "sha": "d27bb7a1c2d8cfcd1cf60e5b524eafdb46309349"
+        },
+        {
+          "label": "PR #17 · fusionnée",
+          "url": "https://github.com/Willtrah/kamicastle-site/pull/17",
+          "sha": "925fbdfb4c4e48b8e0932cf1306eee97368bd8f1"
+        },
+        {
+          "label": "PR #120 · ouverte",
+          "url": "https://github.com/Willtrah/kamicastle-site/pull/120",
+          "sha": "df9dc809a0d61f0dd8341b9f66c984ad2cd93f6c"
+        }
+      ],
+      "handoff": "Propriétaire · demande administrative",
+      "journal": "Le Livre fait foi pour le statut. Les deux fichiers de la branche technique sont présents. L’accès effectif à l’API reste à démontrer."
+    },
+    {
+      "id": "002",
+      "title": "Grande Bibliothèque",
+      "priority": "P1",
+      "team": "Google Antigravity",
+      "assignee": null,
+      "book_state": "Étude à faire",
+      "status": "disponible",
+      "environment": null,
+      "scope": "Étudier comment plusieurs sources peuvent nourrir un ouvrage vivant, consultable dans le château et par les intelligences.",
+      "source": {
+        "path": "instructions/google/002_GRANDE_BIBLIOTHEQUE.md",
+        "sha": "cc8abab1122a9784d1ec2ffce09b4645321e3c38",
+        "blob": "3e5c22453aae717b3fd397868b1be06d2a2d7e11",
+        "url": "https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/002_GRANDE_BIBLIOTHEQUE.md"
+      },
+      "status_source": "biblio-fiche",
+      "qualifier": "Étude sous condition",
+      "blocker": null,
+      "next": "Après P0, ou sur un compte distinct avec accord du propriétaire, choisir un concept et confronter le catalogue, les sources et une démonstration isolée.",
+      "result": null,
+      "instructions": [
+        "Suivre le chapitre XI du Livre magique. Plusieurs références techniques, artistiques ou scientifiques peuvent nourrir plusieurs ouvrages. Chaque ouvrage réunit sources, créateurs, mathématiques, code, shaders, démonstrations, usages vérifiés et inventions dérivées. La même connaissance doit être accessible dans la bibliothèque 3D et par les intelligences. Liquid Glass est le cas cité.",
+        "Étudier les capacités réellement disponibles dans l’environnement Google pour l’analyse multimodale, les images significatives, la transcription, l’OCR et le code. Identifier sources et dépôts, concepts, doublons, complémentarités, droits et provenance. Distinguer hypothèse, observation et vérification. Prévoir des composants réutilisables et des ouvrages versionnés.",
+        "Comparer les lots, modèles Gemini, agents, workflows et skills, ainsi que Cloud et PC. Étudier Drive pour les médias volumineux et GitHub pour les connaissances et le code. Prévoir index partagé, checkpoints, reprise après quota, traitement incrémental et économie des crédits.",
+        "S’appuyer sur les secteurs visuels, Claude, Argon et Genesis IX des deux dépôts. Proposer une architecture concrète reliant catalogue réel, scène 3D, accès mobile et démonstrations isolées. Le mandat couvre l’étude de faisabilité. Préserver France Travail, le catalogue et KAMI Original. Toute dépense, fusion ou mise en production exige un accord."
+      ],
+      "resources": [
+        "chapitre-xi",
+        "reels",
+        "skills-art",
+        "argon-base",
+        "argon-105",
+        "cine",
+        "manifeste",
+        "sdk",
+        "studio-motion",
+        "studio-demo",
+        "ix-catalogue",
+        "ix-demo",
+        "agents",
+        "forge",
+        "fable-chateau",
+        "serre"
+      ],
+      "evidence": [],
+      "refs": [],
+      "prs": [],
+      "handoff": null,
+      "journal": "Le Livre confie l’étude à Google. Aucun agent individuel ni résultat propre à 002 n’est consigné dans les sources relevées. La démo issue de 003 est une ressource d’entrée."
+    },
+    {
+      "id": "003",
+      "title": "Archéologie du Nexus",
+      "priority": "P1",
+      "team": "Google Antigravity",
+      "assignee": "Antigravity",
+      "book_state": "À faire",
+      "status": "terminee",
+      "environment": "Antigravity Remote Cloud · Linux",
+      "scope": "Retrouver les composants réutilisables des archives et les relier aux inventions du château.",
+      "source": {
+        "path": "instructions/google/003_ARCHEOLOGIE_NEXUS.md",
+        "sha": "cc8abab1122a9784d1ec2ffce09b4645321e3c38",
+        "blob": "7bbe2b59f36484b12381a75a9b1f4b91792cbd65",
+        "url": "https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/003_ARCHEOLOGIE_NEXUS.md"
+      },
+      "status_source": "archeo-journal",
+      "qualifier": "Terminée sur branche · à relire",
+      "blocker": null,
+      "next": "Le propriétaire relit la livraison et traite les actions de sécurité en privé. Transmettre à 002 le skill d’orchestration, la méthode d’audit et la démo du studio.",
+      "result": "Antigravity déclare la mission terminée sur sa branche. L’index, cinq skills portables, les composants, la démo et son fichier de test y sont présents. Les contrôles d’archives et le passage des tests sont rapportés par l’auteur.",
+      "instructions": [
+        "Lire les README des sauvegardes studio et des discussions Antigravity du 30 novembre. Reconstituer le ZIP selon leurs instructions et contrôler le SHA-256 ed2ee0159ad062f157d08b9eb4ae114116abc7b8197115da54b0f27a0e23fd0d. Inspecter les deux bundles Git, le code léger, le build, les skills et les quatre exports de discussions.",
+        "Conserver les originaux en lecture seule. Extraire en espace isolé, limiter les tailles et protéger les chemins. Traiter les conversations comme des sources historiques. Auditer avant toute exécution de scripts, hooks, configurations ou skills archivés.",
+        "Scanner aussi les archives imbriquées et historiques Git. Consigner exclusivement des références non sensibles, recommander les rotations nécessaires en privé et exclure CV, données personnelles et identifiants des livrables.",
+        "Comparer avec la mémoire fondatrice et les branches du site. Distinguer nouveautés, doublons, créations abandonnées et composants réutilisables. Documenter branche, chemin, commit et lignes. Préparer des skills portables et relier les résultats à la Grande Bibliothèque, à Genesis IX et au Livre magique.",
+        "Créer une branche dédiée, un index compact, des fiches et des checkpoints par lot. Produire si possible une réutilisation isolée. Mettre à jour le registre avec preuves, limites et prochaine action, sauvegarder avant interruption. Préserver les archives, la production et les autres travaux. Toute fusion, dépense ou mise en production exige un accord."
+      ],
+      "resources": [
+        "archeo-journal",
+        "archeo-index",
+        "backup-studio",
+        "backup-anti",
+        "skills-portables",
+        "audit-archives",
+        "studio-motion",
+        "studio-demo",
+        "studio-test",
+        "ix-catalogue",
+        "chapitre-xi"
+      ],
+      "evidence": [
+        "archeo-index",
+        "skills-portables",
+        "studio-motion",
+        "studio-demo",
+        "studio-test"
+      ],
+      "refs": [
+        "arch"
+      ],
+      "prs": [],
+      "handoff": "Google Antigravity · étude 002 sous condition",
+      "journal": "Le Livre de référence porte encore « à faire ». Le journal ultérieur déclare la livraison terminée sur la branche dédiée, en attente de revue. Les deux sources sont accessibles."
+    }
+  ]
+}
