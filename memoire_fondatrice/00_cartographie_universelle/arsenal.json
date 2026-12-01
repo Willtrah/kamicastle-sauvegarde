@@ -1,0 +1,662 @@
+{
+  "schema": 1,
+  "checked": "2026-12-01",
+  "sources": {
+    "book": {
+      "repo": "Willtrah/kamicastle-sauvegarde",
+      "branch": "docs/livre-missions-google",
+      "sha": "cc8abab1122a9784d1ec2ffce09b4645321e3c38",
+      "main": "aea3711db5cd0d0b3c201c4d469deeb15373d7ac",
+      "relation": "ahead"
+    },
+    "memory": {
+      "repo": "Willtrah/kamicastle-sauvegarde",
+      "branch": "main",
+      "sha": "aea3711db5cd0d0b3c201c4d469deeb15373d7ac",
+      "main": "aea3711db5cd0d0b3c201c4d469deeb15373d7ac",
+      "relation": "identical"
+    },
+    "arch": {
+      "repo": "Willtrah/kamicastle-sauvegarde",
+      "branch": "google/mission-003-archeologie-nexus",
+      "sha": "2ee9e7895e22d7747e4898a2c3e8bd480f910418",
+      "main": "aea3711db5cd0d0b3c201c4d469deeb15373d7ac",
+      "relation": "ahead"
+    },
+    "bkami": {
+      "repo": "Willtrah/kamicastle-sauvegarde",
+      "branch": "backup/kami-joanna-2026-11-30",
+      "sha": "a812064242c566cd9dd02a2ca7a26f70395bb855",
+      "main": "aea3711db5cd0d0b3c201c4d469deeb15373d7ac",
+      "relation": "ahead"
+    },
+    "banti": {
+      "repo": "Willtrah/kamicastle-sauvegarde",
+      "branch": "backup/antigravity-discussions-2026-11-30",
+      "sha": "2065f23e089f76bf12e55733fc828ee2e15feb39",
+      "main": "aea3711db5cd0d0b3c201c4d469deeb15373d7ac",
+      "relation": "ahead"
+    },
+    "bman": {
+      "repo": "Willtrah/kamicastle-sauvegarde",
+      "branch": "backup/manus-discussions-2026-12-01",
+      "sha": "edb8af500e49668968f0936ae88888c8da3c9102",
+      "main": "aea3711db5cd0d0b3c201c4d469deeb15373d7ac",
+      "relation": "ahead"
+    },
+    "ix": {
+      "repo": "Willtrah/kamicastle-sauvegarde",
+      "branch": "docs/genesis-ix-passe-decisive",
+      "sha": "8a6d93f79d21243db6173a9377395e36be2ac28f",
+      "main": "aea3711db5cd0d0b3c201c4d469deeb15373d7ac",
+      "relation": "ahead"
+    },
+    "ft": {
+      "repo": "Willtrah/kamicastle-site",
+      "branch": "google/france-travail-protection",
+      "sha": "99a9253bc1c7f10333ae3111a29c7f2d33f5d00a",
+      "main": "4c665667534bce4ef5b8ce6165f3861a8ae9cdd7",
+      "relation": "ahead"
+    },
+    "magic": {
+      "repo": "Willtrah/kamicastle-site",
+      "branch": "docs/livre-magique-election-virtua-nexus",
+      "sha": "31a1a9a80ea88217821c3d2056e468a2d777b530",
+      "main": "4c665667534bce4ef5b8ce6165f3861a8ae9cdd7",
+      "relation": "diverged"
+    },
+    "restore": {
+      "repo": "Willtrah/kamicastle-site",
+      "branch": "fix/retablissement-integral-catalogue-833",
+      "sha": "df9dc809a0d61f0dd8341b9f66c984ad2cd93f6c",
+      "main": "4c665667534bce4ef5b8ce6165f3861a8ae9cdd7",
+      "relation": "ahead"
+    },
+    "fable": {
+      "repo": "Willtrah/kamicastle-site",
+      "branch": "claude/beta-fable",
+      "sha": "e08cd0db69492787fdc348d9375f0a8cda7e4217",
+      "main": "4c665667534bce4ef5b8ce6165f3861a8ae9cdd7",
+      "relation": "diverged"
+    },
+    "beta": {
+      "repo": "Willtrah/kamicastle-site",
+      "branch": "feat/genesis-vi-serre-des-plis",
+      "sha": "1475f7d3feb3632cfaa22db7830c5d9d060f34dd",
+      "main": "4c665667534bce4ef5b8ce6165f3861a8ae9cdd7",
+      "relation": "diverged"
+    }
+  },
+  "resources": [
+    {
+      "id": "livre",
+      "title": "Livre des missions",
+      "kind": "Registre",
+      "ref": "book",
+      "path": "instructions/google/README.md",
+      "type": "blob",
+      "object": "f8097d7eebe799d09200b9cb0b1c669d617a845a",
+      "use": "Prioriser un lot, lire les règles de coordination et trouver la fiche originale.",
+      "tags": [
+        "priorités",
+        "coordination",
+        "reprise"
+      ]
+    },
+    {
+      "id": "ft-fiche",
+      "title": "France Travail · fiche canonique",
+      "kind": "Instruction",
+      "ref": "book",
+      "path": "instructions/google/001_FRANCE_TRAVAIL.md",
+      "type": "blob",
+      "object": "3a2f97fe88b901b83b8149a6960953b50a960673",
+      "use": "Lire la demande et le journal technique de la mission 001.",
+      "tags": [
+        "collecte",
+        "api",
+        "offres"
+      ]
+    },
+    {
+      "id": "biblio-fiche",
+      "title": "Grande Bibliothèque · mandat d’étude",
+      "kind": "Instruction",
+      "ref": "book",
+      "path": "instructions/google/002_GRANDE_BIBLIOTHEQUE.md",
+      "type": "blob",
+      "object": "3e5c22453aae717b3fd397868b1be06d2a2d7e11",
+      "use": "Vérifier le périmètre et les conditions de lancement de l’étude.",
+      "tags": [
+        "ouvrages",
+        "vidéo",
+        "faisabilité"
+      ]
+    },
+    {
+      "id": "archeo-fiche",
+      "title": "Archéologie · ordre initial",
+      "kind": "Instruction",
+      "ref": "book",
+      "path": "instructions/google/003_ARCHEOLOGIE_NEXUS.md",
+      "type": "blob",
+      "object": "7bbe2b59f36484b12381a75a9b1f4b91792cbd65",
+      "use": "Retrouver les consignes originales et les deux sources à comparer.",
+      "tags": [
+        "archives",
+        "consignes"
+      ]
+    },
+    {
+      "id": "archeo-journal",
+      "title": "Archéologie · journal de livraison",
+      "kind": "Preuve",
+      "ref": "arch",
+      "path": "instructions/google/003_ARCHEOLOGIE_NEXUS.md",
+      "type": "blob",
+      "object": "2d69b2a5b1c0c016e7be34aea5912f63788f6cc1",
+      "use": "Lire le statut déclaré par Antigravity et les checkpoints de sa branche. Accès GitHub réservé.",
+      "tags": [
+        "archéologie",
+        "livraison",
+        "passation"
+      ]
+    },
+    {
+      "id": "ft-garde",
+      "title": "Garde-fou du catalogue",
+      "kind": "Composant",
+      "ref": "ft",
+      "path": "source/client/public/veille/veille.php",
+      "type": "blob",
+      "object": "5149598aa73915697a87bf7986d56d25201f971e",
+      "use": "Examiner le repli sur le dernier catalogue valide et les protections préparées par Google.",
+      "tags": [
+        "php",
+        "catalogue",
+        "collecte",
+        "secours"
+      ]
+    },
+    {
+      "id": "ft-api",
+      "title": "Vérification du connecteur France Travail",
+      "kind": "Composant",
+      "ref": "ft",
+      "path": "source/client/public/planete/api.php",
+      "type": "blob",
+      "object": "ac42931aea34549446a30ad83aff386bdf9e2ade",
+      "use": "Retrouver le contrôle de connexion et de lecture des offres sur la branche de protection.",
+      "tags": [
+        "php",
+        "oauth",
+        "offres",
+        "api"
+      ]
+    },
+    {
+      "id": "ft-restaure",
+      "title": "Restauration du catalogue · PR 120",
+      "kind": "Workflow",
+      "ref": "restore",
+      "path": ".github/workflows/retablir-catalogue-833.yml",
+      "type": "blob",
+      "object": "a09cbc4dbb9ecc787eb9d93bd230a20577524034",
+      "use": "Lire le flux restaurateur avant toute intervention sur la veille.",
+      "tags": [
+        "catalogue",
+        "restauration",
+        "sauvegarde",
+        "offres"
+      ]
+    },
+    {
+      "id": "chapitre-xi",
+      "title": "Livre magique · chapitre XI",
+      "kind": "Directive",
+      "ref": "magic",
+      "path": "source/docs/LIVRE_MAGIQUE_EVOLUTION_VIVANTE.md",
+      "type": "blob",
+      "object": "bbeaa9e587f98735f8edf7f0a99a9795ecadd6f9",
+      "use": "Retrouver la conception des ouvrages évolutifs et de leur consultation dans le château.",
+      "tags": [
+        "bibliothèque",
+        "ouvrages",
+        "liquid glass",
+        "3d"
+      ]
+    },
+    {
+      "id": "index-memoire",
+      "title": "Index des intelligences",
+      "kind": "Index",
+      "ref": "memory",
+      "path": "INDEX_INTELLIGENCES.md",
+      "type": "blob",
+      "object": "a8efc10f26f296d7c81b12f742eef547cf9aa571",
+      "use": "Trouver le premier point d’entrée pour les mémoires du projet.",
+      "tags": [
+        "sauvegarde",
+        "mémoire",
+        "reprise"
+      ]
+    },
+    {
+      "id": "heritage",
+      "title": "Patrimoine de Claude et Fable",
+      "kind": "Index",
+      "ref": "memory",
+      "path": "memoire_fondatrice/08_heritage_claude_fable/INDEX_HERITAGE_CLAUDE_FABLE.md",
+      "type": "blob",
+      "object": "259ed0b0460ce4de62fc3e3c60596c417523c763",
+      "use": "Orienter une recherche de techniques, workflows et patrimoine artistique.",
+      "tags": [
+        "claude",
+        "fable",
+        "origami",
+        "papier"
+      ]
+    },
+    {
+      "id": "reels",
+      "title": "Catalogue des 623 Reels",
+      "kind": "Catalogue",
+      "ref": "memory",
+      "path": "memoire_fondatrice/08_heritage_claude_fable/08_tresors_623_reels_et_skills/catalogue.csv",
+      "type": "blob",
+      "object": "0c88abe8264d1525d6687cf43d38df9996d2a204",
+      "use": "Rapprocher plusieurs références d’un même concept avant de définir un ouvrage.",
+      "tags": [
+        "vidéo",
+        "sources",
+        "bibliothèque",
+        "liquid glass"
+      ]
+    },
+    {
+      "id": "skills-art",
+      "title": "Bibliothèque de skills artistiques",
+      "kind": "Skill",
+      "ref": "memory",
+      "path": "memoire_fondatrice/08_heritage_claude_fable/08_tresors_623_reels_et_skills/BIBLIOTHEQUE_SKILLS.md",
+      "type": "blob",
+      "object": "fc4a200517176d053b7f269d2da45d1d6eb23160",
+      "use": "Repérer les techniques artistiques déjà décrites dans le patrimoine.",
+      "tags": [
+        "art",
+        "shaders",
+        "animation",
+        "liquid glass"
+      ]
+    },
+    {
+      "id": "claude-flux",
+      "title": "Workflows et scripts de Claude",
+      "kind": "Workflow",
+      "ref": "memory",
+      "path": "memoire_fondatrice/08_heritage_claude_fable/01_workflows_scripts",
+      "type": "tree",
+      "object": "11672dbe2ba4d1c5a6eea7f6e50223f25150aad4",
+      "use": "Rechercher une méthode de production existante à adapter.",
+      "tags": [
+        "agents",
+        "claude",
+        "production"
+      ]
+    },
+    {
+      "id": "claude-agents",
+      "title": "Instructions des sous-agents",
+      "kind": "Agent",
+      "ref": "memory",
+      "path": "memoire_fondatrice/08_heritage_claude_fable/03_instructions_agents",
+      "type": "tree",
+      "object": "0c653cf6d3f67150ad4491651c5956c49bd507b1",
+      "use": "Choisir une spécialité et lire les instructions de l’agent avant le lot.",
+      "tags": [
+        "agents",
+        "claude",
+        "délégation"
+      ]
+    },
+    {
+      "id": "cine",
+      "title": "Atlas du laboratoire visuel",
+      "kind": "Index",
+      "ref": "memory",
+      "path": "memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/INDEX_CINEMATIQUES.md",
+      "type": "blob",
+      "object": "3a58720bc9db54d38e3ee5d419a4b57298613ad1",
+      "use": "Relier shader, cinématique et interaction à des références indexées.",
+      "tags": [
+        "cymatique",
+        "sakuga",
+        "webgl",
+        "shaders",
+        "cinématique"
+      ]
+    },
+    {
+      "id": "manifeste",
+      "title": "Manifeste des 105 ressources",
+      "kind": "Catalogue",
+      "ref": "memory",
+      "path": "memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json",
+      "type": "blob",
+      "object": "751443874f1665a006ef4d70f41a61adc82a6e0d",
+      "use": "Comparer les références candidates avec les sources déjà répertoriées.",
+      "tags": [
+        "vidéo",
+        "provenance",
+        "archives"
+      ]
+    },
+    {
+      "id": "argon-base",
+      "title": "Base de techniques d’Argon",
+      "kind": "Catalogue",
+      "ref": "memory",
+      "path": "memoire_fondatrice/11_heritage_argon/00_INDEX/BASE_623_REELS_PEPITES_ET_OUTILS.json",
+      "type": "blob",
+      "object": "b07fbe4067ddd0239cba7bb159d98a50ec2d3c15",
+      "use": "Croiser outils et techniques extraits avec le catalogue des références.",
+      "tags": [
+        "vidéo",
+        "outils",
+        "techniques",
+        "bibliothèque"
+      ]
+    },
+    {
+      "id": "argon-105",
+      "title": "Télémétrie des 105 vidéos",
+      "kind": "Catalogue",
+      "ref": "memory",
+      "path": "memoire_fondatrice/11_heritage_argon/00_INDEX/TELEMETRIE_MULTIMODALE_105_VIDEOS.json",
+      "type": "blob",
+      "object": "8462b6ad51ef0d1b2e2010360a99084bda5762ac",
+      "use": "Distinguer données de préparation et analyse déjà documentée.",
+      "tags": [
+        "vidéo",
+        "analyse",
+        "télémétrie"
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "Registre des agents",
+      "kind": "Agent",
+      "ref": "memory",
+      "path": "memoire_fondatrice/09_orchestration_universelle_kami/registry/agents_registry.json",
+      "type": "blob",
+      "object": "b1e1c01de2c18d399d10eb1384c868bc889c2990",
+      "use": "Rechercher un rôle, puis confirmer l’agent et les moyens disponibles pour le lot.",
+      "tags": [
+        "hydrogen",
+        "orchestration",
+        "coordination"
+      ]
+    },
+    {
+      "id": "flux",
+      "title": "Registre des workflows",
+      "kind": "Workflow",
+      "ref": "memory",
+      "path": "memoire_fondatrice/09_orchestration_universelle_kami/registry/workflows_registry.json",
+      "type": "blob",
+      "object": "dfba4a2e904ba780857ec2245bedabc205122501",
+      "use": "Choisir une séquence de travail et retrouver ses sources.",
+      "tags": [
+        "orchestration",
+        "workflow",
+        "passation"
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills d’orchestration",
+      "kind": "Skill",
+      "ref": "memory",
+      "path": "memoire_fondatrice/09_orchestration_universelle_kami/skills",
+      "type": "tree",
+      "object": "75cc5cd12275655e162080c3b998b267e2059318",
+      "use": "Repérer une compétence portable et en examiner les prérequis.",
+      "tags": [
+        "orchestration",
+        "hydrogen",
+        "agents"
+      ]
+    },
+    {
+      "id": "forge",
+      "title": "Forge 3D et interfaces",
+      "kind": "Index",
+      "ref": "memory",
+      "path": "memoire_fondatrice/06_forge_3d_et_interfaces/README.md",
+      "type": "blob",
+      "object": "a3aee2b34d883094306f0e9323f9d2eb0b57d214",
+      "use": "Trouver les points d’entrée de l’atelier 3D.",
+      "tags": [
+        "blender",
+        "3d",
+        "interface"
+      ]
+    },
+    {
+      "id": "backup-studio",
+      "title": "Sauvegarde du studio · guide de lecture",
+      "kind": "Archive",
+      "ref": "bkami",
+      "path": "archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30/README.md",
+      "type": "blob",
+      "object": "934cf594785ce9dc118c93345b10ab82a78eb29f",
+      "use": "Suivre le guide privé pour reconstruire les sources en espace isolé.",
+      "tags": [
+        "archives",
+        "bundles",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "backup-anti",
+      "title": "Archives Antigravity · index",
+      "kind": "Archive",
+      "ref": "banti",
+      "path": "archives/discussions_antigravity_2026-11-30/README.md",
+      "type": "blob",
+      "object": "213b86f540b67a545a0a1bd339fc4c66ec7a42cf",
+      "use": "Identifier les exports historiques depuis leur README sur la branche de sauvegarde.",
+      "tags": [
+        "archives",
+        "antigravity",
+        "discussions"
+      ]
+    },
+    {
+      "id": "backup-manus",
+      "title": "Archives Manus · index",
+      "kind": "Archive",
+      "ref": "bman",
+      "path": "archives/discussions_manus_2026-12-01/README.md",
+      "type": "blob",
+      "object": "6f155930c197297b3ba69ece2877d452f5c365fd",
+      "use": "Localiser la sauvegarde distincte du 1er décembre. Source complémentaire hors des deux archives du mandat 003.",
+      "tags": [
+        "archives",
+        "manus",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "archeo-index",
+      "title": "Inventaire livré par Antigravity",
+      "kind": "Index",
+      "ref": "arch",
+      "path": "memoire_fondatrice/12_archeologie_nexus/INDEX_ARCHEOLOGIE_NEXUS.md",
+      "type": "blob",
+      "object": "18445991cf491ab06de4e08380347201498b7a1a",
+      "use": "Voir les lots et leurs preuves, puis aller directement à la fiche pertinente.",
+      "tags": [
+        "archéologie",
+        "inventaire",
+        "passation"
+      ]
+    },
+    {
+      "id": "skills-portables",
+      "title": "Cinq skills portables",
+      "kind": "Skill",
+      "ref": "arch",
+      "path": "memoire_fondatrice/12_archeologie_nexus/skills_portables/README.md",
+      "type": "blob",
+      "object": "7eb4a7fb2de35d667abaf306cf4af6d485e2bd8b",
+      "use": "Identifier un skill extrait et documenté par la mission 003.",
+      "tags": [
+        "antigravity",
+        "crédits",
+        "direction artistique"
+      ]
+    },
+    {
+      "id": "sdk",
+      "title": "Orchestration Antigravity",
+      "kind": "Skill",
+      "ref": "arch",
+      "path": "memoire_fondatrice/12_archeologie_nexus/skills_portables/antigravity-sdk-orchestration.md",
+      "type": "blob",
+      "object": "ee86cbc01769b5490d92acd613497794cbeca7f3",
+      "use": "Structurer une étude par lots et documenter les limites de l’environnement cloud.",
+      "tags": [
+        "hydrogen",
+        "antigravity",
+        "cloud",
+        "agents"
+      ]
+    },
+    {
+      "id": "audit-archives",
+      "title": "Lecture isolée des archives",
+      "kind": "Composant",
+      "ref": "arch",
+      "path": "memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/audit_archives_securise.py",
+      "type": "blob",
+      "object": "f9747777ad9fa4882ae5b5bd856f833592727992",
+      "use": "Retrouver le composant d’inspection et vérifier ses limites avant de l’utiliser.",
+      "tags": [
+        "archives",
+        "provenance",
+        "python"
+      ]
+    },
+    {
+      "id": "studio-motion",
+      "title": "Primitives de mouvement du studio",
+      "kind": "Composant",
+      "ref": "arch",
+      "path": "memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/studio-motion-primitives.mjs",
+      "type": "blob",
+      "object": "664a065db2442ded416261231db3f231e59e5c3a",
+      "use": "Réutiliser les transitions démontrées dans l’exemple de la mission 003.",
+      "tags": [
+        "animation",
+        "cinématique",
+        "interaction"
+      ]
+    },
+    {
+      "id": "studio-demo",
+      "title": "Ouvrage prototype · démo du studio",
+      "kind": "Prototype",
+      "ref": "arch",
+      "path": "memoire_fondatrice/12_archeologie_nexus/demo_isolee/archeologie_studio_demo.html",
+      "type": "blob",
+      "object": "fafbab1d9ed6e744817fc3f2d53c04223339c7fc",
+      "use": "Relier un composant réel à une démonstration isolée pour l’étude 002.",
+      "tags": [
+        "ouvrages",
+        "animation",
+        "démonstration",
+        "bibliothèque"
+      ]
+    },
+    {
+      "id": "studio-test",
+      "title": "Vérification des primitives et de la démo",
+      "kind": "Preuve",
+      "ref": "arch",
+      "path": "memoire_fondatrice/12_archeologie_nexus/demo_isolee/test_demo_et_primitives.mjs",
+      "type": "blob",
+      "object": "91ef4197f22701daeb792e89e657d81ec4a46540",
+      "use": "Retrouver le test livré au même commit que la démonstration.",
+      "tags": [
+        "vérification",
+        "tests",
+        "animation"
+      ]
+    },
+    {
+      "id": "ix-catalogue",
+      "title": "Genesis IX · catalogue de composants",
+      "kind": "Catalogue",
+      "ref": "ix",
+      "path": "memoire_fondatrice/13_genesis_ix_passe_decisive/02_PATRIMOINE_REUTILISABLE/CATALOGUE.md",
+      "type": "blob",
+      "object": "a6777c86a383df0a1d7fa6ef1990a1ea95a7c603",
+      "use": "Trouver une pièce existante et son chemin d’intégration le plus court.",
+      "tags": [
+        "composants",
+        "3d",
+        "réfraction",
+        "liquid glass"
+      ]
+    },
+    {
+      "id": "ix-demo",
+      "title": "Le Pli des marées",
+      "kind": "Prototype",
+      "ref": "ix",
+      "path": "memoire_fondatrice/13_genesis_ix_passe_decisive/06_PROTOTYPES_ET_COMPOSANTS/pli-des-marees/Le_Pli_des_marees.html",
+      "type": "blob",
+      "object": "1a682b36e835812dee8d70cdce0ba6b92bfb14cb",
+      "use": "Examiner le prototype isolé pour relier concept, comportement et démonstration.",
+      "tags": [
+        "origami",
+        "cymatique",
+        "gravité",
+        "webgl"
+      ]
+    },
+    {
+      "id": "fable-chateau",
+      "title": "Château de papier",
+      "kind": "Composant",
+      "ref": "fable",
+      "path": "source/client/src/beta/ChateauPapier.tsx",
+      "type": "blob",
+      "object": "36ed7960f149fa991b1013f4dba470c03502b0db",
+      "use": "Situer l’identité de Fable avant de dessiner un accès aux ouvrages en 3D.",
+      "tags": [
+        "papier",
+        "origami",
+        "3d",
+        "architecture"
+      ]
+    },
+    {
+      "id": "serre",
+      "title": "Monde de la serre des plis",
+      "kind": "Composant",
+      "ref": "beta",
+      "path": "source/client/src/beta/serre/monde.mjs",
+      "type": "blob",
+      "object": "2c1e56b1ec575dccdea828e64d6c089e776071e1",
+      "use": "Repérer un point d’intégration possible pour l’exploration spatiale des ouvrages.",
+      "tags": [
+        "3d",
+        "navigation",
+        "exploration",
+        "origami"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#122e29"><title>Bureau des missions · Nexus</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#172e29;
+  --muted:#4e625a;
+  --line:#c3cabc;
+  --pale:#f1f0e7;
+  --paper:#fbfaf4;
+  --pine:#12382f;
+  --gold:#e6bc68;
+  --deep:#102922;
+  --serif:"Baskervville","Iowan Old Style",Georgia,serif;
+  --sans:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  color:var(--ink);
+  background:var(--pale);
+  font:1rem/1.53 var(--sans);
+  overflow-wrap:anywhere;
+}
+button,input,select,textarea {
+  font:inherit;
+  color:inherit;
+}
+button,select,summary {
+  cursor:pointer;
+}
+a {
+  color:#175449;
+  text-underline-offset:.2em;
+  text-decoration-thickness:1px;
+}
+a:hover {
+  text-decoration-thickness:2px;
+}
+h1,h2,h3,p {
+  margin:0;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible,[tabindex]:focus-visible {
+  outline:3px solid #bd7414;
+  outline-offset:3px;
+}
+[hidden] {
+  display:none!important;
+}
+.js-only {
+  display:none!important;
+}
+.js .js-only {
+  display:revert!important;
+}
+html {
+  scroll-padding-top:1rem;
+}
+.wrap {
+  width:min(78rem,100%);
+  margin:auto;
+  padding-inline:clamp(1rem,4vw,4rem);
+}
+.top {
+  background:#102922;
+  color:#e8eadc;
+  border-bottom:1px solid #416156;
+}
+.top .wrap {
+  min-height:4rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  letter-spacing:.14em;
+  color:#f5efd9;
+  font-size:1.04rem;
+  font-weight:650;
+  text-decoration:none;
+}
+.crest {
+  height:1.65rem;
+  width:1.65rem;
+  position:relative;
+  display:inline-block;
+  background:linear-gradient(to top,#d9bc79 0 49%,transparent 49%);
+  clip-path:polygon(0 0,17% 0,17% 24%,36% 24%,36% 0,63% 0,63% 24%,83% 24%,83% 0,100% 0,100% 72%,50% 100%,0 72%);
+  background-color:#d4be89;
+}
+.crest:after {
+  content:"";
+  position:absolute;
+  inset:43% 38% 0;
+  background:#18392e;
+  border-radius:20px 20px 0 0;
+}
+.book-link {
+  color:#e6e9dc;
+  font-size:.94rem;
+  text-decoration-color:#9caa98;
+}
+.skip {
+  position:absolute;
+  left:1rem;
+  top:-6rem;
+  background:white;
+  padding:.6rem;
+  z-index:5;
+}
+.skip:focus {
+  top:.4rem;
+}
+.hero {
+  background:#153a31;
+  color:#f7f4e3;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after {
+  content:"";
+  position:absolute;
+  inset:0 0 0 57%;
+  pointer-events:none;
+  opacity:.40;
+  background-image:repeating-radial-gradient(ellipse at 115% 72%,transparent 0 29px,#76947a 30px,transparent 31px 48px);
+  transform:skewX(-11deg);
+}
+.hero .wrap {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:clamp(1.5rem,5vw,5rem);
+  padding-block:clamp(1.8rem,5vw,3.8rem);
+  align-items:center;
+  position:relative;
+  z-index:1;
+}
+.kicker,.focus-label,.mission-id,.asset-kind {
+  font-family:var(--mono);
+  letter-spacing:.095em;
+  text-transform:uppercase;
+  font-size:.81rem;
+  font-weight:650;
+}
+.kicker {
+  color:#d8bf80;
+}
+.hero h1 {
+  font:500 clamp(2.6rem,6.1vw,5.2rem)/1.01 var(--serif);
+  letter-spacing:-.045em;
+  margin:.55rem 0 .75rem;
+}
+.subtitle {
+  color:#d3decf;
+  font-size:1rem;
+}
+.focus {
+  border-left:2px solid #d5b571;
+  padding:.6rem 1rem .7rem 1.35rem;
+  background:#173d33ed;
+  max-width:29rem;
+}
+.focus-label {
+  color:#e9cf93;
+}
+.focus-title {
+  display:inline-block;
+  color:#fff4d8;
+  font:1.45rem var(--serif);
+  margin:.42rem 0;
+}
+.focus p {
+  color:#e1e9dc;
+  font-size:.94rem;
+}
+.tabs {
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.tabs .wrap {
+  display:flex;
+  gap:1.8rem;
+}
+.tabs a {
+  min-height:3.3rem;
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  text-decoration:none;
+  color:var(--muted);
+  border-bottom:3px solid transparent;
+  font-weight:650;
+}
+.tabs a.active,.tabs a:hover {
+  color:var(--pine);
+  border-color:#a97932;
+}
+.count {
+  font: .84rem var(--mono);
+  border:1px solid #bac9b9;
+  border-radius:1rem;
+  padding:.03rem .4rem;
+}
+.pane {
+  padding-block:2rem 3.5rem;
+}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  margin-bottom:1rem;
+}
+.section-head h2,dialog h2 {
+  font:500 clamp(1.85rem,3.4vw,2.7rem)/1.1 var(--serif);
+  letter-spacing:-.035em;
+}
+.brass,.soft {
+  border-radius:4px;
+  padding:.62rem .95rem;
+  min-height:2.75rem;
+  font-weight:650;
+}
+.brass {
+  background:var(--pine);
+  color:#fff7e2;
+  border:1px solid var(--pine);
+}
+.brass:hover {
+  background:#205241;
+}
+.soft {
+  border:1px solid #94a599;
+  background:var(--paper);
+}
+.soft:hover {
+  background:#e2e8de;
+}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.7rem;
+  align-items:end;
+  margin:.85rem 0;
+}
+.field {
+  display:grid;
+  gap:.28rem;
+  color:var(--muted);
+  font-size:.89rem;
+  font-weight:600;
+}
+.toolbar .search {
+  flex:1 1 16rem;
+}
+.field input,.field select,.field textarea {
+  min-width:0;
+  width:100%;
+  border:1px solid #acb8a9;
+  border-radius:4px;
+  padding:.53rem .65rem;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:2.72rem;
+  font-size:1rem;
+  font-weight:400;
+}
+.field select {
+  appearance:none;
+  padding-right:2.25rem;
+  background-image:linear-gradient(45deg,transparent 50%,#556c5b 50%),linear-gradient(135deg,#556c5b 50%,transparent 50%);
+  background-position:calc(100% - 1rem) 50%,calc(100% - .7rem) 50%;
+  background-size:.32rem .32rem;
+  background-repeat:no-repeat;
+}
+.field select[multiple] {
+  background-image:none;
+}
+.toolbar select {
+  max-width:21rem;
+}
+.stats {
+  display:flex;
+  gap:.38rem;
+  flex-wrap:wrap;
+  margin:1.05rem 0;
+}
+.stat {
+  border:1px solid #b6c3b4;
+  background:transparent;
+  border-radius:30px;
+  min-height:2.62rem;
+  padding:.39rem .78rem;
+  color:#374f43;
+  font-size:.91rem;
+}
+.stat b {
+  font: .85rem var(--mono);
+  margin-left:.22rem;
+}
+.stat[aria-pressed=true] {
+  color:#fff8e7;
+  background:var(--pine);
+  border-color:var(--pine);
+}
+.readout {
+  color:var(--muted);
+  font-size:.88rem;
+  margin:.75rem 0;
+}
+.board {
+  border-top:2px solid var(--pine);
+  background:var(--paper);
+  border-radius:4px;
+}
+.mission {
+  border:1px solid var(--line);
+  border-top:0;
+}
+.mission summary {
+  display:grid;
+  grid-template-columns:5.1rem minmax(0,1.15fr) minmax(11rem,.75fr) 1.8rem;
+  gap:1rem;
+  align-items:center;
+  padding:1.08rem 1.35rem;
+  list-style:none;
+}
+.mission summary::-webkit-details-marker {
+  display:none;
+}
+.mission summary:hover {
+  background:#eef1e6;
+}
+.idcol,.state-col,.mission-body {
+  display:grid;
+  justify-items:start;
+  gap:.27rem;
+}
+.mission-id {
+  color:#526a5c;
+  font-size:.78rem;
+}
+.priority {
+  font:600 .85rem var(--mono);
+  padding:.03rem .45rem;
+  border:1px solid #aeb8a9;
+  border-radius:3px;
+}
+.priority.p0 {
+  background:#f8e6c6;
+  color:#633f15;
+  border-color:#cfad72;
+}
+.mission-title,.asset h3 {
+  font:500 clamp(1.4rem,2.3vw,1.88rem)/1.15 var(--serif);
+  letter-spacing:-.025em;
+}
+.owner,.qualifier,.meta,.asset-repo {
+  color:var(--muted);
+  font-size:.88rem;
+}
+.badge {
+  display:inline-flex;
+  align-items:center;
+  gap:.42rem;
+  font-size:.88rem;
+  font-weight:650;
+}
+.badge:before {
+  content:"";
+  width:.55rem;
+  height:.55rem;
+  background:#496576;
+  border-radius:50%;
+}
+.badge.en_cours:before {
+  background:#aa671a;
+}
+.badge.terminee:before {
+  background:#297053;
+}
+.badge.bloquee:before {
+  background:#a14635;
+}
+.qualifier {
+  font-size:.83rem;
+}
+.toggle {
+  width:1.72rem;
+  height:1.72rem;
+  border:1px solid #bac6b9;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+}
+.toggle:before {
+  content:"+";
+  font:1.25rem var(--mono);
+  line-height:1;
+}
+.mission[open] .toggle:before {
+  content:"−";
+}
+.mission[open]>summary {
+  background:#e4eadc;
+}
+.mission-detail {
+  padding:1.3rem clamp(1rem,4vw,3rem) 1.6rem;
+  border-top:1px solid var(--line);
+}
+.mission-detail section {
+  margin:1.1rem 0;
+}
+.mission-detail h3 {
+  font-size:1.04rem;
+  margin-bottom:.3rem;
+}
+.mission-detail li {
+  margin:.35rem 0;
+}
+.mission-detail ol,.mission-detail ul {
+  padding-left:1.5rem;
+}
+.scope {
+  font:1.3rem/1.4 var(--serif);
+  max-width:54rem;
+}
+.detail-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:1rem;
+  border-bottom:1px solid var(--line);
+}
+.block-note {
+  border-left:3px solid #ae792c;
+  padding-left:.75rem;
+  margin:.6rem 0;
+}
+.chip-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.42rem;
+}
+.chip-list a {
+  background:#e8eee1;
+  border:1px solid #c8d2c2;
+  border-radius:3px;
+  padding:.28rem .48rem;
+  font-size:.91rem;
+}
+.js #resources-pane:not(.on),.js #missions-pane:not(.on) {
+  display:none;
+}
+.asset-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));
+  gap:.8rem;
+}
+.asset {
+  border:1px solid var(--line);
+  border-top:3px solid #65816c;
+  background:var(--paper);
+  border-radius:3px;
+  padding:1rem 1.1rem;
+}
+.asset:target,.asset.highlight {
+  border-color:#ac752c;
+}
+.asset-top {
+  display:flex;
+  gap:.6rem;
+  justify-content:space-between;
+  align-items:baseline;
+}
+.asset-kind {
+  color:#4b6a57;
+}
+.asset-repo {
+  font-size:.78rem;
+}
+.asset h3 {
+  font-size:1.38rem;
+  margin:.7rem 0 .45rem;
+}
+.asset h3 a {
+  color:var(--ink);
+  text-decoration-color:#a0b09e;
+}
+.asset p {
+  font-size:.96rem;
+}
+.asset-meta {
+  margin-top:.7rem;
+  color:var(--muted);
+  font-size:.9rem;
+}
+.asset-meta code {
+  display:block;
+  margin:.5rem 0;
+  font-size:.84rem;
+}
+.asset-meta p {
+  margin:.35rem 0;
+}
+.foot {
+  border-top:1px solid var(--line);
+  padding:1.1rem 0;
+  color:var(--muted);
+  font-size:.88rem;
+}
+.foot .wrap {
+  display:flex;
+  gap:.75rem;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+dialog {
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid #687c6e;
+  border-radius:8px;
+  padding:0;
+  width:min(42rem,calc(100% - 1.25rem));
+  max-height:90vh;
+  overflow:auto;
+}
+dialog::backdrop {
+  background:#102820b8;
+}
+.dialog-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  padding:1rem 1.3rem;
+  border-bottom:1px solid var(--line);
+}
+.dialog-head h2 {
+  font-size:1.7rem;
+}
+.dialog-body {
+  padding:1rem 1.3rem;
+}
+.dialog-body .field {
+  margin:.55rem 0;
+}
+.dialog-body textarea {
+  min-height:4.7rem;
+  resize:vertical;
+}
+.pair {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.65rem;
+}
+.form-actions {
+  display:flex;
+  gap:.5rem;
+  flex-wrap:wrap;
+  margin:.8rem 0;
+}
+.notice {
+  font-size:.91rem;
+  color:var(--muted);
+  margin:.5rem 0;
+}
+.feedback {
+  color:#604012;
+  font-weight:650;
+}
+.empty {
+  padding:1rem;
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+noscript p {
+  margin:1rem 0;
+  padding:.75rem;
+  background:#e8eddf;
+}
+@media(max-width:760px) {
+  .hero .wrap {
+    grid-template-columns:1fr;
+    gap:1rem;
+  }
+  .hero:after {
+    inset:0 0 0 37%;
+  }
+  .focus {
+    max-width:100%;
+    padding:.4rem .8rem;
+  }
+  .focus-title {
+    font-size:1.22rem;
+  }
+  .hero h1 {
+    font-size:clamp(2.6rem,10vw,3.4rem);
+  }
+  .mission summary {
+    grid-template-columns:4rem 1fr 1.6rem;
+    gap:.35rem .65rem;
+    padding:1rem;
+  }
+  .idcol {
+    grid-row:1/3;
+    align-self:start;
+  }
+  .mission-body {
+    grid-column:2;
+    grid-row:1;
+  }
+  .state-col {
+    grid-column:2;
+    grid-row:2;
+  }
+  .toggle {
+    grid-column:3;
+    grid-row:1/3;
+  }
+  .detail-grid {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+  .detail-grid section {
+    margin:.75rem 0;
+  }
+  .pane {
+    padding-top:1.35rem;
+  }
+  .tabs .wrap {
+    gap:1.4rem;
+  }
+}
+@media(max-width:490px) {
+  .top .wrap {
+    min-height:3.35rem;
+  }
+  .hero .wrap {
+    padding-block:1.3rem;
+  }
+  .tabs a {
+    min-height:3rem;
+  }
+  .toolbar {
+    display:grid!important;
+    grid-template-columns:1fr 1fr;
+  }
+  .toolbar .search {
+    grid-column:1/-1;
+  }
+  .field,.toolbar select {
+    width:100%;
+    max-width:100%;
+  }
+  .section-head {
+    align-items:flex-start;
+  }
+  .section-head h2 {
+    font-size:1.8rem;
+  }
+  .brass,.soft {
+    font-size:.92rem;
+    padding:.52rem .68rem;
+  }
+  .stats {
+    gap:.3rem;
+  }
+  .stat {
+    font-size:.85rem;
+    min-height:2.5rem;
+    padding:.3rem .6rem;
+  }
+  .pair {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+  .state-col {
+    gap:.1rem;
+  }
+  .qualifier {
+    line-height:1.32;
+  }
+  .tabs .wrap {
+    gap:1.1rem;
+  }
+  .mission-title {
+    font-size:1.33rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior:auto!important;
+  }
+}
+@media print {
+  .top,.tabs,.toolbar,.stats,.js-only,.focus,dialog {
+    display:none!important;
+  }
+  .hero {
+    background:white;
+    color:black;
+  }
+  .subtitle,.kicker {
+    color:#222;
+  }
+  .hero .wrap {
+    display:block;
+  }
+  .mission,.asset {
+    break-inside:avoid;
+  }
+  .pane {
+    padding:.5rem 0;
+  }
+  .hero:after {
+    display:none;
+  }
+}
+.js .toolbar.js-only,.js .stats.js-only {
+  display:flex!important;
+}
+@media(max-width:490px) {
+  .js .toolbar.js-only {
+    display:grid!important;
+  }
+}
+</style></head>
+<body><a class="skip" href="#missions-pane">Accéder aux missions</a>
+<header class="top"><div class="wrap"><a class="brand" href="#missions"><span class="crest" aria-hidden="true"></span>NEXUS</a><a class="book-link" href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google/instructions/google" rel="noreferrer">Livre sur GitHub</a></div></header>
+<section class="hero"><div class="wrap"><div><p class="kicker">Salle de commandement</p><h1>Bureau des missions</h1><p class="subtitle">Livre de Google Antigravity · Sources relevées le <time datetime="2026-12-01">01.12.2026</time></p></div><aside class="focus"><div class="focus-label">Prochaine action · P0</div><a class="focus-title" href="#m-001">France Travail IO</a><p>Le propriétaire soumet la demande d’accès officielle. Après réponse, reprendre la vérification avec son accord.</p></aside></div></section>
+<nav class="tabs" aria-label="Espaces du Bureau"><div class="wrap"><a id="tab-m" class="active" href="#missions"><span>Table des missions</span><span class="count">3</span></a><a id="tab-r" href="#arsenal"><span>Arsenal</span><span class="count">37</span></a></div></nav>
+<main class="wrap"><noscript><p>Les fiches et leurs sources se consultent ci-dessous. Les filtres et les brouillons de passation utilisent JavaScript.</p></noscript>
+<span id="missions"></span><section class="pane on" id="missions-pane" aria-labelledby="heading-m"><div class="section-head"><h2 id="heading-m" tabindex="-1">Table des missions</h2><button class="brass js-only" type="button" id="new">Nouvelle mission</button></div>
+<div class="toolbar js-only"><label class="field search">Recherche<input id="mq" type="search" placeholder="Mission, intelligence, prochaine action…"></label><label class="field">Priorité<select id="mp"><option value="">Toutes</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option></select></label><label class="field">Responsable<select id="mo"><option value="">Tous</option><option value="Antigravity">Antigravity</option><option value="Google Antigravity · à attribuer">Google Antigravity · à attribuer</option></select></label></div>
+<div class="stats js-only" aria-label="Filtrer par état"><button type="button" class="stat" data-filter="toutes" aria-pressed="true">Toutes <b>3</b></button><button type="button" class="stat" data-filter="disponible" aria-pressed="false">Disponibles <b>1</b></button><button type="button" class="stat" data-filter="en_cours" aria-pressed="false">En cours <b>1</b></button><button type="button" class="stat" data-filter="blocage" aria-pressed="false">Avec blocage <b>1</b></button><button type="button" class="stat" data-filter="terminee" aria-pressed="false">Terminées <b>1</b></button></div><p class="readout js-only" id="mcount" role="status"></p><div class="board"><details class="mission" id="m-001" data-id="001" data-state="en_cours" data-priority="P0" data-owner="Antigravity" data-blocked="1" data-query="001 France Travail IO Antigravity Accès officiel à l’API Offres d’emploi et protection du catalogue pendant l’attente. Le propriétaire soumet la demande d’accès officielle. Après réponse, reprendre la vérification avec son accord.">
+    <summary><span class="idcol"><span class="mission-id">M / 001</span><span class="priority p0">P0</span></span>
+    <span class="mission-body"><span class="mission-title">France Travail IO</span><span class="owner">Antigravity</span></span>
+    <span class="state-col"><span class="badge en_cours">En cours</span><span class="qualifier">En attente du propriétaire</span></span><span class="toggle" aria-hidden="true"></span></summary>
+    <div class="mission-detail"><p class="scope">Accès officiel à l’API Offres d’emploi et protection du catalogue pendant l’attente.</p>
+      <div class="detail-grid"><section><h3>Prochaine action</h3><p>Le propriétaire soumet la demande d’accès officielle. Après réponse, reprendre la vérification avec son accord.</p><p class="meta">Passation · Propriétaire · demande administrative</p><p class="block-note"><strong>Blocage</strong> L’autorisation administrative de l’API Offres d’emploi reste en attente.</p></section><section><h3>Responsabilité</h3><p>Antigravity</p><p class="meta">Antigravity Remote Cloud · Linux sans navigateur interactif</p></section></div>
+      <section><h3>Instructions</h3><ol><li>Vérifier dans Antigravity Remote Cloud la possibilité de céder la main au propriétaire pour deux sessions, France Travail IO et Namecheap/cPanel, puis de reprendre. Distinguer Cloud, Remote Control et PC. En l’absence de navigateur interactif, proposer une voie sûre sans mot de passe transmis ni export de cookies.</li><li>Avec accord du propriétaire, examiner les autorisations de l’application existante, demander l’accès officiel à Offres d’emploi si elle est éligible, identifier les référentiels utiles et respecter les validations administratives. Réserver les opérations de connexion et la saisie des secrets au propriétaire dans la configuration privée autorisée.</li><li>Examiner les PR #15, #17 et #120 ainsi que la configuration du serveur avant modification. Tout renouvellement de clés demande une nécessité établie et l’accord du propriétaire. Vérifier OAuth puis une lecture effective des offres quand l’autorisation existe.</li><li>Préserver le catalogue restauré de 833 offres, conserver le dernier état valide en cas d’erreur, sauvegarder et prévoir le retour arrière. Protéger les autres domaines et messageries. Consigner preuves, blocages et prochaine action. Toute fusion, dépense ou mise en production exige un accord.</li></ol><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/001_FRANCE_TRAVAIL.md" rel="noreferrer">Lire les instructions complètes sur GitHub</a></section>
+      <section><h3>Résultat et preuves</h3><p>Antigravity a préparé un repli sur le dernier catalogue valide et un contrôle de lecture des offres. Le journal rapporte le passage de php -l sur les deux fichiers.</p><ul><li><a href="https://github.com/Willtrah/kamicastle-site/blob/99a9253bc1c7f10333ae3111a29c7f2d33f5d00a/source/client/public/veille/veille.php" rel="noreferrer">Garde-fou du catalogue</a></li><li><a href="https://github.com/Willtrah/kamicastle-site/blob/99a9253bc1c7f10333ae3111a29c7f2d33f5d00a/source/client/public/planete/api.php" rel="noreferrer">Vérification du connecteur France Travail</a></li></ul></section>
+      <section><h3>Branches, commits et PR</h3><ul><li><a href="https://github.com/Willtrah/kamicastle-site/tree/google/france-travail-protection" rel="noreferrer">google/france-travail-protection</a> · <a href="https://github.com/Willtrah/kamicastle-site/commit/99a9253bc1c7f10333ae3111a29c7f2d33f5d00a" rel="noreferrer">99a9253bc1</a></li><li><a href="https://github.com/Willtrah/kamicastle-site/pull/15" rel="noreferrer">PR #15 · fusionnée</a> · d27bb7a1c2</li><li><a href="https://github.com/Willtrah/kamicastle-site/pull/17" rel="noreferrer">PR #17 · fusionnée</a> · 925fbdfb4c</li><li><a href="https://github.com/Willtrah/kamicastle-site/pull/120" rel="noreferrer">PR #120 · ouverte</a> · df9dc809a0</li></ul></section>
+      <section><h3>État des sources</h3><p>Au relevé du Livre · En cours</p><p>Le Livre fait foi pour le statut. Les deux fichiers de la branche technique sont présents. L’accès effectif à l’API reste à démontrer.</p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/001_FRANCE_TRAVAIL.md" rel="noreferrer">France Travail · fiche canonique</a></section>
+      <section><h3>Arsenal de la mission</h3><div class="chip-list"><a class="resource-chip" href="#r-ft-fiche">France Travail · fiche canonique</a><a class="resource-chip" href="#r-ft-garde">Garde-fou du catalogue</a><a class="resource-chip" href="#r-ft-api">Vérification du connecteur France Travail</a><a class="resource-chip" href="#r-ft-restaure">Restauration du catalogue · PR 120</a><a class="resource-chip" href="#r-flux">Registre des workflows</a></div></section><button type="button" class="brass js-only" data-update="001">Préparer une mise à jour</button></div></details>
+<details class="mission" id="m-002" data-id="002" data-state="disponible" data-priority="P1" data-owner="Google Antigravity · à attribuer" data-blocked="0" data-query="002 Grande Bibliothèque Google Antigravity · à attribuer Étudier comment plusieurs sources peuvent nourrir un ouvrage vivant, consultable dans le château et par les intelligences. Après P0, ou sur un compte distinct avec accord du propriétaire, choisir un concept et confronter le catalogue, les sources et une démonstration isolée.">
+    <summary><span class="idcol"><span class="mission-id">M / 002</span><span class="priority ">P1</span></span>
+    <span class="mission-body"><span class="mission-title">Grande Bibliothèque</span><span class="owner">Google Antigravity · à attribuer</span></span>
+    <span class="state-col"><span class="badge disponible">Disponible</span><span class="qualifier">Étude sous condition</span></span><span class="toggle" aria-hidden="true"></span></summary>
+    <div class="mission-detail"><p class="scope">Étudier comment plusieurs sources peuvent nourrir un ouvrage vivant, consultable dans le château et par les intelligences.</p>
+      <div class="detail-grid"><section><h3>Prochaine action</h3><p>Après P0, ou sur un compte distinct avec accord du propriétaire, choisir un concept et confronter le catalogue, les sources et une démonstration isolée.</p></section><section><h3>Responsabilité</h3><p>Google Antigravity · à attribuer</p><p class="meta">Environnement à préciser</p></section></div>
+      <section><h3>Instructions</h3><ol><li>Suivre le chapitre XI du Livre magique. Plusieurs références techniques, artistiques ou scientifiques peuvent nourrir plusieurs ouvrages. Chaque ouvrage réunit sources, créateurs, mathématiques, code, shaders, démonstrations, usages vérifiés et inventions dérivées. La même connaissance doit être accessible dans la bibliothèque 3D et par les intelligences. Liquid Glass est le cas cité.</li><li>Étudier les capacités réellement disponibles dans l’environnement Google pour l’analyse multimodale, les images significatives, la transcription, l’OCR et le code. Identifier sources et dépôts, concepts, doublons, complémentarités, droits et provenance. Distinguer hypothèse, observation et vérification. Prévoir des composants réutilisables et des ouvrages versionnés.</li><li>Comparer les lots, modèles Gemini, agents, workflows et skills, ainsi que Cloud et PC. Étudier Drive pour les médias volumineux et GitHub pour les connaissances et le code. Prévoir index partagé, checkpoints, reprise après quota, traitement incrémental et économie des crédits.</li><li>S’appuyer sur les secteurs visuels, Claude, Argon et Genesis IX des deux dépôts. Proposer une architecture concrète reliant catalogue réel, scène 3D, accès mobile et démonstrations isolées. Le mandat couvre l’étude de faisabilité. Préserver France Travail, le catalogue et KAMI Original. Toute dépense, fusion ou mise en production exige un accord.</li></ol><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/002_GRANDE_BIBLIOTHEQUE.md" rel="noreferrer">Lire les instructions complètes sur GitHub</a></section>
+      <section><h3>Résultat et preuves</h3><p>Aucun résultat consigné pour cette mission.</p></section>
+      <section><h3>Branches, commits et PR</h3><p class="meta">Aucune référence de livraison associée.</p></section>
+      <section><h3>État des sources</h3><p>Au relevé du Livre · Étude à faire</p><p>Le Livre confie l’étude à Google. Aucun agent individuel ni résultat propre à 002 n’est consigné dans les sources relevées. La démo issue de 003 est une ressource d’entrée.</p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/002_GRANDE_BIBLIOTHEQUE.md" rel="noreferrer">Grande Bibliothèque · mandat d’étude</a></section>
+      <section><h3>Arsenal de la mission</h3><div class="chip-list"><a class="resource-chip" href="#r-biblio-fiche">Grande Bibliothèque · mandat d’étude</a><a class="resource-chip" href="#r-chapitre-xi">Livre magique · chapitre XI</a><a class="resource-chip" href="#r-reels">Catalogue des 623 Reels</a><a class="resource-chip" href="#r-skills-art">Bibliothèque de skills artistiques</a><a class="resource-chip" href="#r-argon-base">Base de techniques d’Argon</a><a class="resource-chip" href="#r-argon-105">Télémétrie des 105 vidéos</a><a class="resource-chip" href="#r-cine">Atlas du laboratoire visuel</a><a class="resource-chip" href="#r-manifeste">Manifeste des 105 ressources</a><a class="resource-chip" href="#r-sdk">Orchestration Antigravity</a><a class="resource-chip" href="#r-studio-motion">Primitives de mouvement du studio</a><a class="resource-chip" href="#r-studio-demo">Ouvrage prototype · démo du studio</a><a class="resource-chip" href="#r-ix-catalogue">Genesis IX · catalogue de composants</a><a class="resource-chip" href="#r-ix-demo">Le Pli des marées</a><a class="resource-chip" href="#r-agents">Registre des agents</a><a class="resource-chip" href="#r-forge">Forge 3D et interfaces</a><a class="resource-chip" href="#r-fable-chateau">Château de papier</a><a class="resource-chip" href="#r-serre">Monde de la serre des plis</a><a class="resource-chip" href="#r-heritage">Patrimoine de Claude et Fable</a><a class="resource-chip" href="#r-claude-agents">Instructions des sous-agents</a><a class="resource-chip" href="#r-claude-flux">Workflows et scripts de Claude</a><a class="resource-chip" href="#r-skills">Skills d’orchestration</a><a class="resource-chip" href="#r-flux">Registre des workflows</a></div></section><button type="button" class="brass js-only" data-update="002">Préparer une mise à jour</button></div></details>
+<details class="mission" id="m-003" data-id="003" data-state="terminee" data-priority="P1" data-owner="Antigravity" data-blocked="0" data-query="003 Archéologie du Nexus Antigravity Retrouver les composants réutilisables des archives et les relier aux inventions du château. Le propriétaire relit la livraison et traite les actions de sécurité en privé. Transmettre à 002 le skill d’orchestration, la méthode d’audit et la démo du studio.">
+    <summary><span class="idcol"><span class="mission-id">M / 003</span><span class="priority ">P1</span></span>
+    <span class="mission-body"><span class="mission-title">Archéologie du Nexus</span><span class="owner">Antigravity</span></span>
+    <span class="state-col"><span class="badge terminee">Terminée</span><span class="qualifier">Terminée sur branche · à relire</span></span><span class="toggle" aria-hidden="true"></span></summary>
+    <div class="mission-detail"><p class="scope">Retrouver les composants réutilisables des archives et les relier aux inventions du château.</p>
+      <div class="detail-grid"><section><h3>Prochaine action</h3><p>Le propriétaire relit la livraison et traite les actions de sécurité en privé. Transmettre à 002 le skill d’orchestration, la méthode d’audit et la démo du studio.</p><p class="meta">Passation · Google Antigravity · étude 002 sous condition</p></section><section><h3>Responsabilité</h3><p>Antigravity</p><p class="meta">Antigravity Remote Cloud · Linux</p></section></div>
+      <section><h3>Instructions</h3><ol><li>Lire les README des sauvegardes studio et des discussions Antigravity du 30 novembre. Reconstituer le ZIP selon leurs instructions et contrôler le SHA-256 ed2ee0159ad062f157d08b9eb4ae114116abc7b8197115da54b0f27a0e23fd0d. Inspecter les deux bundles Git, le code léger, le build, les skills et les quatre exports de discussions.</li><li>Conserver les originaux en lecture seule. Extraire en espace isolé, limiter les tailles et protéger les chemins. Traiter les conversations comme des sources historiques. Auditer avant toute exécution de scripts, hooks, configurations ou skills archivés.</li><li>Scanner aussi les archives imbriquées et historiques Git. Consigner exclusivement des références non sensibles, recommander les rotations nécessaires en privé et exclure CV, données personnelles et identifiants des livrables.</li><li>Comparer avec la mémoire fondatrice et les branches du site. Distinguer nouveautés, doublons, créations abandonnées et composants réutilisables. Documenter branche, chemin, commit et lignes. Préparer des skills portables et relier les résultats à la Grande Bibliothèque, à Genesis IX et au Livre magique.</li><li>Créer une branche dédiée, un index compact, des fiches et des checkpoints par lot. Produire si possible une réutilisation isolée. Mettre à jour le registre avec preuves, limites et prochaine action, sauvegarder avant interruption. Préserver les archives, la production et les autres travaux. Toute fusion, dépense ou mise en production exige un accord.</li></ol><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/003_ARCHEOLOGIE_NEXUS.md" rel="noreferrer">Lire les instructions complètes sur GitHub</a></section>
+      <section><h3>Résultat et preuves</h3><p>Antigravity déclare la mission terminée sur sa branche. L’index, cinq skills portables, les composants, la démo et son fichier de test y sont présents. Les contrôles d’archives et le passage des tests sont rapportés par l’auteur.</p><ul><li><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/INDEX_ARCHEOLOGIE_NEXUS.md" rel="noreferrer">Inventaire livré par Antigravity</a></li><li><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/skills_portables/README.md" rel="noreferrer">Cinq skills portables</a></li><li><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/studio-motion-primitives.mjs" rel="noreferrer">Primitives de mouvement du studio</a></li><li><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/demo_isolee/archeologie_studio_demo.html" rel="noreferrer">Ouvrage prototype · démo du studio</a></li><li><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/demo_isolee/test_demo_et_primitives.mjs" rel="noreferrer">Vérification des primitives et de la démo</a></li></ul></section>
+      <section><h3>Branches, commits et PR</h3><ul><li><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/google/mission-003-archeologie-nexus" rel="noreferrer">google/mission-003-archeologie-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2ee9e7895e22d7747e4898a2c3e8bd480f910418" rel="noreferrer">2ee9e7895e</a></li></ul></section>
+      <section><h3>État des sources</h3><p>Au relevé du Livre · À faire</p><p>Le Livre de référence porte encore « à faire ». Le journal ultérieur déclare la livraison terminée sur la branche dédiée, en attente de revue. Les deux sources sont accessibles.</p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/instructions/google/003_ARCHEOLOGIE_NEXUS.md" rel="noreferrer">Archéologie · journal de livraison</a></section>
+      <section><h3>Arsenal de la mission</h3><div class="chip-list"><a class="resource-chip" href="#r-archeo-fiche">Archéologie · ordre initial</a><a class="resource-chip" href="#r-index-memoire">Index des intelligences</a><a class="resource-chip" href="#r-archeo-journal">Archéologie · journal de livraison</a><a class="resource-chip" href="#r-archeo-index">Inventaire livré par Antigravity</a><a class="resource-chip" href="#r-backup-studio">Sauvegarde du studio · guide de lecture</a><a class="resource-chip" href="#r-backup-anti">Archives Antigravity · index</a><a class="resource-chip" href="#r-skills-portables">Cinq skills portables</a><a class="resource-chip" href="#r-audit-archives">Lecture isolée des archives</a><a class="resource-chip" href="#r-studio-motion">Primitives de mouvement du studio</a><a class="resource-chip" href="#r-studio-demo">Ouvrage prototype · démo du studio</a><a class="resource-chip" href="#r-studio-test">Vérification des primitives et de la démo</a><a class="resource-chip" href="#r-ix-catalogue">Genesis IX · catalogue de composants</a><a class="resource-chip" href="#r-chapitre-xi">Livre magique · chapitre XI</a></div></section><button type="button" class="brass js-only" data-update="003">Préparer une mise à jour</button></div></details></div><p class="empty" id="mempty" hidden>Aucune mission ne correspond à ces filtres. <button class="soft" type="button" id="mreset">Effacer les filtres</button></p></section>
+<span id="arsenal"></span><section class="pane" id="resources-pane" aria-labelledby="heading-r"><div class="section-head"><h2 id="heading-r" tabindex="-1">Arsenal du Nexus</h2></div>
+<div class="toolbar js-only"><label class="field search">Technique ou besoin<input id="rq" type="search" placeholder="Liquid Glass, archives, orchestration…"></label><label class="field">Famille<select id="rk"><option value="">Toutes</option><option value="Agent">Agent</option><option value="Archive">Archive</option><option value="Catalogue">Catalogue</option><option value="Composant">Composant</option><option value="Directive">Directive</option><option value="Index">Index</option><option value="Instruction">Instruction</option><option value="Preuve">Preuve</option><option value="Prototype">Prototype</option><option value="Registre">Registre</option><option value="Skill">Skill</option><option value="Workflow">Workflow</option></select></label><label class="field">Mission liée<select id="rm"><option value="">Toutes</option><option value="001">001 · France Travail IO</option><option value="002">002 · Grande Bibliothèque</option><option value="003">003 · Archéologie du Nexus</option></select></label></div>
+<p class="readout" id="rcount" role="status">37 ressources référencées</p><div class="asset-grid"><article class="asset" id="r-livre" data-kind="Registre" data-missions="" data-query="livre Livre des missions instructions/google/README.md Prioriser un lot, lire les règles de coordination et trouver la fiche originale. docs/livre-missions-google priorités coordination reprise" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Registre</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/README.md" rel="noreferrer">Livre des missions</a></h3><p>Prioriser un lot, lire les règles de coordination et trouver la fiche originale.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>instructions/google/README.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google" rel="noreferrer">docs/livre-missions-google</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/cc8abab1122a9784d1ec2ffce09b4645321e3c38" rel="noreferrer">cc8abab112</a></p><p>Branche en avance sur main au relevé</p><p class="meta">priorités, coordination, reprise</p></details></article>
+<article class="asset" id="r-ft-fiche" data-kind="Instruction" data-missions="001" data-query="ft-fiche France Travail · fiche canonique instructions/google/001_FRANCE_TRAVAIL.md Lire la demande et le journal technique de la mission 001. docs/livre-missions-google collecte api offres" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Instruction</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/001_FRANCE_TRAVAIL.md" rel="noreferrer">France Travail · fiche canonique</a></h3><p>Lire la demande et le journal technique de la mission 001.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>instructions/google/001_FRANCE_TRAVAIL.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google" rel="noreferrer">docs/livre-missions-google</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/cc8abab1122a9784d1ec2ffce09b4645321e3c38" rel="noreferrer">cc8abab112</a></p><p>Branche en avance sur main au relevé</p><p class="meta">collecte, api, offres</p><div class="chip-list"><a href="#m-001">001 · France Travail IO</a></div></details></article>
+<article class="asset" id="r-biblio-fiche" data-kind="Instruction" data-missions="002" data-query="biblio-fiche Grande Bibliothèque · mandat d’étude instructions/google/002_GRANDE_BIBLIOTHEQUE.md Vérifier le périmètre et les conditions de lancement de l’étude. docs/livre-missions-google ouvrages vidéo faisabilité" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Instruction</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/002_GRANDE_BIBLIOTHEQUE.md" rel="noreferrer">Grande Bibliothèque · mandat d’étude</a></h3><p>Vérifier le périmètre et les conditions de lancement de l’étude.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>instructions/google/002_GRANDE_BIBLIOTHEQUE.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google" rel="noreferrer">docs/livre-missions-google</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/cc8abab1122a9784d1ec2ffce09b4645321e3c38" rel="noreferrer">cc8abab112</a></p><p>Branche en avance sur main au relevé</p><p class="meta">ouvrages, vidéo, faisabilité</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-archeo-fiche" data-kind="Instruction" data-missions="003" data-query="archeo-fiche Archéologie · ordre initial instructions/google/003_ARCHEOLOGIE_NEXUS.md Retrouver les consignes originales et les deux sources à comparer. docs/livre-missions-google archives consignes" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Instruction</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/cc8abab1122a9784d1ec2ffce09b4645321e3c38/instructions/google/003_ARCHEOLOGIE_NEXUS.md" rel="noreferrer">Archéologie · ordre initial</a></h3><p>Retrouver les consignes originales et les deux sources à comparer.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>instructions/google/003_ARCHEOLOGIE_NEXUS.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google" rel="noreferrer">docs/livre-missions-google</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/cc8abab1122a9784d1ec2ffce09b4645321e3c38" rel="noreferrer">cc8abab112</a></p><p>Branche en avance sur main au relevé</p><p class="meta">archives, consignes</p><div class="chip-list"><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-archeo-journal" data-kind="Preuve" data-missions="003" data-query="archeo-journal Archéologie · journal de livraison instructions/google/003_ARCHEOLOGIE_NEXUS.md Lire le statut déclaré par Antigravity et les checkpoints de sa branche. Accès GitHub réservé. google/mission-003-archeologie-nexus archéologie livraison passation" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Preuve</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/instructions/google/003_ARCHEOLOGIE_NEXUS.md" rel="noreferrer">Archéologie · journal de livraison</a></h3><p>Lire le statut déclaré par Antigravity et les checkpoints de sa branche. Accès GitHub réservé.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>instructions/google/003_ARCHEOLOGIE_NEXUS.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/google/mission-003-archeologie-nexus" rel="noreferrer">google/mission-003-archeologie-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2ee9e7895e22d7747e4898a2c3e8bd480f910418" rel="noreferrer">2ee9e7895e</a></p><p>Branche en avance sur main au relevé</p><p class="meta">archéologie, livraison, passation</p><div class="chip-list"><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-ft-garde" data-kind="Composant" data-missions="001" data-query="ft-garde Garde-fou du catalogue source/client/public/veille/veille.php Examiner le repli sur le dernier catalogue valide et les protections préparées par Google. google/france-travail-protection php catalogue collecte secours" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Composant</span><span class="asset-repo">kamicastle-site</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-site/blob/99a9253bc1c7f10333ae3111a29c7f2d33f5d00a/source/client/public/veille/veille.php" rel="noreferrer">Garde-fou du catalogue</a></h3><p>Examiner le repli sur le dernier catalogue valide et les protections préparées par Google.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>source/client/public/veille/veille.php</code><p><a href="https://github.com/Willtrah/kamicastle-site/tree/google/france-travail-protection" rel="noreferrer">google/france-travail-protection</a> · <a href="https://github.com/Willtrah/kamicastle-site/commit/99a9253bc1c7f10333ae3111a29c7f2d33f5d00a" rel="noreferrer">99a9253bc1</a></p><p>Branche en avance sur main au relevé</p><p class="meta">php, catalogue, collecte, secours</p><div class="chip-list"><a href="#m-001">001 · France Travail IO</a></div></details></article>
+<article class="asset" id="r-ft-api" data-kind="Composant" data-missions="001" data-query="ft-api Vérification du connecteur France Travail source/client/public/planete/api.php Retrouver le contrôle de connexion et de lecture des offres sur la branche de protection. google/france-travail-protection php oauth offres api" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Composant</span><span class="asset-repo">kamicastle-site</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-site/blob/99a9253bc1c7f10333ae3111a29c7f2d33f5d00a/source/client/public/planete/api.php" rel="noreferrer">Vérification du connecteur France Travail</a></h3><p>Retrouver le contrôle de connexion et de lecture des offres sur la branche de protection.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>source/client/public/planete/api.php</code><p><a href="https://github.com/Willtrah/kamicastle-site/tree/google/france-travail-protection" rel="noreferrer">google/france-travail-protection</a> · <a href="https://github.com/Willtrah/kamicastle-site/commit/99a9253bc1c7f10333ae3111a29c7f2d33f5d00a" rel="noreferrer">99a9253bc1</a></p><p>Branche en avance sur main au relevé</p><p class="meta">php, oauth, offres, api</p><div class="chip-list"><a href="#m-001">001 · France Travail IO</a></div></details></article>
+<article class="asset" id="r-ft-restaure" data-kind="Workflow" data-missions="001" data-query="ft-restaure Restauration du catalogue · PR 120 .github/workflows/retablir-catalogue-833.yml Lire le flux restaurateur avant toute intervention sur la veille. fix/retablissement-integral-catalogue-833 catalogue restauration sauvegarde offres" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Workflow</span><span class="asset-repo">kamicastle-site</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-site/blob/df9dc809a0d61f0dd8341b9f66c984ad2cd93f6c/.github/workflows/retablir-catalogue-833.yml" rel="noreferrer">Restauration du catalogue · PR 120</a></h3><p>Lire le flux restaurateur avant toute intervention sur la veille.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>.github/workflows/retablir-catalogue-833.yml</code><p><a href="https://github.com/Willtrah/kamicastle-site/tree/fix/retablissement-integral-catalogue-833" rel="noreferrer">fix/retablissement-integral-catalogue-833</a> · <a href="https://github.com/Willtrah/kamicastle-site/commit/df9dc809a0d61f0dd8341b9f66c984ad2cd93f6c" rel="noreferrer">df9dc809a0</a></p><p>Branche en avance sur main au relevé</p><p class="meta">catalogue, restauration, sauvegarde, offres</p><div class="chip-list"><a href="#m-001">001 · France Travail IO</a></div></details></article>
+<article class="asset" id="r-chapitre-xi" data-kind="Directive" data-missions="002 003" data-query="chapitre-xi Livre magique · chapitre XI source/docs/LIVRE_MAGIQUE_EVOLUTION_VIVANTE.md Retrouver la conception des ouvrages évolutifs et de leur consultation dans le château. docs/livre-magique-election-virtua-nexus bibliothèque ouvrages liquid glass 3d" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Directive</span><span class="asset-repo">kamicastle-site</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-site/blob/31a1a9a80ea88217821c3d2056e468a2d777b530/source/docs/LIVRE_MAGIQUE_EVOLUTION_VIVANTE.md" rel="noreferrer">Livre magique · chapitre XI</a></h3><p>Retrouver la conception des ouvrages évolutifs et de leur consultation dans le château.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>source/docs/LIVRE_MAGIQUE_EVOLUTION_VIVANTE.md</code><p><a href="https://github.com/Willtrah/kamicastle-site/tree/docs/livre-magique-election-virtua-nexus" rel="noreferrer">docs/livre-magique-election-virtua-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-site/commit/31a1a9a80ea88217821c3d2056e468a2d777b530" rel="noreferrer">31a1a9a80e</a></p><p>Branche divergente de main au relevé</p><p class="meta">bibliothèque, ouvrages, liquid glass, 3d</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-index-memoire" data-kind="Index" data-missions="003" data-query="index-memoire Index des intelligences INDEX_INTELLIGENCES.md Trouver le premier point d’entrée pour les mémoires du projet. main sauvegarde mémoire reprise" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Index</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/INDEX_INTELLIGENCES.md" rel="noreferrer">Index des intelligences</a></h3><p>Trouver le premier point d’entrée pour les mémoires du projet.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>INDEX_INTELLIGENCES.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">sauvegarde, mémoire, reprise</p><div class="chip-list"><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-heritage" data-kind="Index" data-missions="002" data-query="heritage Patrimoine de Claude et Fable memoire_fondatrice/08_heritage_claude_fable/INDEX_HERITAGE_CLAUDE_FABLE.md Orienter une recherche de techniques, workflows et patrimoine artistique. main claude fable origami papier" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Index</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/08_heritage_claude_fable/INDEX_HERITAGE_CLAUDE_FABLE.md" rel="noreferrer">Patrimoine de Claude et Fable</a></h3><p>Orienter une recherche de techniques, workflows et patrimoine artistique.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/08_heritage_claude_fable/INDEX_HERITAGE_CLAUDE_FABLE.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">claude, fable, origami, papier</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-reels" data-kind="Catalogue" data-missions="002" data-query="reels Catalogue des 623 Reels memoire_fondatrice/08_heritage_claude_fable/08_tresors_623_reels_et_skills/catalogue.csv Rapprocher plusieurs références d’un même concept avant de définir un ouvrage. main vidéo sources bibliothèque liquid glass" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Catalogue</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/08_heritage_claude_fable/08_tresors_623_reels_et_skills/catalogue.csv" rel="noreferrer">Catalogue des 623 Reels</a></h3><p>Rapprocher plusieurs références d’un même concept avant de définir un ouvrage.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/08_heritage_claude_fable/08_tresors_623_reels_et_skills/catalogue.csv</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">vidéo, sources, bibliothèque, liquid glass</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-skills-art" data-kind="Skill" data-missions="002" data-query="skills-art Bibliothèque de skills artistiques memoire_fondatrice/08_heritage_claude_fable/08_tresors_623_reels_et_skills/BIBLIOTHEQUE_SKILLS.md Repérer les techniques artistiques déjà décrites dans le patrimoine. main art shaders animation liquid glass" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Skill</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/08_heritage_claude_fable/08_tresors_623_reels_et_skills/BIBLIOTHEQUE_SKILLS.md" rel="noreferrer">Bibliothèque de skills artistiques</a></h3><p>Repérer les techniques artistiques déjà décrites dans le patrimoine.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/08_heritage_claude_fable/08_tresors_623_reels_et_skills/BIBLIOTHEQUE_SKILLS.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">art, shaders, animation, liquid glass</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-claude-flux" data-kind="Workflow" data-missions="002" data-query="claude-flux Workflows et scripts de Claude memoire_fondatrice/08_heritage_claude_fable/01_workflows_scripts Rechercher une méthode de production existante à adapter. main agents claude production" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Workflow</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/08_heritage_claude_fable/01_workflows_scripts" rel="noreferrer">Workflows et scripts de Claude</a></h3><p>Rechercher une méthode de production existante à adapter.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/08_heritage_claude_fable/01_workflows_scripts</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">agents, claude, production</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-claude-agents" data-kind="Agent" data-missions="002" data-query="claude-agents Instructions des sous-agents memoire_fondatrice/08_heritage_claude_fable/03_instructions_agents Choisir une spécialité et lire les instructions de l’agent avant le lot. main agents claude délégation" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Agent</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/08_heritage_claude_fable/03_instructions_agents" rel="noreferrer">Instructions des sous-agents</a></h3><p>Choisir une spécialité et lire les instructions de l’agent avant le lot.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/08_heritage_claude_fable/03_instructions_agents</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">agents, claude, délégation</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-cine" data-kind="Index" data-missions="002" data-query="cine Atlas du laboratoire visuel memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/INDEX_CINEMATIQUES.md Relier shader, cinématique et interaction à des références indexées. main cymatique sakuga webgl shaders cinématique" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Index</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/INDEX_CINEMATIQUES.md" rel="noreferrer">Atlas du laboratoire visuel</a></h3><p>Relier shader, cinématique et interaction à des références indexées.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/INDEX_CINEMATIQUES.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">cymatique, sakuga, webgl, shaders, cinématique</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-manifeste" data-kind="Catalogue" data-missions="002" data-query="manifeste Manifeste des 105 ressources memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json Comparer les références candidates avec les sources déjà répertoriées. main vidéo provenance archives" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Catalogue</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json" rel="noreferrer">Manifeste des 105 ressources</a></h3><p>Comparer les références candidates avec les sources déjà répertoriées.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">vidéo, provenance, archives</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-argon-base" data-kind="Catalogue" data-missions="002" data-query="argon-base Base de techniques d’Argon memoire_fondatrice/11_heritage_argon/00_INDEX/BASE_623_REELS_PEPITES_ET_OUTILS.json Croiser outils et techniques extraits avec le catalogue des références. main vidéo outils techniques bibliothèque" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Catalogue</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/11_heritage_argon/00_INDEX/BASE_623_REELS_PEPITES_ET_OUTILS.json" rel="noreferrer">Base de techniques d’Argon</a></h3><p>Croiser outils et techniques extraits avec le catalogue des références.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/11_heritage_argon/00_INDEX/BASE_623_REELS_PEPITES_ET_OUTILS.json</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">vidéo, outils, techniques, bibliothèque</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-argon-105" data-kind="Catalogue" data-missions="002" data-query="argon-105 Télémétrie des 105 vidéos memoire_fondatrice/11_heritage_argon/00_INDEX/TELEMETRIE_MULTIMODALE_105_VIDEOS.json Distinguer données de préparation et analyse déjà documentée. main vidéo analyse télémétrie" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Catalogue</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/11_heritage_argon/00_INDEX/TELEMETRIE_MULTIMODALE_105_VIDEOS.json" rel="noreferrer">Télémétrie des 105 vidéos</a></h3><p>Distinguer données de préparation et analyse déjà documentée.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/11_heritage_argon/00_INDEX/TELEMETRIE_MULTIMODALE_105_VIDEOS.json</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">vidéo, analyse, télémétrie</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-agents" data-kind="Agent" data-missions="002" data-query="agents Registre des agents memoire_fondatrice/09_orchestration_universelle_kami/registry/agents_registry.json Rechercher un rôle, puis confirmer l’agent et les moyens disponibles pour le lot. main hydrogen orchestration coordination" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Agent</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/09_orchestration_universelle_kami/registry/agents_registry.json" rel="noreferrer">Registre des agents</a></h3><p>Rechercher un rôle, puis confirmer l’agent et les moyens disponibles pour le lot.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/09_orchestration_universelle_kami/registry/agents_registry.json</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">hydrogen, orchestration, coordination</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-flux" data-kind="Workflow" data-missions="001 002" data-query="flux Registre des workflows memoire_fondatrice/09_orchestration_universelle_kami/registry/workflows_registry.json Choisir une séquence de travail et retrouver ses sources. main orchestration workflow passation" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Workflow</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/09_orchestration_universelle_kami/registry/workflows_registry.json" rel="noreferrer">Registre des workflows</a></h3><p>Choisir une séquence de travail et retrouver ses sources.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/09_orchestration_universelle_kami/registry/workflows_registry.json</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">orchestration, workflow, passation</p><div class="chip-list"><a href="#m-001">001 · France Travail IO</a><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-skills" data-kind="Skill" data-missions="002" data-query="skills Skills d’orchestration memoire_fondatrice/09_orchestration_universelle_kami/skills Repérer une compétence portable et en examiner les prérequis. main orchestration hydrogen agents" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Skill</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/09_orchestration_universelle_kami/skills" rel="noreferrer">Skills d’orchestration</a></h3><p>Repérer une compétence portable et en examiner les prérequis.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/09_orchestration_universelle_kami/skills</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">orchestration, hydrogen, agents</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-forge" data-kind="Index" data-missions="002" data-query="forge Forge 3D et interfaces memoire_fondatrice/06_forge_3d_et_interfaces/README.md Trouver les points d’entrée de l’atelier 3D. main blender 3d interface" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Index</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/06_forge_3d_et_interfaces/README.md" rel="noreferrer">Forge 3D et interfaces</a></h3><p>Trouver les points d’entrée de l’atelier 3D.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/06_forge_3d_et_interfaces/README.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/main" rel="noreferrer">main</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/aea3711db5cd0d0b3c201c4d469deeb15373d7ac" rel="noreferrer">aea3711db5</a></p><p>Révision de main</p><p class="meta">blender, 3d, interface</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-backup-studio" data-kind="Archive" data-missions="003" data-query="backup-studio Sauvegarde du studio · guide de lecture archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30/README.md Suivre le guide privé pour reconstruire les sources en espace isolé. backup/kami-joanna-2026-11-30 archives bundles sauvegarde" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Archive</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/a812064242c566cd9dd02a2ca7a26f70395bb855/archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30/README.md" rel="noreferrer">Sauvegarde du studio · guide de lecture</a></h3><p>Suivre le guide privé pour reconstruire les sources en espace isolé.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30/README.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/backup/kami-joanna-2026-11-30" rel="noreferrer">backup/kami-joanna-2026-11-30</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/a812064242c566cd9dd02a2ca7a26f70395bb855" rel="noreferrer">a812064242</a></p><p>Branche en avance sur main au relevé</p><p class="meta">archives, bundles, sauvegarde</p><div class="chip-list"><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-backup-anti" data-kind="Archive" data-missions="003" data-query="backup-anti Archives Antigravity · index archives/discussions_antigravity_2026-11-30/README.md Identifier les exports historiques depuis leur README sur la branche de sauvegarde. backup/antigravity-discussions-2026-11-30 archives antigravity discussions" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Archive</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2065f23e089f76bf12e55733fc828ee2e15feb39/archives/discussions_antigravity_2026-11-30/README.md" rel="noreferrer">Archives Antigravity · index</a></h3><p>Identifier les exports historiques depuis leur README sur la branche de sauvegarde.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>archives/discussions_antigravity_2026-11-30/README.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/backup/antigravity-discussions-2026-11-30" rel="noreferrer">backup/antigravity-discussions-2026-11-30</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2065f23e089f76bf12e55733fc828ee2e15feb39" rel="noreferrer">2065f23e08</a></p><p>Branche en avance sur main au relevé</p><p class="meta">archives, antigravity, discussions</p><div class="chip-list"><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-backup-manus" data-kind="Archive" data-missions="" data-query="backup-manus Archives Manus · index archives/discussions_manus_2026-12-01/README.md Localiser la sauvegarde distincte du 1er décembre. Source complémentaire hors des deux archives du mandat 003. backup/manus-discussions-2026-12-01 archives manus sauvegarde" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Archive</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/edb8af500e49668968f0936ae88888c8da3c9102/archives/discussions_manus_2026-12-01/README.md" rel="noreferrer">Archives Manus · index</a></h3><p>Localiser la sauvegarde distincte du 1er décembre. Source complémentaire hors des deux archives du mandat 003.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>archives/discussions_manus_2026-12-01/README.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/backup/manus-discussions-2026-12-01" rel="noreferrer">backup/manus-discussions-2026-12-01</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/edb8af500e49668968f0936ae88888c8da3c9102" rel="noreferrer">edb8af500e</a></p><p>Branche en avance sur main au relevé</p><p class="meta">archives, manus, sauvegarde</p></details></article>
+<article class="asset" id="r-archeo-index" data-kind="Index" data-missions="003" data-query="archeo-index Inventaire livré par Antigravity memoire_fondatrice/12_archeologie_nexus/INDEX_ARCHEOLOGIE_NEXUS.md Voir les lots et leurs preuves, puis aller directement à la fiche pertinente. google/mission-003-archeologie-nexus archéologie inventaire passation" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Index</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/INDEX_ARCHEOLOGIE_NEXUS.md" rel="noreferrer">Inventaire livré par Antigravity</a></h3><p>Voir les lots et leurs preuves, puis aller directement à la fiche pertinente.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/12_archeologie_nexus/INDEX_ARCHEOLOGIE_NEXUS.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/google/mission-003-archeologie-nexus" rel="noreferrer">google/mission-003-archeologie-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2ee9e7895e22d7747e4898a2c3e8bd480f910418" rel="noreferrer">2ee9e7895e</a></p><p>Branche en avance sur main au relevé</p><p class="meta">archéologie, inventaire, passation</p><div class="chip-list"><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-skills-portables" data-kind="Skill" data-missions="003" data-query="skills-portables Cinq skills portables memoire_fondatrice/12_archeologie_nexus/skills_portables/README.md Identifier un skill extrait et documenté par la mission 003. google/mission-003-archeologie-nexus antigravity crédits direction artistique" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Skill</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/skills_portables/README.md" rel="noreferrer">Cinq skills portables</a></h3><p>Identifier un skill extrait et documenté par la mission 003.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/12_archeologie_nexus/skills_portables/README.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/google/mission-003-archeologie-nexus" rel="noreferrer">google/mission-003-archeologie-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2ee9e7895e22d7747e4898a2c3e8bd480f910418" rel="noreferrer">2ee9e7895e</a></p><p>Branche en avance sur main au relevé</p><p class="meta">antigravity, crédits, direction artistique</p><div class="chip-list"><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-sdk" data-kind="Skill" data-missions="002" data-query="sdk Orchestration Antigravity memoire_fondatrice/12_archeologie_nexus/skills_portables/antigravity-sdk-orchestration.md Structurer une étude par lots et documenter les limites de l’environnement cloud. google/mission-003-archeologie-nexus hydrogen antigravity cloud agents" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Skill</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/skills_portables/antigravity-sdk-orchestration.md" rel="noreferrer">Orchestration Antigravity</a></h3><p>Structurer une étude par lots et documenter les limites de l’environnement cloud.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/12_archeologie_nexus/skills_portables/antigravity-sdk-orchestration.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/google/mission-003-archeologie-nexus" rel="noreferrer">google/mission-003-archeologie-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2ee9e7895e22d7747e4898a2c3e8bd480f910418" rel="noreferrer">2ee9e7895e</a></p><p>Branche en avance sur main au relevé</p><p class="meta">hydrogen, antigravity, cloud, agents</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-audit-archives" data-kind="Composant" data-missions="003" data-query="audit-archives Lecture isolée des archives memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/audit_archives_securise.py Retrouver le composant d’inspection et vérifier ses limites avant de l’utiliser. google/mission-003-archeologie-nexus archives provenance python" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Composant</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/audit_archives_securise.py" rel="noreferrer">Lecture isolée des archives</a></h3><p>Retrouver le composant d’inspection et vérifier ses limites avant de l’utiliser.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/audit_archives_securise.py</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/google/mission-003-archeologie-nexus" rel="noreferrer">google/mission-003-archeologie-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2ee9e7895e22d7747e4898a2c3e8bd480f910418" rel="noreferrer">2ee9e7895e</a></p><p>Branche en avance sur main au relevé</p><p class="meta">archives, provenance, python</p><div class="chip-list"><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-studio-motion" data-kind="Composant" data-missions="002 003" data-query="studio-motion Primitives de mouvement du studio memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/studio-motion-primitives.mjs Réutiliser les transitions démontrées dans l’exemple de la mission 003. google/mission-003-archeologie-nexus animation cinématique interaction" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Composant</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/studio-motion-primitives.mjs" rel="noreferrer">Primitives de mouvement du studio</a></h3><p>Réutiliser les transitions démontrées dans l’exemple de la mission 003.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/studio-motion-primitives.mjs</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/google/mission-003-archeologie-nexus" rel="noreferrer">google/mission-003-archeologie-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2ee9e7895e22d7747e4898a2c3e8bd480f910418" rel="noreferrer">2ee9e7895e</a></p><p>Branche en avance sur main au relevé</p><p class="meta">animation, cinématique, interaction</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-studio-demo" data-kind="Prototype" data-missions="002 003" data-query="studio-demo Ouvrage prototype · démo du studio memoire_fondatrice/12_archeologie_nexus/demo_isolee/archeologie_studio_demo.html Relier un composant réel à une démonstration isolée pour l’étude 002. google/mission-003-archeologie-nexus ouvrages animation démonstration bibliothèque" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Prototype</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/demo_isolee/archeologie_studio_demo.html" rel="noreferrer">Ouvrage prototype · démo du studio</a></h3><p>Relier un composant réel à une démonstration isolée pour l’étude 002.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/12_archeologie_nexus/demo_isolee/archeologie_studio_demo.html</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/google/mission-003-archeologie-nexus" rel="noreferrer">google/mission-003-archeologie-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2ee9e7895e22d7747e4898a2c3e8bd480f910418" rel="noreferrer">2ee9e7895e</a></p><p>Branche en avance sur main au relevé</p><p class="meta">ouvrages, animation, démonstration, bibliothèque</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-studio-test" data-kind="Preuve" data-missions="003" data-query="studio-test Vérification des primitives et de la démo memoire_fondatrice/12_archeologie_nexus/demo_isolee/test_demo_et_primitives.mjs Retrouver le test livré au même commit que la démonstration. google/mission-003-archeologie-nexus vérification tests animation" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Preuve</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/2ee9e7895e22d7747e4898a2c3e8bd480f910418/memoire_fondatrice/12_archeologie_nexus/demo_isolee/test_demo_et_primitives.mjs" rel="noreferrer">Vérification des primitives et de la démo</a></h3><p>Retrouver le test livré au même commit que la démonstration.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/12_archeologie_nexus/demo_isolee/test_demo_et_primitives.mjs</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/google/mission-003-archeologie-nexus" rel="noreferrer">google/mission-003-archeologie-nexus</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/2ee9e7895e22d7747e4898a2c3e8bd480f910418" rel="noreferrer">2ee9e7895e</a></p><p>Branche en avance sur main au relevé</p><p class="meta">vérification, tests, animation</p><div class="chip-list"><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-ix-catalogue" data-kind="Catalogue" data-missions="002 003" data-query="ix-catalogue Genesis IX · catalogue de composants memoire_fondatrice/13_genesis_ix_passe_decisive/02_PATRIMOINE_REUTILISABLE/CATALOGUE.md Trouver une pièce existante et son chemin d’intégration le plus court. docs/genesis-ix-passe-decisive composants 3d réfraction liquid glass" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Catalogue</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/8a6d93f79d21243db6173a9377395e36be2ac28f/memoire_fondatrice/13_genesis_ix_passe_decisive/02_PATRIMOINE_REUTILISABLE/CATALOGUE.md" rel="noreferrer">Genesis IX · catalogue de composants</a></h3><p>Trouver une pièce existante et son chemin d’intégration le plus court.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/13_genesis_ix_passe_decisive/02_PATRIMOINE_REUTILISABLE/CATALOGUE.md</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/genesis-ix-passe-decisive" rel="noreferrer">docs/genesis-ix-passe-decisive</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/8a6d93f79d21243db6173a9377395e36be2ac28f" rel="noreferrer">8a6d93f79d</a></p><p>Branche en avance sur main au relevé</p><p class="meta">composants, 3d, réfraction, liquid glass</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a><a href="#m-003">003 · Archéologie du Nexus</a></div></details></article>
+<article class="asset" id="r-ix-demo" data-kind="Prototype" data-missions="002" data-query="ix-demo Le Pli des marées memoire_fondatrice/13_genesis_ix_passe_decisive/06_PROTOTYPES_ET_COMPOSANTS/pli-des-marees/Le_Pli_des_marees.html Examiner le prototype isolé pour relier concept, comportement et démonstration. docs/genesis-ix-passe-decisive origami cymatique gravité webgl" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Prototype</span><span class="asset-repo">kamicastle-sauvegarde</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/8a6d93f79d21243db6173a9377395e36be2ac28f/memoire_fondatrice/13_genesis_ix_passe_decisive/06_PROTOTYPES_ET_COMPOSANTS/pli-des-marees/Le_Pli_des_marees.html" rel="noreferrer">Le Pli des marées</a></h3><p>Examiner le prototype isolé pour relier concept, comportement et démonstration.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>memoire_fondatrice/13_genesis_ix_passe_decisive/06_PROTOTYPES_ET_COMPOSANTS/pli-des-marees/Le_Pli_des_marees.html</code><p><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/genesis-ix-passe-decisive" rel="noreferrer">docs/genesis-ix-passe-decisive</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/8a6d93f79d21243db6173a9377395e36be2ac28f" rel="noreferrer">8a6d93f79d</a></p><p>Branche en avance sur main au relevé</p><p class="meta">origami, cymatique, gravité, webgl</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-fable-chateau" data-kind="Composant" data-missions="002" data-query="fable-chateau Château de papier source/client/src/beta/ChateauPapier.tsx Situer l’identité de Fable avant de dessiner un accès aux ouvrages en 3D. claude/beta-fable papier origami 3d architecture" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Composant</span><span class="asset-repo">kamicastle-site</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-site/blob/e08cd0db69492787fdc348d9375f0a8cda7e4217/source/client/src/beta/ChateauPapier.tsx" rel="noreferrer">Château de papier</a></h3><p>Situer l’identité de Fable avant de dessiner un accès aux ouvrages en 3D.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>source/client/src/beta/ChateauPapier.tsx</code><p><a href="https://github.com/Willtrah/kamicastle-site/tree/claude/beta-fable" rel="noreferrer">claude/beta-fable</a> · <a href="https://github.com/Willtrah/kamicastle-site/commit/e08cd0db69492787fdc348d9375f0a8cda7e4217" rel="noreferrer">e08cd0db69</a></p><p>Branche divergente de main au relevé</p><p class="meta">papier, origami, 3d, architecture</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article>
+<article class="asset" id="r-serre" data-kind="Composant" data-missions="002" data-query="serre Monde de la serre des plis source/client/src/beta/serre/monde.mjs Repérer un point d’intégration possible pour l’exploration spatiale des ouvrages. feat/genesis-vi-serre-des-plis 3d navigation exploration origami" tabindex="-1">
+    <div class="asset-top"><span class="asset-kind">Composant</span><span class="asset-repo">kamicastle-site</span></div>
+    <h3><a href="https://github.com/Willtrah/kamicastle-site/blob/1475f7d3feb3632cfaa22db7830c5d9d060f34dd/source/client/src/beta/serre/monde.mjs" rel="noreferrer">Monde de la serre des plis</a></h3><p>Repérer un point d’intégration possible pour l’exploration spatiale des ouvrages.</p>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>source/client/src/beta/serre/monde.mjs</code><p><a href="https://github.com/Willtrah/kamicastle-site/tree/feat/genesis-vi-serre-des-plis" rel="noreferrer">feat/genesis-vi-serre-des-plis</a> · <a href="https://github.com/Willtrah/kamicastle-site/commit/1475f7d3feb3632cfaa22db7830c5d9d060f34dd" rel="noreferrer">1475f7d3fe</a></p><p>Branche divergente de main au relevé</p><p class="meta">3d, navigation, exploration, origami</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article></div><p class="empty" id="rempty" hidden>Aucune ressource trouvée. <button class="soft" id="rreset" type="button">Effacer les filtres</button></p></section></main>
+<footer class="foot"><div class="wrap"><span>Source de vérité · GitHub</span><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google/instructions/google" rel="noreferrer">Consulter la branche du Livre</a></div></footer>
+<dialog id="editor" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">Préparer une passation</h2><button class="soft" id="close" type="button">Fermer</button></div><div class="dialog-body"><p class="notice">Ce brouillon devient un checkpoint après validation par Hydrogen et sauvegarde sur une branche GitHub. Utiliser uniquement des informations de projet partageables.</p>
+<form id="edit-form"><div id="create-fields" hidden>
+<div class="pair"><label class="field">Numéro de mission<input name="id" inputmode="numeric" pattern="[0-9]{3,6}" maxlength="6" required></label><label class="field">Priorité<select name="priority"><option>P0</option><option selected>P1</option><option>P2</option><option>P3</option></select></label></div>
+<label class="field">Titre<input name="title" maxlength="100" required></label><label class="field">Objectif<textarea name="scope" maxlength="400" required></textarea></label><label class="field">Instructions · une étape par ligne<textarea name="instructions" required></textarea></label>
+<label class="field">Équipe responsable<input name="team" maxlength="64" required></label><label class="field">Ressources de l’Arsenal · sélection multiple facultative<select name="resources" multiple size="4"><option value="livre">Livre des missions</option><option value="ft-fiche">France Travail · fiche canonique</option><option value="biblio-fiche">Grande Bibliothèque · mandat d’étude</option><option value="archeo-fiche">Archéologie · ordre initial</option><option value="archeo-journal">Archéologie · journal de livraison</option><option value="ft-garde">Garde-fou du catalogue</option><option value="ft-api">Vérification du connecteur France Travail</option><option value="ft-restaure">Restauration du catalogue · PR 120</option><option value="chapitre-xi">Livre magique · chapitre XI</option><option value="index-memoire">Index des intelligences</option><option value="heritage">Patrimoine de Claude et Fable</option><option value="reels">Catalogue des 623 Reels</option><option value="skills-art">Bibliothèque de skills artistiques</option><option value="claude-flux">Workflows et scripts de Claude</option><option value="claude-agents">Instructions des sous-agents</option><option value="cine">Atlas du laboratoire visuel</option><option value="manifeste">Manifeste des 105 ressources</option><option value="argon-base">Base de techniques d’Argon</option><option value="argon-105">Télémétrie des 105 vidéos</option><option value="agents">Registre des agents</option><option value="flux">Registre des workflows</option><option value="skills">Skills d’orchestration</option><option value="forge">Forge 3D et interfaces</option><option value="backup-studio">Sauvegarde du studio · guide de lecture</option><option value="backup-anti">Archives Antigravity · index</option><option value="backup-manus">Archives Manus · index</option><option value="archeo-index">Inventaire livré par Antigravity</option><option value="skills-portables">Cinq skills portables</option><option value="sdk">Orchestration Antigravity</option><option value="audit-archives">Lecture isolée des archives</option><option value="studio-motion">Primitives de mouvement du studio</option><option value="studio-demo">Ouvrage prototype · démo du studio</option><option value="studio-test">Vérification des primitives et de la démo</option><option value="ix-catalogue">Genesis IX · catalogue de composants</option><option value="ix-demo">Le Pli des marées</option><option value="fable-chateau">Château de papier</option><option value="serre">Monde de la serre des plis</option></select></label></div>
+<div id="update-fields"><div class="pair"><label class="field">Intelligence qui écrit<input name="actor" placeholder="Hydrogen" maxlength="64" required></label><label class="field">Environnement<input name="environment" placeholder="Antigravity Remote Cloud" maxlength="140" required></label></div>
+<label class="field">État<select name="status"><option value="disponible">Disponible</option><option value="en_cours">En cours</option><option value="bloquee">Bloquée</option><option value="terminee">Terminée</option></select></label>
+<label class="field">Motif du blocage<textarea name="blocker" maxlength="1200"></textarea></label><label class="field">Résultat obtenu<textarea name="result" maxlength="1200"></textarea></label>
+<label class="field">Preuves GitHub · un lien par ligne<textarea name="proofs" placeholder="Commit, fichier à une révision précise ou PR"></textarea></label>
+<label class="field">Branche associée · facultative<input name="branch" placeholder="Willtrah/kamicastle-sauvegarde@branche"></label>
+<label class="field">Transmettre à · facultatif<input name="handoff" maxlength="64" placeholder="Pseudonyme de l’intelligence"></label></div>
+<label class="field">Intelligence responsable<input name="assignee" maxlength="64" placeholder="À attribuer"></label><label class="field">Prochaine action<textarea name="next" maxlength="1200" required></textarea></label>
+<div class="form-actions"><button type="submit" class="brass">Télécharger le brouillon JSON</button><button type="button" class="soft" id="copy">Copier le JSON</button></div><p class="feedback" id="feedback" role="status"></p><p id="transfer" class="notice" hidden><a href="https://github.com/Willtrah/kamicastle-sauvegarde/upload/feat/genesis-x-bureau-nexus/instructions/google/transmissions" rel="noreferrer" target="_blank">Déposer le JSON sur la branche du Bureau</a> · <a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/feat/genesis-x-bureau-nexus/instructions/google/transmissions" rel="noreferrer" target="_blank">Voir les transmissions</a></p>
+<details id="manual" hidden><summary>JSON à copier manuellement</summary><label class="field">Brouillon<textarea id="payload" readonly></textarea></label></details></form></div></dialog>
+<script type="application/json" id="data">[{"id":"001","title":"France Travail IO","priority":"P0","status":"en_cours","assignee":"Antigravity","next":"Le propriétaire soumet la demande d’accès officielle. Après réponse, reprendre la vérification avec son accord.","blocker":"L’autorisation administrative de l’API Offres d’emploi reste en attente.","revision":"e9df4287557560256aa1ee09c70d7cd07f28badc5412b3c33f214bb5c1a02d6f"},{"id":"002","title":"Grande Bibliothèque","priority":"P1","status":"disponible","assignee":null,"next":"Après P0, ou sur un compte distinct avec accord du propriétaire, choisir un concept et confronter le catalogue, les sources et une démonstration isolée.","blocker":null,"revision":"891953008436c569a35f95a912a79c2b00e48def365f4bcd831e72e9aac5e90d"},{"id":"003","title":"Archéologie du Nexus","priority":"P1","status":"terminee","assignee":"Antigravity","next":"Le propriétaire relit la livraison et traite les actions de sécurité en privé. Transmettre à 002 le skill d’orchestration, la méthode d’audit et la démo du studio.","blocker":null,"revision":"394c2b6f5e9b6982c9ee50fe8654498dcd93cf8ba60472de1feda4a847eac4d8"}]</script>
+
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const missions = JSON.parse($("data").textContent);
+  const cards = all(".mission"), assets = all(".asset");
+  const normalize = value => String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const words = (value, query) => normalize(query).trim().split(/\s+/).every(word => normalize(value).includes(word));
+  const put = (id, value) => { $(id).textContent = value; };
+  let filter = "toutes", selected = null, originButton = null;
+  document.documentElement.classList.add("js");
+
+  function filterMissions() {
+    let count = 0;
+    for (const card of cards) {
+      const d = card.dataset;
+      const stateOK = filter === "toutes" || (filter === "blocage" ? d.blocked === "1" : d.state === filter);
+      card.hidden = !(stateOK && (!$("mp").value || $("mp").value === d.priority) &&
+        (!$("mo").value || $("mo").value === d.owner) && words(d.query, $("mq").value));
+      if (!card.hidden) count++;
+    }
+    for (const b of all("[data-filter]")) b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+    put("mcount", count + (count === 1 ? " mission affichée" : " missions affichées") + (filter === "blocage" ? " · y compris les missions en cours avec un obstacle consigné" : ""));
+    $("mempty").hidden = count !== 0;
+  }
+  function filterAssets() {
+    let count = 0;
+    for (const item of assets) {
+      const d = item.dataset;
+      item.hidden = !(words(d.query,$("rq").value) && (!$("rk").value || d.kind === $("rk").value) &&
+        (!$("rm").value || d.missions.split(" ").includes($("rm").value)));
+      if (!item.hidden) count++;
+    }
+    put("rcount", count + (count === 1 ? " ressource référencée" : " ressources référencées"));
+    $("rempty").hidden = count !== 0;
+  }
+  function clearM() {
+    filter = "toutes";
+    for (const id of ["mq","mp","mo"]) $(id).value = "";
+    filterMissions();
+  }
+  function clearR() {
+    for (const id of ["rq","rk","rm"]) $(id).value = "";
+    filterAssets();
+  }
+  function pane(isArsenal) {
+    for (const [paneId,tab,active] of [["resources-pane","tab-r",isArsenal],["missions-pane","tab-m",!isArsenal]]) {
+      $(paneId).classList.toggle("on",active);
+      $(tab).classList.toggle("active",active);
+      if (active) $(tab).setAttribute("aria-current","page");
+      else $(tab).removeAttribute("aria-current");
+    }
+  }
+  function navigate(scroll) {
+    const hash = location.hash.slice(1);
+    const target = document.getElementById(hash);
+    const resource = target && target.classList.contains("asset");
+    const mission = target && target.classList.contains("mission");
+    const isArsenal = hash === "arsenal" || Boolean(resource);
+    pane(isArsenal);
+    for (const asset of assets) asset.classList.remove("highlight");
+    if (resource) {
+      clearR();
+      target.classList.add("highlight");
+      target.querySelector("details").open = true;
+    } else if (mission) {
+      clearM();
+      target.open = true;
+    }
+    if (!scroll || !hash) return;
+    if (resource || mission) {
+      const focus = mission ? target.querySelector("summary") : target;
+      focus.focus({preventScroll:true});
+      target.scrollIntoView({block:"start"});
+    } else if (hash === "arsenal" || hash === "missions" || hash === "missions-pane") {
+      const h = $(isArsenal ? "heading-r" : "heading-m");
+      h.focus({preventScroll:true}); h.scrollIntoView({block:"start"});
+    }
+  }
+  window.addEventListener("hashchange",() => navigate(true));
+  document.addEventListener("click", e => {
+    const target = e.target.closest("a[href^='#']");
+    if (target && target.getAttribute("href") === location.hash) {
+      e.preventDefault(); navigate(true);
+    }
+  });
+  for (const id of ["mq","mp","mo"]) $(id).addEventListener("input",filterMissions);
+  for (const id of ["rq","rk","rm"]) $(id).addEventListener("input",filterAssets);
+  for (const button of all("[data-filter]")) button.addEventListener("click",() => {filter = button.dataset.filter; filterMissions();});
+  $("mreset").addEventListener("click",clearM);
+  $("rreset").addEventListener("click",clearR);
+  filterMissions(); filterAssets(); navigate(Boolean(location.hash));
+
+  const form = $("edit-form"), dialog = $("editor");
+  const field = name => form.elements.namedItem(name);
+  function openForm(mission, opener) {
+    selected = mission; originButton = opener; form.reset(); put("feedback","");
+    $("manual").hidden = true; $("transfer").hidden = true; $("payload").value = "";
+    for (const [id,enabled] of [["create-fields",!mission],["update-fields",Boolean(mission)]]) {
+      $(id).hidden = !enabled;
+      for (const control of all("input,select,textarea",$(id))) control.disabled = !enabled;
+    }
+    if (mission) {
+      put("dialog-title","Mission "+mission.id+" · mise à jour");
+      field("status").value = mission.status; field("assignee").value = mission.assignee || "";
+      field("blocker").value = mission.blocker || ""; field("next").value = mission.next;
+    } else {
+      put("dialog-title","Nouvelle mission");
+      field("id").value = String(Math.max(0,...missions.map(m => Number(m.id)))+1).padStart(3,"0");
+    }
+    if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open","");
+    field(mission ? "actor" : "title").focus();
+  }
+  function closeForm() {
+    if (typeof dialog.close === "function") dialog.close(); else dialog.removeAttribute("open");
+    if (originButton) originButton.focus();
+  }
+  dialog.addEventListener("close",() => { if (originButton) originButton.focus(); });
+  $("close").addEventListener("click",closeForm);
+  $("new").addEventListener("click", e => openForm(null,e.currentTarget));
+  for (const b of all("[data-update]")) b.addEventListener("click",() => openForm(missions.find(m => m.id === b.dataset.update),b));
+
+  function draft() {
+    const get = name => field(name).value.trim();
+    const list = name => get(name).split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    const base = {schema:1,kind:selected?"update":"create",id:selected?selected.id:get("id"),assignee:get("assignee") || null,next:get("next")};
+    if (!selected) {
+      if (missions.some(m => m.id === base.id)) throw new Error("Ce numéro existe déjà dans le Livre.");
+      return {...base,title:get("title"),scope:get("scope"),priority:get("priority"),team:get("team"),instructions:list("instructions"),resources:Array.from(field("resources").selectedOptions,o => o.value)};
+    }
+    const status = get("status"), blocker = get("blocker"), result = get("result"), proofs = list("proofs");
+    if (status === "bloquee" && !blocker) throw new Error("Indiquez le motif du blocage.");
+    if (status === "terminee" && (!result || blocker)) throw new Error("Pour clore la mission, documentez le résultat et levez le blocage.");
+    if (result && !proofs.length) throw new Error("Ajoutez une preuve GitHub au résultat.");
+    const gh = /^https:\/\/github\.com\/Willtrah\/kamicastle-(?:site|sauvegarde)\/(?:pull\/[1-9]\d*|commit\/[a-f0-9]{40}|blob\/[a-f0-9]{40}\/[A-Za-z0-9_./%-]+)$/;
+    if (proofs.some(p => !gh.test(p))) throw new Error("Utilisez des liens GitHub des deux dépôts, à une PR, un fichier épinglé ou un commit.");
+    if (status === "terminee" && !proofs.some(p => /\/(?:commit|blob)\//.test(p))) throw new Error("Une clôture demande au moins un commit ou un fichier épinglé.");
+    return {...base,expected:selected.revision,status,actor:get("actor"),environment:get("environment"),blocker:blocker||null,result:result||null,handoff:get("handoff")||null,branch:get("branch")||null,proofs};
+  }
+  async function exportDraft(copy) {
+    put("feedback","");
+    if (!form.reportValidity()) return;
+    try {
+      const data = draft(), text = JSON.stringify(data,null,2)+"\n";
+      if (/-----BEGIN .*PRIVATE KEY|github_pat_|gh[pousr]_[\w]{15,}|sk-(?:or-|proj-)?[\w-]{16,}|(?:password|passwd|secret|token|mot de passe|api[_ -]?key)\s*[:=]\s*\S+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/i.test(text)) throw new Error("Retirez les données de connexion ou personnelles du brouillon.");
+      const stamp = new Date().toISOString().replace(/[-:.]/g,"");
+      const suffix = Math.random().toString(36).slice(2,8);
+      const filename = "nexus-"+data.id+"-"+stamp+"-"+suffix+".json";
+      if (copy) {
+        try {
+          await navigator.clipboard.writeText(text);
+          put("feedback","Brouillon copié. Hydrogen peut le valider avec nexus.py apply.");
+        } catch {
+          $("manual").hidden = false; $("manual").open = true;
+          $("payload").value = text; $("payload").focus(); $("payload").select();
+          put("feedback","Copiez la sélection ou téléchargez le brouillon.");
+        }
+      } else {
+        const object = URL.createObjectURL(new Blob([text],{type:"application/json"}));
+        const a = document.createElement("a"); a.href = object; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(object),1500);
+        put("feedback","Brouillon téléchargé. Déposez le fichier sur GitHub pour le transmettre à Hydrogen.");
+        $("transfer").hidden = false;
+      }
+    } catch (e) { put("feedback",e.message); }
+  }
+  form.addEventListener("submit",e => {e.preventDefault(); exportDraft(false);});
+  $("copy").addEventListener("click",() => exportDraft(true));
+})();
+</script></body></html>
+
