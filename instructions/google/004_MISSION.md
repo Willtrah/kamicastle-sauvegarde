@@ -74,3 +74,59 @@
 }
 ```
 <!-- /nexus -->
+
+
+<!-- nexus:event:v1 -->
+```json
+{
+  "schema": 1,
+  "kind": "update",
+  "id": "004",
+  "expected": "04c0a2e9d2e43a52b64f94877ef730d28ffa03572d549b33cb4ae86e63ea862a",
+  "basis": "84be8f4c708a62db661c66c9c8c5a948884fa88b285e0acdc27ccf40d6a423ce",
+  "previous": "b7416ac16c261aa34baa27d030560cef80910b4194f83305b0a15bdc367a6d42",
+  "request": "cf997c9b62cfcf73769f1a0abd139f6b7267755533d390e57bdfebbd1031b81c",
+  "status": "en_cours",
+  "actor": "Antigravity",
+  "environment": "Antigravity Remote Cloud Linux Ubuntu 24.04",
+  "assignee": "Antigravity",
+  "next": "Relire la Pull Request en mode Draft sur google/mission-004-explorateur-h24 puis valider l addition progressive dans kamicastle-site (AFJV, WorkWithIndies, Lever EU, Personio, Recruitee) et l activation eventuelle du workflow H24.",
+  "result": "Decouverte autonome H24 sans LLM livree (decouverte_autonome.py, profil_scoring.py, explorateur.py, agent_h24.py, ops/explorateur-h24.yml, tests 10/10 OK). Cycles 1-4 : 316 studios europeens audites (554 en file), 7 connecteurs autonomes verifies hors veille.php (AFJV, WorkWithIndies, Lever EU Asobo, Recruitee Focus et CrazyGames, Personio Bigpoint, RSS FLEGA), 10 offres inedites pertinentes (dont 2 poses cles \u003e= 70) en addition de la baseline (99 + 833). Cycle 4 : 0 appel LLM, 72.27 s, 23.37 Mo tracemalloc / 61.5 Mo RSS.",
+  "blocker": null,
+  "handoff": "Proprietaire",
+  "proofs": [
+    {
+      "url": "https://github.com/Willtrah/kamicastle-sauvegarde/blob/0885e29d6fee5e464099f8c9d8eecb8bd29eb57d/memoire_fondatrice/15_explorateur_h24_kami/decouverte_autonome.py",
+      "kind": "blob",
+      "sha": "0885e29d6fee5e464099f8c9d8eecb8bd29eb57d"
+    },
+    {
+      "url": "https://github.com/Willtrah/kamicastle-sauvegarde/blob/0885e29d6fee5e464099f8c9d8eecb8bd29eb57d/memoire_fondatrice/15_explorateur_h24_kami/profil_scoring.py",
+      "kind": "blob",
+      "sha": "0885e29d6fee5e464099f8c9d8eecb8bd29eb57d"
+    },
+    {
+      "url": "https://github.com/Willtrah/kamicastle-sauvegarde/blob/0885e29d6fee5e464099f8c9d8eecb8bd29eb57d/memoire_fondatrice/15_explorateur_h24_kami/agent_h24.py",
+      "kind": "blob",
+      "sha": "0885e29d6fee5e464099f8c9d8eecb8bd29eb57d"
+    },
+    {
+      "url": "https://github.com/Willtrah/kamicastle-sauvegarde/blob/0885e29d6fee5e464099f8c9d8eecb8bd29eb57d/memoire_fondatrice/15_explorateur_h24_kami/rapport_mesure.json",
+      "kind": "blob",
+      "sha": "0885e29d6fee5e464099f8c9d8eecb8bd29eb57d"
+    },
+    {
+      "url": "https://github.com/Willtrah/kamicastle-sauvegarde/commit/0885e29d6fee5e464099f8c9d8eecb8bd29eb57d",
+      "kind": "commit",
+      "sha": "0885e29d6fee5e464099f8c9d8eecb8bd29eb57d"
+    }
+  ],
+  "branch": {
+    "repo": "Willtrah/kamicastle-sauvegarde",
+    "branch": "google/mission-004-explorateur-h24",
+    "sha": "0885e29d6fee5e464099f8c9d8eecb8bd29eb57d"
+  },
+  "at": "2026-12-01T22:26:11+00:00"
+}
+```
+<!-- /nexus -->
