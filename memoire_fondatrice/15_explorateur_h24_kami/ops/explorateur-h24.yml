@@ -1,0 +1,80 @@
+# Modèle de workflow GitHub Actions pour l'Explorateur H24 KAMI (Mission 004).
+# Conservé ici pour revue sans déploiement automatique : aucune exécution tant que non promu
+# explicitement dans .github/workflows/ par la propriétaire / le mainteneur.
+#
+# Empreinte estimée : < 1 minute CPU sur ubuntu-latest, 0 dépendance pip, 0 clé LLM, 0 token payant.
+
+name: Explorateur H24 KAMI (Cycle Autonome Sans LLM)
+
+on:
+  schedule:
+    # Exécution toutes les 6 heures (4 cycles/jour), rotation progressive sur l'annuaire européen
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      max_hubs:
+        description: "Nombre maximal d'annuaires/portails tournés par cycle"
+        default: "5"
+      max_studios:
+        description: "Nombre maximal de sites studios audités par cycle"
+        default: "55"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: explorateur-h24-kami
+  cancel-in-progress: false
+
+jobs:
+  veille-autonome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout mémoire explorateur (lecture seule sur le catalogue existant)
+        uses: actions/checkout@v4
+
+      - name: Checkout kamicastle-site (baseline lecture seule pour dédoublonnage strict)
+        uses: actions/checkout@v4
+        with:
+          repository: Willtrah/kamicastle-site
+          path: _baseline_site
+
+      - name: Setup Python 3.12 (0 dépendance externe, 0 LLM)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restaurer le registre incrémental de découverte
+        uses: actions/cache@v4
+        with:
+          path: |
+            memoire_fondatrice/15_explorateur_h24_kami/decouvertes_registre.json
+            memoire_fondatrice/15_explorateur_h24_kami/etat_h24.json
+          key: explorateur-h24-frontier-${{ github.run_id }}
+          restore-keys: |
+            explorateur-h24-frontier-
+
+      - name: Exécuter les tests unitaires hors-ligne avant collecte
+        run: python3 -m unittest memoire_fondatrice/15_explorateur_h24_kami/tests/test_explorateur.py
+
+      - name: Lancer un cycle borné Explorateur H24 (zéro candidature automatique)
+        run: |
+          python3 memoire_fondatrice/15_explorateur_h24_kami/agent_h24.py \
+            --once \
+            --site-repo _baseline_site \
+            --out-dir memoire_fondatrice/15_explorateur_h24_kami \
+            --max-hubs "${{ github.event.inputs.max_hubs || '5' }}" \
+            --max-studios "${{ github.event.inputs.max_studios || '55' }}" \
+            --max-http 180
+
+      - name: Publier les artefacts de veille en revue (aucune fusion sur main)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-explorateur-h24-${{ github.run_number }}
+          retention-days: 14
+          path: |
+            memoire_fondatrice/15_explorateur_h24_kami/nouveautes_diff.json
+            memoire_fondatrice/15_explorateur_h24_kami/rapport_mesure.json
+            memoire_fondatrice/15_explorateur_h24_kami/offres_inedites.json
+            memoire_fondatrice/15_explorateur_h24_kami/connecteurs_decouverts.json

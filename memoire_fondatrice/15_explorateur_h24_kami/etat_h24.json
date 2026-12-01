@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "total_cycles": 4,
+  "seen_offer_keys": [
+    "url:emploi.afjv.com/emploi-jeux-video/EINF2297-29189",
+    "url:weworkremotely.com/remote-jobs/lightbox-animation-senior-matte-painter",
+    "url:weworkremotely.com/remote-jobs/lightbox-animation-senior-storyboard-artist",
+    "url:www.workwithindies.com/careers/arc-forge-animator",
+    "url:www.workwithindies.com/careers/dead-mage-pixel-art-animator",
+    "url:www.workwithindies.com/careers/eleon-co-2d-artist",
+    "url:www.workwithindies.com/careers/gilgamesh-enterprises-inc-pixelart-animator",
+    "url:www.workwithindies.com/careers/grim-prophecy-senior-animator",
+    "url:www.workwithindies.com/careers/half-mermaid-senior-gameplay-animator",
+    "url:www.workwithindies.com/careers/papercraft-games-2d-artist"
+  ],
+  "seen_connector_keys": [
+    "afjv:emploi.afjv.com",
+    "lever:asobostudio",
+    "personio:bigpoint",
+    "portal:workwithindies",
+    "recruitee:crazygames",
+    "recruitee:focushomeinteractive",
+    "rss:www.2tainment.com",
+    "rss:www.ficam.fr",
+    "rss:www.flega.be",
+    "rss:www.grandangouleme.fr"
+  ],
+  "last_run_utc": "2026-12-01T22:24:22Z",
+  "consecutive_errors": 0,
+  "last_metrics": {
+    "offres_inedites_cycle": 10,
+    "nouvelles_offres_diff": 0,
+    "nouveaux_connecteurs_diff": 2,
+    "dependance_llm": false,
+    "appels_llm": 0,
+    "cout_financier_tokens": 0.0,
+    "duree_cycle_secondes": 72.27,
+    "pic_ram_tracemalloc_mo": 23.37,
+    "pic_ram_os_vmhwm_mo": 61.5,
+    "requetes_http_collecte": 58,
+    "budget_http_max": 240
+  }
+}
