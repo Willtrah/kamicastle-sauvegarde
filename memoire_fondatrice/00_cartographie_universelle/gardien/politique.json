@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "owner": "Willtrah",
+  "owner_type": "User",
+  "control": "kamicastle-sauvegarde",
+  "primary_vault": "kamicastle-sauvegarde",
+  "required": [
+    "kamicastle-sauvegarde",
+    "kamicastle-site"
+  ],
+  "state_branch": "gardien/registre",
+  "capacity": {
+    "warn_kib": 786432,
+    "rollover_kib": 1048576,
+    "forecast_days": 30,
+    "max_vaults": 3,
+    "cooldown_days": 14,
+    "prefix": "kamicastle-coffre-"
+  },
+  "limits": {
+    "requests": 350,
+    "branch_dates": 12,
+    "prs": 6,
+    "text_files": 24,
+    "text_bytes": 180000,
+    "stale_days": 90,
+    "mission_days": 21
+  },
+  "private_paths": [
+    "archives/",
+    "memoire_fondatrice/",
+    "instructions/",
+    "kami_prive/"
+  ],
+  "public_paths": [
+    "source/client/public/",
+    "public/",
+    "dist/"
+  ],
+  "catalogues": [
+    {
+      "repo": "kamicastle-site",
+      "branch": "main",
+      "path": "source/client/public/data/offres.json",
+      "minimum": 833
+    },
+    {
+      "repo": "kamicastle-sauvegarde",
+      "branch": "main",
+      "path": "memoire_fondatrice/catalogue_retabli/offres_833.json",
+      "minimum": 833
+    }
+  ],
+  "archives": [
+    {
+      "id": "studio-complet",
+      "repo": "kamicastle-sauvegarde",
+      "branch": "backup/kami-joanna-2026-11-30",
+      "commit": "a812064242c566cd9dd02a2ca7a26f70395bb855",
+      "sha256": "ed2ee0159ad062f157d08b9eb4ae114116abc7b8197115da54b0f27a0e23fd0d",
+      "parts": [
+        {
+          "path": "archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30/KAMI_STUDIO_SOURCE_COMPLETE_parts/KAMI_STUDIO_SOURCE_COMPLETE.zip.part00",
+          "object": "90929e288d593e750f594da157a68f0c0a422b06",
+          "bytes": 94371840,
+          "sha256": "9cfa3997a3655837146b7973208404bdce78299bdf5304170412be934b8a48d9"
+        },
+        {
+          "path": "archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30/KAMI_STUDIO_SOURCE_COMPLETE_parts/KAMI_STUDIO_SOURCE_COMPLETE.zip.part01",
+          "object": "defc613bc447c4dc6f58c0da409e1c86d84082d4",
+          "bytes": 94371840,
+          "sha256": "33983ced1cd2466f8291b00ce024aa85981bed79d21c27b55a56bf155f94ec7d"
+        },
+        {
+          "path": "archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30/KAMI_STUDIO_SOURCE_COMPLETE_parts/KAMI_STUDIO_SOURCE_COMPLETE.zip.part02",
+          "object": "b4a0f97d15dcbe35ff4744c3ef6c42c31ad8e8e2",
+          "bytes": 94371840,
+          "sha256": "bb7b426eb2be686599efc30a61c00497d4f7c449e1543775f76afe49409b36f5"
+        },
+        {
+          "path": "archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30/KAMI_STUDIO_SOURCE_COMPLETE_parts/KAMI_STUDIO_SOURCE_COMPLETE.zip.part03",
+          "object": "28b145735c475ddf71d36b77a225d178ba06354f",
+          "bytes": 94371840,
+          "sha256": "36970f59d563701a2558ed3c788830693016f4bca1af428a7b2c2366b8f486b0"
+        },
+        {
+          "path": "archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30/KAMI_STUDIO_SOURCE_COMPLETE_parts/KAMI_STUDIO_SOURCE_COMPLETE.zip.part04",
+          "object": "afd7ae709dfb6b88ad64da5e958d0c765cf10267",
+          "bytes": 64674280,
+          "sha256": "3e8c646d83b3ea62a3032fc21abf16a99715c8ed436d9acb5c45fd5e7f352ef4"
+        }
+      ]
+    }
+  ]
+}
