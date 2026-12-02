@@ -1,0 +1,121 @@
+name: Gardien du Nexus
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: Contrôle demandé
+        options: [veille, archive-complete, correction]
+        default: veille
+permissions: {}
+concurrency:
+  group: nexus-gardien-registre
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+    working-directory: memoire_fondatrice/00_cartographie_universelle/gardien
+
+jobs:
+  rotation:
+    if: >-
+      github.repository == 'Willtrah/kamicastle-sauvegarde' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      vars.NEXUS_VEILLE_ACTIVE == 'oui' &&
+      vars.NEXUS_ACTIVER_COFFRES == 'Willtrah/kamicastle-sauvegarde' &&
+      (github.event_name == 'schedule' || inputs.operation == 'veille')
+    runs-on: ubuntu-latest
+    environment: gardien-coffres
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            memoire_fondatrice/00_cartographie_universelle
+            instructions/google
+      - name: Réserver, vérifier et enregistrer le coffre
+        env:
+          NEXUS_LECTURE: ${{ secrets.NEXUS_LECTURE }}
+          NEXUS_REGISTRE: ${{ github.token }}
+          NEXUS_CREATION: ${{ secrets.NEXUS_CREATION }}
+          NEXUS_ACTIVER_COFFRES: ${{ vars.NEXUS_ACTIVER_COFFRES }}
+        run: python3 gardien.py rotation --appliquer
+
+  veille:
+    needs: rotation
+    if: >-
+      always() && !cancelled() &&
+      github.repository == 'Willtrah/kamicastle-sauvegarde' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      vars.NEXUS_VEILLE_ACTIVE == 'oui' &&
+      (github.event_name == 'schedule' || inputs.operation != 'correction')
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            memoire_fondatrice/00_cartographie_universelle
+            instructions/google
+      - name: Mesurer et enregistrer sur la branche du Gardien
+        env:
+          NEXUS_LECTURE: ${{ secrets.NEXUS_LECTURE }}
+          NEXUS_REGISTRE: ${{ github.token }}
+          PROFOND: ${{ inputs.operation == 'archive-complete' && 'oui' || 'non' }}
+        run: |
+          options=(--publier-registre)
+          if [[ "$PROFOND" == "oui" ]]; then options+=(--profond); fi
+          python3 gardien.py audit "${options[@]}" > /dev/null
+
+  attention:
+    needs: veille
+    if: needs.veille.result == 'success' && vars.NEXUS_NOTIFICATIONS == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            memoire_fondatrice/00_cartographie_universelle
+            instructions/google
+      - name: Actualiser l’issue d’attention privée
+        env:
+          NEXUS_NOTIFICATION: ${{ github.token }}
+        run: python3 gardien.py notifier
+
+  correction:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.operation == 'correction' &&
+      github.repository == 'Willtrah/kamicastle-sauvegarde' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      vars.NEXUS_VEILLE_ACTIVE == 'oui' && vars.NEXUS_CORRECTIONS == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            memoire_fondatrice/00_cartographie_universelle
+            instructions/google
+      - name: Préparer la PR de vues dérivées
+        env:
+          NEXUS_CORRECTION: ${{ github.token }}
+          NEXUS_CORRECTIONS: ${{ vars.NEXUS_CORRECTIONS }}
+        run: python3 gardien.py corriger
