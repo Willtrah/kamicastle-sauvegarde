@@ -106,7 +106,7 @@ def resource_card(r, assets, missions):
 
 def native(assets, missions, pending, resources):
     out = ["# Bureau des missions du Nexus","",f"{len(missions)} missions · {len(resources)} ressources · relevé GitHub du {assets['checked']}.",
-           "",f"[Livre vivant]({BOOK_URL}) · [Cartographie](CARTOGRAPHIE.md) · [Transmissions](../../instructions/google/transmissions) · [Passation Hydrogen](HYDROGEN.md) · [Interface interactive à télécharger](Bureau_du_Nexus.html)","",
+           "",f"[Livre vivant]({BOOK_URL}) · [Gardien et alertes](gardien/GARDIEN.md) · [Cartographie](CARTOGRAPHIE.md) · [Transmissions](../../instructions/google/transmissions) · [Passation Hydrogen](HYDROGEN.md) · [Interface interactive à télécharger](Bureau_du_Nexus.html)","",
            "| Mission | Priorité | État du dernier journal | Responsable |","| --- | --- | --- | --- |"]
     for m in missions:
         out.append(f"| [{m['id']} · {md(m['title'])}](#mission-{m['id']}) | {m['priority']} | {STATES[m['status']]} | {md(m['assignee'] or m['team']+' · à attribuer')} |")
@@ -136,7 +136,7 @@ def atlas(assets, resources):
         groups.setdefault(r["kind"], []).append(r)
     sections = ["# Cartographie universelle du Nexus","",
                 f"{len(resources)} chemins vérifiés à leur révision Git le {assets['checked']}. Chaque entrée ouvre le fichier ou le répertoire inspecté. Les journaux de mission portent les résultats d’exécution.","",
-                "[Revenir aux missions](BUREAU.md) · [Données pour les agents](arsenal.json)",""]
+                "[Revenir aux missions](BUREAU.md) · [Destination des sauvegardes et santé des coffres](gardien/GARDIEN.md) · [Registre des coffres](gardien/coffres.json) · [Données pour les agents](arsenal.json)",""]
     for kind, entries in groups.items():
         sections.extend(["## "+kind,"","| Ressource | Quand l’ouvrir | Branche · révision |","| --- | --- | --- |"])
         for r in entries:
@@ -146,6 +146,16 @@ def atlas(assets, resources):
             sections.append("| "+anchor(r["url"],r["title"])+" | "+md(r["use"])+" | "+branch+" · "+sha+" |")
         sections.append("")
     return "\n".join(sections)
+
+
+def guardian_panel():
+    import sys
+    folder=HERE/"gardien"
+    if str(folder) not in sys.path:
+        sys.path.insert(0,str(folder))
+    from vue import html
+    path=folder/"etat.json"
+    return html(json.loads(path.read_text())) if path.exists() else html(None)
 
 
 def products(assets, missions, pending, resources):
@@ -165,7 +175,7 @@ def products(assets, missions, pending, resources):
               "blocage":sum(bool(m["blocker"]) or m["status"]=="bloquee" for m in missions)}
     chips = "".join(f'<button type="button" class="stat" data-filter="{s}" aria-pressed="{"true" if s=="toutes" else "false"}">{t} <b>{counts[s]}</b></button>' for s,t in [("toutes","Toutes"),("disponible","Disponibles"),("en_cours","En cours"),("blocage","Avec blocage"),("terminee","Terminées")])
     date = assets["checked"].split("-")
-    values = {"INBOX":BASE+"/tree/"+BUREAU_BRANCH+"/"+QUEUE,"UPLOAD":BASE+"/upload/"+BUREAU_BRANCH+"/"+QUEUE,"BOOK":BOOK_URL,"FOCUS":focal,"DATE":assets["checked"],"DATEFR":f"{date[2]}.{date[1]}.{date[0]}","COUNT":str(len(missions)),"TOTAL":str(len(resources)),
+    values = {"INBOX":BASE+"/tree/"+BUREAU_BRANCH+"/"+QUEUE,"UPLOAD":BASE+"/upload/"+BUREAU_BRANCH+"/"+QUEUE,"GUARDIAN":guardian_panel(),"BOOK":BOOK_URL,"FOCUS":focal,"DATE":assets["checked"],"DATEFR":f"{date[2]}.{date[1]}.{date[0]}","COUNT":str(len(missions)),"TOTAL":str(len(resources)),
               "FILTERS":chips, "OWNERS":opts(m["assignee"] or m["team"]+" · à attribuer" for m in missions),"KINDS":opts(r["kind"] for r in resources.values()),
               "TARGETS":"".join(f'<option value="{h(m["id"])}">{h(m["id"]+" · "+m["title"])}</option>' for m in missions),
               "ASSETOPTIONS":"".join(f'<option value="{h(r["id"])}">{h(r["title"])}</option>' for r in resources.values()),

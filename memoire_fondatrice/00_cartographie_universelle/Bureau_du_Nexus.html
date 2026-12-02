@@ -733,11 +733,32 @@ noscript p {
     display:grid!important;
   }
 }
+
+.js #guardian-pane:not(.on){display:none}
+#guardian-pane{--watch:#373854;--border:#c8c8d3}
+.g-hero{display:flex;align-items:center;gap:1.2rem;background:var(--watch);color:#fff6db;border-radius:.4rem;padding:1.4rem}
+.g-hero h2{font:500 clamp(1.8rem,4vw,3rem)/1.1 var(--serif)}
+.g-hero p{color:#e0dfe7;margin-top:.4rem}
+.g-eye{width:3.3rem;height:2.1rem;flex-shrink:0;border:2px solid #e8cb85;border-radius:75% 15%;transform:rotate(21deg);display:grid;place-items:center}
+.g-eye:before{content:"";width:.9rem;height:.9rem;border:.3rem double #e8cb85;border-radius:50%}
+.g-stats,.g-capacity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:.9rem 0 1.2rem}
+.g-stats div,.g-capacity article,.g-box{padding:.8rem 1rem;background:var(--paper);border:1px solid var(--border);border-radius:.3rem}
+.g-stats strong{display:block;color:var(--watch);font:500 2rem var(--serif)}
+.g-capacity progress{width:100%;accent-color:var(--watch);height:.7rem}
+.g-route{font-family:var(--mono);font-size:1.05rem}
+#guardian-pane h3{margin-top:1.3rem}
+.g-box{margin:.75rem 0}
+.g-box summary{min-height:2.65rem;align-content:center;font-weight:650}
+.g-box ul{padding-inline-start:1.2rem}
+.g-controls{margin:.7rem 0}.g-controls select{margin:0 .6rem;padding:.45rem;min-height:2.6rem}
+.g-alert{border-top:1px solid var(--border);padding:.75rem 0}.g-alert strong,.g-level{display:block}
+.g-level,.g-alert small{color:#525370;font-size:.88rem}.g-alert[data-level=critique] .g-level{color:#902b32;font-weight:bold}
+@media(max-width:550px){.tabs .wrap{gap:.65rem;flex-wrap:wrap}.tabs a{font-size:.87rem;gap:.22rem}.g-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem}.g-stats div{font-size:.85rem;padding:.5rem}.g-hero{padding:1rem}}
 </style></head>
 <body><a class="skip" href="#missions-pane">Accéder aux missions</a>
 <header class="top"><div class="wrap"><a class="brand" href="#missions"><span class="crest" aria-hidden="true"></span>NEXUS</a><a class="book-link" href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google/instructions/google" rel="noreferrer">Livre sur GitHub</a></div></header>
 <section class="hero"><div class="wrap"><div><p class="kicker">Salle de commandement</p><h1>Bureau des missions</h1><p class="subtitle">Livre de Google Antigravity · Sources relevées le <time datetime="2026-12-01">01.12.2026</time></p></div><aside class="focus"><div class="focus-label">Prochaine action · P0</div><a class="focus-title" href="#m-001">France Travail IO</a><p>Le propriétaire soumet la demande d’accès officielle. Après réponse, reprendre la vérification avec son accord.</p></aside></div></section>
-<nav class="tabs" aria-label="Espaces du Bureau"><div class="wrap"><a id="tab-m" class="active" href="#missions"><span>Table des missions</span><span class="count">3</span></a><a id="tab-r" href="#arsenal"><span>Arsenal</span><span class="count">37</span></a></div></nav>
+<nav class="tabs" aria-label="Espaces du Bureau"><div class="wrap"><a id="tab-m" class="active" href="#missions"><span>Table des missions</span><span class="count">3</span></a><a id="tab-r" href="#arsenal"><span>Arsenal</span><span class="count">37</span></a><a id="tab-g" href="#gardien">Gardien</a></div></nav>
 <main class="wrap"><noscript><p>Les fiches et leurs sources se consultent ci-dessous. Les filtres et les brouillons de passation utilisent JavaScript.</p></noscript>
 <span id="missions"></span><section class="pane on" id="missions-pane" aria-labelledby="heading-m"><div class="section-head"><h2 id="heading-m" tabindex="-1">Table des missions</h2><button class="brass js-only" type="button" id="new">Nouvelle mission</button></div>
 <div class="toolbar js-only"><label class="field search">Recherche<input id="mq" type="search" placeholder="Mission, intelligence, prochaine action…"></label><label class="field">Priorité<select id="mp"><option value="">Toutes</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option></select></label><label class="field">Responsable<select id="mo"><option value="">Tous</option><option value="Antigravity">Antigravity</option><option value="Google Antigravity · à attribuer">Google Antigravity · à attribuer</option></select></label></div>
@@ -923,7 +944,39 @@ noscript p {
 <article class="asset" id="r-serre" data-kind="Composant" data-missions="002" data-query="serre Monde de la serre des plis source/client/src/beta/serre/monde.mjs Repérer un point d’intégration possible pour l’exploration spatiale des ouvrages. feat/genesis-vi-serre-des-plis 3d navigation exploration origami" tabindex="-1">
     <div class="asset-top"><span class="asset-kind">Composant</span><span class="asset-repo">kamicastle-site</span></div>
     <h3><a href="https://github.com/Willtrah/kamicastle-site/blob/1475f7d3feb3632cfaa22db7830c5d9d060f34dd/source/client/src/beta/serre/monde.mjs" rel="noreferrer">Monde de la serre des plis</a></h3><p>Repérer un point d’intégration possible pour l’exploration spatiale des ouvrages.</p>
-    <details class="asset-meta"><summary>Provenance et missions</summary><code>source/client/src/beta/serre/monde.mjs</code><p><a href="https://github.com/Willtrah/kamicastle-site/tree/feat/genesis-vi-serre-des-plis" rel="noreferrer">feat/genesis-vi-serre-des-plis</a> · <a href="https://github.com/Willtrah/kamicastle-site/commit/1475f7d3feb3632cfaa22db7830c5d9d060f34dd" rel="noreferrer">1475f7d3fe</a></p><p>Branche divergente de main au relevé</p><p class="meta">3d, navigation, exploration, origami</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article></div><p class="empty" id="rempty" hidden>Aucune ressource trouvée. <button class="soft" id="rreset" type="button">Effacer les filtres</button></p></section></main>
+    <details class="asset-meta"><summary>Provenance et missions</summary><code>source/client/src/beta/serre/monde.mjs</code><p><a href="https://github.com/Willtrah/kamicastle-site/tree/feat/genesis-vi-serre-des-plis" rel="noreferrer">feat/genesis-vi-serre-des-plis</a> · <a href="https://github.com/Willtrah/kamicastle-site/commit/1475f7d3feb3632cfaa22db7830c5d9d060f34dd" rel="noreferrer">1475f7d3fe</a></p><p>Branche divergente de main au relevé</p><p class="meta">3d, navigation, exploration, origami</p><div class="chip-list"><a href="#m-002">002 · Grande Bibliothèque</a></div></details></article></div><p class="empty" id="rempty" hidden>Aucune ressource trouvée. <button class="soft" id="rreset" type="button">Effacer les filtres</button></p></section><span id="gardien"></span><section class="pane" id="guardian-pane" aria-labelledby="heading-g"><header class="g-hero"><span class="g-eye" aria-hidden="true"></span><div><h2 id="heading-g" tabindex="-1">Gardien du Nexus</h2><p>Relevé initial GitHub · <time>2026-12-02</time></p></div></header>
+<div class="g-stats"><div><strong>2</strong>Dépôts visibles</div><div><strong>1</strong>Alertes critiques</div><div><strong>0</strong>Coffres ouverts par le Gardien</div></div>
+<h3>Où sauvegarder le prochain lot</h3><p class="g-route">kamicastle-sauvegarde</p><p class="meta">Les relevés suivants sont accessibles sur la branche <code>gardien/registre</code> une fois la veille activée.</p>
+<h3>Capacité des dépôts</h3><div class="g-capacity">
+<article><b>kamicastle-sauvegarde</b><p>847.3 Mio · seuil 1024 Mio</p><progress max="1048576" value="867662" aria-label="Capacité utilisée par rapport au seuil"></progress><p class="meta">Deux dates de mesure sont nécessaires pour estimer la croissance.</p></article>
+<article><b>kamicastle-site</b><p>123.3 Mio · seuil 1024 Mio</p><progress max="1048576" value="126284" aria-label="Capacité utilisée par rapport au seuil"></progress><p class="meta">Deux dates de mesure sont nécessaires pour estimer la croissance.</p></article>
+</div><h3>Catalogue des offres</h3><ul><li><a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/aea3711db5cd0d0b3c201c4d469deeb15373d7ac/memoire_fondatrice/catalogue_retabli/offres_833.json">kamicastle-sauvegarde</a> · 833 offres, plancher 833</li><li><a href="https://github.com/Willtrah/kamicastle-site/blob/4c665667534bce4ef5b8ce6165f3861a8ae9cdd7/source/client/public/data/offres.json">kamicastle-site</a> · 99 offres, plancher 833</li></ul>
+<details class="g-box" open><summary>Alertes et corrections proposées · 21</summary>
+<div class="g-controls js-only"><label>Afficher <select id="g-filter"><option value="">Tous les signaux</option><option value="critique">Critique</option><option value="alerte">Alerte</option><option value="attention">À examiner</option><option value="inconnu">Couverture</option><option value="info">Repère</option></select></label><span id="g-visible" role="status"></span></div>
+<article class="g-alert" data-level="critique"><span class="g-level">Critique · Sécurité</span><strong>Catalogue absent ou sous le plancher de conservation</strong><p>Comparer à la sauvegarde référencée et préparer une restauration isolée.</p><small>kamicastle-site · 1 · <code>c027324153e2fe71</code></small></article>
+<article class="g-alert" data-level="attention"><span class="g-level">À examiner · Continuité</span><strong>Mission avec obstacle consigné · mission 001</strong><p>Transmettre la prochaine action au responsable du déblocage.</p><small>kamicastle-sauvegarde · 1 · <code>a658d8a38bcd19ef</code></small></article>
+<article class="g-alert" data-level="attention"><span class="g-level">À examiner · Continuité</span><strong>Le Livre et le journal portent des états différents · mission 003</strong><p>Comparer les deux sources et proposer un alignement documenté.</p><small>kamicastle-sauvegarde · 1 · <code>728d529b4b4eb66f</code></small></article>
+<article class="g-alert" data-level="attention"><span class="g-level">À examiner · Continuité</span><strong>Document de suivi ou preuve devenue obsolète</strong><p>Réconcilier le document avec l’état observé sur GitHub.</p><small>kamicastle-sauvegarde · 1 · <code>cf392b9ba8723c92</code></small></article>
+<article class="g-alert" data-level="attention"><span class="g-level">À examiner · Continuité</span><strong>Document de suivi ou preuve devenue obsolète</strong><p>Réconcilier le document avec l’état observé sur GitHub.</p><small>kamicastle-sauvegarde · 1 · <code>e1734c182934de3e</code></small></article>
+<article class="g-alert" data-level="attention"><span class="g-level">À examiner · Sécurité</span><strong>Permission d’écriture étendue relevée</strong><p>Examiner le job et limiter les droits aux opérations nécessaires.</p><small>kamicastle-sauvegarde · 1 · <code>aeaf22453563cf93</code></small></article>
+<article class="g-alert" data-level="attention"><span class="g-level">À examiner · Mémoire</span><strong>Seuil de préalerte atteint</strong><p>Préparer la destination des prochains lots.</p><small>kamicastle-sauvegarde · 1 · <code>0055a079d5742ced</code></small></article>
+<article class="g-alert" data-level="attention"><span class="g-level">À examiner · Sécurité</span><strong>Permission d’écriture étendue relevée</strong><p>Examiner le job et limiter les droits aux opérations nécessaires.</p><small>kamicastle-site · 1 · <code>c099a5567a1e8196</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · dependabot/alerts</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-sauvegarde · 1 · <code>3a8ffc2e3a59f608</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · textes et liens internes</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-sauvegarde · 1 · <code>61a9a4d8c0e7bf47</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · droits Actions</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-sauvegarde · 1 · <code>a9416ea30c337692</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · secret-scanning/alerts</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-sauvegarde · 1 · <code>bae69fa4aef02b1c</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · administrateurs</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-sauvegarde · 1 · <code>e54c4524716cd7ea</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · textes et liens internes</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-site · 1 · <code>35d0b871209bd276</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · secret-scanning/alerts</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-site · 1 · <code>3b766399cf18b4db</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · administrateurs</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-site · 1 · <code>99c52d33796ad434</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · dependabot/alerts</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-site · 1 · <code>c206fe767df8e1ea</code></small></article>
+<article class="g-alert" data-level="inconnu"><span class="g-level">Couverture · Couverture</span><strong>Contrôle indisponible ou partiel · droits Actions</strong><p>Vérifier la permission, la référence et le budget de lecture. Reprendre le lot suivant.</p><small>kamicastle-site · 1 · <code>fb648a316698c0e2</code></small></article>
+<article class="g-alert" data-level="info"><span class="g-level">Repère · Propreté</span><strong>Groupes de fichiers identiques</strong><p>Vérifier les usages avant tout regroupement.</p><small>kamicastle-sauvegarde · 98 · <code>1e0a16cda781f6e4</code></small></article>
+<article class="g-alert" data-level="info"><span class="g-level">Repère · Propreté</span><strong>Ressource candidate sans entrée de cartographie</strong><p>Vérifier les index du secteur puis ajouter le chemin pertinent.</p><small>kamicastle-sauvegarde · 7 · <code>c0d0fc410d44679d</code></small></article>
+<article class="g-alert" data-level="info"><span class="g-level">Repère · Propreté</span><strong>Groupes de fichiers identiques</strong><p>Vérifier les usages avant tout regroupement.</p><small>kamicastle-site · 83 · <code>f03d57c09c411d35</code></small></article>
+</details><details class="g-box"><summary>Couverture des contrôles</summary><ul><li><b>administrateurs</b> · kamicastle-sauvegarde · Accès indisponible (0)</li><li><b>arbre par defaut</b> · kamicastle-sauvegarde · Contrôlé (1982/1982)</li><li><b>archive/studio-complet</b> · kamicastle-sauvegarde · Contrôlé (5/5)</li><li><b>boîte du checkout</b> · kamicastle-sauvegarde · Contrôlé (0/0)</li><li><b>capacité</b> · kamicastle-sauvegarde · Contrôlé (1/1)</li><li><b>catalogue</b> · kamicastle-sauvegarde · Contrôlé (1/1)</li><li><b>changements PR</b> · kamicastle-sauvegarde · Non exécuté (0)</li><li><b>dates missions</b> · kamicastle-sauvegarde · Contrôlé (3/3)</li><li><b>dependabot/alerts</b> · kamicastle-sauvegarde · Accès indisponible (0)</li><li><b>droits Actions</b> · kamicastle-sauvegarde · Accès indisponible (0)</li><li><b>inventaire visible</b> · kamicastle-sauvegarde · Contrôlé (2)</li><li><b>objets cartographies</b> · kamicastle-sauvegarde · Contrôlé (37/37)</li><li><b>octets/discussions-manus</b> · kamicastle-sauvegarde · Contrôlé (9/9)</li><li><b>octets/studio-complet</b> · kamicastle-sauvegarde · Non exécuté (0)</li><li><b>preuves missions</b> · kamicastle-sauvegarde · Contrôlé (10/10)</li><li><b>sauvegarde/discussions-antigravity</b> · kamicastle-sauvegarde · Contrôlé (5/5)</li><li><b>sauvegarde/discussions-manus</b> · kamicastle-sauvegarde · Contrôlé (24/24)</li><li><b>sauvegarde/studio</b> · kamicastle-sauvegarde · Contrôlé (18/18)</li><li><b>secret-scanning/alerts</b> · kamicastle-sauvegarde · Accès indisponible (0)</li><li><b>textes et liens internes</b> · kamicastle-sauvegarde · Partiel (6/991)</li><li><b>transmissions branche Bureau</b> · kamicastle-sauvegarde · Contrôlé (0/0)</li><li><b>vues du checkout</b> · kamicastle-sauvegarde · Contrôlé (3/3)</li><li><b>âge branches</b> · kamicastle-sauvegarde · Non exécuté (0)</li><li><b>administrateurs</b> · kamicastle-site · Accès indisponible (0)</li><li><b>arbre par defaut</b> · kamicastle-site · Contrôlé (770/770)</li><li><b>capacité</b> · kamicastle-site · Contrôlé (1/1)</li><li><b>catalogue</b> · kamicastle-site · Contrôlé (1/1)</li><li><b>changements PR</b> · kamicastle-site · Non exécuté (0)</li><li><b>dependabot/alerts</b> · kamicastle-site · Accès indisponible (0)</li><li><b>droits Actions</b> · kamicastle-site · Accès indisponible (0)</li><li><b>secret-scanning/alerts</b> · kamicastle-site · Accès indisponible (0)</li><li><b>textes et liens internes</b> · kamicastle-site · Partiel (30/366)</li><li><b>âge branches</b> · kamicastle-site · Non exécuté (0)</li></ul></details>
+<details class="g-box"><summary>Registre des interventions</summary><ul><li>2026-12-02 · Signal ouvert · Permission d’écriture étendue relevée · <code>c099a5567a1e8196</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>fb648a316698c0e2</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>c206fe767df8e1ea</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>99c52d33796ad434</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>3b766399cf18b4db</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>35d0b871209bd276</code></li><li>2026-12-02 · Signal ouvert · Groupes de fichiers identiques · <code>f03d57c09c411d35</code></li><li>2026-12-02 · Signal ouvert · Catalogue absent ou sous le plancher de conservation · <code>c027324153e2fe71</code></li><li>2026-12-02 · Signal ouvert · Seuil de préalerte atteint · <code>0055a079d5742ced</code></li><li>2026-12-02 · Signal ouvert · Permission d’écriture étendue relevée · <code>aeaf22453563cf93</code></li><li>2026-12-02 · Signal ouvert · Ressource candidate sans entrée de cartographie · <code>c0d0fc410d44679d</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>e54c4524716cd7ea</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>bae69fa4aef02b1c</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>a9416ea30c337692</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>61a9a4d8c0e7bf47</code></li><li>2026-12-02 · Signal ouvert · Contrôle indisponible ou partiel · <code>3a8ffc2e3a59f608</code></li><li>2026-12-02 · Signal ouvert · Groupes de fichiers identiques · <code>1e0a16cda781f6e4</code></li><li>2026-12-02 · Signal ouvert · Document de suivi ou preuve devenue obsolète · <code>e1734c182934de3e</code></li><li>2026-12-02 · Signal ouvert · Document de suivi ou preuve devenue obsolète · <code>cf392b9ba8723c92</code></li><li>2026-12-02 · Signal ouvert · Le Livre et le journal portent des états différents · <code>728d529b4b4eb66f</code></li><li>2026-12-02 · Signal ouvert · Mission avec obstacle consigné · <code>a658d8a38bcd19ef</code></li></ul></details>
+<p class="meta">Taille Git indiquée par GitHub. Les quotas LFS, Actions et Releases sont suivis séparément par GitHub. Les liens externes et les fichiers binaires hors manifeste dépassent la couverture de ce relevé.</p></section></main>
 <footer class="foot"><div class="wrap"><span>Source de vérité · GitHub</span><a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google/instructions/google" rel="noreferrer">Consulter la branche du Livre</a></div></footer>
 <dialog id="editor" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">Préparer une passation</h2><button class="soft" id="close" type="button">Fermer</button></div><div class="dialog-body"><p class="notice">Ce brouillon devient un checkpoint après validation par Hydrogen et sauvegarde sur une branche GitHub. Utiliser uniquement des informations de projet partageables.</p>
 <form id="edit-form"><div id="create-fields" hidden>
@@ -987,8 +1040,8 @@ noscript p {
     for (const id of ["rq","rk","rm"]) $(id).value = "";
     filterAssets();
   }
-  function pane(isArsenal) {
-    for (const [paneId,tab,active] of [["resources-pane","tab-r",isArsenal],["missions-pane","tab-m",!isArsenal]]) {
+  function pane(isArsenal, isGuardian) {
+    for (const [paneId,tab,active] of [["resources-pane","tab-r",isArsenal],["missions-pane","tab-m",!isArsenal && !isGuardian],["guardian-pane","tab-g",isGuardian]]) {
       $(paneId).classList.toggle("on",active);
       $(tab).classList.toggle("active",active);
       if (active) $(tab).setAttribute("aria-current","page");
@@ -1001,7 +1054,8 @@ noscript p {
     const resource = target && target.classList.contains("asset");
     const mission = target && target.classList.contains("mission");
     const isArsenal = hash === "arsenal" || Boolean(resource);
-    pane(isArsenal);
+    const isGuardian = hash === "gardien";
+    pane(isArsenal,isGuardian);
     for (const asset of assets) asset.classList.remove("highlight");
     if (resource) {
       clearR();
@@ -1016,8 +1070,8 @@ noscript p {
       const focus = mission ? target.querySelector("summary") : target;
       focus.focus({preventScroll:true});
       target.scrollIntoView({block:"start"});
-    } else if (hash === "arsenal" || hash === "missions" || hash === "missions-pane") {
-      const h = $(isArsenal ? "heading-r" : "heading-m");
+    } else if (hash === "arsenal" || hash === "missions" || hash === "missions-pane" || isGuardian) {
+      const h = $(isGuardian ? "heading-g" : isArsenal ? "heading-r" : "heading-m");
       h.focus({preventScroll:true}); h.scrollIntoView({block:"start"});
     }
   }
@@ -1033,6 +1087,19 @@ noscript p {
   for (const button of all("[data-filter]")) button.addEventListener("click",() => {filter = button.dataset.filter; filterMissions();});
   $("mreset").addEventListener("click",clearM);
   $("rreset").addEventListener("click",clearR);
+  const levelSelect = $("g-filter");
+  if (levelSelect) {
+    const filterGuardian = () => {
+      let visible = 0;
+      for (const row of all(".g-alert")) {
+        row.hidden = Boolean(levelSelect.value && levelSelect.value !== row.dataset.level);
+        if (!row.hidden) visible++;
+      }
+      put("g-visible", visible + (visible === 1 ? " signal affiché" : " signaux affichés"));
+    };
+    levelSelect.addEventListener("change", filterGuardian);
+    filterGuardian();
+  }
   filterMissions(); filterAssets(); navigate(Boolean(location.hash));
 
   const form = $("edit-form"), dialog = $("editor");

@@ -2,7 +2,7 @@
 
 37 chemins vérifiés à leur révision Git le 2026-12-01. Chaque entrée ouvre le fichier ou le répertoire inspecté. Les journaux de mission portent les résultats d’exécution.
 
-[Revenir aux missions](BUREAU.md) · [Données pour les agents](arsenal.json)
+[Revenir aux missions](BUREAU.md) · [Destination des sauvegardes et santé des coffres](gardien/GARDIEN.md) · [Registre des coffres](gardien/coffres.json) · [Données pour les agents](arsenal.json)
 
 ## Registre
 

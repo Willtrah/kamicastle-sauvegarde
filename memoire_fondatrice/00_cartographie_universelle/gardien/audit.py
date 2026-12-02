@@ -53,6 +53,73 @@ def archives(r,trees):
             r.covered(name,check,"indisponible")
         r.covered(name,"octets/"+group["id"],"non_execute")
 
+def backup_trees(r,trees):
+    for group in r.p["backups"]:
+        n=group["repo"]
+        name="sauvegarde/"+group["id"]
+        try:
+            stamp=trees.at(n,group["commit"]).get(group["path"])
+            original=trees.at(n,group["tree"])
+            current=trees.at(n,trees.head(n,group["branch"])).get(group["path"])
+            if not stamp or stamp["sha"]!=group["tree"]:
+                r.alert("archive_changee",n,name+" manifeste")
+            if not current:
+                r.alert("archive_absente",n,name)
+            else:
+                live=trees.at(n,current["sha"])
+                for path,blob in original.items():
+                    if blob["type"]!="blob":
+                        continue
+                    entry=live.get(path)
+                    if entry is None:
+                        r.alert("archive_absente",n,name+"/"+path)
+                    elif entry["sha"]!=blob["sha"] or entry.get("size")!=blob.get("size"):
+                        r.alert("archive_changee",n,name+"/"+path)
+            count=sum(x["type"]=="blob" for x in original.values())
+            r.covered(n,name,"verifie",count,count)
+        except Unavailable:
+            r.covered(n,name,"indisponible")
+
+
+def publishing_risk(path,text,policy):
+    if not path.startswith(".github/workflows/"):
+        return False
+    publishing=any(x in text.lower() for x in ("upload-pages-artifact","deploy-pages","ftp-deploy","gh-pages"))
+    if not publishing:
+        return False
+    return any(s in text for s in policy["private_paths"]) or bool(re.search(r"(?m)^\s*(?:path|local-dir):\s*['\x22]?(?:\./?|/|\$\{\{\s*github\.workspace\s*\}\})['\x22]?\s*(?:#.*)?$",text))
+
+
+def backup_bytes(r,trees,api):
+    group=r.p["attestations"]
+    n=group["repo"]
+    checked=0
+    try:
+        live=trees.at(n,trees.head(n,group["branch"]))
+        for part in group["files"]:
+            it=live.get(part["path"])
+            if not it:
+                r.alert("archive_absente",n,part["id"])
+                continue
+            if it.get("sha")!=part["object"] or it.get("size")!=part["bytes"]:
+                r.alert("archive_changee",n,part["id"])
+                continue
+            try:
+                if hasattr(api,"blob_digest"):
+                    digest=api.blob_digest(n,it["sha"])
+                else:
+                    digest=hashlib.sha256(api.raw(r.p["owner"]+"/"+n,it["sha"],part["bytes"])).hexdigest()
+                if digest!=part["sha256"]:
+                    r.alert("archive_changee",n,part["id"])
+                checked+=1
+            except Unavailable:
+                continue
+    except Unavailable:
+        pass
+    total=len(group["files"])
+    r.covered(n,"octets/"+group["group"],"verifie" if checked==total else "partiel",checked,total)
+
+
 def deep(group, reader):
     """Lit des flux de parties, bornés et ordonnés. Aucune extraction."""
     total=hashlib.sha256()
@@ -85,6 +152,15 @@ def native_alerts(r,api,n,base):
             r.covered(n,endpoint,"verifie",len(rows))
         except Unavailable:
             r.covered(n,endpoint,"indisponible")
+    try:
+        collaborators=api.pages(base+"/collaborators?affiliation=all")
+        allowed={x.casefold() for x in r.p["allowed_admins"]}
+        over=sum(bool(row.get("permissions",{}).get("admin")) and row["login"].casefold() not in allowed for row in collaborators)
+        if over:
+            r.alert("permission",n,"administrateurs",over)
+        r.covered(n,"administrateurs","verifie",len(collaborators))
+    except Unavailable:
+        r.covered(n,"administrateurs","indisponible")
     try:
         perms=api.get(base+"/actions/permissions/workflow")
         if perms.get("default_workflow_permissions")=="write":
@@ -132,6 +208,8 @@ def files(r,api,n,objects,arsenal):
     r.covered(n,"arbre_par_defaut","verifie",len(objects),len(objects))
     done=0
     chosen=choose(candidates,r.stamp,r.p["limits"]["text_files"])
+    workflows=sorted(x for x in candidates if x.startswith(".github/workflows/"))
+    chosen=list(dict.fromkeys(choose(workflows,r.stamp,6)+chosen))
     for path in chosen:
         try:
             blob=api.raw(r.p["owner"]+"/"+n,objects[path]["sha"],r.p["limits"]["text_bytes"])
@@ -141,6 +219,8 @@ def files(r,api,n,objects,arsenal):
         if SECRET.search(blob):
             r.alert("secret",n,path)
         text=blob.decode("utf-8","replace")
+        if publishing_risk(path,text,r.p):
+            r.alert("publication",n,path)
         if path.startswith(".github/workflows/") and WIDE.search(text):
             r.alert("permission",n,path)
         if path.lower().endswith(".md"):
@@ -217,6 +297,7 @@ def archive_catalogues(r,api,trees):
             else:
                 count=counts_offers(api.raw(r.p["owner"]+"/"+n,item["sha"],6*1024*1024))
             r.measures["catalogue/"+n]=count
+            r.catalogue_sources[n]={"commit":trees.head(n,c["branch"]),"path":c["path"],"minimum":c["minimum"]}
             if count<c["minimum"]:
                 r.alert("catalogue",n,"catalogue")
             r.covered(n,"catalogue","verifie",1,1)

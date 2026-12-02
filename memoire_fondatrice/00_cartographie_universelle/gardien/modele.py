@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 POLICY = HERE / "politique.json"
 HEX = re.compile(r"[0-9a-f]{40}\Z")
-NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9.-]{0,80}\Z")
+NAME = re.compile(r"[A-Za-z0-9._-]{1,100}\Z")
 # famille, gravité, observation et action destinée à l’opérateur
 RULES = {
     "inventaire": ("Mémoire","inconnu","Inventaire incomplet","Vérifier la sélection de dépôts et les droits de lecture du compte."),
@@ -101,6 +101,7 @@ class Report:
         self.old = old or {}
         self.alerts, self.coverage, self.repos = {},{},{}
         self.measures = {}
+        self.catalogue_sources = {}
         self.locations = {}  # usage en mémoire, jamais sérialisé par finish()
 
     def alert(self, code, repo, scope="", count=1):
@@ -108,6 +109,11 @@ class Report:
             raise ValueError("Signal invalide")
         uid = key(code,repo,scope)
         self.alerts[uid] = {"id":uid,"code":code,"repo":repo,"count":count}
+        hint=re.match(r"^(mission [0-9]{3,6}|PR [0-9]+)(?: |$)",scope)
+        if hint:
+            self.alerts[uid]["hint"]=hint[1]
+        if code=="lecture" and re.fullmatch(r"[A-Za-zÀ-ÿ0-9_/-]{1,65}",scope):
+            self.alerts[uid]["hint"]=scope.replace("_"," ")
         self.locations[uid] = scope
 
     def covered(self, repo, control, status, checked=0, total=None):
@@ -151,6 +157,6 @@ class Report:
         if destination and inventory[destination]["size"]>=self.p["capacity"]["rollover_kib"]:
             destination=None
         return {"schema":1,"date":self.stamp,"source":origin,"repos":self.repos,"coverage":self.coverage,
-                "measurements":self.measures,"alerts":alerts,"journal":journal[-240:],"counts":dict(counts),
+                "catalogue_sources":self.catalogue_sources,"measurements":self.measures,"alerts":alerts,"journal":journal[-240:],"counts":dict(counts),
                 "route":destination,"inventory_count":len(inventory),"vaults":len(ledger["vaults"]),
                 "pending":bool(ledger["pending"]),"threshold_kib":self.p["capacity"]["rollover_kib"]}

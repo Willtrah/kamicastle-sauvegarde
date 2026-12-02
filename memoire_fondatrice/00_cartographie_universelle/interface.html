@@ -733,18 +733,39 @@ noscript p {
     display:grid!important;
   }
 }
+
+.js #guardian-pane:not(.on){display:none}
+#guardian-pane{--watch:#373854;--border:#c8c8d3}
+.g-hero{display:flex;align-items:center;gap:1.2rem;background:var(--watch);color:#fff6db;border-radius:.4rem;padding:1.4rem}
+.g-hero h2{font:500 clamp(1.8rem,4vw,3rem)/1.1 var(--serif)}
+.g-hero p{color:#e0dfe7;margin-top:.4rem}
+.g-eye{width:3.3rem;height:2.1rem;flex-shrink:0;border:2px solid #e8cb85;border-radius:75% 15%;transform:rotate(21deg);display:grid;place-items:center}
+.g-eye:before{content:"";width:.9rem;height:.9rem;border:.3rem double #e8cb85;border-radius:50%}
+.g-stats,.g-capacity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:.9rem 0 1.2rem}
+.g-stats div,.g-capacity article,.g-box{padding:.8rem 1rem;background:var(--paper);border:1px solid var(--border);border-radius:.3rem}
+.g-stats strong{display:block;color:var(--watch);font:500 2rem var(--serif)}
+.g-capacity progress{width:100%;accent-color:var(--watch);height:.7rem}
+.g-route{font-family:var(--mono);font-size:1.05rem}
+#guardian-pane h3{margin-top:1.3rem}
+.g-box{margin:.75rem 0}
+.g-box summary{min-height:2.65rem;align-content:center;font-weight:650}
+.g-box ul{padding-inline-start:1.2rem}
+.g-controls{margin:.7rem 0}.g-controls select{margin:0 .6rem;padding:.45rem;min-height:2.6rem}
+.g-alert{border-top:1px solid var(--border);padding:.75rem 0}.g-alert strong,.g-level{display:block}
+.g-level,.g-alert small{color:#525370;font-size:.88rem}.g-alert[data-level=critique] .g-level{color:#902b32;font-weight:bold}
+@media(max-width:550px){.tabs .wrap{gap:.65rem;flex-wrap:wrap}.tabs a{font-size:.87rem;gap:.22rem}.g-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem}.g-stats div{font-size:.85rem;padding:.5rem}.g-hero{padding:1rem}}
 </style></head>
 <body><a class="skip" href="#missions-pane">Accéder aux missions</a>
 <header class="top"><div class="wrap"><a class="brand" href="#missions"><span class="crest" aria-hidden="true"></span>NEXUS</a><a class="book-link" href="@@BOOK@@" rel="noreferrer">Livre sur GitHub</a></div></header>
 <section class="hero"><div class="wrap"><div><p class="kicker">Salle de commandement</p><h1>Bureau des missions</h1><p class="subtitle">Livre de Google Antigravity · Sources relevées le <time datetime="@@DATE@@">@@DATEFR@@</time></p></div><aside class="focus">@@FOCUS@@</aside></div></section>
-<nav class="tabs" aria-label="Espaces du Bureau"><div class="wrap"><a id="tab-m" class="active" href="#missions"><span>Table des missions</span><span class="count">@@COUNT@@</span></a><a id="tab-r" href="#arsenal"><span>Arsenal</span><span class="count">@@TOTAL@@</span></a></div></nav>
+<nav class="tabs" aria-label="Espaces du Bureau"><div class="wrap"><a id="tab-m" class="active" href="#missions"><span>Table des missions</span><span class="count">@@COUNT@@</span></a><a id="tab-r" href="#arsenal"><span>Arsenal</span><span class="count">@@TOTAL@@</span></a><a id="tab-g" href="#gardien">Gardien</a></div></nav>
 <main class="wrap"><noscript><p>Les fiches et leurs sources se consultent ci-dessous. Les filtres et les brouillons de passation utilisent JavaScript.</p></noscript>
 <span id="missions"></span><section class="pane on" id="missions-pane" aria-labelledby="heading-m"><div class="section-head"><h2 id="heading-m" tabindex="-1">Table des missions</h2><button class="brass js-only" type="button" id="new">Nouvelle mission</button></div>
 <div class="toolbar js-only"><label class="field search">Recherche<input id="mq" type="search" placeholder="Mission, intelligence, prochaine action…"></label><label class="field">Priorité<select id="mp"><option value="">Toutes</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option></select></label><label class="field">Responsable<select id="mo"><option value="">Tous</option>@@OWNERS@@</select></label></div>
 <div class="stats js-only" aria-label="Filtrer par état">@@FILTERS@@</div><p class="readout js-only" id="mcount" role="status"></p><div class="board">@@CARDS@@</div><p class="empty" id="mempty" hidden>Aucune mission ne correspond à ces filtres. <button class="soft" type="button" id="mreset">Effacer les filtres</button></p>@@PENDING@@</section>
 <span id="arsenal"></span><section class="pane" id="resources-pane" aria-labelledby="heading-r"><div class="section-head"><h2 id="heading-r" tabindex="-1">Arsenal du Nexus</h2></div>
 <div class="toolbar js-only"><label class="field search">Technique ou besoin<input id="rq" type="search" placeholder="Liquid Glass, archives, orchestration…"></label><label class="field">Famille<select id="rk"><option value="">Toutes</option>@@KINDS@@</select></label><label class="field">Mission liée<select id="rm"><option value="">Toutes</option>@@TARGETS@@</select></label></div>
-<p class="readout" id="rcount" role="status">@@TOTAL@@ ressources référencées</p><div class="asset-grid">@@ASSETS@@</div><p class="empty" id="rempty" hidden>Aucune ressource trouvée. <button class="soft" id="rreset" type="button">Effacer les filtres</button></p></section></main>
+<p class="readout" id="rcount" role="status">@@TOTAL@@ ressources référencées</p><div class="asset-grid">@@ASSETS@@</div><p class="empty" id="rempty" hidden>Aucune ressource trouvée. <button class="soft" id="rreset" type="button">Effacer les filtres</button></p></section><span id="gardien"></span><section class="pane" id="guardian-pane" aria-labelledby="heading-g">@@GUARDIAN@@</section></main>
 <footer class="foot"><div class="wrap"><span>Source de vérité · GitHub</span><a href="@@BOOK@@" rel="noreferrer">Consulter la branche du Livre</a></div></footer>
 <dialog id="editor" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">Préparer une passation</h2><button class="soft" id="close" type="button">Fermer</button></div><div class="dialog-body"><p class="notice">Ce brouillon devient un checkpoint après validation par Hydrogen et sauvegarde sur une branche GitHub. Utiliser uniquement des informations de projet partageables.</p>
 <form id="edit-form"><div id="create-fields" hidden>
@@ -808,8 +829,8 @@ noscript p {
     for (const id of ["rq","rk","rm"]) $(id).value = "";
     filterAssets();
   }
-  function pane(isArsenal) {
-    for (const [paneId,tab,active] of [["resources-pane","tab-r",isArsenal],["missions-pane","tab-m",!isArsenal]]) {
+  function pane(isArsenal, isGuardian) {
+    for (const [paneId,tab,active] of [["resources-pane","tab-r",isArsenal],["missions-pane","tab-m",!isArsenal && !isGuardian],["guardian-pane","tab-g",isGuardian]]) {
       $(paneId).classList.toggle("on",active);
       $(tab).classList.toggle("active",active);
       if (active) $(tab).setAttribute("aria-current","page");
@@ -822,7 +843,8 @@ noscript p {
     const resource = target && target.classList.contains("asset");
     const mission = target && target.classList.contains("mission");
     const isArsenal = hash === "arsenal" || Boolean(resource);
-    pane(isArsenal);
+    const isGuardian = hash === "gardien";
+    pane(isArsenal,isGuardian);
     for (const asset of assets) asset.classList.remove("highlight");
     if (resource) {
       clearR();
@@ -837,8 +859,8 @@ noscript p {
       const focus = mission ? target.querySelector("summary") : target;
       focus.focus({preventScroll:true});
       target.scrollIntoView({block:"start"});
-    } else if (hash === "arsenal" || hash === "missions" || hash === "missions-pane") {
-      const h = $(isArsenal ? "heading-r" : "heading-m");
+    } else if (hash === "arsenal" || hash === "missions" || hash === "missions-pane" || isGuardian) {
+      const h = $(isGuardian ? "heading-g" : isArsenal ? "heading-r" : "heading-m");
       h.focus({preventScroll:true}); h.scrollIntoView({block:"start"});
     }
   }
@@ -854,6 +876,19 @@ noscript p {
   for (const button of all("[data-filter]")) button.addEventListener("click",() => {filter = button.dataset.filter; filterMissions();});
   $("mreset").addEventListener("click",clearM);
   $("rreset").addEventListener("click",clearR);
+  const levelSelect = $("g-filter");
+  if (levelSelect) {
+    const filterGuardian = () => {
+      let visible = 0;
+      for (const row of all(".g-alert")) {
+        row.hidden = Boolean(levelSelect.value && levelSelect.value !== row.dataset.level);
+        if (!row.hidden) visible++;
+      }
+      put("g-visible", visible + (visible === 1 ? " signal affiché" : " signaux affichés"));
+    };
+    levelSelect.addEventListener("change", filterGuardian);
+    filterGuardian();
+  }
   filterMissions(); filterAssets(); navigate(Boolean(location.hash));
 
   const form = $("edit-form"), dialog = $("editor");

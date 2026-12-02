@@ -2,7 +2,7 @@
 
 3 missions · 37 ressources · relevé GitHub du 2026-12-01.
 
-[Livre vivant](https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google/instructions/google) · [Cartographie](CARTOGRAPHIE.md) · [Transmissions](../../instructions/google/transmissions) · [Passation Hydrogen](HYDROGEN.md) · [Interface interactive à télécharger](Bureau_du_Nexus.html)
+[Livre vivant](https://github.com/Willtrah/kamicastle-sauvegarde/tree/docs/livre-missions-google/instructions/google) · [Gardien et alertes](gardien/GARDIEN.md) · [Cartographie](CARTOGRAPHIE.md) · [Transmissions](../../instructions/google/transmissions) · [Passation Hydrogen](HYDROGEN.md) · [Interface interactive à télécharger](Bureau_du_Nexus.html)
 
 | Mission | Priorité | État du dernier journal | Responsable |
 | --- | --- | --- | --- |

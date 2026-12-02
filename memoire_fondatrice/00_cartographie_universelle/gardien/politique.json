@@ -91,5 +91,105 @@
         }
       ]
     }
-  ]
+  ],
+  "backups": [
+    {
+      "id": "studio",
+      "repo": "kamicastle-sauvegarde",
+      "branch": "backup/kami-joanna-2026-11-30",
+      "commit": "a812064242c566cd9dd02a2ca7a26f70395bb855",
+      "path": "archives/SAUVEGARDE_KAMI_JOANNA_2026-11-30",
+      "tree": "c5718bb3cb07c4b4d203fcc408f2a9ea8472cf6a"
+    },
+    {
+      "id": "discussions-antigravity",
+      "repo": "kamicastle-sauvegarde",
+      "branch": "backup/antigravity-discussions-2026-11-30",
+      "commit": "2065f23e089f76bf12e55733fc828ee2e15feb39",
+      "path": "archives/discussions_antigravity_2026-11-30",
+      "tree": "e09c0407eb1ded22760ea9c2ae785ac02346c0a0"
+    },
+    {
+      "id": "discussions-manus",
+      "repo": "kamicastle-sauvegarde",
+      "branch": "backup/manus-discussions-2026-12-01",
+      "commit": "edb8af500e49668968f0936ae88888c8da3c9102",
+      "path": "archives/discussions_manus_2026-12-01",
+      "tree": "30a495e218069d09602233cb4e186ea7cbd7a9c5"
+    }
+  ],
+  "allowed_admins": [
+    "Willtrah"
+  ],
+  "attestations": {
+    "repo": "kamicastle-sauvegarde",
+    "group": "discussions-manus",
+    "commit": "edb8af500e49668968f0936ae88888c8da3c9102",
+    "branch": "backup/manus-discussions-2026-12-01",
+    "files": [
+      {
+        "id": "manus-1",
+        "path": "archives/discussions_manus_2026-12-01/manus_brut_part1 (1).json",
+        "bytes": 917011,
+        "object": "7f836812b7d9102ddd9726b29eb57b5a1d7be11e",
+        "sha256": "9cb9b6b157b5748fdde8914b76c5042b9a2d585121e0b1776dd362201757678b"
+      },
+      {
+        "id": "manus-2",
+        "path": "archives/discussions_manus_2026-12-01/manus_brut_part1 (2).json",
+        "bytes": 530006,
+        "object": "d4cd3e953dac43db301cada4e043f9d462da620b",
+        "sha256": "b44dbee68ca2c3a8df0eddaf3e794c64c626a201abcb6bfd8bc5a6479abc451e"
+      },
+      {
+        "id": "manus-3",
+        "path": "archives/discussions_manus_2026-12-01/manus_brut_part1 (3).json",
+        "bytes": 465109,
+        "object": "627d6ce94eeba2776286026274867cf8dd243cec",
+        "sha256": "34c5773e22dee6e8a0aa9007f736ef046c2f0cff984b701a7ab4f6af171580b7"
+      },
+      {
+        "id": "manus-4",
+        "path": "archives/discussions_manus_2026-12-01/manus_brut_part1 (4).json",
+        "bytes": 786380,
+        "object": "45f6ff5f38214aa7c4fd8ea2b5f23b3cef56c1db",
+        "sha256": "3cf5dd70ffca699310fcfac65654f2a2d57c953b8c1c6f9cf67341989e7173eb"
+      },
+      {
+        "id": "manus-5",
+        "path": "archives/discussions_manus_2026-12-01/manus_brut_part1 (5).json",
+        "bytes": 786380,
+        "object": "45f6ff5f38214aa7c4fd8ea2b5f23b3cef56c1db",
+        "sha256": "3cf5dd70ffca699310fcfac65654f2a2d57c953b8c1c6f9cf67341989e7173eb"
+      },
+      {
+        "id": "manus-6",
+        "path": "archives/discussions_manus_2026-12-01/manus_brut_part1 (6).json",
+        "bytes": 786380,
+        "object": "45f6ff5f38214aa7c4fd8ea2b5f23b3cef56c1db",
+        "sha256": "3cf5dd70ffca699310fcfac65654f2a2d57c953b8c1c6f9cf67341989e7173eb"
+      },
+      {
+        "id": "manus-7",
+        "path": "archives/discussions_manus_2026-12-01/manus_brut_part1 (7).json",
+        "bytes": 214936,
+        "object": "b92f6bfdd9ce1b53f424578d33521471488b0fd8",
+        "sha256": "035d72a352f5514ac7010938aca6e875fc3f00338b8a65bc5b9f4402563c83f2"
+      },
+      {
+        "id": "manus-8",
+        "path": "archives/discussions_manus_2026-12-01/manus_brut_part1 (8).json",
+        "bytes": 870702,
+        "object": "d2940e185c4ac82e76db20b8d5303331f835218c",
+        "sha256": "fb2af71fd7fe5e38eee7169663a75cd89a70b8c8fee44e219d8baf6b970cacd6"
+      },
+      {
+        "id": "manus-9",
+        "path": "archives/discussions_manus_2026-12-01/manus_brut_part1.json",
+        "bytes": 7773266,
+        "object": "79c1d7b50a3a446775c9454f3c0267ede24efcbe",
+        "sha256": "893a3e0abab9de1fde0638a07ebdedbb930b1da515861566d86b404b3d0bb1a9"
+      }
+    ]
+  }
 }

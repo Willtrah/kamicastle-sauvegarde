@@ -1,0 +1,518 @@
+{
+  "alerts": [
+    {
+      "code": "blocage",
+      "count": 1,
+      "hint": "mission 001",
+      "id": "a658d8a38bcd19ef",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "contradiction",
+      "count": 1,
+      "hint": "mission 003",
+      "id": "728d529b4b4eb66f",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "derive",
+      "count": 1,
+      "id": "cf392b9ba8723c92",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "derive",
+      "count": 1,
+      "id": "e1734c182934de3e",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "doublon",
+      "count": 98,
+      "id": "1e0a16cda781f6e4",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "dependabot/alerts",
+      "id": "3a8ffc2e3a59f608",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "textes et liens internes",
+      "id": "61a9a4d8c0e7bf47",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "droits Actions",
+      "id": "a9416ea30c337692",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "secret-scanning/alerts",
+      "id": "bae69fa4aef02b1c",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "administrateurs",
+      "id": "e54c4524716cd7ea",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "non_indexe",
+      "count": 7,
+      "id": "c0d0fc410d44679d",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "permission",
+      "count": 1,
+      "id": "aeaf22453563cf93",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "taille",
+      "count": 1,
+      "id": "0055a079d5742ced",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "catalogue",
+      "count": 1,
+      "id": "c027324153e2fe71",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "doublon",
+      "count": 83,
+      "id": "f03d57c09c411d35",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "textes et liens internes",
+      "id": "35d0b871209bd276",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "secret-scanning/alerts",
+      "id": "3b766399cf18b4db",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "administrateurs",
+      "id": "99c52d33796ad434",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "dependabot/alerts",
+      "id": "c206fe767df8e1ea",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "count": 1,
+      "hint": "droits Actions",
+      "id": "fb648a316698c0e2",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "permission",
+      "count": 1,
+      "id": "c099a5567a1e8196",
+      "repo": "kamicastle-site"
+    }
+  ],
+  "catalogue_sources": {
+    "kamicastle-sauvegarde": {
+      "commit": "aea3711db5cd0d0b3c201c4d469deeb15373d7ac",
+      "minimum": 833,
+      "path": "memoire_fondatrice/catalogue_retabli/offres_833.json"
+    },
+    "kamicastle-site": {
+      "commit": "4c665667534bce4ef5b8ce6165f3861a8ae9cdd7",
+      "minimum": 833,
+      "path": "source/client/public/data/offres.json"
+    }
+  },
+  "counts": {
+    "attention": 7,
+    "critique": 1,
+    "inconnu": 10,
+    "info": 3
+  },
+  "coverage": {
+    "kamicastle-sauvegarde": {
+      "administrateurs": {
+        "checked": 0,
+        "status": "indisponible",
+        "total": null
+      },
+      "arbre_par_defaut": {
+        "checked": 1982,
+        "status": "verifie",
+        "total": 1982
+      },
+      "archive/studio-complet": {
+        "checked": 5,
+        "status": "verifie",
+        "total": 5
+      },
+      "boîte_du_checkout": {
+        "checked": 0,
+        "status": "verifie",
+        "total": 0
+      },
+      "capacité": {
+        "checked": 1,
+        "status": "verifie",
+        "total": 1
+      },
+      "catalogue": {
+        "checked": 1,
+        "status": "verifie",
+        "total": 1
+      },
+      "changements_PR": {
+        "checked": 0,
+        "status": "non_execute",
+        "total": null
+      },
+      "dates_missions": {
+        "checked": 3,
+        "status": "verifie",
+        "total": 3
+      },
+      "dependabot/alerts": {
+        "checked": 0,
+        "status": "indisponible",
+        "total": null
+      },
+      "droits_Actions": {
+        "checked": 0,
+        "status": "indisponible",
+        "total": null
+      },
+      "inventaire_visible": {
+        "checked": 2,
+        "status": "verifie",
+        "total": null
+      },
+      "objets_cartographies": {
+        "checked": 37,
+        "status": "verifie",
+        "total": 37
+      },
+      "octets/discussions-manus": {
+        "checked": 9,
+        "status": "verifie",
+        "total": 9
+      },
+      "octets/studio-complet": {
+        "checked": 0,
+        "status": "non_execute",
+        "total": null
+      },
+      "preuves_missions": {
+        "checked": 10,
+        "status": "verifie",
+        "total": 10
+      },
+      "sauvegarde/discussions-antigravity": {
+        "checked": 5,
+        "status": "verifie",
+        "total": 5
+      },
+      "sauvegarde/discussions-manus": {
+        "checked": 24,
+        "status": "verifie",
+        "total": 24
+      },
+      "sauvegarde/studio": {
+        "checked": 18,
+        "status": "verifie",
+        "total": 18
+      },
+      "secret-scanning/alerts": {
+        "checked": 0,
+        "status": "indisponible",
+        "total": null
+      },
+      "textes_et_liens_internes": {
+        "checked": 6,
+        "status": "partiel",
+        "total": 991
+      },
+      "transmissions_branche_Bureau": {
+        "checked": 0,
+        "status": "verifie",
+        "total": 0
+      },
+      "vues_du_checkout": {
+        "checked": 3,
+        "status": "verifie",
+        "total": 3
+      },
+      "âge_branches": {
+        "checked": 0,
+        "status": "non_execute",
+        "total": null
+      }
+    },
+    "kamicastle-site": {
+      "administrateurs": {
+        "checked": 0,
+        "status": "indisponible",
+        "total": null
+      },
+      "arbre_par_defaut": {
+        "checked": 770,
+        "status": "verifie",
+        "total": 770
+      },
+      "capacité": {
+        "checked": 1,
+        "status": "verifie",
+        "total": 1
+      },
+      "catalogue": {
+        "checked": 1,
+        "status": "verifie",
+        "total": 1
+      },
+      "changements_PR": {
+        "checked": 0,
+        "status": "non_execute",
+        "total": null
+      },
+      "dependabot/alerts": {
+        "checked": 0,
+        "status": "indisponible",
+        "total": null
+      },
+      "droits_Actions": {
+        "checked": 0,
+        "status": "indisponible",
+        "total": null
+      },
+      "secret-scanning/alerts": {
+        "checked": 0,
+        "status": "indisponible",
+        "total": null
+      },
+      "textes_et_liens_internes": {
+        "checked": 30,
+        "status": "partiel",
+        "total": 366
+      },
+      "âge_branches": {
+        "checked": 0,
+        "status": "non_execute",
+        "total": null
+      }
+    }
+  },
+  "date": "2026-12-02",
+  "inventory_count": 2,
+  "journal": [
+    {
+      "code": "blocage",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "a658d8a38bcd19ef",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "contradiction",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "728d529b4b4eb66f",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "derive",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "cf392b9ba8723c92",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "derive",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "e1734c182934de3e",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "doublon",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "1e0a16cda781f6e4",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "3a8ffc2e3a59f608",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "61a9a4d8c0e7bf47",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "a9416ea30c337692",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "bae69fa4aef02b1c",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "e54c4524716cd7ea",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "non_indexe",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "c0d0fc410d44679d",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "permission",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "aeaf22453563cf93",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "taille",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "0055a079d5742ced",
+      "repo": "kamicastle-sauvegarde"
+    },
+    {
+      "code": "catalogue",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "c027324153e2fe71",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "doublon",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "f03d57c09c411d35",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "35d0b871209bd276",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "3b766399cf18b4db",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "99c52d33796ad434",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "c206fe767df8e1ea",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "lecture",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "fb648a316698c0e2",
+      "repo": "kamicastle-site"
+    },
+    {
+      "code": "permission",
+      "date": "2026-12-02",
+      "event": "signal_observe",
+      "id": "c099a5567a1e8196",
+      "repo": "kamicastle-site"
+    }
+  ],
+  "measurements": {
+    "catalogue/kamicastle-sauvegarde": 833,
+    "catalogue/kamicastle-site": 99
+  },
+  "pending": false,
+  "repos": {
+    "kamicastle-sauvegarde": {
+      "archived": false,
+      "days_to_threshold": null,
+      "private": true,
+      "samples": [
+        [
+          "2026-12-02",
+          867662
+        ]
+      ],
+      "size_kib": 867662
+    },
+    "kamicastle-site": {
+      "archived": false,
+      "days_to_threshold": null,
+      "private": true,
+      "samples": [
+        [
+          "2026-12-02",
+          126284
+        ]
+      ],
+      "size_kib": 126284
+    }
+  },
+  "route": "kamicastle-sauvegarde",
+  "schema": 1,
+  "source": "connecteur_github",
+  "threshold_kib": 1048576,
+  "vaults": 0
+}

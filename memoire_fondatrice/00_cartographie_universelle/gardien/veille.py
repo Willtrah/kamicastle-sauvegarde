@@ -4,7 +4,7 @@ import sys
 import re
 from pathlib import Path
 from urllib.parse import unquote
-from audit import archives, archive_catalogues, files, native_alerts, reviews, stale_branches
+from audit import archives, backup_trees, backup_bytes, archive_catalogues, files, native_alerts, reviews, stale_branches
 from github_api import Trees, Unavailable, inventory
 from modele import HERE, HEX, NAME, Report, day, key, read
 
@@ -97,6 +97,46 @@ def missions(r,api,trees,arsenal,missions,pending):
             r.alert("checkpoint",n,entry["file"])
     r.covered(n,"boîte_du_checkout","verifie",len(inbox),len(inbox))
 
+def resources_and_queue(r,api,trees,arsenal,ms,pending):
+    n=r.p["control"]
+    checked=0
+    for item in arsenal["resources"]:
+        src=arsenal["sources"][item["ref"]]
+        short=src["repo"].split("/")[1]
+        try:
+            pinned=trees.at(short,src["sha"]).get(item["path"])
+            current=trees.at(short,trees.head(short,src["branch"])).get(item["path"])
+            if not pinned or pinned["sha"]!=item["object"]:
+                r.alert("preuve",n,"arsenal "+item["id"])
+            elif not current or current["sha"]!=pinned["sha"]:
+                r.alert("derive",n,"arsenal "+item["id"])
+            checked+=1
+        except Unavailable:
+            continue
+    r.covered(n,"objets_cartographies","verifie" if checked==len(arsenal["resources"]) else "partiel",checked,len(arsenal["resources"]))
+    try:
+        live=trees.at(n,trees.head(n,nexus.BUREAU_BRANCH))
+        queue=[(path,v) for path,v in live.items() if path.startswith(nexus.QUEUE+"/") and path.endswith(".json") and v["type"]=="blob"]
+        receipts={e.get("request") for m in ms for e in m["history"]} | {m.get("creation_request") for m in ms}
+        total=0
+        for path,blob in queue:
+            if blob.get("size",100001)>100000:
+                r.alert("passation",n,path)
+                continue
+            try:
+                payload=json.loads(api.raw(r.p["owner"]+"/"+n,blob["sha"],100000))
+                if not isinstance(payload,dict) or payload.get("schema")!=1:
+                    r.alert("passation",n,path)
+                elif nexus.revision(payload) not in receipts:
+                    r.alert("checkpoint",n,path)
+                total+=1
+            except ValueError:
+                r.alert("passation",n,path)
+        r.covered(n,"transmissions_branche_Bureau","verifie" if total==len(queue) else "partiel",total,len(queue))
+    except Unavailable:
+        r.covered(n,"transmissions_branche_Bureau","indisponible")
+
+
 def run(p,api,stamp,ledger,old=None,observed=None,source="api_github",initial=False):
     r=Report(p,stamp,old)
     inv={}
@@ -125,10 +165,13 @@ def run(p,api,stamp,ledger,old=None,observed=None,source="api_github",initial=Fa
             continue
         r.capacity(name,item)
     archives(r,trees)
+    backup_trees(r,trees)
+    backup_bytes(r,trees,api)
     archive_catalogues(r,api,trees)
     try:
         assets,ms,pending=nexus.records()
         missions(r,api,trees,assets,ms,pending)
+        resources_and_queue(r,api,trees,assets,ms,pending)
         from bureau import products
         pages=products(assets,ms,pending,resources=nexus.links(assets))
         work=[name for name,body in pages.items() if not (HERE.parent/name).is_file() or (HERE.parent/name).read_bytes()!=body.encode()]
@@ -164,4 +207,5 @@ def run(p,api,stamp,ledger,old=None,observed=None,source="api_github",initial=Fa
                 r.covered(n,"âge_branches","indisponible")
         else:
             r.covered(n,"âge_branches","indisponible")
+    r.inventory=inv
     return r,r.finish(ledger,inv,source)
