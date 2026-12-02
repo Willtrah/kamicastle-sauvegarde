@@ -79,3 +79,19 @@ Après accord du propriétaire : inspecter les autorisations de l'application ex
 ### Prochaine action (pour le propriétaire)
 1. Relire le formulaire déjà pré-rempli sur `https://francetravail.io/contact` dans le navigateur intégré (compléter le statut juridique / éventuels liens mentions légales & CGU si nécessaire), cocher l'autorisation et cliquer sur **Envoyer**.
 2. Après validation par France Travail, enregistrer le `Client ID` et le `Client Secret` dans `/chambre` (ou `.env` privé), puis valider une collecte réelle et le merge des branches/PR (`#120`, `google/france-travail-protection`).
+
+---
+
+## Journal de récupération et poursuite (2026-12-02 — 12 h 40 CET)
+
+- **Modèle / Agent** : Antigravity (Google) — reprise après suppression accidentelle de la discussion locale précédente.
+- **Branche technique (`kamicastle-site`)** : `google/reprise-catalogue-et-france-travail` (partie de `origin/main` `2c4b426` / PR #125, non mergée, non déployée ; branche précédente `google/france-travail-protection` conservée intacte).
+- **Branche journal (`kamicastle-sauvegarde`)** : `google/reprise-mission-001-2026-12-02` (partie de `google/mission-001-france-travail-journal` `85c5d19`).
+- **Vérification navigateur `francetravail.io` (lecture seule)** :
+  - Aucune demande `/contact` soumise en double (formulaire actuellement vide en mode non connecté).
+  - `/compte/applications/27766` redirige vers `https://authentification-partenaire.francetravail.io` (`AUTH_REQUIRED` — session expirée/fermée suite à la suppression/redémarrage).
+- **Poursuite réalisée sur `kamicastle-site` (`google/reprise-catalogue-et-france-travail`)** :
+  - Réconciliation de France Travail v2 (`2dbd54a` + `99a9253`) par-dessus PR #125 (`qualite-catalogue.php` et rétention permanente conservées), + ajout additif `CrazyGames` (Explorateur H24).
+  - Rétablissement additif de `source/client/public/data/offres.json` : **815 offres uniques réelles valides** (fusion dédoublonnée de `offres_833.json` -> 796 uniques + `verif/dist/data/offres.json` +9 + `Explorateur H24` `offres_inedites.json` +10 ; validées Zod `offresFichierSchema` et `dedoublonner()`).
+- **Dossier complet** : `archives/reprise_discussion_antigravity_2026-12-02.md`.
+- **Prochaine action** : vous reconnecter sur `francetravail.io` dans le navigateur intégré (pour re-vérifier l'application `27766` et re-préremplir/valider `/contact`), puis examiner les PRs sur les branches dédiées avant tout merge.
