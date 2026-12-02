@@ -1,12 +1,12 @@
 {
   "schema": "1.0.0",
   "mission": "002_GRANDE_BIBLIOTHEQUE",
-  "mis_a_jour": "2026-12-01",
+  "mis_a_jour": "2026-12-02",
   "responsable": "Google Antigravity",
   "rayonnages": [
     { "id": "matieres_lumiere", "titre": "Matières & Lumière", "etat": "actif", "nb_ouvrages": 1 },
     { "id": "animation_24ips", "titre": "Animation 24 i/s & Sakuga", "etat": "planifie", "nb_ouvrages": 0 },
-    { "id": "geometrie_pliage", "titre": "Géométrie, Pliage & 3D", "etat": "planifie", "nb_ouvrages": 0 },
+    { "id": "geometrie_pliage", "titre": "Géométrie, Pliage & 3D", "etat": "actif", "nb_ouvrages": 1 },
     { "id": "interactions", "titre": "Interactions & Cinématique UI", "etat": "planifie", "nb_ouvrages": 0 },
     { "id": "personnages", "titre": "Personnages & Incarnation", "etat": "planifie", "nb_ouvrages": 0 },
     { "id": "architecture_chateau", "titre": "Architecture du Château", "etat": "planifie", "nb_ouvrages": 0 },
@@ -26,6 +26,20 @@
         "liseuse_interactive": "ouvrages/01_liquid_glass/Ouvrage_01_Liquid_Glass.html"
       },
       "tags": ["liquid-glass", "refraction", "snell-descartes", "fresnel", "sdf", "webgl2", "backdrop-filter", "mask-composite", "verre-vivant", "glace"]
+    },
+    {
+      "id": "02-atlas-3d-et-intelligences",
+      "version": "1.0.0",
+      "titre": "Atlas 3D Three.js, Pliage Origami & Systèmes d'Intelligences",
+      "sous_titre": "Du carrousel planétaire à ressort (Orbitwell) au dragon d'encre, au WebGPU agent-first et aux essaims hibernants",
+      "rayonnage": "geometrie_pliage",
+      "statut": "prototype_verifie",
+      "fichiers": {
+        "donnees": "ouvrages/02_atlas_threejs_intelligences/ouvrage.json",
+        "markdown": "ouvrages/02_atlas_threejs_intelligences/OUVRAGE_02_ATLAS_3D_ET_INTELLIGENCES.md",
+        "liseuse_interactive": "ouvrages/02_atlas_threejs_intelligences/Ouvrage_02_Atlas_3D_Intelligences.html"
+      },
+      "tags": ["threejs", "webgpu", "vgpu", "orbitwell", "origami", "foldwell", "shattered-glass", "ink-dragon", "cosmic-bloom", "reanimate", "infinity", "llama-modchip", "selection-99"]
     }
   ],
   "gate_of_babylon_techniques": [
@@ -82,6 +96,78 @@
       "source_provenance": "kamicastle-sauvegarde:memoire_fondatrice/12_archeologie_nexus/composants_reutilisables/audit_archives_securise.py",
       "contraintes": ["Plafond taille fichier, profondeur <= 2, zéro secret affiché"],
       "fallback_mobile": "Outil CLI Python serveur/PC"
+    },
+    {
+      "id": "tech-3d-orbitwell-spring-rail",
+      "ouvrage_id": "02-atlas-3d-et-intelligences",
+      "concept": "Carrousel orbital 3D à ressort amorti (k=42, c=9) et lumière dynamique Lvec",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs (d'après sel99_44 / dev3.tech Orbitwell)",
+      "contraintes": ["Borner dt à [1/240, 0.05] pour stabilité physique multi-fréquences", "Désactiver tremblement en prefers-reduced-motion"],
+      "fallback_mobile": "Projection Canvas 2D triée en Z ou boutons Précédent/Suivant"
+    },
+    {
+      "id": "tech-3d-foldwell-origami",
+      "ouvrage_id": "02-atlas-3d-et-intelligences",
+      "concept": "Feuille imprimée -> pliage progressif -> décollage avion origami + confettis",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs (d'après sel99_86 / dev3.tech Foldwell)",
+      "contraintes": ["Envelopper la bascule dans inert sur panneau hors-champ", "Limiter THREE.InstancedMesh confettis sur GPU mobile"],
+      "fallback_mobile": "Canvas 2D vectoriel 2 ailes + translation douce"
+    },
+    {
+      "id": "tech-3d-shattered-16-shards",
+      "ouvrage_id": "02-atlas-3d-et-intelligences",
+      "concept": "Hero verre brisé en 16 facettes réactives au pointeur (BrokenByDesign)",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs (d'après sel99_73 @guglielmo.dev & res_102)",
+      "contraintes": ["Plafonner à 16 éclats sur mobile", "Respecter prefers-reduced-motion"],
+      "fallback_mobile": "Polygones statiques sans dispersion continue"
+    },
+    {
+      "id": "tech-anim-ink-dragon-ik",
+      "ouvrage_id": "02-atlas-3d-et-intelligences",
+      "concept": "Colonne vertébrale articulée Ink Dragon V1 & traînée d'encre oklch()",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs (d'après sel99_65 Pixelvault_io)",
+      "contraintes": ["Contraindre l'espacement entre segments sans boucle RAF si reduced-motion"],
+      "fallback_mobile": "Courbe statique SVG sur papier washi"
+    },
+    {
+      "id": "tech-vfx-cosmic-bloom-phyllotaxis",
+      "ouvrage_id": "02-atlas-3d-et-intelligences",
+      "concept": "Transition particulaire Galaxie spirale <-> Lotus par angle d'or phyllotactique",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs (d'après sel99_96 COSMIC BLOOM)",
+      "contraintes": ["Plafonner à ~360-600 particules sur Canvas 2D mobile en additive"],
+      "fallback_mobile": "Rendu statique figé à 240 points"
+    },
+    {
+      "id": "tech-gpu-vercel-vgpu",
+      "ouvrage_id": "02-atlas-3d-et-intelligences",
+      "concept": "Bibliothèque WebGPU agent-first & validation .wgsl headless Node.js",
+      "qualification": "verifie",
+      "source_provenance": "https://github.com/vercel-labs/vgpu (vérifié API GitHub MIT, observé dans sel99_41)",
+      "contraintes": ["Adaptateur WebGPU requis côté navigateur ; exécution CPU sandbox possible en CI"],
+      "fallback_mobile": "Repli WebGL2 / Canvas 2D"
+    },
+    {
+      "id": "tech-ai-reanimate-skill",
+      "ouvrage_id": "02-atlas-3d-et-intelligences",
+      "concept": "Extraction frame-par-frame d'animations vidéo vers code + preuve de parité",
+      "qualification": "verifie",
+      "source_provenance": "https://github.com/NiazMorshed2007/reanimate (vérifié API GitHub MIT, observé dans sel99_81)",
+      "contraintes": ["Usage hors production / analyse d'archives de référence"],
+      "fallback_mobile": "Exécution CLI poste/CI"
+    },
+    {
+      "id": "tech-ai-infinity-hibernation-cascade",
+      "ouvrage_id": "02-atlas-3d-et-intelligences",
+      "concept": "Hibernation disque d'agents en attente (100 Ko/tranche) & cascade sans LLM + CPU MoE modchip",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs + synchopate/llama-modchip + sel99_03 & sel99_59",
+      "contraintes": ["Respecter strictement robots.txt/CGU ; exclure tout wrapper OAuth non officiel (sel99_50)"],
+      "fallback_mobile": "Exécution serveur/worker léger"
     }
   ],
   "doublons_detectes": [
@@ -94,6 +180,61 @@
       "doublon": "43373179948_DfM5a5Bte_M",
       "original": "DfM5a5Bte_M",
       "preuve": "BASE_623_REELS_PEPITES_ET_OUTILS.json / CORPUS_623_REELS_SYNTHESE_EXHAUSTIVE.md L697"
+    },
+    {
+      "doublon": "sel99_14 (ASCII art dragon AI)",
+      "original": "manifeste_105:res_103",
+      "preuve": "Empreinte SHA-256 identique c4cf00a68613..."
+    },
+    {
+      "doublon": "sel99_18 (BLUELOCK CAP293)",
+      "original": "manifeste_105:res_010",
+      "preuve": "Empreinte SHA-256 identique 44cc17c3bf80..."
+    },
+    {
+      "doublon": "sel99_19 (Bluelock 293 vs PXG)",
+      "original": "manifeste_105:res_012",
+      "preuve": "Empreinte SHA-256 identique d9641fde8637..."
+    },
+    {
+      "doublon": "sel99_20 (CSS blur isn't glass)",
+      "original": "manifeste_105:res_104",
+      "preuve": "Empreinte SHA-256 identique 82a9e8c0a945..."
+    },
+    {
+      "doublon": "sel99_51 (Shattered glass mega-menu)",
+      "original": "manifeste_105:res_102",
+      "preuve": "Empreinte SHA-256 identique b046d0ac650f..."
+    },
+    {
+      "doublon": "sel99_67 (Gojo vs Sukuna Part 2)",
+      "original": "manifeste_105:res_049",
+      "preuve": "Empreinte SHA-256 identique b07bfaf8804a..."
+    },
+    {
+      "doublon": "sel99_75 (Sukuna / Titanic)",
+      "original": "manifeste_105:res_057",
+      "preuve": "Empreinte SHA-256 identique 3c3df434c0d7..."
+    },
+    {
+      "doublon": "sel99_76 (Sasaki to Pii-chan S2 PV)",
+      "original": "manifeste_105:res_058",
+      "preuve": "Empreinte SHA-256 identique da178e56b8be..."
+    },
+    {
+      "doublon": "sel99_83 (Video by marcocido)",
+      "original": "manifeste_105:res_064",
+      "preuve": "Empreinte SHA-256 identique e502ab20d87c..."
+    },
+    {
+      "doublon": "sel99_84 (Forest of 70,000 letters / Myconet)",
+      "original": "manifeste_105:res_105",
+      "preuve": "Empreinte SHA-256 identique 8fd49f3aa1af..."
+    },
+    {
+      "doublon": "sel99_93 (will mappa cook)",
+      "original": "manifeste_105:res_095",
+      "preuve": "Empreinte SHA-256 identique 1f66ff54b9fc..."
     }
   ]
 }

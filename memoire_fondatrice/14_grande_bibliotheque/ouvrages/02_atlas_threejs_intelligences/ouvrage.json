@@ -1,0 +1,204 @@
+{
+  "id": "02-atlas-3d-et-intelligences",
+  "version": "1.0.0",
+  "titre": "Atlas 3D Three.js, Pliage Origami & Systèmes d'Intelligences",
+  "sous_titre": "Du carrousel planétaire à ressort (Orbitwell) au dragon d'encre, au WebGPU agent-first et aux essaims hibernants",
+  "rayonnage": "geometrie_pliage",
+  "statut_ouvrage": "prototype_verifie",
+  "droits": {
+    "resume": "Synthèse originale et composants mathématiques écrits par Google Antigravity à partir de l'archive Sélection 99 (88 ressources inédites + 11 doublons détectés) et de 44 dépôts GitHub vérifiés par API.",
+    "publications_autorisees": true,
+    "limites": [
+      "Ne pas republier les vidéos MP4 sources ni re-redistribuer des composants AGPL-3.0 (ex. OpenMontage) dans un cœur MIT.",
+      "Les revendications mathématiques non validées formellement (ex. preuve de Riemann en Lean dans sel99_58) restent étiquetées comme non vérifiées.",
+      "Les wrappers contournant des abonnements web via OAuth tiers (sel99_50) sont exclus de KAMI ; privilégier API officielles, heuristiques sans LLM et modèles locaux CPU/GPU."
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-sel99-44",
+      "type": "video_selection_99",
+      "titre": "Orbitwell — Orbital Nav Rail 3D Planet Carousel (dev3.tech)",
+      "createur": "DEV3 (dev3.tech · fichier sel99_44, 720x1280 @ 30fps)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_44",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-sel99-86",
+      "type": "video_selection_99",
+      "titre": "Foldwell — Paper Fold Sign-up & Confetti Launch (dev3.tech)",
+      "createur": "DEV3 (dev3.tech · fichier sel99_86, 720x1280 @ 30fps)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_86",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-sel99-73",
+      "type": "video_selection_99",
+      "titre": "BrokenByDesign — Shattered Glass Hero en 16 éclats React (21st.dev)",
+      "createur": "@guglielmo.dev (fichier sel99_73, 720x1280 @ 30fps)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_73",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-sel99-65",
+      "type": "video_selection_99",
+      "titre": "Ink Dragon V1 — Squelette dragon d'encre HTML/CSS/JS (Pixelvault_io)",
+      "createur": "Pixelvault_io (fichier sel99_65, 720x1280 @ 30fps)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_65",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-sel99-96",
+      "type": "video_selection_99",
+      "titre": "COSMIC BLOOM — Solveur particules Galaxie -> Lotus (Python Pygame)",
+      "createur": "Auteur Python Pygame (fichier sel99_96, 720x1280 @ 30fps)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_96",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-sel99-41-vgpu",
+      "type": "code_repo",
+      "titre": "vercel-labs/vgpu — Bibliothèque WebGPU minimale pour agents (MIT, 2 820★)",
+      "createur": "Vercel Labs (observé dans sel99_41, vérifié API GitHub)",
+      "provenance": "https://github.com/vercel-labs/vgpu",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-sel99-81-reanimate",
+      "type": "code_repo",
+      "titre": "NiazMorshed2007/reanimate — Skill d'extraction cinématique image par image (MIT, 3 085★)",
+      "createur": "NiazMorshed2007 (observé dans sel99_81, vérifié API GitHub)",
+      "provenance": "https://github.com/NiazMorshed2007/reanimate",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-sel99-82-modchip",
+      "type": "code_repo",
+      "titre": "synchopate/llama-modchip — Inférence MoE 284B sur CPU pur (Apache-2.0, 1 455★)",
+      "createur": "synchopate (observé dans sel99_82, vérifié API GitHub)",
+      "provenance": "https://github.com/synchopate/llama-modchip",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-sel99-03-infinity",
+      "type": "video_selection_99",
+      "titre": "Infinity (AWS + UC Berkeley) — 75 000 agents en 8 Go de RAM par tranches disque",
+      "createur": "AWS / UC Berkeley (sel99_03, 720x1280 @ 30fps)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_03",
+      "qualification": "observe"
+    },
+    {
+      "id": "src-sel99-51-res102",
+      "type": "video_105",
+      "titre": "Hover Glass Shattering Mega-Menu (doublon exact SHA-256 de res_102)",
+      "createur": "Corpus 105 vidéos (res_102)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json#res_102",
+      "qualification": "doublon",
+      "doublon_de": "res_102"
+    }
+  ],
+  "chapitres": [
+    {
+      "numero": 1,
+      "titre": "Chorégraphie Planétaire & Caméra Three.js (`Orbitwell` & `DEV3`)",
+      "qualification": "verifie",
+      "resume": "L'inspection directe du code source de `sel99_44` (Orbitwell) et de la série DEV3 (`sel99_06` à `sel99_13`, `#25`, `#40`, `#86`) révèle cinq invariants d'architecture réplicables : pas de temps borné, ressort critique k=42 c=9, amortissement exponentiel indépendant du framerate, mise à jour directionnelle de lumière au pointeur et garde stricte `prefers-reduced-motion` + attribut `inert`.",
+      "equations": [
+        "dt = min(max(rawDt, 1/240), 0.05)",
+        "acc = (target - pos) * 42 - vel * 9",
+        "decay = factor^(dt)  (avec punch = 0.02^dt, shake = 0.01^dt)",
+        "L = normalize(-0.6 + 1.6*px, 0.5 - 1.2*py, 0.9)"
+      ],
+      "points_cles": [
+        "Chaque changement d'onglet synchronise l'état accessible (`aria-selected`, `inert`) avec un vol de caméra par timeline (`camX`, `pull`, `roll`, `fov`).",
+        "Le bus d'événements `reactions` (`sel99_25`) isole WebGL et DOM : sur mobile ou GPU faible, des flashs et confettis CSS prennent le relais sans erreur."
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Géométrie de Pliage Origami & Verre Fragmenté (`Foldwell` & `BrokenByDesign`)",
+      "qualification": "verifie",
+      "resume": "La sélection réunit le chaînon manquant pour Joanna Paper (`sel99_86 Foldwell` : feuille imprimée en direct -> plis successifs -> vol avion origami + confettis quaternioniques) ainsi que la partition en 16 facettes vitrées inclinables (`sel99_73 BrokenByDesign`). Les deux mécaniques sont modélisées en géométrie pure dans `atlas-engine.mjs`.",
+      "equations": [
+        "foldCorner(u) = smoothstep(0.05, 0.45, u), crease(u) = smoothstep(0.35, 0.72, u)",
+        "glint_i = clamp(0.25 + (1 - dist_i / R_max), 0, 1)"
+      ],
+      "points_cles": [
+        "La progression normalisée [0..1] pilote simultanément l'ombre portée, la flèche du pli central et la géométrie delta avant décollage.",
+        "Une limite à 16 éclats sur `BrokenByDesign` assure un coût DOM/SVG/WebGL prévisible même sur smartphone."
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Cinématique d'Encre, Game Feel & Solvers Particulaires (`Ink Dragon`, `Cosmic Bloom`, `Reanimate`)",
+      "qualification": "verifie",
+      "resume": "`Ink Dragon` (`sel99_65`) démontre comment animer une créature entière en pur HTML/CSS/JS via une chaîne cinématique inverse à distance constante et palette `oklch`. `Cosmic Bloom` (`sel99_96`) illustre la transition lisse entre spirale logarithmique et rosace phyllotactique. `NiazMorshed2007/reanimate` (`sel99_81`) permet enfin d'extraire ces courbes depuis n'importe quelle vidéo de référence.",
+      "equations": [
+        "theta_lotus(i) = i * pi * (3 - sqrt(5))  [angle d'or ~ 137.508 deg]",
+        "P_i(m) = lerp(P_galaxie(i), P_lotus(i), smoothstep(0, 1, m))",
+        "r_spine(u) = lerp(11.0, 1.6, ((u - 0.14)/0.86)^0.82)"
+      ],
+      "points_cles": [
+        "Anatomie du Juice (`sel99_04` / `sel99_53`) : rétroaction visuelle et sonore à l'image 0, hitstop avant projection et squash & stretch.",
+        "La palette CSS `color-mix(in oklab, ...)` garantit des halos d'encre et transitions sakura uniformes."
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "WebGPU Agent-First (`vgpu`) & les 10 Briques C++/Godot du Château",
+      "qualification": "verifie",
+      "resume": "Avec `vercel-labs/vgpu` (`sel99_41`, MIT), les shaders `.wgsl` deviennent testables automatiquement en CI Node.js sans interface graphique humaine. Parallèlement, `sel99_33` recense 10 briques C++/Godot vérifiées (`JoltPhysics`, `recastnavigation`, `meshoptimizer`, `bgfx`, `Effekseer`, `FastNoise2`, `material-maker`, `ozz-animation`, `godot_voxel`, `Terrain3D`).",
+      "points_cles": [
+        "Prévisualisation Blender `bpy` pilotée par agent -> stylisation (`sel99_29 MAGI-2`, `sel99_35`, `sel99_42 Seedance 2.5`) : verrouiller la caméra 3D mathématique avant le rendu final."
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "Essaims d'Agents Sobres, Mémoire Partagée & Inférence Locale sans GPU",
+      "qualification": "verifie",
+      "resume": "Trois découvertes structurelles transforment l'orchestration : (1) hibernation sur disque `Infinity` (`sel99_03` : 100 Ko/tranche, réveil < 2 ms), (2) classifieurs décisionnels légers `Decision 1.1` (`sel99_59`, ~200x moins coûteux), et (3) exécution CPU locale de MoE 284B via `synchopate/llama-modchip` (`sel99_82`). Complétés par `DeusData/codebase-memory-mcp`, `Graphify` et les benchmarks chiffrés Three.js (`Fable 5.2` vs `Opus 5.5` vs `GPT-6.2 Astra/Sol` vs `Amazon Ergo 1.1T` vs `Gemini 4 Carbon`).",
+      "equations": [
+        "RAM_hibernee = N_actifs * 24 Mo + N_hibernes * 8 Ko  (vs N_total * 24 Mo)",
+        "Economie_cascade = (C_frontiere) / (p_class * C_class + p_front * C_frontiere)"
+      ],
+      "points_cles": [
+        "44 dépôts GitHub vérifiés par API dans `corpus_selection_99/repos_verifies_github.json`.",
+        "Prudence critique : la vidéo sur Riemann/Lean (`sel99_58`) reste marquée `revendication_non_verifiee`."
+      ]
+    }
+  ],
+  "usages_chateau": [
+    {
+      "dimension": "Dimension Nexus / Mission Control",
+      "composant": "Planètes orbitales réactives & barre d'onglets à encoche (`atlas-engine.mjs` · `stepSpringOrbit`)",
+      "provenance": "kamicastle-site & memoire_fondatrice/14_grande_bibliotheque/ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs"
+    },
+    {
+      "dimension": "Joanna Paper & Origamis",
+      "composant": "Feuille imprimée -> pliage progressif -> avion origami + Dragon d'encre Sakura (`computePaperFoldState` & `stepInkSpine`)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs"
+    },
+    {
+      "dimension": "Mission 004 Explorateur H24 & Porte de Babylone",
+      "composant": "Routage en cascade sans LLM, hibernation sur disque & index partagé des 44 dépôts vérifiés",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/repos_verifies_github.json"
+    }
+  ],
+  "inventions_derivees": [
+    {
+      "nom": "Planétarium Origami KAMI (Orbitwell × Foldwell)",
+      "description": "Le changement de planète orbitaire plie la carte active en avion origami qui survole l'anneau vers la planète cible.",
+      "qualification": "hypothese"
+    },
+    {
+      "nom": "Pipeline CI Shader Headless (`vgpu` × `reanimate`)",
+      "description": "Extraire les courbes exactes d'une animation cible via `reanimate` et valider numériquement le rendu `.wgsl` en Node.js headless via `vercel-labs/vgpu`.",
+      "qualification": "hypothese"
+    },
+    {
+      "nom": "Bouclier H24 à État Hiberné (`Infinity` × `codebase-memory-mcp`)",
+      "description": "Indexer les sources de l'Explorateur H24 dans un graphe binaire minimal et sérialiser chaque collecteur entre deux cycles sans résident LLM.",
+      "qualification": "hypothese"
+    }
+  ]
+}

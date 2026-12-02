@@ -9,8 +9,23 @@ import {
   fresnelSchlick,
   dispersionEtas,
 } from '../ouvrages/01_liquid_glass/glass-engine.mjs';
+import {
+  clampDt,
+  wrapAngularDistance,
+  stepSpringOrbit,
+  projectOrbitPlanet,
+  generateRadialShards,
+  computeShardDispersion,
+  createInkSpine,
+  stepInkSpine,
+  sampleBloomParticle,
+  computePaperFoldState,
+  estimateInfinityRamMB,
+  estimateCascadeCost,
+} from '../ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs';
 import { validateLibraryIntegrity, searchTechniques, loadBook } from '../gate_of_babylon.mjs';
 import { readBookmark, writeBookmark, clearBookmark } from '../ouvrages/01_liquid_glass/liseuse.mjs';
+import { readAtlasBookmark, writeAtlasBookmark, clearAtlasBookmark } from '../ouvrages/02_atlas_threejs_intelligences/liseuse.mjs';
 import { runIncrementalBatch } from '../pipeline_bibliotheque.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -43,14 +58,20 @@ assert.ok(Math.abs(fresnelSchlick(1, 0.04) - 0.04) < 1e-9, 'Fresnel = F0 en inci
 const etas = dispersionEtas(1.52, 0.5);
 assert.ok(etas.r > etas.g && etas.g > etas.b, 'dispersion RGB ordonnée (eta = 1/n)');
 
-// 2. Intégrité Gate of Babylon
+// 2. Intégrité Gate of Babylon (Ouvrages 01 + 02)
 const integrity = validateLibraryIntegrity();
 assert.equal(integrity.ok, true, 'Intégrité index : ' + integrity.errors.join('; '));
+assert.equal(integrity.ouvrages, 2, 'Ouvrage 01 et Ouvrage 02 enregistrés');
 assert.ok(searchTechniques('snell').length >= 1);
+assert.ok(searchTechniques('orbitwell').length >= 1);
+assert.ok(searchTechniques('vgpu').length >= 1);
 const book = loadBook('01-liquid-glass');
 assert.equal(book.chapitres.length, 6);
+const book02 = loadBook('02-atlas-3d-et-intelligences');
+assert.equal(book02.chapitres.length, 5);
+assert.ok(book02.sources.length >= 9);
 
-// 3. Reprise checkpoint marque-page (y compris stockage refusé)
+// 3. Reprise checkpoint marque-page (Ouvrage 01 + Ouvrage 02)
 assert.equal(readBookmark(null).savedOk, false);
 assert.equal(writeBookmark({ page: 3, mode: 'reader', level: 2 }, null), false);
 const mem = new Map();
@@ -66,7 +87,53 @@ assert.equal(r.level, 2);
 clearBookmark(fakeStorage);
 assert.equal(readBookmark(fakeStorage).page, 0);
 
-// 4. Pipeline incrémental sur le manifeste réel des 105 vidéos
+assert.equal(writeAtlasBookmark({ page: 3, demo: 'origami', tab: 'vault' }, fakeStorage), true);
+const r2 = readAtlasBookmark(fakeStorage);
+assert.equal(r2.page, 3);
+assert.equal(r2.demo, 'origami');
+assert.equal(r2.tab, 'vault');
+clearAtlasBookmark(fakeStorage);
+assert.equal(readAtlasBookmark(fakeStorage).demo, 'orbit');
+
+// 4. Mathématiques pures Ouvrage #02 (atlas-engine.mjs)
+assert.equal(clampDt(0), 1 / 60);
+assert.equal(clampDt(0.5), 0.05);
+assert.equal(wrapAngularDistance(4, 0, 5), -1);
+assert.equal(wrapAngularDistance(0, 4, 5), 1);
+
+let orbit = { pos: 0, vel: 0, target: 1, activeIndex: 0, punch: 0, shake: 0, ptX: 0, ptY: 0, pointerTargetX: 0.4, pointerTargetY: -0.2 };
+for (let i = 0; i < 60; i++) orbit = stepSpringOrbit(orbit, 1 / 60, 5);
+assert.ok(Math.abs(orbit.pos - 1) < 0.05, 'ressort Orbitwell converge vers la cible');
+assert.ok(Math.abs(Math.hypot(orbit.light.x, orbit.light.y, orbit.light.z) - 1) < 1e-6, 'vecteur lumière unitaire');
+const projFg = projectOrbitPlanet(0, 5, 0.42);
+const projBg = projectOrbitPlanet(2.5, 5, 0.42);
+assert.ok(projFg.scale > projBg.scale, 'planète avant-plan plus grande que planète arrière');
+
+const shards = generateRadialShards(16, 440, 210, 7);
+assert.equal(shards.length, 16, '16 éclats générés');
+const disp = computeShardDispersion(shards[0], 0, 0, 1);
+assert.ok(Number.isFinite(disp.tx) && Number.isFinite(disp.rotDeg));
+
+const spine = createInkSpine(22, 11, 100, 100);
+assert.equal(spine.length, 22);
+const moved = stepInkSpine(spine, 180, 140, 0.5, 11);
+const segDist = Math.hypot(moved[1].x - moved[0].x, moved[1].y - moved[0].y);
+assert.ok(Math.abs(segDist - 11) < 1e-5, 'distance fixe préservée entre vertèbres');
+
+const gal = sampleBloomParticle(10, 320, 0, 0);
+const lot = sampleBloomParticle(10, 320, 0, 1);
+assert.notEqual(gal.x.toFixed(3), lot.x.toFixed(3));
+
+const flat = computePaperFoldState(0);
+const plane = computePaperFoldState(1);
+assert.ok(plane.wingSpread < flat.wingSpread && plane.pitchRad < 0, 'pliage réduit envergure et relève assiette');
+
+const inf = estimateInfinityRamMB(75000, 0.1);
+assert.ok(inf.ramReductionRatio > 9, 'hibernation réduit la RAM de >9x');
+const cas = estimateCascadeCost(10000);
+assert.ok(cas.savingsFactor > 15, 'cascade décisionnelle économise >15x vs frontière');
+
+// 5. Pipeline incrémental 105 & Complétude Sélection 99 + 44 Dépôts
 const manifest105Path = path.resolve(BIBLIO_DIR, '../07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json');
 const manifest105 = JSON.parse(fs.readFileSync(manifest105Path, 'utf8'));
 const b1 = runIncrementalBatch(manifest105, null, { batchSize: 30 });
@@ -83,12 +150,23 @@ const idemp = runIncrementalBatch(manifest105, cp, { batchSize: 30 });
 assert.equal(idemp.processedNow, 0);
 assert.equal(idemp.done, true);
 
-// 5. HTML autonome sans URL externe
-const standalone = fs.readFileSync(path.join(BIBLIO_DIR, 'ouvrages/01_liquid_glass/Ouvrage_01_Liquid_Glass.html'), 'utf8');
-assert.ok(!/https?:\/\/cdn/i.test(standalone), 'Aucune dépendance CDN externe dans le HTML autonome');
+const man99 = JSON.parse(fs.readFileSync(path.join(BIBLIO_DIR, 'corpus_selection_99/manifeste_99_selection.json'), 'utf8'));
+assert.equal(man99.videos.length, 99, '99 vidéos inventoriées');
+assert.equal(man99.statistiques.doublons_exact_sha256, 11);
+assert.equal(man99.statistiques.inedits_uniques, 88);
+const r44 = JSON.parse(fs.readFileSync(path.join(BIBLIO_DIR, 'corpus_selection_99/repos_verifies_github.json'), 'utf8'));
+assert.equal(r44.depots.length, 44, '44 dépôts vérifiés API GitHub');
+
+// 6. HTML autonome sans URL CDN externe (Ouvrages 01 & 02)
+const standalone1 = fs.readFileSync(path.join(BIBLIO_DIR, 'ouvrages/01_liquid_glass/Ouvrage_01_Liquid_Glass.html'), 'utf8');
+assert.ok(!/https?:\/\/cdn/i.test(standalone1), 'Aucune dépendance CDN externe dans Ouvrage 01');
+const standalone2 = fs.readFileSync(path.join(BIBLIO_DIR, 'ouvrages/02_atlas_threejs_intelligences/Ouvrage_02_Atlas_3D_Intelligences.html'), 'utf8');
+assert.ok(!/https?:\/\/cdn/i.test(standalone2), 'Aucune dépendance CDN externe dans Ouvrage 02');
 
 console.log('ALL_BIBLIOTHEQUE_UNIT_TESTS_OK', {
   integrity,
   pipeline_unique: Object.values(cp.by_shelf).reduce((a, b) => a + b.length, 0),
   pipeline_duplicates: cp.duplicates.length,
+  selection_99: man99.statistiques,
+  verified_repos: r44.depots.length,
 });

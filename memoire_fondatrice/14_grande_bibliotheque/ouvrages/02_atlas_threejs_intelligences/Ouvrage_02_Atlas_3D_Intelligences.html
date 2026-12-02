@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231b4f6e'/%3E%3Ccircle cx='8' cy='8' r='4.2' fill='none' stroke='%2374d9ff' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <title>Grande Bibliothèque · Ouvrage #02 — Atlas 3D Three.js, Pliage &amp; Intelligences</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --bg: #090b16;
+      --panel: #13172b;
+      --panel-2: #191f3a;
+      --ink: #f2f5ff;
+      --muted: #aeb8d9;
+      --accent: #74d9ff;
+      --warm: #ff8e53;
+      --key: #ff5c86;
+      --ok: #4ade80;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 18% 0%, #19224a 0%, var(--bg) 62%);
+      color: var(--ink);
+      padding: 16px;
+      line-height: 1.55;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel);
+      margin-bottom: 16px;
+    }
+    .brand { font-weight: 700; font-size: 15px; }
+    .brand small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input[type="search"] {
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--ink); font-size: 13px; padding: 8px 12px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { background: #242d54; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: #9b1d47; border-color: rgba(255, 92, 134, 0.65); }
+    button[aria-pressed="true"], button[aria-current="page"] {
+      background: #174c6b; border-color: var(--accent); color: #fff;
+    }
+    .reader-grid {
+      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 16px; align-items: start;
+    }
+    @media (max-width: 900px) { .reader-grid { grid-template-columns: 1fr; } }
+    .panel {
+      padding: 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--panel);
+      min-width: 0;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 3px 8px; border-radius: 999px; margin-right: 6px; margin-bottom: 6px;
+    }
+    .qual-verifie { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .qual-observe { background: rgba(116, 217, 255, 0.16); border: 1px solid rgba(116, 217, 255, 0.45); color: #bae6fd; }
+    .qual-hypothese { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; }
+    .qual-doublon { background: rgba(255, 92, 134, 0.18); border: 1px solid rgba(255, 92, 134, 0.5); color: #fecdd3; }
+    .qual-revendication_non_verifiee { background: rgba(251, 146, 60, 0.2); border: 1px solid rgba(251, 146, 60, 0.6); color: #fed7aa; }
+    .nav-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .nav-strip button { padding: 6px 10px; font-size: 12px; }
+    .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .eq-box {
+      display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; margin: 12px 0;
+      background: rgba(0, 0, 0, 0.36); border-radius: 10px; border: 1px solid rgba(116, 217, 255, 0.25);
+    }
+    .eq-box code { font-family: ui-monospace, monospace; font-size: 12px; color: #bae6fd; word-break: break-word; }
+    .stage-wrap {
+      position: relative; width: 100%; aspect-ratio: 560 / 340; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(186, 250, 255, 0.28); touch-action: none; background: #050814;
+    }
+    .stage-wrap canvas { display: block; width: 100%; height: 100%; }
+    .ctrl-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px;
+    }
+    .ctrl { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; margin-top: 12px;
+    }
+    .kpi {
+      padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .kpi strong { display: block; font-size: 15px; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .vault-section { margin-top: 18px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .toolbar input[type="search"] { flex: 1 1 220px; }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+    }
+    .item-card {
+      padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      font-size: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .item-card h4 { margin: 0; font-size: 13px; color: #fff; word-break: break-word; }
+    .item-card p { margin: 0; color: var(--muted); }
+    .mono { font-family: ui-monospace, monospace; font-size: 11px; color: #9ddcff; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        Grande Bibliothèque KAMI · Ouvrage #02
+        <small>Rayonnage Géométrie, Pliage &amp; 3D — Sélection 99 Inter-Intelligences &amp; 44 Dépôts GitHub Vérifiés</small>
+      </div>
+      <div class="btn-row">
+        <button id="tab-reader-btn" type="button" aria-pressed="true">Liseuse &amp; Labo 3D</button>
+        <button id="tab-vault-btn" type="button" aria-pressed="false">Corpus 99 &amp; 44 Dépôts</button>
+        <button id="reset-bookmark-btn" type="button">Réinit. marque-page</button>
+      </div>
+    </header>
+
+    <main id="reader-view">
+      <div class="reader-grid">
+        <section class="panel" aria-live="polite">
+          <div class="nav-strip" id="chapter-nav"></div>
+          <div id="page-badges"></div>
+          <h2 id="page-title" style="margin:6px 0 8px"></h2>
+          <p id="page-body" style="margin:0 0 10px"></p>
+          <div id="page-extra"></div>
+          <div class="pager">
+            <button id="prev-btn" type="button">Précédent</button>
+            <span id="page-indicator" class="mono"></span>
+            <button id="next-btn" type="button" class="primary">Suivant</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; margin-bottom:10px">
+            <strong>Laboratoire Cinématique &amp; 3D Temps Réel</strong>
+            <div class="nav-strip" id="lab-mode-nav" style="margin:0">
+              <button type="button" data-demo="orbit" aria-pressed="true">Orbit Planets</button>
+              <button type="button" data-demo="shards" aria-pressed="false">16 Éclats</button>
+              <button type="button" data-demo="dragon" aria-pressed="false">Ink Dragon</button>
+              <button type="button" data-demo="bloom" aria-pressed="false">Cosmic Bloom</button>
+              <button type="button" data-demo="origami" aria-pressed="false">Avion Origami</button>
+            </div>
+          </div>
+
+          <div class="stage-wrap" id="stage-wrap">
+            <canvas id="lab-canvas" width="560" height="340"></canvas>
+          </div>
+
+          <div class="ctrl-grid" id="lab-controls">
+            <label class="ctrl">
+              Paramètre principal (<span id="param-label">Cible orbite / Pliage / Morph</span>)
+              <input id="main-slider" type="range" min="0" max="100" value="45" />
+            </label>
+            <label class="ctrl">
+              Action cinétique
+              <div style="display:flex; gap:6px">
+                <button id="step-prev-planet" type="button">Planète -1</button>
+                <button id="step-next-planet" type="button">Planète +1</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="kpi-row" id="sim-kpis"></div>
+        </section>
+      </div>
+    </main>
+
+    <section id="vault-view" class="panel vault-section hidden">
+      <div class="btn-row" style="margin-bottom:12px">
+        <button id="sub-videos-btn" type="button" aria-pressed="true">99 Vidéos Analysées</button>
+        <button id="sub-repos-btn" type="button" aria-pressed="false">44 Dépôts GitHub Vérifiés</button>
+        <button id="sub-inf-btn" type="button" aria-pressed="false">Simulateur Infinity &amp; Cascade</button>
+      </div>
+
+      <div id="vault-filter-bar" class="toolbar">
+        <input id="vault-search" type="search" placeholder="Filtrer (three.js, vgpu, reanimate, modchip, ros2, doublon...)" />
+        <select id="vault-shelf-filter">
+          <option value="all">Tous rayonnages / statuts</option>
+          <option value="intelligences">intelligences</option>
+          <option value="geometrie_pliage">geometrie_pliage</option>
+          <option value="matieres_lumiere">matieres_lumiere</option>
+          <option value="animation_24ips">animation_24ips</option>
+          <option value="interactions">interactions</option>
+          <option value="personnages">personnages</option>
+          <option value="architecture_chateau">architecture_chateau</option>
+          <option value="doublon">doublon (SHA-256)</option>
+          <option value="hors_sujet">hors_sujet</option>
+        </select>
+        <span id="vault-count" class="mono" style="align-self:center"></span>
+      </div>
+
+      <div id="vault-grid" class="cards-grid"></div>
+      <div id="inf-sim-box" class="hidden"></div>
+    </section>
+  </div>
+
+  <script id="embedded-book-data" type="application/json">{"ouvrage": {"id": "02-atlas-3d-et-intelligences", "version": "1.0.0", "titre": "Atlas 3D Three.js, Pliage Origami & Systèmes d'Intelligences", "sous_titre": "Du carrousel planétaire à ressort (Orbitwell) au dragon d'encre, au WebGPU agent-first et aux essaims hibernants", "rayonnage": "geometrie_pliage", "statut_ouvrage": "prototype_verifie", "droits": {"resume": "Synthèse originale et composants mathématiques écrits par Google Antigravity à partir de l'archive Sélection 99 (88 ressources inédites + 11 doublons détectés) et de 44 dépôts GitHub vérifiés par API.", "publications_autorisees": true, "limites": ["Ne pas republier les vidéos MP4 sources ni re-redistribuer des composants AGPL-3.0 (ex. OpenMontage) dans un cœur MIT.", "Les revendications mathématiques non validées formellement (ex. preuve de Riemann en Lean dans sel99_58) restent étiquetées comme non vérifiées.", "Les wrappers contournant des abonnements web via OAuth tiers (sel99_50) sont exclus de KAMI ; privilégier API officielles, heuristiques sans LLM et modèles locaux CPU/GPU."]}, "sources": [{"id": "src-sel99-44", "type": "video_selection_99", "titre": "Orbitwell — Orbital Nav Rail 3D Planet Carousel (dev3.tech)", "createur": "DEV3 (dev3.tech · fichier sel99_44, 720x1280 @ 30fps)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_44", "qualification": "observe"}, {"id": "src-sel99-86", "type": "video_selection_99", "titre": "Foldwell — Paper Fold Sign-up & Confetti Launch (dev3.tech)", "createur": "DEV3 (dev3.tech · fichier sel99_86, 720x1280 @ 30fps)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_86", "qualification": "observe"}, {"id": "src-sel99-73", "type": "video_selection_99", "titre": "BrokenByDesign — Shattered Glass Hero en 16 éclats React (21st.dev)", "createur": "@guglielmo.dev (fichier sel99_73, 720x1280 @ 30fps)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_73", "qualification": "observe"}, {"id": "src-sel99-65", "type": "video_selection_99", "titre": "Ink Dragon V1 — Squelette dragon d'encre HTML/CSS/JS (Pixelvault_io)", "createur": "Pixelvault_io (fichier sel99_65, 720x1280 @ 30fps)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_65", "qualification": "observe"}, {"id": "src-sel99-96", "type": "video_selection_99", "titre": "COSMIC BLOOM — Solveur particules Galaxie -> Lotus (Python Pygame)", "createur": "Auteur Python Pygame (fichier sel99_96, 720x1280 @ 30fps)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_96", "qualification": "observe"}, {"id": "src-sel99-41-vgpu", "type": "code_repo", "titre": "vercel-labs/vgpu — Bibliothèque WebGPU minimale pour agents (MIT, 2 820★)", "createur": "Vercel Labs (observé dans sel99_41, vérifié API GitHub)", "provenance": "https://github.com/vercel-labs/vgpu", "qualification": "verifie"}, {"id": "src-sel99-81-reanimate", "type": "code_repo", "titre": "NiazMorshed2007/reanimate — Skill d'extraction cinématique image par image (MIT, 3 085★)", "createur": "NiazMorshed2007 (observé dans sel99_81, vérifié API GitHub)", "provenance": "https://github.com/NiazMorshed2007/reanimate", "qualification": "verifie"}, {"id": "src-sel99-82-modchip", "type": "code_repo", "titre": "synchopate/llama-modchip — Inférence MoE 284B sur CPU pur (Apache-2.0, 1 455★)", "createur": "synchopate (observé dans sel99_82, vérifié API GitHub)", "provenance": "https://github.com/synchopate/llama-modchip", "qualification": "verifie"}, {"id": "src-sel99-03-infinity", "type": "video_selection_99", "titre": "Infinity (AWS + UC Berkeley) — 75 000 agents en 8 Go de RAM par tranches disque", "createur": "AWS / UC Berkeley (sel99_03, 720x1280 @ 30fps)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/manifeste_99_selection.json#sel99_03", "qualification": "observe"}, {"id": "src-sel99-51-res102", "type": "video_105", "titre": "Hover Glass Shattering Mega-Menu (doublon exact SHA-256 de res_102)", "createur": "Corpus 105 vidéos (res_102)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/manifeste_105_ressources.json#res_102", "qualification": "doublon", "doublon_de": "res_102"}], "chapitres": [{"numero": 1, "titre": "Chorégraphie Planétaire & Caméra Three.js (`Orbitwell` & `DEV3`)", "qualification": "verifie", "resume": "L'inspection directe du code source de `sel99_44` (Orbitwell) et de la série DEV3 (`sel99_06` à `sel99_13`, `#25`, `#40`, `#86`) révèle cinq invariants d'architecture réplicables : pas de temps borné, ressort critique k=42 c=9, amortissement exponentiel indépendant du framerate, mise à jour directionnelle de lumière au pointeur et garde stricte `prefers-reduced-motion` + attribut `inert`.", "equations": ["dt = min(max(rawDt, 1/240), 0.05)", "acc = (target - pos) * 42 - vel * 9", "decay = factor^(dt)  (avec punch = 0.02^dt, shake = 0.01^dt)", "L = normalize(-0.6 + 1.6*px, 0.5 - 1.2*py, 0.9)"], "points_cles": ["Chaque changement d'onglet synchronise l'état accessible (`aria-selected`, `inert`) avec un vol de caméra par timeline (`camX`, `pull`, `roll`, `fov`).", "Le bus d'événements `reactions` (`sel99_25`) isole WebGL et DOM : sur mobile ou GPU faible, des flashs et confettis CSS prennent le relais sans erreur."]}, {"numero": 2, "titre": "Géométrie de Pliage Origami & Verre Fragmenté (`Foldwell` & `BrokenByDesign`)", "qualification": "verifie", "resume": "La sélection réunit le chaînon manquant pour Joanna Paper (`sel99_86 Foldwell` : feuille imprimée en direct -> plis successifs -> vol avion origami + confettis quaternioniques) ainsi que la partition en 16 facettes vitrées inclinables (`sel99_73 BrokenByDesign`). Les deux mécaniques sont modélisées en géométrie pure dans `atlas-engine.mjs`.", "equations": ["foldCorner(u) = smoothstep(0.05, 0.45, u), crease(u) = smoothstep(0.35, 0.72, u)", "glint_i = clamp(0.25 + (1 - dist_i / R_max), 0, 1)"], "points_cles": ["La progression normalisée [0..1] pilote simultanément l'ombre portée, la flèche du pli central et la géométrie delta avant décollage.", "Une limite à 16 éclats sur `BrokenByDesign` assure un coût DOM/SVG/WebGL prévisible même sur smartphone."]}, {"numero": 3, "titre": "Cinématique d'Encre, Game Feel & Solvers Particulaires (`Ink Dragon`, `Cosmic Bloom`, `Reanimate`)", "qualification": "verifie", "resume": "`Ink Dragon` (`sel99_65`) démontre comment animer une créature entière en pur HTML/CSS/JS via une chaîne cinématique inverse à distance constante et palette `oklch`. `Cosmic Bloom` (`sel99_96`) illustre la transition lisse entre spirale logarithmique et rosace phyllotactique. `NiazMorshed2007/reanimate` (`sel99_81`) permet enfin d'extraire ces courbes depuis n'importe quelle vidéo de référence.", "equations": ["theta_lotus(i) = i * pi * (3 - sqrt(5))  [angle d'or ~ 137.508 deg]", "P_i(m) = lerp(P_galaxie(i), P_lotus(i), smoothstep(0, 1, m))", "r_spine(u) = lerp(11.0, 1.6, ((u - 0.14)/0.86)^0.82)"], "points_cles": ["Anatomie du Juice (`sel99_04` / `sel99_53`) : rétroaction visuelle et sonore à l'image 0, hitstop avant projection et squash & stretch.", "La palette CSS `color-mix(in oklab, ...)` garantit des halos d'encre et transitions sakura uniformes."]}, {"numero": 4, "titre": "WebGPU Agent-First (`vgpu`) & les 10 Briques C++/Godot du Château", "qualification": "verifie", "resume": "Avec `vercel-labs/vgpu` (`sel99_41`, MIT), les shaders `.wgsl` deviennent testables automatiquement en CI Node.js sans interface graphique humaine. Parallèlement, `sel99_33` recense 10 briques C++/Godot vérifiées (`JoltPhysics`, `recastnavigation`, `meshoptimizer`, `bgfx`, `Effekseer`, `FastNoise2`, `material-maker`, `ozz-animation`, `godot_voxel`, `Terrain3D`).", "points_cles": ["Prévisualisation Blender `bpy` pilotée par agent -> stylisation (`sel99_29 MAGI-2`, `sel99_35`, `sel99_42 Seedance 2.5`) : verrouiller la caméra 3D mathématique avant le rendu final."]}, {"numero": 5, "titre": "Essaims d'Agents Sobres, Mémoire Partagée & Inférence Locale sans GPU", "qualification": "verifie", "resume": "Trois découvertes structurelles transforment l'orchestration : (1) hibernation sur disque `Infinity` (`sel99_03` : 100 Ko/tranche, réveil < 2 ms), (2) classifieurs décisionnels légers `Decision 1.1` (`sel99_59`, ~200x moins coûteux), et (3) exécution CPU locale de MoE 284B via `synchopate/llama-modchip` (`sel99_82`). Complétés par `DeusData/codebase-memory-mcp`, `Graphify` et les benchmarks chiffrés Three.js (`Fable 5.2` vs `Opus 5.5` vs `GPT-6.2 Astra/Sol` vs `Amazon Ergo 1.1T` vs `Gemini 4 Carbon`).", "equations": ["RAM_hibernee = N_actifs * 24 Mo + N_hibernes * 8 Ko  (vs N_total * 24 Mo)", "Economie_cascade = (C_frontiere) / (p_class * C_class + p_front * C_frontiere)"], "points_cles": ["44 dépôts GitHub vérifiés par API dans `corpus_selection_99/repos_verifies_github.json`.", "Prudence critique : la vidéo sur Riemann/Lean (`sel99_58`) reste marquée `revendication_non_verifiee`."]}], "usages_chateau": [{"dimension": "Dimension Nexus / Mission Control", "composant": "Planètes orbitales réactives & barre d'onglets à encoche (`atlas-engine.mjs` · `stepSpringOrbit`)", "provenance": "kamicastle-site & memoire_fondatrice/14_grande_bibliotheque/ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs"}, {"dimension": "Joanna Paper & Origamis", "composant": "Feuille imprimée -> pliage progressif -> avion origami + Dragon d'encre Sakura (`computePaperFoldState` & `stepInkSpine`)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs"}, {"dimension": "Mission 004 Explorateur H24 & Porte de Babylone", "composant": "Routage en cascade sans LLM, hibernation sur disque & index partagé des 44 dépôts vérifiés", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/14_grande_bibliotheque/corpus_selection_99/repos_verifies_github.json"}], "inventions_derivees": [{"nom": "Planétarium Origami KAMI (Orbitwell × Foldwell)", "description": "Le changement de planète orbitaire plie la carte active en avion origami qui survole l'anneau vers la planète cible.", "qualification": "hypothese"}, {"nom": "Pipeline CI Shader Headless (`vgpu` × `reanimate`)", "description": "Extraire les courbes exactes d'une animation cible via `reanimate` et valider numériquement le rendu `.wgsl` en Node.js headless via `vercel-labs/vgpu`.", "qualification": "hypothese"}, {"nom": "Bouclier H24 à État Hiberné (`Infinity` × `codebase-memory-mcp`)", "description": "Indexer les sources de l'Explorateur H24 dans un graphe binaire minimal et sérialiser chaque collecteur entre deux cycles sans résident LLM.", "qualification": "hypothese"}]}, "statistiques": {"total_fichiers": 99, "doublons_exact_sha256": 11, "inedits_uniques": 88, "exploitables_direct_ou_code": 41, "benchmarks_ia_3d": 10, "inspirations_visuelles": 34, "hors_sujet": 2, "revendications_non_verifiees": 1, "depots_github_verifies_api": 44}, "videos": [{"id": "sel99_01", "index": 1, "filename": "#nightclubs #nightclubdesign #ktvprojects #ktv #6D ktvdesign party partyroom.mp4", "duration_sec": 24.93, "resolution": "1276x720", "fps": 30.0, "rayonnage": "architecture_chateau", "categorie": "Immersion Spatiale", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Salle 6D synchronisée multi-murs/plafond/table pilotée par tablette tactile (vagues bleues glacées, dragon 3D volant, flore bioluminescente, plage côtière).", "piste_inter_intelligences": "Référence d’espace immersif multi-écrans : pilote plusieurs surfaces géométriques depuis un contrôleur tactile unique."}, {"id": "sel99_02", "index": 2, "filename": "1 command. 15 Parts. 2.7 Million views.Every frame is drawn by code. No camera, no editing app, .mp4", "duration_sec": 22.5, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Narration & Génération Code-Driven", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Commande slash `/arc-lab-series` générant une série épisodique de 15 volets où chaque image est dessinée par code (sans caméra ni logiciel de montage), guidée par vote.", "piste_inter_intelligences": "Modèle de génération d’histoires interactives 100% déterministes par code et choix utilisateurs pour les dimensions narratives de Joanna."}, {"id": "sel99_03", "index": 3, "filename": "75,000 AI agents inside 8GB of RAM 🤯💻AWS and UC Berkeley just open-sourced Infinity (Apache 2..mp4", "duration_sec": 65.47, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Infrastructure Multi-Agents", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Présentation d’Infinity (AWS + UC Berkeley, Apache 2.0) : 75 000 agents actifs dans 8 Go de RAM en vidant vers disque les tranches d’état des agents en attente (90% du temps d’attente), réveil < 2 ms via runtime Rust asynchrone (100 Ko/tranche).", "piste_inter_intelligences": "Architecture directe pour Mission 004 Explorateur H24 : hiberner les sous-agents inactifs sur disque sans garder leur tas mémoire en RAM."}, {"id": "sel99_04", "index": 4, "filename": "A basic earth spell does damage and nothing moves. Ten upgrades later, the ground launches them .mp4", "duration_sec": 61.77, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Game Feel & VFX", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Progression didactique en 10 niveaux d’un sort de terre : LV1 impact brut sans mouvement -> LV2 pilier de pierre -> LV4 son + tremblement écran -> LV6 projection + étourdissement -> LV8 fissures persistantes -> LV10 coup critique.", "piste_inter_intelligences": "Barème d’escalade sensorielle applicable aux transitions d’états critiques de KAMI et des micro-interactions de jeu/UI."}, {"id": "sel99_05", "index": 5, "filename": "A beautiful night by the ocean, do you like it 🌊🌙✨#surreal #dreamcore #escapism #hdr #starrysk.mp4", "duration_sec": 8.07, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Shaders & Ambiance Nocturne", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Nuit côtière étoilée avec vagues bioluminescentes cyan foncé et reflet lunaire spéculaire sur l’estran.", "piste_inter_intelligences": "Palette bioluminescente (#030b22 / #007bff / #52e5ff) exploitable pour le mode Dark Kami / Côte étoilée."}, {"id": "sel99_06", "index": 6, "filename": "A customer dashboard as a living 3D galaxy- a churn storm turns it red, a click sends a shockwav.mp4", "duration_sec": 16.5, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Visualisation 3D Three.js", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Customer Galaxy : galaxie spirale Three.js dont chaque étoile est un client, un événement `eventStorm()` fait virer les uniformes vers le rouge, `eventWin()` déclenche onde de choc (`shock`), flash et rafale de particules (`burst`) avec garde `!reduceMotion`.", "piste_inter_intelligences": "Représentation orbitale d’écosystèmes (offres, studios ou talents) réagissant en temps réel aux événements et à la santé globale."}, {"id": "sel99_07", "index": 7, "filename": "A frosted sign-in floating on a liquid-chrome field, with a glass blob that chases your cursor. .mp4", "duration_sec": 17.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Liquid Glass & Chromes WebGL", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Liquid Glass Login : carte de connexion dépolie flottant au-dessus d’un champ chrome liquide iridescent ; une goutte réfractive poursuit le curseur et avale la carte lors de la validation.", "piste_inter_intelligences": "Extension directe de l’Ouvrage #01 Liquid Glass : couplage champ normal dynamique + métaballe interactive."}, {"id": "sel99_08", "index": 8, "filename": "A glass login card floating in a field of violet shards- Forgot password turns it into an envelo.mp4", "duration_sec": 16.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Shaders & Transition Origami", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Glass Slide Login (`KAIRN`) : carte biface sur champ d’éclats cristallins violets ; \"Create account\" dissout la carte en particules, \"Forgot password\" la plie en enveloppe (`gsap.timeline` + `paneIn.inert`).", "piste_inter_intelligences": "Pattern robuste d’accessibilité `inert` combiné à une chorégraphie 3D `rotateY: -90 -> 90` sous garde `reduceMotion`."}, {"id": "sel99_09", "index": 9, "filename": "A glass sidebar over a real-time 3D planet- every page jumps through hyperspace to a new world, .mp4", "duration_sec": 16.5, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Navigation Planétaire 3D", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Planet Sidebar : barre latérale en verre translucide superposée à une planète orbitale en temps réel ; chaque onglet (\"Overview\", \"Missions\", \"Telemetry\") déclenche un saut hyperespace vers un nouveau monde chromatique (ambre -> cyan).", "piste_inter_intelligences": "Jumeau esthétique direct du Bureau du Nexus KAMI : navigation de mission couplée à une sphère planétaire réactive."}, {"id": "sel99_10", "index": 10, "filename": "A glass tab bar with a liquid notch- every tab flies the camera into its own live 3D world, from.mp4", "duration_sec": 17.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "interactions", "categorie": "Barre d’Onglets Liquide & Caméra 3D", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Liquid Notch Tab Bar (`Tidewell`) : barre de navigation à encoche liquide dont chaque onglet déclenche bulle (`keyframes: [-26, 4]`), onde de choc, particules et vol de caméra (`camTween`) entre nuée de cubes, galaxie et anneaux hyperespace.", "piste_inter_intelligences": "Architecture de changement de dimension KAMI (`Paper <-> Genesis <-> Nexus`) synchronisant DOM accessible (`aria-selected`) et caméra WebGL."}, {"id": "sel99_11", "index": 11, "filename": "A particle storm forms a hologram bust, every keystroke glitches it, a wrong key tears it red an.mp4", "duration_sec": 16.5, "resolution": "720x1280", "fps": 30.0, "rayonnage": "interactions", "categorie": "Hologramme Particulaire & Saisie", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Hologram Login (`VEYRA`) : buste holographique formé par tempête de particules et orbites ; chaque frappe clavier produit une perturbation géométrique (`kick` / `pulse`), verte si valide, déchirée rouge si invalide.", "piste_inter_intelligences": "Retours haptiques/visuels non intrusifs sur champs critiques ou veille de statut système."}, {"id": "sel99_12", "index": 12, "filename": "A sidebar built around a crystal spine- light splits into a rainbow through the prism, and every.mp4", "duration_sec": 17.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Dispersion Prismatique UI", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Crystal Spine Sidebar (`Quillon`) : colonne vertébrale de cristaux réfractifs projetant des caustiques arc-en-ciel vers le tableau de bord ; transition de page avec effet de bris/réassemblage de verre.", "piste_inter_intelligences": "Référence optique directe de diffusion prismatique directionnelle pour les panneaux du Château de Verre."}, {"id": "sel99_13", "index": 13, "filename": "A travel planner staged in four live 3D worlds- a dotted globe with flight arcs, a contour-terra.mp4", "duration_sec": 17.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Cartographie 3D Multi-Mondes", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) 3D Travel Planner (`Wayfolk`) : 4 scènes Three.js enchaînées par `flight = gsap.timeline()` (`camX`, `pull`, `roll`, `fov: 26`) : globe pointillé, carte de contours topographiques `Atlas`, météo volumétrique `Skycast`, arcs de vols `Flights`.", "piste_inter_intelligences": "Modèle direct pour une carte mondiale interactive des studios d’animation (Annuaire KAMI géospatial) avec vol de caméra fluide."}, {"id": "sel99_14", "index": 14, "filename": "ASCII art dragon made with AI- the dragon awakens in pure text and code 🐉A celestial dance of t.mp4", "duration_sec": 17.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_103", "qualification": "doublon", "duplicate_of": "manifeste_105:res_103", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_103` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_103` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_15", "index": 15, "filename": "Across infinity •••••#digitalart #unrealengine5 #dreamworld #renderlovers #motiongraphics.mp4", "duration_sec": 7.03, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Monde 3D Atmosphérique", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Cinématique Unreal Engine 5 : océan sombre sous trou noir cyan irradiant, transition vers prairie cosmique sous planète massive puis caverne de champignons bioluminescents.", "piste_inter_intelligences": "Référence direction artistique cosmique reliant Planète Kami, océan nocturne et grotte cristalline."}, {"id": "sel99_16", "index": 16, "filename": "Amazon is officially entering the open-weight LLM race! 🚀@amazonwebservices just unveiled Amazo.mp4", "duration_sec": 7.83, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Modèles Open-Weights & Architecture KV", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Keynote AWS présentant les performances d’un LLM open-weight Amazon (slide `PREFILL -> KV CACHE`) avec séparation prefill/decode et benchmark face aux modèles de pointe.", "piste_inter_intelligences": "Rappel technique sur l’optimisation du KV-cache et la spécialisation prefill/decode dans les serveurs d’inférence modernes."}, {"id": "sel99_17", "index": 17, "filename": "Amazon recently introduced Ergo, a massive 1.1-trillion-parameter open-weights AI model designed.mp4", "duration_sec": 31.6, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Benchmark LLM Conception Électronique", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Comparaison directe Amazon `Ergo 1.0 High` (1,1T open-weights) vs `Fable 5.2 High` sur conception électronique `tscircuit` TSX : circuit imprimé généré par Ergo en 32m pour $2,52 contre 1h04 et $26,87 pour Fable 5.2 (~11x moins cher, ~2x plus rapide selon test présenté).", "piste_inter_intelligences": "Illustration mesurée de l’intérêt des grands modèles spécialisés/open-weights pour abaisser de 10x le coût de génération structurée."}, {"id": "sel99_18", "index": 18, "filename": "BLUELOCK ANIMATION CAP293 (ANIMATION).mp4", "duration_sec": 149.67, "resolution": "854x480", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_010", "qualification": "doublon", "duplicate_of": "manifeste_105:res_010", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_010` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_010` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_19", "index": 19, "filename": "Bluelock 293 yoichi isagi Last goal versus PXG.mp4", "duration_sec": 48.4, "resolution": "640x358", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_012", "qualification": "doublon", "duplicate_of": "manifeste_105:res_012", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_012` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_012` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_20", "index": 20, "filename": "CSS blur isn’t glass. This is.Left- backdrop-filter- blur(). Right- a real water surface in WebG.mp4", "duration_sec": 17.2, "resolution": "720x1280", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_104", "qualification": "doublon", "duplicate_of": "manifeste_105:res_104", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_104` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_104` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_21", "index": 21, "filename": "Claude Fable 5.2 vs Claude Opus 5.5 vs Gemini 4 Carbon vs GPT-6 Astra 🧊Fable 5.2 is the best by.mp4", "duration_sec": 25.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Benchmark Three.js Océan & Glaciers", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Comparatif 4 modèles sur une scène Three.js arctique (arche de glace, aurore boréale, navire, baleine) : Fable 5.2 ($81,10 / 1h56m52), Opus 5.5 ($45,97 / 3h11m26), GPT-6 Astra ($17,51 / 1h00m22), Gemini 4 Carbon ($8,83 / 2h39m10).", "piste_inter_intelligences": "Données coûts/temps montrant un écart de 9x entre modèles sur rendu WebGL procédural complexe ; arbitrer le modèle selon le budget."}, {"id": "sel99_22", "index": 22, "filename": "Claude Fable 5.2 vs Claude Opus 5.5Fable 5.2 nerfed already! Only 3 days after launch! 😱Because.mp4", "duration_sec": 25.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Benchmark Three.js Train Céleste", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Comparatif Claude Fable 5.2 ($72,12 / 1h50m58) vs Claude Opus 5.5 ($23,46 / 1h52m56) sur une locomotive animée traversant un viaduc au-dessus des nuages sous planètes à anneaux.", "piste_inter_intelligences": "Référence d’architecture Three.js de scène complète (rail spline, nuages volumétriques, ciel planétaire)."}, {"id": "sel99_23", "index": 23, "filename": "Claude Opus 5.5 Motion Graphics. Having a lot of fun experimenting with different styles.I’m fin.mp4", "duration_sec": 15.97, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Motion Design Génératif par Code", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Bande de motion design minimaliste créée uniquement par prompts & code avec Claude Opus 5.5 + HyperFrames : un unique trait lumineux évoluant de silhouettes primitives vers des créateurs face au reflet sur sol humide.", "piste_inter_intelligences": "Preuve qu’un pipeline pur SVG/Canvas + post-bloom léger suffit pour obtenir un motion design émotionnel fort sans assets vidéo."}, {"id": "sel99_24", "index": 24, "filename": "Claude et ChatGPT peuvent maintenant partager la même mémoire 👇Obsidian vient de sortir ses con.mp4", "duration_sec": 46.13, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Mémoire Partagée Multi-IA (Obsidian Wiki)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Principe du coffre Obsidian comme mémoire partagée entre Claude et ChatGPT : dossiers `brut/` transformés en fiches `wiki/` structurées (patron Karpathy LLM Wiki) consultables par chaque assistant.", "piste_inter_intelligences": "Miroir exact du principe Nexus / Grande Bibliothèque : un même graphe Markdown/JSON partagé entre toutes les intelligences."}, {"id": "sel99_25", "index": 25, "filename": "Click Big sale and the reactor fires bolts and confetti while revenue jumps. Orders become orb.mp4", "duration_sec": 18.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "interactions", "categorie": "Dashboard Réactif 3D/DOM Hybride", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Revenue Reactor (`Duskline`) : réacteur 3D de colonnes lumineuses recevant arcs électriques et confettis sur événement, doté d’un bus `reactions` explicite compatible avec et sans WebGL.", "piste_inter_intelligences": "Patron propre de dégradation gracieuse WebGL -> DOM/CSS pour préserver la fluidité mobile."}, {"id": "sel99_26", "index": 26, "filename": "Comente “NJP”#inteligenciaartificial.mp4", "duration_sec": 37.67, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Mémoire Graphique Codebase & Équipes", "qualification": "verifie", "duplicate_of": null, "resume_visuel": "Présentation de 3 dépôts : `Codebase Memory MCP` (`DeusData/codebase-memory-mcp`, 49,5k★ MIT — graphe persistant 158 langages, -99% tokens), `Agency Agents` (`msitarzewski/agency-agents`, MIT), et `Graft` (~9k★ annoncé à l’écran, dépôt exact non résolu).", "piste_inter_intelligences": "Permet aux agents KAMI de naviguer de gros dépôts par graphe sémantique plutôt que par relecture brute coûteuse."}, {"id": "sel99_27", "index": 27, "filename": "Comment ANIMATE and Ill send you every prompt10 more animation styles, every one made with a si.mp4", "duration_sec": 17.83, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Répertoire de 10 Styles d’Animation Code", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Vitrine de 10 styles générés par prompt unique sous Claude : `01 Globe Arcs`, `02 Deep Time`, `03 3D Map Route`, `04 Card Flip`, `05 Hologram`, `06 Stat Chart`, `07 Ink Doodle`, `08 Turntable` (Orbe One).", "piste_inter_intelligences": "Catalogue de gabarits visuels réutilisables selon la nature des données (géographie, matériel, chronologie, métriques)."}, {"id": "sel99_28", "index": 28, "filename": "Comment ROCKET for all 10 prompts.One rocket launch made with Claude in ten animation styles, .mp4", "duration_sec": 20.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Polymorphisme Stylistique (10 Styles / 1 Scène)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Une même scène de décollage de fusée déclinée en 10 styles sous Claude : `Watercolor`, `Mosaic`, `Isometric`, `Blueprint`, `Ink-Wash`, `Paper-Cutout`, `Pixel-Art`, `Three.js-3D`, `Claymation`, `Neon-Synth`.", "piste_inter_intelligences": "Recette d’un sélecteur de thème structurel pour le Château KAMI : conserver la même physique sous différents shaders/CSS."}, {"id": "sel99_29", "index": 29, "filename": "Comment TOKYO and Ill send you the full prompt for free.⠀Top- the grey Blender previz. Middle.mp4", "duration_sec": 15.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Previz Blender -> Style Transfer Vidéo IA", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Comparatif `MAGI-2` (1,6 à 28 crédits 1080p) vs `Seedance 2.5` (11 à 179 crédits) pilotés uniquement par une prévisualisation grise Blender 3D : caméra, véhicules et cadrage suivis fidèlement en style Tokyo nocturne photoréaliste.", "piste_inter_intelligences": "Workflow hybride puissant pour prévisualiser gratuitement les mouvements de caméra exacts en 3D avant tout rendu lourd."}, {"id": "sel99_30", "index": 30, "filename": "Comment “CLAUDE” and I’ll send you the link + prompt🏡❤️HOW TO USE IT IN CLAUDE👇#realestatemark.mp4", "duration_sec": 40.43, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Connecteur MCP Vidéo Personnalisé", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Démonstration d’un connecteur MCP custom (`Shortyedit`, `https://mcp.shortyedit.com/mcp`) appelé directement depuis Claude pour monter et sonoriser des séquences vidéo immobilières à partir de photos.", "piste_inter_intelligences": "Illustration concrète d’orchestration média via outils MCP spécialisés (montage déclaratif piloté par agent)."}, {"id": "sel99_31", "index": 31, "filename": "Comment “DATA” and I’ll drop you the link to use it.Speed was never why scrapers fail.They get b.mp4", "duration_sec": 24.47, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Collecte Web Adaptative & Workflows Durables", "qualification": "verifie", "duplicate_of": null, "resume_visuel": "`D4Vinci/Scrapling` (107,6k★ BSD-3-Clause) pour parsing HTML résilient aux changements de DOM + `Cloudflare Workflows` MCP (`https://bindings.mcp.cloudflare.com/mcp`) pour exécution asynchrone durable.", "piste_inter_intelligences": "Intéressant pour renforcer la résilience des parseurs HTML légaux de l’Explorateur H24 (Mission 004) sur pages publiques autorisées."}, {"id": "sel99_32", "index": 32, "filename": "Commente AGENTS et je tenvoie le lien du repo.Tous les milliardaires de la planète se sont mi.mp4", "duration_sec": 45.08, "resolution": "720x1280", "fps": 25.0, "rayonnage": "intelligences", "categorie": "Organigramme d’Entreprise Multi-Agents", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Présentation d’un orchestrateur hiérarchique open-source (\"100k★\", type org-chart) attribuant des budgets, rôles (`CEO`, `ClaudeCoder`, `CodexCoder`, `CMO`), suivis horaires et barrières de validation humaine.", "piste_inter_intelligences": "Confirme la pertinence de la séparation KAMI entre l’orchestrateur Nexus, les budgets sans LLM H24 et l’approbation propriétaire."}, {"id": "sel99_33", "index": 33, "filename": "Commente GUIDE et je tenvoie mon guide pour installer ces 10 dépôts avec Claude Code.Jolt Physi.mp4", "duration_sec": 57.4, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "10 Briques C++/Godot Open-Source Moteur 3D", "qualification": "verifie", "duplicate_of": null, "resume_visuel": "Inventaire de 10 briques vérifiées MIT/Zlib/BSD : `recastnavigation`, `meshoptimizer`, `bgfx`, `Effekseer`, `JoltPhysics`, `godot_voxel`, `Terrain3D`, `FastNoise2`, `RodZill4/material-maker`, `guillaumeblanc/ozz-animation`.", "piste_inter_intelligences": "Boîte à outils complète C++/WebAssembly/Godot pour tout futur moteur natif ou rendu procédural avancé du Château."}, {"id": "sel99_34", "index": 34, "filename": "Commente PLUGINS et je tenvoie les 30 liens.Les 30 meilleurs plugins Claude sur GitHub en ce .mp4", "duration_sec": 50.97, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Top 30 Plugins/Skills Claude Code Vérifiés", "qualification": "verifie", "duplicate_of": null, "resume_visuel": "Tour d’horizon structuré en 5 catégories des dépôts phares (`obra/superpowers`, `mattpocock/skills`, `affaan-m/ECC`, `karpathy-skills`, `Graphify`, `Agent-Reach`, `Understand-Anything`, `career-ops`, `morluto/rea`, `gstack`, `caveman`, `claude-mem`, `headroom`, `gsd-core`, `ui-ux-pro-max`, `taste-skill`, `archify`, `impeccable`, `anthropics/skills`, `OpenMontage`).", "piste_inter_intelligences": "Base de référence vérifiée (21 dépôts confirmés live par API GitHub) couvrant planification, compression tokens, graphe code, veille et design."}, {"id": "sel99_35", "index": 35, "filename": "Contrôle tes vidéos IA comme un réalisateur, sans maîtriser Blender ! 🤯Arrête de laisser lIA d.mp4", "duration_sec": 49.9, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Génération Scène Python Blender + Rendu IA", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Claude Opus 5.5 génère en Python une scène Blender de référence (planeur au-dessus de canyons rouges, 12s 9:16) ensuite injectée dans `MAGI-2` sur Higgsfield Video Arena pour obtenir un vol réaliste sans savoir modéliser manuellement dans Blender.", "piste_inter_intelligences": "L’IA écrit le script géométrique `bpy` -> caméra exacte garantie -> rendu IA ou WebGL derrière."}, {"id": "sel99_36", "index": 36, "filename": "Day18+19+20 Probably the most complex TouchDesigner project we have ever made. 🧠Reconstructed a.mp4", "duration_sec": 42.73, "resolution": "720x1280", "fps": 30.0, "rayonnage": "personnages", "categorie": "Visualisation IRM Cérébrale & Tracking Mains TouchDesigner", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Reconstruction TouchDesigner d’activations cérébrales émotionnelles basées sur l’atlas anatomique `MNI-ICBM2009c` / `CerebA` (réf. DOI `10.1162/jocn.2009.21366`) manipulée en direct par suivi gestuel et oculaire.", "piste_inter_intelligences": "Approche scientifique rigoureuse d’interface neuro-anatomique 3D pilotée sans contrôleur physique."}, {"id": "sel99_37", "index": 37, "filename": "Design concept- bringing coastal observation to life. 🌊Saltmere’s design draws inspiration from.mp4", "duration_sec": 59.0, "resolution": "1280x720", "fps": 30.0, "rayonnage": "interactions", "categorie": "Direction Artistique & Télémétrie Atmosphérique", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Concept web `Saltmere` d’observatoire côtier : hero 3D temps réel sur forêt brumeuse, cartes vitrées sobrement contrastées (`Live Tidal Readings`, `Seasonal Bloom Cycles`, `Water Chemistry Tools`), grille technique sombre épurée.", "piste_inter_intelligences": "Modèle d’équilibre entre richesse 3D et lisibilité typographique irréprochable pour un tableau de bord technique KAMI."}, {"id": "sel99_38", "index": 38, "filename": "Digital Rain Ring#jewelry #ring #contemporaryart #design #wearableart.mp4", "duration_sec": 9.63, "resolution": "720x1280", "fps": 30.0, "rayonnage": "architecture_chateau", "categorie": "Micro-Écran Portable Wearable", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Bague métallique miniature intégrant un micro-afficheur matrice affichant une pluie numérique verte façon Matrix en mouvement.", "piste_inter_intelligences": "Curiosité hardware wearable démontrant l’esthétique minimaliste d’un mini-terminal embarqué."}, {"id": "sel99_39", "index": 39, "filename": "Dont find time to post recently so here is a quick video of Volute rendered in Soleil. Volute i.mp4", "duration_sec": 44.73, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Simulation Volumétrique Feu & Fumée (Soleil)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Simulation fluide/volumétrique temps réel `Volute` dans le moteur `Soleil` : panache incandescent noir et rouge orangé piloté interactivement à la souris.", "piste_inter_intelligences": "Inspiration de rendu corps noir et advection fluide pour effets d’énergie Nexus / Forge."}, {"id": "sel99_40", "index": 40, "filename": "Every keystroke is a hammer blow on a shield- a weak password cracks it red, a strong one turns .mp4", "duration_sec": 17.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "interactions", "categorie": "Bouclier 3D Réactif Force Mot de Passe", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Password Strength Login (`WARDLANE`) : bouclier 3D sous dôme hexagonal ; chaque frappe agit comme un coup de marteau (fissure rouge si faible, rotation complète sous dôme émeraude et onde au sol à 100%).", "piste_inter_intelligences": "Mécanique de validation progressive ludique à base de timeline GSAP + dôme filaire."}, {"id": "sel99_41", "index": 41, "filename": "Every release like this is a genuine win for the opensource community, I’m literally so happy th.mp4", "duration_sec": 34.17, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "WebGPU Agent-First (`vercel-labs/vgpu`)", "qualification": "verifie", "duplicate_of": null, "resume_visuel": "Annonce open-source de `vercel-labs/vgpu` (`vgpu.sh`, 2 820★ MIT) : bibliothèque WebGPU conçue pour les agents, utilisable en navigateur ou headless Node.js / CI CPU avec modules `.wgsl` réutilisables (fluides, instancing 125k cubes, océan FFT, prisme diffraction).", "piste_inter_intelligences": "Découverte majeure pour l’Ouvrage #01 & #02 : permet de tester nos shaders `.wgsl` automatiquement en CI sans fenêtre GPU humaine."}, {"id": "sel99_42", "index": 42, "filename": "Fable 5.2 + @arcads_ai MCP is impressiveThis is what Claude Code can build with Blender and Seed.mp4", "duration_sec": 29.92, "resolution": "720x1280", "fps": 24.0, "rayonnage": "geometrie_pliage", "categorie": "Blender + MCP `@arcads_ai` + Seedance 2.5", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Claude Fable 5.2 construit une prévis côtière basse définition dans Blender (avenue, palmiers, cabriolet, héliport) pilotée via `@arcads_ai` MCP et stylisée plan pour plan en vidéo photoréaliste via `Seedance 2.5`.", "piste_inter_intelligences": "Pipeline complet IA -> scène 3D paramétrique -> serveur MCP -> rendu cinématique cohérent."}, {"id": "sel99_43", "index": 43, "filename": "Fable 5.2 vs GPT-6.2 Astra vs Opus 5.5 vs GPT-6.2 Sol 🌋Astra vs Fable 5.2 was really hard to pi.mp4", "duration_sec": 25.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Benchmark Three.js Volcan & Lave", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Quatre scènes Three.js d’île volcanique en éruption avec coulée de lave émissive, fumée et vagues : Fable 5.2 ($41,11 / 2h42m), Opus 5.5 ($32,46 / 3h42m), GPT-6.2 Astra ($10,19 / 43m54), GPT-6.2 Sol ($2,99 / 44m04).", "piste_inter_intelligences": "Le rapport qualité/prix de `GPT-6.2 Sol` ($2,99) et la fidélité lumineuse d’`Astra` ($10,19) ressortent nettement."}, {"id": "sel99_44", "index": 44, "filename": "Five shader planets ride a tilted orbit as a navigation rail. Hit Next or drag and the orbit swi.mp4", "duration_sec": 17.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Carrousel Orbital Planètes Shader 3D (`Orbitwell`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Orbital Nav Rail : 5 planètes shader (`Cinder`, `Mire`, `Marina`, `Glacia`, `Veil`) sur orbite inclinée. Le code révèle `acc = (target - pos) * 42 - vel * 9`, `pow(.02, dt)`, `wrapD` et vecteur lumière `Lvec` réactif au pointeur.", "piste_inter_intelligences": "Code exact porté et testé dans notre nouvel `atlas-engine.mjs` (Ouvrage #02) pour le sélecteur de dimensions planétaires de KAMI."}, {"id": "sel99_45", "index": 45, "filename": "GPT-6.2 Astra vs Fable 5.2 vs Opus 5.5 vs GPT-6.2 Sol 🌊Its always kind of hard to create real .mp4", "duration_sec": 25.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Benchmark Three.js Vague Tubulaire Déferlante", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Rendu WebGL d’un rouleau océanique translucide avec surfeur et côtes montagneuses : GPT-6.2 Astra ($12,52 / 46m54), Fable 5.2 ($74,26 / 2h07m57), Opus 5.5 ($34,51 / 2h43m25), GPT-6.2 Sol ($3,26 / 39m54).", "piste_inter_intelligences": "Technique de déformation paramétrique de crête de vague + transmission sous-marine."}, {"id": "sel99_46", "index": 46, "filename": "GPT-6.2 Astra vs Fable 5.2 🌊The movement of the stingray is incredible! 😱Even in Three.js. Im.mp4", "duration_sec": 25.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Benchmark Three.js Ruines Immergées & Raie Manta", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Comparatif GPT-6.2 Astra ($9,02 / 41m52) vs modèle à $37,19 / 2h37m56 : animation squelettique/ondulatoire fluide d’une raie tachetée traversant des arches gréco-romaines immergées avec caustiques.", "piste_inter_intelligences": "Méthode d’animation d’ailes/nageoires sinusoïdales pondérées par distance au corps en vertex shader ou skinning."}, {"id": "sel99_47", "index": 47, "filename": "GPT-6.2 Astra vs GPT-6.2 Sol vs Fable 5.2 vs Opus 5.5 🚡Once again, GPT-6.2 Astra takes it on ev.mp4", "duration_sec": 25.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Benchmark Three.js Téléphérique & Cascades", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Comparatif 4 modèles sur canyon alpin, cascade et cabine rouge sur câble : GPT-6.2 Sol ($1,62 / 38m), Astra ($10,10 / 48m), Opus 5.5 ($27,53 / 2h17m), Fable 5.2 ($136,66 / 2h42m).", "piste_inter_intelligences": "Écart de coût extrême (84x entre Sol et Fable) pour une scène 3D extérieure complète."}, {"id": "sel99_48", "index": 48, "filename": "GPT-6.2 Sol is way better than Claude Opus 5.5 at chess.mp4", "duration_sec": 99.1, "resolution": "1280x720", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Match d’Échecs Évalué par Stockfish Profondeur 20", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Partie analysée coup par coup : GPT-6.2 Sol (Blancs, 92,9% de précision) bat Claude Opus 5.5 (Noirs, 90,3%, gaffe 27...Qc3 et fou en prise 37...Ke7) par échec et mat en 52 coups.", "piste_inter_intelligences": "Mesure objective de planification tactique multi-tours sur jeu à information complète."}, {"id": "sel99_49", "index": 49, "filename": "GPT-6.2 Sol vs Opus 5.5 🛩️GPT-6.2 Sol is just insane. 🤯Its over 15x cheaper and over 5x faste.mp4", "duration_sec": 25.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Benchmark Three.js Hydravion & Réflexion Planaire", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Hydravion survolant un fjord entouré de cascades avec miroir d’eau réaliste : GPT-6.2 Sol ($2,07 / 30m47) vs Claude Opus 5.5 ($31,85 / 2h45m42), soit ~15x moins cher et ~5x plus rapide.", "piste_inter_intelligences": "Démontre l’intérêt de la réflexion miroir planaire en shader sur lacs alpins en WebGL léger."}, {"id": "sel99_50", "index": 50, "filename": "Hitting usage walls inside ChatGPT Plus or paying extra for specialized coding environments just.mp4", "duration_sec": 46.33, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Wrapper CLI sur Abonnement Web (Point de Vigilance)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Outil open-source présenté par `@globalaiteam` promettant un accès CLI illimité via session ChatGPT Plus sans facturation API séparée.", "piste_inter_intelligences": "Avertissement éthique et technique pour KAMI : éviter tout pont détournant les conditions d’utilisation ou tokens OAuth d’un fournisseur ; privilégier API officielles, modèles locaux ou heuristiques sans LLM."}, {"id": "sel99_51", "index": 51, "filename": "Hover a nav item and a sheet of glass shatters into the mega-menu columns; a link flies the came.mp4", "duration_sec": 16.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_102", "qualification": "doublon", "duplicate_of": "manifeste_105:res_102", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_102` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_102` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_52", "index": 52, "filename": "How it feels being able to explain backpropagation, gradient descent, loss function, learning ra.mp4", "duration_sec": 10.43, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Synthèse Visuelle Fondamentaux Deep Learning", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Clip court humoristique sur la maîtrise conceptuelle de la rétropropagation, descente de gradient, fonction de perte et learning rate.", "piste_inter_intelligences": "Rappel culturel IA grand public ; pas d’implémentation exploitable."}, {"id": "sel99_53", "index": 53, "filename": "How to make shots juicy.mp4", "duration_sec": 52.17, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Anatomie de l’Impact (\"How to make gunfire punchy\")", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Décomposition claire en 7 phases d’un retour cinétique percutant : (1) Tir avec recul et flash dès la même image, (3) Impact avec squash & knockback, (5) Particules, (6) Design sonore multicouche (crack/whiz/thud/ping), (7) Hitstop puis projection.", "piste_inter_intelligences": "Règle d’or de réponse zéro-latence (frame 0) pour toute action utilisateur critique dans KAMI."}, {"id": "sel99_54", "index": 54, "filename": "I asked Claude to build a website for a synthetic crystal lab, then watched it put LATTICE toget.mp4", "duration_sec": 43.47, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Atelier Synthèse Cristalline LATTICE", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Claude génère en direct le site d’un laboratoire de cristaux synthétiques (`LATTICE · Grown, atom by atom`) combinant un cristal 3D réfractif rotatif en héros, 5 chambres de croissance en barres temps réel et simulation interactive.", "piste_inter_intelligences": "Inspiration directe pour une interface de laboratoire cristallin dans le Secteur 03 (Cristaux & Fragments)."}, {"id": "sel99_55", "index": 55, "filename": "I gave four Claude models the same prompt- build a voxel city that builds itself.Top to bottom- .mp4", "duration_sec": 12.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Benchmark 4 Modèles Claude : Ville Voxel Auto-Construite", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Comparatif sur une même île voxel : Haiku 5.5 ($0,50 / 18m02), Sonnet 5.5 ($2,12 / 14m01, grande roue et lumières nocturnes réussies), Opus 5.5 ($5,14 / 25m58), Fable 5.2 ($12,35 / 45m22, densité maximale).", "piste_inter_intelligences": "Point de bascule qualité/coût net sur `Sonnet` ($2,12) pour le prototypage Three.js rapide."}, {"id": "sel99_56", "index": 56, "filename": "I let Claude Code run non-stop for 96 hours to build this entire interactive 3D Rome web applica.mp4", "duration_sec": 19.0, "resolution": "720x1280", "fps": 24.0, "rayonnage": "geometrie_pliage", "categorie": "Application Web Rome 3D Interactive (Run 96h)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Exécution autonome prolongée de Claude Code (96h annoncées) produisant une vue 3D interactive de Rome centrée sur le Colisée et les îlots urbains environnants.", "piste_inter_intelligences": "Référence de streaming de tuiles urbaines 3D et de sessions agents longue durée à points de reprise."}, {"id": "sel99_57", "index": 57, "filename": "J’ai demandé à une IA de faire mon métier.Une minute pour expliquer à Claude Fable 5.2 ce que je.mp4", "duration_sec": 64.72, "resolution": "720x1280", "fps": 25.0, "rayonnage": "architecture_chateau", "categorie": "Routage PCB KiCad Assisté par Claude Fable 5.2", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Le créateur `@Emakerz` explique son métier d’électronicien à Claude Fable 5.2 et inspecte le circuit imprimé `.kicad_pcb` généré (`Thread C6 rev A`, zone antenne, pistes cuivre) avant commande usine.", "piste_inter_intelligences": "Montre la faisabilité de co-design hardware sous contrôle humain et vérification DRC stricte obligatoire."}, {"id": "sel99_58", "index": 58, "filename": "L’IA a trouvé la preuve de l’hypothèse de Riemann 🤯Le 20 novembre 2026, le mathématicien Levent.mp4", "duration_sec": 82.9, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Annonce Preuve Hypothèse de Riemann & Lean (Non Vérifié)", "qualification": "revendication_non_verifiee", "duplicate_of": null, "resume_visuel": "Vidéo évoquant une annonce du 20 novembre 2026 attribuée à Levent Alpöge concernant une preuve en Lean de l’hypothèse de Riemann assistée par Claude, affichant explicitement \"Vérification : en cours...\".", "piste_inter_intelligences": "AVERTISSEMENT ÉPISTÉMIQUE STRICT : en mathématiques formelles, aucune preuve non validée par vérification machine complète Lean + revue par les pairs ne doit être relayée comme acquise."}, {"id": "sel99_59", "index": 59, "filename": "Microsoft’s new AI model ❌doesn’t write answers. ✅It makes decisions.𝗘𝘅𝗮𝗺𝗽𝗹𝗲𝘀💬 Social m.mp4", "duration_sec": 8.7, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Modèle de Décision Ultra-Léger (Microsoft Decision 1.1)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Présentation à Microsoft Ignite d’un modèle spécialisé `MICROSOFT-DECISION-1.1` qui ne rédige pas de prose mais répond par classe binaire/catégorielle multimodale (`yes`/`no`, `damaged`/`not damaged`), annoncé 200x moins cher qu’un grand modèle généraliste.", "piste_inter_intelligences": "Patron idéal de routage et filtrage rapide en cascade : remplacer les appels LLM génératifs par des classifieurs légers ou règles déterministes."}, {"id": "sel99_60", "index": 60, "filename": "My 1v1 type #viral #animation #stickman #basket.mp4", "duration_sec": 69.1, "resolution": "576x576", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Chorégraphie Stickman 1v1 & Impact Frames", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Combat/duel de basket stickman riche en speedlines rouges horizontales, smear extrêmes et flash d’impact noir inversé en apothéose.", "piste_inter_intelligences": "Référence d’exagération et de contraste noir/blanc à haute vitesse pour l’acting 2D."}, {"id": "sel99_61", "index": 61, "filename": "My boyfriend- Im not scared of anything. Also him during horror movies- 😂🤷_♀️ - Follow @cou.mp4", "duration_sec": 13.43, "resolution": "720x1280", "fps": 30.0, "rayonnage": "hors_sujet", "categorie": "Hors Sujet · Divertissement / Mème", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Mème couple / film d’horreur sans contenu technique.", "piste_inter_intelligences": "Classé hors sujet de veille technique/IA/3D et exclu des recommandations opérationnelles."}, {"id": "sel99_62", "index": 62, "filename": "Neomas #obsidian #notion #secondbrain #apprentissage #jarvis.mp4", "duration_sec": 16.9, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Graphe Planétaire Second Cerveau (`Neomas`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Visualisation orbitale 3D interactive reliant notes Obsidian et bases Notion en nébuleuse sphérique multicouche manipulable à la souris.", "piste_inter_intelligences": "Concept visuel frère de la Porte de Babylone 3D : explorer des milliers de fiches comme une constellation gravitationnelle."}, {"id": "sel99_63", "index": 63, "filename": "Never poke a random e floating in the void.Watch until 0-35 in 2K 60fps with headphones.Built .mp4", "duration_sec": 38.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Narration Mathématique & Hypercube (`@Dr.Graph`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Animation 2K 60fps audio-réactive : un bonhomme bâton touche la constante `e` flottante et déclenche un colosse composé d’équations de Maxwell (`∇×B`), intégrales, hypercube 4D rotatif et mandala `Ω∞`.", "piste_inter_intelligences": "Modèle de mise en scène visuelle de formules abstraites pour les fiches pédagogiques du Château."}, {"id": "sel99_64", "index": 64, "filename": "New updates dropped by @github universe 👾 what are your honest takesComment ‘ github ’ for the upda.mp4", "duration_sec": 12.17, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Copilot Automations (GitHub Universe)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Extrait de conférence GitHub Universe montrant l’interface d’automatisations d’agents intégrées au flux dépôt/issues.", "piste_inter_intelligences": "Actualité d’automatisation de flux GitHub (rappel de l’importance des approbations explicites)."}, {"id": "sel99_65", "index": 65, "filename": "Next Level - Ink Dragon 🐉A skeleton dragon made of ink and bone, in pure HTML, CSS and JS. 🦴 B.mp4", "duration_sec": 23.93, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Dragon d’Encre Procédural en Pur HTML/CSS/JS", "qualification": "observe", "duplicate_of": null, "resume_visuel": "`Ink Dragon V1` (`Pixelvault_io`) : dragon squelettique articulé à ailes membraneuses et traînée d’encre humide sur papier washi qui s’évapore puis éclate en pétales de cerisier, avec palette CSS moderne `oklch()` / `color-mix(in oklab, ...)`.", "piste_inter_intelligences": "Directement applicable au Château Papier / Dimension Sakura : cinématique de colonne vertébrale implémentée en math pure dans `atlas-engine.mjs`."}, {"id": "sel99_66", "index": 66, "filename": "One hungry python. One clever otter. One VERY confused eagle. 🦦🐍🦅💥This otter thought he was .mp4", "duration_sec": 29.63, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Cohérence Multi-Plans par Planches de Référence", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Workflow `DeeVid AI` pour maintenir un personnage constant dans une vidéo longue : génération préalable de turnaround multi-angles (loutre, python, aigle) + découpage minuté seconde par seconde.", "piste_inter_intelligences": "Règle clé d’incarnation constante pour Joanna : ne jamais générer de plan isolé sans feuille de modèle multi-angles."}, {"id": "sel99_67", "index": 67, "filename": "Part 2 - Sukunas Blade Reaches Gojo - 🔥🥶 Gojo Vs SukunaJjk Fan Animation 🔥#jujutsukaisen #ju.mp4", "duration_sec": 90.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_049", "qualification": "doublon", "duplicate_of": "manifeste_105:res_049", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_049` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_049` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_68", "index": 68, "filename": "Physics vs. Mathematics. Full animated battle.Physics bends gravity to 2,400 m-s^2, spawns 24 qu.mp4", "duration_sec": 113.07, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Bataille Animée Physique vs Mathématiques", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Court-métrage d’action opposant concepts physiques (gravité à `2 400 m/s²`, anneaux planétaires) et opérateurs différentiels (`∂`, limites, plans vectoriels) jusqu’à l’explosion blanche finale.", "piste_inter_intelligences": "Inspiration de storytelling scientifique et effets d’échelle cosmique."}, {"id": "sel99_69", "index": 69, "filename": "Quelquun vient de créer le skill Claude le plus puissant que jaie jamais vu, mais personne ne .mp4", "duration_sec": 47.1, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Méta-Skill de Découverte Dynamique (`find-skills`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Concept `find-skills` : un agent interroge dynamiquement une \"Banque de Skills\" selon la tâche active pour charger uniquement les instructions utiles sans alourdir son prompt système initial.", "piste_inter_intelligences": "Exact équivalent conceptuel de `gate_of_babylon.mjs search` : chargement paresseux de connaissances au lieu d’un méga-prompt statique."}, {"id": "sel99_70", "index": 70, "filename": "Really cool repo for markerless motion capture. It captures movement in great detail, including .mp4", "duration_sec": 11.9, "resolution": "720x1280", "fps": 30.0, "rayonnage": "personnages", "categorie": "Motion Capture Sans Marqueurs vers Rig Blender", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Démonstration d’un outil de capture de mouvement monocular vidéo -> squelette 3D complet recalé au sol (`Floor`, `Root`, `Hands`) dans Blender à partir d’une simple vidéo smartphone en extérieur.", "piste_inter_intelligences": "Piste concrète pour capturer des mouvements réels de référence pour le personnage Joanna Genesis sans combinaison mocap."}, {"id": "sel99_71", "index": 71, "filename": "Repo for my builds!!! You can find them here! Or soon! Link in bio. Repo.augmaimaginarium.com an.mp4", "duration_sec": 25.83, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Galerie 3D de Projets & Globe Filaire (`AUGMA`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Interface `repo.augmaimaginarium.com` : carrousel 3D en perspective de cartes vitrées rouges sur fond cosmos noir + globe filaire de télémétrie géolocalisée.", "piste_inter_intelligences": "Alternative sombre élégante pour présenter les prototypes du Bureau des Missions."}, {"id": "sel99_72", "index": 72, "filename": "Robotics Ecosystem 2027 — All-in-One ROS2 Workflow UI ⚡Most ROS2 tools visualize data, but still.mp4", "duration_sec": 24.2, "resolution": "720x1280", "fps": 30.0, "rayonnage": "architecture_chateau", "categorie": "Interface Unifiée Workflow ROS2 (`Robotics 2027`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Environnement de développement robotique tout-en-un : lancement d’un fichier `.launch.py` au clic droit, graphe d’inspection des nœuds/topics (`JointState`, bande passante) et viewer 3D intégré.", "piste_inter_intelligences": "Ergonomie de supervision multi-processus directement transposable au monitoring de nos agents/collecteurs."}, {"id": "sel99_73", "index": 73, "filename": "Shattered glass hero in React- the title is broken across 16 glass shards 🪟Every shard tilts an.mp4", "duration_sec": 8.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Hero Verre Brisé en 16 Éclats React (`BrokenByDesign`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Composant `<BrokenByDesign title=\"broken by design.\" sound={true} interactive={true} />` (`@guglielmo.dev` / `21st.dev`) : titre fragmenté sur 16 éclats de verre inclinables individuellement au curseur avec reflets de bord et retour sonore.", "piste_inter_intelligences": "Complète `res_102` (Voronoi Shatter) avec une API React déclarative et géométrie polyédrique calculée dans `atlas-engine.mjs`."}, {"id": "sel99_74", "index": 74, "filename": "Si Claude te donne de mauvaises réponses, fais combattre cent versions de Claude.Arena lance jus.mp4", "duration_sec": 33.53, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Critique Adversariale `/arena` (100 Versions en Duel)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Commande `/arena` organisant un tournoi par élimination directe de 100 puis 50 duels évalués par juge IA pour extraire une réponse supérieure — avec avertissement explicite : \"ça consomme beaucoup\".", "piste_inter_intelligences": "Pattern réservé exclusivement aux décisions critiques irréversibles ; interdit sur les boucles routinières H24 afin de préserver les quotas."}, {"id": "sel99_75", "index": 75, "filename": "Sukuna vs Jujutsu kaisen....1997년 개봉한 영화 Titanic은 잭과 로즈의 운명적인 사랑을 통해 비극 속에서도 오래 남는 감정의 깊이를 보여주는.mp4", "duration_sec": 117.13, "resolution": "1020x576", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_057", "qualification": "doublon", "duplicate_of": "manifeste_105:res_057", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_057` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_057` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_76", "index": 76, "filename": "TVアニメ 『佐々木とピーちゃん Season2』 第1 話は1時間スペシャル! 新キャラクターのキャストが解禁! さらにOP主題歌&メインPVも公開!.mp4", "duration_sec": 54.53, "resolution": "720x720", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_058", "qualification": "doublon", "duplicate_of": "manifeste_105:res_058", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_058` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_058` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_77", "index": 77, "filename": "This automated strategy returned +682� vs +131� for buy and hold.Vesper is an automated intraday.mp4", "duration_sec": 16.5, "resolution": "720x1280", "fps": 30.0, "rayonnage": "interactions", "categorie": "Surface Paramétrique 3D & Courbe Quantitative (`Vesper`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Visualisation 3D d’une surface de distribution multi-paramètres couplée à une courbe de performance cumulée (domaine trading quantitatif intraday).", "piste_inter_intelligences": "Référence visuelle de graphique de surface 3D multivariée (hors tout conseil financier)."}, {"id": "sel99_78", "index": 78, "filename": "This describes a quantitative market-making and arbitrage strategy for Polymarkets short-term B.mp4", "duration_sec": 21.7, "resolution": "720x900", "fps": 30.0, "rayonnage": "interactions", "categorie": "Tableau de Bord Polyédrique Multi-Panneaux", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Interface analytique haute densité centrée autour d’une sphère géodésique de nœuds lumineux reliés à des histogrammes et courbes Monte Carlo (contexte Polymarket).", "piste_inter_intelligences": "Modèle d’affichage matriciel dense et sphère d’état en temps réel (usage visuel uniquement)."}, {"id": "sel99_79", "index": 79, "filename": "This is how I made my agents native browser use so fast and efficient.mp4", "duration_sec": 36.63, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Rétro-Ingénierie HTTP Automatisée (`goodnight000/api-anything`)", "qualification": "verifie", "duplicate_of": null, "resume_visuel": "Dépôt `goodnight000/api-anything` (4 176★ MIT) : inspecte les requêtes réseau du frontend d’une app web pour convertir une navigation agent lente (41,6s -> 21,1s) en appels HTTP structurés auto-réparants.", "piste_inter_intelligences": "Très utile pour optimiser nos connecteurs API légitimes ou flux internes KAMI (toujours dans le respect strict des CGU et robots.txt)."}, {"id": "sel99_80", "index": 80, "filename": "Tierlist des meilleures métriques #trading #finance #tradingfr.mp4", "duration_sec": 131.7, "resolution": "720x1280", "fps": 30.0, "rayonnage": "interactions", "categorie": "Typographie Mathématique Animée (Sharpe / Espérance)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Tier-list animée comparant Win Rate (`F`), PnL total (`D`), Espérance & Drawdown Max (`B`), Sharpe Ratio & T-Stat (`A`) et Deflated Sharpe (`S`) avec formules LaTeX nettes sur fond sombre.", "piste_inter_intelligences": "Inspirant pour évaluer honnêtement la robustesse statistique des agents de veille (précision vs faux positifs vs variance)."}, {"id": "sel99_81", "index": 81, "filename": "Tu lui montres une animation, et Claude la refait en code.Ça sappelle Reanimate, et cest un sk.mp4", "duration_sec": 47.37, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Rétro-Ingénierie d’Animations Vidéo (`NiazMorshed2007/reanimate`)", "qualification": "verifie", "duplicate_of": null, "resume_visuel": "Skill Claude Code open-source (`3 085★ MIT`) qui découpe une vidéo image par image (`frame 52/96`), mesure rotation, translation, opacité, flou et courbes `cubic-bezier(...)`, recode l’animation puis vérifie la parité visuelle côte à côte (`Original` vs `Copie`).", "piste_inter_intelligences": "Outil exceptionnel pour industrialiser l’extraction mathématique de nos futures archives vidéo de référence animation et UI."}, {"id": "sel99_82", "index": 82, "filename": "Un modèle de 284 milliards de paramètres sur un simple processeur, sans carte graphique  Cest c.mp4", "duration_sec": 25.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "LLM 284B sur Simple CPU sans GPU (`synchopate/llama-modchip`)", "qualification": "verifie", "duplicate_of": null, "resume_visuel": "Dépôt `synchopate/llama-modchip` (1 455★ Apache-2.0) : exécute `DeepSeek-V4-Flash` 284,33B en 56,56 Go DDR5 (`Q2_0`/`SwiGLU-H2`) sans carte graphique à 10,7–14,7 tok/s grâce à un dépaqueteur AVX-512BW BMI2+SWAR branchless et pont `./modchip claude`.", "piste_inter_intelligences": "Prouve la viabilité d’une souveraineté IA locale sur station de travail CPU sans dépendance GPU coûteuse ou quotas cloud."}, {"id": "sel99_83", "index": 83, "filename": "Video by marcocido.mp4", "duration_sec": 76.88, "resolution": "1920x1080", "fps": 24.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_064", "qualification": "doublon", "duplicate_of": "manifeste_105:res_064", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_064` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_064` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_84", "index": 84, "filename": "Walk through a forest made of 70,000 letters.The wired wood from my myconet parallax pack- six l.mp4", "duration_sec": 15.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_105", "qualification": "doublon", "duplicate_of": "manifeste_105:res_105", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_105` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_105` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_85", "index": 85, "filename": "We mistake the familiar for the absolute, forgetting how little of infinity we have seen. •••••#.mp4", "duration_sec": 10.83, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Océan Astral & Baleines Lumineuses", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Vue zénithale sur baleines évoluant au-dessus d’une nébuleuse turquoise scintillante.", "piste_inter_intelligences": "Référence poétique de profondeur verticale et palette abyssale pour Dark Kami."}, {"id": "sel99_86", "index": 86, "filename": "Your name prints on a paper sheet as you type, every step folds it, and Launch turns it into a p.mp4", "duration_sec": 18.0, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Feuille d’Inscription & Pliage Avion Origami (`Foldwell`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "DEV3 (`dev3.tech`) Paper Fold Sign-up : la frappe imprime le nom sur une feuille 3D ; chaque étape plie le papier ; `Launch` le transforme en avion origami décollant avec rafale `confettiBurst` (`THREE.InstancedMesh` + `THREE.Quaternion`).", "piste_inter_intelligences": "Incontournable pour **Joanna Paper** : algorithme de pliage progressif intégré à `atlas-engine.mjs`."}, {"id": "sel99_87", "index": 87, "filename": "a silly little eye (abridged).mp4", "duration_sec": 7.97, "resolution": "720x1280", "fps": 30.0, "rayonnage": "architecture_chateau", "categorie": "Oculaire Cyborg à Micro-Affichage Programmé", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Prototype cosplay/électronique combinant monocle mécanique imprimé et petit écran circulaire animé monté devant l’œil.", "piste_inter_intelligences": "Piste créative hardware/props liant optique et affichage embarqué."}, {"id": "sel99_88", "index": 88, "filename": "ascii art with python 🦋repo in discordfollow @edjonesai if you like software#ascii #python #art.mp4", "duration_sec": 9.23, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Papillon Morpho Animé ASCII Python (`@edjonesai`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Animation terminal temps réel d’un papillon bleu irisé battant des ailes entièrement rendue en caractères ASCII colorisés TrueColor via Python.", "piste_inter_intelligences": "Idée légère d’easter-egg console ou terminal pour l’interface CLI du Bureau Nexus."}, {"id": "sel99_89", "index": 89, "filename": "bombo kick @higgsfield.ai #HiggsfieldCreator #bomboclat #animation #3danimation #whatif #hypothe.mp4", "duration_sec": 98.63, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Échelle Cinétique Exponentielle 3D (`100 J -> 55 TJ`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Animation 3D illustrant la progression exponentielle d’énergie d’impact de 100 Joules jusqu’à 55 billions de Joules à travers une ville destructible.", "piste_inter_intelligences": "Mise en scène claire de grandeurs physiques croissantes par changements d’échelle caméra."}, {"id": "sel99_90", "index": 90, "filename": "e vs pie- Part 5.mp4", "duration_sec": 179.2, "resolution": "720x1280", "fps": 30.0, "rayonnage": "animation_24ips", "categorie": "Vulgarisation Visuelle d’Euler (`e^(iπ) + 1 = 0`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Suite narrative mettant en scène les constantes `π`, `θ` et `e^(iθ)` sur le cercle trigonométrique complexe.", "piste_inter_intelligences": "Approche de personnification d’équations mathématiques utile en médiation scientifique."}, {"id": "sel99_91", "index": 91, "filename": "interactive point cloud controlled by hand gestures made with #mediapipe #touchdesigner #digital.mp4", "duration_sec": 20.67, "resolution": "720x1280", "fps": 30.0, "rayonnage": "personnages", "categorie": "Nuage de Points Contrôlé par Gestes (`MediaPipe` + TouchDesigner)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Webcam lisant les gestes des doigts via MediaPipe pour écarter, pincer et traverser un nuage de points 3D végétal vert émeraude en temps réel sous TouchDesigner.", "piste_inter_intelligences": "Transposable directement en navigateur via `@mediapipe/tasks-vision` + Three.js Points sans aucun gant ni manette."}, {"id": "sel99_92", "index": 92, "filename": "this is fcking gold. Anthropic pays its engineers 6 figures to build these Claude configs. then .mp4", "duration_sec": 21.0, "resolution": "720x900", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Cartographie des 1 058 Agent Skills GitHub (`Altair AI`)", "qualification": "verifie", "duplicate_of": null, "resume_visuel": "Graphe interactif regroupant 9 grands dépôts officiels totalisant > 689 skills : `anthropics/skills` (203k★), `anthropics/knowledge-work-plugins` (37k★), `vercel-labs/agent-skills` (35k★), `huggingface/skills` (11k★), `NVIDIA/skills` (4,3k★), `cloudflare/skills` (3,5k★), `awslabs/cli-agent-orchestrator` (1,8k★).", "piste_inter_intelligences": "Carte de standardisation mondiale des `SKILL.md` sur laquelle s’aligne déjà l’architecture Antigravity & KAMI."}, {"id": "sel99_93", "index": 93, "filename": "will mappa cook.mp4", "duration_sec": 91.97, "resolution": "720x1280", "fps": 30.0, "rayonnage": "doublon", "categorie": "Doublon exact de manifeste_105:res_095", "qualification": "doublon", "duplicate_of": "manifeste_105:res_095", "resume_visuel": "Doublon cryptographique SHA-256 exact de `manifeste_105:res_095` déjà analysé dans le Secteur 07 / 14.", "piste_inter_intelligences": "Aucune ré-extraction nécessaire : consulter l’entrée existante `manifeste_105:res_095` et `Ouvrage_01_Liquid_Glass` le cas échéant."}, {"id": "sel99_94", "index": 94, "filename": "限界まで叫んで歌った「少女A」🥺💧#cover #少女a #ボカロ #歌ってみた #vocaloid #singing.mp4", "duration_sec": 32.32, "resolution": "720x1280", "fps": 25.0, "rayonnage": "hors_sujet", "categorie": "Hors Sujet · Chant / Cover Vocaloid", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Reprise musicale chantée (\"Shoujo A\") sans composante logicielle ou 3D.", "piste_inter_intelligences": "Classée hors sujet technique et signalée comme telle dans l’index."}, {"id": "sel99_95", "index": 95, "filename": "🇹🇯 Bringing a new digital experience to Somon Air. ✈️A modern mobile app concept designed to m.mp4", "duration_sec": 30.7, "resolution": "720x1280", "fps": 30.0, "rayonnage": "geometrie_pliage", "categorie": "Sélection 3D de Siège en Vol Flutter/Dart (`Somon Air`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Concept d’application mobile Flutter montrant le code Dart (`seat_map_screen.dart`) pilotant un avion 3D au-dessus des nuages dont la caméra plonge jusque dans la vue hublot du siège choisi.", "piste_inter_intelligences": "Preuve que les transitions caméra \"macro -> intérieur\" fonctionnent aussi nativement sur mobile Flutter."}, {"id": "sel99_96", "index": 96, "filename": "🌌 Thousands of Particles. One Magical Bloom✨What if thousands of tiny particles could create so.mp4", "duration_sec": 53.83, "resolution": "720x1280", "fps": 30.0, "rayonnage": "matieres_lumiere", "categorie": "Solveur Particules Galaxie -> Lotus (`COSMIC BLOOM` Python)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Code Pygame/NumPy affiché à l’écran (`N_R = 1600`, couche particules demi-résolution + couche halo/bloom additive) transformant une galaxie spirale en fleur de lotus dorée puis bleu glacier.", "piste_inter_intelligences": "Modèle mathématique de transition spirale logarithmique -> rosace phyllotactique porté dans `atlas-engine.mjs`."}, {"id": "sel99_97", "index": 97, "filename": "👀Elle na plus besoin de manette !.mp4", "duration_sec": 101.76, "resolution": "720x1280", "fps": 25.0, "rayonnage": "personnages", "categorie": "Interface Cerveau-Machine EEG Non Invasive (`@perrkaryal`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Reportage sur l’utilisation d’un casque EEG grand public à électrodes enregistrant l’activité corticale afin de déclencher des commandes complexes dans Elden Ring et Rocket League sans manette.", "piste_inter_intelligences": "Vérification visuelle importante : il s’agit bien de BCI électroencéphalographique (EEG), et non de simple suivi caméra."}, {"id": "sel99_98", "index": 98, "filename": "🚀 This AI created this card reader for me!🤖 Comment PCB and we’ll send you the link!Imagine cr.mp4", "duration_sec": 21.37, "resolution": "720x1280", "fps": 30.0, "rayonnage": "architecture_chateau", "categorie": "Lecteur de Carte NFC Créé par IA (`BuildPCB`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Chaîne complète démontrée par `BuildPCB` : conception d’un lecteur NFC sans contact par IA, vue 3D bicouche avec antenne bobine carrée et schéma électronique complet fonctionnel au test physique.", "piste_inter_intelligences": "Démontre la maturité des outils EDA scriptés assistés par IA pour le prototypage matériel rapide."}, {"id": "sel99_99", "index": 99, "filename": "🤖 Et si les futurs modèles d’IA n’avaient plus besoin de générer du texte token par token Des c.mp4", "duration_sec": 100.17, "resolution": "720x1280", "fps": 30.0, "rayonnage": "intelligences", "categorie": "Modèles Itératifs Non-Autoregressifs (`Stanford NCM`)", "qualification": "observe", "duplicate_of": null, "resume_visuel": "Explication pédagogique des modèles de raffinement itératif type NCM attribués à Stanford : génération globale par passes successives (ébauche -> contours -> ombres -> détails, à la manière d’un portraitiste) au lieu du token-par-token séquentiel, rapportant jusqu’à 31x d’accélération sur résumés et 86,1% sur grilles complexes.", "piste_inter_intelligences": "Concept clé d’avenir pour les LLMs rapides : séparation entre génération séquentielle coûteuse et raffinement parallèle par diffusion/concept."}], "depots": [{"default_branch": "canary", "description": "Modular cross-runtime WebGPU library for shaders, 3D scenes, GPU tensors, neural networks, and math viz", "full_name": "vercel-labs/vgpu", "license": "MIT", "pushed_at": "2026-12-01T15:17:34Z", "stars": 2820, "url": "https://github.com/vercel-labs/vgpu", "videos_sources": ["sel99_41"], "axe": "WebGPU / Shaders", "role_kami": "Bibliothèque WebGPU minimale conçue pour les agents (.wgsl, headless Node.js / CI)", "qualification": "verifie"}, {"default_branch": "main", "description": "A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same.", "full_name": "NiazMorshed2007/reanimate", "license": "MIT", "pushed_at": "2026-10-31T12:49:35Z", "stars": 3085, "url": "https://github.com/NiazMorshed2007/reanimate", "videos_sources": ["sel99_81"], "axe": "Animation & Inverse-Engineering", "role_kami": "Skill Claude Code qui décompose une vidéo image par image et prouve la parité du mouvement", "qualification": "verifie"}, {"default_branch": "main", "description": "Zero-GPU CPU inference for 26B-284B MoE models (Inkling-2-Mini Monza-RS v3, Qwen3.8 176.5B, DeepSeek-V4 284B, Nemotron-30B) + AVX-512 Fusion & RouteCrack 2.0.", "full_name": "synchopate/llama-modchip", "license": "Apache-2.0", "pushed_at": "2026-12-01T18:03:52Z", "stars": 1455, "url": "https://github.com/synchopate/llama-modchip", "videos_sources": ["sel99_82"], "axe": "Inférence Locale CPU", "role_kami": "Inférence CPU sans GPU pour modèles MoE jusqu’à 284B params (AVX-512BW/SWAR, Zero-OOM)", "qualification": "verifie"}, {"default_branch": "main", "description": "Turn any website into an API your agent can call. Learns from the site's own frontend, heals itself when the site changes.", "full_name": "goodnight000/api-anything", "license": "MIT", "pushed_at": "2026-11-29T21:10:22Z", "stars": 4176, "url": "https://github.com/goodnight000/api-anything", "videos_sources": ["sel99_79"], "axe": "Agents & Web API", "role_kami": "Convertit le frontend d’un site en appels API directs auto-réparants pour agents", "qualification": "verifie"}, {"default_branch": "main", "description": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.", "full_name": "DeusData/codebase-memory-mcp", "license": "MIT", "pushed_at": "2026-11-29T05:14:35Z", "stars": 49503, "url": "https://github.com/DeusData/codebase-memory-mcp", "videos_sources": ["sel99_26"], "axe": "Mémoire & Graphe Code", "role_kami": "Serveur MCP binaire statique : indexe un dépôt en graphe de connaissances persistant (-99% tokens)", "qualification": "verifie"}, {"default_branch": "main", "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.", "full_name": "msitarzewski/agency-agents", "license": "MIT", "pushed_at": "2026-11-09T00:27:04Z", "stars": 172723, "url": "https://github.com/msitarzewski/agency-agents", "videos_sources": ["sel99_26"], "axe": "Multi-Agents & Rôles", "role_kami": "Catalogue d’agents spécialisés prêts à installer dans ~/.claude/agents/", "qualification": "verifie"}, {"default_branch": "main", "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev", "full_name": "D4Vinci/Scrapling", "license": "BSD-3-Clause", "pushed_at": "2026-12-01T18:58:46Z", "stars": 107638, "url": "https://github.com/D4Vinci/Scrapling", "videos_sources": ["sel99_31"], "axe": "Collecte Web Adaptative", "role_kami": "Framework de scraping adaptatif compatible MCP (à encadrer par robots.txt et conditions légales)", "qualification": "verifie"}, {"default_branch": "master", "description": "A multi core friendly rigid body physics and collision detection library. Written in C++. Suitable for games and VR applications. Used by Horizon Forbidden West and Death Stranding 2.", "full_name": "jrouwe/JoltPhysics", "license": "MIT", "pushed_at": "2026-11-30T21:14:06Z", "stars": 12675, "url": "https://github.com/jrouwe/JoltPhysics", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / Physique", "role_kami": "Moteur physique rigide et collisions multithread C++ (MIT)", "qualification": "verifie"}, {"default_branch": "master", "description": "A procedural textures authoring and 3D model painting tool based on the Godot game engine", "full_name": "RodZill4/material-maker", "license": "MIT", "pushed_at": "2026-12-02T06:42:18Z", "stars": 6366, "url": "https://github.com/RodZill4/material-maker", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / Textures PBR", "role_kami": "Outil nodal procédural de textures PBR basé sur Godot (MIT)", "qualification": "verifie"}, {"default_branch": "master", "description": "Open source c++ skeletal animation library and toolset", "full_name": "guillaumeblanc/ozz-animation", "license": "NOASSERTION", "pushed_at": "2026-08-01T21:34:54Z", "stars": 3236, "url": "https://github.com/guillaumeblanc/ozz-animation", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / Squelette", "role_kami": "Animation squelettique C++ haute performance et runtime léger", "qualification": "verifie"}, {"default_branch": "main", "description": "Industry-standard navigation-mesh toolset for games", "full_name": "recastnavigation/recastnavigation", "license": "Zlib", "pushed_at": "2026-02-27T07:17:13Z", "stars": 8375, "url": "https://github.com/recastnavigation/recastnavigation", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / Pathfinding", "role_kami": "Génération de navmesh et navigation spatiale 3D standard industrie (Zlib)", "qualification": "verifie"}, {"default_branch": "master", "description": "Mesh optimization library that makes meshes smaller and faster to render", "full_name": "zeux/meshoptimizer", "license": "MIT", "pushed_at": "2026-12-02T05:21:46Z", "stars": 9038, "url": "https://github.com/zeux/meshoptimizer", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / Géométrie", "role_kami": "Optimisation de maillages 3D, cache vertex/index et compression Web/GLTF (MIT)", "qualification": "verifie"}, {"default_branch": "master", "description": "Cross-platform, graphics API agnostic, \"Bring Your Own Engine/Framework\" style rendering library.", "full_name": "bkaradzic/bgfx", "license": "BSD-2-Clause", "pushed_at": "2026-12-02T08:03:38Z", "stars": 17696, "url": "https://github.com/bkaradzic/bgfx", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / Rendu", "role_kami": "Couche de rendu multi-API (\"Bring Your Own Engine\") (BSD-2-Clause)", "qualification": "verifie"}, {"default_branch": "master", "description": null, "full_name": "effekseer/Effekseer", "license": "MIT", "pushed_at": "2026-10-30T14:06:47Z", "stars": 2321, "url": "https://github.com/effekseer/Effekseer", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / VFX Particules", "role_kami": "Éditeur et runtime d’effets de particules VFX pour WebGL/C++/Godot (MIT)", "qualification": "verifie"}, {"default_branch": "master", "description": "Modular node graph based noise generation library using SIMD, C++17 and templates", "full_name": "Auburn/FastNoise2", "license": "MIT", "pushed_at": "2026-11-10T21:59:19Z", "stars": 1640, "url": "https://github.com/Auburn/FastNoise2", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / Bruits SIMD", "role_kami": "Générateur nodal de bruits cohérents accéléré SIMD (MIT)", "qualification": "verifie"}, {"default_branch": "master", "description": "Voxel module for Godot Engine", "full_name": "Zylann/godot_voxel", "license": "MIT", "pushed_at": "2026-11-19T17:54:11Z", "stars": 4212, "url": "https://github.com/Zylann/godot_voxel", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / Voxels", "role_kami": "Module de terrain et mondes voxel pour Godot Engine (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "A high performance, editable terrain system for Godot 4.", "full_name": "TokisanGames/Terrain3D", "license": "MIT", "pushed_at": "2026-11-21T12:44:02Z", "stars": 5000, "url": "https://github.com/TokisanGames/Terrain3D", "videos_sources": ["sel99_33"], "axe": "Moteur 3D / Terrains", "role_kami": "Système de terrain clipmap éditable haute performance (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "An agentic skills framework & software development methodology that works.", "full_name": "obra/superpowers", "license": "MIT", "pushed_at": "2026-11-28T05:13:56Z", "stars": 331142, "url": "https://github.com/obra/superpowers", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Dev Senior", "role_kami": "Méthodologie d’ingénierie agentique : planification et tests avant code (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "Skills for Real Engineers. Straight from my .agents directory.", "full_name": "mattpocock/skills", "license": "MIT", "pushed_at": "2026-11-30T22:42:24Z", "stars": 337671, "url": "https://github.com/mattpocock/skills", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Dev Senior", "role_kami": "Répertoire de skills d’architecture TypeScript/ingénierie logicielle (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.", "full_name": "affaan-m/ECC", "license": "MIT", "pushed_at": "2026-12-01T22:33:12Z", "stars": 315046, "url": "https://github.com/affaan-m/ECC", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Dev Senior", "role_kami": "Suite complète Everything Claude Code d’agents, commandes et hooks (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.", "full_name": "multica-ai/andrej-karpathy-skills", "license": null, "pushed_at": "2026-04-20T10:05:04Z", "stars": 238002, "url": "https://github.com/multica-ai/andrej-karpathy-skills", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Dev Senior", "role_kami": "Règles comportementales inspirées de Karpathy pour éviter les biais d’un LLM", "qualification": "verifie"}, {"default_branch": "v8", "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.", "full_name": "Graphify-Labs/graphify", "license": "Apache-2.0", "pushed_at": "2026-12-02T12:21:13Z", "stars": 156167, "url": "https://github.com/Graphify-Labs/graphify", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Graphes", "role_kami": "Transforme code, docs, schémas SQL et PDF en graphe de connaissances navigable (Apache-2.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.", "full_name": "Panniantong/Agent-Reach", "license": "MIT", "pushed_at": "2026-11-24T12:25:18Z", "stars": 116663, "url": "https://github.com/Panniantong/Agent-Reach", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Veille", "role_kami": "Connecteur lecture multiplateforme web pour agents (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.", "full_name": "Egonex-AI/Understand-Anything", "license": "MIT", "pushed_at": "2026-11-25T06:30:57Z", "stars": 95161, "url": "https://github.com/Egonex-AI/Understand-Anything", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Graphes", "role_kami": "Visite guidée interactive et graphe pédagogique de n’importe quel dépôt (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary", "full_name": "mvanhorn/last30days-skill", "license": "MIT", "pushed_at": "2026-12-02T15:25:30Z", "stars": 79371, "url": "https://github.com/mvanhorn/last30days-skill", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Veille", "role_kami": "Synthèse multi-sources des discussions techniques des 30 derniers jours (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It helps you fill in each application; you press Submit. Runs locally in Codex, OpenCode and other AI CLIs, or as a Claude Code plugin.", "full_name": "career-ops-hq/career-ops", "license": "MIT", "pushed_at": "2026-12-02T15:15:59Z", "stars": 86112, "url": "https://github.com/career-ops-hq/career-ops", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Carrière KAMI", "role_kami": "Recherche d’offres, scoring et adaptation ciblée CV/dossier (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "Reverse engineer anything with agents, from app behavior down to native binaries.", "full_name": "morluto/rea", "license": "MIT", "pushed_at": "2026-12-02T15:31:42Z", "stars": 486933, "url": "https://github.com/morluto/rea", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Rétro-ingénierie", "role_kami": "Rétro-ingénierie structurée de comportements applicatifs (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.", "full_name": "garrytan/gstack", "license": "MIT", "pushed_at": "2026-12-02T15:33:19Z", "stars": 143249, "url": "https://github.com/garrytan/gstack", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Orchestration", "role_kami": "Organisation multi-rôles produit/revue/QA autour de l’agent (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.", "full_name": "JuliusBrussee/caveman", "license": "Apache-2.0", "pushed_at": "2026-12-01T21:56:58Z", "stars": 124397, "url": "https://github.com/JuliusBrussee/caveman", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Économie Tokens", "role_kami": "Mode réponse ultra-concise + proxy local économisant les tokens (Apache-2.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More", "full_name": "thedotmack/claude-mem", "license": "Apache-2.0", "pushed_at": "2026-12-02T01:02:04Z", "stars": 121326, "url": "https://github.com/thedotmack/claude-mem", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Mémoire", "role_kami": "Mémoire persistante inter-sessions pour Claude Code (Apache-2.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.", "full_name": "headroomlabs-ai/headroom", "license": "Apache-2.0", "pushed_at": "2026-12-02T05:42:13Z", "stars": 81351, "url": "https://github.com/headroomlabs-ai/headroom", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Compression Contexte", "role_kami": "Compresse logs, fichiers et sorties d’outils avant injection en contexte (Apache-2.0)", "qualification": "verifie"}, {"default_branch": "next", "description": "Git. Ship. Done - Core", "full_name": "open-gsd/gsd-core", "license": "MIT", "pushed_at": "2026-12-02T14:21:21Z", "stars": 11997, "url": "https://github.com/open-gsd/gsd-core", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Planification", "role_kami": "Framework d’exécution structurée par phases et jalons (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.", "full_name": "nextlevelbuilder/ui-ux-pro-max-skill", "license": "MIT", "pushed_at": "2026-12-02T13:06:27Z", "stars": 157381, "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Design UI/UX", "role_kami": "Système d’intelligence design : palettes, typographie et ergonomie (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages", "full_name": "Leonxlnx/taste-skill", "license": "MIT", "pushed_at": "2026-11-26T23:58:12Z", "stars": 124509, "url": "https://github.com/Leonxlnx/taste-skill", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Direction Artistique", "role_kami": "Directives stylistiques anti-générique et références artistiques (MIT)", "qualification": "verifie"}, {"default_branch": "main", "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.", "full_name": "tt-a1i/archify", "license": "Apache-2.0", "pushed_at": "2026-12-01T15:08:30Z", "stars": 102409, "url": "https://github.com/tt-a1i/archify", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Architecture", "role_kami": "Transforme idées et bases de code en diagrammes d’architecture (Apache-2.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.", "full_name": "pbakaus/impeccable", "license": "Apache-2.0", "pushed_at": "2026-12-02T15:27:58Z", "stars": 120759, "url": "https://github.com/pbakaus/impeccable", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Polissage UI", "role_kami": "Vocabulaire critique de finition visuelle et hiérarchie typographique (Apache-2.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "Public repository for Agent Skills", "full_name": "anthropics/skills", "license": null, "pushed_at": "2026-12-01T23:11:29Z", "stars": 203533, "url": "https://github.com/anthropics/skills", "videos_sources": ["sel99_34", "sel99_92"], "axe": "Claude Skills · Officiel Anthropic", "role_kami": "Dépôt public officiel des Skills Anthropic", "qualification": "verifie"}, {"default_branch": "main", "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.", "full_name": "OpenMontageInc/OpenMontage", "license": "AGPL-3.0", "pushed_at": "2026-12-01T18:05:51Z", "stars": 85058, "url": "https://github.com/OpenMontageInc/OpenMontage", "videos_sources": ["sel99_34"], "axe": "Claude Skills · Studio Vidéo", "role_kami": "Studio de production vidéo agentique open-source (AGPL-3.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "Open source repository of plugins primarily intended for knowledge workers to use in Claude Cowork", "full_name": "anthropics/knowledge-work-plugins", "license": "Apache-2.0", "pushed_at": "2026-12-02T07:38:15Z", "stars": 37522, "url": "https://github.com/anthropics/knowledge-work-plugins", "videos_sources": ["sel99_92"], "axe": "Écosystème Skills Officiel", "role_kami": "Plugins officiels Anthropic pour flux bureautiques/connaissance (Apache-2.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "Vercel's official collection of agent skills", "full_name": "vercel-labs/agent-skills", "license": null, "pushed_at": "2026-11-20T19:20:13Z", "stars": 35342, "url": "https://github.com/vercel-labs/agent-skills", "videos_sources": ["sel99_92"], "axe": "Écosystème Skills Officiel", "role_kami": "Skills agentiques officiels Vercel (React/Web/Next/Perf)", "qualification": "verifie"}, {"default_branch": "main", "description": "Give your agents the power of the Hugging Face ecosystem", "full_name": "huggingface/skills", "license": "Apache-2.0", "pushed_at": "2026-12-02T11:39:32Z", "stars": 11458, "url": "https://github.com/huggingface/skills", "videos_sources": ["sel99_92"], "axe": "Écosystème Skills Officiel", "role_kami": "Skills officiels Hugging Face (modèles, datasets, évals, Apache-2.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "Agent Skills and plugins for NVIDIA products — install into Claude Code, Codex, and other coding agents to run Physical AI, robotics, simulation, CUDA, and RAG workflows end to end.", "full_name": "NVIDIA/skills", "license": "Apache-2.0", "pushed_at": "2026-12-02T15:06:47Z", "stars": 4303, "url": "https://github.com/NVIDIA/skills", "videos_sources": ["sel99_92"], "axe": "Écosystème Skills Officiel", "role_kami": "Skills CUDA, RAG, robotique et Physical AI par NVIDIA (Apache-2.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "Skills for teaching agents how to build on Cloudflare.", "full_name": "cloudflare/skills", "license": "Apache-2.0", "pushed_at": "2026-12-02T13:53:47Z", "stars": 3577, "url": "https://github.com/cloudflare/skills", "videos_sources": ["sel99_92"], "axe": "Écosystème Skills Officiel", "role_kami": "Skills officiels Workers, KV, Workflows & Edge par Cloudflare (Apache-2.0)", "qualification": "verifie"}, {"default_branch": "main", "description": "Multi-agent orchestration for AI coding CLIs — Claude Code, Kiro, Codex, and more, coordinated in isolated tmux sessions", "full_name": "awslabs/cli-agent-orchestrator", "license": "Apache-2.0", "pushed_at": "2026-12-02T14:46:30Z", "stars": 1826, "url": "https://github.com/awslabs/cli-agent-orchestrator", "videos_sources": ["sel99_92"], "axe": "Orchestrateur Multi-Agents CLI", "role_kami": "Orchestrateur hiérarchique CLI AWS en tmux/sous-agents (Apache-2.0)", "qualification": "verifie"}]}</script>
+  <script type="module">
+/**
+ * Moteur mathématique, cinématique et d'orchestration — Ouvrage #02 (Sélection 99 Inter-Intelligences).
+ * Regroupe les algorithmes purs extraits des vidéos techniques (testables sous Node et en navigateur sans dépendance) :
+ *  1. Carrousel orbital à ressort amorti & vecteur lumière dynamique (sel99_44 · dev3.tech Orbitwell)
+ *  2. Partition de verre brisé en 16 facettes (sel99_73 · BrokenByDesign & res_102)
+ *  3. Cinématique de colonne vertébrale « Ink Dragon » contrainte en distance (sel99_65)
+ *  4. Double attracteur particulaire Galaxie logarithmique <-> Lotus phyllotactique (sel99_96)
+ *  5. Pliage origami progressif vers avion en papier (sel99_86 · Foldwell / Joanna Paper)
+ *  6. Modèle de mémoire d'agents hibernés sur disque & routage en cascade (sel99_03 Infinity & sel99_59)
+ */
+
+const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (e0, e1, x) => {
+  const t = clamp((x - e0) / (e1 - e0 || 1), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+// ---------------------------------------------------------------------------
+// 1. Carrousel orbital 3D à ressort indépendant du framerate (sel99_44)
+// ---------------------------------------------------------------------------
+function clampDt(dt) {
+  if (!Number.isFinite(dt) || dt <= 0) return 1 / 60;
+  return Math.min(0.05, Math.max(1 / 240, dt));
+}
+
+function wrapAngularDistance(index, pos, count) {
+  if (count <= 0) return 0;
+  let d = (((index - pos) % count) + count) % count;
+  if (d > count * 0.5) d -= count;
+  return d;
+}
+
+function orbitLightVector(px = 0, py = 0) {
+  const lx = -0.6 + px * 1.6;
+  const ly = 0.5 - py * 1.2;
+  const lz = 0.9;
+  const inv = 1 / Math.hypot(lx, ly, lz);
+  return { x: lx * inv, y: ly * inv, z: lz * inv };
+}
+
+function stepSpringOrbit(state, rawDt, count = 5) {
+  const dt = clampDt(rawDt);
+  const s = {
+    pos: state.pos ?? 0,
+    vel: state.vel ?? 0,
+    target: state.target ?? 0,
+    dragging: Boolean(state.dragging),
+    punch: state.punch ?? 0,
+    shake: state.shake ?? 0,
+    activeIndex: state.activeIndex ?? 0,
+    ptX: state.ptX ?? 0,
+    ptY: state.ptY ?? 0,
+    pointerTargetX: state.pointerTargetX ?? 0,
+    pointerTargetY: state.pointerTargetY ?? 0,
+  };
+
+  if (!s.dragging) {
+    const acc = (s.target - s.pos) * 42 - s.vel * 9;
+    s.vel += acc * dt;
+    s.pos += s.vel * dt;
+  }
+
+  const idx = ((Math.round(s.pos) % count) + count) % count;
+  if (idx !== s.activeIndex) {
+    s.activeIndex = idx;
+    s.punch = 1;
+    s.shake = 1;
+  }
+
+  s.ptX += (s.pointerTargetX - s.ptX) * 0.06;
+  s.ptY += (s.pointerTargetY - s.ptY) * 0.06;
+  s.punch *= Math.pow(0.02, dt);
+  s.shake *= Math.pow(0.01, dt);
+
+  return {
+    ...s,
+    light: orbitLightVector(s.ptX, s.ptY),
+  };
+}
+
+function projectOrbitPlanet(wrappedDist, count = 5, tiltRad = 0.42, rx = 185, ry = 70, rz = 175) {
+  const angle = (wrappedDist / Math.max(1, count)) * Math.PI * 2;
+  const x = Math.sin(angle) * rx;
+  const zRaw = Math.cos(angle) * rz;
+  const y = Math.sin(angle) * ry * Math.sin(tiltRad) - Math.cos(angle) * ry * Math.cos(tiltRad);
+  const depthFactor = (zRaw + rz) / (2 * rz || 1); // 0 = fond, 1 = premier plan
+  return {
+    x,
+    y,
+    z: zRaw,
+    scale: lerp(0.32, 1.0, depthFactor),
+    alpha: lerp(0.28, 1.0, depthFactor),
+    isForeground: depthFactor > 0.72,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2. Géométrie 16 éclats de verre brisé (sel99_73 · BrokenByDesign)
+// ---------------------------------------------------------------------------
+function seededUnit(seed) {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function generateRadialShards(count = 16, width = 460, height = 220, seed = 7) {
+  const shards = [];
+  const halfW = width * 0.5;
+  const halfH = height * 0.5;
+  const rings = 2;
+  const sectorsPerRing = Math.max(4, Math.ceil(count / rings));
+  let id = 0;
+
+  for (let r = 0; r < rings && id < count; r++) {
+    const rIn = r === 0 ? 0.06 : 0.48;
+    const rOut = r === 0 ? 0.50 : 1.0;
+    for (let s = 0; s < sectorsPerRing && id < count; s++) {
+      const jitter0 = (seededUnit(seed + id * 3 + 1) - 0.5) * 0.14;
+      const jitter1 = (seededUnit(seed + id * 3 + 2) - 0.5) * 0.14;
+      const a0 = (s / sectorsPerRing) * Math.PI * 2 + jitter0;
+      const a1 = ((s + 1) / sectorsPerRing) * Math.PI * 2 + jitter1;
+
+      const pts = [
+        { x: Math.cos(a0) * halfW * rIn, y: Math.sin(a0) * halfH * rIn },
+        { x: Math.cos(a0) * halfW * rOut, y: Math.sin(a0) * halfH * rOut },
+        { x: Math.cos(a1) * halfW * rOut, y: Math.sin(a1) * halfH * rOut },
+        { x: Math.cos(a1) * halfW * rIn, y: Math.sin(a1) * halfH * rIn },
+      ];
+      const cx = pts.reduce((acc, p) => acc + p.x, 0) / pts.length;
+      const cy = pts.reduce((acc, p) => acc + p.y, 0) / pts.length;
+      shards.push({
+        id: id++,
+        ring: r,
+        cx,
+        cy,
+        points: pts,
+        jitterTilt: (seededUnit(seed + id * 11) - 0.5) * 0.45,
+      });
+    }
+  }
+  return shards;
+}
+
+function computeShardDispersion(shard, pointerNx = 0, pointerNy = 0, shatterAmount = 0.5) {
+  const dx = shard.cx - pointerNx * 190;
+  const dy = shard.cy - pointerNy * 90;
+  const dist = Math.hypot(dx, dy) || 1;
+  const proximity = clamp(1 - dist / 260, 0, 1);
+  const spread = (8 + proximity * 26) * clamp(shatterAmount, 0, 1.5);
+  return {
+    tx: (dx / dist) * spread,
+    ty: (dy / dist) * spread,
+    rotDeg: (dx * 0.06 - dy * 0.04) * shatterAmount + shard.jitterTilt * 18 * shatterAmount,
+    glint: clamp(0.25 + proximity * 0.75, 0, 1),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 3. Cinématique de colonne vertébrale « Ink Dragon » (sel99_65)
+// ---------------------------------------------------------------------------
+function createInkSpine(segments = 22, spacing = 11, originX = 0, originY = 0) {
+  return Array.from({ length: segments }, (_, i) => ({
+    x: originX - i * spacing,
+    y: originY,
+    angle: 0,
+    radius: spineRadiusAt(i, segments),
+  }));
+}
+
+function spineRadiusAt(index, total) {
+  const u = clamp(index / Math.max(1, total - 1), 0, 1);
+  if (u < 0.14) return lerp(7.5, 11.0, u / 0.14); // tête -> nuque
+  return lerp(11.0, 1.6, Math.pow((u - 0.14) / 0.86, 0.82)); // corps effilé vers la queue
+}
+
+function stepInkSpine(spine, targetX, targetY, timeSec = 0, spacing = 11) {
+  if (!spine.length) return [];
+  const next = spine.map((seg) => ({ ...seg }));
+  const head = next[0];
+  head.x = lerp(head.x, targetX, 0.28);
+  head.y = lerp(head.y, targetY, 0.28);
+  head.angle = Math.atan2(targetY - head.y, targetX - head.x);
+
+  for (let i = 1; i < next.length; i++) {
+    const prev = next[i - 1];
+    const cur = next[i];
+    const flutter = Math.sin(timeSec * 6.4 - i * 0.55) * 0.14 * (i / next.length);
+    const baseAngle = Math.atan2(cur.y - prev.y, cur.x - prev.x) + flutter;
+    cur.x = prev.x + Math.cos(baseAngle) * spacing;
+    cur.y = prev.y + Math.sin(baseAngle) * spacing;
+    cur.angle = baseAngle + Math.PI;
+    cur.radius = spineRadiusAt(i, next.length);
+  }
+  return next;
+}
+
+// ---------------------------------------------------------------------------
+// 4. Solveur particulaire Galaxie Spirale <-> Lotus Phyllotactique (sel99_96)
+// ---------------------------------------------------------------------------
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+
+function sampleBloomParticle(index, total = 360, phase = 0, morph = 0) {
+  const u = (index + 0.5) / Math.max(1, total);
+
+  // État A (morph=0) : galaxie logarithmique à 2 bras
+  const arm = index % 2;
+  const rGal = Math.sqrt(u) * 145;
+  const angGal = u * 8.2 + arm * Math.PI + phase * 0.35;
+  const gx = Math.cos(angGal) * rGal;
+  const gy = Math.sin(angGal) * rGal * 0.62;
+
+  // État B (morph=1) : rosace lotus / tournesol à cœur brillant + pétales
+  const isStem = index >= Math.floor(total * 0.86);
+  let lx;
+  let ly;
+  if (isStem) {
+    const su = (index - total * 0.86) / Math.max(1, total * 0.14);
+    lx = Math.sin(su * Math.PI + phase * 0.2) * 10;
+    ly = 42 + su * 108;
+  } else {
+    const theta = index * GOLDEN_ANGLE + phase * 0.18;
+    const petalWave = 0.72 + 0.36 * Math.abs(Math.cos(theta * 4));
+    const rLotus = Math.sqrt(u) * 124 * petalWave;
+    lx = Math.cos(theta) * rLotus;
+    ly = Math.sin(theta) * rLotus - 22;
+  }
+
+  const m = smoothstep(0, 1, morph);
+  return {
+    x: lerp(gx, lx, m),
+    y: lerp(gy, ly, m),
+    energy: clamp((1 - Math.sqrt(u)) * 0.75 + 0.25, 0.2, 1),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 5. Origami Foldwell : Feuille -> Avion en Papier (sel99_86)
+// ---------------------------------------------------------------------------
+function computePaperFoldState(progress = 0) {
+  const p = clamp(progress, 0, 1);
+  const topCornerFold = smoothstep(0.05, 0.45, p);
+  const centerCrease = smoothstep(0.35, 0.72, p);
+  const wingsSweep = smoothstep(0.62, 0.92, p);
+  const launchLift = smoothstep(0.85, 1.0, p);
+  const wingSpread = lerp(1.0, 0.42, centerCrease) + wingsSweep * 0.08;
+  const noseLength = lerp(0.5, 1.18, wingsSweep);
+  const pitchRad = lerp(0, -0.34, launchLift);
+
+  return {
+    progress: p,
+    topCornerFold,
+    centerCrease,
+    wingsSweep,
+    launchLift,
+    wingSpread,
+    noseLength,
+    pitchRad,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 6. Modèles mathématiques d'orchestration IA (sel99_03 Infinity & sel99_59)
+// ---------------------------------------------------------------------------
+function estimateInfinityRamMB(totalAgents = 75000, activeRatio = 0.1, { activeRamMb = 24, sliceKb = 100 } = {}) {
+  const activeCount = Math.max(0, Math.round(totalAgents * clamp(activeRatio, 0, 1)));
+  const hibernatedCount = Math.max(0, totalAgents - activeCount);
+  const naiveRamMb = totalAgents * activeRamMb;
+  const runtimeIndexMb = (hibernatedCount * 8) / 1024; // ~8 Ko pointeur état par tranche
+  const hibernatedDiskMb = (hibernatedCount * sliceKb) / 1024;
+  const activeFootprintMb = activeCount * activeRamMb + runtimeIndexMb;
+  return {
+    totalAgents,
+    activeCount,
+    hibernatedCount,
+    naiveRamMb: Math.round(naiveRamMb),
+    activeFootprintMb: Math.round(activeFootprintMb),
+    hibernatedDiskMb: Math.round(hibernatedDiskMb),
+    ramReductionRatio: activeFootprintMb > 0 ? Number((naiveRamMb / activeFootprintMb).toFixed(1)) : 0,
+  };
+}
+
+function estimateCascadeCost(totalTasks = 1000, {
+  handledByRulesRatio = 0.7,
+  handledByClassifierRatio = 0.25,
+  frontierUnitCost = 0.03,
+  classifierUnitCost = 0.00015,
+} = {}) {
+  const rulesTasks = Math.round(totalTasks * clamp(handledByRulesRatio, 0, 1));
+  const rem = Math.max(0, totalTasks - rulesTasks);
+  const classTasks = Math.min(rem, Math.round(totalTasks * clamp(handledByClassifierRatio, 0, 1)));
+  const frontierTasks = Math.max(0, totalTasks - rulesTasks - classTasks);
+  const baselineCost = totalTasks * frontierUnitCost;
+  const cascadeCost = classTasks * classifierUnitCost + frontierTasks * frontierUnitCost;
+  return {
+    totalTasks,
+    rulesTasks,
+    classifierTasks: classTasks,
+    frontierTasks,
+    baselineCostUsd: Number(baselineCost.toFixed(4)),
+    cascadeCostUsd: Number(cascadeCost.toFixed(4)),
+    savingsFactor: cascadeCost > 0 ? Number((baselineCost / cascadeCost).toFixed(1)) : Infinity,
+  };
+}
+
+const STORAGE_KEY_02 = 'kami_biblio_ouvrage_02_v1';
+
+const PLANETS = [
+  { name: 'Cinder', tag: 'Vue Nexus', colorA: '#ff6d3b', colorB: '#6d130a', ring: false },
+  { name: 'Mire', tag: 'Collecteurs H24', colorA: '#22c55e', colorB: '#064e3b', ring: false },
+  { name: 'Marina', tag: 'Offres KAMI', colorA: '#38bdf8', colorB: '#1d4ed8', ring: false },
+  { name: 'Glacia', tag: 'Verre Liquide', colorA: '#bae6fd', colorB: '#0284c7', ring: true },
+  { name: 'Veil', tag: 'Dark Kami', colorA: '#a855f7', colorB: '#3b0764', ring: true },
+];
+
+function readAtlasBookmark(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  if (!storage) return { page: 0, demo: 'orbit', tab: 'reader', savedOk: false };
+  try {
+    const raw = storage.getItem(STORAGE_KEY_02);
+    if (!raw) return { page: 0, demo: 'orbit', tab: 'reader', savedOk: true };
+    const p = JSON.parse(raw);
+    const page = Number.isInteger(p?.page) && p.page >= 0 && p.page <= 20 ? p.page : 0;
+    const demo = ['orbit', 'shards', 'dragon', 'bloom', 'origami'].includes(p?.demo) ? p.demo : 'orbit';
+    const tab = ['reader', 'vault'].includes(p?.tab) ? p.tab : 'reader';
+    return { page, demo, tab, savedOk: true };
+  } catch {
+    return { page: 0, demo: 'orbit', tab: 'reader', savedOk: false };
+  }
+}
+
+function writeAtlasBookmark(state, storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  if (!storage) return false;
+  try {
+    storage.setItem(STORAGE_KEY_02, JSON.stringify({
+      v: 1,
+      page: state.page ?? 0,
+      demo: state.demo ?? 'orbit',
+      tab: state.tab ?? 'reader',
+      at: new Date().toISOString(),
+    }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function clearAtlasBookmark(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  try { storage?.removeItem(STORAGE_KEY_02); } catch {}
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function mountOuvrage02(payload) {
+  const book = payload.ouvrage;
+  const videos = payload.videos || [];
+  const depots = payload.depots || [];
+  const stats = payload.statistiques || {};
+
+  const saved = readAtlasBookmark();
+  const state = {
+    page: Math.min(saved.page, book.chapitres.length - 1),
+    demo: saved.demo,
+    tab: saved.tab,
+    vaultSub: 'videos',
+    slider: 0.45,
+    pointerX: 0,
+    pointerY: 0,
+    pointerPx: 280,
+    pointerPy: 170,
+    orbit: { pos: 2, vel: 0, target: 2, activeIndex: 2, punch: 0, shake: 0, ptX: 0, ptY: 0, pointerTargetX: 0, pointerTargetY: 0 },
+    shards: generateRadialShards(16, 440, 210, 7),
+    spine: createInkSpine(22, 11, 280, 170),
+    time: 0,
+    infAgents: 75000,
+    infActiveRatio: 0.1,
+    cascadeRules: 0.7,
+  };
+
+  const reducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  const readerView = document.getElementById('reader-view');
+  const vaultView = document.getElementById('vault-view');
+  const tabReaderBtn = document.getElementById('tab-reader-btn');
+  const tabVaultBtn = document.getElementById('tab-vault-btn');
+  const resetBtn = document.getElementById('reset-bookmark-btn');
+
+  const chNav = document.getElementById('chapter-nav');
+  const badgesEl = document.getElementById('page-badges');
+  const titleEl = document.getElementById('page-title');
+  const bodyEl = document.getElementById('page-body');
+  const extraEl = document.getElementById('page-extra');
+  const pageIndEl = document.getElementById('page-indicator');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+
+  const canvas = document.getElementById('lab-canvas');
+  const ctx = canvas.getContext('2d');
+  const mainSlider = document.getElementById('main-slider');
+  const paramLabel = document.getElementById('param-label');
+  const simKpis = document.getElementById('sim-kpis');
+  const labModeButtons = Array.from(document.querySelectorAll('#lab-mode-nav button'));
+
+  const subVideosBtn = document.getElementById('sub-videos-btn');
+  const subReposBtn = document.getElementById('sub-repos-btn');
+  const subInfBtn = document.getElementById('sub-inf-btn');
+  const filterBar = document.getElementById('vault-filter-bar');
+  const searchInput = document.getElementById('vault-search');
+  const shelfFilter = document.getElementById('vault-shelf-filter');
+  const vaultCount = document.getElementById('vault-count');
+  const vaultGrid = document.getElementById('vault-grid');
+  const infSimBox = document.getElementById('inf-sim-box');
+
+  function persist() {
+    writeAtlasBookmark({ page: state.page, demo: state.demo, tab: state.tab });
+  }
+
+  function renderTabs() {
+    const isReader = state.tab === 'reader';
+    readerView.classList.toggle('hidden', !isReader);
+    vaultView.classList.toggle('hidden', isReader);
+    tabReaderBtn.setAttribute('aria-pressed', String(isReader));
+    tabVaultBtn.setAttribute('aria-pressed', String(!isReader));
+  }
+
+  function renderChapter() {
+    const ch = book.chapitres[state.page] || book.chapitres[0];
+    chNav.replaceChildren();
+    book.chapitres.forEach((c, i) => {
+      const btn = el('button', null, `Ch.${c.numero}`);
+      btn.type = 'button';
+      if (i === state.page) btn.setAttribute('aria-current', 'page');
+      btn.addEventListener('click', () => {
+        state.page = i;
+        persist();
+        renderChapter();
+      });
+      chNav.appendChild(btn);
+    });
+
+    badgesEl.replaceChildren(
+      el('span', `badge qual-${ch.qualification}`, ch.qualification.toUpperCase()),
+      el('span', 'badge qual-observe', book.rayonnage)
+    );
+    titleEl.textContent = `Chapitre ${ch.numero} — ${ch.titre}`;
+    bodyEl.textContent = ch.resume;
+
+    extraEl.replaceChildren();
+    if (Array.isArray(ch.equations) && ch.equations.length) {
+      const box = el('div', 'eq-box');
+      ch.equations.forEach((eq) => box.appendChild(el('code', null, eq)));
+      extraEl.appendChild(box);
+    }
+    if (Array.isArray(ch.points_cles) && ch.points_cles.length) {
+      const ul = el('ul');
+      ul.style.paddingLeft = '18px';
+      ch.points_cles.forEach((pt) => ul.appendChild(el('li', null, pt)));
+      extraEl.appendChild(ul);
+    }
+
+    pageIndEl.textContent = `Chapitre ${state.page + 1} / ${book.chapitres.length}`;
+    prevBtn.disabled = state.page === 0;
+    nextBtn.disabled = state.page >= book.chapitres.length - 1;
+  }
+
+  function updateLabLabels() {
+    const labels = {
+      orbit: 'Inclinaison orbitale & vitesse',
+      shards: 'Facteur d’éclatement des 16 facettes',
+      dragon: 'Amplitude d’ondulation de l’encre',
+      bloom: 'Transition Galaxie (0%) -> Lotus (100%)',
+      origami: 'Progression pliage (0% Feuille -> 100% Envol)',
+    };
+    paramLabel.textContent = labels[state.demo] || 'Paramètre';
+    labModeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.demo === state.demo)));
+    renderKpis();
+  }
+
+  function renderKpis() {
+    simKpis.replaceChildren();
+    const kpis = [];
+    if (state.demo === 'orbit') {
+      const p = PLANETS[state.orbit.activeIndex] || PLANETS[0];
+      kpis.push(['Planète active', `${p.name} (${p.tag})`]);
+      kpis.push(['Ressort Orbitwell', `pos=${state.orbit.pos.toFixed(2)}`]);
+      kpis.push(['Vecteur Lvec', `${state.orbit.light?.x?.toFixed(2) ?? '-0.5'}, ${state.orbit.light?.y?.toFixed(2) ?? '0.4'}`]);
+    } else if (state.demo === 'shards') {
+      kpis.push(['Facettes actives', '16 éclats radiaux']);
+      kpis.push(['Dispersion', `${Math.round(state.slider * 100)} %`]);
+      kpis.push(['Modèle ref.', 'sel99_73 + res_102']);
+    } else if (state.demo === 'dragon') {
+      kpis.push(['Vertèbres IK', `${state.spine.length} segments`]);
+      kpis.push(['Palette', 'Washi & Sakura Ink']);
+      kpis.push(['Modèle ref.', 'sel99_65']);
+    } else if (state.demo === 'bloom') {
+      kpis.push(['Morphing', `${Math.round(state.slider * 100)} % Lotus`]);
+      kpis.push(['Angle d’or', '137.508 deg']);
+      kpis.push(['Particules', '360 points']);
+    } else {
+      const pose = computePaperFoldState(state.slider);
+      kpis.push(['Pliage', `${Math.round(pose.progress * 100)} %`]);
+      kpis.push(['Envergure aile', pose.wingSpread.toFixed(2)]);
+      kpis.push(['Assiette vol', `${(pose.pitchRad * 57.3).toFixed(1)} deg`]);
+    }
+    kpis.forEach(([lbl, val]) => {
+      const k = el('div', 'kpi');
+      k.appendChild(el('span', null, lbl));
+      k.appendChild(el('strong', null, val));
+      simKpis.appendChild(k);
+    });
+  }
+
+  function drawLabFrame(dt = 1 / 60) {
+    const w = canvas.width;
+    const h = canvas.height;
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    ctx.clearRect(0, 0, w, h);
+
+    const grad = ctx.createRadialGradient(w * 0.3, h * 0.2, 20, cx, cy, w * 0.8);
+    grad.addColorStop(0, state.demo === 'dragon' ? '#f5ede0' : '#141d3c');
+    grad.addColorStop(1, state.demo === 'dragon' ? '#e7dac6' : '#050814');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    if (state.demo === 'orbit') {
+      state.orbit = stepSpringOrbit({ ...state.orbit, pointerTargetX: state.pointerX, pointerTargetY: state.pointerY }, dt, PLANETS.length);
+      const tilt = 0.25 + state.slider * 0.45;
+      // Anneau orbital en pointillés
+      ctx.save();
+      ctx.strokeStyle = 'rgba(116, 217, 255, 0.24)';
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 8, 185, 70 * Math.cos(tilt) + 18, tilt * 0.25, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      const projected = PLANETS.map((pl, idx) => {
+        const d = wrapAngularDistance(idx, state.orbit.pos, PLANETS.length);
+        return { idx, pl, p: projectOrbitPlanet(d, PLANETS.length, tilt) };
+      }).sort((a, b) => a.p.z - b.p.z);
+
+      projected.forEach(({ pl, p }) => {
+        const px = cx + p.x;
+        const py = cy + p.y;
+        const rad = 44 * p.scale;
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        const pGrad = ctx.createRadialGradient(px - rad * 0.32, py - rad * 0.32, rad * 0.12, px, py, rad);
+        pGrad.addColorStop(0, pl.colorA);
+        pGrad.addColorStop(1, pl.colorB);
+        ctx.fillStyle = pGrad;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+        if (pl.ring) {
+          ctx.strokeStyle = 'rgba(220, 244, 255, 0.55)';
+          ctx.lineWidth = Math.max(1, 2.2 * p.scale);
+          ctx.beginPath();
+          ctx.ellipse(px, py, rad * 1.65, rad * 0.38, -0.24, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `bold ${Math.round(11 + 3 * p.scale)}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(pl.name, px, py + rad + 15);
+        ctx.restore();
+      });
+    } else if (state.demo === 'shards') {
+      const amount = state.slider;
+      ctx.save();
+      ctx.translate(cx, cy);
+      state.shards.forEach((sh) => {
+        const disp = computeShardDispersion(sh, state.pointerX, state.pointerY, amount);
+        ctx.save();
+        ctx.translate(sh.cx + disp.tx, sh.cy + disp.ty);
+        ctx.rotate((disp.rotDeg * Math.PI) / 180);
+        ctx.translate(-sh.cx, -sh.cy);
+        ctx.beginPath();
+        sh.points.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.closePath();
+        ctx.fillStyle = `rgba(116, 217, 255, ${0.08 + disp.glint * 0.18})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(225, 248, 255, ${0.35 + disp.glint * 0.55})`;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.font = '700 22px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BROKEN BY DESIGN', 0, 8);
+      ctx.restore();
+    } else if (state.demo === 'dragon') {
+      const amp = 0.4 + state.slider * 1.1;
+      const autoX = cx + Math.sin(state.time * 1.45) * 165 * amp;
+      const autoY = cy + Math.sin(state.time * 2.9) * 72 * amp;
+      const tx = Math.abs(state.pointerX) + Math.abs(state.pointerY) > 0.05 ? state.pointerPx : autoX;
+      const ty = Math.abs(state.pointerX) + Math.abs(state.pointerY) > 0.05 ? state.pointerPy : autoY;
+      state.spine = stepInkSpine(state.spine, tx, ty, state.time, 11);
+
+      // Traînée d'encre humide puis vertèbres
+      for (let i = state.spine.length - 1; i >= 0; i--) {
+        const s = state.spine[i];
+        const alpha = clamp(1 - i / state.spine.length, 0.12, 0.92);
+        ctx.fillStyle = `rgba(34, 29, 26, ${alpha * 0.22})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = i === 0 ? '#9b1d47' : '#241e1a';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+        if (i === 4 || i === 5) {
+          ctx.strokeStyle = 'rgba(34, 29, 26, 0.75)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x + Math.cos(s.angle + 1.2) * 34, s.y + Math.sin(s.angle + 1.2) * 34);
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x + Math.cos(s.angle - 1.2) * 34, s.y + Math.sin(s.angle - 1.2) * 34);
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#9b1d47';
+      ctx.fillRect(w - 34, h - 34, 20, 20);
+      ctx.fillStyle = '#f5ede0';
+      ctx.font = 'bold 12px serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('龍', w - 24, h - 20);
+    } else if (state.demo === 'bloom') {
+      const total = 320;
+      const morph = state.slider;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < total; i++) {
+        const pt = sampleBloomParticle(i, total, state.time, morph);
+        const r = 1.4 + pt.energy * 2.2;
+        ctx.fillStyle = morph > 0.55
+          ? `rgba(255, 205, 110, ${0.35 + pt.energy * 0.5})`
+          : `rgba(116, 217, 255, ${0.32 + pt.energy * 0.5})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    } else {
+      const pose = computePaperFoldState(state.slider);
+      ctx.save();
+      ctx.translate(cx + pose.launchLift * 85, cy - pose.launchLift * 52);
+      ctx.rotate(pose.pitchRad);
+      const halfSpan = 105 * pose.wingSpread;
+      const noseX = 72 * pose.noseLength;
+      const tailX = -80;
+      ctx.fillStyle = '#f4efe6';
+      ctx.strokeStyle = '#ff6d3b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(noseX, 0);
+      ctx.lineTo(tailX, -halfSpan);
+      ctx.lineTo(tailX + 20 * pose.centerCrease, -8 * (1 - pose.centerCrease));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#e5dac8';
+      ctx.beginPath();
+      ctx.moveTo(noseX, 0);
+      ctx.lineTo(tailX + 20 * pose.centerCrease, 8 * (1 - pose.centerCrease));
+      ctx.lineTo(tailX, halfSpan);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#9b1d47';
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('JOANNA PAPER', -14, 4);
+      ctx.restore();
+    }
+  }
+
+  function renderVault() {
+    const isVideos = state.vaultSub === 'videos';
+    const isRepos = state.vaultSub === 'repos';
+    const isSim = state.vaultSub === 'sim';
+
+    subVideosBtn.setAttribute('aria-pressed', String(isVideos));
+    subReposBtn.setAttribute('aria-pressed', String(isRepos));
+    subInfBtn.setAttribute('aria-pressed', String(isSim));
+    filterBar.classList.toggle('hidden', isSim);
+    vaultGrid.classList.toggle('hidden', isSim);
+    infSimBox.classList.toggle('hidden', !isSim);
+
+    const q = searchInput.value.trim().toLowerCase();
+    const shelf = shelfFilter.value;
+
+    if (isVideos) {
+      const filtered = videos.filter((v) => {
+        if (shelf !== 'all' && v.rayonnage !== shelf) return false;
+        if (!q) return true;
+        return `${v.id} ${v.filename} ${v.categorie} ${v.resume_visuel} ${v.piste_inter_intelligences}`.toLowerCase().includes(q);
+      });
+      vaultCount.textContent = `${filtered.length} / ${videos.length} vidéos (${stats.inedits_uniques ?? 88} inédites, ${stats.doublons_exact_sha256 ?? 11} doublons)`;
+      vaultGrid.replaceChildren();
+      filtered.forEach((v) => {
+        const card = el('article', 'item-card');
+        const head = el('div');
+        head.appendChild(el('span', `badge qual-${v.qualification}`, v.qualification));
+        head.appendChild(el('span', 'badge qual-observe', v.rayonnage));
+        card.appendChild(head);
+        card.appendChild(el('h4', null, `${v.id} · ${v.categorie}`));
+        card.appendChild(el('div', 'mono', `${v.duration_sec}s · ${v.resolution}@${v.fps}fps · ${v.filename.slice(0, 62)}`));
+        card.appendChild(el('p', null, v.resume_visuel));
+        card.appendChild(el('p', null, `Apport : ${v.piste_inter_intelligences}`));
+        vaultGrid.appendChild(card);
+      });
+    } else if (isRepos) {
+      const filtered = depots.filter((d) => {
+        if (!q) return true;
+        return `${d.full_name} ${d.axe} ${d.role_kami} ${d.license || ''}`.toLowerCase().includes(q);
+      });
+      vaultCount.textContent = `${filtered.length} / ${depots.length} dépôts GitHub vérifiés`;
+      vaultGrid.replaceChildren();
+      filtered.forEach((d) => {
+        const card = el('article', 'item-card');
+        const head = el('div');
+        head.appendChild(el('span', 'badge qual-verifie', `★ ${d.stars.toLocaleString('fr-FR')}`));
+        head.appendChild(el('span', 'badge qual-observe', d.license || 'Non spécifiée'));
+        card.appendChild(head);
+        card.appendChild(el('h4', null, d.full_name));
+        card.appendChild(el('div', 'mono', `${d.axe} · ${(d.videos_sources || []).join(', ')}`));
+        card.appendChild(el('p', null, d.role_kami));
+        card.appendChild(el('div', 'mono', d.url));
+        vaultGrid.appendChild(card);
+      });
+    } else {
+      renderSimBox();
+    }
+  }
+
+  function renderSimBox() {
+    infSimBox.replaceChildren();
+    const wrap = el('div', 'ctrl-grid');
+
+    const c1 = el('label', 'ctrl', `Nombre total d'agents (${state.infAgents.toLocaleString('fr-FR')})`);
+    const r1 = el('input');
+    r1.type = 'range'; r1.min = '1000'; r1.max = '100000'; r1.step = '1000'; r1.value = String(state.infAgents);
+    r1.addEventListener('input', () => { state.infAgents = Number(r1.value); renderSimBox(); });
+    c1.appendChild(r1);
+
+    const c2 = el('label', 'ctrl', `Part active simultanée (${Math.round(state.infActiveRatio * 100)} %)`);
+    const r2 = el('input');
+    r2.type = 'range'; r2.min = '1'; r2.max = '100'; r2.step = '1'; r2.value = String(Math.round(state.infActiveRatio * 100));
+    r2.addEventListener('input', () => { state.infActiveRatio = Number(r2.value) / 100; renderSimBox(); });
+    c2.appendChild(r2);
+
+    const c3 = el('label', 'ctrl', `Filtrés par règles sans LLM (${Math.round(state.cascadeRules * 100)} %)`);
+    const r3 = el('input');
+    r3.type = 'range'; r3.min = '0'; r3.max = '95'; r3.step = '5'; r3.value = String(Math.round(state.cascadeRules * 100));
+    r3.addEventListener('input', () => { state.cascadeRules = Number(r3.value) / 100; renderSimBox(); });
+    c3.appendChild(r3);
+
+    wrap.append(c1, c2, c3);
+    infSimBox.appendChild(wrap);
+
+    const inf = estimateInfinityRamMB(state.infAgents, state.infActiveRatio);
+    const cas = estimateCascadeCost(10000, { handledByRulesRatio: state.cascadeRules, handledByClassifierRatio: 0.25 });
+
+    const grid = el('div', 'kpi-row');
+    [
+      ['RAM naïve résidente', `${(inf.naiveRamMb / 1024).toFixed(1)} Go`],
+      ['RAM Infinity hibernée', `${(inf.activeFootprintMb / 1024).toFixed(2)} Go`],
+      ['Économie RAM', `${inf.ramReductionRatio}x`],
+      ['Disque tranches 100Ko', `${(inf.hibernatedDiskMb / 1024).toFixed(2)} Go`],
+      ['Coût brut 10k tâches LLM', `$${cas.baselineCostUsd}`],
+      ['Coût cascade H24', `$${cas.cascadeCostUsd} (${cas.savingsFactor}x)`],
+    ].forEach(([l, val]) => {
+      const k = el('div', 'kpi');
+      k.appendChild(el('span', null, l));
+      k.appendChild(el('strong', null, val));
+      grid.appendChild(k);
+    });
+    infSimBox.appendChild(grid);
+  }
+
+  tabReaderBtn.addEventListener('click', () => { state.tab = 'reader'; persist(); renderTabs(); });
+  tabVaultBtn.addEventListener('click', () => { state.tab = 'vault'; persist(); renderTabs(); renderVault(); });
+  resetBtn.addEventListener('click', () => {
+    clearAtlasBookmark();
+    state.page = 0; state.demo = 'orbit'; state.tab = 'reader';
+    renderTabs(); renderChapter(); updateLabLabels(); drawLabFrame(1 / 60);
+  });
+
+  prevBtn.addEventListener('click', () => { if (state.page > 0) { state.page--; persist(); renderChapter(); } });
+  nextBtn.addEventListener('click', () => { if (state.page < book.chapitres.length - 1) { state.page++; persist(); renderChapter(); } });
+
+  labModeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.demo = btn.dataset.demo;
+      persist();
+      updateLabLabels();
+      drawLabFrame(1 / 60);
+    });
+  });
+
+  mainSlider.addEventListener('input', () => {
+    state.slider = Number(mainSlider.value) / 100;
+    renderKpis();
+    if (reducedMotion) drawLabFrame(1 / 60);
+  });
+
+  document.getElementById('step-prev-planet').addEventListener('click', () => { state.orbit.target -= 1; });
+  document.getElementById('step-next-planet').addEventListener('click', () => { state.orbit.target += 1; });
+
+  canvas.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    state.pointerPx = ((e.clientX - r.left) / Math.max(1, r.width)) * canvas.width;
+    state.pointerPy = ((e.clientY - r.top) / Math.max(1, r.height)) * canvas.height;
+    state.pointerX = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+    state.pointerY = ((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1;
+    if (reducedMotion) drawLabFrame(1 / 60);
+  });
+
+  subVideosBtn.addEventListener('click', () => { state.vaultSub = 'videos'; renderVault(); });
+  subReposBtn.addEventListener('click', () => { state.vaultSub = 'repos'; renderVault(); });
+  subInfBtn.addEventListener('click', () => { state.vaultSub = 'sim'; renderVault(); });
+  searchInput.addEventListener('input', renderVault);
+  shelfFilter.addEventListener('change', renderVault);
+
+  renderTabs();
+  renderChapter();
+  updateLabLabels();
+  renderVault();
+  drawLabFrame(1 / 60);
+
+  if (!reducedMotion && typeof requestAnimationFrame === 'function') {
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      state.time += dt;
+      if (state.tab === 'reader') {
+        drawLabFrame(dt);
+        if (state.demo === 'orbit' && Math.round(state.time * 10) !== Math.round((state.time - dt) * 10)) {
+          renderKpis();
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}
+
+const data = JSON.parse(document.getElementById("embedded-book-data").textContent);
+mountOuvrage02(data);
+</script>
+</body>
+</html>

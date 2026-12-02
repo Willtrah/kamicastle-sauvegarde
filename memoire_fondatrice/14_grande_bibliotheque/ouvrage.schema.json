@@ -37,7 +37,7 @@
         "required": ["id", "type", "titre", "provenance", "qualification"],
         "properties": {
           "id": { "type": "string" },
-          "type": { "enum": ["video_105", "reel_623", "code_repo", "doc_repo", "depot_externe"] },
+          "type": { "enum": ["video_105", "reel_623", "code_repo", "doc_repo", "depot_externe", "video_selection_99"] },
           "titre": { "type": "string" },
           "createur": { "type": "string" },
           "provenance": { "type": "string" },
