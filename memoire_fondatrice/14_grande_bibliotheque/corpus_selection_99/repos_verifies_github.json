@@ -1,0 +1,667 @@
+{
+  "total_verifies": 44,
+  "date_verification": "2026-12-02",
+  "depots": [
+    {
+      "default_branch": "canary",
+      "description": "Modular cross-runtime WebGPU library for shaders, 3D scenes, GPU tensors, neural networks, and math viz",
+      "full_name": "vercel-labs/vgpu",
+      "license": "MIT",
+      "pushed_at": "2026-12-01T15:17:34Z",
+      "stars": 2820,
+      "url": "https://github.com/vercel-labs/vgpu",
+      "videos_sources": [
+        "sel99_41"
+      ],
+      "axe": "WebGPU / Shaders",
+      "role_kami": "Bibliothèque WebGPU minimale conçue pour les agents (.wgsl, headless Node.js / CI)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same.",
+      "full_name": "NiazMorshed2007/reanimate",
+      "license": "MIT",
+      "pushed_at": "2026-10-31T12:49:35Z",
+      "stars": 3085,
+      "url": "https://github.com/NiazMorshed2007/reanimate",
+      "videos_sources": [
+        "sel99_81"
+      ],
+      "axe": "Animation & Inverse-Engineering",
+      "role_kami": "Skill Claude Code qui décompose une vidéo image par image et prouve la parité du mouvement",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Zero-GPU CPU inference for 26B-284B MoE models (Inkling-2-Mini Monza-RS v3, Qwen3.8 176.5B, DeepSeek-V4 284B, Nemotron-30B) + AVX-512 Fusion & RouteCrack 2.0.",
+      "full_name": "synchopate/llama-modchip",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T18:03:52Z",
+      "stars": 1455,
+      "url": "https://github.com/synchopate/llama-modchip",
+      "videos_sources": [
+        "sel99_82"
+      ],
+      "axe": "Inférence Locale CPU",
+      "role_kami": "Inférence CPU sans GPU pour modèles MoE jusqu’à 284B params (AVX-512BW/SWAR, Zero-OOM)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Turn any website into an API your agent can call. Learns from the site's own frontend, heals itself when the site changes.",
+      "full_name": "goodnight000/api-anything",
+      "license": "MIT",
+      "pushed_at": "2026-11-29T21:10:22Z",
+      "stars": 4176,
+      "url": "https://github.com/goodnight000/api-anything",
+      "videos_sources": [
+        "sel99_79"
+      ],
+      "axe": "Agents & Web API",
+      "role_kami": "Convertit le frontend d’un site en appels API directs auto-réparants pour agents",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.",
+      "full_name": "DeusData/codebase-memory-mcp",
+      "license": "MIT",
+      "pushed_at": "2026-11-29T05:14:35Z",
+      "stars": 49503,
+      "url": "https://github.com/DeusData/codebase-memory-mcp",
+      "videos_sources": [
+        "sel99_26"
+      ],
+      "axe": "Mémoire & Graphe Code",
+      "role_kami": "Serveur MCP binaire statique : indexe un dépôt en graphe de connaissances persistant (-99% tokens)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+      "full_name": "msitarzewski/agency-agents",
+      "license": "MIT",
+      "pushed_at": "2026-11-09T00:27:04Z",
+      "stars": 172723,
+      "url": "https://github.com/msitarzewski/agency-agents",
+      "videos_sources": [
+        "sel99_26"
+      ],
+      "axe": "Multi-Agents & Rôles",
+      "role_kami": "Catalogue d’agents spécialisés prêts à installer dans ~/.claude/agents/",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
+      "full_name": "D4Vinci/Scrapling",
+      "license": "BSD-3-Clause",
+      "pushed_at": "2026-12-01T18:58:46Z",
+      "stars": 107638,
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "videos_sources": [
+        "sel99_31"
+      ],
+      "axe": "Collecte Web Adaptative",
+      "role_kami": "Framework de scraping adaptatif compatible MCP (à encadrer par robots.txt et conditions légales)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "master",
+      "description": "A multi core friendly rigid body physics and collision detection library. Written in C++. Suitable for games and VR applications. Used by Horizon Forbidden West and Death Stranding 2.",
+      "full_name": "jrouwe/JoltPhysics",
+      "license": "MIT",
+      "pushed_at": "2026-11-30T21:14:06Z",
+      "stars": 12675,
+      "url": "https://github.com/jrouwe/JoltPhysics",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / Physique",
+      "role_kami": "Moteur physique rigide et collisions multithread C++ (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "master",
+      "description": "A procedural textures authoring and 3D model painting tool based on the Godot game engine",
+      "full_name": "RodZill4/material-maker",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T06:42:18Z",
+      "stars": 6366,
+      "url": "https://github.com/RodZill4/material-maker",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / Textures PBR",
+      "role_kami": "Outil nodal procédural de textures PBR basé sur Godot (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "master",
+      "description": "Open source c++ skeletal animation library and toolset",
+      "full_name": "guillaumeblanc/ozz-animation",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-08-01T21:34:54Z",
+      "stars": 3236,
+      "url": "https://github.com/guillaumeblanc/ozz-animation",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / Squelette",
+      "role_kami": "Animation squelettique C++ haute performance et runtime léger",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Industry-standard navigation-mesh toolset for games",
+      "full_name": "recastnavigation/recastnavigation",
+      "license": "Zlib",
+      "pushed_at": "2026-02-27T07:17:13Z",
+      "stars": 8375,
+      "url": "https://github.com/recastnavigation/recastnavigation",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / Pathfinding",
+      "role_kami": "Génération de navmesh et navigation spatiale 3D standard industrie (Zlib)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "master",
+      "description": "Mesh optimization library that makes meshes smaller and faster to render",
+      "full_name": "zeux/meshoptimizer",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T05:21:46Z",
+      "stars": 9038,
+      "url": "https://github.com/zeux/meshoptimizer",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / Géométrie",
+      "role_kami": "Optimisation de maillages 3D, cache vertex/index et compression Web/GLTF (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "master",
+      "description": "Cross-platform, graphics API agnostic, \"Bring Your Own Engine/Framework\" style rendering library.",
+      "full_name": "bkaradzic/bgfx",
+      "license": "BSD-2-Clause",
+      "pushed_at": "2026-12-02T08:03:38Z",
+      "stars": 17696,
+      "url": "https://github.com/bkaradzic/bgfx",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / Rendu",
+      "role_kami": "Couche de rendu multi-API (\"Bring Your Own Engine\") (BSD-2-Clause)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "master",
+      "description": null,
+      "full_name": "effekseer/Effekseer",
+      "license": "MIT",
+      "pushed_at": "2026-10-30T14:06:47Z",
+      "stars": 2321,
+      "url": "https://github.com/effekseer/Effekseer",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / VFX Particules",
+      "role_kami": "Éditeur et runtime d’effets de particules VFX pour WebGL/C++/Godot (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "master",
+      "description": "Modular node graph based noise generation library using SIMD, C++17 and templates",
+      "full_name": "Auburn/FastNoise2",
+      "license": "MIT",
+      "pushed_at": "2026-11-10T21:59:19Z",
+      "stars": 1640,
+      "url": "https://github.com/Auburn/FastNoise2",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / Bruits SIMD",
+      "role_kami": "Générateur nodal de bruits cohérents accéléré SIMD (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "master",
+      "description": "Voxel module for Godot Engine",
+      "full_name": "Zylann/godot_voxel",
+      "license": "MIT",
+      "pushed_at": "2026-11-19T17:54:11Z",
+      "stars": 4212,
+      "url": "https://github.com/Zylann/godot_voxel",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / Voxels",
+      "role_kami": "Module de terrain et mondes voxel pour Godot Engine (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "A high performance, editable terrain system for Godot 4.",
+      "full_name": "TokisanGames/Terrain3D",
+      "license": "MIT",
+      "pushed_at": "2026-11-21T12:44:02Z",
+      "stars": 5000,
+      "url": "https://github.com/TokisanGames/Terrain3D",
+      "videos_sources": [
+        "sel99_33"
+      ],
+      "axe": "Moteur 3D / Terrains",
+      "role_kami": "Système de terrain clipmap éditable haute performance (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "full_name": "obra/superpowers",
+      "license": "MIT",
+      "pushed_at": "2026-11-28T05:13:56Z",
+      "stars": 331142,
+      "url": "https://github.com/obra/superpowers",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Dev Senior",
+      "role_kami": "Méthodologie d’ingénierie agentique : planification et tests avant code (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "full_name": "mattpocock/skills",
+      "license": "MIT",
+      "pushed_at": "2026-11-30T22:42:24Z",
+      "stars": 337671,
+      "url": "https://github.com/mattpocock/skills",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Dev Senior",
+      "role_kami": "Répertoire de skills d’architecture TypeScript/ingénierie logicielle (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "full_name": "affaan-m/ECC",
+      "license": "MIT",
+      "pushed_at": "2026-12-01T22:33:12Z",
+      "stars": 315046,
+      "url": "https://github.com/affaan-m/ECC",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Dev Senior",
+      "role_kami": "Suite complète Everything Claude Code d’agents, commandes et hooks (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
+      "full_name": "multica-ai/andrej-karpathy-skills",
+      "license": null,
+      "pushed_at": "2026-04-20T10:05:04Z",
+      "stars": 238002,
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Dev Senior",
+      "role_kami": "Règles comportementales inspirées de Karpathy pour éviter les biais d’un LLM",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "v8",
+      "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+      "full_name": "Graphify-Labs/graphify",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T12:21:13Z",
+      "stars": 156167,
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Graphes",
+      "role_kami": "Transforme code, docs, schémas SQL et PDF en graphe de connaissances navigable (Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "full_name": "Panniantong/Agent-Reach",
+      "license": "MIT",
+      "pushed_at": "2026-11-24T12:25:18Z",
+      "stars": 116663,
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Veille",
+      "role_kami": "Connecteur lecture multiplateforme web pour agents (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
+      "full_name": "Egonex-AI/Understand-Anything",
+      "license": "MIT",
+      "pushed_at": "2026-11-25T06:30:57Z",
+      "stars": 95161,
+      "url": "https://github.com/Egonex-AI/Understand-Anything",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Graphes",
+      "role_kami": "Visite guidée interactive et graphe pédagogique de n’importe quel dépôt (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "full_name": "mvanhorn/last30days-skill",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T15:25:30Z",
+      "stars": 79371,
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Veille",
+      "role_kami": "Synthèse multi-sources des discussions techniques des 30 derniers jours (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It helps you fill in each application; you press Submit. Runs locally in Codex, OpenCode and other AI CLIs, or as a Claude Code plugin.",
+      "full_name": "career-ops-hq/career-ops",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T15:15:59Z",
+      "stars": 86112,
+      "url": "https://github.com/career-ops-hq/career-ops",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Carrière KAMI",
+      "role_kami": "Recherche d’offres, scoring et adaptation ciblée CV/dossier (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+      "full_name": "morluto/rea",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T15:31:42Z",
+      "stars": 486933,
+      "url": "https://github.com/morluto/rea",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Rétro-ingénierie",
+      "role_kami": "Rétro-ingénierie structurée de comportements applicatifs (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+      "full_name": "garrytan/gstack",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T15:33:19Z",
+      "stars": 143249,
+      "url": "https://github.com/garrytan/gstack",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Orchestration",
+      "role_kami": "Organisation multi-rôles produit/revue/QA autour de l’agent (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "full_name": "JuliusBrussee/caveman",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T21:56:58Z",
+      "stars": 124397,
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Économie Tokens",
+      "role_kami": "Mode réponse ultra-concise + proxy local économisant les tokens (Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
+      "full_name": "thedotmack/claude-mem",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T01:02:04Z",
+      "stars": 121326,
+      "url": "https://github.com/thedotmack/claude-mem",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Mémoire",
+      "role_kami": "Mémoire persistante inter-sessions pour Claude Code (Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
+      "full_name": "headroomlabs-ai/headroom",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T05:42:13Z",
+      "stars": 81351,
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Compression Contexte",
+      "role_kami": "Compresse logs, fichiers et sorties d’outils avant injection en contexte (Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "next",
+      "description": "Git. Ship. Done - Core",
+      "full_name": "open-gsd/gsd-core",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T14:21:21Z",
+      "stars": 11997,
+      "url": "https://github.com/open-gsd/gsd-core",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Planification",
+      "role_kami": "Framework d’exécution structurée par phases et jalons (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T13:06:27Z",
+      "stars": 157381,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Design UI/UX",
+      "role_kami": "Système d’intelligence design : palettes, typographie et ergonomie (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "full_name": "Leonxlnx/taste-skill",
+      "license": "MIT",
+      "pushed_at": "2026-11-26T23:58:12Z",
+      "stars": 124509,
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Direction Artistique",
+      "role_kami": "Directives stylistiques anti-générique et références artistiques (MIT)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+      "full_name": "tt-a1i/archify",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T15:08:30Z",
+      "stars": 102409,
+      "url": "https://github.com/tt-a1i/archify",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Architecture",
+      "role_kami": "Transforme idées et bases de code en diagrammes d’architecture (Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "full_name": "pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T15:27:58Z",
+      "stars": 120759,
+      "url": "https://github.com/pbakaus/impeccable",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Polissage UI",
+      "role_kami": "Vocabulaire critique de finition visuelle et hiérarchie typographique (Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Public repository for Agent Skills",
+      "full_name": "anthropics/skills",
+      "license": null,
+      "pushed_at": "2026-12-01T23:11:29Z",
+      "stars": 203533,
+      "url": "https://github.com/anthropics/skills",
+      "videos_sources": [
+        "sel99_34",
+        "sel99_92"
+      ],
+      "axe": "Claude Skills · Officiel Anthropic",
+      "role_kami": "Dépôt public officiel des Skills Anthropic",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.",
+      "full_name": "OpenMontageInc/OpenMontage",
+      "license": "AGPL-3.0",
+      "pushed_at": "2026-12-01T18:05:51Z",
+      "stars": 85058,
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "videos_sources": [
+        "sel99_34"
+      ],
+      "axe": "Claude Skills · Studio Vidéo",
+      "role_kami": "Studio de production vidéo agentique open-source (AGPL-3.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Open source repository of plugins primarily intended for knowledge workers to use in Claude Cowork",
+      "full_name": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T07:38:15Z",
+      "stars": 37522,
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "videos_sources": [
+        "sel99_92"
+      ],
+      "axe": "Écosystème Skills Officiel",
+      "role_kami": "Plugins officiels Anthropic pour flux bureautiques/connaissance (Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Vercel's official collection of agent skills",
+      "full_name": "vercel-labs/agent-skills",
+      "license": null,
+      "pushed_at": "2026-11-20T19:20:13Z",
+      "stars": 35342,
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "videos_sources": [
+        "sel99_92"
+      ],
+      "axe": "Écosystème Skills Officiel",
+      "role_kami": "Skills agentiques officiels Vercel (React/Web/Next/Perf)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Give your agents the power of the Hugging Face ecosystem",
+      "full_name": "huggingface/skills",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T11:39:32Z",
+      "stars": 11458,
+      "url": "https://github.com/huggingface/skills",
+      "videos_sources": [
+        "sel99_92"
+      ],
+      "axe": "Écosystème Skills Officiel",
+      "role_kami": "Skills officiels Hugging Face (modèles, datasets, évals, Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Agent Skills and plugins for NVIDIA products — install into Claude Code, Codex, and other coding agents to run Physical AI, robotics, simulation, CUDA, and RAG workflows end to end.",
+      "full_name": "NVIDIA/skills",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T15:06:47Z",
+      "stars": 4303,
+      "url": "https://github.com/NVIDIA/skills",
+      "videos_sources": [
+        "sel99_92"
+      ],
+      "axe": "Écosystème Skills Officiel",
+      "role_kami": "Skills CUDA, RAG, robotique et Physical AI par NVIDIA (Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Skills for teaching agents how to build on Cloudflare.",
+      "full_name": "cloudflare/skills",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T13:53:47Z",
+      "stars": 3577,
+      "url": "https://github.com/cloudflare/skills",
+      "videos_sources": [
+        "sel99_92"
+      ],
+      "axe": "Écosystème Skills Officiel",
+      "role_kami": "Skills officiels Workers, KV, Workflows & Edge par Cloudflare (Apache-2.0)",
+      "qualification": "verifie"
+    },
+    {
+      "default_branch": "main",
+      "description": "Multi-agent orchestration for AI coding CLIs — Claude Code, Kiro, Codex, and more, coordinated in isolated tmux sessions",
+      "full_name": "awslabs/cli-agent-orchestrator",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-02T14:46:30Z",
+      "stars": 1826,
+      "url": "https://github.com/awslabs/cli-agent-orchestrator",
+      "videos_sources": [
+        "sel99_92"
+      ],
+      "axe": "Orchestrateur Multi-Agents CLI",
+      "role_kami": "Orchestrateur hiérarchique CLI AWS en tmux/sous-agents (Apache-2.0)",
+      "qualification": "verifie"
+    }
+  ]
+}

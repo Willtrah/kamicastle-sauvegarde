@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231b4f6e'/%3E%3Ccircle cx='8' cy='8' r='4.2' fill='none' stroke='%2374d9ff' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <title>Grande Bibliothèque · Ouvrage #02 — Atlas 3D Three.js, Pliage &amp; Intelligences</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --bg: #090b16;
+      --panel: #13172b;
+      --panel-2: #191f3a;
+      --ink: #f2f5ff;
+      --muted: #aeb8d9;
+      --accent: #74d9ff;
+      --warm: #ff8e53;
+      --key: #ff5c86;
+      --ok: #4ade80;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 18% 0%, #19224a 0%, var(--bg) 62%);
+      color: var(--ink);
+      padding: 16px;
+      line-height: 1.55;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel);
+      margin-bottom: 16px;
+    }
+    .brand { font-weight: 700; font-size: 15px; }
+    .brand small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input[type="search"] {
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--ink); font-size: 13px; padding: 8px 12px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { background: #242d54; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: #9b1d47; border-color: rgba(255, 92, 134, 0.65); }
+    button[aria-pressed="true"], button[aria-current="page"] {
+      background: #174c6b; border-color: var(--accent); color: #fff;
+    }
+    .reader-grid {
+      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 16px; align-items: start;
+    }
+    @media (max-width: 900px) { .reader-grid { grid-template-columns: 1fr; } }
+    .panel {
+      padding: 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--panel);
+      min-width: 0;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 3px 8px; border-radius: 999px; margin-right: 6px; margin-bottom: 6px;
+    }
+    .qual-verifie { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .qual-observe { background: rgba(116, 217, 255, 0.16); border: 1px solid rgba(116, 217, 255, 0.45); color: #bae6fd; }
+    .qual-hypothese { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; }
+    .qual-doublon { background: rgba(255, 92, 134, 0.18); border: 1px solid rgba(255, 92, 134, 0.5); color: #fecdd3; }
+    .qual-revendication_non_verifiee { background: rgba(251, 146, 60, 0.2); border: 1px solid rgba(251, 146, 60, 0.6); color: #fed7aa; }
+    .nav-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .nav-strip button { padding: 6px 10px; font-size: 12px; }
+    .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .eq-box {
+      display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; margin: 12px 0;
+      background: rgba(0, 0, 0, 0.36); border-radius: 10px; border: 1px solid rgba(116, 217, 255, 0.25);
+    }
+    .eq-box code { font-family: ui-monospace, monospace; font-size: 12px; color: #bae6fd; word-break: break-word; }
+    .stage-wrap {
+      position: relative; width: 100%; aspect-ratio: 560 / 340; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(186, 250, 255, 0.28); touch-action: none; background: #050814;
+    }
+    .stage-wrap canvas { display: block; width: 100%; height: 100%; }
+    .ctrl-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px;
+    }
+    .ctrl { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; margin-top: 12px;
+    }
+    .kpi {
+      padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .kpi strong { display: block; font-size: 15px; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .vault-section { margin-top: 18px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .toolbar input[type="search"] { flex: 1 1 220px; }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+    }
+    .item-card {
+      padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      font-size: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .item-card h4 { margin: 0; font-size: 13px; color: #fff; word-break: break-word; }
+    .item-card p { margin: 0; color: var(--muted); }
+    .mono { font-family: ui-monospace, monospace; font-size: 11px; color: #9ddcff; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        Grande Bibliothèque KAMI · Ouvrage #02
+        <small>Rayonnage Géométrie, Pliage &amp; 3D — Sélection 99 Inter-Intelligences &amp; 44 Dépôts GitHub Vérifiés</small>
+      </div>
+      <div class="btn-row">
+        <button id="tab-reader-btn" type="button" aria-pressed="true">Liseuse &amp; Labo 3D</button>
+        <button id="tab-vault-btn" type="button" aria-pressed="false">Corpus 99 &amp; 44 Dépôts</button>
+        <button id="reset-bookmark-btn" type="button">Réinit. marque-page</button>
+      </div>
+    </header>
+
+    <main id="reader-view">
+      <div class="reader-grid">
+        <section class="panel" aria-live="polite">
+          <div class="nav-strip" id="chapter-nav"></div>
+          <div id="page-badges"></div>
+          <h2 id="page-title" style="margin:6px 0 8px"></h2>
+          <p id="page-body" style="margin:0 0 10px"></p>
+          <div id="page-extra"></div>
+          <div class="pager">
+            <button id="prev-btn" type="button">Précédent</button>
+            <span id="page-indicator" class="mono"></span>
+            <button id="next-btn" type="button" class="primary">Suivant</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; margin-bottom:10px">
+            <strong>Laboratoire Cinématique &amp; 3D Temps Réel</strong>
+            <div class="nav-strip" id="lab-mode-nav" style="margin:0">
+              <button type="button" data-demo="orbit" aria-pressed="true">Orbit Planets</button>
+              <button type="button" data-demo="shards" aria-pressed="false">16 Éclats</button>
+              <button type="button" data-demo="dragon" aria-pressed="false">Ink Dragon</button>
+              <button type="button" data-demo="bloom" aria-pressed="false">Cosmic Bloom</button>
+              <button type="button" data-demo="origami" aria-pressed="false">Avion Origami</button>
+            </div>
+          </div>
+
+          <div class="stage-wrap" id="stage-wrap">
+            <canvas id="lab-canvas" width="560" height="340"></canvas>
+          </div>
+
+          <div class="ctrl-grid" id="lab-controls">
+            <label class="ctrl">
+              Paramètre principal (<span id="param-label">Cible orbite / Pliage / Morph</span>)
+              <input id="main-slider" type="range" min="0" max="100" value="45" />
+            </label>
+            <label class="ctrl">
+              Action cinétique
+              <div style="display:flex; gap:6px">
+                <button id="step-prev-planet" type="button">Planète -1</button>
+                <button id="step-next-planet" type="button">Planète +1</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="kpi-row" id="sim-kpis"></div>
+        </section>
+      </div>
+    </main>
+
+    <section id="vault-view" class="panel vault-section hidden">
+      <div class="btn-row" style="margin-bottom:12px">
+        <button id="sub-videos-btn" type="button" aria-pressed="true">99 Vidéos Analysées</button>
+        <button id="sub-repos-btn" type="button" aria-pressed="false">44 Dépôts GitHub Vérifiés</button>
+        <button id="sub-inf-btn" type="button" aria-pressed="false">Simulateur Infinity &amp; Cascade</button>
+      </div>
+
+      <div id="vault-filter-bar" class="toolbar">
+        <input id="vault-search" type="search" placeholder="Filtrer (three.js, vgpu, reanimate, modchip, ros2, doublon...)" />
+        <select id="vault-shelf-filter">
+          <option value="all">Tous rayonnages / statuts</option>
+          <option value="intelligences">intelligences</option>
+          <option value="geometrie_pliage">geometrie_pliage</option>
+          <option value="matieres_lumiere">matieres_lumiere</option>
+          <option value="animation_24ips">animation_24ips</option>
+          <option value="interactions">interactions</option>
+          <option value="personnages">personnages</option>
+          <option value="architecture_chateau">architecture_chateau</option>
+          <option value="doublon">doublon (SHA-256)</option>
+          <option value="hors_sujet">hors_sujet</option>
+        </select>
+        <span id="vault-count" class="mono" style="align-self:center"></span>
+      </div>
+
+      <div id="vault-grid" class="cards-grid"></div>
+      <div id="inf-sim-box" class="hidden"></div>
+    </section>
+  </div>
+
+  <!--__BOOK_DATA__-->
+  <script type="module">
+    import { mountOuvrage02 } from './liseuse.mjs';
+    const data = JSON.parse(document.getElementById('embedded-book-data').textContent);
+    mountOuvrage02(data);
+  </script>
+</body>
+</html>
