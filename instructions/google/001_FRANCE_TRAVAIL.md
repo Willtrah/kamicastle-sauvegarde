@@ -36,3 +36,46 @@ Après accord du propriétaire : inspecter les autorisations de l'application ex
 1. Le propriétaire soumet la demande d'accès sur `https://francetravail.io/contact` depuis son téléphone/PC avec le descriptif préparé.
 2. Une fois l'accès accordé, saisir `Client ID` et `Client Secret` sur téléphone via `/chambre` (ou via GitHub Secrets si workflow dédié).
 3. Après accord du propriétaire : merger `google/france-travail-protection` et tester la collecte réelle France Travail.
+
+---
+
+## Journal d'avancement — Reprise authentifiée PC (2026-12-02)
+
+- **Date** : 2026-12-02
+- **Modèle / Agent** : Antigravity (Google) — session locale Windows avec navigateur intégré authentifié sur `francetravail.io`
+- **Branche technique (`kamicastle-site`)** : `google/france-travail-protection` (synchronisée avec `origin/main` / PR #124, commit `2dbd54a`, non mergée, non déployée)
+- **Branche journal (`kamicastle-sauvegarde`)** : `google/mission-001-france-travail-journal`
+
+### Constats directs sur la session authentifiée `francetravail.io`
+1. **Application Kami (`/compte/applications/27766`)** :
+   - Application active (`Kami`, site `https://kamicastle.art/`, description `Overflux de proposition d'emploi lié à l'animation.`), `Client ID` actif expirant le `28/10/2027`, clé secrète configurée (non renouvelée, aucun secret exposé).
+   - **0 API autorisée** (« Ajouter ma première API »), aucune demande en attente ni erreur affichée sur la fiche.
+2. **Cause exacte du blocage (`API Offres d'emploi v2`)** :
+   - Dans la liste « Ajouter une API », seules **18 API** apparaissent (dont `ROME 4.0` et `ROMEO v2`), **sans `API Offres d'emploi`**.
+   - L'accès direct à `/produits-partages/catalogue/offres-emploi` en session authentifiée retourne `HTTP 403` : `{"codeHttp":403,"message":"l'accès à cette API vous est interdit"}`.
+   - Confirmation sur l'API publique `data.gouv.fr/api/1/dataservices/api-offres-demploi/` : `access_type: "restricted"`, `authorization_request_url: "https://francetravail.io/contact"`, `access_audiences` indique `under_condition` pour `company_and_association` et `local_authority_and_administration`, et **`no` pour `private` (particuliers)** — point important à vérifier côté statut du porteur lors de la demande.
+3. **Demande officielle préparée dans le navigateur (`https://francetravail.io/contact`)** :
+   - Notice sur la page « Votre demande concerne l'API Offres d'emploi ? » exigeant **8 éléments** (porteur/statut juridique, nom/URL, finalité/bénéficiaires, affichage/réutilisation, modèle économique, volumétrie/fréquence, conservation/IA, mentions légales/CGU/confidentialité).
+   - Formulaire pré-rempli en session authentifiée (`Autre demande`, `Par e-mail`, message complet en 8 points), **case CGU non cochée et envoi bloqué pour validation manuelle du propriétaire**.
+
+### Résolutions techniques livrées sur `google/france-travail-protection` (`2dbd54a`)
+1. **Endpoint OAuth2 officiel (`4.1. Client Credentials`)** :
+   - Passage à `https://authentification-partenaire.francetravail.io/connexion/oauth2/access_token?realm=%2Fpartenaire` dans `veille.php`, `planete/api.php`, `collector/connectors/api.ts` et `http.ts` (vérifié en direct contre `entreprise.francetravail.fr` : même backend PEAME).
+   - Gestion de la durée de vie du jeton (`expires_in`, 25 min) et renouvellement automatique sur `HTTP 401`.
+2. **Pagination `HTTP 206` + `Content-Range`, quota `4 req/s` et `HTTP 429`** :
+   - Pagination `range` (`0-149`, `150-299`, etc., jusqu'à 5 pages/requête) dans `veille.php` et `collector/connectors/api.ts`.
+   - Espacement `270 ms` (`~3,7 req/s`, sous la limite officielle de `4 appels/s` par application) + repli `Retry-After` sur `HTTP 429` + diagnostic explicite sur `HTTP 403` sans jamais effacer les autres sources.
+3. **Couverture maximale du profil de Joanna** :
+   - Codes ROME vérifiés : `L1510` (Films d'animation et effets spéciaux), `E1205` (Réalisation de contenus multimédias), `E1104` (Conception de contenus multimédias), `L1509` (Régie générale), `L1504` (Éclairage spectacle).
+   - Mots-clés et outils : `animateur 2D`, `animateur cut-out`, `layout artist`, `layout posing`, `storyboard`, `illustrateur`, `character designer`, `motion designer`, `vidéo mapping`, `Toon Boom Harmony`, `TVPaint`, `After Effects`, etc., avec dédoublonnage par ID avant filtrage.
+4. **Tests et préservation du catalogue** :
+   - `npm run check` (`tsc --noEmit`) : 0 erreur.
+   - `npx vitest run collector/connectors/connectors.test.ts` : **12/12 tests réussis** (pagination `range`, codes ROME, dédoublonnage, préservation du catalogue sur `HTTP 403`, aucun secret exposé).
+   - Référence historique PR #120 (`833` offres) vs `main` (`99` offres) vérifiée : `850` URLs uniques combinées (`79` en recouvrement), aucune perte en cas d'erreur France Travail.
+
+### Ce qui reste bloqué (externe)
+- **Autorisation administrative France Travail** : aucune offre live France Travail (`0`) ne peut encore être récupérée tant que France Travail n'a pas activé `API Offres d'emploi v2` sur l'application `Kami` après réception de la demande `/contact`.
+
+### Prochaine action (pour le propriétaire)
+1. Relire le formulaire déjà pré-rempli sur `https://francetravail.io/contact` dans le navigateur intégré (compléter le statut juridique / éventuels liens mentions légales & CGU si nécessaire), cocher l'autorisation et cliquer sur **Envoyer**.
+2. Après validation par France Travail, enregistrer le `Client ID` et le `Client Secret` dans `/chambre` (ou `.env` privé), puis valider une collecte réelle et le merge des branches/PR (`#120`, `google/france-travail-protection`).
