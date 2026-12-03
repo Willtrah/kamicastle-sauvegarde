@@ -1,110 +1,528 @@
 <!doctype html>
-<html lang="fr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171c22"><title>Le Contrechamp de Dark Kami</title>
-<style>
-:root{color-scheme:dark;--encre:#161c23;--lin:#eee5d3;--laiton:#d8b47f;--vert:#a0ccae;font:16px "Atkinson Hyperlegible Next",system-ui,sans-serif;background:var(--encre);color:var(--lin)}*{box-sizing:border-box}body{margin:0}main{width:min(1060px,100%);min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:clamp(1rem,3vw,2.5rem);gap:.96rem}header{display:flex;align-items:end;justify-content:space-between;gap:1rem}h1{font:normal clamp(2.4rem,6.6vw,5.8rem)/.92 Baskervville,Georgia,serif;letter-spacing:-.055em;margin:0}h1 em{color:var(--laiton);font-weight:normal}header p{width:min(30ch,30%);font-size:.9rem;line-height:1.42;margin:0 0 .15rem}.plateau{border:1px solid #73674f;border-radius:6px;overflow:hidden;position:relative;background:#273139;aspect-ratio:2.15/1}.plateau canvas{display:block;width:100%;height:100%}.pupitre{display:grid;grid-template-columns:1fr auto;gap:.55rem 2rem;align-items:center}.lampe{display:grid;grid-template-columns:1fr auto;gap:.22rem .6rem;align-items:baseline}.lampe label{color:#dbc8a8;font-size:.85rem}.lampe output{font:600 .82rem system-ui;color:#c8d8c8}input{grid-column:1/-1;width:100%;min-height:38px;accent-color:var(--laiton);cursor:pointer;margin:0}.actions{display:flex;gap:.45rem;flex-wrap:wrap}button{min-height:44px;padding:.58rem 1rem;border:1px solid #5e706e;background:#233139;color:var(--lin);border-radius:5px;font:600 .88rem system-ui;cursor:pointer}#jouer{background:#daba85;border-color:#daba85;color:#242724}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid var(--vert);outline-offset:2px}.parole{border-left:2px solid var(--laiton);padding:.1rem .8rem;min-height:3.25rem}.parole strong{display:block;font-size:.75rem;letter-spacing:.04em;color:#b5c5bc}.parole p{margin:.16rem 0 0;font:1.15rem/1.25 Baskervville,Georgia,serif}.aide{margin:0;font-size:.78rem;line-height:1.35;color:#c0c9c1}[hidden]{display:none!important}@media(max-width:660px){main{gap:.8rem;justify-content:flex-start;padding-top:max(1.1rem,env(safe-area-inset-top))}header{display:block}header p{width:100%;margin:.65rem 0 0}.plateau{aspect-ratio:1.38/1}.pupitre{grid-template-columns:1fr;gap:.38rem}.actions{order:2}.parole{min-height:3.9rem}button{flex:1}h1 em{display:block}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style></head>
-<body><main><header><h1>Le Contrechamp <em>de Dark Kami</em></h1><p>Une feuille de dessin glisse vers la fente du pupitre. Dark Kami a les yeux fermés. Regarde son ombre.</p></header>
-<section class="plateau" aria-label="Le pupitre, la lampe et la planète"><canvas id="scene" role="img" aria-label="Une lampe projette l’ombre de Dark Kami sur une feuille en suspens."></canvas></section>
-<div class="pupitre"><div class="lampe"><label for="lampe">Orienter la lampe</label><output id="angle" for="lampe">25°</output><input type="range" id="lampe" min="0" max="90" step="1" value="25"></div><div class="actions"><button id="jouer">Lâcher la feuille</button><button id="revoir" hidden>Voir le contrechamp</button></div></div>
-<div class="parole" aria-live="polite" aria-atomic="true"><strong id="qui">Dark Kami</strong><p id="voix">« Je dors. Si tu perds ton dessin, débrouille-toi. »</p></div>
-<p class="aide" id="aide">La fente est à droite. Fais passer l’extrémité de l’ombre sous la feuille. Les flèches du clavier règlent la lampe.</p>
-<noscript>Active JavaScript pour jouer cette scène.</noscript></main>
-<script>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171c22">
+  <title>Le Contrechamp de Dark Kami</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --encre: #161c23;
+  --lin: #eee5d3;
+  --laiton: #d8b47f;
+  --vert: #a0ccae;
+  font: 16px "Atkinson Hyperlegible Next",system-ui,sans-serif;
+  background: var(--encre);
+  color: var(--lin);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(1060px,100%);
+  min-height: 100svh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1rem,3vw,2.5rem);
+  gap: .96rem;
+}
+
+header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h1 {
+  font: normal clamp(2.4rem,6.6vw,5.8rem)/.92 Baskervville,Georgia,serif;
+  letter-spacing: -.055em;
+  margin: 0;
+}
+
+h1 em {
+  color: var(--laiton);
+  font-weight: normal;
+}
+
+header p {
+  width: min(30ch,30%);
+  font-size: .9rem;
+  line-height: 1.42;
+  margin: 0 0 .15rem;
+}
+
+.plateau {
+  border: 1px solid #73674f;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  background: #273139;
+  aspect-ratio: 2.15/1;
+}
+
+.plateau canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pupitre {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .55rem 2rem;
+  align-items: center;
+}
+
+.lampe {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .22rem .6rem;
+  align-items: baseline;
+}
+
+.lampe label {
+  color: #dbc8a8;
+  font-size: .85rem;
+}
+
+.lampe output {
+  font: 600 .82rem system-ui;
+  color: #c8d8c8;
+}
+
+input {
+  grid-column: 1/-1;
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--laiton);
+  cursor: pointer;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+
+button {
+  min-height: 44px;
+  padding: .58rem 1rem;
+  border: 1px solid #5e706e;
+  background: #233139;
+  color: var(--lin);
+  border-radius: 5px;
+  font: 600 .88rem system-ui;
+  cursor: pointer;
+}
+
+#jouer {
+  background: #daba85;
+  border-color: #daba85;
+  color: #242724;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+button:focus-visible,input:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+
+.parole {
+  border-left: 2px solid var(--laiton);
+  padding: .1rem .8rem;
+  min-height: 3.25rem;
+}
+
+.parole strong {
+  display: block;
+  font-size: .75rem;
+  letter-spacing: .04em;
+  color: #b5c5bc;
+}
+
+.parole p {
+  margin: .16rem 0 0;
+  font: 1.15rem/1.25 Baskervville,Georgia,serif;
+}
+
+.aide {
+  margin: 0;
+  font-size: .78rem;
+  line-height: 1.35;
+  color: #c0c9c1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width:660px) {
+  main {
+    gap: .8rem;
+    justify-content: flex-start;
+    padding-top: max(1.1rem,env(safe-area-inset-top));
+  }
+  header {
+    display: block;
+  }
+  header p {
+    width: 100%;
+    margin: .65rem 0 0;
+  }
+  .plateau {
+    aspect-ratio: 1.38/1;
+  }
+  .pupitre {
+    grid-template-columns: 1fr;
+    gap: .38rem;
+  }
+  .actions {
+    order: 2;
+  }
+  .parole {
+    min-height: 3.9rem;
+  }
+  button {
+    flex: 1;
+  }
+  h1 em {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Le Contrechamp <em>de Dark Kami</em></h1>
+      <p>Une feuille de dessin glisse vers la fente du pupitre. Dark Kami a les yeux fermés. Regarde son ombre.</p>
+    </header>
+    <section class="plateau" aria-label="Le pupitre, la lampe et la planète">
+      <canvas id="scene" role="img" aria-label="Une lampe projette l’ombre de Dark Kami sur une feuille en suspens."></canvas>
+    </section>
+    <div class="pupitre">
+      <div class="lampe">
+        <label for="lampe">Orienter la lampe</label>
+        <output id="angle" for="lampe">25°</output>
+        <input type="range" id="lampe" min="0" max="90" step="1" value="25" aria-describedby="aide">
+      </div>
+      <div class="actions">
+        <button id="jouer">Lâcher la feuille</button>
+        <button id="revoir" hidden>Voir le contrechamp</button>
+      </div>
+    </div>
+    <div class="parole" aria-live="polite" aria-atomic="true">
+      <strong id="qui">Dark Kami</strong>
+      <p id="voix">« Je dors. Si tu perds ton dessin, débrouille-toi. »</p>
+    </div>
+    <p class="aide" id="aide">La fente est à droite. Fais passer l’extrémité de l’ombre sous la feuille. Les flèches du clavier règlent la lampe.</p>
+    <noscript>Active JavaScript pour jouer cette scène.</noscript>
+  </main>
+  <script>
 (() => {
   'use strict';
-  const el=id=>document.getElementById(id), canvas=el('scene'), ctx=canvas.getContext('2d');
-  if(!ctx){el('aide').textContent='Le dessin de la scène demande un navigateur doté de Canvas 2D.';el('jouer').disabled=true;return;}
-  const reduit=matchMedia('(prefers-reduced-motion: reduce)'),lampe=el('lampe');
-  let debut=0,mode='reglage',cadre=0,angle=Number(lampe.value),pris=false,dernier=null;
-  const borne=(x,a,b)=>Math.min(b,Math.max(a,x)),lisse=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
-  const mainX=a=>355+3.7*a, feuilleX=607;
-  const triangle=(pts,c)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill();};
-  function ellipse(x,y,rx,ry,c,rotation=0){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rotation,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();}
-  function trait(x0,y0,x1,y1,c,w=1){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();}
-  function anneau(x,y,rx,ry,rotation,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(x,y,rx,ry,rotation,0,Math.PI*2);ctx.stroke();}
-  function feuille(x,y,a,eclat){
-    ctx.save();ctx.translate(x,y);ctx.rotate(a);
-    triangle([[-32,-23],[23,-24],[33,13],[19,22],[-27,17]],'#efe1bd');
-    triangle([[23,-24],[34,14],[20,6]],'#bfad91');
-    for(let i=0;i<3;i++)trait(-22,-11+i*7,-1,-10+i*7,'#a6967b',1.5);
-    trait(4,4,12,-9,'#4c6860',1.7);trait(12,-9,18,1,'#4c6860',1.7);
-    if(eclat){ctx.strokeStyle='#678b77';ctx.lineWidth=2;ctx.strokeRect(-17,4,21,8);}
+
+  const el = id => document.getElementById(id),
+    canvas = el('scene'),
+    ctx = canvas.getContext('2d');
+  if (!ctx) {
+    el('aide').textContent = 'Le dessin de la scène demande un navigateur doté de Canvas 2D.';
+    el('jouer').disabled = true;
+    return;
+  }
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)'),
+    lampe = el('lampe');
+  let debut = 0,
+    mode = 'reglage',
+    cadre = 0,
+    angle = Number(lampe.value),
+    pris = false,
+    dernier = null,
+    contreFixe = false;
+  const borne = (x, a, b) => Math.min(b, Math.max(a, x)),
+    lisse = t => t * t * (3 - 2 * t),
+    mix = (a, b, t) => a + (b - a) * t;
+  const mainX = a => 355 + 3.7 * a,
+    feuilleX = 607;
+  const triangle = (pts, c) => {
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    ctx.closePath();
+    ctx.fillStyle = c;
+    ctx.fill();
+  };
+  function ellipse(x, y, rx, ry, c, rotation = 0) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, rotation, 0, Math.PI * 2);
+    ctx.fillStyle = c;
+    ctx.fill();
+  }
+  function trait(x0, y0, x1, y1, c, w = 1) {
+    ctx.strokeStyle = c;
+    ctx.lineWidth = w;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+  }
+  function anneau(x, y, rx, ry, rotation, c, w) {
+    ctx.strokeStyle = c;
+    ctx.lineWidth = w;
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, rotation, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  function feuille(x, y, a, eclat) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(a);
+    triangle([[-32, -23], [23, -24], [33, 13], [19, 22], [-27, 17]], '#efe1bd');
+    triangle([[23, -24], [34, 14], [20, 6]], '#bfad91');
+    for (let i = 0; i < 3; i++) trait(-22, -11 + i * 7, -1, -10 + i * 7, '#a6967b', 1.5);
+    trait(4, 4, 12, -9, '#4c6860', 1.7);
+    trait(12, -9, 18, 1, '#4c6860', 1.7);
+    if (eclat) {
+      ctx.strokeStyle = '#678b77';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-17, 4, 21, 8);
+    }
     ctx.restore();
   }
-  function dessiner(t=0){
-    const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
-    if(!W||!H)return;
-    if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);}
-    const court=W/H<1.65,vue=court?710:854,origine=court?55:0,echelle=Math.min(W/vue,H/393);
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#212c34';ctx.fillRect(0,0,W,H);
-    ctx.translate((W-vue*echelle)/2-origine*echelle,(H-393*echelle)/2);ctx.scale(echelle,echelle);
-    const contre=mode==='contre',enCours=mode==='chute'||contre;
-    const p=enCours?borne(t,0,1):mode==='fin'?1:0;
-    const a=contre?dernier.angle:angle,attrape=contre?dernier.pris:pris;
-    const lumière=155+a*1.12,marge=contre?0:76;
-    const ciel=ctx.createLinearGradient(0,0,0,393);ciel.addColorStop(0,'#172631');ciel.addColorStop(.75,'#425653');ciel.addColorStop(1,'#353d3b');ctx.fillStyle=ciel;ctx.fillRect(-120,-100,1100,620);
-    for(let i=0;i<7;i++){
-      const x=-35+i*153;ctx.strokeStyle='#71877b';ctx.lineWidth=3;
-      ctx.beginPath();ctx.moveTo(x,280);ctx.lineTo(x,133);ctx.bezierCurveTo(x,75,x+28,58,x+52,36);ctx.bezierCurveTo(x+79,58,x+102,81,x+102,133);ctx.lineTo(x+102,280);ctx.stroke();
-      trait(x+51,75,x+51,254,'#6f8176',1);
+  function dessiner(t = 0) {
+    const W = canvas.clientWidth,
+      H = canvas.clientHeight,
+      dpr = Math.min(devicePixelRatio || 1, 2);
+    if (!W || !H) return;
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
     }
-    const halo=ctx.createRadialGradient(lumière,75,3,lumière+100,165,370);halo.addColorStop(0,'#e6cb8c80');halo.addColorStop(1,'#ead6a200');
-    triangle([[lumière-12,62],[lumière+20,69],[790,353],[166,353]],halo);
-    triangle([[-100,291],[860,235],[960,411],[-100,420]],'#806e57');
-    triangle([[-100,296],[860,241],[908,339],[-80,395]],'#a28a65');
-    for(let i=0;i<6;i++)trait(-68,309+i*16,884,249+i*13,'#77684e',1);
-    triangle([[559,304],[664,295],[682,309],[574,321]],'#283836');trait(561,304,663,295,'#dfbc81',2);
-    const x=mainX(a),prise=attrape&&p>.43,retenue=prise?Math.sin(borne((p-.43)/.40,0,1)*Math.PI):0;
-    const hauteur=295-retenue*16-(contre?11:0);const encre=contre?'#152a2c':'#34463d';
-    ellipse(360,296,94,18,encre,-.10);triangle([[352,291],[412,288],[x-17,hauteur-6],[x,hauteur-1],[392,307]],encre);
-    ellipse(x-4,hauteur,21,6,encre,-.12);for(let i=0;i<3;i++)trait(x+4,hauteur-1+i*2,x+19+i*2,hauteur-7+i*3,encre,2.5);
-    if(contre){anneau(x,hauteur-3,33,12,-.08,'#b3dbba',1.5);trait(x+29,hauteur-11,x+57,hauteur-48,'#b3dbba',1.5);ctx.fillStyle='#cee5ce';ctx.font='12px system-ui';ctx.fillText('La main de l’ombre',x-42,hauteur-53);}
+    const court = W / H < 1.65,
+      vue = court ? 710 : 854,
+      origine = court ? 55 : 0,
+      echelle = Math.min(W / vue, H / 393);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#212c34';
+    ctx.fillRect(0, 0, W, H);
+    ctx.translate((W - vue * echelle) / 2 - origine * echelle, (H - 393 * echelle) / 2);
+    ctx.scale(echelle, echelle);
+    const contre = mode === 'contre' || mode === 'fin' && contreFixe,
+      enCours = mode === 'chute' || mode === 'contre';
+    const p = enCours ? borne(t, 0, 1) : mode === 'fin' ? 1 : 0;
+    const a = contre ? dernier.angle : angle,
+      attrape = contre ? dernier.pris : pris;
+    if (contre) {
+      const zoom = court ? 1.28 : 1.52;
+      ctx.translate(court ? 410 : 427, 221);
+      ctx.scale(-zoom, zoom);
+      ctx.translate(-518, -238);
+    }
+    const lumière = 155 + a * 1.12,
+      marge = contre ? 0 : 76;
+    const ciel = ctx.createLinearGradient(0, 0, 0, 393);
+    ciel.addColorStop(0, '#172631');
+    ciel.addColorStop(.75, '#425653');
+    ciel.addColorStop(1, '#353d3b');
+    ctx.fillStyle = ciel;
+    ctx.fillRect(-120, -100, 1100, 620);
+    for (let i = 0; i < 7; i++) {
+      const x = -35 + i * 153;
+      ctx.strokeStyle = '#71877b';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x, 280);
+      ctx.lineTo(x, 133);
+      ctx.bezierCurveTo(x, 75, x + 28, 58, x + 52, 36);
+      ctx.bezierCurveTo(x + 79, 58, x + 102, 81, x + 102, 133);
+      ctx.lineTo(x + 102, 280);
+      ctx.stroke();
+      trait(x + 51, 75, x + 51, 254, '#6f8176', 1);
+    }
+    const halo = ctx.createRadialGradient(lumière, 75, 3, lumière + 100, 165, 370);
+    halo.addColorStop(0, '#e6cb8c80');
+    halo.addColorStop(1, '#ead6a200');
+    triangle([[lumière - 12, 62], [lumière + 20, 69], [790, 353], [166, 353]], halo);
+    triangle([[-100, 291], [860, 235], [960, 411], [-100, 420]], '#806e57');
+    triangle([[-100, 296], [860, 241], [908, 339], [-80, 395]], '#a28a65');
+    for (let i = 0; i < 6; i++) trait(-68, 309 + i * 16, 884, 249 + i * 13, '#77684e', 1);
+    triangle([[559, 304], [664, 295], [682, 309], [574, 321]], '#283836');
+    trait(561, 304, 663, 295, '#dfbc81', 2);
+    const x = mainX(a),
+      prise = attrape && p > .43,
+      retenue = prise ? Math.sin(borne((p - .43) / .40, 0, 1) * Math.PI) : 0;
+    const hauteur = 295 - retenue * 16 - (contre ? 11 : 0);
+    const encre = contre ? '#152a2c' : '#34463d';
+    ellipse(360, 296, 94, 18, encre, -.10);
+    triangle([[352, 291], [412, 288], [x - 17, hauteur - 6], [x, hauteur - 1], [392, 307]], encre);
+    ellipse(x - 4, hauteur, 21, 6, encre, -.12);
+    for (let i = 0; i < 3; i++) trait(x + 4, hauteur - 1 + i * 2, x + 19 + i * 2, hauteur - 7 + i * 3, encre, 2.5);
+    if (contre) {
+      anneau(x, hauteur - 3, 33, 12, -.08, '#b3dbba', 1.5);
+      trait(x + 29, hauteur - 11, x + 57, hauteur - 48, '#b3dbba', 1.5);
+      ctx.save();
+      ctx.translate(x + 57, hauteur - 53);
+      ctx.scale(-1, 1);
+      ctx.fillStyle = '#e7efdc';
+      ctx.font = '12px system-ui';
+      ctx.fillText('La main de l’ombre', 0, 0);
+      ctx.restore();
+    }
     // Deux moitiés d’orbite laissent le visage passer devant la branche arrière.
-    const bx=339,by=193;ctx.save();ctx.globalAlpha=contre?.52:1;
-    anneau(bx,by,86,24,-.25,'#a38260',6);
-    const peau=ctx.createRadialGradient(312,158,9,bx,by,60);peau.addColorStop(0,'#4f4853');peau.addColorStop(.55,'#2c2b35');peau.addColorStop(1,'#181e27');
-    ellipse(bx,by,59,56,peau);ctx.beginPath();ctx.ellipse(bx,by,86,24,-.25,.07,2.85);ctx.strokeStyle='#ccaa76';ctx.lineWidth=4;ctx.stroke();
-    const oeil=prise&&p>.49&&p<.80;
-    trait(325,185,337,187,'#c3ae88',2.4);trait(352,186,363,183,'#c3ae88',2.4);
-    if(oeil){ellipse(357,183,4,2.8,'#e4cd9e');ellipse(359,184,1.4,2,'#20262c');}
-    trait(324,178,338,181,'#161c24',3.1);trait(351,177-(oeil?4:0),364,175,'#151b23',3);
-    trait(339,203,346+(prise?3:0),202,'#998374',1.6);ctx.restore();
-    trait(lumière,0,lumière,42,'#ad966f',2);triangle([[lumière-23,63],[lumière-10,39],[lumière+9,39],[lumière+23,63]],'#655947');ellipse(lumière,64,23,4,'#e1bf7f');
-    let fx=feuilleX,fy=144,rotation=-.18;
-    if(p<=.48){const q=lisse(p/.48);fx+=Math.sin(q*Math.PI)*17;fy=mix(144,284,q);rotation+=q*.75;}
-    else if(attrape){const q=lisse(borne((p-.48)/.48,0,1));fx=mix(feuilleX,499,q);fy=284-Math.sin(q*Math.PI)*36+q*14;rotation=mix(.57,-.06,q);}
-    else{const q=lisse(borne((p-.48)/.4,0,1));fy=284+q*30;rotation=.57+q*.95;}
-    if(!attrape&&p>.48){ctx.save();ctx.beginPath();ctx.rect(480,0,250,305);ctx.clip();feuille(fx,fy,rotation,false);ctx.restore();}
-    else feuille(fx,fy,rotation,attrape&&p>.92);
-    if(marge){const v=ctx.createLinearGradient(0,0,0,52);v.addColorStop(0,'#1119239a');v.addColorStop(1,'#11192300');ctx.fillStyle=v;ctx.fillRect(-100,0,1054,55);}
+    const bx = 339,
+      by = 193;
+    ctx.save();
+    ctx.globalAlpha = contre ? .52 : 1;
+    anneau(bx, by, 86, 24, -.25, '#a38260', 6);
+    const peau = ctx.createRadialGradient(312, 158, 9, bx, by, 60);
+    peau.addColorStop(0, '#4f4853');
+    peau.addColorStop(.55, '#2c2b35');
+    peau.addColorStop(1, '#181e27');
+    ellipse(bx, by, 59, 56, peau);
+    ctx.beginPath();
+    ctx.ellipse(bx, by, 86, 24, -.25, .07, 2.85);
+    ctx.strokeStyle = '#ccaa76';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    const oeil = prise && p > .49 && p < .80;
+    trait(325, 185, 337, 187, '#c3ae88', 2.4);
+    trait(352, 186, 363, 183, '#c3ae88', 2.4);
+    if (oeil) {
+      ellipse(357, 183, 4, 2.8, '#e4cd9e');
+      ellipse(359, 184, 1.4, 2, '#20262c');
+    }
+    trait(324, 178, 338, 181, '#161c24', 3.1);
+    trait(351, 177 - (oeil ? 4 : 0), 364, 175, '#151b23', 3);
+    trait(339, 203, 346 + (prise ? 3 : 0), 202, '#998374', 1.6);
+    ctx.restore();
+    trait(lumière, 0, lumière, 42, '#ad966f', 2);
+    triangle([[lumière - 23, 63], [lumière - 10, 39], [lumière + 9, 39], [lumière + 23, 63]], '#655947');
+    ellipse(lumière, 64, 23, 4, '#e1bf7f');
+    let fx = feuilleX,
+      fy = 144,
+      rotation = -.18;
+    if (p <= .48) {
+      const q = lisse(p / .48);
+      fx += Math.sin(q * Math.PI) * 17;
+      fy = mix(144, 284, q);
+      rotation += q * .75;
+    } else if (attrape) {
+      const q = lisse(borne((p - .48) / .48, 0, 1));
+      fx = mix(feuilleX, 499, q);
+      fy = 284 - Math.sin(q * Math.PI) * 36 + q * 14;
+      rotation = mix(.57, -.06, q);
+    } else {
+      const q = lisse(borne((p - .48) / .4, 0, 1));
+      fy = 284 + q * 30;
+      rotation = .57 + q * .95;
+    }
+    if (!attrape && p > .48) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(480, 0, 250, 305);
+      ctx.clip();
+      feuille(fx, fy, rotation, false);
+      ctx.restore();
+    } else feuille(fx, fy, rotation, attrape && p > .92);
+    if (marge) {
+      const v = ctx.createLinearGradient(0, 0, 0, 52);
+      v.addColorStop(0, '#1119239a');
+      v.addColorStop(1, '#11192300');
+      ctx.fillStyle = v;
+      ctx.fillRect(-100, 0, 1054, 55);
+    }
   }
-  function etatTexte(qui,phrase){el('qui').textContent=qui;el('voix').textContent=phrase;}
-  function finir(contre){
-    mode='fin';el('jouer').disabled=false;lampe.disabled=false;el('jouer').textContent='Rejouer la scène';el('revoir').hidden=!pris;
-    etatTexte(contre?'Le contrechamp':'Dark Kami',contre?'Sa main se referme avant que son œil s’ouvre. Il veillait déjà.':pris?'« C’était le courant d’air. Tu comptes la reprendre, ta feuille ? »':'« Tiroir du bas. Elle est entière. Oriente la lampe vers la fente, cette fois. »');
-    el('aide').textContent=pris?'La feuille est revenue sur la table. Le contrechamp révèle le geste de Dark Kami.':'La feuille t’attend dans le tiroir. Tu peux recommencer. Entre 61° et 75°, son ombre rejoint la fente.';
+  function etatTexte(qui, phrase) {
+    el('qui').textContent = qui;
+    el('voix').textContent = phrase;
   }
-  function partir(contre=false){
-    if(mode==='chute'||mode==='contre'||(contre&&!dernier))return;
-    if(!contre){pris=Math.abs(mainX(angle)-feuilleX)<=28;dernier={angle,pris};}
-    mode=contre?'contre':'chute';lampe.disabled=true;el('jouer').disabled=true;el('revoir').hidden=true;
-    etatTexte(contre?'Le contrechamp':'Le pupitre',contre?'Regarde l’ombre sur la rainure.':'La feuille tombe.');
-    debut=performance.now();const duree=reduit.matches?0:contre?3200:1800;
-    function image(maintenant){const t=duree?Math.min(1,(maintenant-debut)/duree):1;dessiner(t);
-      if(t<1)cadre=requestAnimationFrame(image);else {cadre=0;finir(contre);}}
+  function finir(contre) {
+    mode = 'fin';
+    contreFixe = contre;
+    el('jouer').disabled = false;
+    lampe.disabled = false;
+    el('jouer').textContent = 'Rejouer la scène';
+    el('revoir').hidden = !pris;
+    etatTexte(contre ? 'Le contrechamp' : 'Dark Kami', contre ? 'Sa main se referme avant que son œil s’ouvre. Il veillait déjà.' : pris ? '« C’était le courant d’air. Tu comptes la reprendre, ta feuille ? »' : '« Tiroir du bas. Elle est entière. Oriente la lampe vers la fente, cette fois. »');
+    el('aide').textContent = pris ? 'La feuille est revenue sur la table. Le contrechamp révèle le geste de Dark Kami.' : 'La feuille t’attend dans le tiroir. Tu peux recommencer. Entre 61° et 75°, son ombre rejoint la fente.';
+  }
+  function partir(contre = false) {
+    if (mode === 'chute' || mode === 'contre' || contre && !dernier) return;
+    if (!contre) {
+      pris = Math.abs(mainX(angle) - feuilleX) <= 28;
+      dernier = {
+        angle,
+        pris
+      };
+    }
+    contreFixe = false;
+    mode = contre ? 'contre' : 'chute';
+    lampe.disabled = true;
+    el('jouer').disabled = true;
+    el('revoir').hidden = true;
+    etatTexte(contre ? 'Le contrechamp' : 'Le pupitre', contre ? 'Regarde l’ombre sur la rainure.' : 'La feuille tombe.');
+    debut = performance.now();
+    const duree = reduit.matches ? 0 : contre ? 3200 : 1800;
+    function image(maintenant) {
+      const t = duree ? Math.min(1, (maintenant - debut) / duree) : 1;
+      dessiner(t);
+      if (t < 1) cadre = requestAnimationFrame(image);else {
+        cadre = 0;
+        finir(contre);
+      }
+    }
     image(debut);
   }
-  function regler(){
-    angle=Number(lampe.value);el('angle').textContent=angle+'°';
-    if(mode==='fin'){mode='reglage';el('revoir').hidden=true;el('jouer').textContent='Lâcher la feuille';etatTexte('Dark Kami','« Encore ? Tu sais où est la lampe. »');}
-    const diff=mainX(angle)-feuilleX;el('aide').textContent=Math.abs(diff)<=28?'L’ombre recouvre la fente. La feuille peut tomber.':diff<0?'L’ombre s’arrête à gauche de la fente. Tourne la lampe vers la droite.':'L’ombre dépasse la fente. Ramène la lampe vers la gauche.';
+  function regler() {
+    angle = Number(lampe.value);
+    el('angle').textContent = angle + '°';
+    if (mode === 'fin') {
+      mode = 'reglage';
+      el('revoir').hidden = true;
+      el('jouer').textContent = 'Lâcher la feuille';
+      etatTexte('Dark Kami', '« Encore ? Tu sais où est la lampe. »');
+    }
+    const diff = mainX(angle) - feuilleX;
+    el('aide').textContent = Math.abs(diff) <= 28 ? 'L’ombre recouvre la fente. La feuille peut tomber.' : diff < 0 ? 'L’ombre s’arrête à gauche de la fente. Tourne la lampe vers la droite.' : 'L’ombre dépasse la fente. Ramène la lampe vers la gauche.';
     dessiner();
   }
-  lampe.addEventListener('input',regler);el('jouer').onclick=()=>partir();el('revoir').onclick=()=>partir(true);
-  new ResizeObserver(()=>{if(!cadre)dessiner(mode==='fin'?1:0);}).observe(canvas);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&cadre){cancelAnimationFrame(cadre);cadre=0;const contre=mode==='contre';dessiner(1);finir(contre);}});
+  lampe.addEventListener('input', regler);
+  el('jouer').onclick = () => partir();
+  el('revoir').onclick = () => partir(true);
+  new ResizeObserver(() => {
+    if (!cadre) dessiner(mode === 'fin' ? 1 : 0);
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && cadre) {
+      cancelAnimationFrame(cadre);
+      cadre = 0;
+      const contre = mode === 'contre';
+      dessiner(1);
+      finir(contre);
+    }
+  });
   regler();
 })();
-</script></body></html>
+  </script>
+</body>
+</html>
