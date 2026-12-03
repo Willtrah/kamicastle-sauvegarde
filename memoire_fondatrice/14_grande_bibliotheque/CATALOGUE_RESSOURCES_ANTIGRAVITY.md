@@ -21,6 +21,7 @@ Ce fichier recense l’ensemble des branches, Pull Requests, captures, scripts e
 | **Rangement complet des ressources locales (ce lot)** | PR brouillon ouverte | PR [#8](https://github.com/Willtrah/kamicastle-sauvegarde/pull/8) (`google/inventaire-ressources-inter-intelligences`) | Voir section 3 ci-dessous |
 | **Sauvegarde discussions PC (Antigravity & Manus)** | Branche poussée (sans PR) | `backup/antigravity-discussions-2026-12-03` (`2ffdf87b`) | `archives/discussions_antigravity_2026-12-03/` (34 fichiers ajoutés depuis `main`, secrets et base64 masqués) |
 | **Secteur 16 · Héritage Forge 3D frère & Ouvrage #03** | Branche poussée (empilée sur PR [#6](https://github.com/Willtrah/kamicastle-sauvegarde/pull/6), sans PR ouverte) | `feat/heritage-frere-forge-3d-bibliotheque` (`44632f7b` → parent PR #6 `3ee0304c`) | `memoire_fondatrice/16_heritage_forge_3d_frere/`, `memoire_fondatrice/14_grande_bibliotheque/ouvrages/03_forge_3d_vfx_cinematique/`, `tests/recette_ouvrage_03.py` (216 fichiers sur PR #6 ; 0 fichier en conflit avec PR #8) |
+| **Secteur 16 · Reprise ciblée (fichiers manquants & passations)** | Branche poussée (empilée sur `44632f7b`, sans PR ouverte) | `feat/secteur-16-reprise-ciblee` (`a3cbcf71`) | `memoire_fondatrice/16_heritage_forge_3d_frere/` (`PASSATIONS_REPRISE_44632f7.md`, *La Chambre des marées 3D*, *Atelier Animation IA*, *Kiwi Lang*, *Bon Horror Engine*) |
 
 ## 3. Ressources auparavant locales récupérées et rangées ici (`google/inventaire-ressources-inter-intelligences`)
 
