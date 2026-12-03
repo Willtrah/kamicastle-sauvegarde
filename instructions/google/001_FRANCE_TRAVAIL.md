@@ -102,7 +102,7 @@ Après accord du propriétaire : inspecter les autorisations de l'application ex
 
 - **Navigateur `francetravail.io`** :
   - Session authentifiée vérifiée (`Sofiene Saidi`), application `Kami` (`27766`, `Client ID` valide jusqu'au `28/10/2027`, **0 API autorisée**, `API Offres d'emploi v2` absente des 18 API libre-service).
-  - Formulaire `https://francetravail.io/contact` pré-rempli en 8 points (`Autre demande`, `Par e-mail`), case CGU cochée par le propriétaire (`Envoyer` activé), **envoi suspendu** uniquement parce que les deux mentions entre crochets (`[À COMPLÉTER : statut juridique...]` et `[À COMPLÉTER : mentions légales / CGU / confidentialité]`) restent à renseigner avant soumission.
+  - Formulaire `https://francetravail.io/contact` pré-rempli en 8 points (`Autre demande`, `Par e-mail`, case CGU cochée), complété avec les informations légales du porteur (**SASU « sofie shop »**, SIREN `102 290 103`, SIRET `102 290 103 00013`, URL privée `https://kamicastle.art/`) et **envoyé par le propriétaire** à `11 h 53 CET` après déclenchement du contrôle anti-bot sur l’agent navigateur ; **en attente de réponse par e-mail de France Travail IO**.
 - **Protection permanente des offres (`google/reprise-catalogue-et-france-travail`)** :
   - Réhydratation automatique (`kami_charger_catalogue_secours()`) dans `veille.php` (`snapshot.json` → `snapshot.bak.json` → `catalogue-reference.json` → `data/offres.json`).
   - Double confirmation (`a_confirmer` → `retiree` après 2 échecs consécutifs, repassage 6 h) dans `controle_liens.php`.
