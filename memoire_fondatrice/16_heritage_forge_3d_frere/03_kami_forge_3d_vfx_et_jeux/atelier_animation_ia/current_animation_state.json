@@ -1,0 +1,908 @@
+{
+  "timestamp": "2026-10-10T11:09:07.049Z",
+  "project": {
+    "id": "ai-anim-1791630497681",
+    "name": "AAA Slap Attack",
+    "fps": 60,
+    "duration": 0.8,
+    "rigType": "R6",
+    "tracks": {
+      "HumanoidRootNode": {
+        "jointName": "HumanoidRootNode",
+        "keyframes": [
+          {
+            "time": 0,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.2,
+            "position": [
+              0,
+              -0.05,
+              0
+            ],
+            "rotation": [
+              0,
+              35,
+              0
+            ],
+            "quaternion": [
+              0,
+              0.3007057995042731,
+              0,
+              0.9537169507482269
+            ],
+            "easing": "easeIn"
+          },
+          {
+            "time": 0.4,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              -10,
+              0
+            ],
+            "quaternion": [
+              0,
+              -0.08715574274765817,
+              0,
+              0.9961946980917455
+            ],
+            "easing": "easeOut"
+          },
+          {
+            "time": 0.5,
+            "position": [
+              0,
+              0.05,
+              0
+            ],
+            "rotation": [
+              0,
+              -45,
+              0
+            ],
+            "quaternion": [
+              0,
+              -0.3826834323650898,
+              0,
+              0.9238795325112867
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.65,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              -20,
+              0
+            ],
+            "quaternion": [
+              0,
+              -0.17364817766693033,
+              0,
+              0.984807753012208
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.8,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          }
+        ]
+      },
+      "Torso": {
+        "jointName": "Torso",
+        "keyframes": [
+          {
+            "time": 0,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.2,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -5,
+              40,
+              -5
+            ],
+            "quaternion": [
+              -0.05585431397264925,
+              0.33958149131211474,
+              -0.05585431397264925,
+              0.9372539687723546
+            ],
+            "easing": "easeIn"
+          },
+          {
+            "time": 0.4,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              5,
+              -25,
+              10
+            ],
+            "quaternion": [
+              0.023577382278360808,
+              -0.2191223423166001,
+              0.07560377935772589,
+              0.9724780587187636
+            ],
+            "easing": "easeOut"
+          },
+          {
+            "time": 0.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              10,
+              -50,
+              15
+            ],
+            "quaternion": [
+              0.023361317009727586,
+              -0.42771852670632177,
+              0.08132825711123218,
+              0.8999426789384943
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.65,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              -20,
+              5
+            ],
+            "quaternion": [
+              -0.007574427126938522,
+              -0.1734829030790772,
+              0.042956710859025644,
+              0.9838704342468719
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.8,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          }
+        ]
+      },
+      "Head": {
+        "jointName": "Head",
+        "keyframes": [
+          {
+            "time": 0,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.2,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              5,
+              -35,
+              0
+            ],
+            "quaternion": [
+              0.04160054911157399,
+              -0.30041959421409475,
+              -0.01311660275157995,
+              0.9528092235374884
+            ],
+            "easing": "easeIn"
+          },
+          {
+            "time": 0.4,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -5,
+              20,
+              0
+            ],
+            "quaternion": [
+              -0.042956710859025644,
+              0.1734829030790772,
+              -0.007574427126938522,
+              0.9838704342468719
+            ],
+            "easing": "easeOut"
+          },
+          {
+            "time": 0.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -5,
+              45,
+              -5
+            ],
+            "quaternion": [
+              -0.05693723282519152,
+              0.3801974990933405,
+              -0.05693723282519151,
+              0.9213935992395375
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.65,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              20,
+              0
+            ],
+            "quaternion": [
+              0,
+              0.17364817766693033,
+              0,
+              0.984807753012208
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.8,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          }
+        ]
+      },
+      "Left Arm": {
+        "jointName": "Left Arm",
+        "keyframes": [
+          {
+            "time": 0,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              20,
+              0,
+              0
+            ],
+            "quaternion": [
+              0.17364817766693033,
+              0,
+              0,
+              0.984807753012208
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.2,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              30,
+              25,
+              -15
+            ],
+            "quaternion": [
+              0.22323384579465194,
+              0.24025791658347417,
+              -0.06755060685272812,
+              0.9422736858920162
+            ],
+            "easing": "easeIn"
+          },
+          {
+            "time": 0.4,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              40,
+              -15,
+              10
+            ],
+            "quaternion": [
+              0.32711371409085516,
+              -0.15174176157789335,
+              0.036726237367022685,
+              0.9319990554371743
+            ],
+            "easing": "easeOut"
+          },
+          {
+            "time": 0.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              35,
+              -25,
+              15
+            ],
+            "quaternion": [
+              0.2641227775471125,
+              -0.24297576037075486,
+              0.057006410511950115,
+              0.9316395265410302
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.65,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              25,
+              -10,
+              5
+            ],
+            "quaternion": [
+              0.2116992121047889,
+              -0.09441385464907458,
+              0.023577382278360808,
+              0.9724780587187637
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.8,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              20,
+              0,
+              0
+            ],
+            "quaternion": [
+              0.17364817766693033,
+              0,
+              0,
+              0.984807753012208
+            ],
+            "easing": "easeInOut"
+          }
+        ]
+      },
+      "Right Arm": {
+        "jointName": "Right Arm",
+        "keyframes": [
+          {
+            "time": 0,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              90.9264038983922,
+              0,
+              -60.454472896581706
+            ],
+            "quaternion": [
+              0.6158846909975749,
+              0.35884550194165893,
+              -0.3530898073639146,
+              0.6060062219703477
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.2,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              45,
+              -45,
+              -30
+            ],
+            "quaternion": [
+              0.43301270189221935,
+              -0.25000000000000006,
+              -0.36237243569579447,
+              0.7865660924854931
+            ],
+            "easing": "easeIn"
+          },
+          {
+            "time": 0.4,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              80,
+              20,
+              45
+            ],
+            "quaternion": [
+              0.6357416744508515,
+              -0.11935060864176607,
+              0.39182128582110315,
+              0.6542660281267588
+            ],
+            "easing": "easeOut"
+          },
+          {
+            "time": 0.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              90,
+              60,
+              75
+            ],
+            "quaternion": [
+              0.7010573846499779,
+              -0.09229595564125725,
+              0.6532814824381883,
+              0.27059805007309856
+            ],
+            "easing": "elastic"
+          },
+          {
+            "time": 0.65,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              60,
+              30,
+              30
+            ],
+            "quaternion": [
+              0.524519052838329,
+              0.0915063509461097,
+              0.3415063509461096,
+              0.7745190528383291
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.8,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              20,
+              0,
+              0
+            ],
+            "quaternion": [
+              0.17364817766693033,
+              0,
+              0,
+              0.984807753012208
+            ],
+            "easing": "easeInOut"
+          }
+        ]
+      },
+      "Left Leg": {
+        "jointName": "Left Leg",
+        "keyframes": [
+          {
+            "time": 0,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.2,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              10,
+              -20,
+              10
+            ],
+            "quaternion": [
+              0.07042819102789427,
+              -0.17980984597450927,
+              0.07042819102789427,
+              0.9786460847046291
+            ],
+            "easing": "easeIn"
+          },
+          {
+            "time": 0.4,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -10,
+              10,
+              -5
+            ],
+            "quaternion": [
+              -0.09052866510300786,
+              0.08295423797606935,
+              -0.05087694277967376,
+              0.9911279896612097
+            ],
+            "easing": "easeOut"
+          },
+          {
+            "time": 0.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -15,
+              20,
+              -10
+            ],
+            "quaternion": [
+              -0.14305901906629273,
+              0.16030418418932724,
+              -0.10767673533420562,
+              0.9706917153571218
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.65,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -5,
+              5,
+              -5
+            ],
+            "quaternion": [
+              -0.045437234948358746,
+              0.041635554844335065,
+              -0.045437234948358746,
+              0.9970643890608569
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.8,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          }
+        ]
+      },
+      "Right Leg": {
+        "jointName": "Right Leg",
+        "keyframes": [
+          {
+            "time": 0,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.2,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -10,
+              -15,
+              -10
+            ],
+            "quaternion": [
+              -0.07474847900899456,
+              -0.1370658367491441,
+              -0.07474847900899456,
+              0.9849052168447179
+            ],
+            "easing": "easeIn"
+          },
+          {
+            "time": 0.4,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              15,
+              10,
+              10
+            ],
+            "quaternion": [
+              0.1370658367491441,
+              0.07474847900899456,
+              0.09741411442580997,
+              0.9829222306941348
+            ],
+            "easing": "easeOut"
+          },
+          {
+            "time": 0.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              20,
+              15,
+              15
+            ],
+            "quaternion": [
+              0.1874679738057306,
+              0.10497177335831549,
+              0.14991522888586326,
+              0.9650710387029979
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.65,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              5,
+              5,
+              5
+            ],
+            "quaternion": [
+              0.045437234948358746,
+              0.041635554844335065,
+              0.045437234948358746,
+              0.9970643890608569
+            ],
+            "easing": "easeInOut"
+          },
+          {
+            "time": 0.8,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "easing": "easeInOut"
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "name": "AAA Slap Attack",
+    "duration": 0.8,
+    "fps": 60,
+    "totalKeyframes": 42,
+    "partKeyframeCounts": {
+      "HumanoidRootNode": 6,
+      "Torso": 6,
+      "Head": 6,
+      "Left Arm": 6,
+      "Right Arm": 6,
+      "Left Leg": 6,
+      "Right Leg": 6
+    }
+  },
+  "limbAnalysis": {
+    "rightArmFacing": "Orienté vers l'AVANT (Écran) [80°]",
+    "leftArmFacing": "Orienté vers l'AVANT (Écran) [40°]",
+    "torsoLean": "Droit [5°]",
+    "headDirection": "Regard droit [-5°]"
+  }
+}

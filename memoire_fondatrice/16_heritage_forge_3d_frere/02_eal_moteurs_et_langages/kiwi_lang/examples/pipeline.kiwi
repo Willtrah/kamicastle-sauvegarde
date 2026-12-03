@@ -1,0 +1,14 @@
+using "std/io" by using print
+
+fn add_bonus(score: i32) => score + 50
+fn multiply_multiplier(score: i32) => score * 2
+
+fn main() {
+    initial_score := 100
+    final_score := initial_score |> add_bonus() |> multiply_multiplier()
+    print("Score calculé avec le pipeline : {final_score}")
+
+    repeat 3 {
+        print("KIWI Power!")
+    }
+}

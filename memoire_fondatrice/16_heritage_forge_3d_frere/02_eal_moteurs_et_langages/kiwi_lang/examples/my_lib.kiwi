@@ -1,0 +1,16 @@
+// Bibliothèque Kiwi exportant des fonctions C-ABI
+// Accessible depuis C, Python (ctypes), C# (P/Invoke), Rust ou Kiwi FFI
+
+export fn calculate_hash(seed: i32, multiplier: i32) -> i32 {
+    result := (seed * multiplier) ^ 0x5A5A5A
+    return result
+}
+
+export fn kiwi_obfuscate_snippet(code: str) -> str {
+    prefix := "-- [OBFUSCATED BY KIWI DLL]\n"
+    return prefix + "print(\"Protected: " + code + "\")"
+}
+
+fn internal_helper() {
+    // Fonction privée non exportée
+}

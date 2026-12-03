@@ -1,0 +1,17 @@
+// Script logique de Bon en langage Kiwi
+// Appelé par le moteur graphique à chaque tick via la DLL native
+
+fn update_ai(dist_x10: i32, in_sight: i32) -> i32 {
+    // Si la distance est inférieure à 1.5 mètre (15 en x10) => JUMPSCARE !
+    if dist_x10 < 15 {
+        return 666; // 666 = Code Jumpscare mortel
+    }
+    
+    // Si la distance est inférieure à 8 mètres => Sprint frénétique
+    if dist_x10 < 80 {
+        return 2; // État Course / Charge
+    }
+    
+    // Sinon traque lente et pesante
+    return 1; // État Marche
+}

@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061013">
+<title>La Chambre des marées — Une expérience d’horreur</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #e7e7dc;
+  --muted: #91a09c;
+  --sea: #76c9c0;
+  --rust: #c65e47;
+  --line: rgba(179, 218, 210, .22);
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #03090b; color: var(--ink); }
+body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; letter-spacing: .035em; }
+button, input { font: inherit; }
+button { color: inherit; }
+#frame { position: fixed; inset: 0; background: #03090b; }
+#game { width: 100%; height: 100%; aspect-ratio: 900 / 506; object-fit: contain; display: block; image-rendering: auto; }
+#grade, #grain, #scanlines, #vignette { pointer-events: none; position: absolute; inset: 0; }
+#grade { background: linear-gradient(180deg, rgba(0,8,13,.18), transparent 25%, transparent 72%, rgba(0,7,9,.42)); mix-blend-mode: multiply; }
+#scanlines { opacity: .14; background: repeating-linear-gradient(0deg, rgba(0,0,0,.42) 0px, rgba(0,0,0,.42) 1px, transparent 1px, transparent 4px); }
+#grain { opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E"); background-size: 180px 180px; animation: grain .18s steps(2) infinite; }
+#vignette { box-shadow: inset 0 0 18vw 7vw rgba(0,0,0,.72), inset 0 -7vh 9vh rgba(0,0,0,.36); }
+@keyframes grain { 0% { transform: translate(0,0); } 25% { transform: translate(1%,-1%); } 50% { transform: translate(-1%,1%); } 75% { transform: translate(1%,1%); } }
+.hidden { display: none !important; }
+.screen { position: absolute; inset: 0; display: grid; place-items: center; padding: 28px; background: radial-gradient(ellipse at 50% 50%, rgba(4,17,20,.50), rgba(0,5,8,.82) 70%); }
+.panel { width: min(840px, 94vw); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(6,17,19,.94), rgba(4,10,13,.84)); box-shadow: 0 25px 100px #000b; padding: clamp(24px, 5vw, 58px); position: relative; }
+.panel:before, .panel:after { content: ""; position: absolute; width: 28px; height: 28px; border-color: var(--sea); opacity: .75; }
+.panel:before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+.panel:after { right: -1px; bottom: -1px; border-right: 2px solid; border-bottom: 2px solid; }
+.eyebrow { color: var(--sea); text-transform: uppercase; font-size: 11px; letter-spacing: .28em; }
+h1 { margin: 20px 0 12px; font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: .04em; line-height: .96; font-size: clamp(42px, 8vw, 92px); text-transform: uppercase; text-shadow: 0 0 30px rgba(90,198,187,.16); }
+h1 span { display: block; color: #b7c7c1; font-style: italic; font-size: .62em; margin-top: 8px; }
+.lede { color: #c0c9c3; line-height: 1.7; max-width: 580px; font-size: 14px; }
+.meta { margin: 24px 0 28px; color: #7f918d; text-transform: uppercase; letter-spacing: .18em; font-size: 10px; }
+.controls { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; color: var(--muted); font-size: 10px; text-transform: uppercase; }
+.controls b { color: #dce5dc; display: block; margin-bottom: 5px; font-size: 11px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+.primary { border: 1px solid rgba(133,220,208,.72); background: linear-gradient(90deg, rgba(37,111,105,.72), rgba(19,67,65,.72)); padding: 15px 25px; min-width: 190px; text-transform: uppercase; letter-spacing: .19em; font-size: 11px; cursor: pointer; transition: .2s ease; box-shadow: 0 0 28px rgba(66,184,169,.1); }
+.primary:hover, .primary:focus-visible { background: #3c8c82; color: #fff; box-shadow: 0 0 35px rgba(89,219,201,.24); transform: translateY(-1px); outline: none; }
+.subtle { color: #81928c; font-size: 10px; text-transform: uppercase; letter-spacing: .15em; }
+.audio-control { display: flex; align-items: center; gap: 10px; margin-left: auto; color: #8e9d96; font-size: 9px; text-transform: uppercase; }
+input[type=range] { width: 100px; accent-color: var(--sea); }
+.corner { position: absolute; left: 28px; bottom: 23px; color: rgba(202,222,215,.48); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+.screen.compact .panel { width: min(560px, 94vw); padding: 38px; }
+.screen.compact h2 { font-family: Georgia,serif; font-size: 34px; font-weight: 400; margin: 14px 0; }
+.screen.compact p { color: #b1bdb7; line-height: 1.65; font-size: 13px; }
+.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+.choice { padding: 18px; text-align: left; min-height: 120px; border: 1px solid var(--line); background: rgba(17,35,36,.55); cursor: pointer; }
+.choice:hover { border-color: var(--sea); background: rgba(34,83,77,.55); }
+.choice strong { display: block; font-size: 12px; color: #e4eee6; text-transform: uppercase; letter-spacing: .14em; }
+.choice small { display: block; margin-top: 10px; color: #91a09a; line-height: 1.5; font-size: 11px; }
+#hud { position: absolute; inset: 0; pointer-events: none; color: #e2ece4; text-shadow: 0 1px 5px #000; }
+#top-left { position: absolute; top: 28px; left: 32px; width: min(330px, 52vw); }
+#chapter { color: #a4d8cf; text-transform: uppercase; font-size: 9px; letter-spacing: .26em; }
+#objective { margin-top: 8px; font-family: Georgia,serif; font-size: clamp(16px, 2vw, 23px); color: #eef0e7; }
+#mission { margin-top: 6px; color: #9caca4; font-size: 10px; letter-spacing: .1em; }
+#relay-row { margin-top: 14px; display: flex; gap: 7px; }
+.relay-dot { width: 24px; height: 3px; background: rgba(211,228,218,.26); }
+.relay-dot.on { background: var(--sea); box-shadow: 0 0 8px rgba(116,224,205,.6); }
+#top-right { position: absolute; top: 27px; right: 30px; text-align: right; min-width: 145px; }
+#tide-label { color: #b0bbb2; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+#timer { font-family: Georgia,serif; font-size: 23px; margin: 4px 0 7px; }
+#tide-track { width: 130px; height: 2px; margin-left: auto; background: rgba(215,232,224,.22); }
+#tide-fill { height: 100%; background: #6bbeb6; width: 0%; box-shadow: 0 0 10px #74d5c8; transition: width .3s; }
+#mini { position: absolute; top: 87px; right: 29px; width: 148px; padding: 8px; border: 1px solid rgba(172,216,205,.16); background: rgba(3,10,12,.54); }
+#mini canvas { width: 100%; display: block; }
+#mini-label { color: rgba(197,218,206,.65); font-size: 8px; letter-spacing: .19em; margin-bottom: 6px; }
+#bottom-left { position: absolute; left: 31px; bottom: 28px; width: 180px; }
+.meter-title { color: #93a49c; text-transform: uppercase; font-size: 8px; letter-spacing: .2em; display: flex; justify-content: space-between; }
+.meter { margin-top: 7px; width: 155px; height: 3px; background: rgba(228,236,227,.23); }
+.meter-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #6ccfc0, #b2d8be); box-shadow: 0 0 8px rgba(100,219,194,.45); transition: width .2s; }
+#breath-line { color: #89a9a2; font-size: 8px; margin-top: 9px; min-height: 10px; letter-spacing: .18em; }
+#prompt { position: absolute; bottom: 22%; left: 50%; transform: translateX(-50%); padding: 9px 14px; background: rgba(1,7,8,.65); border-top: 1px solid rgba(129,207,194,.45); color: #d8e6db; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .16s; }
+#prompt.visible { opacity: 1; }
+#reticle { position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; background: rgba(226,247,233,.76); box-shadow: 0 0 8px #8de1d0; transform: translate(-50%,-50%); border-radius: 50%; }
+#subtitle { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); width: min(600px, 85vw); text-align: center; font-family: Georgia,serif; font-style: italic; letter-spacing: .07em; font-size: clamp(13px, 2vw, 17px); color: #d7e4dc; opacity: 0; transition: opacity .4s; text-shadow: 0 2px 9px #000; }
+#subtitle.visible { opacity: 1; }
+#signal-panel { position: absolute; left: 50%; top: 50%; width: min(470px, 88vw); transform: translate(-50%,-50%); padding: 24px 28px 21px; border: 1px solid rgba(140,224,206,.44); background: rgba(3,13,15,.93); box-shadow: 0 0 70px #000c; }
+#signal-panel .eyebrow { font-size: 9px; }
+#signal-title { font-family: Georgia,serif; font-size: 22px; margin: 8px 0 4px; }
+#signal-help { color: #9caea6; font-size: 10px; line-height: 1.5; }
+#signal-track { position: relative; height: 16px; margin: 21px 0 12px; border: 1px solid rgba(148,185,173,.22); background: repeating-linear-gradient(90deg, rgba(160,188,176,.08) 0px, rgba(160,188,176,.08) 1px, transparent 1px, transparent 16px); }
+#signal-zone { position: absolute; left: 43%; top: 0; width: 14%; height: 100%; background: rgba(115,210,190,.25); border-left: 1px solid #85ddc6; border-right: 1px solid #85ddc6; }
+#signal-needle { position: absolute; top: -4px; left: 0; width: 2px; height: 22px; background: #f0dfab; box-shadow: 0 0 9px #e6d389; }
+#signal-pips { display: flex; gap: 7px; justify-content: center; }
+.signal-pip { width: 25px; height: 3px; background: rgba(210,230,219,.2); }
+.signal-pip.on { background: #a7e6d2; box-shadow: 0 0 8px #78d9c3; }
+#signal-feedback { text-align: center; color: #89aaa0; font-size: 9px; margin-top: 12px; text-transform: uppercase; letter-spacing: .18em; min-height: 12px; }
+#danger { position: absolute; inset: 0; border: 3px solid rgba(176,45,34,0); transition: border-color .25s; }
+#danger.hot { border-color: rgba(190,54,38,.22); }
+#notice { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); color: #e0a391; font-size: 9px; letter-spacing: .23em; text-transform: uppercase; opacity: 0; transition: opacity .4s; text-align: center; }
+#notice.visible { opacity: 1; }
+@media (max-width: 650px) {
+  .controls { grid-template-columns: repeat(2, 1fr); gap: 13px; }
+  .audio-control { margin-left: 0; }
+  .corner { left: 14px; bottom: 12px; font-size: 7px; }
+  #top-left { left: 15px; top: 16px; }
+  #top-right { right: 14px; top: 15px; }
+  #mini { right: 14px; top: 84px; width: 120px; }
+  #bottom-left { left: 16px; bottom: 18px; }
+  .choice-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main id="frame" aria-label="La Chambre des marées, jeu d’horreur">
+  <canvas id="game" aria-label="Vue du jeu"></canvas>
+  <div id="grade"></div><div id="scanlines"></div><div id="grain"></div><div id="vignette"></div>
+  <section id="title-screen" class="screen">
+    <div class="panel">
+      <div class="eyebrow">Station océanographique Saint-Lazare · profondeur −84 m</div>
+      <h1>La Chambre <span>des marées</span></h1>
+      <p class="lede">La tempête a coupé les balises. La radio, elle, continue de parler.<br>Et quelque chose répond depuis la salle des pompes.</p>
+      <div class="meta">02:17 · Dernier contact : il y a 11 ans · Marée montante</div>
+      <div class="controls">
+        <div><b>W A S D</b>Marcher</div>
+        <div><b>Souris</b>Regarder</div>
+        <div><b>E</b>Interagir / accorder</div>
+        <div><b>Maj / C</b>Courir / s’accroupir</div>
+        <div><b>F</b>Lampe torche</div>
+        <div><b>G</b>Retenir son souffle</div>
+        <div><b>M</b>Plan de la station</div>
+        <div><b>Échap</b>Pause</div>
+      </div>
+      <div class="actions">
+        <button id="start" class="primary">Descendre</button>
+        <span class="subtle">Clavier + souris requis · casque recommandé</span>
+        <label class="audio-control">Son <input id="volume" type="range" min="0" max="100" value="60" aria-label="Volume"></label>
+      </div>
+    </div>
+    <div class="corner">Expérience jouable · aucun téléchargement requis</div>
+  </section>
+  <section id="pause-screen" class="screen hidden compact">
+    <div class="panel">
+      <div class="eyebrow">Enregistrement suspendu · 02:17</div>
+      <h2>Écoute.</h2>
+      <p>La station bouge autour de toi. Reprends quand tu es prête.</p>
+      <div class="actions"><button id="resume" class="primary">Reprendre</button><span class="subtle">Échap pour reprendre</span></div>
+    </div>
+  </section>
+  <section id="ending-screen" class="screen hidden compact">
+    <div class="panel">
+      <div class="eyebrow">Balise 03 · Liaison de surface établie</div>
+      <h2>Que doit entendre le monde ?</h2>
+      <p>La voix dans le casque n’est pas celle de la capitaine. Tu reconnais pourtant chaque respiration.</p>
+      <div class="choice-grid">
+        <button class="choice" data-ending="broadcast"><strong>Transmettre les voix</strong><small>Faire remonter l’archive, avec tout ce qu’elle contient.</small></button>
+        <button class="choice" data-ending="silence"><strong>Couper l’émetteur</strong><small>Laisser la mer garder ce qu’elle a pris.</small></button>
+      </div>
+      <div class="meta">Clique une décision · les deux fins sont définitives</div>
+    </div>
+  </section>
+  <section id="result-screen" class="screen hidden compact">
+    <div class="panel">
+      <div class="eyebrow" id="result-kicker">Transmission terminée</div>
+      <h2 id="result-title">La surface répond.</h2>
+      <p id="result-copy"></p>
+      <div class="actions"><button id="restart" class="primary">Recommencer la plongée</button><span class="subtle">Fin de l’enregistrement</span></div>
+    </div>
+  </section>
+  <div id="hud" class="hidden">
+    <div id="top-left">
+      <div id="chapter">ST-LAZARE · NIVEAU −3</div>
+      <div id="objective">Récupérer le fusible de secours</div>
+      <div id="mission">La marée haute arrive. Réveille les trois balises.</div>
+      <div id="relay-row"><span class="relay-dot"></span><span class="relay-dot"></span><span class="relay-dot"></span></div>
+    </div>
+    <div id="top-right">
+      <div id="tide-label">Marée haute dans</div><div id="timer">04:00</div>
+      <div id="tide-track"><div id="tide-fill"></div></div>
+    </div>
+    <div id="mini"><div id="mini-label">PLAN DE LA STATION · M</div><canvas id="map" width="126" height="90"></canvas></div>
+    <div id="bottom-left">
+      <div class="meter-title"><span>Lampe</span><span id="battery-label">82%</span></div>
+      <div class="meter"><div id="battery-fill" class="meter-fill"></div></div>
+      <div id="breath-line"></div>
+    </div>
+    <div id="reticle"></div><div id="prompt"></div><div id="subtitle"></div><div id="notice"></div>
+    <div id="signal-panel" class="hidden">
+      <div class="eyebrow">Balise hydroacoustique · synchronisation manuelle</div>
+      <div id="signal-title">Accorder le signal</div>
+      <div id="signal-help">Appuie sur E quand l’impulsion traverse la zone claire. Réussis trois accords.</div>
+      <div id="signal-track"><div id="signal-zone"></div><div id="signal-needle"></div></div>
+      <div id="signal-pips"><span class="signal-pip"></span><span class="signal-pip"></span><span class="signal-pip"></span></div>
+      <div id="signal-feedback">Écoute le rythme…</div>
+    </div>
+    <div id="danger"></div>
+  </div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const canvas = document.getElementById("game");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const mapCanvas = document.getElementById("map");
+  const mapCtx = mapCanvas.getContext("2d");
+  const $ = id => document.getElementById(id);
+  const W = 21, H = 15, FOV = Math.PI * .39;
+  const SCREEN_W = 900, SCREEN_H = 506;
+  canvas.width = SCREEN_W; canvas.height = SCREEN_H;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const norm = a => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+  const dist = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+  const world = Array.from({length:H}, () => Array(W).fill(1));
+  const carve = (x1,y1,x2,y2) => { for (let y=y1; y<=y2; y++) for (let x=x1; x<=x2; x++) world[y][x]=0; };
+  carve(1,1,8,5); carve(12,1,19,5); carve(1,6,19,8); carve(1,9,8,13); carve(12,9,19,13);
+  [[4,5],[15,5],[4,9],[15,9]].forEach(([x,y])=>world[y][x]=0);
+  [[6,2],[2,4],[7,4],[13,2],[18,4],[2,10],[7,12],[13,12],[18,10],[8,7],[12,7]].forEach(([x,y])=>world[y][x]=1);
+  const solid = (x,y) => { const ix=Math.floor(x), iy=Math.floor(y); return iy<0||iy>=H||ix<0||ix>=W||world[iy][ix]!==0; };
+  const player = {x:3.35,y:3.4,a:0.03,bob:0, moving:0};
+  const relays = [
+    {x:17.2,y:3.15,name:"Balise des vents",tuned:false,index:0},
+    {x:3.0,y:11.35,name:"Balise de pression",tuned:false,index:1},
+    {x:17.1,y:11.55,name:"Balise profonde",tuned:false,index:2}
+  ];
+  const objects = [
+    {type:"fuse",x:5.25,y:2.45,taken:false},
+    {type:"cell",x:10.1,y:6.7,taken:false},
+    {type:"cell",x:11.4,y:8.3,taken:false}
+  ];
+  const lamps = [{x:4.5,y:6.5,c:1},{x:15.5,y:7.5,c:.9},{x:10.5,y:7.5,c:.36},{x:4.5,y:8.5,c:.8},{x:15.5,y:6.5,c:.8}];
+  const zBuffer = new Float32Array(SCREEN_W);
+  const rayAngles = new Float32Array(SCREEN_W);
+  let state = "menu", pausedState="playing", hasFuse = false, flashlight = true, battery = 82, crouching = false, mapVisible = true;
+  let tideLeft = 240, elapsed = 0, subtitleTimer=0, noticeTimer=0, flicker=0, zoneName="";
+  let tune = null, selectedRelay = null, enemy = {x:10.5,y:7.5,active:false,alertUntil:0,stepAt:0,target:{x:10.5,y:7.5},patrol:0};
+  let breath=4, breathCooldown=0, wasCaught=false, lastStepAt=0;
+  const keys = Object.create(null);
+  let lastFrame=performance.now(), audio=null, audioDrop=0, heartPulse=0;
+  const titleScreen=$("title-screen"), pauseScreen=$("pause-screen"), endingScreen=$("ending-screen"), resultScreen=$("result-screen"), hud=$("hud");
+  const phaseOf = (obj) => Math.atan2(obj.y-player.y,obj.x-player.x);
+  function lineOfSight(a,b) {
+    const steps=Math.ceil(dist(a,b)*12);
+    for(let i=1;i<steps;i++){ const t=i/steps; if(solid(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)) return false; }
+    return true;
+  }
+  function say(text, duration=4) {
+    $("subtitle").textContent=text; $("subtitle").classList.add("visible"); subtitleTimer=duration;
+  }
+  function notice(text, duration=2.6) {
+    $("notice").textContent=text; $("notice").classList.add("visible"); noticeTimer=duration;
+  }
+  function audioInit() {
+    if(audio) { audio.ctx.resume(); return; }
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    const ac=new AC(), master=ac.createGain(), drone=ac.createGain(), low=ac.createBiquadFilter();
+    master.gain.value=Number($("volume").value)/100*.56;
+    low.type="lowpass"; low.frequency.value=290; low.Q.value=.8;
+    drone.gain.value=.10; low.connect(drone); drone.connect(master); master.connect(ac.destination);
+    const o1=ac.createOscillator(),o2=ac.createOscillator();
+    o1.type="sine";o1.frequency.value=38.5;o2.type="triangle";o2.frequency.value=55.2;o2.detune.value=-7;
+    o1.connect(low);o2.connect(low);o1.start();o2.start();
+    const buffer=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate), data=buffer.getChannelData(0);
+    for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*.52;
+    const noise=ac.createBufferSource(),filter=ac.createBiquadFilter(),noiseGain=ac.createGain();
+    noise.buffer=buffer;noise.loop=true;filter.type="lowpass";filter.frequency.value=390;noiseGain.gain.value=.07;
+    noise.connect(filter);filter.connect(noiseGain);noiseGain.connect(master);noise.start();
+    audio={ctx:ac,master,drone,low,noiseGain};
+  }
+  function tone(freq,duration=.24,wave="sine",volume=.06,slide=0) {
+    if(!audio) return;
+    const ac=audio.ctx, osc=ac.createOscillator(), gain=ac.createGain();
+    osc.type=wave; osc.frequency.setValueAtTime(freq,ac.currentTime);
+    if(slide) osc.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),ac.currentTime+duration);
+    gain.gain.setValueAtTime(.0001,ac.currentTime); gain.gain.exponentialRampToValueAtTime(volume,ac.currentTime+.025); gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+duration);
+    osc.connect(gain);gain.connect(audio.master);osc.start();osc.stop(ac.currentTime+duration+.03);
+  }
+  function radioChord(n) {
+    const notes=[[147,220,293],[123,185,246],[110,165,220]][n]||[110,165,220];
+    notes.forEach((f,i)=>setTimeout(()=>tone(f,.58,"sine",.035),i*180));
+  }
+  $("volume").addEventListener("input",()=>{if(audio)audio.master.gain.setTargetAtTime(Number($("volume").value)/100*.56,audio.ctx.currentTime,.04);});
+  function begin() {
+    audioInit(); state="playing"; titleScreen.classList.add("hidden"); pauseScreen.classList.add("hidden"); hud.classList.remove("hidden");
+    canvas.requestPointerLock?.(); say("Le câble est encore chaud. Quelqu’un vient de passer ici.",5);
+    updateMission();
+  }
+  function pause() {
+    if(state==="playing"||state==="tuning") { pausedState=state;Object.keys(keys).forEach(k=>keys[k]=false);state="paused";pauseScreen.classList.remove("hidden");document.exitPointerLock?.();if(audio)audio.ctx.suspend(); }
+  }
+  function resume() {
+    if(state!=="paused") return;
+    state=pausedState;pauseScreen.classList.add("hidden");if(audio)audio.ctx.resume();canvas.requestPointerLock?.();
+  }
+  function reset() {
+    player.x=3.35;player.y=3.4;player.a=.03;player.bob=0;player.moving=0;
+    relays.forEach(r=>r.tuned=false);objects.forEach(o=>o.taken=false);
+    hasFuse=false;flashlight=true;battery=82;tideLeft=240;elapsed=0;enemy={x:10.5,y:7.5,active:false,alertUntil:0,stepAt:0,target:{x:10.5,y:7.5},patrol:0};
+    breath=4;breathCooldown=0;crouching=false;wasCaught=false;tune=null;selectedRelay=null;state="playing";
+    resultScreen.classList.add("hidden");endingScreen.classList.add("hidden");titleScreen.classList.add("hidden");hud.classList.remove("hidden");
+    audioInit();canvas.requestPointerLock?.();updateMission();say("Le câble est encore chaud. Quelqu’un vient de passer ici.",4);
+  }
+  $("start").addEventListener("click",begin); $("resume").addEventListener("click",resume); $("restart").addEventListener("click",reset);
+  document.querySelectorAll(".choice").forEach(button=>button.addEventListener("click",()=>finish(button.dataset.ending)));
+  document.addEventListener("pointerlockchange",()=>{if(document.pointerLockElement!==canvas&&state==="playing")pause();});
+  document.addEventListener("mousemove",e=>{
+    if(state!=="playing")return;
+    if(document.pointerLockElement===canvas) player.a+=e.movementX*.00235;
+    else if(e.buttons===1) player.a+=e.movementX*.004;
+  });
+  window.addEventListener("keydown",e=>{
+    const code=e.code;
+    if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(code))e.preventDefault();
+    if(code==="Escape"){if(state==="playing"||state==="tuning")pause();else if(state==="paused")resume();return;}
+    if(state==="menu"){if(code==="Enter")begin();return;}
+    if(state==="paused"){if(code==="Enter")resume();return;}
+    if(state==="ending"){if(code==="Digit1"||code==="Numpad1")finish("broadcast");if(code==="Digit2"||code==="Numpad2")finish("silence");return;}
+    if(state==="tuning"){
+      if(code==="KeyE"||code==="Space")hitSignal();
+      return;
+    }
+    if(code==="KeyE"&&!e.repeat)interact();
+    else if(code==="KeyF"&&!e.repeat){flashlight=!flashlight;if(!flashlight)tone(160,.11,"sine",.025,-50);else if(battery>0)tone(310,.08,"sine",.018,40);}
+    else if(code==="KeyC"&&!e.repeat)crouching=!crouching;
+    else if(code==="KeyM"&&!e.repeat){mapVisible=!mapVisible;$("mini").classList.toggle("hidden",!mapVisible);}
+    keys[code]=true;
+  });
+  window.addEventListener("keyup",e=>{keys[e.code]=false;});
+  window.addEventListener("blur",()=>{Object.keys(keys).forEach(k=>keys[k]=false);if(state==="playing"||state==="tuning")pause();});
+  function updateMission() {
+    const count=relays.filter(r=>r.tuned).length;
+    $("relay-row").querySelectorAll(".relay-dot").forEach((el,i)=>el.classList.toggle("on",i<count));
+    if(!hasFuse){$("objective").textContent="Récupérer le fusible de secours";$("mission").textContent="Une armoire de maintenance est ouverte, au nord-ouest.";}
+    else if(count<3){$("objective").textContent="Réactiver la balise " + (count+1) + " / 3";$("mission").textContent="Accorde les trois impulsions. Le signal est instable.";}
+    else{$("objective").textContent="Liaison de surface établie";$("mission").textContent="Décide ce qui remontera jusqu’à la surface.";}
+  }
+  function nearestTarget() {
+    let best=null, bd=1.6;
+    if(!hasFuse){const o=objects.find(x=>x.type==="fuse"&&!x.taken);if(o&&dist(player,o)<bd){best={kind:"fuse",ref:o,d:dist(player,o)};bd=best.d;}}
+    for(const o of objects){if(o.type==="cell"&&!o.taken&&dist(player,o)<bd){best={kind:"cell",ref:o,d:dist(player,o)};bd=best.d;}}
+    const relay=relays.find(r=>!r.tuned);
+    if(relay&&dist(player,relay)<bd)best={kind:"relay",ref:relay,d:dist(player,relay)};
+    return best;
+  }
+  function interact() {
+    const near=nearestTarget();
+    if(!near){notice("Rien à portée de main.");return;}
+    if(near.kind==="fuse"){
+      near.ref.taken=true;hasFuse=true;updateMission();tone(540,.3,"triangle",.04,160);
+      say("Fusible de secours récupéré. Les trois balises attendent.",4);return;
+    }
+    if(near.kind==="cell"){
+      near.ref.taken=true;battery=Math.min(100,battery+42);$("battery-label").textContent=Math.round(battery)+"%";tone(440,.13,"sine",.035,120);
+      say("Cellule sèche. La lampe reprend.",2.4);return;
+    }
+    if(near.kind==="relay"){
+      if(!hasFuse){say("Sans fusible, le relais ne répondra pas.",2.8);return;}
+      selectedRelay=near.ref;tune={phase:.02,hits:0,misses:0,time:0};
+      state="tuning";$("signal-panel").classList.remove("hidden");$("signal-title").textContent=near.ref.name;
+      $("signal-feedback").textContent="Écoute le rythme…";document.querySelectorAll(".signal-pip").forEach(p=>p.classList.remove("on"));
+      tone(128,.7,"sine",.04,-30);
+    }
+  }
+  function hitSignal() {
+    if(!tune)return;
+    const good=tune.phase>.415&&tune.phase<.585;
+    if(good){
+      tune.hits++;tune.misses=0;radioChord(selectedRelay.index);
+      const pips=document.querySelectorAll(".signal-pip");if(pips[tune.hits-1])pips[tune.hits-1].classList.add("on");
+      $("signal-feedback").textContent=["Impulsion reçue","Phase verrouillée","Signal stable"][tune.hits-1]||"Signal stable";
+      if(tune.hits>=3){
+        selectedRelay.tuned=true;const idx=selectedRelay.index;state="playing";$("signal-panel").classList.add("hidden");
+        enemy.active=true;enemy.alertUntil=performance.now()/1000+5;
+        if(idx===0){elapsed=.01;tideLeft=240;say("Une seconde voix entre dans la radio : « Je t’ai entendue descendre. »",5);}
+        else if(idx===1)say("Dans l’écouteur : trois coups contre la coque. Juste derrière toi.",4);
+        else {state="ending";endingScreen.classList.remove("hidden");document.exitPointerLock?.();say("Le signal remonte. Quelque chose remonte avec lui.",4);}
+        updateMission();tone(196,.8,"sine",.06,180);
+      }
+    }else{
+      tune.misses++;$("signal-feedback").textContent=tune.misses>=3?"La porteuse dérive — réessaie.":"Trop tôt. Attends la prochaine pulsation.";
+      tone(92,.16,"triangle",.025,-35);
+      if(tune.misses>=3){tune.hits=0;tune.misses=0;document.querySelectorAll(".signal-pip").forEach(p=>p.classList.remove("on"));}
+    }
+  }
+  function finish(which) {
+    if(state!=="ending")return;
+    state="result";endingScreen.classList.add("hidden");resultScreen.classList.remove("hidden");document.exitPointerLock?.();
+    if(which==="broadcast"){
+      $("result-kicker").textContent="Transmission terminée · 02:24";
+      $("result-title").textContent="La surface répond.";
+      $("result-copy").textContent="Les voix sortent de la tempête, une à une. Dans le casque, celle de la capitaine murmure ton nom avant que la liaison se coupe. Au-dessus, les feux du port s’allument.";
+      say("…signal reçu…",5);
+    }else{
+      $("result-kicker").textContent="Émetteur coupé · 02:24";
+      $("result-title").textContent="La mer garde le silence.";
+      $("result-copy").textContent="Le grondement s’arrête. L’eau retombe contre les vitres. Alors, depuis la radio devenue muette, trois coups frappent la coque. À l’intérieur.";
+      say("…",3);
+    }
+    tone(which==="broadcast"?330:74,1.1,which==="broadcast"?"sine":"triangle",.055,-(which==="broadcast"?100:32));
+  }
+  function movePlayer(dt) {
+    const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+    const side=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+    let fx=Math.cos(player.a)*forward+Math.cos(player.a+Math.PI/2)*side;
+    let fy=Math.sin(player.a)*forward+Math.sin(player.a+Math.PI/2)*side;
+    const mag=Math.hypot(fx,fy);if(mag>0){fx/=mag;fy/=mag;}
+    const moving=mag>0, running=moving&&(keys.ShiftLeft||keys.ShiftRight)&&!crouching;
+    const holding=keys.KeyG&&breath>0&&breathCooldown<=0;
+    if(holding){breath=Math.max(0,breath-dt);if(breath<=0)breathCooldown=12;}
+    else {breath=Math.min(4,breath+dt*.32);breathCooldown=Math.max(0,breathCooldown-dt);}
+    const speed=crouching?1.12:(running?3.7:2.25);
+    const dx=fx*speed*dt,dy=fy*speed*dt,r=.18;
+    if(!solid(player.x+dx+r*Math.sign(dx),player.y)&&!solid(player.x+dx-r*Math.sign(dx),player.y))player.x+=dx;
+    if(!solid(player.x,player.y+dy+r*Math.sign(dy))&&!solid(player.x,player.y+dy-r*Math.sign(dy)))player.y+=dy;
+    player.moving=moving?1:0;
+    if(moving){player.bob+=dt*(running?11:crouching?4:7);if(!crouching&&performance.now()/1000-lastStepAt>(running ? .30 : .58)){lastStepAt=performance.now()/1000;tone(running?85:63,.055,"triangle",running ? .035 : .014,-14);}}
+    if(flashlight&&battery>0){battery=Math.max(0,battery-dt*(running ? .26 : .17));if(battery===0){flashlight=false;notice("Batterie de la lampe épuisée.");tone(110,.35,"sine",.05,-70);}}
+    const zone=Math.floor(player.y<5.8?0:player.y>8.7?2:1)+"-"+Math.floor(player.x<10?0:1);
+    if(zone!==zoneName){zoneName=zone;if(zone==="0-1")say("La salle météo. Le givre est à l’intérieur des vitres.",3);if(zone==="2-1")say("Les boulons tournent tous dans le même sens. Vers l’intérieur.",3);}
+    updateEnemy(dt,moving,running,holding);
+  }
+  function bfsStep(from,to) {
+    const sx=Math.floor(from.x),sy=Math.floor(from.y),tx=Math.floor(to.x),ty=Math.floor(to.y);
+    const queue=[[sx,sy]], visited=new Set([sx+","+sy]), first=new Map(), dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    for(let i=0;i<queue.length;i++){
+      const [x,y]=queue[i];if(x===tx&&y===ty)return first.get(x+","+y)||{x:tx+.5,y:ty+.5};
+      for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy,k=nx+","+ny;if(visited.has(k)||solid(nx+.5,ny+.5))continue;visited.add(k);first.set(k,(x===sx&&y===sy)?{x:nx+.5,y:ny+.5}:first.get(x+","+y));queue.push([nx,ny]);}
+    }
+    return {x:from.x,y:from.y};
+  }
+  function updateEnemy(dt,moving,running,holding) {
+    if(!enemy.active)return;
+    const d=dist(enemy,player), rel=norm(phaseOf(enemy)-player.a);
+    const beam=flashlight&&battery>0&&Math.abs(rel)<.24&&d<9&&lineOfSight(player,enemy);
+    const noise=running?1.05:(moving?(crouching ? .08 : .27):.035);
+    if((noise>(holding ? .22 : .32)&&d<11)||(flashlight&&d<7&&lineOfSight(player,enemy)))enemy.alertUntil=performance.now()/1000+7;
+    const now=performance.now()/1000;
+    if(beam){enemy.target={x:player.x+Math.cos(player.a+Math.PI)*2.5,y:player.y+Math.sin(player.a+Math.PI)*2.5};enemy.stepAt=0;enemy.alertUntil=Math.max(enemy.alertUntil,now+1.3);}
+    else if(now>enemy.alertUntil){const p=[{x:10.5,y:7.5},{x:6.5,y:7.5},{x:14.5,y:7.5},{x:15.5,y:6.5}];if(dist(enemy,enemy.target)<.4){enemy.patrol=(enemy.patrol+1)%p.length;enemy.target=p[enemy.patrol];}}
+    else enemy.target={x:player.x,y:player.y};
+    if(now>enemy.stepAt){enemy.stepAt=now+.65;enemy.next=bfsStep(enemy,enemy.target);}
+    if(enemy.next){const tx=enemy.next.x,ty=enemy.next.y,a=Math.atan2(ty-enemy.y,tx-enemy.x);let sp=beam?1.75:(now<enemy.alertUntil ? .91 : .42);const step=sp*dt;const nx=enemy.x+Math.cos(a)*step,ny=enemy.y+Math.sin(a)*step;if(!solid(nx,enemy.y))enemy.x=nx;if(!solid(enemy.x,ny))enemy.y=ny;}
+    const caught=dist(enemy,player)<.58&&lineOfSight(enemy,player);
+    if(caught&&!wasCaught){wasCaught=true;state="dead";document.exitPointerLock?.();$("result-kicker").textContent="Enregistrement interrompu";$("result-title").textContent="Quelque chose a pris ta main."; $("result-copy").textContent="Dans le noir, la radio répète le dernier son que tu as fait. Puis une voix répond, avec ton propre souffle."; $("restart").textContent="Recommencer la plongée";resultScreen.classList.remove("hidden");}
+  }
+  function update(dt) {
+    if(subtitleTimer>0){subtitleTimer-=dt;if(subtitleTimer<=0)$("subtitle").classList.remove("visible");}
+    if(noticeTimer>0){noticeTimer-=dt;if(noticeTimer<=0)$("notice").classList.remove("visible");}
+    flicker=Math.random();
+    if(state==="playing"){
+      movePlayer(dt);
+      if(elapsed>0){elapsed+=dt;tideLeft=Math.max(0,240-elapsed);if(tideLeft<=0){state="dead";document.exitPointerLock?.();$("result-kicker").textContent="Pression de coque critique";$("result-title").textContent="La marée a gagné."; $("result-copy").textContent="Les balises s’éteignent dans l’ordre inverse. La radio garde une dernière fréquence ouverte — mais personne ne répond."; resultScreen.classList.remove("hidden");}}
+    }else if(state==="tuning"&&tune){
+      tune.time+=dt;tune.phase=(tune.phase+dt*.57)%1;
+      $("signal-needle").style.left=(tune.phase*100)+"%";
+    }
+    const d=enemy.active?dist(enemy,player):99;
+    const danger=d<6&&enemy.active; $("danger").classList.toggle("hot",danger&&d<3);
+    if(audio){
+      const proximity=enemy.active?clamp((8-d)/8,0,1):0;
+      audio.drone.gain.setTargetAtTime(.075+proximity*.09,audio.ctx.currentTime,.8);
+      audio.low.frequency.setTargetAtTime(280-proximity*110,audio.ctx.currentTime,.7);
+      audio.noiseGain.gain.setTargetAtTime(.055+proximity*.025,audio.ctx.currentTime,.9);
+      heartPulse+=dt;
+      if(proximity>.22&&heartPulse>1.3-proximity*.75){heartPulse=0;tone(52,.21,"sine",.04+proximity*.04,-13);}
+      audioDrop+=dt;
+      if(audioDrop>4+Math.random()*5){audioDrop=0;if(!danger)tone(1300+Math.random()*800,.1,"sine",.01,-500);}
+    }
+    updateHud();
+  }
+  function updateHud() {
+    $("battery-label").textContent=Math.round(battery)+"%";$("battery-fill").style.width=battery+"%";
+    $("battery-fill").style.opacity=flashlight?"1":".32";
+    $("breath-line").textContent=keys.KeyG&&breath>0?"SOUFFLE RETENU":(breathCooldown>0?"RÉCUPÉRATION":"");
+    const relayCount=relays.filter(r=>r.tuned).length;
+    if(relayCount){const m=Math.floor(tideLeft/60),s=Math.floor(tideLeft%60);$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("tide-fill").style.width=((240-tideLeft)/240*100)+"%";}
+    else{$("timer").textContent="— — : — —";$("tide-fill").style.width="0%";}
+    const near=state==="playing"?nearestTarget():null;
+    let prompt="";
+    if(near){prompt=near.kind==="fuse"?"E  ·  RÉCUPÉRER LE FUSIBLE":near.kind==="cell"?"E  ·  CELLULE DE LAMPE":near.ref.tuned?"RELAIS STABLE":"E  ·  ACCORDER LA BALISE";}
+    $("prompt").textContent=prompt;$("prompt").classList.toggle("visible",!!near&&state==="playing");
+    if(enemy.active&&dist(enemy,player)<5&&lineOfSight(enemy,player)){
+      $("notice").textContent="LE VEILLEUR EST PROCHE";$("notice").classList.add("visible");$("notice").style.color="#dea38f";
+    }
+    drawMap();
+  }
+  function drawMap() {
+    const w=mapCanvas.width,h=mapCanvas.height,s=6,ox=0,oy=0;
+    mapCtx.clearRect(0,0,w,h);mapCtx.fillStyle="rgba(1,8,10,.85)";mapCtx.fillRect(0,0,w,h);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      mapCtx.fillStyle=world[y][x]?"rgba(136,164,151,.37)":"rgba(42,72,69,.20)";
+      mapCtx.fillRect(ox+x*s,oy+y*s,world[y][x]?s-1:s-1,s-1);
+    }
+    relays.forEach(r=>{mapCtx.fillStyle=r.tuned?"#a4dcca":"#ca7d63";mapCtx.beginPath();mapCtx.arc(ox+r.x*s,oy+r.y*s,2.3,0,Math.PI*2);mapCtx.fill();});
+    if(enemy.active){mapCtx.fillStyle="#e95d48";mapCtx.beginPath();mapCtx.arc(ox+enemy.x*s,oy+enemy.y*s,2.2,0,Math.PI*2);mapCtx.fill();}
+    mapCtx.save();mapCtx.translate(ox+player.x*s,oy+player.y*s);mapCtx.rotate(player.a);
+    mapCtx.fillStyle="#d9f1d8";mapCtx.beginPath();mapCtx.moveTo(4,0);mapCtx.lineTo(-2,-2.1);mapCtx.lineTo(-1.3,0);mapCtx.lineTo(-2,2.1);mapCtx.closePath();mapCtx.fill();mapCtx.restore();
+  }
+  function hash(x,y){const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n);}
+  function floorGlow(wx,wy) {
+    let glow=0;
+    for(const l of lamps){const d=Math.hypot(wx-l.x,wy-l.y);if(d<3.8)glow=Math.max(glow,l.c*(1-d/3.8)*.21);}
+    if(flashlight&&battery>0){const d=Math.hypot(wx-player.x,wy-player.y),a=Math.abs(norm(Math.atan2(wy-player.y,wx-player.x)-player.a));if(d<9&&a<.53)glow+=Math.pow(1-d/9,1.2)*(.53-a)*.52;}
+    return glow;
+  }
+  function castRay(angle) {
+    const rx=Math.cos(angle),ry=Math.sin(angle);let mx=Math.floor(player.x),my=Math.floor(player.y);
+    const ddx=Math.abs(1/(rx||.00001)),ddy=Math.abs(1/(ry||.00001));
+    const sx=rx<0?-1:1,sy=ry<0?-1:1;
+    let sideX=rx<0?(player.x-mx)*ddx:(mx+1-player.x)*ddx;
+    let sideY=ry<0?(player.y-my)*ddy:(my+1-player.y)*ddy,side=0,steps=0;
+    while(steps++<64){
+      if(sideX<sideY){sideX+=ddx;mx+=sx;side=0;}else{sideY+=ddy;my+=sy;side=1;}
+      if(my<0||my>=H||mx<0||mx>=W||world[my][mx])break;
+    }
+    let d=side===0?sideX-ddx:sideY-ddy;d=Math.max(.08,d);
+    return {d,side,mx,my,rx,ry};
+  }
+  function renderWorld(now) {
+    const t=now/1000, horizon=SCREEN_H*.50+Math.sin(player.bob)*Math.min(2.2,player.moving*1.7);
+    const sky=ctx.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,"#02080c");sky.addColorStop(.7,"#071318");sky.addColorStop(1,"#122326");
+    ctx.fillStyle=sky;ctx.fillRect(0,0,SCREEN_W,horizon+2);
+    const ground=ctx.createLinearGradient(0,horizon,0,SCREEN_H);ground.addColorStop(0,"#071114");ground.addColorStop(.32,"#0a1719");ground.addColorStop(1,"#0c1918");ctx.fillStyle=ground;ctx.fillRect(0,horizon,SCREEN_W,SCREEN_H-horizon);
+    const rays=SCREEN_W, proj=(SCREEN_W/2)/Math.tan(FOV/2);
+    for(let y=Math.ceil(horizon+2);y<SCREEN_H;y+=4){
+      const fd=(SCREEN_H*.44)/(y-horizon);
+      for(let x=0;x<SCREEN_W;x+=12){
+        const a=player.a+((x/SCREEN_W)-.5)*FOV,wx=player.x+Math.cos(a)*fd,wy=player.y+Math.sin(a)*fd;
+        const floorCell=hash(Math.floor(wx*2.7),Math.floor(wy*2.7));
+        const ripple=Math.sin(wx*3.1+wy*4.4+t*1.1)*.5+.5;
+        const glow=floorGlow(wx,wy),v=clamp(.035+glow+floorCell*.026+ripple*.012,0,.49);
+        const stripe=(Math.abs((wx*1.8)%1-.5)<.012||Math.abs((wy*1.8)%1-.5)<.012)?1.12:1;
+        const rr=Math.round((7+v*15)*stripe),gg=Math.round((15+v*34)*stripe),bb=Math.round((17+v*32)*stripe);
+        ctx.fillStyle="rgb("+rr+","+gg+","+bb+")";ctx.fillRect(x,y,13,4);
+      }
+    }
+    for(let x=0;x<rays;x++){
+      const a=player.a+((x/SCREEN_W)-.5)*FOV;rayAngles[x]=a;
+      const hit=castRay(a),d=Math.max(.09,hit.d*Math.cos(a-player.a));zBuffer[x]=d;
+      let h=proj/d,top=horizon-h*.52,bottom=horizon+h*.48;
+      const wallU=(hit.side===0?player.y+hit.d*hit.ry:player.x+hit.d*hit.rx);
+      const frac=wallU-Math.floor(wallU),texture=(Math.sin(frac*48)*.5+.5);
+      const pattern=hash(hit.mx*17+Math.floor(frac*9),hit.my*23+Math.floor(h*.018));
+      const delta=Math.abs(norm(a-player.a)),lampStrength=battery<18 ? .72+flicker*.28 : clamp(battery/35,.68,1),torch=(flashlight&&battery>0&&delta<.68&&d<10)?Math.pow(1-d/10,1.4)*(1-delta/.82)*.68*lampStrength:0;
+      let light=.13+torch+(hit.side===1?-.045:0)+texture*.036+pattern*.035;
+      const fog=clamp((d-4)/13,0,.93);light*=1-fog;
+      const r=Math.round(5+light*31+fog*4),g=Math.round(12+light*51+fog*9),b=Math.round(15+light*51+fog*12);
+      ctx.fillStyle="rgb("+r+","+g+","+b+")";ctx.fillRect(x,top,1.55,bottom-top);
+      const groutY=top+h*(.37+(hit.my%2)*.1);
+      ctx.fillStyle="rgba(1,6,8,"+(.12+fog*.18)+")";ctx.fillRect(x,groutY,1.55,Math.max(1,h*.012));
+      if(frac<.018||frac>.982){ctx.fillStyle="rgba(127,175,161,"+(torch*.17+.025)+")";ctx.fillRect(x,top,1.2,bottom-top);}
+      if(hash(hit.mx,hit.my)>.68){const dripX=x+Math.sin(t*1.2+hit.my)*.4;ctx.fillStyle="rgba(74,157,150,"+(torch*.18+.035)+")";ctx.fillRect(dripX,top+h*.2,1,Math.min(h*.11,26));}
+    }
+    drawSprites(horizon,proj);
+    drawWorldEffects(t,horizon);
+  }
+  function project(obj,horizon,proj) {
+    const dx=obj.x-player.x,dy=obj.y-player.y,d=Math.hypot(dx,dy),angle=norm(Math.atan2(dy,dx)-player.a),depth=d*Math.cos(angle);
+    if(Math.abs(angle)>FOV*.62||depth<.18)return null;
+    const x=SCREEN_W/2+Math.tan(angle)*proj;
+    const ix=clamp(Math.floor(x),0,SCREEN_W-1);
+    if(depth>zBuffer[ix]+.3)return null;
+    return {x,depth,d,angle};
+  }
+  function drawSprites(horizon,proj) {
+    const sprites=[];
+    for(const r of relays)if(!r.tuned)sprites.push({kind:"relay",ref:r,x:r.x,y:r.y});
+    for(const o of objects)if(!o.taken)sprites.push({kind:o.type,ref:o,x:o.x,y:o.y});
+    if(enemy.active&&lineOfSight(player,enemy))sprites.push({kind:"enemy",ref:enemy,x:enemy.x,y:enemy.y});
+    sprites.sort((a,b)=>dist(player,b)-dist(player,a));
+    for(const s of sprites){const p=project(s,horizon,proj);if(!p)continue;
+      if(s.kind==="relay")drawRelay(s.ref,p,horizon,proj);
+      else if(s.kind==="fuse"||s.kind==="cell")drawPickup(s,p,horizon,proj);
+      else if(s.kind==="enemy")drawEnemy(p,horizon,proj);
+    }
+  }
+  function drawRelay(r,p,horizon,proj) {
+    const sh=proj/p.depth*.82,sw=sh*.55,x=p.x-sw/2,base=horizon+proj*.48/p.depth;
+    const active=r.tuned,glow=active?"#8ce2c4":"#e6a977";
+    ctx.save();ctx.globalAlpha=clamp(1-p.depth/24,.22,1);ctx.shadowBlur=14;ctx.shadowColor=glow;
+    ctx.fillStyle="#111e1e";ctx.fillRect(x,base-sh,sw,sh);
+    ctx.fillStyle="#314240";ctx.fillRect(x+sw*.12,base-sh*.88,sw*.76,sh*.68);
+    ctx.fillStyle="#172a29";ctx.fillRect(x+sw*.19,base-sh*.81,sw*.62,sh*.48);
+    ctx.strokeStyle="#708a7e";ctx.lineWidth=Math.max(.6,sh*.018);ctx.strokeRect(x,base-sh,sw,sh);
+    ctx.fillStyle=glow;ctx.beginPath();ctx.arc(p.x,base-sh*.72,Math.max(1.5,sh*.055),0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#829990";ctx.fillRect(x+sw*.24,base-sh*.18,sw*.52,Math.max(1,sh*.035));
+    ctx.fillStyle="#273532";ctx.fillRect(x+sw*.23,base-sh*.57,sw*.54,sh*.24);
+    ctx.strokeStyle="#88a9a0";ctx.lineWidth=Math.max(.7,sh*.016);ctx.beginPath();ctx.moveTo(p.x,base-sh*.57);ctx.lineTo(p.x,base-sh*.33);ctx.stroke();
+    ctx.restore();
+  }
+  function drawPickup(o,p,horizon,proj) {
+    const scale=proj/p.depth,base=horizon+proj*.49/p.depth,pulse=.75+.25*Math.sin(performance.now()/210+p.depth);
+    ctx.save();ctx.globalAlpha=clamp(1-p.depth/18,.22,1);ctx.shadowBlur=11;ctx.shadowColor=o.kind==="fuse"?"#d5a866":"#84d5c1";
+    if(o.kind==="fuse"){
+      const w=scale*.24,h=scale*.12;ctx.fillStyle="#ae8750";ctx.fillRect(p.x-w/2,base-h,w,h);ctx.fillStyle="#e7d19b";ctx.fillRect(p.x-w*.24,base-h*.35,w*.48,h*.24);ctx.fillStyle="#372d21";ctx.fillRect(p.x-w*.4,base-h,w*.13,h);
+    }else{
+      const w=scale*.15,h=scale*.25;ctx.fillStyle="#4e736a";ctx.fillRect(p.x-w/2,base-h,w,h);ctx.fillStyle="#9fddc2";ctx.fillRect(p.x-w*.32,base-h*.78,w*.64,h*.5);ctx.fillStyle="#182c2a";ctx.fillRect(p.x-w*.12,base-h*1.06,w*.24,h*.09);
+    }
+    ctx.globalAlpha*=pulse;ctx.fillStyle="#88d8bd";ctx.beginPath();ctx.arc(p.x,base-scale*.29,Math.max(1,scale*.025),0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  function drawEnemy(p,horizon,proj) {
+    const s=proj/p.depth,base=horizon+proj*.49/p.depth,ht=s*1.57,w=s*.47,age=performance.now()/1000;
+    ctx.save();ctx.globalAlpha=clamp(1-p.depth/23,.2,1);
+    const wobble=Math.sin(age*2.1)*s*.018;
+    ctx.shadowColor="#020505";ctx.shadowBlur=13;
+    ctx.fillStyle="#060b0b";
+    ctx.beginPath();ctx.moveTo(p.x-w*.18,base-ht);ctx.quadraticCurveTo(p.x,base-ht-s*.11,p.x+w*.18,base-ht);ctx.lineTo(p.x+w*.29,base-ht*.57);ctx.lineTo(p.x+w*.78,base-ht*.16+wobble);ctx.lineTo(p.x+w*.64,base-ht*.11);ctx.lineTo(p.x+w*.35,base-ht*.37);ctx.lineTo(p.x+w*.47,base);ctx.lineTo(p.x-w*.48,base);ctx.lineTo(p.x-w*.31,base-ht*.42);ctx.lineTo(p.x-w*.77,base-ht*.09);ctx.lineTo(p.x-w*.88,base-ht*.16);ctx.lineTo(p.x-w*.42,base-ht*.61);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#101918";ctx.beginPath();ctx.ellipse(p.x,base-ht*.88,w*.27,s*.17,0,0,Math.PI*2);ctx.fill();
+    const glint=(Math.sin(age*2.7)+1)*.5;
+    if(glint>.54){ctx.fillStyle="rgba(186,104,75,"+(.22+glint*.45)+")";ctx.fillRect(p.x-s*.035,base-ht*.9,Math.max(1,s*.025),Math.max(1,s*.012));}
+    ctx.strokeStyle="rgba(79,121,111,.3)";ctx.lineWidth=Math.max(.5,s*.017);ctx.beginPath();ctx.moveTo(p.x+w*.1,base-ht*.93);ctx.lineTo(p.x+w*.14,base-ht*.41);ctx.stroke();
+    ctx.restore();
+  }
+  function drawWorldEffects(t,horizon) {
+    const d=enemy.active?dist(enemy,player):99;
+    if(d<5){const alpha=clamp((5-d)/5,0,.24);const g=ctx.createRadialGradient(SCREEN_W/2,horizon,20,SCREEN_W/2,horizon,SCREEN_H*.65);g.addColorStop(0,"rgba(65,13,9,0)");g.addColorStop(1,"rgba(94,24,17,"+alpha+")");ctx.fillStyle=g;ctx.fillRect(0,0,SCREEN_W,SCREEN_H);}
+    ctx.fillStyle="rgba(161,207,195,.075)";
+    for(let i=0;i<18;i++){const x=(i*173+Math.sin(t*.3+i)*31)%SCREEN_W,y=(i*97+t*(8+i%4))%SCREEN_H;ctx.fillRect(x,y,1,3+(i%3));}
+  }
+  function loop(now) {
+    const dt=Math.min(.045,(now-lastFrame)/1000||0);lastFrame=now;
+    update(dt);renderWorld(now);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

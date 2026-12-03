@@ -1,0 +1,13 @@
+// Test appel de notre DLL Kiwi depuis un script Kiwi FFI
+
+fn main() {
+    dll_path := "D:/kiwi-lang/examples/my_lib.dll"
+    h := ffi_load(dll_path)
+    if h == 0 {
+        print("Erreur : impossible de charger la DLL")
+        return
+    }
+
+    res := ffi_call(h, "kiwi_call_i64_2", ["calculate_hash", 10, 20], "i64")
+    print("Appel Kiwi DLL -> calculate_hash(10, 20) = {res}")
+}

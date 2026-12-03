@@ -1,0 +1,49 @@
+// Test unitaire Kiwi pour Enums, Match, ByteBuffer, Set, BitSet, Arena, FFI
+
+enum Token {
+    Number(i32),
+    Identifier(str),
+    Eof,
+}
+
+fn describe(tok: Token) -> str {
+    return match tok {
+        Token::Number(n) => "NUM_{n}",
+        Token::Identifier(s) => "ID_{s}",
+        Token::Eof => "EOF",
+        _ => "OTHER",
+    }
+}
+
+fn main() {
+    t1 := Token::Number(123)
+    t2 := Token::Identifier("foo")
+    t3 := Token::Eof
+
+    print(describe(t1))
+    print(describe(t2))
+    print(describe(t3))
+
+    // ByteBuffer & Varint
+    buf := bytes_new()
+    bytes_write_u32_le(buf, 42)
+    bytes_write_varint(buf, 1000)
+    v0 := bytes_read_u32_le(buf, 0)
+    v1 := bytes_read_varint(buf, 4)
+    print("V0: {v0}, V1: {v1[0]}")
+
+    // Set
+    s := set_new()
+    set_add(s, "test")
+    print("Set has test: {set_has(s, \"test\")}")
+
+    // BitSet
+    bs := bitset_new(64)
+    bitset_set(bs, 1, true)
+    print("BitSet count: {bitset_count(bs)}")
+
+    // Arena
+    arena := arena_new()
+    id := arena_alloc(arena, "Item")
+    print("Arena item: {arena_get(arena, id)}")
+}

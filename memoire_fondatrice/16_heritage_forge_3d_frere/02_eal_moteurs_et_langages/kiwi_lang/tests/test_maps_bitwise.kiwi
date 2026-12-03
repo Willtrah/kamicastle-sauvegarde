@@ -1,0 +1,21 @@
+using "std/io" by using print
+using "std/str" by using ord, chr, hex
+using "std/collections" by using keys, has
+
+fn main() {
+    var dict = map {
+        "alpha": 10,
+        "beta": 20
+    }
+    dict["gamma"] = 30
+
+    print("has gamma: {has(dict, \"gamma\")}")
+    k := keys(dict)
+    print("Keys count: {len(k)}")
+
+    // Bitwise
+    xor_res := 0x5A ^ 0xA5
+    shl_res := 1 << 4
+    print("XOR: {xor_res}")
+    print("SHL: {shl_res}")
+}

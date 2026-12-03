@@ -1,0 +1,19 @@
+using "std/io" by using print
+
+struct VMState {
+    pc: i32,
+    sp: i32
+}
+
+fn step_vm(state: VMState) -> VMState {
+    return VMState {
+        pc: state.pc + 2,
+        sp: state.sp + 1
+    }
+}
+
+fn main() {
+    init := VMState { pc: 1, sp: 0 }
+    next := step_vm(init)
+    print("VM PC: {next.pc}, SP: {next.sp}")
+}

@@ -1,0 +1,18 @@
+using "std/io" by using print
+
+struct User {
+    name: str,
+    level: i32
+}
+
+fn greet(user: User) {
+    print("Hello, {user.name}!")
+}
+
+fn main() {
+    user := User { name: "KiwiDev", level: 10 }
+    greet(user)
+    for i in 0..5 {
+        print("Iteration: {i}")
+    }
+}
