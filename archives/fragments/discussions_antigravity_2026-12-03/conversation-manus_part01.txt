@@ -1,0 +1,949 @@
+:root {
+  --bprogress-color: #0081f2;
+  --bprogress-height: 2px;
+  --bprogress-spinner-size: 18px;
+  --bprogress-spinner-animation-duration: 400ms;
+  --bprogress-spinner-border-size: 2px;
+  --bprogress-box-shadow: 0 0 10px #0081f2, 0 0 5px #0081f2;
+  --bprogress-z-index: 99999;
+  --bprogress-spinner-top: 15px;
+  --bprogress-spinner-bottom: auto;
+  --bprogress-spinner-right: 15px;
+  --bprogress-spinner-left: auto;
+}
+
+.bprogress {
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: var(--bprogress-z-index);
+}
+
+.bprogress .bar {
+  background: var(--bprogress-color);
+  position: fixed;
+  z-index: var(--bprogress-z-index);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--bprogress-height);
+}
+
+/* Fancy blur effect */
+.bprogress .peg {
+  display: block;
+  position: absolute;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  box-shadow: var(--bprogress-box-shadow);
+  opacity: 1.0;
+  transform: rotate(3deg) translate(0px, -4px);
+}
+
+/* Remove these to get rid of the spinner */
+.bprogress .spinner {
+  display: block;
+  position: fixed;
+  z-index: var(--bprogress-z-index);
+  top: var(--bprogress-spinner-top);
+  bottom: var(--bprogress-spinner-bottom);
+  right: var(--bprogress-spinner-right);
+  left: var(--bprogress-spinner-left);
+}
+
+.bprogress .spinner-icon {
+  width: var(--bprogress-spinner-size);
+  height: var(--bprogress-spinner-size);
+  box-sizing: border-box;
+  border: solid var(--bprogress-spinner-border-size) transparent;
+  border-top-color: var(--bprogress-color);
+  border-left-color: var(--bprogress-color);
+  border-radius: 50%;
+  -webkit-animation: bprogress-spinner var(--bprogress-spinner-animation-duration) linear infinite;
+  animation: bprogress-spinner var(--bprogress-spinner-animation-duration) linear infinite;
+}
+
+.bprogress-custom-parent {
+  overflow: hidden;
+  position: relative;
+}
+
+.bprogress-custom-parent .bprogress .spinner,
+.bprogress-custom-parent .bprogress .bar {
+  position: absolute;
+}
+
+.bprogress .indeterminate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--bprogress-height);
+  overflow: hidden;
+}
+
+.bprogress .indeterminate .inc,
+.bprogress .indeterminate .dec {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-color: var(--bprogress-color);
+}
+
+.bprogress .indeterminate .inc {
+  animation: bprogress-indeterminate-increase 2s infinite;
+}
+
+.bprogress .indeterminate .dec {
+  animation: bprogress-indeterminate-decrease 2s 0.5s infinite;
+}
+
+@-webkit-keyframes bprogress-spinner {
+  0%   { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+@keyframes bprogress-spinner {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes bprogress-indeterminate-increase {
+  from { left: -5%; width: 5%; }
+  to { left: 130%; width: 100%; }
+}
+
+@keyframes bprogress-indeterminate-decrease {
+  from { left: -80%; width: 80%; }
+  to { left: 110%; width: 10%; }
+}
+
+html {
+            overflow: hidden;
+          }
+
+Nouvelle tâche
+Ctrl+⇧+O
+Agent
+Compétences
+Nouveau
+Plugins
+Programmé
+Bibliothèque
+Projets
+Nouveau projet
+Tâches
+Peux-tu postuler à ma place ?
+Où imprimer près de la gare d'Annemasse?
+Comment faire?
+Fermeture d'onglets Windows impacte-t-elle Manus Antigravity?
+Refaire le CV et organiser la lettre de motivation
+Slegh Siteweb
+Partager Manus avec un ami
+Obtenez 500 crédits chacun
+Sofiene
+Manus 1.6 Max
+Partager
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça ?
+Max
+A travaillé pendant 36s
+Oui, tu peux probablement obtenir le badge bleu, mais il existe deux parcours différents :
+1. Meta Verified — voie la plus simple
+Ton compte Instagram personnel ou Creator peut être certifié grâce à l’abonnement Meta Verified si :
+ton nom Instagram correspond à Sofiene SAIDI ;
+ta photo montre clairement ton visage ;
+tu disposes d’une pièce d’identité officielle correspondante ;
+ton compte est actif et respecte les règles Instagram ;
+la protection avancée/validation en deux étapes est activée ;
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo. 
+Ton site sofiene-saidi.com et ton adresse professionnelle renforcent fortement la cohérence de ton identité numérique, même si le site n’est pas à lui seul une condition obligatoire. Le meilleur montage serait :
+Instagram : nom Sofiene SAIDI ;
+photo correspondant à la pièce d’identité ;
+sofiene-saidi.com dans la bio ;
+lien Instagram officiel depuis ton site ;
+puis abonnement Meta Verified depuis Instagram.
+2. Certification gratuite pour notoriété
+C’est beaucoup plus difficile. Le site personnel ne suffit pas : Instagram demande que la personne soit connue et fortement recherchée, notamment avec plusieurs articles provenant de médias indépendants. Les publications payées, sponsorisées et ton propre site ne constituent pas des preuves de notoriété suffisantes. 
+Verdict
+Oui pour Meta Verified, très probablement, sous réserve que ton profil et ta pièce d’identité soient correctement alignés.
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+Le chemin le plus réaliste est donc : harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified. 
+
+[1] https://help.instagram.com/2419286908233223/
+
+[2] https://help.instagram.com/312685272613322/
+
+[3] https://www.meta.com/fr-fr/meta-verified/
+
+17:47
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail avec anti-gravity. N'oublie pas de le rendre autonome, anti-gravity. C'est ça qui te permettra de garder ton énergie intacte
+Max
+A travaillé pendant 46m 27s
+Le minuteur est maintenant robuste et émet des pulsations jusqu’au reset ; 235 tests passent, les preuves Temporis sont intactes, et Antigravity reprendra automatiquement.
+18:35
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Max
+A travaillé pendant 39s
+Concrètement, depuis tout à l’heure :
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+Je ne suis donc pas en train de recommencer le projet : je transforme la première candidature réussie en flux automatisé réutilisable et protégé contre les doubles envois.
+19:03
+Impossible de terminer
+
+
+
+
+gemini
+
+Manus is an AI Agent and can make mistakes. Please double-check before use.
+
+Messages
+Je peux fermer Chrome ou bien en laissant ça augmente ta productivité?
+ok je te laisse bosser en full autonomie avec cette appareil en + t'es obligé de réussir la mission la plus d'excuse
+Continue, oublie pas que je suis véhiculé d’un vélo également et continue ce que tu fais. Oublie pas qu’on doit mettre en place l’automatisme c’est ça la mission. J’espère que ce que tu bidouille a d…
+Pour l'instant, l'ordinateur est momentanément indisponible. Je veux dire que tu es toujours connecté avec, mais tu ne peux pas l'utiliser pour le moment. Essaie d'utiliser tes ordinateurs virtuels à…
+Attends un instant je comprends pourquoi les crédits partent à toute vitesse, tu as arrêté d’utiliser anti Gravity alors que c’était là que tu devais piloter l’environnement. Toi tu devais piloter l’…
+Je n'ai pas fini. En plus, le fait d'utiliser Antigravity, tu aurais même pu lui donner un maximum d'informations en mettant un maximum d'énergie dans l'information que tu lui donnes et de lui dire d…
+Les crédits que je préfère acheter, c'est chez toi, pas chez eux. Tu vois ce que je veux dire ? Soyons intelligents, on a un environnement, utilisons-le. Sachant qu'Antigravity est plus performant qu…
+Pourquoi tu as besoin du PC exactement de la page My Bowser ? Ne peux -tu pas déléguer le travail à Antigravity en lui donnant tout ce que tu as fait tu lui legues la tâche de poursuivre et -tu super…
+Le pc n’est pas encore disponible mais si tu veux utilises des ordinateurs virtuelles pour communiquer avec AntiGravity vasy
+Continue
+Le pc n’est pas encore disponible bientot
+Oui, soumets cette candidature Temporis
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça…
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail av…
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Tu crois vraiment qu'on est en train d'essayer de faire un site pour Microsoft, pour Facebook ou pour la NASA ? Là, on doit être pragmatique, droit au but. Il faut juste que l'automatisme se mette en…
+Alors où est-ce que nous en sommes ?
+Normalement tu peux aller sur my browser
+quand touvre longlet sa demande le captcha sauf que quaqnd je veuit le faire tu ferme la pahe ducoup je peut pas
+vas y reouvre mais la ferme pas
+ces ou my browser
+c bon
+
+Nouvelle tâche
+Ctrl+⇧+O
+Agent
+Compétences
+Nouveau
+Plugins
+Programmé
+Bibliothèque
+Projets
+Nouveau projet
+Tâches
+Peux-tu postuler à ma place ?
+Où imprimer près de la gare d'Annemasse?
+Comment faire?
+Fermeture d'onglets Windows impacte-t-elle Manus Antigravity?
+Refaire le CV et organiser la lettre de motivation
+Slegh Siteweb
+Partager Manus avec un ami
+Obtenez 500 crédits chacun
+Sofiene
+
+Nouvelle tâche
+Ctrl+⇧+O
+Agent
+Compétences
+Nouveau
+Plugins
+Programmé
+Bibliothèque
+Projets
+Nouveau projet
+Tâches
+Peux-tu postuler à ma place ?
+Où imprimer près de la gare d'Annemasse?
+Comment faire?
+Fermeture d'onglets Windows impacte-t-elle Manus Antigravity?
+Refaire le CV et organiser la lettre de motivation
+Slegh Siteweb
+
+Nouvelle tâche
+Ctrl+⇧+O
+
+Compétences
+Nouveau
+Plugins
+Programmé
+Bibliothèque
+Projets
+Nouveau projet
+Tâches
+Peux-tu postuler à ma place ?
+Où imprimer près de la gare d'Annemasse?
+Comment faire?
+Fermeture d'onglets Windows impacte-t-elle Manus Antigravity?
+Refaire le CV et organiser la lettre de motivation
+Slegh Siteweb
+
+Compétences
+Nouveau
+Plugins
+Programmé
+Bibliothèque
+
+Projets
+Nouveau projet
+
+Tâches
+Peux-tu postuler à ma place ?
+Où imprimer près de la gare d'Annemasse?
+Comment faire?
+Fermeture d'onglets Windows impacte-t-elle Manus Antigravity?
+Refaire le CV et organiser la lettre de motivation
+Slegh Siteweb
+
+Peux-tu postuler à ma place ?
+Où imprimer près de la gare d'Annemasse?
+Comment faire?
+Fermeture d'onglets Windows impacte-t-elle Manus Antigravity?
+Refaire le CV et organiser la lettre de motivation
+Slegh Siteweb
+
+Peux-tu postuler à ma place ?
+
+Où imprimer près de la gare d'Annemasse?
+
+Fermeture d'onglets Windows impacte-t-elle Manus Antigravity?
+
+Refaire le CV et organiser la lettre de motivation
+
+Partager Manus avec un ami
+Obtenez 500 crédits chacun
+Sofiene
+
+Partager Manus avec un ami
+Obtenez 500 crédits chacun
+
+Partager Manus avec un ami
+
+Obtenez 500 crédits chacun
+
+Manus 1.6 Max
+Partager
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça ?
+Max
+A travaillé pendant 36s
+Oui, tu peux probablement obtenir le badge bleu, mais il existe deux parcours différents :
+1. Meta Verified — voie la plus simple
+Ton compte Instagram personnel ou Creator peut être certifié grâce à l’abonnement Meta Verified si :
+ton nom Instagram correspond à Sofiene SAIDI ;
+ta photo montre clairement ton visage ;
+tu disposes d’une pièce d’identité officielle correspondante ;
+ton compte est actif et respecte les règles Instagram ;
+la protection avancée/validation en deux étapes est activée ;
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo. 
+Ton site sofiene-saidi.com et ton adresse professionnelle renforcent fortement la cohérence de ton identité numérique, même si le site n’est pas à lui seul une condition obligatoire. Le meilleur montage serait :
+Instagram : nom Sofiene SAIDI ;
+photo correspondant à la pièce d’identité ;
+sofiene-saidi.com dans la bio ;
+lien Instagram officiel depuis ton site ;
+puis abonnement Meta Verified depuis Instagram.
+2. Certification gratuite pour notoriété
+C’est beaucoup plus difficile. Le site personnel ne suffit pas : Instagram demande que la personne soit connue et fortement recherchée, notamment avec plusieurs articles provenant de médias indépendants. Les publications payées, sponsorisées et ton propre site ne constituent pas des preuves de notoriété suffisantes. 
+Verdict
+Oui pour Meta Verified, très probablement, sous réserve que ton profil et ta pièce d’identité soient correctement alignés.
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+Le chemin le plus réaliste est donc : harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified. 
+
+[1] https://help.instagram.com/2419286908233223/
+
+[2] https://help.instagram.com/312685272613322/
+
+[3] https://www.meta.com/fr-fr/meta-verified/
+
+17:47
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail avec anti-gravity. N'oublie pas de le rendre autonome, anti-gravity. C'est ça qui te permettra de garder ton énergie intacte
+Max
+A travaillé pendant 46m 27s
+Le minuteur est maintenant robuste et émet des pulsations jusqu’au reset ; 235 tests passent, les preuves Temporis sont intactes, et Antigravity reprendra automatiquement.
+18:35
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Max
+A travaillé pendant 39s
+Concrètement, depuis tout à l’heure :
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+Je ne suis donc pas en train de recommencer le projet : je transforme la première candidature réussie en flux automatisé réutilisable et protégé contre les doubles envois.
+19:03
+Impossible de terminer
+
+
+
+
+gemini
+
+Manus is an AI Agent and can make mistakes. Please double-check before use.
+
+Messages
+Je peux fermer Chrome ou bien en laissant ça augmente ta productivité?
+ok je te laisse bosser en full autonomie avec cette appareil en + t'es obligé de réussir la mission la plus d'excuse
+Continue, oublie pas que je suis véhiculé d’un vélo également et continue ce que tu fais. Oublie pas qu’on doit mettre en place l’automatisme c’est ça la mission. J’espère que ce que tu bidouille a d…
+Pour l'instant, l'ordinateur est momentanément indisponible. Je veux dire que tu es toujours connecté avec, mais tu ne peux pas l'utiliser pour le moment. Essaie d'utiliser tes ordinateurs virtuels à…
+Attends un instant je comprends pourquoi les crédits partent à toute vitesse, tu as arrêté d’utiliser anti Gravity alors que c’était là que tu devais piloter l’environnement. Toi tu devais piloter l’…
+Je n'ai pas fini. En plus, le fait d'utiliser Antigravity, tu aurais même pu lui donner un maximum d'informations en mettant un maximum d'énergie dans l'information que tu lui donnes et de lui dire d…
+Les crédits que je préfère acheter, c'est chez toi, pas chez eux. Tu vois ce que je veux dire ? Soyons intelligents, on a un environnement, utilisons-le. Sachant qu'Antigravity est plus performant qu…
+Pourquoi tu as besoin du PC exactement de la page My Bowser ? Ne peux -tu pas déléguer le travail à Antigravity en lui donnant tout ce que tu as fait tu lui legues la tâche de poursuivre et -tu super…
+Le pc n’est pas encore disponible mais si tu veux utilises des ordinateurs virtuelles pour communiquer avec AntiGravity vasy
+Continue
+Le pc n’est pas encore disponible bientot
+Oui, soumets cette candidature Temporis
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça…
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail av…
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Tu crois vraiment qu'on est en train d'essayer de faire un site pour Microsoft, pour Facebook ou pour la NASA ? Là, on doit être pragmatique, droit au but. Il faut juste que l'automatisme se mette en…
+Alors où est-ce que nous en sommes ?
+Normalement tu peux aller sur my browser
+quand touvre longlet sa demande le captcha sauf que quaqnd je veuit le faire tu ferme la pahe ducoup je peut pas
+vas y reouvre mais la ferme pas
+ces ou my browser
+c bon
+
+Manus 1.6 Max
+Partager
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça ?
+Max
+A travaillé pendant 36s
+Oui, tu peux probablement obtenir le badge bleu, mais il existe deux parcours différents :
+1. Meta Verified — voie la plus simple
+Ton compte Instagram personnel ou Creator peut être certifié grâce à l’abonnement Meta Verified si :
+ton nom Instagram correspond à Sofiene SAIDI ;
+ta photo montre clairement ton visage ;
+tu disposes d’une pièce d’identité officielle correspondante ;
+ton compte est actif et respecte les règles Instagram ;
+la protection avancée/validation en deux étapes est activée ;
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo. 
+Ton site sofiene-saidi.com et ton adresse professionnelle renforcent fortement la cohérence de ton identité numérique, même si le site n’est pas à lui seul une condition obligatoire. Le meilleur montage serait :
+Instagram : nom Sofiene SAIDI ;
+photo correspondant à la pièce d’identité ;
+sofiene-saidi.com dans la bio ;
+lien Instagram officiel depuis ton site ;
+puis abonnement Meta Verified depuis Instagram.
+2. Certification gratuite pour notoriété
+C’est beaucoup plus difficile. Le site personnel ne suffit pas : Instagram demande que la personne soit connue et fortement recherchée, notamment avec plusieurs articles provenant de médias indépendants. Les publications payées, sponsorisées et ton propre site ne constituent pas des preuves de notoriété suffisantes. 
+Verdict
+Oui pour Meta Verified, très probablement, sous réserve que ton profil et ta pièce d’identité soient correctement alignés.
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+Le chemin le plus réaliste est donc : harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified. 
+
+[1] https://help.instagram.com/2419286908233223/
+
+[2] https://help.instagram.com/312685272613322/
+
+[3] https://www.meta.com/fr-fr/meta-verified/
+
+17:47
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail avec anti-gravity. N'oublie pas de le rendre autonome, anti-gravity. C'est ça qui te permettra de garder ton énergie intacte
+Max
+A travaillé pendant 46m 27s
+Le minuteur est maintenant robuste et émet des pulsations jusqu’au reset ; 235 tests passent, les preuves Temporis sont intactes, et Antigravity reprendra automatiquement.
+18:35
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Max
+A travaillé pendant 39s
+Concrètement, depuis tout à l’heure :
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+Je ne suis donc pas en train de recommencer le projet : je transforme la première candidature réussie en flux automatisé réutilisable et protégé contre les doubles envois.
+19:03
+Impossible de terminer
+
+
+
+
+gemini
+
+Manus is an AI Agent and can make mistakes. Please double-check before use.
+
+Manus 1.6 Max
+Partager
+
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça ?
+Max
+A travaillé pendant 36s
+Oui, tu peux probablement obtenir le badge bleu, mais il existe deux parcours différents :
+1. Meta Verified — voie la plus simple
+Ton compte Instagram personnel ou Creator peut être certifié grâce à l’abonnement Meta Verified si :
+ton nom Instagram correspond à Sofiene SAIDI ;
+ta photo montre clairement ton visage ;
+tu disposes d’une pièce d’identité officielle correspondante ;
+ton compte est actif et respecte les règles Instagram ;
+la protection avancée/validation en deux étapes est activée ;
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo. 
+Ton site sofiene-saidi.com et ton adresse professionnelle renforcent fortement la cohérence de ton identité numérique, même si le site n’est pas à lui seul une condition obligatoire. Le meilleur montage serait :
+Instagram : nom Sofiene SAIDI ;
+photo correspondant à la pièce d’identité ;
+sofiene-saidi.com dans la bio ;
+lien Instagram officiel depuis ton site ;
+puis abonnement Meta Verified depuis Instagram.
+2. Certification gratuite pour notoriété
+C’est beaucoup plus difficile. Le site personnel ne suffit pas : Instagram demande que la personne soit connue et fortement recherchée, notamment avec plusieurs articles provenant de médias indépendants. Les publications payées, sponsorisées et ton propre site ne constituent pas des preuves de notoriété suffisantes. 
+Verdict
+Oui pour Meta Verified, très probablement, sous réserve que ton profil et ta pièce d’identité soient correctement alignés.
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+Le chemin le plus réaliste est donc : harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified. 
+
+[1] https://help.instagram.com/2419286908233223/
+
+[2] https://help.instagram.com/312685272613322/
+
+[3] https://www.meta.com/fr-fr/meta-verified/
+
+17:47
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail avec anti-gravity. N'oublie pas de le rendre autonome, anti-gravity. C'est ça qui te permettra de garder ton énergie intacte
+Max
+A travaillé pendant 46m 27s
+Le minuteur est maintenant robuste et émet des pulsations jusqu’au reset ; 235 tests passent, les preuves Temporis sont intactes, et Antigravity reprendra automatiquement.
+18:35
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Max
+A travaillé pendant 39s
+Concrètement, depuis tout à l’heure :
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+Je ne suis donc pas en train de recommencer le projet : je transforme la première candidature réussie en flux automatisé réutilisable et protégé contre les doubles envois.
+19:03
+Impossible de terminer
+
+
+
+
+gemini
+
+Manus is an AI Agent and can make mistakes. Please double-check before use.
+
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça ?
+Max
+A travaillé pendant 36s
+Oui, tu peux probablement obtenir le badge bleu, mais il existe deux parcours différents :
+1. Meta Verified — voie la plus simple
+Ton compte Instagram personnel ou Creator peut être certifié grâce à l’abonnement Meta Verified si :
+ton nom Instagram correspond à Sofiene SAIDI ;
+ta photo montre clairement ton visage ;
+tu disposes d’une pièce d’identité officielle correspondante ;
+ton compte est actif et respecte les règles Instagram ;
+la protection avancée/validation en deux étapes est activée ;
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo. 
+Ton site sofiene-saidi.com et ton adresse professionnelle renforcent fortement la cohérence de ton identité numérique, même si le site n’est pas à lui seul une condition obligatoire. Le meilleur montage serait :
+Instagram : nom Sofiene SAIDI ;
+photo correspondant à la pièce d’identité ;
+sofiene-saidi.com dans la bio ;
+lien Instagram officiel depuis ton site ;
+puis abonnement Meta Verified depuis Instagram.
+2. Certification gratuite pour notoriété
+C’est beaucoup plus difficile. Le site personnel ne suffit pas : Instagram demande que la personne soit connue et fortement recherchée, notamment avec plusieurs articles provenant de médias indépendants. Les publications payées, sponsorisées et ton propre site ne constituent pas des preuves de notoriété suffisantes. 
+Verdict
+Oui pour Meta Verified, très probablement, sous réserve que ton profil et ta pièce d’identité soient correctement alignés.
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+Le chemin le plus réaliste est donc : harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified. 
+
+[1] https://help.instagram.com/2419286908233223/
+
+[2] https://help.instagram.com/312685272613322/
+
+[3] https://www.meta.com/fr-fr/meta-verified/
+
+17:47
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail avec anti-gravity. N'oublie pas de le rendre autonome, anti-gravity. C'est ça qui te permettra de garder ton énergie intacte
+Max
+A travaillé pendant 46m 27s
+Le minuteur est maintenant robuste et émet des pulsations jusqu’au reset ; 235 tests passent, les preuves Temporis sont intactes, et Antigravity reprendra automatiquement.
+18:35
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Max
+A travaillé pendant 39s
+Concrètement, depuis tout à l’heure :
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+Je ne suis donc pas en train de recommencer le projet : je transforme la première candidature réussie en flux automatisé réutilisable et protégé contre les doubles envois.
+19:03
+
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça ?
+Max
+A travaillé pendant 36s
+Oui, tu peux probablement obtenir le badge bleu, mais il existe deux parcours différents :
+1. Meta Verified — voie la plus simple
+Ton compte Instagram personnel ou Creator peut être certifié grâce à l’abonnement Meta Verified si :
+ton nom Instagram correspond à Sofiene SAIDI ;
+ta photo montre clairement ton visage ;
+tu disposes d’une pièce d’identité officielle correspondante ;
+ton compte est actif et respecte les règles Instagram ;
+la protection avancée/validation en deux étapes est activée ;
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo. 
+Ton site sofiene-saidi.com et ton adresse professionnelle renforcent fortement la cohérence de ton identité numérique, même si le site n’est pas à lui seul une condition obligatoire. Le meilleur montage serait :
+Instagram : nom Sofiene SAIDI ;
+photo correspondant à la pièce d’identité ;
+sofiene-saidi.com dans la bio ;
+lien Instagram officiel depuis ton site ;
+puis abonnement Meta Verified depuis Instagram.
+2. Certification gratuite pour notoriété
+C’est beaucoup plus difficile. Le site personnel ne suffit pas : Instagram demande que la personne soit connue et fortement recherchée, notamment avec plusieurs articles provenant de médias indépendants. Les publications payées, sponsorisées et ton propre site ne constituent pas des preuves de notoriété suffisantes. 
+Verdict
+Oui pour Meta Verified, très probablement, sous réserve que ton profil et ta pièce d’identité soient correctement alignés.
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+Le chemin le plus réaliste est donc : harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified. 
+
+[1] https://help.instagram.com/2419286908233223/
+
+[2] https://help.instagram.com/312685272613322/
+
+[3] https://www.meta.com/fr-fr/meta-verified/
+
+17:47
+
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça ?
+Max
+
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça ?
+
+A travaillé pendant 36s
+
+Oui, tu peux probablement obtenir le badge bleu, mais il existe deux parcours différents :
+1. Meta Verified — voie la plus simple
+Ton compte Instagram personnel ou Creator peut être certifié grâce à l’abonnement Meta Verified si :
+ton nom Instagram correspond à Sofiene SAIDI ;
+ta photo montre clairement ton visage ;
+tu disposes d’une pièce d’identité officielle correspondante ;
+ton compte est actif et respecte les règles Instagram ;
+la protection avancée/validation en deux étapes est activée ;
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo. 
+Ton site sofiene-saidi.com et ton adresse professionnelle renforcent fortement la cohérence de ton identité numérique, même si le site n’est pas à lui seul une condition obligatoire. Le meilleur montage serait :
+Instagram : nom Sofiene SAIDI ;
+photo correspondant à la pièce d’identité ;
+sofiene-saidi.com dans la bio ;
+lien Instagram officiel depuis ton site ;
+puis abonnement Meta Verified depuis Instagram.
+2. Certification gratuite pour notoriété
+C’est beaucoup plus difficile. Le site personnel ne suffit pas : Instagram demande que la personne soit connue et fortement recherchée, notamment avec plusieurs articles provenant de médias indépendants. Les publications payées, sponsorisées et ton propre site ne constituent pas des preuves de notoriété suffisantes. 
+Verdict
+Oui pour Meta Verified, très probablement, sous réserve que ton profil et ta pièce d’identité soient correctement alignés.
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+Le chemin le plus réaliste est donc : harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified. 
+
+[1] https://help.instagram.com/2419286908233223/
+
+[2] https://help.instagram.com/312685272613322/
+
+[3] https://www.meta.com/fr-fr/meta-verified/
+
+17:47
+
+Oui, tu peux probablement obtenir le badge bleu, mais il existe deux parcours différents :
+1. Meta Verified — voie la plus simple
+Ton compte Instagram personnel ou Creator peut être certifié grâce à l’abonnement Meta Verified si :
+ton nom Instagram correspond à Sofiene SAIDI ;
+ta photo montre clairement ton visage ;
+tu disposes d’une pièce d’identité officielle correspondante ;
+ton compte est actif et respecte les règles Instagram ;
+la protection avancée/validation en deux étapes est activée ;
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo. 
+Ton site sofiene-saidi.com et ton adresse professionnelle renforcent fortement la cohérence de ton identité numérique, même si le site n’est pas à lui seul une condition obligatoire. Le meilleur montage serait :
+Instagram : nom Sofiene SAIDI ;
+photo correspondant à la pièce d’identité ;
+sofiene-saidi.com dans la bio ;
+lien Instagram officiel depuis ton site ;
+puis abonnement Meta Verified depuis Instagram.
+2. Certification gratuite pour notoriété
+C’est beaucoup plus difficile. Le site personnel ne suffit pas : Instagram demande que la personne soit connue et fortement recherchée, notamment avec plusieurs articles provenant de médias indépendants. Les publications payées, sponsorisées et ton propre site ne constituent pas des preuves de notoriété suffisantes. 
+Verdict
+Oui pour Meta Verified, très probablement, sous réserve que ton profil et ta pièce d’identité soient correctement alignés.
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+Le chemin le plus réaliste est donc : harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified. 
+
+[1] https://help.instagram.com/2419286908233223/
+
+[2] https://help.instagram.com/312685272613322/
+
+[3] https://www.meta.com/fr-fr/meta-verified/
+
+Oui, tu peux probablement obtenir le badge bleu, mais il existe deux parcours différents :
+
+Oui, tu peux probablement obtenir le badge bleu
+
+1. Meta Verified — voie la plus simple
+
+Meta Verified — voie la plus simple
+
+Ton compte Instagram personnel ou Creator peut être certifié grâce à l’abonnement Meta Verified si :
+
+ton nom Instagram correspond à Sofiene SAIDI ;
+ta photo montre clairement ton visage ;
+tu disposes d’une pièce d’identité officielle correspondante ;
+ton compte est actif et respecte les règles Instagram ;
+la protection avancée/validation en deux étapes est activée ;
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo.
+
+ton nom Instagram correspond à Sofiene SAIDI ;
+
+ta photo montre clairement ton visage ;
+
+tu disposes d’une pièce d’identité officielle correspondante ;
+
+ton compte est actif et respecte les règles Instagram ;
+
+la protection avancée/validation en deux étapes est activée ;
+
+tu évites de modifier récemment ton nom, ton identifiant ou ta photo.
+
+Ton site sofiene-saidi.com et ton adresse professionnelle renforcent fortement la cohérence de ton identité numérique, même si le site n’est pas à lui seul une condition obligatoire. Le meilleur montage serait :
+
+Instagram : nom Sofiene SAIDI ;
+photo correspondant à la pièce d’identité ;
+sofiene-saidi.com dans la bio ;
+lien Instagram officiel depuis ton site ;
+puis abonnement Meta Verified depuis Instagram.
+
+Instagram : nom Sofiene SAIDI ;
+
+photo correspondant à la pièce d’identité ;
+
+sofiene-saidi.com dans la bio ;
+
+lien Instagram officiel depuis ton site ;
+
+puis abonnement Meta Verified depuis Instagram.
+
+2. Certification gratuite pour notoriété
+
+Certification gratuite pour notoriété
+
+C’est beaucoup plus difficile. Le site personnel ne suffit pas : Instagram demande que la personne soit connue et fortement recherchée, notamment avec plusieurs articles provenant de médias indépendants. Les publications payées, sponsorisées et ton propre site ne constituent pas des preuves de notoriété suffisantes.
+
+connue et fortement recherchée
+
+Oui pour Meta Verified, très probablement, sous réserve que ton profil et ta pièce d’identité soient correctement alignés.
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+
+Oui pour Meta Verified
+
+Non, pas automatiquement et gratuitement simplement parce que tu possèdes ton domaine et un Instagram à ton nom.
+
+Le chemin le plus réaliste est donc : harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified.
+
+harmoniser ton identité sur le site et Instagram, puis utiliser Meta Verified
+
+[1] https://help.instagram.com/2419286908233223/
+
+[2] https://help.instagram.com/312685272613322/
+
+[3] https://www.meta.com/fr-fr/meta-verified/
+
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail avec anti-gravity. N'oublie pas de le rendre autonome, anti-gravity. C'est ça qui te permettra de garder ton énergie intacte
+Max
+A travaillé pendant 46m 27s
+Le minuteur est maintenant robuste et émet des pulsations jusqu’au reset ; 235 tests passent, les preuves Temporis sont intactes, et Antigravity reprendra automatiquement.
+18:35
+
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail avec anti-gravity. N'oublie pas de le rendre autonome, anti-gravity. C'est ça qui te permettra de garder ton énergie intacte
+Max
+
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail avec anti-gravity. N'oublie pas de le rendre autonome, anti-gravity. C'est ça qui te permettra de garder ton énergie intacte
+
+A travaillé pendant 46m 27s
+
+Le minuteur est maintenant robuste et émet des pulsations jusqu’au reset ; 235 tests passent, les preuves Temporis sont intactes, et Antigravity reprendra automatiquement.
+18:35
+
+Le minuteur est maintenant robuste et émet des pulsations jusqu’au reset ; 235 tests passent, les preuves Temporis sont intactes, et Antigravity reprendra automatiquement.
+
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Max
+A travaillé pendant 39s
+Concrètement, depuis tout à l’heure :
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+Je ne suis donc pas en train de recommencer le projet : je transforme la première candidature réussie en flux automatisé réutilisable et protégé contre les doubles envois.
+19:03
+
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Max
+
+Qu’est-ce que tu fous depuis tout à l’heure ?
+
+A travaillé pendant 39s
+
+Concrètement, depuis tout à l’heure :
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+Je ne suis donc pas en train de recommencer le projet : je transforme la première candidature réussie en flux automatisé réutilisable et protégé contre les doubles envois.
+19:03
+
+Concrètement, depuis tout à l’heure :
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+Je ne suis donc pas en train de recommencer le projet : je transforme la première candidature réussie en flux automatisé réutilisable et protégé contre les doubles envois.
+
+Concrètement, depuis tout à l’heure :
+
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+
+La candidature Temporis a bien été envoyée et confirmée dans « Mes candidatures ».
+
+La candidature Temporis a bien été envoyée et confirmée
+
+Antigravity a intégré le parcours réel Temporis et l’anti-doublon.
+
+J’ai rejoué indépendamment la suite : 235 tests réussis, aucune altération des preuves de soumission.
+
+Ma revue a détecté trois sécurités encore insuffisantes avant de généraliser l’envoi automatique : vérification des verrous avant clic, réservation atomique dans le registre, et refus des dialogues inattendus.
+
+Antigravity a ensuite atteint ses quotas temporaires Gemini puis Claude pendant ce durcissement.
+
+Mon erreur : j’avais calculé la reprise Gemini trop tard. C’est corrigé : Antigravity repartira automatiquement vers 19 h 52, sans intervention de ta part.
+
+Je ne suis donc pas en train de recommencer le projet : je transforme la première candidature réussie en flux automatisé réutilisable et protégé contre les doubles envois.
+
+flux automatisé réutilisable et protégé contre les doubles envois
+
+Impossible de terminer
+
+
+
+
+gemini
+
+Manus is an AI Agent and can make mistakes. Please double-check before use.
+
+Impossible de terminer
+
+gemini
+
+Manus is an AI Agent and can make mistakes. Please double-check before use.
+
+Manus is an AI Agent and can make mistakes. Please double-check before use.
+
+Messages
+Je peux fermer Chrome ou bien en laissant ça augmente ta productivité?
+ok je te laisse bosser en full autonomie avec cette appareil en + t'es obligé de réussir la mission la plus d'excuse
+Continue, oublie pas que je suis véhiculé d’un vélo également et continue ce que tu fais. Oublie pas qu’on doit mettre en place l’automatisme c’est ça la mission. J’espère que ce que tu bidouille a d…
+Pour l'instant, l'ordinateur est momentanément indisponible. Je veux dire que tu es toujours connecté avec, mais tu ne peux pas l'utiliser pour le moment. Essaie d'utiliser tes ordinateurs virtuels à…
+Attends un instant je comprends pourquoi les crédits partent à toute vitesse, tu as arrêté d’utiliser anti Gravity alors que c’était là que tu devais piloter l’environnement. Toi tu devais piloter l’…
+Je n'ai pas fini. En plus, le fait d'utiliser Antigravity, tu aurais même pu lui donner un maximum d'informations en mettant un maximum d'énergie dans l'information que tu lui donnes et de lui dire d…
+Les crédits que je préfère acheter, c'est chez toi, pas chez eux. Tu vois ce que je veux dire ? Soyons intelligents, on a un environnement, utilisons-le. Sachant qu'Antigravity est plus performant qu…
+Pourquoi tu as besoin du PC exactement de la page My Bowser ? Ne peux -tu pas déléguer le travail à Antigravity en lui donnant tout ce que tu as fait tu lui legues la tâche de poursuivre et -tu super…
+Le pc n’est pas encore disponible mais si tu veux utilises des ordinateurs virtuelles pour communiquer avec AntiGravity vasy
+Continue
+Le pc n’est pas encore disponible bientot
+Oui, soumets cette candidature Temporis
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça…
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail av…
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Tu crois vraiment qu'on est en train d'essayer de faire un site pour Microsoft, pour Facebook ou pour la NASA ? Là, on doit être pragmatique, droit au but. Il faut juste que l'automatisme se mette en…
+Alors où est-ce que nous en sommes ?
+Normalement tu peux aller sur my browser
+quand touvre longlet sa demande le captcha sauf que quaqnd je veuit le faire tu ferme la pahe ducoup je peut pas
+vas y reouvre mais la ferme pas
+ces ou my browser
+c bon
+
+Je peux fermer Chrome ou bien en laissant ça augmente ta productivité?
+ok je te laisse bosser en full autonomie avec cette appareil en + t'es obligé de réussir la mission la plus d'excuse
+Continue, oublie pas que je suis véhiculé d’un vélo également et continue ce que tu fais. Oublie pas qu’on doit mettre en place l’automatisme c’est ça la mission. J’espère que ce que tu bidouille a d…
+Pour l'instant, l'ordinateur est momentanément indisponible. Je veux dire que tu es toujours connecté avec, mais tu ne peux pas l'utiliser pour le moment. Essaie d'utiliser tes ordinateurs virtuels à…
+Attends un instant je comprends pourquoi les crédits partent à toute vitesse, tu as arrêté d’utiliser anti Gravity alors que c’était là que tu devais piloter l’environnement. Toi tu devais piloter l’…
+Je n'ai pas fini. En plus, le fait d'utiliser Antigravity, tu aurais même pu lui donner un maximum d'informations en mettant un maximum d'énergie dans l'information que tu lui donnes et de lui dire d…
+Les crédits que je préfère acheter, c'est chez toi, pas chez eux. Tu vois ce que je veux dire ? Soyons intelligents, on a un environnement, utilisons-le. Sachant qu'Antigravity est plus performant qu…
+Pourquoi tu as besoin du PC exactement de la page My Bowser ? Ne peux -tu pas déléguer le travail à Antigravity en lui donnant tout ce que tu as fait tu lui legues la tâche de poursuivre et -tu super…
+Le pc n’est pas encore disponible mais si tu veux utilises des ordinateurs virtuelles pour communiquer avec AntiGravity vasy
+Continue
+Le pc n’est pas encore disponible bientot
+Oui, soumets cette candidature Temporis
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça…
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail av…
+Qu’est-ce que tu fous depuis tout à l’heure ?
+Tu crois vraiment qu'on est en train d'essayer de faire un site pour Microsoft, pour Facebook ou pour la NASA ? Là, on doit être pragmatique, droit au but. Il faut juste que l'automatisme se mette en…
+Alors où est-ce que nous en sommes ?
+Normalement tu peux aller sur my browser
+quand touvre longlet sa demande le captcha sauf que quaqnd je veuit le faire tu ferme la pahe ducoup je peut pas
+vas y reouvre mais la ferme pas
+ces ou my browser
+c bon
+
+Je peux fermer Chrome ou bien en laissant ça augmente ta productivité?
+
+ok je te laisse bosser en full autonomie avec cette appareil en + t'es obligé de réussir la mission la plus d'excuse
+
+Continue, oublie pas que je suis véhiculé d’un vélo également et continue ce que tu fais. Oublie pas qu’on doit mettre en place l’automatisme c’est ça la mission. J’espère que ce que tu bidouille a d…
+
+Pour l'instant, l'ordinateur est momentanément indisponible. Je veux dire que tu es toujours connecté avec, mais tu ne peux pas l'utiliser pour le moment. Essaie d'utiliser tes ordinateurs virtuels à…
+
+Attends un instant je comprends pourquoi les crédits partent à toute vitesse, tu as arrêté d’utiliser anti Gravity alors que c’était là que tu devais piloter l’environnement. Toi tu devais piloter l’…
+
+Je n'ai pas fini. En plus, le fait d'utiliser Antigravity, tu aurais même pu lui donner un maximum d'informations en mettant un maximum d'énergie dans l'information que tu lui donnes et de lui dire d…
+
+Les crédits que je préfère acheter, c'est chez toi, pas chez eux. Tu vois ce que je veux dire ? Soyons intelligents, on a un environnement, utilisons-le. Sachant qu'Antigravity est plus performant qu…
+
+Pourquoi tu as besoin du PC exactement de la page My Bowser ? Ne peux -tu pas déléguer le travail à Antigravity en lui donnant tout ce que tu as fait tu lui legues la tâche de poursuivre et -tu super…
+
+Le pc n’est pas encore disponible mais si tu veux utilises des ordinateurs virtuelles pour communiquer avec AntiGravity vasy
+
+Le pc n’est pas encore disponible bientot
+
+Oui, soumets cette candidature Temporis
+
+Je rebondis d'abord sur un truc qui m'interpellait. Vu que j'ai un site à mon nom et prénom et que j'ai aussi un Instagram à mon nom et prénom, je ne pourrais pas être certifié sur Instagram comme ça…
+
+Il faut forcément payer. Ce n'est pas intéressant pour l'instant. Je n'ai rien à vendre pour l'instant. Tu me diras si c'est intéressant pour notre projet de logistique. Sinon, reprends le travail av…
+
+Tu crois vraiment qu'on est en train d'essayer de faire un site pour Microsoft, pour Facebook ou pour la NASA ? Là, on doit être pragmatique, droit au but. Il faut juste que l'automatisme se mette en…
+
+Alors où est-ce que nous en sommes ?
+
+Normalement tu peux aller sur my browser
+
+quand touvre longlet sa demande le captcha sauf que quaqnd je veuit le faire tu ferme la pahe ducoup je peut pas
+
+vas y reouvre mais la ferme pas
+
+(self.__next_f=self.__next_f||[]).push([0])
+

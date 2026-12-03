@@ -1,0 +1,156 @@
+Nouvelle tâche
+Ctrl+⇧+O
+Agent
+Compétences
+Nouveau
+Plugins
+Programmé
+Bibliothèque
+Projets
+Nouveau projet
+Tâches
+Cherche Sous-Location à Lille Centre Sans Souris
+Peux-tu postuler à ma place ?
+Comment repasser un compte Instagram en personnel ?
+Comment déclarer mon déménagement en ligne?
+Comment rendre mon CV adapté aux postes de vente ?
+1
+Convertir des documents en PDF en français
+Introduction: Rhima's Greeting
+Comment Réinstaller un Frein de Vélo à Distance?
+Fermeture d'onglets Windows impacte-t-elle Manus Antigravity?
+Refaire le CV et organiser la lettre de motivation
+Slegh Siteweb
+Partager Manus avec un ami
+Obtenez 500 crédits chacun
+Sofiene
+
+Recevez une notification du navigateur et un son lorsque les tâches sont terminées.
+
+Pas maintenant
+Activer
+Manus 1.6 Max
+Partager
+Max
+La capture montre surtout que l’extension Chrome n’est pas installée ou activée.
+Clique sur « Installer l’extension ».
+Chrome s’ouvrira sur le Chrome Web Store.
+Clique « Ajouter à Chrome », puis « Ajouter l’extension ».
+Une fois installée, reviens dans Manus Desktop.
+Clique sur « Gérer » : l’option « Autoriser les tâches inter-navigateurs » devrait alors apparaître.
+Active-la, puis réponds « activé ».
+L’erreur YouTube 153 n’a aucune importance.
+[LIVRABLES DE LA SESSION]
+Aucun fichier créé pendant cette manipulation. Le projet reste dans C:\Users\jawad\Documents\gemini.
+11:52
+carrement j'ai desinstallé et reinstaller
+Max
+A travaillé pendant 0s
+Parfait, je teste immédiatement My Browser et, s’il répond, je poursuis la récupération Meteojob sans te demander autre chose.
+Rétablir le routage vers le Chrome local après réinstallation de l’extension.
+Max
+L’extension est bien installée, activée et autorisée sur tous les sites. Ne change rien sur cette page.
+Clique sur l’onglet « My Browser - Manus » visible en haut.
+Dans cette page, ouvre Configurer/Gérer.
+Active « Autoriser les tâches inter-navigateurs ».
+Si l’option n’apparaît pas, retourne dans Manus Desktop → Connecteurs → Mon Navigateur → Gérer : elle devrait maintenant être disponible après la réinstallation.
+Laisse Chrome ouvert et réponds « activé ».
+[LIVRABLES DE LA SESSION]
+Aucun fichier créé durant cette manipulation. Projet : C:\Users\jawad\Documents\gemini.
+11:54
+c fait
+Max
+A travaillé pendant 19s
+Je vérifie My Browser maintenant, puis j’enchaîne directement la réinitialisation Meteojob et la candidature PROMAN autorisée.
+Consulté 1 page
+j'espere que faudra pas autoriser a chaque fois
+Max
+A travaillé pendant 33s
+Normalement non : cette autorisation reste active pour ce profil Chrome ; elle ne sera redemandée qu’après désinstallation/réinitialisation de l’extension, changement de profil ou désactivation du réglage. Je poursuis Meteojob.
+Consulté 2 pages
+autorises une bonne fois pour toute, j'en ai tellement marre d'intervenir que j'ai même pensé à te donner une API TeamViewer
+Max
+A travaillé pendant 14m 49s
+PROMAN envoyée et confirmée
+La candidature PROMAN — Préparateur de commandes H/F, Ville-la-Grand, référence CLU11-MP1153821, a été transmise avec succès sur Meteojob.
+La confirmation visible indique :
+« Félicitation Sofiene, votre candidature a bien été envoyée. »
+État vérifié :
+compte Meteojob récupéré et mot de passe renouvelé ;
+nouveau secret conservé uniquement dans .env.local, jamais exposé ;
+CV joint ;
+message personnalisé transmis ;
+CVthèque Meteojob maintenue sur Non ;
+registre anti-doublon : submitted ;
+état global Postula : envoyé ;
+confirmation associée à l’offre et à sa référence ;
+My Browser est désormais opérationnel et devrait rester autorisé tant que l’extension ou le profil Chrome n’est pas réinitialisé.
+[LIVRABLES DE LA SESSION]
+Preuve officielle de soumission PROMAN
+Registre anti-doublon actualisé
+Suivi des formulaires actualisé
+État global Postula actualisé
+Rapport opérationnel Postula IA
+Manifeste complet actualisé — 517 fichiers inventoriés
+portal_submission_confirmation.json
+Code · 812 B
+portal_submissions.json
+Code · 4.67 KB
+portal_form_progress.json
+Code · 10.53 KB
+app_state.json
+Code · 63.04 KB
+État de l’automatisation Postula IA
+Markdown · 38.89 KB
+MANIFEST
+Markdown · 188.56 KB
+Voir tous les fichiers de cette tâche
+12:12
+Comment était ce résultat ?
+Différence
+Original
+Modifié
+# MANIFEST — Postula IA
+> Généré le **2026-09-14T10:44:13
++00:00**. Racine absolue : `/mnt/
+dc8c17ac-b946-45f8-b6df-f482af3fcf89/
+gemini`.
+Ce document inventorie les fichiers 
+présents dans le projet sans lire ni 
+reproduire le contenu des secrets. Les 
+répertoires techniques `.git`, 
+`__pycache__`, `.pytest_cache` et 
+Votre intervention est requise
+
+gemini
+
+Manus is an AI Agent and can make mistakes. Please double-check before use.
+
+Messages
+J'aimerais que tu postules à ma place
+Ce que j'aimerais, c'est que tu postules à plusieurs offres sans t'arrêter
+Non, je ne t'ai pas demandé de commencer à chercher. Je t'explique simplement ce que je désire. Je ne t'ai pas dit de partir en mission. On ne va pas faire n'importe quoi
+Écoute-moi attentivement. Tant que je ne t'ai pas donné le moindre feu vert, tu ne fais rien. Pour l'instant, je vais d'abord te conditionner. OK ?
+Jai commence avec Antigravity mais j’en ai marre de devoir toujours cliquer sur « Accept All » donc j’ai sollicité Gemini il fait de la merde mdr donc c’est toi qui va me dire comment on enleve cette…
+Comment je supprimes ces commandes
+J’espere que tu sais ou tu vas
+Mais là, on n'a rien fait du tout. Je t'ai juste fait une capture d'écran. Je n'ai rien touché. Tu as cru que tu allais m'embobiner comme ça ?
+Image
+Justement, c'est parce que j'ai appuyé sur cette flèche-là que tu as eu le menu déroulant avec index HTML et tout le reste
+Je pose la question comme ça, mais ça serait pas cette option-là ?
+Ok, donc j'écris quoi dans le chat alors ?
+Il faut vraiment écrire dans le chat pour régler ce problème-là ? Mais c'est une blague Manus ? Tu es en version 1.6 max. Tu n'arrives même pas à voir comment régler ce simple problème. Je ne me pose…
+Doucement. Si je comprends bien, la première étape, c'est d'abord d'ouvrir PowerShell, c'est ça ?
+Fais-moi une image de où se trouve le terminal.
+2 images
+OK, je suis dans le terminal.
+PS C:\Users\jawad\Documents\gemini> agy --version agy: Le terme « agy » n’est pas reconnu comme nom d’applet de commande, d’une fonction, d’un fichier de script ou d’un programme exécutable. Vérifiez…
+je rebondis à ce que tu as dis ca ne supprimera pas le bouton ?
+si la meilleure productivité et autonomie se passe sur le terminal alors go
+voila ou nous en sommes j'ai une question avec Manus Desktop il peut utiliser Antigravity?
+Je pensais dire à Manus de finaliser la construction de l'automatisme auto postulation que fais antigravity, la dernière tâche de antigravity est de faire en sorte que les candidatures soient envoyés…
+idéalement qu'est ce qui consommes le moins de crédits? T'envoyer le fichier ici ou installer Manus Desktop et te dire de tout analyser? (Simple curiosité je m'en fous à moitié)
+Et c'est où le My Computer, justement, dans Manu's desktop ?
+Mais dans ce cas-là, je n'ai pas besoin de retourner à l'écran d'accueil. Je peux très bien faire ça dans le chat où nous sommes actuellement
+Analyse tout le projet en lecture seule. Ne modifie rien et n’exécute aucun envoi. Dis-moi quand tu es complètement à jour et prêt à reprendre le pilotage.
+Dans ce cas je te laisses piloter tu sais parfaitement ce que je souhaites

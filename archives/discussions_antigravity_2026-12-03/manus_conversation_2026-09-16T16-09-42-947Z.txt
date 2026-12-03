@@ -1,0 +1,233 @@
+Nouvelle tâche
+Ctrl+⇧+O
+Agent
+Compétences
+Nouveau
+Plugins
+Programmé
+Bibliothèque
+Projets
+Nouveau projet
+Tâches
+Cherche Sous-Location à Lille Centre Sans Souris
+Peux-tu postuler à ma place ?
+Comment repasser un compte Instagram en personnel ?
+Comment déclarer mon déménagement en ligne?
+Comment rendre mon CV adapté aux postes de vente ?
+1
+Convertir des documents en PDF en français
+Introduction: Rhima's Greeting
+Comment Réinstaller un Frein de Vélo à Distance?
+Fermeture d'onglets Windows impacte-t-elle Manus Antigravity?
+Refaire le CV et organiser la lettre de motivation
+Slegh Siteweb
+Partager Manus avec un ami
+Obtenez 500 crédits chacun
+Sofiene
+
+Recevez une notification du navigateur et un son lorsque les tâches sont terminées.
+
+Pas maintenant
+Activer
+Manus 1.6 Max
+Partager
+J'aimerais que tu postules à ma place
+Max
+A travaillé pendant 0s
+Ce que j'aimerais, c'est que tu postules à plusieurs offres sans t'arrêter
+Max
+Je vais organiser une recherche en continu avec des candidatures par lots, tout en sécurisant l’envoi final.
+Non, je ne t'ai pas demandé de commencer à chercher. Je t'explique simplement ce que je désire. Je ne t'ai pas dit de partir en mission. On ne va pas faire n'importe quoi
+Max
+Tu as raison, j’ai anticipé trop vite. Aucune recherche ni candidature n’a été lancée, et aucune action externe n’a été effectuée.
+J’ai bien compris ton objectif : à terme, tu voudrais que je puisse chercher et traiter plusieurs offres de manière continue, selon des critères définis ensemble. Pour l’instant, je reste à l’écoute et je ne commence rien sans ton feu vert explicite.
+8:06
+Écoute-moi attentivement. Tant que je ne t'ai pas donné le moindre feu vert, tu ne fais rien. Pour l'instant, je vais d'abord te conditionner. OK ?
+Max
+Compris. Je t’écoute et je n’entreprends aucune action tant que tu ne m’as pas donné un feu vert explicite. Tu peux poursuivre.
+8:07
+
+Jai commence avec Antigravity mais j’en ai marre de devoir toujours cliquer sur « Accept All » donc j’ai sollicité Gemini il fait de la merde mdr donc c’est toi qui va me dire comment on enleve cette merde tiens de la part de Gemini :
+
+ 
+
+« Contexte et objectif du projet :
+
+Je développe un site web d'automatisation d'envoi de candidatures et de CV ("Postula IA") sous l'IDE Antigravity (environnement basé sur VS Code / Windsurf / Cursor). Mon script principal (auto_pilot.py) fonctionne en arrière-plan, mais l'agent d'IA de l'IDE me demande continuellement une confirmation manuelle (bouton bleu Accept all / validation de commande dans le panneau de chat) à chaque modification de fichier ou exécution de script.
+
+ 
+
+Le problème à résoudre :
+
+Je veux débrayer totalement ces validations manuelles pour que l'agent Antigravity s'exécute en mode 100 % autonome (Auto-Approve / Autopilot complet), sans interrompre le flux avec des fenêtres de confirmation.
+
+ 
+
+Où nous en sommes exactement :
+
+ 
+
+J'ai tenté d'injecter un script setInterval en console JS pour cliquer automatiquement sur les boutons Accept all, mais le bouton est isolé (Iframe / Shadow DOM ou composant custom) et le script JS ne le déclenche pas correctement.
+
+ 
+
+Je viens d'ouvrir le menu des paramètres via l'option « Open Antigravity IDE User Settings » (Ctrl+,).
+
+ 
+
+Ce que tu dois me donner immédiatement :
+
+ 
+
+Le nom exact du paramètre JSON ou le terme de recherche précis dans l'interface des Settings d'Antigravity pour autoriser l'auto-approbation automatique des fichiers et des commandes du terminal (ex: agent.autoApprove, terminal.autoExecutionPolicy, etc.).
+
+ 
+
+Si ce réglage s'effectue directement via la barre du panneau Agent ou dans le fichier settings.json, donne-moi la clé exacte à régler sur true ou always.
+
+ 
+
+Fais une recherche précise sur la documentation officielle d'Antigravity IDE pour me garantir la marche à suivre sans tâtonnement.)
+
+Développer
+Max
+A travaillé pendant 2m 4s
+Oui : le script setInterval est une mauvaise piste. Le bouton appartient à l’interface interne d’Antigravity ; il faut modifier les politiques natives de l’agent.
+Réglages exacts dans Antigravity IDE
+Clique sur Antigravity - Settings en bas à droite — visible sur tes captures — puis cherche exactement ces paramètres :
+1. Supprimer les demandes « Accept all »
+text
+Artifact Review Policy
+
+Sélectionne :
+text
+Always Proceed
+
+C’est le réglage principal correspondant à ton problème. D’après la documentation officielle, avec Always Proceed, l’agent ne s’arrête plus pour demander la validation des plans ou des modifications de code et poursuit immédiatement.[1]
+2. Autoriser automatiquement les commandes du terminal
+text
+Terminal Command Auto Execution
+
+Sélectionne :
+text
+Always Proceed
+
+Les commandes seront alors exécutées automatiquement, sauf celles éventuellement présentes dans la Deny list.[2]
+3. Vérifier que le mode strict est désactivé
+text
+Strict Mode
+
+Il doit être désactivé. Sinon, Antigravity force notamment :
+le terminal sur Request Review ;
+les artefacts sur Request Review ;
+l’exécution JavaScript du navigateur sur Request Review.
+Le mode strict peut donc annuler les réglages précédents.[3]
+Configuration attendue
+Paramètre
+	
+Valeur
+
+Artifact Review Policy
+	
+Always Proceed
+
+Terminal Command Auto Execution
+	
+Always Proceed
+
+Strict Mode
+	
+Off / Disabled
+Dans certaines versions, tu peux aussi choisir le preset :
+text
+Security Preset → Turbo mode
+
+Il règle notamment le terminal sur Always Proceed, mais vérifie séparément Artifact Review Policy, car la documentation ne garantit pas que le preset Turbo modifie cette politique.[4]
+Si les commandes demandent encore une validation
+Ouvre la section Permissions et vérifie qu’il n’existe pas cette règle dans la liste Ask :
+text
+command(*)
+
+La priorité officielle est :
+text
+Deny > Ask > Allow
+
+Donc une règle command(*) dans Ask continuera de provoquer des confirmations, même si une règle plus précise se trouve dans Allow.[5]
+Concernant settings.json
+Je ne vais pas t’inventer une clé du genre :
+JSON
+"agent.autoApprove": true
+
+Google ne documente actuellement aucune clé JSON prise en charge pour ces deux politiques dans Antigravity IDE. La méthode officielle pour l’IDE est le panneau Antigravity Settings.
+La clé :
+JSON
+{
+  "agentMode": "accept-edits"
+}
+
+existe bien, mais uniquement pour Antigravity CLI, dans :
+text
+~/.gemini/antigravity-cli/settings.json
+
+Elle ne correspond pas à l’IDE visible sur tes photos.[6]
+Après le changement, une proposition déjà en attente peut rester affichée. Valide ou rejette ce lot une dernière fois, puis teste avec une nouvelle demande à l’agent.
+Sources officielles
+[1]: Google Antigravity — Artifact Review
+
+[2]: Google Antigravity — Agent Settings
+
+[3]: Google Antigravity IDE — Settings
+
+[4]: Google Antigravity — Terminal Sandbox
+
+[5]: Google Antigravity — Agent Permissions
+
+[6]: Google Antigravity CLI — Execution Modes
+13:37
+Différence
+Original
+Modifié
+# MANIFEST — Postula IA
+> Généré le **2026-09-14T10:44:13
++00:00**. Racine absolue : `/mnt/
+dc8c17ac-b946-45f8-b6df-f482af3fcf89/
+gemini`.
+Ce document inventorie les fichiers 
+présents dans le projet sans lire ni 
+reproduire le contenu des secrets. Les 
+répertoires techniques `.git`, 
+`__pycache__`, `.pytest_cache` et 
+Votre intervention est requise
+
+gemini
+
+Manus is an AI Agent and can make mistakes. Please double-check before use.
+
+Messages
+J'aimerais que tu postules à ma place
+Ce que j'aimerais, c'est que tu postules à plusieurs offres sans t'arrêter
+Non, je ne t'ai pas demandé de commencer à chercher. Je t'explique simplement ce que je désire. Je ne t'ai pas dit de partir en mission. On ne va pas faire n'importe quoi
+Écoute-moi attentivement. Tant que je ne t'ai pas donné le moindre feu vert, tu ne fais rien. Pour l'instant, je vais d'abord te conditionner. OK ?
+Jai commence avec Antigravity mais j’en ai marre de devoir toujours cliquer sur « Accept All » donc j’ai sollicité Gemini il fait de la merde mdr donc c’est toi qui va me dire comment on enleve cette…
+Comment je supprimes ces commandes
+J’espere que tu sais ou tu vas
+Mais là, on n'a rien fait du tout. Je t'ai juste fait une capture d'écran. Je n'ai rien touché. Tu as cru que tu allais m'embobiner comme ça ?
+Image
+Justement, c'est parce que j'ai appuyé sur cette flèche-là que tu as eu le menu déroulant avec index HTML et tout le reste
+Je pose la question comme ça, mais ça serait pas cette option-là ?
+Ok, donc j'écris quoi dans le chat alors ?
+Il faut vraiment écrire dans le chat pour régler ce problème-là ? Mais c'est une blague Manus ? Tu es en version 1.6 max. Tu n'arrives même pas à voir comment régler ce simple problème. Je ne me pose…
+Doucement. Si je comprends bien, la première étape, c'est d'abord d'ouvrir PowerShell, c'est ça ?
+Fais-moi une image de où se trouve le terminal.
+2 images
+OK, je suis dans le terminal.
+PS C:\Users\jawad\Documents\gemini> agy --version agy: Le terme « agy » n’est pas reconnu comme nom d’applet de commande, d’une fonction, d’un fichier de script ou d’un programme exécutable. Vérifiez…
+je rebondis à ce que tu as dis ca ne supprimera pas le bouton ?
+si la meilleure productivité et autonomie se passe sur le terminal alors go
+voila ou nous en sommes j'ai une question avec Manus Desktop il peut utiliser Antigravity?
+Je pensais dire à Manus de finaliser la construction de l'automatisme auto postulation que fais antigravity, la dernière tâche de antigravity est de faire en sorte que les candidatures soient envoyés…
+idéalement qu'est ce qui consommes le moins de crédits? T'envoyer le fichier ici ou installer Manus Desktop et te dire de tout analyser? (Simple curiosité je m'en fous à moitié)
+Et c'est où le My Computer, justement, dans Manu's desktop ?
+Mais dans ce cas-là, je n'ai pas besoin de retourner à l'écran d'accueil. Je peux très bien faire ça dans le chat où nous sommes actuellement
+Analyse tout le projet en lecture seule. Ne modifie rien et n’exécute aucun envoi. Dis-moi quand tu es complètement à jour et prêt à reprendre le pilotage.
+Dans ce cas je te laisses piloter tu sais parfaitement ce que je souhaites

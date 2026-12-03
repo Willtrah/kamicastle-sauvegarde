@@ -1,0 +1,755 @@
+============================================================
+#1 | My Browser | ID: be268223-40b2-4f3c-a907-c12eb1699283 | HTTP: 404
+============================================================
+
+
+
+============================================================
+#2 | Peux-tu postuler à ma place ? | ID: b9a7BfFx3TnBitqU1aWeQv | HTTP: 200
+============================================================
+
+[user] Entre le site jaune.lol que j’ai fait deux jours avec toi, ChatGPT, Astra Max, il y a une grosse différence entre ça et les deux images du site que tu m’envoies là, et après juste je sais que je suis que ça se ressemblera pas à ça. Quoi qu’il en soit regarde bien même notre discussion que j’ai partagé, tu vois, j’ai partagé des plus sur lien Instagram. Regarde c’est lien Instagram là tu verras l’inspiration que je recherche mais je vais t’aiguiller un peu, je veux quelque chose d’astral, tu vois par exemple quelque chose qui flotte dans les airs quelque chose d’étoilé tu vas enlever , genre une animation ou tu vois des carrés flottant mais genre vraiment stylé vraiment étoilé vraiment qualité. Max tu vois, n’hésite pas à regarder les fiches que t’ont laissé chez ChatGPT. Je t’ai envoyé les destination des fichiers de ce qu’il t’a laissé en héritage et en plus même pour t’aider encore alors c’est toi qui qui est censé faire tout ça, mais tu peux faire wangp , heegsfield , générer de la vidéo, mettre ca en code utiliser des services externes demandés de l’inspiration à d’autres modèles IA, tu dois à ton prochain coup me faire le site des animations où elle peut s’amuser entre guillemets tout en contemplant les offres d’emploi, et comme pour mon site sofiene-saidi.com il faudrait quel est ai une option pour postuler un bouton bouton, on s’en fiche que le bouton ne fasse pas de résultats qui ne dirige pas directement vers un véritable mail envoyé. Pour le moment, je te demande de faire la maquette du site la maquette visuelle, les paramètres métrages internes, attendront, j’attends de toi un site extraordinaire et bien sur le l’instruction le plus important et que tu devras mettre dans un fichier tout ce que tu as fait concernant le site à fond que potentiellement une autre intelligence artificielle, puisse reprendre le travail.
+
+Passer à cet appareil : JWD (2185dd8e-2acb-41f7-b19e-ee6c91974d59)
+
+[assistant] Je reprends : je retrouve d'abord tes liens Instagram, l'héritage laissé par ChatGPT et le niveau du site JAUNE, puis je conçois la maquette astrale.
+
+…
+
+[assistant] Je regarde maintenant le niveau réel de JAUNE (code et rendu) et le kit premium laissé par ChatGPT, pour caler la barre.
+
+[assistant] Je vais regarder les reels d’inspiration eux-mêmes, pas seulement leurs légendes. J’ouvre le premier dans le navigateur.
+
+[user] L’inspiration est la
+
+[assistant] Ce sont bien les six reels déjà utilisés pour JAUNE. Je les regarde vraiment, plan par plan, avant de concevoir la maquette astrale.
+
+[assistant] Les six vidéos sont récupérées en local (usage d’étude uniquement). J’extrais des planches d’images et je lance l’analyse des six en parallèle.
+
+# Inspiration astrale — analyse des 6 reels (14 octobre 2026)
+
+Vidéos publiques récupérées localement pour étude seulement (yt-dlp), jamais intégrées au site : `/home/ubuntu/joanna-qa/inspiration/*.mp4`.
+Planches de 12 images : `planche-<id>.jpg`. Analyses IA plan par plan : `analyse-<id>.txt` et `video_<id>_analysis_*.md`.
+
+| Reel | Auteur | Contenu réel observé | Propriété transférable |
+|---|---|---|---|
+| https://www.instagram.com/reel/DYSt7HORtMS/ | kingarms.ai | Tuto « site 10 000 € avec Claude » : Porsche, garage néon XIX, skill `ui-ux-pro-max`, 21st.dev | Hiérarchie typographique extrême, produit héros sur fond épuré, apparitions en cascade |
+| https://www.instagram.com/reel/DeSIQtIRBcP/ | Samana Studio | Site WebGL réel : le scroll fait AVANCER la caméra sur l’axe Z ; typo serif/cursive (« College would land You a JOB ») posée dans l’espace et traversée ; étoile dorée « +100 XP » ; jetons flottants ; « TAP HOLD » → shader vortex ; scène rouge avec éclats de verre réfractifs ; particules | **Voyage en Z au scroll**, **typo serif dans la scène**, micro-jeux (dessiner, maintenir), changement d’ambiance par interaction |
+| https://www.instagram.com/reel/Da5njFZMGCK/ | yannisflowlabs | Tuto skill UI UX Pro Max + 21st Magic MCP ; exemples « Be your own muse », canette Titan Burn sur rochers et ciel étoilé | Éditorial serif + objet héros dans un ciel |
+| https://www.instagram.com/reel/DXuDugDiCzV/ | Ben BK | Critique du look IA générique (« dégradé violet, font Inter », cartes néon) ; skill « Impeccable » | **À éviter : dégradé violet + Inter + cartes néon génériques** |
+| https://www.instagram.com/reel/DZaZNYzCcsx/ | IA Boss | Tête 3D qui suit la souris, montre Rolex 3D avec typo DERRIÈRE l’objet, parfums en vidéo scrollée (Pollo.ai + Emergent + Claude) | Objet suivant le curseur, typo en profondeur derrière le sujet, ambiance par section |
+| https://www.instagram.com/reel/DXM0IeKjOp5/ | Danyltn | Site SŌMA : cylindre flottant, **champ de particules/étoiles**, micro-typo technique flottante, bento, filigrane typographique | Particules profondes, micro-légendes techniques flottantes, contraste micro/macro typo |
+
+Synthèse pour Joanna : ciel profond réel (pas un dégradé violet), voyage en profondeur au scroll, typographie serif d’éditorial posée dans l’espace, objets flottants (carrés/cellulos) qui réagissent au curseur, micro-jeux, ambiances par spécialité. Les offres restent l’objet central.
+
+[assistant] Les deux nébuleuses sont propres (zone calme en haut pour le titre). Je vérifie les types d’analyse et l’API d’état pour brancher la maquette sur les vrais scores.
+
+[assistant] Les vraies données donnent un bon ciel : 12 offres, 7 au-dessus de 70 %, meilleur score 96 %. J’écris maintenant la maquette « Constellation » comme page séparée, pour laisser la V3 intacte.
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import Constellation from './Constellation';
+import './constellation.css';
+
+ReactDOM.createRoot(document.getElementById('racine')!).render(<React.StrictMode><Constellation /></React.StrictMode>);
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#07061A"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="description" content="Kami : maquette visuelle « Constellation » de la veille emploi de Joanna Albert (animation 2D cut-out, layout posing, vidéo mapping). Offres d’exemple fictives."/>
+<title>Kami — Constellation (maquette)</title>
+</head>
+<body>
+<div id="racine"></div>
+<noscript><p style="color:#F4EFE6;font:16px/1.5 system-ui;padding:24px">Cette maquette nécessite JavaScript.</p></noscript>
+<script type="module" src="/src/constellation/main.tsx"></script>
+</body>
+</html>
+
+[assistant] Place à la feuille de style : c’est elle qui fait le « flottant étoilé ». Je l’écris en entier.
+
+import path from "node:path";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import { yamlPlugin } from "./yaml-plugin";
+
+const root = import.meta.dirname;
+
+export default defineConfig({
+  plugins: [yamlPlugin(), react(), tailwindcss()],
+  root: path.resolve(root, "client"),
+  base: "./",
+  resolve: {
+    alias: {
+      "@": path.resolve(root, "client", "src"),
+      "@shared": path.resolve(root, "shared"),
+      "@collector": path.resolve(root, "collector"),
+      "@profil": path.resolve(root, "profil"),
+    },
+  },
+  build: {
+    outDir: path.resolve(root, "dist"),
+    emptyOutDir: true,
+    target: "es2022",
+  },
+  server: {
+    port: 5173,
+    strictPort: false,
+    host: "127.0.0.1",
+    fs: { allow: [root] },
+  },
+  preview: { port: 4173, host: "127.0.0.1" },
+});
+
+[assistant] Typage et build passent ; la maquette pèse ~12 Ko de JS propre (plus le socle partagé React/score). Je la sers et je la capture en mobile et en bureau.
+
+[assistant] Plus de débordement, plus d’erreur console, aucune requête externe. Je regarde les écrans un par un.
+
+[assistant] Axe : 0 violation, focus correct, Postuler n’envoie rien et enregistre localement. Reste 6 titres-liens à 27 px de haut : je les agrandis, puis je regarde les captures d’interaction.
+
+[assistant] Vous n'avez pas assez de crédits. Veuillez effectuer une mise à niveau via le lien ci-dessous pour continuer.
+https://manus.go.link/iW6sB?action=open-subscription
+
+[user] continuer
+
+[assistant] Tout est intact (code de la maquette, aperçu actif, PC joignable). Je finis les derniers défauts vus sur mobile, puis je rédige le dossier de reprise complet et je transfère sur le PC.
+
+[assistant] Les titres atterrissent à 44 px, sous la barre fixe (qui finit à 68 px) : c’est le chevauchement « 02 / Kami » vu sur la capture. Je regarde comment la navigation fait défiler.
+
+[assistant] Ancrage corrigé (titre à 84 px sous la barre sur mobile, 162 px sur bureau). Je lance maintenant la validation complète : contrat de l’app existante, Axe et mouvement réduit sur la maquette.
+
+[user] On va faire une pause...
+
+[assistant] D’accord, on fait une pause ; je sauvegarde le point de reprise sans poursuivre les modifications.
+
+# Pause — Kami Constellation
+
+Arrêt demandé par l’utilisateur le 16 octobre 2026 à 14 h 14 (heure française). Ne pas continuer automatiquement. Reprendre seulement sur demande.
+
+## Mission actuelle
+
+L’utilisateur a rejeté le niveau visuel de Kami V3 et demandé une **maquette interactive astrale**, avec profondeur, nébuleuse, carrés flottants, étoiles, animations et navigation ludique, tout en restant un outil professionnel de veille emploi. Le fonctionnement connecté attendra. Bouton **Postuler** autorisé pour la maquette, sans aucun envoi réel. Aucune dédicace, romantisme ou signature personnelle. Documenter intégralement le travail pour une autre IA.
+
+## État réel au moment de la pause
+
+- Copie de travail : `/home/ubuntu/joanna-work`.
+- Maquette : seconde entrée Vite `/constellation.html`. L’application V3 reste sur `/index.html`, sans remplacement.
+- **Maquette non transférée sur Windows, non commitée, non déployée.**
+- Dernière V3 Windows connue : commit `14c8dd0 etape-04: interface Kami V3 immersion, recette et mesures`. Vérifier Git et modifications concurrentes avant tout transfert.
+- Projet canonique Windows : `C:\Users\jawad\Documents\joanna-albert-site`.
+- Montage Gemini vérifié le 16 octobre : `/mnt/2185dd8e-2acb-41f7-b19e-ee6c91974d59/gemini`.
+- Aperçu local sandbox répondait HTTP 200 : `http://127.0.0.1:4190/constellation.html`. Ce n’est pas un déploiement. Les serveurs pourront être arrêtés pendant la pause : les redémarrer au besoin.
+
+## Code créé / modifié
+
+| Chemin relatif au projet | Rôle / état |
+|---|---|
+| `client/constellation.html` | Seconde entrée HTML, préchargements locaux, favicon SVG inline |
+| `client/src/constellation/main.tsx` | Entrée React séparée |
+| `client/src/constellation/Constellation.tsx` | Héros, carrés flottants, étoile du jour, carte interactive, filtres, offres, orbite de suivi, profil, dialogue de score, préparation, Postuler local, comète, étoiles filantes, navigation |
+| `client/src/constellation/Ciel.ts` | WebGL natif : étoiles en profondeur, scintillement, traînées de vitesse lumière, repli et mouvement réduit |
+| `client/src/constellation/donnees.ts` | 12 exemples fictifs analysés par le vrai moteur de score existant |
+| `client/src/constellation/constellation.css` | Identité astrale, responsive, dialogues, animations, polices locales |
+| `client/src/constellation/assets/*` | Nébuleuses paysage/portrait WebP et polices locales |
+| `vite.config.ts` | Build à deux entrées : index et constellation |
+| `package.json`, `package-lock.json` | Instrument Serif ajouté ; Three.js testé puis retiré, non utilisé |
+| `MANIFEST.md` | Inventaire Constellation ajouté au point de pause |
+
+## Ressources et inspiration
+
+- Les six reels Instagram indiqués par l’utilisateur ont été récupérés et analysés comme références privées : `/home/ubuntu/joanna-qa/inspiration/`.
+- Synthèse : `/home/ubuntu/joanna-qa/inspiration/SYNTHESE_INSPIRATION.md`.
+- Liens : `DYSt7HORtMS`, `DeSIQtIRBcP`, `Da5njFZMGCK`, `DXuDugDiCzV`, `DZaZNYzCcsx`, `DXM0IeKjOp5` sous `https://www.instagram.com/reel/<id>/`.
+- Kit premium JAUNE lu sur Windows : `C:\Users\jawad\Documents\Playground\KIT_SITES_PREMIUM`. Référence de méthode, ne pas copier l’identité.
+- Nébuleuses originales générées : `/home/ubuntu/joanna-qa/astral/nebuleuse-paysage.png`, `nebuleuse-portrait.png`, converties en WebP locaux (environ 136 et 138 Ko).
+- Pas de vidéo intégrée, pas de service externe nécessaire à l’exécution. Pas d’abonnement externe acheté.
+
+## Interactions réellement présentes
+
+- Cartes d’offres flottantes, profondeur et réaction au pointeur sur ordinateur.
+- Maintenir pour décoller : souris, toucher ou barre d’espace ; passage en vitesse lumière puis carte.
+- Clic/toucher dans le ciel : étoile filante décorative ; passages aléatoires espacés dans le héros.
+- Trois constellations, filtres par spécialité et seuil de score ; étoile cliquable ouvrant la fiche.
+- Score détaillé reprenant le moteur du projet, aucune compétence inventée.
+- Postuler ouvre la préparation ; confirmation ne fait qu’enregistrer un statut local et déclencher une comète. Message explicite : aucun e-mail, formulaire ou message envoyé.
+- Stockage séparé : `kami-constellation-maquette-v1` ; ne pas présenter ce statut comme candidature réellement envoyée.
+- Dialogue : focus initial, piège de focus, Échap, retour au déclencheur.
+- Mouvement réduit : zéro animation active mesurée ; canvas présent mais cela ne prouve pas une boucle animée.
+
+## Validations du 16 octobre
+
+- TypeScript : OK.
+- Vitest : **37/37**.
+- Playwright application V3 : **10/10** (Chromium sandbox, config dédiée).
+- Build production à deux entrées : OK. Attention `NODE_ENV=development` dans le sandbox : toujours builder avec `NODE_ENV=production`.
+- Maquette : JS spécifique **12,84 Ko gzip**, socle partagé **110,14 Ko gzip** ; CSS **8,06 Ko gzip** avant les dernières petites corrections de contraste (remesurer à la reprise).
+- Axe page complète bureau/mobile/mouvement réduit : **0 violation détectée**, mais environ 270 nœuds de contraste incomplets (fonds complexes). Ne pas assimiler cela à une certification AA.
+- Aucune cible visible de page sous 44 × 44 lors du contrôle ; cases de préparation associées à des labels étendus.
+- Aucun débordement horizontal (1440 / 390), aucune erreur console, aucune requête externe lors des audits.
+- Navigation corrigée : l’apparition translateY(40px) décalait les ancres. `allerA` calcule offsetTop hors transformation ; titres à 84 px mobile / 162 px bureau. Navigation testée Carte / Offres / Orbite / Profil.
+- Contraste évalué au pixel, rendu statique réduit, 1173 textes visibles échantillonnés : **1 cas sous AA à corriger**, étiquette `Exemple` de plaque sur mobile, ratio approximatif 3,84 (seuil 4,5). Méthode : fond au percentile 95, textes non recouverts ; échantillonnage, pas certification exhaustive.
+- Corrections déjà appliquées : barre navigation plus opaque, aide du héros éclaircie, étoiles mobile moins volumineuses, cases préparation stylisées, voile mobile plus dense, signes % et anneaux corrigés.
+
+## Point exact restant
+
+Dernière inspection : `Exemple` est rendu `<span className="etat discret">Exemple</span>` dans `Constellation.tsx` (vers ligne 517). **Ne pas modifier maintenant : pause demandée.** À la reprise, renforcer cette étiquette sans écraser les autres états, puis vérifier les contrastes restants.
+
+Ensuite :
+1. Relire les compétences pertinentes et les instructions locales avant toute modification.
+2. Finir la recette maquette, sauvegarder scripts QA réutilisables plutôt que les tests temporaires supprimés ; ajouter des tests dédiés.
+3. Mesurer Lighthouse / coût WebGL sans promettre un résultat non mesuré ; vérifier iPhone/Safari réel si disponible.
+4. Rédiger le dossier de passation intégral, mettre à jour JOURNAL et MANIFEST.
+5. Vérifier Git Windows, sauvegarder, transférer seulement les fichiers concernés, installer dépendances, revalider Chrome Windows, commit propre sans push ni publication automatique.
+6. Livrer un aperçu réellement accessible et des captures, sans confondre maquette et collecte active.
+
+## Captures et mesures
+
+- Captures maquette : `/home/ubuntu/joanna-qa/constellation/` (bureau et mobile, héros, warp, carte, offres, fiche, préparation, orbite, profil, mouvement réduit).
+- Dernière carte mobile corrigée : `mobile-carte.png`.
+- Mesure contraste : `/home/ubuntu/joanna-qa/contraste/elements.json` et `*-fond.png`.
+- Notes V3 : `/home/ubuntu/passerelle-joanna/NOTES_IMMERSION.md`.
+
+## Confidentialité et limites
+
+CV original, archives, références, maquettes historiques à conserver intacts. Ne pas publier le CV, les reels récupérés ou le dossier privé. Collecte réelle toujours non connectée ; annonces fictives marquées. L’utilisateur demande seulement la maquette pour cette étape.
+
+[assistant] **Pause enregistrée.** La maquette astrale et ses animations sont conservées ; elle n’a pas encore été transférée sur ton PC ni publiée.
+
+Le point exact de reprise est sauvegardé : code, inspirations, tests, chemins et corrections restantes. On repartira de là.
+
+### Livrables de la session
+- [Point de reprise complet — Constellation](/home/ubuntu/joanna-work/docs/PAUSE_CONSTELLATION_20261016.md)
+- [Inventaire du projet actualisé](/home/ubuntu/joanna-work/MANIFEST.md)
+
+[user] Pour commencer voici ce que j'ai dis à Codex gpt 
+"Nous allons mettre en place un autre site  celui de Joanna à savoir que tu ne seras pas la seule IA à bosser dessus vous serez trois, toi , antigravity et manus AI vous allez partager le même espace de travail et vous partager les infos de manières égales
+
+
+
+
+
+
+
+1:56 PM
+
+
+
+
+
+
+Worked for 1m 23s
+
+
+
+L’espace partagé est prêt ici :
+[SITE_JOANNA](C:/Users/jawad/Documents/Playground/SITE_JOANNA)
+Codex, Anti Gravity et Manus AI devront commencer par [README.md](C:/Users/jawad/Documents/Playground/SITE_JOANNA/README.md), puis consulter :
+
+- [Brief de Joanna](C:/Users/jawad/Documents/Playground/SITE_JOANNA/00_BRIEF/BRIEF_JOANNA.md)
+- [État actuel](C:/Users/jawad/Documents/Playground/SITE_JOANNA/07_COORDINATION/ETAT_ACTUEL.md)
+- [Répartition des tâches](C:/Users/jawad/Documents/Playground/SITE_JOANNA/07_COORDINATION/TACHES.md)
+- [Journal commun](C:/Users/jawad/Documents/Playground/SITE_JOANNA/07_COORDINATION/JOURNAL.md)
+- [Règles des trois IA](C:/Users/jawad/Documents/Playground/SITE_JOANNA/AGENTS.md)
+  J’ai également initialisé un historique Git commun. Chaque IA devra réserver ses fichiers avant de travailler, documenter ses décisions et actualiser l’état partagé. Aucune IA n’a plus d’informations ou d’autorité que les deux autres.
+  Le site lui-même n’est pas encore commencé : la prochaine étape consiste à remplir le brief de Joanna avec son activité, ses objectifs, son univers et ses références.
+  Edited 15 files+258-0View changesUndoView changes
+
+SITE_JOANNA/.gitignoreSITE_JOANNA/.gitignore+13-0
+SITE_JOANNA/00_BRIEF/BRIEF_JOANNA.mdSITE_JOANNA/00_BRIEF/BRIEF_JOANNA.md+56-0
+SITE_JOANNA/01_REFERENCES/REFERENCES.mdSITE_JOANNA/01_REFERENCES/REFERENCES.md+13-0
+SITE_JOANNA/02_CONTENU/ARCHITECTURE_CONTENU.mdSITE_JOANNA/02_CONTENU/ARCHITECTURE_CONTENU.md+5-0
+SITE_JOANNA/03_DIRECTION_ARTISTIQUE/DIRECTION.mdSITE_JOANNA/03_DIRECTION_ARTISTIQUE/DIRECTION.md+7-0
+SITE_JOANNA/04_SITE/README.mdSITE_JOANNA/04_SITE/README.md+5-0
+SITE_JOANNA/05_ASSETS/REGISTRE_ASSETS.mdSITE_JOANNA/05_ASSETS/REGISTRE_ASSETS.md+5-0
+SITE_JOANNA/06_CONTROLES/PLAN_CONTROLE.mdSITE_JOANNA/06_CONTROLES/PLAN_CONTROLE.md+14-0
+SITE_JOANNA/07_COORDINATION/DECISIONS.mdSITE_JOANNA/07_COORDINATION/DECISIONS.md+25-0
+SITE_JOANNA/07_COORDINATION/ETAT_ACTUEL.mdSITE_JOANNA/07_COORDINATION/ETAT_ACTUEL.md+23-0
+SITE_JOANNA/07_COORDINATION/JOURNAL.mdSITE_JOANNA/07_COORDINATION/JOURNAL.md+11-0
+SITE_JOANNA/07_COORDINATION/LIVRAISONS.mdSITE_JOANNA/07_COORDINATION/LIVRAISONS.md+5-0
+SITE_JOANNA/07_COORDINATION/TACHES.mdSITE_JOANNA/07_COORDINATION/TACHES.md+11-0
+SITE_JOANNA/AGENTS.mdSITE_JOANNA/AGENTS.md+37-0
+SITE_JOANNA/README.mdSITE_JOANNA/README.md+28-0"
+
+[assistant] Bien reçu. **Codex a créé l’espace de coordination des trois IA**, mais il n’a pas encore intégré notre travail existant.
+
+Le dossier partagé annoncé est :
+`C:\Users\jawad\Documents\Playground\SITE_JOANNA`
+
+**Il ne faut surtout pas repartir de zéro ni réinventer le brief.** Nous avons déjà :
+- le profil de Joanna issu de son CV et les exigences fonctionnelles ;
+- l’application Kami V3 ;
+- la maquette astrale **Constellation**, ses animations et les six inspirations Instagram analysées ;
+- les tests, captures et notes de reprise.
+
+À la reprise, je vérifierai ce nouveau dossier, lirai ses règles et sa répartition des tâches, puis intégrerai notre héritage **sans écraser le travail de Codex ou d’Antigravity**. Les informations et les fichiers devront être accessibles aux trois, pas seulement résumés dans nos conversations.
+
+**Pour l’instant, je reste en pause.** Je prends ce message comme le nouveau cadre de collaboration, pas comme une demande de relancer les modifications.
+
+[user] Antigravity: 
+C'est parfaitement clair et aligné.
+
+Je viens de vérifier l'ensemble de l'espace commun dans C:\Users\jawad\Documents\Playground\SITE_JOANNA :
+
+Source de vérité applicative confirmée : Le dépôt officiel reste bien C:\Users\jawad\Documents\joanna-albert-site (actuellement sur le commit 14c8dd0 : Kami V3 immersion, recette et mesures).
+Coordination tripartite synchronisée :
+HERITAGE_EXISTANT.md et JOURNAL.md documentent exactement l'historique et les acquis (profil CV, scoring déterministe, V3, transit et snapshot).
+Aucun brief ne sera réinventé et aucun code concurrent ne sera créé en double.
+Les règles d'arbitrage et de réservation (TACHES.md + un seul agent modifiant le code à la fois) sont en place.
+
+Je reste en écoute et synchronisé avec le journal commun. Dès que tu souhaites déclencher la prochaine action pour Antigravity, dis-moi quelle tâche réserver dans TACHES.md !
+
+GPT CODEX:
+C’est corrigé. J’ai retrouvé et référencé l’héritage existant sans modifier Kami V3.
+Le dépôt applicatif officiel reste :
+C:\Users\jawad\Documents\joanna-albert-site
+L’espace SITE_JOANNA sert désormais uniquement à coordonner les trois IA. J’y ai documenté :
+
+- Kami V3 et son commit actuel ;
+- le profil issu du CV et les exigences fonctionnelles ;
+- la direction artistique et la recette V3 ;
+- le snapshot complet et le dossier de transit ;
+- les tests et résultats déjà obtenus ;
+- la pause demandée par Manus ;
+- l’interdiction de recréer le brief ou une deuxième application.
+  Le document central est [HERITAGE_EXISTANT.md](C:/Users/jawad/Documents/Playground/SITE_JOANNA/07_COORDINATION/HERITAGE_EXISTANT.md).
+  J’ai également corrigé [l’état actuel](C:/Users/jawad/Documents/Playground/SITE_JOANNA/07_COORDINATION/ETAT_ACTUEL.md) et [les tâches partagées](C:/Users/jawad/Documents/Playground/SITE_JOANNA/07_COORDINATION/TACHES.md). Manus est enregistré comme étant en pause. Aucun fichier de l’application, aucune capture et aucun test existant n’ont été touchés.
+  Edited 8 files+137-14View changesUndoView changes
+
+SITE_JOANNA/00_BRIEF/BRIEF_JOANNA.mdSITE_JOANNA/00_BRIEF/BRIEF_JOANNA.md+10-1
+SITE_JOANNA/04_SITE/README.mdSITE_JOANNA/04_SITE/README.md+2-2
+SITE_JOANNA/07_COORDINATION/DECISIONS.mdSITE_JOANNA/07_COORDINATION/DECISIONS.md+16-0
+Show 5 more files
+
+[assistant] Je prends en compte leurs retours et vérifie le point de coordination sans relancer le chantier.**Le cadre annoncé est désormais cohérent :**
+- `joanna-albert-site` reste le dépôt applicatif officiel.
+- `SITE_JOANNA` sert uniquement à la coordination.
+- Un seul agent modifie le code à la fois, après réservation.
+
+**Un point essentiel reste à transmettre :** le commit `14c8dd0` contient Kami V3, **pas la nouvelle maquette astrale Constellation**. Celle-ci est encore dans mon sandbox, avec ses animations, ses ressources et ses dernières corrections. Elle n’a pas été synchronisée sur Windows.
+
+À la reprise, ma première tâche sera donc de **rapatrier cet héritage dans le dépôt officiel**, après vérification des réservations et sauvegarde, puis d’actualiser le journal partagé. Pas de deuxième application ni de reconstruction depuis zéro.
+
+Je reste en pause. Les retours que tu viens de coller ne prouvent pas encore que les deux autres IA disposent des fichiers Constellation.
+
+[user] Justement, je veux que tout ton sandbox et tout ce que tu as travaillé dans les moindres détails soi accessible aux autres collaborateurs. Tu n'as pas travaillé tout seulement ton temps caché. Même si ton travail est exceptionnel, je veux qu'il soit partagé avec toutes les personnes qui participent au projet. Donc rends tout cela accessible.Quand je dis tout, c'est tout, même les idées les plus profondes.
+
+[assistant] Je vais partager tout l’héritage du projet Joanna — sources, ressources, essais, analyses, décisions et contrôles — dans l’espace commun, sans toucher au code réservé par les autres IA.
+
+{"changes":[{"file":"C:\\Users\\jawad\\Documents\\Playground\\SITE_JOANNA\\07_COORDINATION\\TACHES.md","append":"\n| JOA-005 | Partager intégralement l’héritage Joanna du sandbox | Manus AI | 08_HERITAGE_MANUS/, 07_COORDINATION/{TACHES,JOURNAL,ETAT_ACTUEL,HERITAGE_EXISTANT,LIVRAISONS,DECISIONS}.md, pointeur README | EN COURS | 2026-10-16 14:26 +02:00 | Partage demandé explicitement ; aucun code applicatif actif modifié |\n"},{"file":"C:\\Users\\jawad\\Documents\\Playground\\SITE_JOANNA\\07_COORDINATION\\JOURNAL.md","append":"\n## 2026-10-16 14:26 +02:00 — Manus AI — partage JOA-005 en cours\n\nDemande utilisateur : rendre tout l’héritage Joanna du sandbox accessible aux trois collaborateurs. Réservation des nouveaux fichiers de 08_HERITAGE_MANUS et des pointeurs de coordination uniquement. Dépôt actif 14c8dd0 vérifié propre, non modifié. La pause de développement reste effective : transfert et documentation seulement.\n"}]}
+
+param([Parameter(Mandatory=$true)][string]$Payload)
+$ErrorActionPreference='Stop'
+$utf8=New-Object System.Text.UTF8Encoding($false)
+$data=Get-Content -LiteralPath $Payload -Raw -Encoding UTF8 | ConvertFrom-Json
+$backup='C:\Users\jawad\Documents\gemini\_JOANNA_SHARE_BACKUPS'
+New-Item -ItemType Directory -Path $backup -Force | Out-Null
+foreach($change in $data.changes){
+  $path=$change.file
+  if(!(Test-Path -LiteralPath $path)){ throw "Missing document: $path" }
+  $name=([IO.Path]::GetFileName($path))+'-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmssfff')+'.bak'
+  Copy-Item -LiteralPath $path -Destination (Join-Path $backup $name)
+  $text=[IO.File]::ReadAllText($path,$utf8)
+  if($change.replace){
+    foreach($r in $change.replace){
+      if(!$text.Contains($r.old)){throw "Expected text missing: $path"}
+      $text=$text.Replace($r.old,$r.new)
+    }
+  }
+  if($change.append){$text+=$change.append}
+  [IO.File]::WriteAllText($path,$text,$utf8)
+  Write-Output "UPDATED $path"
+}
+
+[assistant] Les deux dépôts Windows sont propres et le partage est réservé. Je prépare une copie consultable complète, avec un inventaire vérifiable : les collaborateurs auront aussi les essais abandonnés et les raisons des choix, pas seulement la dernière maquette. Les secrets, profils de navigateur et dossiers sans rapport avec Joanna resteront hors du partage.
+
+# Héritage Manus — Joanna / Kami / Constellation
+
+**Partage privé intégral du travail de projet disponible, figé le 16 octobre 2026.**
+
+L’utilisateur demande que Codex, Antigravity et Manus disposent des mêmes sources, ressources, analyses, essais et informations utiles. Ce dossier ne constitue pas un second dépôt actif : c’est un **snapshot de transmission**, accompagné des versions historiques et des preuves de contrôle. Ne jamais développer dedans puis oublier de reporter les changements dans le dépôt officiel.
+
+## Chemins faisant autorité
+
+| Rôle | Emplacement |
+|---|---|
+| Coordination des trois IA | `C:\Users\jawad\Documents\Playground\SITE_JOANNA` |
+| Dépôt applicatif officiel | `C:\Users\jawad\Documents\joanna-albert-site` |
+| Héritage transféré | `SITE_JOANNA\08_HERITAGE_MANUS\20261016_1425` |
+| Sources sandbox d’origine | `/home/ubuntu/joanna-work` |
+| Captures/essais/recherche d’origine | `/home/ubuntu/joanna-qa` |
+| Notes de continuité d’origine | `/home/ubuntu/passerelle-joanna` |
+
+À la vérification initiale du partage, le dépôt applicatif Windows était propre sur `14c8dd0`, et le dépôt de coordination était sur `0b7ae85`. **Le partage n’installe pas la maquette dans le dépôt actif.** Il rend tous ses fichiers consultables ; l’intégration reste une tâche à réserver séparément.
+
+## Ordre de lecture
+
+Lire les règles communes de `SITE_JOANNA/AGENTS.md`, puis son état actuel, ses tâches et son journal. Dans cet héritage, commencer par [DOSSIER_TECHNIQUE_ET_CHOIX.md](DOSSIER_TECHNIQUE_ET_CHOIX.md), puis [INTEGRATION_SANS_ECRASEMENT.md](INTEGRATION_SANS_ECRASEMENT.md) et [RESSOURCES_ET_DROITS.md](RESSOURCES_ET_DROITS.md). Le point exact de pause est conservé dans [sources_snapshot/docs/PAUSE_CONSTELLATION_20261016.md](sources_snapshot/docs/PAUSE_CONSTELLATION_20261016.md).
+
+## Tout ce qui est fourni
+
+| Dossier / fichier | Contenu |
+|---|---|
+| `sources_snapshot/` | Sources complètes de travail : V3, maquette Constellation, scoring, collecteur, profil, documentation, prompts de passation, configurations, anciens designs, build disponible. Dépendances réinstallables exclues. |
+| `recherche_essais_controles/` | Captures V2/V3/Constellation, comparatifs, ressources originales générées, six reels étudiés, planches et analyses, bancs de mesure, échantillons de contraste. |
+| `notes_passations/` | Passerelle JAUNE vers Joanna et mémoire technique V3. |
+| `historique/` | Préparation initiale, passation du 7 octobre et référence V2 utilisée pour les benchmarks ; archives, jamais code courant. |
+| `archives_originales/` | Archives originales Joanna disponibles dans le sandbox, conservées telles quelles. |
+| `intermediaires_recuperes/` | Scripts de capture et d’interactions encore disponibles, extraction textuelle du CV ; chemins Linux à adapter. |
+| `preuves_terminal/` | Sorties de terminal du projet encore disponibles, utiles pour les mesures et essais ; pas export d’une conversation interne. |
+| `licences/` | Licence complémentaire Instrument Serif ; autres licences dans les sources de fonts. |
+| `outils_partage/` | Script de préparation du paquet ; provenance et exclusions explicites. |
+| `PROVENANCE_FICHIERS.json` | Correspondance fichier d’origine → copie partagée. |
+| `INVENTAIRE_SHA256.json` | Taille et SHA-256 de chaque fichier transféré, hors inventaire lui-même. |
+| `EXCLUSIONS.json` | Entrées absentes/exclues et raisons. |
+
+## Frontière du partage
+
+Tout le travail **Joanna** disponible est fourni, y compris les idées abandonnées matérialisées, les échecs, les limites et les justifications techniques synthétisées. Cela n’inclut pas les autres projets personnels du sandbox, les secrets, cookies, profils Chrome, caches de dépendances ni les instructions et raisonnements internes de plateforme. Les décisions et leurs raisons sont exposées dans le dossier technique, pas sous forme d’un journal mental brut. La liste des exclusions est explicite : aucune disparition silencieuse.
+
+Les sources n’ont pas toutes la même valeur : les vieux prompts et premières maquettes peuvent contenir une tonalité désormais interdite. Ils sont conservés pour l’historique, **pas pour être exécutés ni réintroduits dans le produit**. La directive utilisateur actuelle est une maquette astrale professionnelle, sans romantisme, avec Postuler simulé et aucun envoi réel.
+
+Les médias Instagram sont des références privées d’étude ; ils ne sont ni des assets du site, ni des contenus dont un droit de publication aurait été obtenu. Le CV et les archives restent privés.
+
+## Ce qu’il reste réellement
+
+La collecte n’est pas connectée. La maquette fonctionne sur 12 exemples fictifs. Une étiquette `Exemple` présente encore un contraste à renforcer. Les mesures Lighthouse de Constellation, la recette Safari/iPhone réel et les tests dédiés permanents restent à réaliser. Aucun résultat V3 ne doit être présenté comme validation de Constellation.
+
+**Lire ne vaut pas réception automatique par les autres agents.** Ils peuvent accéder aux fichiers via le même PC, mais il faudra leur faire lire ce point d’entrée et consigner leur revue dans le journal commun. Le présent transfert n’accorde aucun accès public au sandbox ou aux comptes.
+
+# Joanna — dossier technique et choix de conception
+
+État figé au 16 octobre 2026. Ce document expose les objectifs, décisions, alternatives et enseignements de projet sous une forme partageable et exploitable. Les fichiers originaux, essais et preuves accompagnent cette synthèse ; aucun résultat non mesuré ne doit être déduit d’un commentaire de code.
+
+## 1. La demande, sans la réinventer
+
+Joanna veut gagner du temps pour **trouver** les annonces, pas déléguer ses candidatures. Trois spécialités : animation 2D cut-out, chara layout / posing, technique vidéo mapping. Recherche France/Europe, analyse des descriptions, score expliqué, contacts réellement publiés, puis contrôle et candidature manuelle par Joanna. Ne pas inférer sa mobilité, sa séniorité, ses logiciels ou ses durées d’expérience : profil issu du CV et valeurs à compléter.
+
+Le projet a traversé une première planche, une V2 fonctionnelle et une V3 « Immersion ». L’utilisateur a ensuite demandé une rupture visuelle : univers astral, objets flottants, étoiles, animations, plaisir d’exploration. **Ce changement vise d’abord la maquette.** Collecte et branchements internes attendent. Un bouton Postuler visuel est demandé, sans livraison de mail ni formulaire. Aucune dédicace, crédit personnel ou tonalité romantique.
+
+Deux vérités coexistent : la V3 reste la version applicative Windows connue ; Constellation est le prototype visuel plus récent dans le snapshot. La seconde entrée Vite isole ce prototype dans le même projet, plutôt que créer une application concurrente. Ce choix est réversible ; il ne signifie pas que deux produits devront être maintenus en production.
+
+## 2. Fil directeur artistique
+
+L’interface est un **observatoire d’opportunités**. Les offres ne sont pas des ornements : elles deviennent des astres. La couleur distingue les spécialités ; le score est lisible en chiffres et traduit dans la taille/luminosité des étoiles et la longueur d’un anneau. L’orbite représente le suivi local. Cette métaphore doit aider le repérage, pas donner une illusion de probabilité d’embauche.
+
+Le contraste macro/micro structure la composition : grande Instrument Serif pour le titre et les nombres, petites légendes techniques Bricolage, texte courant Atkinson. Le héros est asymétrique sur bureau ; sur mobile, le texte et les accès précèdent le groupe de cartes flottantes. Fond profond à partir d’une vraie image générée, puis étoiles WebGL en mouvement : ce n’est pas seulement un dégradé violet. Néanmoins, le risque de retomber dans des cartes néon génériques existe ; il doit être évalué avec les captures et la comparaison aux références, sans proclamer un niveau de qualité absolu.
+
+### Traduction des six inspirations
+
+Les vidéos sont incluses, avec planches et analyses, dans `recherche_essais_controles/inspiration/`. Le fichier `SYNTHESE_INSPIRATION.md` donne les URL et les observations. Les auteurs cités sont issus des analyses héritées, non d’une nouvelle vérification de comptes.
+
+| Référence | Observation utile | Application / frontière |
+|---|---|---|
+| kingarms.ai, Porsche/garage | Forte hiérarchie, objet héros, apparition en cascade | Échelle typographique et présence du sujet ; ni Porsche ni identité automobile copiées. |
+| Samana Studio | Voyage caméra en Z, serif dans l’espace, maintien/toucher, particules, vortex | Défilement réversible du ciel et maintien pour décoller ; pas de reproduction de vortex ou de verre réfractif. |
+| yannisflowlabs | Serif éditoriale, objet sur un ciel | Objets-offres dans le ciel ; outils cités par la vidéo non automatiquement installés. |
+| Ben BK | Critique Inter + violet + néon génériques | Garde-fou de composition et de typographie, pas recette magique. |
+| IA Boss | Objet suivant la souris, typo derrière sujet, vidéo scrollée | Réaction du champ au pointeur ; vidéo scrollée étudiée mais non intégrée. |
+| Danyltn / SŌMA | Objet flottant, particules, petites légendes | Profondeur et micro/macro ; aucun asset de SŌMA repris. |
+
+La synthèse propose aussi des ambiances par spécialité. **Le prototype actuel utilise surtout une teinte par spécialité**, pas trois scènes cinématiques complètes. Ne pas transformer cette piste en promesse d’implémentation.
+
+## 3. Décisions et alternatives
+
+| Décision | Pourquoi | Alternative / limite |
+|---|---|---|
+| Deux entrées dans le même Vite | Préserver V3, prototyper sans écrasement | Remplacer V3 après revue commune ; ne pas déployer deux produits par inertie. |
+| WebGL 1 natif, pas Three.js | Ciel limité à points et lignes, besoin de peu d’appels de dessin | Three.js fut installé puis retiré ; utile plus tard pour une vraie scène 3D, pas nécessaire ici. Les chiffres approximatifs dans les commentaires ne sont pas un benchmark universel. |
+| Nébuleuse WebP + étoiles procédurales | Image de matière + mouvement réel léger | Vidéo IA étudiée, non intégrée ; éviter poids, autoplay et séquence figée quand l’interaction doit suivre le geste. |
+| DOM/CSS pour les cartes, SVG pour anneaux/orbites | Texte sélectionnable, focus, cibles tactiles, score explicable | Tout-WebGL rendrait l’accessibilité et les offres plus complexes. |
+| Scoring existant réutilisé | Une seule logique métier, profil contrôlé, tests hérités | Ne pas simuler les % pour arranger l’esthétique. Le score lexical n’est pas une probabilité d’embauche. |
+| Stockage maquette séparé | Ne pas mélanger les essais avec les statuts V3 | Migration future explicite, avec différenciation entre statut simulé et candidature réelle. |
+| Pas de runtime externe | Confidentialité, reproductibilité, absence de traqueurs | Toute API future impose ses propres règles ; ce partage ne l’active pas. |
+| Repli réduit / WebGL absent | Le contenu reste exploitable | Un canvas présent en reduced-motion est normal : il rend une image fixe, pas une animation continue. |
+
+Les noms de services vidéo externes ont été évoqués par l’utilisateur et les reels. Aucun achat, abonnement, intégration Higgsfield/Pollo ou génération de vidéo ne fait partie du résultat livré ici. Deux images originales ont été générées et converties en WebP.
+
+## 4. Architecture de la maquette
+
+`client/constellation.html` charge `client/src/constellation/main.tsx`, qui monte `Constellation.tsx` et sa CSS dédiée. Vite a `rollupOptions.input` pour `index` et `constellation`. La V3 garde son entrée et ses styles indépendants. Les chunks React/scoring communs peuvent être partagés au build ; les chiffres JS ne s’additionnent pas en supposant que toutes les pages sont chargées ensemble.
+
+`donnees.ts` prend les 12 offres de `shared/exemples.ts`, les analyse via `collector/scoring/score.ts` avec `shared/profil-joanna.ts`, puis les trie. Le profil est validé depuis `profil/joanna_profil.yaml`. Aucun fetch réel n’est ajouté par la maquette. La mention `docs/CONSTELLATION.md` dans un commentaire de `donnees.ts` renvoie à une documentation prévue mais absente à cet état : ce dossier de passation constitue la description disponible, ne pas supposer l’autre fichier présent.
+
+| Élément | Implémentation / repères |
+|---|---|
+| Héros flottant | Tableau `PLACES` : positions, profondeurs et rotations desktop ; `xm/ym/sm` pour le groupe mobile de 380 px. `POUSSIERES` ajoute des carrés lointains purement décoratifs. |
+| Réaction au pointeur | Variables `--mx/--my`, lissage RAF à la demande ; gestes tactiles ne pilotent pas la parallaxe. |
+| Progression du héros | Variable racine `--p` dérivée du scroll dans la hauteur du héros ; transformations/fondu des plans. |
+| Apparition sections | IntersectionObserver, marque `.vu`, translation 40 px et opacity ; une fois par section. Aucun observateur en mouvement réduit. |
+| Carte | `CARTE` paysage 1000×600 / portrait 400×760. `placer()` regroupe les offres et les distribue par angles ; rayon croît quand le score baisse. Positions bornées à 26 px des bords. |
+| Filtres | Spécialité et minimum 0–90 par pas de 10 ; affectent la carte, pas toutes les listes. Compteurs annoncés par aria-live. |
+| Liste d’offres | `Plaque`, score chiffré, deux points forts, titre bouton, actions ; inclinaison desktop, désactivée touch/reduced-motion. |
+| Fiche | Score à cinq critères, annonces versus CV, points forts/manques, préparation et statuts. `role=dialog`, focus initial, Tab, Échap, retour déclencheur. |
+| Orbite | Quatre anneaux : repérées, à regarder, postulées, réponses ; SVG SMIL long et lent, cercles fixes si mouvement réduit. Les listes textuelles restent cliquables. |
+| Profil | Compétences, logiciels, productions, formations et inconnues depuis le profil, sans enrichissement inventé. |
+
+Le score contrôle la distance au **centre de sa constellation**, pas une distance comparable à un seul centre global. Cette différence mérite de rester claire dans la légende. La disposition actuelle est adaptée aux 12 fixtures ; de nombreuses offres réelles nécessiteront anti-collision, pagination ou regroupement. Aucun système de zoom/pan à grande échelle n’a été réalisé.
+
+## 5. Ciel natif : réglages et cycle de vie
+
+`Ciel.ts` compile deux programmes : points et traînées. PRNG Mulberry32, graine 2026 : distribution des étoiles reproductible. Données `Float32Array`, buffers statiques. Pas de profondeur, stencil ni antialias ; contexte alpha, premultipliedAlpha et préférence `low-power`. Blend `ONE / ONE_MINUS_SRC_ALPHA`.
+
+Desktop : 1700 étoiles ; mobile : 900. DPR plafonné à 1,75. Une variable caméra combine dérive du temps et scroll réversible. La vitesse de scroll contribue aux traînées ; le maintien pousse `warpCible` vers 1. Les lignes ne sont dessinées que si warp > 0,02 ; puis les points sont dessinés. Les uniformes couvrent caméra, résolution, pointeur, temps, DPR et warp.
+
+RAF stoppé quand l’onglet est masqué ; buffers/programmes supprimés au démontage. En reduced-motion, `demarrer()` dessine une image fixe puis retourne ; le redimensionnement peut redessiner. Sans contexte WebGL, création renvoie null et la nébuleuse reste visible.
+
+**Limites à auditer** : perte/rétablissement de contexte WebGL non traités explicitement ; shaders attachés non explicitement détruits ; vitesse GPU et consommation batterie sur appareil réel non mesurées ; SMIL peut demander un contrôle séparé de `document.getAnimations()`. Ne pas qualifier le ciel de gratuit en énergie parce qu’il est court en JS.
+
+## 6. Interactions et garanties
+
+Maintenir 1,2 seconde : vitesse lumière, navigation carte, retour au calme après environ 650 ms. Clic simple ou activation lecteur d’écran : accès direct. Relâcher annule la charge. Souris, toucher, Espace et Entrée couverts. Le texte reste lisible pendant la jauge grâce à deux versions superposées du libellé, l’une dans la partie remplie.
+
+Clic sur le ciel : étoile filante décorative en Web Animations API, environ 0,9–1,3 seconde. Passages aléatoires toutes les 6,5–12,5 secondes seulement dans le héros visible et onglet actif. La comète de Postuler dure 900 ms, relie le bouton à l’accès Orbite ; z-index 120 pour passer au-dessus de la fiche.
+
+Postuler de la carte ou liste ouvre la préparation. Dans la fiche, la confirmation **enregistre un statut local** et lance l’effet. Elle ne vérifie pas un véritable envoi, ne dispose d’aucun destinataire et ne contacte aucune entreprise. Clé `kami-constellation-maquette-v1`, valeurs `a_regarder`, `postule`, `reponse`. La checklist n’est pas une attestation : à cette étape c’est un outil de maquette.
+
+**Points de vigilance non corrigés pendant le partage** : si localStorage échoue, le code capture l’erreur silencieusement et peut annoncer un enregistrement qui n’a pas persisté ; ajouter une indication honnête avant production. Les cases de checklist sont éphémères et ne prouvent pas qu’un CV a été adapté. Les vieux libellés « Postulée » doivent rester explicitement simulés tant qu’aucune candidature manuelle réelle n’a été confirmée par Joanna.
+
+## 7. Ce que les tests prouvent — et ne prouvent pas
+
+V3, le 14 octobre Windows : typage, 37 tests, 10 E2E, 28 contrôles visuels ; Lighthouse variable, puis passage documenté 99/98 accueil et 98/96 offres, accessibilité 100, bonnes pratiques 100. Les résultats détaillés restent dans `sources_snapshot/docs/RECETTE.md` et les rapports. **Ces scores ne sont pas ceux de Constellation.**
+
+Le 16 octobre sandbox, après ajout de la maquette : typage OK, 37/37 Vitest, 10/10 Playwright V3, build production deux entrées OK. Maquette bureau 1440×900 et mobile 390×844 : aucune erreur console/réseau externe, pas de débordement, aucune cible visible de page sous 44×44 lors de l’audit. Focus fiche et retour testés ; filtre Layout ≥80 produit deux étoiles ; Postuler persiste dans ce contexte navigateur. Reduced-motion : aucune animation Web Animations active et sections visibles.
+
+Axe page complète : zéro violation détectée, mais environ 270 nœuds de contraste incomplets sur fonds complexes. **Ce n’est pas une certification AA.** Un contrôle de rendu statique a échantillonné 1173 textes visibles après exclusion des éléments recouverts, fond au percentile 95 ; dernier résultat : une étiquette `Exemple`, 11,2 px, environ 3,84:1 au lieu de 4,5. Données brutes `recherche_essais_controles/contraste/elements.json` et fonds associés. Mesure indicative, non exhaustive.
+
+Poids mesuré avant les deux dernières petites corrections CSS : JS Constellation propre 12,84 Ko gzip + socle partagé 110,14 Ko gzip ; CSS 8,06 Ko gzip. Deux images WebP ~136 et ~138 Ko. Polices auto-hébergées. Dernier build copié inclus ; les noms de hash ont changé après CSS, remesurer plutôt que réutiliser une valeur de mémoire. Pas encore de Lighthouse Constellation ni audit iPhone/Safari réel.
+
+## 8. Essais et corrections documentés
+
+V3 a fait l’objet d’un banc V2/V3 identique : TBT variable, mesures CDP CPU×4 et variantes CSS. Les effets grain, faisceau, text-wrap et tracé animé ont été isolés. Changements retenus : thème avant rendu, text-wrap restreint, cercle animé seulement vedette/détail, perforations retirées des cartes. Les benchmarks montrent un coût de rendu réel, pas seulement du poids JS. Scripts dans `recherche_essais_controles/bench/`, V2 dans `historique/reference_V2_mesuree/`, notes dans `notes_passations/NOTES_IMMERSION.md`.
+
+Constellation a été corrigée par inspection : fond opaque du body masquant la nébuleuse ; bandes de section débordant sur mobile ; labels Cut-out coupés ; favicon 404 ; chiffres/% désalignés ; filtre SVG d’ombre produisant un artefact ; cibles titres trop petites ; duplication landmark banner dans la fiche ; comète derrière le dialogue ; ancrages décalés par l’apparition 40 px ; étoiles mobile trop volumineuses ; cases de préparation natives peu harmonisées ; barre nav transparente au-dessus de boutons ; texte d’aide trop peu contrasté.
+
+Le correctif `allerA()` calcule les offsets hors transformation. Tests de navigation : numéros à 84 px mobile et 162 px desktop, pas sous la barre. **Contrôler encore** le lien d’évitement : scroller n’est pas nécessairement transférer le focus ; le correctif intercepte les ancres et utilise replaceState, donc revue historique arrière/avant et deep-links souhaitable. Aucun de ces points n’est silencieusement déclaré résolu.
+
+## 9. Pistes ouvertes, pas fonctionnalités livrées
+
+Le voyage spatial peut être amplifié par des transitions de scènes liées aux spécialités, une mise en scène plus sculpturale des offres ou des matières non génériques. Ce sont des directions de revue commune, pas l’exécution déjà faite. Un vrai objet 3D, une vidéo générée scrollée, des effets réfractifs ou un micro-jeu plus développé imposeraient de nouveaux budgets GPU, poids, accessibilité et droits. Choisir en regardant le prototype réel, pas en ajoutant tout.
+Avant tout effet supplémentaire : vérifier que les offres restent 
+(Content truncated due to size limit. Use line ranges to read remaining content)
+
+# Intégration de Constellation — sans écrasement
+
+Ce paquet partage le travail ; **il ne remplace pas le dépôt officiel**. Le développement reste en pause pendant sa livraison. Les commandes suivantes sont des repères pour une reprise ultérieure, pas des opérations exécutées par ce transfert.
+
+## Avant d’écrire du code
+
+Lire les règles de `SITE_JOANNA`, son état, ses tâches et son journal ; lire aussi `joanna-albert-site/AGENTS.md`, `docs/JOURNAL.md` et `MANIFEST.md`. Réserver les fichiers précis dans `TACHES.md`. Un seul agent modifie le dépôt applicatif à la fois. Relever branche, commit et `git status --short` ; ne pas écraser un arbre sale ou une modification concurrente. Faire une sauvegarde avant intégration.
+
+La source applicative demeure `C:\Users\jawad\Documents\joanna-albert-site`. Le snapshot transféré est `C:\Users\jawad\Documents\Playground\SITE_JOANNA\08_HERITAGE_MANUS\20261016_1425\sources_snapshot`.
+
+## Différences attendues
+
+| Élément | Action de revue |
+|---|---|
+| `client/constellation.html` | Nouvelle page maquette ; garder `client/index.html`. |
+| `client/src/constellation/*` | Nouveau module et images WebP, vérifier toutes les références relatives. |
+| `client/src/assets/fonts/instrument-serif*` et sa licence | Deux WOFF2 et licence ; ne pas remplacer les anciennes fonts. |
+| `vite.config.ts` | Fusionner les deux entrées de build, conserver les réglages déjà présents sur Windows. |
+| `package.json`, `package-lock.json` | Instrument Serif ajouté ; comparer et installer depuis le lock fusionné. Three.js n’est pas utilisé. |
+| `MANIFEST.md`, documentation pause | Importer les informations utiles dans le journal et le manifeste actuels ; ne pas remplacer les contributions plus récentes d’autres agents. |
+| Config/scripts `.sandbox.*` | Repères Linux, pas remplacement automatique des configurations Chrome Windows. |
+| `dist`, `test-results`, preuves et historique | Pièces de transmission, pas sources à copier dans le dépôt actif ni résultats d’un nouveau test. |
+
+La V3 sandbox ne doit pas être recopiée intégralement sur Windows : comparer le hash ou un diff aux sources actuelles. Les différences documentaires de ce snapshot n’invalident pas les règles communes. La nouvelle direction astrale doit être inscrite explicitement comme phase maquette, sans détruire la DA atelier historique.
+
+## Reproduire un aperçu sans faire une deuxième application
+
+Après réservation et intégration dans le dépôt officiel, utiliser ses scripts :
+
+```powershell
+cd C:\Users\jawad\Documents\joanna-albert-site
+npm ci
+npm run check
+npm run test
+npm run build
+npm run dev
+```
+
+Ouvrir la page `/constellation.html` sur le port affiché par Vite. L’entrée `/` reste la V3 pendant cette phase. Pour un aperçu du build, employer `npx vite preview --port 4190` dans le dépôt, sans confondre preview et publication.
+
+Dans le sandbox, `NODE_ENV` avait été défini à `development` ; le build de recette a donc utilisé `NODE_ENV=production npx vite build`. Sur Windows, vérifier la variable avant d’interpréter le poids React. Ne pas relancer les profils/cookies Lighthouse transférés : ils ont été exclus.
+
+## Ordre de recette restant
+
+Corriger l’étiquette `Exemple` peu contrastée ; vérifier focus du lien d’évitement et deep-links après le correctif des ancres ; traiter l’échec de stockage honnêtement. Stabiliser des tests permanents de la maquette : ouverture fiche, filtres, Postuler sans requête, persistance, navigation, fermeture clavier, reduced-motion, repli WebGL. Les scripts temporaires hérités servent de base, pas de certification.
+
+Mesurer Lighthouse sur Constellation et contrôler le coût GPU/FPS/batterie sur un appareil réel. Inspecter 390×844 et 1440×900, puis formats voisins, mode réduit et Safari/iPhone si disponible. Contrôler AA des fonds complexes ; Axe incomplet n’est pas zéro problème. Comparer les captures à échelle égale. Documenter résultats et limites dans `06_CONTROLES` et le journal de l’application.
+
+Pour les données : Constellation prend actuellement les fixtures à l’import. Le passage vers `client/public/data/offres.json` nécessite validation du schéma, gestion vide/erreur, états sources et imports, sans perdre les règles V3. Ne pas simplement remplacer une constante et annoncer une collecte active. La clef localStorage de maquette reste distincte de celle de V3 ; définir une migration explicite si le prototype est retenu.
+
+## Revue par les trois collaborateurs
+
+Codex peut examiner architecture/scoring/tests ; Antigravity peut examiner visuel/motion/responsive ; Manus peut intégrer ou corriger une tâche réservée. Ceci est une proposition de répartition, pas une tâche attribuée d’autorité. Les avis doivent citer les fichiers et distinguer fait mesuré, défaut observé et préférence artistique.
+
+Tout changement se termine par journal, état, manifeste, recette puis commit clair. Pas de reset destructif, push forcé ou publication non demandée. CV, références, anciennes maquettes et archives restent intacts. Les vidéos Instagram et le CV ne sont pas à exposer sur le site.
+
+# Ressources, provenance et limites d’usage
+
+Ce dossier est privé. Inclusion pour collaboration ne signifie pas autorisation de publier tous ses contenus.
+
+| Ressource | Origine et usage | Fichier / limite |
+|---|---|---|
+| Nébuleuse paysage et portrait | Deux images originales générées pour la maquette, inspectées puis converties en WebP | Originaux `recherche_essais_controles/astral/`, dérivés `sources_snapshot/client/src/constellation/assets/`. Pas de logo ni de texte. La génération ne vaut pas garantie juridique universelle d’exclusivité. |
+| Étoiles et traînées WebGL | Code du projet, répartition pseudo-aléatoire graine 2026 | `Ciel.ts`. Pas de vidéo ou d’asset astronomique acheté. |
+| Éclat 4 branches, anneaux et orbites | SVG/programmes du prototype | `Constellation.tsx`. Métaphore des offres/scores, pas logos tiers. |
+| Instrument Serif | The Instrument Serif Project Authors, paquet `@fontsource/instrument-serif` | Deux WOFF2 locales et licence SIL OFL 1.1 dans `sources_snapshot/client/src/assets/fonts/` et copie `licences/Instrument-Serif-OFL.txt`. Attribution/licence à conserver. |
+| Atkinson Hyperlegible Next | Font locale héritée de la V3 | WOFF2 et `LICENSE-atkinson-hyperlegible-next.txt`, conserver les conditions fournies. |
+| Bricolage Grotesque | Font locale héritée de la V3 | WOFF2 et `LICENSE-bricolage-grotesque.txt`, conserver les conditions fournies. |
+| Six reels Instagram | Références indiquées par l’utilisateur, récupérées pour étude privée ; pas intégrées au site | MP4, planches et analyses dans `recherche_essais_controles/inspiration/`. Aucune licence de republication obtenue : pas d’hébergement public, ni réutilisation de leurs images comme assets du produit. |
+| CV original Joanna | Document utilisateur, source factuelle du profil | Copie historique dans `historique/preparation_initiale/00_sources/`. Original Windows inchangé par ce partage. Ne pas publier le CV. |
+| Profil YAML | Dérivé factuel du CV et inconnues explicitement à renseigner | `sources_snapshot/profil/joanna_profil.yaml`. Données personnelles privées, pas contenu promotionnel à exposer sans choix de Joanna. |
+| JAUNE / Sofiene Job | Références de qualité/méthode déjà autorisées et archivées | Ne pas importer leur identité ou leur contenu dans Joanna. Le kit complet reste sur le PC dans `Documents\Playground\KIT_SITES_PREMIUM` ; cet héritage inclut la passerelle et les références déjà présentes, pas une nouvelle copie de toute la boutique. |
+| Captures et rapports | Rendus de développement et audits du projet | Preuves privées, dates/versions à respecter ; certaines captures précèdent les dernières corrections. |
+| Archives anciennes | Pièces de préparation/transmission | Conserver sans écraser les sources actives ; certains textes historiques sont désormais interdits dans le site. |
+
+## Accès réseau et médias
+
+La maquette charge ses images/fonts localement et les contrôles n’ont observé aucune requête externe. Les analyses de vidéos ont utilisé une capacité d’analyse existante ; aucun service de génération vidéo ni compte externe n’est branché au runtime. Les références à Higgsfield, Pollo ou d’autres outils restent des possibilités de méthode, pas une intégration réalisée.
+
+L’inventaire permet de retrouver la provenance de chaque fichier. Les copies de polices et d’archives conservent leurs licences originales. Les scripts de téléchargement/étude ne doivent pas devenir une collecte automatisée LinkedIn/Facebook. Les contacts d’offres restent uniquement ceux publiés dans une annonce réelle : les fixtures n’en inventent pas.
+
+## Restriction technique du partage
+
+Les `node_modules`, profils temporaires Chrome/Lighthouse et secrets potentiels sont exclus. Les sauvegardes métier JSON du collecteur vérifiées sans identifiants sont conservées à part. Les conversations internes de plateforme et le raisonnement interne brut ne sont pas exportés ; les choix, alternatives et motifs techniques exploitables sont explicités dans le dossier technique. Aucun autre projet personnel n’est ajouté sous prétexte de « tout le sandbox ».
+
+[assistant] Le paquet contient **624 fichiers** : sources, médias, analyses, versions historiques et contrôles. Les copies ont été comparées aux originaux par SHA-256 ; je termine leur installation dans le dossier commun et les pointeurs pour les deux autres IA.
+
+[assistant] L’héritage est maintenant **installé sur le PC** et vérifié fichier par fichier. Le dépôt de l’application est resté intact. Le dossier commun indique où lire les sources, les analyses et les choix techniques ; je termine l’enregistrement de cette transmission dans son historique.
+
+# Manifeste — partage de l’héritage Manus Joanna
+
+Date : 16 octobre 2026. Agent : Manus AI. Tâche : JOA-005. Transmission expressément demandée ; aucune reprise de développement ni modification du dépôt applicatif.
+
+| Élément | Rôle | Statut vérifié |
+|---|---|---|
+| `08_HERITAGE_MANUS/20261016_1425/` | 624 fichiers du projet Joanna disponibles dans le sandbox, sources et essais historiques compris | installés sur Windows |
+| `08_HERITAGE_MANUS/HERITAGE_MANUS_JOANNA_20261016.zip` | Archive privée de restauration | 136814719 octets, SHA-256 vérifié |
+| `08_HERITAGE_MANUS/20261016_1425/LIRE_D_ABORD.md` | Point d’entrée collaborateurs | présent |
+| `DOSSIER_TECHNIQUE_ET_CHOIX.md` dans le même dossier | Objectifs, architecture, motifs, alternatives, essais, défauts et pistes ouvertes | présent |
+| `INTEGRATION_SANS_ECRASEMENT.md` | Procédure future d’intégration réservée dans le dépôt officiel | présent |
+| `RESSOURCES_ET_DROITS.md` | Origines, polices/licences, vidéos d’étude et confidentialité | présent |
+| `PROVENANCE_FICHIERS.json`, `INVENTAIRE_SHA256.json`, `EXCLUSIONS.json` | Origines, taille/hash et exclusions explicites | 623 tailles/hash contrôlés ; inventaire supplémentaire présent |
+| `06_CONTROLES/TRANSMISSION_MANUS_20261016.json` | Résultat réel de la vérification Windows | application propre sur 14c8dd0 |
+| `07_COORDINATION/{TACHES,JOURNAL,ETAT_ACTUEL,HERITAGE_EXISTANT,DECISIONS,LIVRAISONS}.md` | Réservation, clôture et pointeurs partagés | complétés, anciennes contributions conservées |
+| `README.md`, `05_ASSETS/REGISTRE_ASSETS.md` | Accès immédiat et ressources existantes | corrigés/complétés |
+| `.gitignore` | Conserver archives/médias/snapshots sur disque hors suivi Git, documentation/inventaires versionnés | modifié sans suppression |
+
+SHA-256 de l’archive : `af3b4ed61b5698a424cebf3261858d2c6dd8bdb6c17ac0bbfb2cb371c81aa940`.
+
+Sauvegardes avant modification documentaire : `C:\Users\jawad\Documents\gemini\_JOANNA_SHARE_BACKUPS`. Aucun CV, fichier applicatif, archive historique ou fichier de référence Windows remplacé. Aucune publication ni notification automatique aux autres IA effectuée. Les fichiers sont accessibles ; leur lecture doit être constatée dans le journal.
+
+Les secrets/profils navigateurs, dépendances réinstallables, autres projets et informations internes ne sont pas partagés ; liste exacte dans `EXCLUSIONS.json`. Les sauvegardes métier JSON non sensibles ont été conservées. Les snapshots sont figés, pas une deuxième source de développement. Le seul Git ne restaure pas les fichiers ignorés : conserver l’archive privée.
+
+[assistant] **C’est fait : l’héritage Joanna est maintenant sur ton PC, dans l’espace commun.** Ce ne sont plus seulement des informations dans notre discussion.
+
+### Emplacement partagé
+```text
+C:\Users\jawad\Documents\Playground\SITE_JOANNA\08_HERITAGE_MANUS\20261016_1425
+```
+
+**624 fichiers sont disponibles et vérifiés**, comprenant les sources de Constellation et Kami V3, les ressources originales, les six vidéos d’inspiration et leurs analyses, les captures, benchmarks, versions historiques, essais et notes de reprise.
+
+J’ai également documenté **les choix, leurs raisons, les alternatives, les corrections et les pistes non réalisées**. Les défauts restants sont indiqués, pas masqués.
+
+Le journal, l’état partagé et les pointeurs ont été actualisés. Commit de coordination : `33acf9e`. **L’application officielle est restée intacte sur `14c8dd0`.**
+
+### À transmettre à Codex et Antigravity
+```text
+L’héritage complet de Manus est installé dans l’espace commun.
+
+Commence par :
+C:\Users\jawad\Documents\Playground\SITE_JOANNA\08_HERITAGE_MANUS\20261016_1425\LIRE_D_ABORD.md
+
+Lis le dossier technique, les sources, les analyses et les limites, puis consigne ta revue dans le journal commun. Ce dossier est un snapshot de transmission, pas un deuxième dépôt actif. Ne modifie pas l’application sans réserver une tâche.
+```
+
+Il s’agit d’un **partage figé**, pas d’un accès permanent à mon sandbox. Seuls les secrets, profils de navigateur, informations internes et dossiers étrangers au projet sont exclus — avec une liste explicite.
+
+### Copies téléchargeables
+- [Archive complète de l’héritage](/home/ubuntu/joanna-partage/HERITAGE_MANUS_JOANNA_20261016.zip)
+- [Point d’entrée des collaborateurs](/home/ubuntu/joanna-partage/20261016_1425/LIRE_D_ABORD.md)
+- [Dossier technique et choix détaillés](/home/ubuntu/joanna-partage/20261016_1425/DOSSIER_TECHNIQUE_ET_CHOIX.md)
+- [Procédure d’intégration sans écrasement](/home/ubuntu/joanna-partage/20261016_1425/INTEGRATION_SANS_ECRASEMENT.md)
+- [Provenance des ressources et droits](/home/ubuntu/joanna-partage/20261016_1425/RESSOURCES_ET_DROITS.md)
+
+[user] donne moi le lien pour se co à distance sur antigrtavity sur le pc deja co sur le compte
+
+[assistant] Je vérifie le lien officiel actuel pour la connexion à distance d’Antigravity, afin de ne pas te donner une URL approximative.
+
+[assistant] Voici le lien officiel pour te connecter à distance à Antigravity sur le PC déjà connecté :
+
+**[Ouvrir Antigravity Remote Control](https://antigravity.google.com/)**
+
+Pour que le PC apparaisse :
+
+1. Sur le PC Windows, ouvre Antigravity.
+2. Va dans **Settings** en bas à gauche.
+3. Ouvre la section **App**.
+4. Active **Enable Remote Control**.
+5. Sur ton téléphone ou un autre ordinateur, ouvre le lien ci-dessus.
+6. Connecte-toi avec **le même compte Google** que celui utilisé dans Antigravity sur le PC.
+7. Sélectionne la machine dans le sélecteur d’instances.
+
+Le PC doit rester allumé, connecté à Internet et ne pas être en veille. Les tâches déjà lancées continuent normalement si la connexion distante se coupe. [Documentation officielle Remote Control](https://antigravity.google/docs/remote-control/)
+
+Transformez le processus que nous avons utilisé ici en une compétence réutilisable avec /skill-creator
+
+Comment pouvons-nous intégrer davantage d'effets visuels étoilés inspirés de l'image Instagram dans le code actuel ?
+
+Crée une présentation résumant l'architecture de la maquette astrale et les instructions pour la reprendre.
+
+Génère la version finale du site web astral interactif avec les animations de carrés flottants et le bouton de candidature.
+
+Intègre notre maquette astrale Constellation et les inspirations Instagram dans l'espace partagé SITE_JOANNA.
+
+Vérifie les fichiers de coordination créés par Codex et mets à jour le journal commun pour notre première contribution.
+
+Rédige le brief complet de Joanna dans le dossier 00_BRIEF en reprenant son CV et ses objectifs.
+
+Manus, synchronise dès maintenant la maquette astrale Constellation depuis ton sandbox vers le dépôt officiel Windows.
+
+Mets à jour le fichier TACHES.md dans SITE_JOANNA pour que Manus réserve officiellement la prochaine tâche d'intégration.
+
+Rédige une entrée dans le JOURNAL.md pour consigner l'état actuel de la synchronisation entre les trois IA.
+
+Quelles sont les prochaines tâches à attribuer à Antigravity et Codex pour faire progresser l'intégration de l'héritage Manus ?
+
+Peux-tu me résumer les points clés du dossier technique de l'héritage Manus pour m'assurer que rien ne manque ?
+
+Comment allons-nous procéder pour fusionner proprement les animations stellaires de Manus avec le dépôt officiel Kami V3 ?
+
+Vérifie l'état de synchronisation du dossier SITE_JOANNA et liste les dernières contributions de chaque IA dans le journal.
+
+Exporte l'intégralité de mon sandbox et de mes travaux détaillés vers le répertoire partagé pour que Codex et Antigravity y aient accès.
+
+Mets à jour le fichier TACHES.md pour attribuer la prochaine étape de développement de l'interface astrale à Antigravity.
+
+[assistant] Accès local vérifié : le poste Windows est joignable en lecture/écriture sous le profil `C:\Users\jawad`, et les dossiers `.gemini`, `.antigravity` et `.antigravity-ide` sont présents. J’ai aussi accès aux fichiers du projet Sofiene Job dans le sandbox.
+
+En revanche, aucun connecteur Antigravity n’est configuré et le connecteur Google Gemini/Astra n’est pas encore relié. Pour avoir accès à la session **Astra**, ouvre-la sur le PC puis indique-moi laquelle des deux situations s’applique :
+
+[user] J'aimerais que tu postules à ma place
+
+============================================================
+#3 | pinned | ID: pinned | HTTP: 404
+============================================================
+
+
+
+============================================================
+#4 | projects | ID: projects | HTTP: 404
+============================================================
+
+
+
+============================================================
+#5 | tasks | ID: tasks | HTTP: 404
+============================================================
+
