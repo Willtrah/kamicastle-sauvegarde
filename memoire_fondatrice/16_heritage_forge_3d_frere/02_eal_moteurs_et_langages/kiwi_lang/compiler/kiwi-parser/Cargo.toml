@@ -1,0 +1,10 @@
+[package]
+name = "kiwi-parser"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+kiwi-lexer = { path = "../kiwi-lexer" }
+kiwi-ast = { path = "../kiwi-ast" }

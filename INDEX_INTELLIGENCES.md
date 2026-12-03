@@ -155,6 +155,24 @@ flowchart TD
 
 ---
 
+### 14. 📚 `14_grande_bibliotheque` — La Grande Bibliothèque (Gate of Babylon)
+*L'index inter-intelligences vérifié et les ouvrages interactifs autonomes hors-ligne :*
+- 🧭 **Index Machine & Schéma** : [`bibliotheque_index.json`](./memoire_fondatrice/14_grande_bibliotheque/bibliotheque_index.json), [`gate_of_babylon.mjs`](./memoire_fondatrice/14_grande_bibliotheque/gate_of_babylon.mjs), [`README.md`](./memoire_fondatrice/14_grande_bibliotheque/README.md).
+- 📘 **Ouvrage #01 (`matieres_lumiere`)** : [`Ouvrage_01_Liquid_Glass.html`](./memoire_fondatrice/14_grande_bibliotheque/ouvrages/01_liquid_glass/Ouvrage_01_Liquid_Glass.html) (Liquid Glass & Verre Vivant).
+- 📗 **Ouvrage #02 (`geometrie_pliage`)** : [`Ouvrage_02_Atlas_3D_Intelligences.html`](./memoire_fondatrice/14_grande_bibliotheque/ouvrages/02_atlas_threejs_intelligences/Ouvrage_02_Atlas_3D_Intelligences.html) (Atlas 3D Three.js, Pliage Origami & Intelligences / Sélection 99).
+- 📙 **Ouvrage #03 (`animation_24ips`)** : [`Ouvrage_03_Forge_3D_VFX_Cinematique.html`](./memoire_fondatrice/14_grande_bibliotheque/ouvrages/03_forge_3d_vfx_cinematique/Ouvrage_03_Forge_3D_VFX_Cinematique.html) (Forge Procédurale 3D, VFX Temps Réel & Cinématique — issu du Secteur 16).
+
+---
+
+### 16. 🛠️ `16_heritage_forge_3d_frere` — Héritage Forge 3D, VFX, Moteurs & Jeux (PC Local & Jotarokujo749)
+*Sélection assainie des créations 3D, Blender, VFX, moteurs Rust/Three.js, compilateur Kiwi Lang et jeux tirés des sessions Antigravity & Codex locales + audit des dépôts `Jotarokujo749` :*
+- 📜 **Carte & Mode d'Emploi** : [`README.md`](./memoire_fondatrice/16_heritage_forge_3d_frere/README.md) & [`INVENTAIRE_JOTAROKUJO749_ET_DISCUSSIONS.md`](./memoire_fondatrice/16_heritage_forge_3d_frere/04_sources_antigravity_codex_github/INVENTAIRE_JOTAROKUJO749_ET_DISCUSSIONS.md).
+- 🌐 **Pour L'Archipel (`01_archipel_pipeline_3d/`)** : skill `V4 — WORLD FORGE` (`game-assets-3d-local/`), revue multi-agents par 3 groupes (`atlas_agent_review_and_changes.md`), `AgentRemoteConsole.tsx` et modules Rust (`nexus_desktop_rust/`).
+- ⚙️ **Pour EAL (`02_eal_moteurs_et_langages/`)** : compilateur `kiwi_lang` (Rust EBNF/lexer/parser/sema/eval), moteur 3D Rust `bon_horror_engine` (Macroquad + OBJ + FFI DLL), backend `vfx_forge_ai_backend` (hors-ligne + Ollama) et noyaux C++/Rust (`anim_engine_cpp_rust/`).
+- 🎮 **Pour KAMI & Atelier de Joanna (`03_kami_forge_3d_vfx_et_jeux/`)** : *La Chambre des marées 3D* (`la_chambre_des_marees_3d/`), Studio d'animation biomécanique (`atelier_animation_ia/`), plaines *Britannia V2*, Sanctuaire Flottant 5 portails, *Atlas 20 maps RPG*, Sculpt + PBR Sobel *Le Veilleur*, 40 flipbooks 120 i/s (`AnimeVFXPack`), 13 systèmes Three.js (`threejs_vfx_engine`), GLB VFX animés, contrôleur Godot 4 `NyoiboController.gd`, *100 épées d'anime* et `spectralab/`.
+
+---
+
 ## 🧭 Guide de Navigation pour les Agents IA
 - Pour toute question de **philosophie et serment** : lire `01_loi_et_nexus/S__NEXUS_Loi_Fondatrice.txt`.
 - Pour toute question sur **la muse Joanna et la modélisation de ses 4 avatars (Original 2D, Genesis 3D, Paper Bêta, Nexus Cosmique)** : consulter le Secteur 10 [`memoire_fondatrice/10_incarnation_joanna/CHARTE_AVATAR_JOANNA_4_DIMENSIONS.md`](./memoire_fondatrice/10_incarnation_joanna/CHARTE_AVATAR_JOANNA_4_DIMENSIONS.md).
@@ -166,4 +184,6 @@ flowchart TD
 - Pour toute question sur **les 623 réels Instagram et les compétences techniques** : consulter `08_heritage_claude_fable/08_tresors_623_reels_et_skills/BIBLIOTHEQUE_SKILLS.md`.
 - Pour toute question sur **l'intégration 3D KAMI BÊTA, Godot 4.x et les shaders** : consulter `06_forge_3d_et_interfaces/Passation_Genesis.json`, `art.py`, `07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md` et les scripts d'Astra (`player.gd`, `cadence.mjs`, `plier_oiseau.py`).
 - Pour toute question sur **le profil d'animatrice 2D et les critères studio** : consulter `07_cinematiques_et_laboratoire_visuel/02_sakuga_et_decoupage_24ips.md`.
+- Pour toute question sur **la Grande Bibliothèque (Ouvrages 01 à 03, Gate of Babylon)** : consulter [`14_grande_bibliotheque/README.md`](./memoire_fondatrice/14_grande_bibliotheque/README.md) et `node memoire_fondatrice/14_grande_bibliotheque/gate_of_babylon.mjs check`.
+- Pour toute question sur **l'héritage 3D/VFX/Jeux/Compilateur du petit frère (L'Archipel, EAL, KAMI)** : consulter [`16_heritage_forge_3d_frere/README.md`](./memoire_fondatrice/16_heritage_forge_3d_frere/README.md) et [`Ouvrage_03_Forge_3D_VFX_Cinematique.html`](./memoire_fondatrice/14_grande_bibliotheque/ouvrages/03_forge_3d_vfx_cinematique/Ouvrage_03_Forge_3D_VFX_Cinematique.html).
 - Si un modèle rencontre un avertissement de limite de taille : **toujours utiliser la version présente dans `archives/fragments/` ou les fichiers suffixés `_partXX.txt`**.

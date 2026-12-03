@@ -1,0 +1,22 @@
+[package]
+name = "kiwi-eval"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+kiwi-lexer = { path = "../kiwi-lexer" }
+kiwi-ast = { path = "../kiwi-ast" }
+kiwi-obf = { path = "../../obfuscation/kiwi-obf" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+regex = "1.10"
+sha2 = "0.10"
+ureq = { version = "2.9", default-features = false }
+minifb = "0.29.0"
+image = { version = "0.24.9", default-features = false, features = ["png", "jpeg"] }
+
+[dev-dependencies]
+kiwi-parser = { path = "../kiwi-parser" }

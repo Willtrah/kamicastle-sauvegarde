@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "map_id": "example_replace_me",
+  "seed": 42,
+  "units": "meters",
+  "coordinate_system": "Blender Z-up source",
+  "engine": "unknown",
+  "bounds": {"min": [0, 0, 0], "max": [64, 64, 20]},
+  "assets": [],
+  "cells": [],
+  "zones": [],
+  "connections": [],
+  "markers": [],
+  "budgets": {"status": "provisional", "target_fps": 60},
+  "tests": {"visual": "not_tested", "engine": "not_tested", "navigation": "not_tested"}
+}

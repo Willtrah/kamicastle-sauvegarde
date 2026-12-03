@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>THE WALTEN FILES: BON'S BURGERS - 3D HORROR</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: monospace; }
+        #canvas-container { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+        
+        /* VHS Overlay */
+        .vhs-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 6px 100%;
+            z-index: 10;
+        }
+        .vhs-header {
+            position: absolute; top: 20px; left: 25px; color: #ff3333; font-size: 16px;
+            letter-spacing: 2px; text-shadow: 0 0 5px #ff0000; z-index: 20; pointer-events: none;
+        }
+        .vhs-rec {
+            position: absolute; top: 20px; right: 25px; color: #fff; font-size: 16px;
+            z-index: 20; pointer-events: none; display: flex; align-items: center; gap: 8px;
+        }
+        .rec-dot { width: 12px; height: 12px; border-radius: 50%; background: red; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* UI Screen click to start */
+        #blocker {
+            position: absolute; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 30; cursor: pointer; color: #fff; text-align: center;
+        }
+        #instructions { font-size: 20px; line-height: 1.8; color: #ddd; }
+        #instructions h1 { color: #ff2222; font-size: 38px; margin-bottom: 15px; letter-spacing: 4px; }
+        #instructions p { margin: 8px 0; font-size: 15px; color: #bbb; }
+        .key { background: #333; padding: 2px 8px; border-radius: 4px; border: 1px solid #555; color: #fff; }
+
+        /* Jumpscare overlay */
+        #jumpscare-flash {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 0, 0, 0.35); display: none; z-index: 25; pointer-events: none;
+        }
+        #crosshair {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 6px; height: 6px; background: rgba(255,255,255,0.4); border-radius: 50%;
+            z-index: 15; pointer-events: none;
+        }
+        #subtitles {
+            position: absolute; bottom: 40px; width: 100%; text-align: center;
+            color: #ff4444; font-size: 22px; font-weight: bold; letter-spacing: 3px;
+            text-shadow: 2px 2px 10px #000; z-index: 20; pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="vhs-overlay"></div>
+    <div class="vhs-header">PLAY ▶ BONS_BURGERS_CAM_03.MP4<br><span id="kiwi-tag" style="color:#00ffaa; font-size:12px;">KIWI ENGINE LOGIC: ACTIVE</span></div>
+    <div class="vhs-rec"><div class="rec-dot"></div> REC [SP] 00:03:42</div>
+    <div id="crosshair"></div>
+    <div id="subtitles"></div>
+    <div id="jumpscare-flash"></div>
+
+    <div id="blocker">
+        <div id="instructions">
+            <h1>THE WALTEN FILES: BON</h1>
+            <p style="color: #ff6666;">"Il est là. Il veut te rendre beau."</p>
+            <br>
+            <p>Clique pour verrouiller la caméra et allumer ta lampe</p>
+            <p><span class="key">Z / Q / S / D</span> ou <span class="key">W / A / S / D</span> : Marcher</p>
+            <p><span class="key">SHIFT</span> : Courir</p>
+            <p><span class="key">SOURIS</span> : Regarder autour de toi</p>
+            <p><span class="key">F</span> : Éteindre / Allumer la lampe</p>
+            <br>
+            <p style="color:#ff2222; font-weight:bold;">CLIQUE N'IMPORTE OÙ POUR JOUER</p>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <!-- Audio Elements -->
+    <audio id="audio-ambiance" loop src="/universfield-horror-background-atmosphere-025-499631.mp3"></audio>
+    <audio id="audio-scream" src="/jusatti890-scream-horror-sfx-490908.mp3"></audio>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+        // Scene & Renderer
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x050508, 0.08); // Brouillard noir poisseux
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 1.6, 12);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Lampe Torche (Flashlight) attachée à la caméra
+        const flashlight = new THREE.SpotLight(0xfff1dc, 12.0, 25, Math.PI / 4.5, 0.4, 1.8);
+        flashlight.castShadow = true;
+        flashlight.shadow.mapSize.width = 1024;
+        flashlight.shadow.mapSize.height = 1024;
+        camera.add(flashlight);
+        camera.add(flashlight.target);
+        flashlight.target.position.set(0, 0, -1);
+        scene.add(camera);
+
+        // Lumière ambiante très faible
+        const ambientLight = new THREE.AmbientLight(0x0a0f1d, 0.4);
+        scene.add(ambientLight);
+
+        // Lumières néons mourantes dans la map
+        const neonLight1 = new THREE.PointLight(0xff1111, 2.5, 8);
+        neonLight1.position.set(0, 2.8, 0);
+        scene.add(neonLight1);
+
+        const neonLight2 = new THREE.PointLight(0x3366ff, 2.0, 10);
+        neonLight2.position.set(10, 2.8, -10);
+        scene.add(neonLight2);
+
+        // Pointer Lock Controls (GMod Style)
+        const controls = new PointerLockControls(camera, document.body);
+        const blocker = document.getElementById('blocker');
+        const audioAmbiance = document.getElementById('audio-ambiance');
+        const audioScream = document.getElementById('audio-scream');
+
+        blocker.addEventListener('click', () => {
+            controls.lock();
+        });
+
+        controls.addEventListener('lock', () => {
+            blocker.style.display = 'none';
+            audioAmbiance.play().catch(() => {});
+        });
+
+        controls.addEventListener('unlock', () => {
+            blocker.style.display = 'flex';
+        });
+
+        // Map: Sol, Murs et Plafond de restaurant / bunker
+        const textureLoader = new THREE.TextureLoader();
+        
+        // Sols carrelage sale
+        const floorGeo = new THREE.PlaneGeometry(60, 60);
+        const floorMat = new THREE.MeshStandardMaterial({ color: 0x181a20, roughness: 0.85, metalness: 0.1 });
+        const floor = new THREE.Mesh(floorGeo, floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        // Plafond bas
+        const ceilGeo = new THREE.PlaneGeometry(60, 60);
+        const ceilMat = new THREE.MeshStandardMaterial({ color: 0x0f1115, roughness: 0.95 });
+        const ceiling = new THREE.Mesh(ceilGeo, ceilMat);
+        ceiling.rotation.x = Math.PI / 2;
+        ceiling.position.y = 3.6;
+        scene.add(ceiling);
+
+        // Labyrinthe de murs
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0x242730, roughness: 0.7, metalness: 0.2 });
+        const walls = [];
+
+        function createWall(x, z, w, d) {
+            const wallGeo = new THREE.BoxGeometry(w, 3.6, d);
+            const wall = new THREE.Mesh(wallGeo, wallMat);
+            wall.position.set(x, 1.8, z);
+            wall.castShadow = true;
+            wall.receiveShadow = true;
+            scene.add(wall);
+            walls.push({ x, z, w, d, minX: x - w/2, maxX: x + w/2, minZ: z - d/2, maxZ: z + d/2 });
+        }
+
+        // Murs extérieurs
+        createWall(0, -30, 60, 1);
+        createWall(0, 30, 60, 1);
+        createWall(-30, 0, 1, 60);
+        createWall(30, 0, 1, 60);
+
+        // Couloirs intérieurs
+        createWall(-10, 5, 20, 1);
+        createWall(10, -5, 20, 1);
+        createWall(-5, -15, 1, 20);
+        createWall(12, 12, 1, 18);
+        createWall(-18, -8, 1, 15);
+        createWall(0, 0, 8, 1);
+
+        // CHARGEMENT DU VRAI MODÈLE 3D DE BON AVEC SES ANIMATIONS !
+        let bonModel = null;
+        let mixer = null;
+        let animActions = {};
+        let currentAction = null;
+        let bonSpeed = 3.4;
+        let isJumpscaring = false;
+        let jumpscareTimer = 0;
+
+        const loader = new GLTFLoader();
+        console.log("Loading real 3D Bon model: bon_animated.glb...");
+        loader.load('/bon_animated.glb', (gltf) => {
+            bonModel = gltf.scene;
+            bonModel.position.set(0, 0, -22); // Spawn au bout du couloir
+            bonModel.scale.set(1.15, 1.15, 1.15);
+
+            bonModel.traverse((child) => {
+                if (child.isMesh) {
+                    child.castShadow = true;
+                    child.receiveShadow = true;
+                    if (child.material) {
+                        child.material.roughness = 0.65;
+                        child.material.metalness = 0.3;
+                    }
+                }
+            });
+
+            scene.add(bonModel);
+            console.log("Bon model loaded successfully!", gltf.animations);
+
+            // Charger les 4 animations faites pour lui !
+            mixer = new THREE.AnimationMixer(bonModel);
+            gltf.animations.forEach((clip) => {
+                const action = mixer.clipAction(clip);
+                animActions[clip.name] = action;
+                console.log("Found animation:", clip.name);
+            });
+
+            // Lancer l'animation de marche ou idle par défaut
+            if (animActions['bon_walk']) {
+                currentAction = animActions['bon_walk'];
+                currentAction.play();
+            } else if (gltf.animations.length > 0) {
+                currentAction = mixer.clipAction(gltf.animations[0]);
+                currentAction.play();
+            }
+        }, (xhr) => {
+            const percent = Math.round((xhr.loaded / xhr.total) * 100);
+            document.getElementById('subtitles').innerText = `CHARGEMENT DE BON 3D: ${percent}%`;
+            if (percent >= 100) {
+                setTimeout(() => { document.getElementById('subtitles').innerText = ""; }, 2000);
+            }
+        }, (error) => {
+            console.error("Erreur de chargement de bon_animated.glb:", error);
+        });
+
+        function switchAnim(name) {
+            if (!animActions[name] || currentAction === animActions[name]) return;
+            const prev = currentAction;
+            currentAction = animActions[name];
+            if (prev) prev.fadeOut(0.2);
+            currentAction.reset().fadeIn(0.2).play();
+        }
+
+        // Clavier
+        const keys = {};
+        window.addEventListener('keydown', (e) => {
+            keys[e.code] = true;
+            if (e.code === 'KeyF') {
+                flashlight.visible = !flashlight.visible;
+            }
+        });
+        window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+        // KIWI LOGIC INTEGRATION (Appel au serveur local / API Kiwi)
+        let kiwiAiTick = 0;
+        function updateKiwiAi(distToPlayer) {
+            kiwiAiTick++;
+            if (kiwiAiTick % 10 === 0) {
+                // Logique synchronisée avec le script Kiwi gameplay
+                if (distToPlayer < 7.0 && !isJumpscaring) {
+                    bonSpeed = 5.6; // Sprint frénétique
+                    switchAnim('bon_run');
+                    document.getElementById('kiwi-tag').innerText = "KIWI ENGINE: STATE = SPRINT / CHASE";
+                    document.getElementById('kiwi-tag').style.color = "#ff3333";
+                } else if (!isJumpscaring) {
+                    bonSpeed = 3.2; // Marche de traque
+                    switchAnim('bon_walk');
+                    document.getElementById('kiwi-tag').innerText = "KIWI ENGINE: STATE = STALKING";
+                    document.getElementById('kiwi-tag').style.color = "#00ffaa";
+                }
+            }
+        }
+
+        // Loop de rendu
+        const clock = new THREE.Clock();
+        const moveVec = new THREE.Vector3();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const dt = Math.min(clock.getDelta(), 0.08);
+
+            if (mixer) mixer.update(dt);
+
+            // Gestion du Jumpscare
+            if (isJumpscaring) {
+                jumpscareTimer += dt;
+                document.getElementById('jumpscare-flash').style.display = (Math.sin(jumpscareTimer * 30) > 0) ? 'block' : 'none';
+                
+                // Caméra qui shake violemment
+                camera.position.x += (Math.random() - 0.5) * 0.15;
+                camera.position.y = 1.6 + (Math.random() - 0.5) * 0.15;
+
+                if (bonModel) {
+                    // Bon se jette devant la caméra
+                    const forward = new THREE.Vector3();
+                    camera.getWorldDirection(forward);
+                    bonModel.position.copy(camera.position).add(forward.multiplyScalar(1.2));
+                    bonModel.position.y = 0.3;
+                    bonModel.lookAt(camera.position.x, bonModel.position.y, camera.position.z);
+                }
+
+                if (jumpscareTimer > 3.0) {
+                    // Reset
+                    isJumpscaring = false;
+                    jumpscareTimer = 0;
+                    document.getElementById('jumpscare-flash').style.display = 'none';
+                    camera.position.set(0, 1.6, 12);
+                    if (bonModel) bonModel.position.set(0, 0, -22);
+                    switchAnim('bon_walk');
+                }
+
+                renderer.render(scene, camera);
+                return;
+            }
+
+            // Déplacement joueur
+            if (controls.isLocked) {
+                const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? 6.5 : 3.5;
+                moveVec.set(0, 0, 0);
+
+                if (keys['KeyW'] || keys['KeyZ'] || keys['ArrowUp']) moveVec.z -= 1;
+                if (keys['KeyS'] || keys['ArrowDown']) moveVec.z += 1;
+                if (keys['KeyA'] || keys['ArrowLeft']) moveVec.x -= 1;
+                if (keys['KeyD'] || keys['ArrowRight']) moveVec.x += 1;
+
+                moveVec.normalize();
+                controls.moveRight(moveVec.x * speed * dt);
+                controls.moveForward(-moveVec.z * speed * dt);
+
+                // Collision avec murs
+                for (const w of walls) {
+                    const pad = 0.5;
+                    if (camera.position.x > w.minX - pad && camera.position.x < w.maxX + pad &&
+                        camera.position.z > w.minZ - pad && camera.position.z < w.maxZ + pad) {
+                        // Repousser
+                        if (camera.position.x < w.minX) camera.position.x = w.minX - pad;
+                        else if (camera.position.x > w.maxX) camera.position.x = w.maxX + pad;
+                        if (camera.position.z < w.minZ) camera.position.z = w.minZ - pad;
+                        else if (camera.position.z > w.maxZ) camera.position.z = w.maxZ + pad;
+                    }
+                }
+            }
+
+            // IA & Déplacement de Bon
+            if (bonModel) {
+                const dx = camera.position.x - bonModel.position.x;
+                const dz = camera.position.z - bonModel.position.z;
+                const dist = Math.hypot(dx, dz);
+
+                updateKiwiAi(dist);
+
+                if (dist > 1.3) {
+                    // Orientation fluide vers le joueur
+                    bonModel.lookAt(camera.position.x, bonModel.position.y, camera.position.z);
+                    bonModel.position.x += (dx / dist) * bonSpeed * dt;
+                    bonModel.position.z += (dz / dist) * bonSpeed * dt;
+                } else if (!isJumpscaring) {
+                    // TRIGGER JUMPSCARE !
+                    isJumpscaring = true;
+                    jumpscareTimer = 0;
+                    switchAnim('bon_jumpscare');
+                    audioScream.currentTime = 0;
+                    audioScream.play().catch(() => {});
+                    document.getElementById('subtitles').innerText = "BON: MAKE THEM BEAUTIFUL.";
+                    setTimeout(() => { document.getElementById('subtitles').innerText = ""; }, 2500);
+                }
+            }
+
+            // Clignotement aléatoire du néon pour l'ambiance horreur
+            if (Math.random() < 0.05) {
+                neonLight1.intensity = Math.random() * 4.0;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

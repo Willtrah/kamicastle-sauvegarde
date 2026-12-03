@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03090b">
+  <title>La Chambre des marées — Saint-Lazare</title>
+  <link rel="stylesheet" href="./game.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="game-frame">
+    <canvas id="viewport" aria-label="Vue 3D de la station Saint-Lazare"></canvas>
+    <div id="look-grade"></div><div id="grain"></div><div id="scanlines"></div><div id="vignette"></div>
+    <section id="title-screen" class="screen">
+      <div class="title-copy">
+        <div class="eyebrow"><span class="dot"></span> STATION SAINT-LAZARE · −84 M · ATLANTIQUE NORD</div>
+        <h1>LA CHAMBRE<br><em>DES MARÉES</em></h1>
+        <p>La tempête a coupé les balises.<br>La radio, elle, continue de parler.</p>
+        <button id="start" class="primary" disabled>CHARGEMENT DE LA STATION…</button>
+        <div id="load-status" class="load-status">Assemblage du monde 3D</div>
+        <div class="menu-foot">CLAVIER + SOURIS · ÉCOUTE AU CASQUE RECOMMANDÉE</div>
+      </div>
+      <div class="title-mark">DOSSIER<br><b>04 / 1987</b></div>
+    </section>
+    <section id="pause-screen" class="screen hidden">
+      <div class="modal">
+        <div class="eyebrow">ENREGISTREMENT SUSPENDU · 02:17</div>
+        <h2>Écoute.</h2>
+        <p>Le grondement continue derrière les murs.</p>
+        <button id="resume" class="primary">REPRENDRE</button>
+      </div>
+    </section>
+    <section id="ending-screen" class="screen hidden">
+      <div class="modal">
+        <div class="eyebrow">TRANSDUCTEURS SYNCHRONISÉS · LIAISON SURFACE OUVERTE</div>
+        <h2>Que doit entendre le monde&nbsp;?</h2>
+        <p>Une respiration passe dans le casque. Tu reconnais chaque pause.</p>
+        <div class="choices">
+          <button class="choice" data-ending="broadcast"><b>TRANSMETTRE</b><span>Faire remonter l’archive, avec tout ce qu’elle contient.</span></button>
+          <button class="choice" data-ending="silence"><b>COUPER</b><span>Laisser la mer garder ce qu’elle a pris.</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="result-screen" class="screen hidden">
+      <div class="modal">
+        <div class="eyebrow" id="result-kicker">ENREGISTREMENT TERMINÉ</div>
+        <h2 id="result-title">La surface répond.</h2>
+        <p id="result-copy"></p>
+        <button id="restart" class="primary">RECOMMENCER LA PLONGÉE</button>
+      </div>
+    </section>
+    <div id="hud" class="hidden">
+      <header class="mission">
+        <div class="eyebrow">SAINT-LAZARE <span class="divider">/</span> NIVEAU −3</div>
+        <h2 id="objective">Récupérer le fusible de secours</h2>
+        <p id="mission-text">L’armoire de maintenance est ouverte, au nord-ouest.</p>
+        <div id="progress" class="progress"></div>
+      </header>
+      <aside class="right-hud">
+        <div class="tide-label">MARÉE HAUTE DANS</div>
+        <div id="timer" class="timer">— — : — —</div>
+        <div class="tide-line"><div id="tide-fill"></div></div>
+        <div id="map-panel" class="map-panel">
+          <div class="map-label">PLAN DE LA STATION <span>M</span></div>
+          <canvas id="map" width="210" height="128"></canvas>
+        </div>
+      </aside>
+      <div id="crosshair"><i></i><b></b></div>
+      <div id="interaction" class="interaction"></div>
+      <div id="subtitle" class="subtitle"></div>
+      <div id="warning" class="warning"></div>
+      <div class="bottom-left">
+        <div class="battery-head"><span>LAMPE TORCHE</span><b id="battery-label">82%</b></div>
+        <div class="bar"><span id="battery-fill"></span></div>
+        <div id="breath" class="breath"></div>
+      </div>
+      <div id="tuning" class="tuning hidden">
+        <div class="eyebrow">BALISE HYDROACOUSTIQUE · SYNCHRONISATION</div>
+        <h3 id="tuning-name">Accorder le signal</h3>
+        <p>Appuie sur E quand l’impulsion traverse la zone claire.</p>
+        <div class="tuning-track"><span class="good-zone"></span><span id="needle"></span></div>
+        <div id="pips" class="pips"><i></i><i></i><i></i></div>
+        <div id="tuning-feedback">Écoute le rythme…</div>
+      </div>
+      <div id="damage" class="damage"></div>
+    </div>
+    <div id="flash" class="flash hidden"></div>
+    <div id="help" class="help hidden">WASD DÉPLACER · SOURIS REGARDER · E INTERAGIR · F LAMPE · MAJ COURIR · C S’ACCROUPIR · G RETENIR SON SOUFFLE · M PLAN · ÉCHAP PAUSE</div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

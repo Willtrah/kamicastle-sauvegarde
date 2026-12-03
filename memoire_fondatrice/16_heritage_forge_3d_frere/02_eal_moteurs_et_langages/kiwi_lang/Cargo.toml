@@ -1,0 +1,19 @@
+[workspace]
+members = [
+    "compiler/kiwi-lexer",
+    "compiler/kiwi-ast",
+    "compiler/kiwi-parser",
+    "compiler/kiwi-sema",
+    "compiler/kiwi-eval",
+    "tools/kiwi-cli",
+    "tools/kiwi-cdylib-stub",
+    "obfuscation/kiwi-obf",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+authors = ["Kiwi Language Core Team"]
+license = "MIT OR Apache-2.0"
+description = "Kiwi — practical general-purpose programming language and toolchain"

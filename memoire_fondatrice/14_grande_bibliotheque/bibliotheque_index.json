@@ -1,11 +1,11 @@
 {
   "schema": "1.0.0",
   "mission": "002_GRANDE_BIBLIOTHEQUE",
-  "mis_a_jour": "2026-12-02",
+  "mis_a_jour": "2026-12-03",
   "responsable": "Google Antigravity",
   "rayonnages": [
     { "id": "matieres_lumiere", "titre": "Matières & Lumière", "etat": "actif", "nb_ouvrages": 1 },
-    { "id": "animation_24ips", "titre": "Animation 24 i/s & Sakuga", "etat": "planifie", "nb_ouvrages": 0 },
+    { "id": "animation_24ips", "titre": "Animation 24 i/s & Sakuga", "etat": "actif", "nb_ouvrages": 1 },
     { "id": "geometrie_pliage", "titre": "Géométrie, Pliage & 3D", "etat": "actif", "nb_ouvrages": 1 },
     { "id": "interactions", "titre": "Interactions & Cinématique UI", "etat": "planifie", "nb_ouvrages": 0 },
     { "id": "personnages", "titre": "Personnages & Incarnation", "etat": "planifie", "nb_ouvrages": 0 },
@@ -40,6 +40,20 @@
         "liseuse_interactive": "ouvrages/02_atlas_threejs_intelligences/Ouvrage_02_Atlas_3D_Intelligences.html"
       },
       "tags": ["threejs", "webgpu", "vgpu", "orbitwell", "origami", "foldwell", "shattered-glass", "ink-dragon", "cosmic-bloom", "reanimate", "infinity", "llama-modchip", "selection-99"]
+    },
+    {
+      "id": "03-forge-3d-vfx-cinematique",
+      "version": "1.0.0",
+      "titre": "Forge Procédurale 3D, VFX Temps Réel & Cinématique",
+      "sous_titre": "Du terrain FBM Britannia au sculpt PBR Sobel, aux 40 flipbooks 120 i/s, à La Chambre des marées 3D et aux contrôleurs Godot 4",
+      "rayonnage": "animation_24ips",
+      "statut": "prototype_verifie",
+      "fichiers": {
+        "donnees": "ouvrages/03_forge_3d_vfx_cinematique/ouvrage.json",
+        "markdown": "ouvrages/03_forge_3d_vfx_cinematique/OUVRAGE_03_FORGE_3D_VFX_CINEMATIQUE.md",
+        "liseuse_interactive": "ouvrages/03_forge_3d_vfx_cinematique/Ouvrage_03_Forge_3D_VFX_Cinematique.html"
+      },
+      "tags": ["world-forge", "glb", "fbm", "britannia", "sobel-pbr", "veilleur", "flipbook", "120fps", "vfx-forge-ai", "unrealbloompass", "chambre-des-marees", "spotlight", "aabb", "nyoibo", "godot4", "kiwi-lang", "secteur-16"]
     }
   ],
   "gate_of_babylon_techniques": [
@@ -168,6 +182,69 @@
       "source_provenance": "ouvrages/02_atlas_threejs_intelligences/atlas-engine.mjs + synchopate/llama-modchip + sel99_03 & sel99_59",
       "contraintes": ["Respecter strictement robots.txt/CGU ; exclure tout wrapper OAuth non officiel (sel99_50)"],
       "fallback_mobile": "Exécution serveur/worker léger"
+    },
+    {
+      "id": "tech-3d-worldforge-v4-glb",
+      "ouvrage_id": "03-forge-3d-vfx-cinematique",
+      "concept": "Chaîne multi-agents 8 Portes WORLD FORGE V4 & validation binaire GLB 2.0 sans dépendance",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/03_forge_3d_vfx_cinematique/forge3d-engine.mjs & memoire_fondatrice/16_heritage_forge_3d_frere/01_archipel_pipeline_3d/game-assets-3d-local/SKILL.md",
+      "contraintes": ["Plafonner GLB web <= 2 Mo ; séparer collection clay vs texturée"],
+      "fallback_mobile": "Validation en-tête binaire & LOD basse géométrie"
+    },
+    {
+      "id": "tech-3d-britannia-fbm-terrain",
+      "ouvrage_id": "03-forge-3d-vfx-cinematique",
+      "concept": "Terrain procédural FBM 5 octaves & rivière smoothstep reproductible Python/JS",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/03_forge_3d_vfx_cinematique/forge3d-engine.mjs & memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/mondes_et_biomes/britannia_endless_plains_v2/terrain_math.py",
+      "contraintes": ["Découper en chunks <= 250 m ; aligner hauteur eau/berge par smoothstep"],
+      "fallback_mobile": "Carte topographique Canvas 2D déterministe"
+    },
+    {
+      "id": "tech-pbr-sobel-veilleur",
+      "ouvrage_id": "03-forge-3d-vfx-cinematique",
+      "concept": "Sculpt Voxel Blender & dérivation PBR Albedo -> Height -> Normal Sobel / Roughness",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/03_forge_3d_vfx_cinematique/forge3d-engine.mjs & memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/sculpt_et_pbr_veilleur/build_surface_maps.py",
+      "contraintes": ["Réimporter dans un Blender vierge pour vérifier l'embarquement glTF des textures"],
+      "fallback_mobile": "Normales dérivées pré-calculées 512px"
+    },
+    {
+      "id": "tech-vfx-flipbook-120fps",
+      "ouvrage_id": "03-forge-3d-vfx-cinematique",
+      "concept": "40 Flipbooks 4x4 @ 120 i/s (AnimeVFXPack) & 12 VFX Three.js UnrealBloomPass (VFX Forge AI)",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/03_forge_3d_vfx_cinematique/forge3d-engine.mjs & memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/vfx_et_shaders_temps_reel/anime_vfx_pack_40/scripts/animate_vfx_pack.py",
+      "contraintes": ["Limiter l'additive bloom sur mobile et figer l'animation si prefers-reduced-motion"],
+      "fallback_mobile": "Cellule UV 4x4 statique ou faible particule"
+    },
+    {
+      "id": "tech-jeu-chambre-marees-spot",
+      "ouvrage_id": "03-forge-3d-vfx-cinematique",
+      "concept": "Exploration FPS Three.js : SpotLight avec ombre, colliders AABB glissants & jauge de souffle",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/03_forge_3d_vfx_cinematique/forge3d-engine.mjs & memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/la_chambre_des_marees_3d/game.js",
+      "contraintes": ["Bornage FogExp2 + cône lampe torche calibré pour lisibilité sombre"],
+      "fallback_mobile": "Simulateur radar 2D top-down + cône directionnel"
+    },
+    {
+      "id": "tech-anim-nyoibo-godot-biomech",
+      "ouvrage_id": "03-forge-3d-vfx-cinematique",
+      "concept": "Contrôleur Godot 4 Goku Nyoibo (Skeleton3D + CapsuleShape3D) & courbes biomécaniques 36 frames",
+      "qualification": "verifie",
+      "source_provenance": "ouvrages/03_forge_3d_vfx_cinematique/forge3d-engine.mjs & memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/armes_et_props_godot/goku_nyoibo/integration/NyoiboController.gd",
+      "contraintes": ["Ne pas déformer le rayon du cylindre lors de l'extension axiale Y"],
+      "fallback_mobile": "Interpolation 2D d'extension + tracé courbe de marche"
+    },
+    {
+      "id": "tech-eal-kiwi-bon-ffi",
+      "ouvrage_id": "03-forge-3d-vfx-cinematique",
+      "concept": "Compilateur Kiwi Core (Rust lexer/parser/sema/eval) & moteur Macroquad relié par FFI DLL",
+      "qualification": "verifie",
+      "source_provenance": "memoire_fondatrice/16_heritage_forge_3d_frere/02_eal_moteurs_et_langages/kiwi_lang/docs/SPEC_TECHNIQUE_KIWI_CORE_v0.1.md",
+      "contraintes": ["Compilation Cargo / MSVC requise ; ne pas versionner de binaires .dll/.exe"],
+      "fallback_mobile": "Spécification EBNF & architecture modulaire"
     }
   ],
   "doublons_detectes": [

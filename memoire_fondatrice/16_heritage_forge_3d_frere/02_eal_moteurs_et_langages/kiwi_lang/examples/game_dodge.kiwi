@@ -1,0 +1,77 @@
+// A tiny playable Kiwi game demonstrating the built-in 2D window API.
+// Move with WASD/arrows, hold the left mouse button to steer, and dodge the orb.
+
+fn main() {
+    let window = game_window("Kiwi Dodge", 800, 450)
+    var player_x = 380.0
+    var player_y = 360.0
+    var player_size = 30.0
+    var hazard_x = rand_float() * 720.0 + 40.0
+    var hazard_y = -32.0
+    var hazard_size = 28.0
+    var score = 0
+    var dt = 1.0 / 60.0
+
+    while game_is_open(window) && !game_key_down(window, "escape") {
+        let move_speed = 300.0 + score * 5.0
+        if game_key_down(window, "left") || game_key_down(window, "a") {
+            player_x = player_x - move_speed * dt
+        }
+        if game_key_down(window, "right") || game_key_down(window, "d") {
+            player_x = player_x + move_speed * dt
+        }
+        if game_key_down(window, "up") || game_key_down(window, "w") {
+            player_y = player_y - move_speed * dt
+        }
+        if game_key_down(window, "down") || game_key_down(window, "s") {
+            player_y = player_y + move_speed * dt
+        }
+
+        let mouse_x = game_mouse_x(window)
+        let mouse_y = game_mouse_y(window)
+        if game_mouse_down(window, "left") && mouse_x >= 0.0 && mouse_y >= 0.0 {
+            player_x = mouse_x - player_size / 2.0
+            player_y = mouse_y - player_size / 2.0
+        }
+
+        if player_x < 0.0 { player_x = 0.0 }
+        if player_y < 0.0 { player_y = 0.0 }
+        if player_x > 770.0 { player_x = 770.0 }
+        if player_y > 420.0 { player_y = 420.0 }
+
+        hazard_y = hazard_y + (180.0 + score * 10.0) * dt
+        if hazard_y > 450.0 {
+            hazard_y = -hazard_size
+            hazard_x = rand_float() * 720.0 + 40.0
+            score = score + 1
+            game_set_title(window, "Kiwi Dodge | Score: {score}")
+        }
+
+        if circle_intersect(
+            player_x + player_size / 2.0,
+            player_y + player_size / 2.0,
+            player_size * 0.45,
+            hazard_x + hazard_size / 2.0,
+            hazard_y + hazard_size / 2.0,
+            hazard_size / 2.0,
+        ) {
+            score = 0
+            player_x = 380.0
+            player_y = 360.0
+            hazard_y = -hazard_size
+            hazard_x = rand_float() * 720.0 + 40.0
+            game_set_title(window, "Hit! Score reset | Keep dodging")
+        }
+
+        game_clear(window, 0x101827)
+        game_draw_rect(window, 0, 0, 800, 5, 0x26364F)
+        game_draw_rect(window, 0, 445, 800, 5, 0x26364F)
+        game_draw_text(window, "SCORE " + to_string(score), 20, 20, 0xFFFFFF, 2)
+        game_draw_rect(window, player_x, player_y, player_size, player_size, 0x45E6B0)
+        game_draw_circle(window, hazard_x + hazard_size / 2.0, hazard_y + hazard_size / 2.0, hazard_size / 2.0, 0xFF5C7A)
+        game_draw_rect(window, 20, 20, math_min(score * 8, 240), 8, 0xFFD166)
+        dt = game_present(window)
+    }
+
+    game_close(window)
+}

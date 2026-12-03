@@ -1,0 +1,691 @@
+{
+  "coordinateSystem": "Blender XY; glTF maps Blender Y to Three Z=-Y",
+  "colliders": [
+    {
+      "minX": -0.18,
+      "maxX": 0.18,
+      "minY": 0,
+      "maxY": 10,
+      "tag": "ENTRY_AIRLOCK_WEST"
+    },
+    {
+      "minX": 7.82,
+      "maxX": 8.18,
+      "minY": 0,
+      "maxY": 3.5,
+      "tag": "ENTRY_AIRLOCK_EAST"
+    },
+    {
+      "minX": 7.82,
+      "maxX": 8.18,
+      "minY": 6.5,
+      "maxY": 10,
+      "tag": "ENTRY_AIRLOCK_EAST"
+    },
+    {
+      "minX": 0,
+      "maxX": 8,
+      "minY": -0.18,
+      "maxY": 0.18,
+      "tag": "ENTRY_AIRLOCK_SOUTH"
+    },
+    {
+      "minX": 0,
+      "maxX": 8,
+      "minY": 9.82,
+      "maxY": 10.18,
+      "tag": "ENTRY_AIRLOCK_NORTH"
+    },
+    {
+      "minX": 8,
+      "maxX": 32,
+      "minY": 3.32,
+      "maxY": 3.68,
+      "tag": "LOCKER_GALLERY_SOUTH"
+    },
+    {
+      "minX": 8,
+      "maxX": 32,
+      "minY": 6.32,
+      "maxY": 6.68,
+      "tag": "LOCKER_GALLERY_NORTH"
+    },
+    {
+      "minX": 31.82,
+      "maxX": 32.18,
+      "minY": 0,
+      "maxY": 3.5,
+      "tag": "PUMP_HALL_WEST"
+    },
+    {
+      "minX": 31.82,
+      "maxX": 32.18,
+      "minY": 6.5,
+      "maxY": 16,
+      "tag": "PUMP_HALL_WEST"
+    },
+    {
+      "minX": 49.82,
+      "maxX": 50.18,
+      "minY": 0,
+      "maxY": 3.5,
+      "tag": "PUMP_HALL_EAST"
+    },
+    {
+      "minX": 49.82,
+      "maxX": 50.18,
+      "minY": 7.5,
+      "maxY": 16,
+      "tag": "PUMP_HALL_EAST"
+    },
+    {
+      "minX": 32,
+      "maxX": 50,
+      "minY": -0.18,
+      "maxY": 0.18,
+      "tag": "PUMP_HALL_SOUTH"
+    },
+    {
+      "minX": 32,
+      "maxX": 38,
+      "minY": 15.82,
+      "maxY": 16.18,
+      "tag": "PUMP_HALL_NORTH"
+    },
+    {
+      "minX": 42,
+      "maxX": 50,
+      "minY": 15.82,
+      "maxY": 16.18,
+      "tag": "PUMP_HALL_NORTH"
+    },
+    {
+      "minX": 49.82,
+      "maxX": 50.18,
+      "minY": 1,
+      "maxY": 3.5,
+      "tag": "FLOODED_MESS_WEST"
+    },
+    {
+      "minX": 49.82,
+      "maxX": 50.18,
+      "minY": 7.5,
+      "maxY": 13,
+      "tag": "FLOODED_MESS_WEST"
+    },
+    {
+      "minX": 63.82,
+      "maxX": 64.18,
+      "minY": 1,
+      "maxY": 13,
+      "tag": "FLOODED_MESS_EAST"
+    },
+    {
+      "minX": 50,
+      "maxX": 64,
+      "minY": 0.8200000000000001,
+      "maxY": 1.18,
+      "tag": "FLOODED_MESS_SOUTH"
+    },
+    {
+      "minX": 50,
+      "maxX": 57,
+      "minY": 12.82,
+      "maxY": 13.18,
+      "tag": "FLOODED_MESS_NORTH"
+    },
+    {
+      "minX": 60,
+      "maxX": 64,
+      "minY": 12.82,
+      "maxY": 13.18,
+      "tag": "FLOODED_MESS_NORTH"
+    },
+    {
+      "minX": 31.82,
+      "maxX": 32.18,
+      "minY": 18,
+      "maxY": 22.5,
+      "tag": "ARCHIVE_VAULT_WEST"
+    },
+    {
+      "minX": 31.82,
+      "maxX": 32.18,
+      "minY": 25.5,
+      "maxY": 28,
+      "tag": "ARCHIVE_VAULT_WEST"
+    },
+    {
+      "minX": 47.82,
+      "maxX": 48.18,
+      "minY": 20.5,
+      "maxY": 28,
+      "tag": "ARCHIVE_VAULT_EAST"
+    },
+    {
+      "minX": 32,
+      "maxX": 38,
+      "minY": 17.82,
+      "maxY": 18.18,
+      "tag": "ARCHIVE_VAULT_SOUTH"
+    },
+    {
+      "minX": 42,
+      "maxX": 48,
+      "minY": 17.82,
+      "maxY": 18.18,
+      "tag": "ARCHIVE_VAULT_SOUTH"
+    },
+    {
+      "minX": 32,
+      "maxX": 48,
+      "minY": 27.82,
+      "maxY": 28.18,
+      "tag": "ARCHIVE_VAULT_NORTH"
+    },
+    {
+      "minX": 13.82,
+      "maxX": 14.18,
+      "minY": 22,
+      "maxY": 34,
+      "tag": "SIGNAL_CHAMBER_WEST"
+    },
+    {
+      "minX": 27.82,
+      "maxX": 28.18,
+      "minY": 22,
+      "maxY": 22.5,
+      "tag": "SIGNAL_CHAMBER_EAST"
+    },
+    {
+      "minX": 27.82,
+      "maxX": 28.18,
+      "minY": 25.5,
+      "maxY": 34,
+      "tag": "SIGNAL_CHAMBER_EAST"
+    },
+    {
+      "minX": 14,
+      "maxX": 28,
+      "minY": 21.82,
+      "maxY": 22.18,
+      "tag": "SIGNAL_CHAMBER_SOUTH"
+    },
+    {
+      "minX": 14,
+      "maxX": 28,
+      "minY": 33.82,
+      "maxY": 34.18,
+      "tag": "SIGNAL_CHAMBER_NORTH"
+    },
+    {
+      "minX": 8,
+      "maxX": 32,
+      "minY": 3.32,
+      "maxY": 3.68,
+      "tag": "ENTRY_SERVICE_SPINE_WALL_A"
+    },
+    {
+      "minX": 8,
+      "maxX": 32,
+      "minY": 6.32,
+      "maxY": 6.68,
+      "tag": "ENTRY_SERVICE_SPINE_WALL_B"
+    },
+    {
+      "minX": 37.82,
+      "maxX": 38.18,
+      "minY": 16,
+      "maxY": 18,
+      "tag": "PUMP_ARCHIVE_CONNECTOR_WALL_A"
+    },
+    {
+      "minX": 41.82,
+      "maxX": 42.18,
+      "minY": 16,
+      "maxY": 18,
+      "tag": "PUMP_ARCHIVE_CONNECTOR_WALL_B"
+    },
+    {
+      "minX": 56.82,
+      "maxX": 57.18,
+      "minY": 13,
+      "maxY": 20,
+      "tag": "MESS_ARCHIVE_RETURN_WALL_A"
+    },
+    {
+      "minX": 59.82,
+      "maxX": 60.18,
+      "minY": 13,
+      "maxY": 20,
+      "tag": "MESS_ARCHIVE_RETURN_WALL_B"
+    },
+    {
+      "minX": 48,
+      "maxX": 60,
+      "minY": 17.32,
+      "maxY": 17.68,
+      "tag": "MESS_ARCHIVE_SPINE_WALL_A"
+    },
+    {
+      "minX": 48,
+      "maxX": 60,
+      "minY": 20.32,
+      "maxY": 20.68,
+      "tag": "MESS_ARCHIVE_SPINE_WALL_B"
+    },
+    {
+      "minX": 28,
+      "maxX": 32,
+      "minY": 22.32,
+      "maxY": 22.68,
+      "tag": "ARCHIVE_SIGNAL_SPINE_WALL_A"
+    },
+    {
+      "minX": 28,
+      "maxX": 32,
+      "minY": 25.32,
+      "maxY": 25.68,
+      "tag": "ARCHIVE_SIGNAL_SPINE_WALL_B"
+    },
+    {
+      "minX": 9.775,
+      "maxX": 11.025,
+      "minY": 4.574999999999999,
+      "maxY": 5.625,
+      "tag": "LOCKER_BODY_0"
+    },
+    {
+      "minX": 11.925,
+      "maxX": 13.175,
+      "minY": 4.574999999999999,
+      "maxY": 5.625,
+      "tag": "LOCKER_BODY_1"
+    },
+    {
+      "minX": 14.075,
+      "maxX": 15.325,
+      "minY": 4.574999999999999,
+      "maxY": 5.625,
+      "tag": "LOCKER_BODY_2"
+    },
+    {
+      "minX": 16.225,
+      "maxX": 17.475,
+      "minY": 4.574999999999999,
+      "maxY": 5.625,
+      "tag": "LOCKER_BODY_3"
+    },
+    {
+      "minX": 18.375,
+      "maxX": 19.625,
+      "minY": 4.574999999999999,
+      "maxY": 5.625,
+      "tag": "LOCKER_BODY_4"
+    },
+    {
+      "minX": 20.525,
+      "maxX": 21.775,
+      "minY": 4.574999999999999,
+      "maxY": 5.625,
+      "tag": "LOCKER_BODY_5"
+    },
+    {
+      "minX": 22.674999999999997,
+      "maxX": 23.924999999999997,
+      "minY": 4.574999999999999,
+      "maxY": 5.625,
+      "tag": "LOCKER_BODY_6"
+    },
+    {
+      "minX": 24.825,
+      "maxX": 26.075,
+      "minY": 4.574999999999999,
+      "maxY": 5.625,
+      "tag": "LOCKER_BODY_7"
+    },
+    {
+      "minX": 26.975,
+      "maxX": 28.225,
+      "minY": 4.574999999999999,
+      "maxY": 5.625,
+      "tag": "LOCKER_BODY_8"
+    },
+    {
+      "minX": 33.04,
+      "maxX": 33.76,
+      "minY": 0.64,
+      "maxY": 1.3599999999999999,
+      "tag": "PUMP_HALL_COLUMN"
+    },
+    {
+      "minX": 33.04,
+      "maxX": 33.76,
+      "minY": 14.34,
+      "maxY": 15.059999999999999,
+      "tag": "PUMP_HALL_COLUMN"
+    },
+    {
+      "minX": 48.64,
+      "maxX": 49.36,
+      "minY": 0.64,
+      "maxY": 1.3599999999999999,
+      "tag": "PUMP_HALL_COLUMN"
+    },
+    {
+      "minX": 48.64,
+      "maxX": 49.36,
+      "minY": 14.34,
+      "maxY": 15.059999999999999,
+      "tag": "PUMP_HALL_COLUMN"
+    },
+    {
+      "minX": 36.9,
+      "maxX": 39.300000000000004,
+      "minY": 2.9,
+      "maxY": 5.1,
+      "tag": "PUMP_BASE_0"
+    },
+    {
+      "minX": 37.38,
+      "maxX": 38.82,
+      "minY": 3.2800000000000002,
+      "maxY": 4.72,
+      "tag": "PUMP_BODY_0"
+    },
+    {
+      "minX": 42.8,
+      "maxX": 45.2,
+      "minY": 3.1999999999999997,
+      "maxY": 5.4,
+      "tag": "PUMP_BASE_1"
+    },
+    {
+      "minX": 43.28,
+      "maxX": 44.72,
+      "minY": 3.58,
+      "maxY": 5.02,
+      "tag": "PUMP_BODY_1"
+    },
+    {
+      "minX": 44.8,
+      "maxX": 47.2,
+      "minY": 9.4,
+      "maxY": 11.6,
+      "tag": "PUMP_BASE_2"
+    },
+    {
+      "minX": 45.28,
+      "maxX": 46.72,
+      "minY": 9.78,
+      "maxY": 11.22,
+      "tag": "PUMP_BODY_2"
+    },
+    {
+      "minX": 35.325,
+      "maxX": 35.675,
+      "minY": 9.125,
+      "maxY": 9.375,
+      "tag": "PUMP_CONTROL_GUARD"
+    },
+    {
+      "minX": 52.224999999999994,
+      "maxX": 54.375,
+      "minY": 3.84,
+      "maxY": 4.76,
+      "tag": "MESS_TABLE_0_0"
+    },
+    {
+      "minX": 52.449999999999996,
+      "maxX": 54.15,
+      "minY": 3.3599999999999994,
+      "maxY": 3.6799999999999997,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 52.449999999999996,
+      "maxX": 54.15,
+      "minY": 4.92,
+      "maxY": 5.24,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 57.324999999999996,
+      "maxX": 59.475,
+      "minY": 3.84,
+      "maxY": 4.76,
+      "tag": "MESS_TABLE_0_1"
+    },
+    {
+      "minX": 57.55,
+      "maxX": 59.25,
+      "minY": 3.3599999999999994,
+      "maxY": 3.6799999999999997,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 57.55,
+      "maxX": 59.25,
+      "minY": 4.92,
+      "maxY": 5.24,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 61.125,
+      "maxX": 63.275000000000006,
+      "minY": 3.84,
+      "maxY": 4.76,
+      "tag": "MESS_TABLE_0_2"
+    },
+    {
+      "minX": 61.35,
+      "maxX": 63.050000000000004,
+      "minY": 3.3599999999999994,
+      "maxY": 3.6799999999999997,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 61.35,
+      "maxX": 63.050000000000004,
+      "minY": 4.92,
+      "maxY": 5.24,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 52.224999999999994,
+      "maxX": 54.375,
+      "minY": 8.739999999999998,
+      "maxY": 9.66,
+      "tag": "MESS_TABLE_1_0"
+    },
+    {
+      "minX": 52.449999999999996,
+      "maxX": 54.15,
+      "minY": 8.26,
+      "maxY": 8.58,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 52.449999999999996,
+      "maxX": 54.15,
+      "minY": 9.819999999999999,
+      "maxY": 10.139999999999999,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 57.324999999999996,
+      "maxX": 59.475,
+      "minY": 8.739999999999998,
+      "maxY": 9.66,
+      "tag": "MESS_TABLE_1_1"
+    },
+    {
+      "minX": 57.55,
+      "maxX": 59.25,
+      "minY": 8.26,
+      "maxY": 8.58,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 57.55,
+      "maxX": 59.25,
+      "minY": 9.819999999999999,
+      "maxY": 10.139999999999999,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 61.125,
+      "maxX": 63.275000000000006,
+      "minY": 8.739999999999998,
+      "maxY": 9.66,
+      "tag": "MESS_TABLE_1_2"
+    },
+    {
+      "minX": 61.35,
+      "maxX": 63.050000000000004,
+      "minY": 8.26,
+      "maxY": 8.58,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 61.35,
+      "maxX": 63.050000000000004,
+      "minY": 9.819999999999999,
+      "maxY": 10.139999999999999,
+      "tag": "MESS_BENCH"
+    },
+    {
+      "minX": 55.83,
+      "maxX": 56.370000000000005,
+      "minY": 6.02,
+      "maxY": 6.58,
+      "tag": "SUNKEN_CHAIR"
+    },
+    {
+      "minX": 51.21,
+      "maxX": 51.589999999999996,
+      "minY": 1.51,
+      "maxY": 1.89,
+      "tag": "MESS_SUPPORT"
+    },
+    {
+      "minX": 63.010000000000005,
+      "maxX": 63.39,
+      "minY": 1.51,
+      "maxY": 1.89,
+      "tag": "MESS_SUPPORT"
+    },
+    {
+      "minX": 51.21,
+      "maxX": 51.589999999999996,
+      "minY": 12.01,
+      "maxY": 12.389999999999999,
+      "tag": "MESS_SUPPORT"
+    },
+    {
+      "minX": 63.010000000000005,
+      "maxX": 63.39,
+      "minY": 12.01,
+      "maxY": 12.389999999999999,
+      "tag": "MESS_SUPPORT"
+    },
+    {
+      "minX": 33.375,
+      "maxX": 36.625,
+      "minY": 19.94,
+      "maxY": 20.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 37.675,
+      "maxX": 40.925,
+      "minY": 19.94,
+      "maxY": 20.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 41.875,
+      "maxX": 45.125,
+      "minY": 19.94,
+      "maxY": 20.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 44.475,
+      "maxX": 47.725,
+      "minY": 19.94,
+      "maxY": 20.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 33.375,
+      "maxX": 36.625,
+      "minY": 22.94,
+      "maxY": 23.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 37.675,
+      "maxX": 40.925,
+      "minY": 22.94,
+      "maxY": 23.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 41.875,
+      "maxX": 45.125,
+      "minY": 22.94,
+      "maxY": 23.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 44.475,
+      "maxX": 47.725,
+      "minY": 22.94,
+      "maxY": 23.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 33.375,
+      "maxX": 36.625,
+      "minY": 25.94,
+      "maxY": 26.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 37.675,
+      "maxX": 40.925,
+      "minY": 25.94,
+      "maxY": 26.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 41.875,
+      "maxX": 45.125,
+      "minY": 25.94,
+      "maxY": 26.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 44.475,
+      "maxX": 47.725,
+      "minY": 25.94,
+      "maxY": 26.26,
+      "tag": "ARCHIVE_SHELF_FRAME"
+    },
+    {
+      "minX": 41.7,
+      "maxX": 44.3,
+      "minY": 18.9,
+      "maxY": 20.1,
+      "tag": "ARCHIVE_TABLE"
+    },
+    {
+      "minX": 17.3,
+      "maxX": 24.7,
+      "minY": 24.8,
+      "maxY": 32.2,
+      "tag": "SIGNAL_PLATFORM"
+    }
+  ]
+}

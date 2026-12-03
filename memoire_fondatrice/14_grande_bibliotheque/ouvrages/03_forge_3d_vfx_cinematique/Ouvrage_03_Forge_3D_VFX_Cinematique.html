@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231b4f6e'/%3E%3Cpath d='M8 2L14 8L8 14L2 8Z' fill='none' stroke='%234ade80' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <title>Grande Bibliothèque · Ouvrage #03 — Forge Procédurale 3D, VFX &amp; Cinématique</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --bg: #080c15;
+      --panel: #111827;
+      --panel-2: #172136;
+      --ink: #f2f6ff;
+      --muted: #a6b4cf;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --key: #f43f5e;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: radial-gradient(circle at 20% 0%, #102a3c 0%, var(--bg) 62%);
+      color: var(--ink); padding: 16px; line-height: 1.55;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel);
+      margin-bottom: 16px;
+    }
+    .brand { font-weight: 700; font-size: 15px; }
+    .brand small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input[type="search"] {
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--ink); font-size: 13px; padding: 8px 12px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { background: #1e2d48; }
+    button.primary { background: #9f1239; border-color: rgba(244, 63, 94, 0.65); }
+    button[aria-pressed="true"], button[aria-current="page"] {
+      background: #0f4c5c; border-color: var(--emerald); color: #fff;
+    }
+    .reader-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .reader-grid { grid-template-columns: 1fr; } }
+    .panel { padding: 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--panel); min-width: 0; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 3px 8px; border-radius: 999px; margin-right: 6px; margin-bottom: 6px;
+    }
+    .qual-verifie { background: rgba(52, 211, 153, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+    .qual-observe { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #bae6fd; }
+    .qual-hypothese { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; }
+    .nav-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .nav-strip button { padding: 6px 10px; font-size: 12px; }
+    .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .eq-box {
+      display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; margin: 12px 0;
+      background: rgba(0, 0, 0, 0.36); border-radius: 10px; border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .eq-box code { font-family: ui-monospace, monospace; font-size: 12px; color: #a7f3d0; word-break: break-word; }
+    .stage-wrap {
+      position: relative; width: 100%; aspect-ratio: 560 / 340; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.28); touch-action: none; background: #040812;
+    }
+    .stage-wrap canvas { display: block; width: 100%; height: 100%; }
+    .ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+    .ctrl { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--emerald); }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; margin-top: 12px; }
+    .kpi { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); font-size: 12px; }
+    .kpi strong { display: block; font-size: 15px; color: var(--emerald); font-variant-numeric: tabular-nums; }
+    .vault-section { margin-top: 18px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .toolbar input[type="search"] { flex: 1 1 220px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .item-card { padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .item-card h4 { margin: 0; font-size: 13px; color: #fff; word-break: break-word; }
+    .item-card p { margin: 0; color: var(--muted); }
+    .mono { font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        Grande Bibliothèque KAMI · Ouvrage #03
+        <small>Rayonnage Animation 24 i/s &amp; Sakuga — Héritage Forge 3D, VFX, Moteurs &amp; Jeux (Secteur 16)</small>
+      </div>
+      <div class="btn-row">
+        <button id="tab-reader-btn" type="button" aria-pressed="true">Liseuse &amp; Labo Forge 3D</button>
+        <button id="tab-vault-btn" type="button" aria-pressed="false">Arsenal Secteur 16</button>
+        <button id="reset-bookmark-btn" type="button">Réinit. marque-page</button>
+      </div>
+    </header>
+
+    <main id="reader-view">
+      <div class="reader-grid">
+        <section class="panel" aria-live="polite">
+          <div class="nav-strip" id="chapter-nav"></div>
+          <div id="page-badges"></div>
+          <h2 id="page-title" style="margin:6px 0 8px"></h2>
+          <p id="page-body" style="margin:0 0 10px"></p>
+          <div id="page-extra"></div>
+          <div class="pager">
+            <button id="prev-btn" type="button">Précédent</button>
+            <span id="page-indicator" class="mono"></span>
+            <button id="next-btn" type="button" class="primary">Suivant</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; margin-bottom:10px">
+            <strong>Laboratoire Forge 3D &amp; Cinématique</strong>
+            <div class="nav-strip" id="lab-mode-nav" style="margin:0">
+              <button type="button" data-demo="terrain" aria-pressed="true">Relief FBM</button>
+              <button type="button" data-demo="flipbook" aria-pressed="false">VFX Flipbook</button>
+              <button type="button" data-demo="spotlight" aria-pressed="false">Chambre Marées</button>
+              <button type="button" data-demo="nyoibo" aria-pressed="false">Nyoibō &amp; Marche</button>
+            </div>
+          </div>
+
+          <div class="stage-wrap" id="stage-wrap">
+            <canvas id="lab-canvas" width="560" height="340"></canvas>
+          </div>
+
+          <div class="ctrl-grid" id="lab-controls">
+            <label class="ctrl">
+              Paramètre principal (<span id="param-label">Échelle / Frame / Extension</span>)
+              <input id="main-slider" type="range" min="0" max="100" value="48" />
+            </label>
+            <label class="ctrl">
+              Impulsion / Mode
+              <div style="display:flex; gap:6px">
+                <button id="action-a-btn" type="button">Variation -</button>
+                <button id="action-b-btn" type="button">Variation +</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="kpi-row" id="sim-kpis"></div>
+        </section>
+      </div>
+    </main>
+
+    <section id="vault-view" class="panel vault-section hidden">
+      <div class="toolbar">
+        <input id="vault-search" type="search" placeholder="Filtrer (Archipel, EAL, Kami, Godot, Blender, VFX, Kiwi...)" />
+        <select id="vault-pillar-filter">
+          <option value="all">Tous piliers KAMI</option>
+          <option value="archipel">L'Archipel</option>
+          <option value="eal">EAL</option>
+          <option value="kami">Kami (Original / BÊTA / Dark)</option>
+          <option value="bibliotheque">Grande Bibliothèque</option>
+        </select>
+        <span id="vault-count" class="mono" style="align-self:center"></span>
+      </div>
+      <div id="vault-grid" class="cards-grid"></div>
+    </section>
+  </div>
+
+  <script id="embedded-book-data" type="application/json">{"ouvrage": {"id": "03-forge-3d-vfx-cinematique", "version": "1.0.0", "titre": "Forge Procédurale 3D, VFX Temps Réel & Cinématique", "sous_titre": "Du terrain FBM Britannia au sculpt PBR Sobel, aux 40 flipbooks 120 i/s, à La Chambre des marées 3D et aux contrôleurs Godot 4", "rayonnage": "animation_24ips", "statut_ouvrage": "prototype_verifie", "droits": {"resume": "Ouvrage original compilé à partir des créations 3D, VFX, moteurs et scripts du Secteur 16 (héritage PC Antigravity / Codex du petit frère, excluant tout script tiers d'exécuteur Roblox).", "publications_autorisees": true, "limites": ["Conserver les modèles GLB légers (< 2 Mo) et scripts Python/TS sur Git ; régénérer les gros assets (.blend/.fbx) localement via Blender 4.5+.", "Les audits structurels GLB ne remplacent pas un test complet dans le moteur cible (Three.js, Godot 4 ou Roblox Studio) sur matériel physique.", "Respecter la séparation stricte KAMI Original / BÊTA et les règles de mouvement réduit (`prefers-reduced-motion`)."]}, "sources": [{"id": "src-s16-worldforge", "type": "doc_repo", "titre": "Skill V4 WORLD FORGE & Pipeline 8 Portes Qualité", "createur": "Secteur 16 · PC local (Documents/3D/.agents/skills/game-assets-3d-local)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/01_archipel_pipeline_3d/game-assets-3d-local/SKILL.md", "qualification": "verifie"}, {"id": "src-s16-britannia", "type": "code_repo", "titre": "Britannia Endless Plains V2 — Terrain FBM & Rivières Smoothstep", "createur": "Secteur 16 · PC local (terrain_math.py)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/mondes_et_biomes/britannia_endless_plains_v2/terrain_math.py", "qualification": "verifie"}, {"id": "src-s16-veilleur-pbr", "type": "code_repo", "titre": "Le Veilleur des Failles — Dérivation PBR Height/Normal/Roughness & Sculpt Blender", "createur": "Secteur 16 · Codex 2026-12-03 (build_surface_maps.py & creer_le_veilleur.py)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/sculpt_et_pbr_veilleur/build_surface_maps.py", "qualification": "verifie"}, {"id": "src-s16-anime-vfx-pack", "type": "code_repo", "titre": "AnimeVFXPack — 40 Flipbooks 4×4 @ 120 i/s & Retiming 24→120 FPS", "createur": "Secteur 16 · Codex 2026-12-03 (animate_vfx_pack.py)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/vfx_et_shaders_temps_reel/anime_vfx_pack_40/scripts/animate_vfx_pack.py", "qualification": "verifie"}, {"id": "src-s16-vfx-forge-ai", "type": "code_repo", "titre": "VFX Forge AI — 12 Systèmes Three.js + EffectComposer UnrealBloomPass", "createur": "Secteur 16 · PC local (vfx-forge-ai/frontend/src/engine/VFXEngine.ts)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/vfx_et_shaders_temps_reel/threejs_vfx_engine/engine/VFXEngine.ts", "qualification": "verifie"}, {"id": "src-s16-chambre-marees", "type": "code_repo", "titre": "La Chambre des marées 3D — Moteur Three.js Survival (Spot, Colliders AABB, NavGrid)", "createur": "Secteur 16 · Codex 2026-12-03 (la-chambre-des-marees-3d/game.js)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/la_chambre_des_marees_3d/game.js", "qualification": "verifie"}, {"id": "src-s16-nyoibo-godot", "type": "code_repo", "titre": "Goku Nyoibō — Contrôleur Godot 4 Skeleton3D & CapsuleShape3D", "createur": "Secteur 16 · Antigravity/Codex (NyoiboController.gd)", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/armes_et_props_godot/goku_nyoibo/integration/NyoiboController.gd", "qualification": "verifie"}, {"id": "src-s16-anim-studio", "type": "code_repo", "titre": "Studio d'Animation Biomécanique & Marche Horreur 36 Frames", "createur": "Secteur 16 · Antigravity 2cc08994 & roblox-anim-creator-v4", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/atelier_animation_ia/src/utils/biomechanicalEngine.ts", "qualification": "verifie"}, {"id": "src-s16-kiwi-eal", "type": "code_repo", "titre": "Kiwi Core Lang (Rust) & Bon Horror Engine (Macroquad + FFI DLL)", "createur": "Secteur 16 · D:/kiwi-lang & D:/Jeux/bon_horror_engine", "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/02_eal_moteurs_et_langages/kiwi_lang/docs/SPEC_TECHNIQUE_KIWI_CORE_v0.1.md", "qualification": "verifie"}], "chapitres": [{"numero": 1, "titre": "Chaîne Multi-Agents & 8 Portes Qualité (WORLD FORGE V4)", "qualification": "verifie", "resume": "Pour L'Archipel, le workflow WORLD FORGE V4 structure toute production 3D en 8 portes vérifiables (Discover, Direct, Prove, Build, Light & Look, Critique & Revise, Deliver, Report), complétées par une revue parallèle à 3 groupes d'agents (comme sur les 20 biomes RPG d'Atlas V2, dont 05_belfry_archipelago et 20_tidal_star_observatory) et un validateur binaire GLB 2.0 sans dépendance externe.", "equations": ["magic(GLB) == 'glTF' && version == 2 && byteLength == len(raw)", "retime(f_24) = 1 + (f_24 - 1) * (120 / 24)  [synchronisation 24 i/s -> 120 i/s]"], "extraits_code": [{"lang": "js", "titre": "forge3d-engine.mjs · Pré-validation binaire GLB 2.0", "code": "const res = validateGlbContainerHeader(bytes); // magic='glTF', version=2, chunk0='JSON'"}], "points_cles": ["Auditer la géométrie (.blend, GLB, manifeste) par scripts déterministes avant toute revue humaine.", "Séparer les variantes texturées et clay dans des collections dédiées tout en vérifiant l'égalité du nombre de triangles.", "Directement transposable aux lots parallèles d'Archipel (Genesis IX/X/XI) et à Nexus Mission Control."]}, {"numero": 2, "titre": "Relief Procédural FBM, Rivières & Sanctuaire Flottant", "qualification": "verifie", "resume": "Les plaines de Britannia V2 (250×250 m, 4 chunks) démontrent une génération déterministe par hachage entier 32 bits, Value Noise bicubique, FBM à 5 octaves et masques smoothstep sur polyligne/rivière, tandis que le Sanctuaire Flottant (anime_floating_lobby) organise un hub circulaire à 5 arches de portails dimensionnels et îlots satellites.", "equations": ["fbm(x, y) = sum_{i=0..4} (0.5^i * valueNoise(x * 2.03^i, y * 2.03^i)) / norm", "h_final = lerp(h_terrain - 1.9 * mask_bank, h_flow, 0.88 * mask_bed)"], "extraits_code": [{"lang": "js", "titre": "forge3d-engine.mjs · Hauteur déterministe terrainHeight2D(x, y)", "code": "const y = terrainHeight2D(x, z, 7319); // relief, arène centrale et lit de rivière sinusoïdal"}], "points_cles": ["Aucune dépendance externe : hachage entier reproductible entre Python (Blender) et JS (Three.js).", "Masques de berge et d'arène par smoothstep évitant toute marche artificielle sur les chemins de jeu.", "Modèle architectural prêt pour le Portail des Dimensions et l'Archipel des Clochers de KAMI BÊTA."]}, {"numero": 3, "titre": "Sculpt Voxel & Dérivation PBR (Albedo → Normal / Roughness)", "qualification": "verifie", "resume": "Le pipeline du Veilleur des Failles sépare la macro-forme organique (balayage Catmull-Rom + fusion Voxel + découpes booléennes étanches) du micro-relief de surface : la carte height est extraite par passe-haut (base - flou gaussien), puis dérivée par gradient centré (Sobel) en normale tangente RGB et en carte de rugosité mate.", "equations": ["H(u,v) = clamp(0.5 + 3.2 * (L - G_18(L)) + 0.20 * (L - 0.34), 0, 1)", "N = normalize(-dH/dx * s, -dH/dy * s, 1.0) ; R = clamp(0.82 + 0.22 * (H - 0.5), 0.68, 0.96)"], "extraits_code": [{"lang": "js", "titre": "forge3d-engine.mjs · Normale tangente Sobel & Roughness", "code": "const { nx, ny, nz, rgb } = deriveNormalFromHeight(hL, hR, hU, hD, 8.0);"}], "points_cles": ["Permet de transformer n'importe quelle texture peinte ou générée en un trio PBR compatible glTF 2.0.", "Le réimport automatique dans une scène Blender vierge vérifie l'embarquement réel des textures dans le GLB.", "Directement réutilisable pour les matériaux papier Washi, cuivre, jade et créatures de Dark Kami."]}, {"numero": 4, "titre": "VFX Temps Réel, Flipbooks 4×4 & UnrealBloomPass", "qualification": "verifie", "resume": "La combinaison d'AnimeVFXPack (40 atlas transparents 4×4 cadencés à 120 i/s depuis une base 24 i/s) et de VFX Forge AI (12 systèmes modulaires Three.js sous EffectComposer + UnrealBloomPass + CameraShake + synthétiseur sémantique hors-ligne) offre une boîte à outils complète du slash au rayon d'énergie.", "equations": ["u0 = (idx % 4) * 0.25 ; v0 = floor(idx / 4) * 0.25", "bloom(Three.js): strength = 1.85, radius = 0.45, threshold = 0.16"], "extraits_code": [{"lang": "js", "titre": "forge3d-engine.mjs · Coordonnées UV d'un flipbook 4×4", "code": "const uv = flipbookCellUV(frameIdx, 4, 4); // retourne { u0, v0, u1, v1 }"}], "points_cles": ["Les 12 systèmes VFX (Orb, Lightning, Shockwave, Beam, Slash, Debris, Spiral, Fissure, Particle) sont autonomes et typés TypeScript.", "Les GLB animés prêts à l'emploi (Emerald Lightning 748 Ko, Chidori 698 Ko, Black Flash 718 Ko, Kamui 494 Ko) tournent directement en navigateur ou Godot.", "Le backend Python fournit un synthétiseur multi-couches 100 % hors-ligne + pont Ollama optionnel."]}, {"numero": 5, "titre": "Jeux Jouables, Contrôleur Godot 4, EAL & Atelier Animation", "qualification": "verifie", "resume": "Trois briques complètent l'écosystème : (1) La Chambre des marées (Three.js FPS horreur : SpotLight avec ombre, colliders AABB glissants, pathfinding grille et jauge de souffle), (2) Goku Nyoibō pour Godot 4 (Skeleton3D à extension non-uniforme sans déformer le rayon, CapsuleShape3D dynamique), et (3) le Studio Roblox Anim Creator + Kiwi Lang (Rust EBNF/VM + pont FFI DLL).", "equations": ["attenuation = smoothstep(cos(theta), cos(0.45*theta), dot(dir, toTarget)) * (1 - d/d_max)^1.35", "H_capsule = L_base + ext_top + ext_bot ; y_center = (ext_top - ext_bot) / 2"], "extraits_code": [{"lang": "js", "titre": "forge3d-engine.mjs · Résolution collision & extension Nyoibō", "code": "const hit = resolveCircleAabb(px, pz, 0.28, box); const pole = stepNyoiboExtension(state, dt);"}], "points_cles": ["Les courbes Euler→Quaternion, la timeline de poses et les motion paths de roblox-anim-creator nourrissent directement le Carnet §3 de Joanna.", "La lampe torche et la physique de marche horreur se greffent directement sur le Contrechamp de Dark Kami.", "Kiwi Lang et bon_horror_engine fournissent à EAL un compilateur Rust modulaire et une boucle Macroquad reliée par FFI."]}], "usages_chateau": [{"cible": "KAMI Original · Atelier de Joanna (Carnet §3)", "usage": "Réutiliser TimelineUI, Viewport3D, biomechanicalEngine.ts (Euler->Quaternion) et les 36 frames de marche/timing pour faire évoluer la table lumineuse au niveau studio."}, {"cible": "KAMI BÊTA & Dark Kami", "usage": "Intégrer l'éclairage SpotLight + FogExp2 + colliders AABB de La Chambre des marées, le Sanctuaire à 5 portails, les plaines Britannia et le contrôleur NyoiboController.gd sous Godot 4."}, {"cible": "L'Archipel (Multi-Agent)", "usage": "Adopter le protocole à 8 portes WORLD FORGE V4 et la revue parallèle à 3 groupes (atlas_agent_review_and_changes.md) pour auditer automatiquement chaque île ou lot 3D."}, {"cible": "EAL (Langage & Moteurs)", "usage": "Exploiter les crates Rust de Kiwi Core (lexer/parser/sema/eval), le chargeur OBJ + FFI Macroquad (bon_horror_engine) et le synthétiseur VFX hors-ligne (vfx-forge-ai/backend)."}], "inventions_derivees": [{"nom": "Forge Washi & Normales Sobel", "description": "Générer en temps réel des cartes normales et rugosités Washi/cuivre pour les surfaces du Château Origami grâce à deriveNormalFromHeight() sans stocker de lourds assets 4K."}, {"nom": "Pupitre Contrechamp × Chambre des Marées", "description": "Unifier le Contrechamp de Dark Kami (Genesis VIII) avec le SpotLight conique, le souffle et les colliders AABB de La Chambre des marées pour obtenir un mode exploration complet."}, {"nom": "Table Lumineuse Studio 24→120 FPS", "description": "Combiner les courbes de vitesse et le retiming 24->120 i/s (AnimeVFXPack + biomechanicalEngine) pour aider Joanna à cadencer ses poses clés au rythme Ankama/Xilam."}]}, "arsenal": [{"nom": "WORLD FORGE V4 (Skill 8 Portes)", "pilier": "archipel", "statut": "verifie", "origine": "Documents/3D/.agents/skills/game-assets-3d-local", "role": "8 portes qualité, scripts audit_blender/audit_glb/audit_manifest & tests", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/01_archipel_pipeline_3d/game-assets-3d-local/SKILL.md"}, {"nom": "Atlas RPG — Revue 3 Groupes d'Agents", "pilier": "archipel", "statut": "verifie", "origine": "atlas_rpg_aaa_v2", "role": "Protocole multi-agents parallèle de critique/correction sur 20 maps", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/01_archipel_pipeline_3d/atlas_agent_review_and_changes.md"}, {"nom": "AgentRemoteConsole + Nexus Rust", "pilier": "archipel", "statut": "verifie", "origine": "roblox-anim-creator & nexus-desktop", "role": "Console distante React & modules Rust hardware/benchmark/recovery", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/01_archipel_pipeline_3d/AgentRemoteConsole.tsx"}, {"nom": "Kiwi Core Lang (Compilateur & VM Rust)", "pilier": "eal", "statut": "verifie", "origine": "D:/kiwi-lang", "role": "Spec EBNF + crates Rust lexer/parser/sema/ast/eval & FFI", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/02_eal_moteurs_et_langages/kiwi_lang/docs/SPEC_TECHNIQUE_KIWI_CORE_v0.1.md"}, {"nom": "Bon Horror Engine (Rust Macroquad + FFI)", "pilier": "eal", "statut": "verifie", "origine": "D:/Jeux/bon_horror_engine", "role": "Chargeur OBJ 3D triangulé en Rust + appels DLL FFI Kiwi temps réel", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/02_eal_moteurs_et_langages/bon_horror_engine/src/main.rs"}, {"nom": "VFX Forge AI — Synthétiseur Backend", "pilier": "eal", "statut": "verifie", "origine": "vfx-forge-ai/backend", "role": "Règles sémantiques multi-couches hors-ligne, Pydantic & Ollama client", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/02_eal_moteurs_et_langages/vfx_forge_ai_backend/backend/ai/rule_generator.py"}, {"nom": "Anim Engine C++ / Rust", "pilier": "eal", "statut": "verifie", "origine": "roblox-anim-creator", "role": "Noyaux mathématiques cinématiques C++ (engine.hpp) & Rust", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/02_eal_moteurs_et_langages/anim_engine_cpp_rust/cpp/engine.hpp"}, {"nom": "La Chambre des marées 3D (Jeu FPS)", "pilier": "kami", "statut": "verifie", "origine": "Codex 2026-12-03/ut", "role": "Tranche jouable Three.js : SpotLight ombré, colliders AABB, navGrid, souffle", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/la_chambre_des_marees_3d/game.js"}, {"nom": "Atelier Animation IA (Carnet §3)", "pilier": "kami", "statut": "verifie", "origine": "roblox-anim-creator-v4", "role": "Timeline, courbes Euler->Quaternion, Viewport3D & marche horreur 36f", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/atelier_animation_ia/src/utils/biomechanicalEngine.ts"}, {"nom": "Britannia Endless Plains V2 (FBM)", "pilier": "kami", "statut": "verifie", "origine": "Documents/3D/assets/maps/britannia_endless_plains_v2_high", "role": "Terrain FBM 5 octaves, rivière smoothstep & roches LOD0..2", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/mondes_et_biomes/britannia_endless_plains_v2/terrain_math.py"}, {"nom": "Sanctuaire Flottant 5 Portails", "pilier": "kami", "statut": "verifie", "origine": "Documents/3D/assets/maps/anime_floating_lobby", "role": "Lobby japonais à 5 arches de portails dimensionnels & 3 îlots", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/mondes_et_biomes/anime_floating_lobby/generate_lobby_textured.py"}, {"nom": "Atlas RPG 20 Biomes (Archipel & Astrolabe)", "pilier": "kami", "statut": "verifie", "origine": "atlas_rpg_aaa_v2", "role": "Générateur de 20 biomes dont 05_belfry_archipelago & 20_tidal_star_observatory", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/mondes_et_biomes/atlas_rpg_20_maps/generate_atlas.py"}, {"nom": "Le Veilleur des Failles (Sculpt & PBR)", "pilier": "kami", "statut": "verifie", "origine": "Codex 2026-12-03/fa", "role": "Balayage Catmull-Rom, Voxel remesh & dérivation Sobel Albedo->Normal/Roughness", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/sculpt_et_pbr_veilleur/build_surface_maps.py"}, {"nom": "Three.js VFX Engine (13 systèmes + Bloom)", "pilier": "kami", "statut": "verifie", "origine": "vfx-forge-ai/frontend", "role": "Orb, Lightning, Beam, Slash, Shockwave, Debris, Spiral, Fissure + UnrealBloomPass", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/vfx_et_shaders_temps_reel/threejs_vfx_engine/engine/VFXEngine.ts"}, {"nom": "AnimeVFXPack (40 Flipbooks @ 120 i/s)", "pilier": "kami", "statut": "verifie", "origine": "Documents/3D/AnimeVFXPack", "role": "40 atlas 4x4 transparents cadencés à 120 i/s & scripts Blender/extraction", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/vfx_et_shaders_temps_reel/anime_vfx_pack_40/scripts/animate_vfx_pack.py"}, {"nom": "Emerald Lightning / Kamui / Katana GLBs", "pilier": "kami", "statut": "verifie", "origine": "Documents/gemini & Codex 2026-12-02", "role": "Shaders baked GLB animés prêts pour navigateur/Godot (< 1,5 Mo)", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/vfx_et_shaders_temps_reel/emerald_lightning_vfx/vfx.js"}, {"nom": "Goku Nyoibō (Contrôleur Godot 4 + GLB)", "pilier": "kami", "statut": "verifie", "origine": "Documents/3D/assets/props/goku_nyoibo", "role": "NyoiboController.gd (Skeleton3D + CapsuleShape3D dynamique) & GLB 52 Ko", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/armes_et_props_godot/goku_nyoibo/integration/NyoiboController.gd"}, {"nom": "100 Épées Anime & SpectraLab / Vecteurs", "pilier": "bibliotheque", "statut": "verifie", "origine": "Documents/3D & D:/spectralab", "role": "Générateur de 100 armes procédurales + QuantumCalculator & Masterclass Vecteurs", "chemin": "memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/armes_et_props_godot/anime_swords_100_aaa/generate_sword_collection.py"}]}</script>
+  <script type="module">
+/**
+ * Moteur mathématique, PBR, VFX & Cinématique — Ouvrage #03 (Héritage Forge 3D).
+ * Algorithmes purs extraits des implémentations vérifiées du Secteur 16 (testables sous Node et navigateur) :
+ *  1. Relief FBM, crêtes & lit de rivière smoothstep (britannia_endless_plains_v2/terrain_math.py)
+ *  2. Dérivation PBR Height → Normale tangente Sobel & Roughness (Veilleur/build_surface_maps.py)
+ *  3. Flipbook 4×4 UV & Retiming 24 i/s → 120 i/s (AnimeVFXPack/animate_vfx_pack.py)
+ *  4. Extension non-uniforme d'os & hitbox capsule Godot 4 (goku_nyoibo/NyoiboController.gd)
+ *  5. Cône lampe torche, collision Cercle-vs-AABB & souffle horreur (la_chambre_des_marees_3d/game.js)
+ *  6. Courbe biomécanique marche horreur + pré-validateur binaire GLB 2.0 (plan_marche + audit_glb.py)
+ */
+
+const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (e0, e1, x) => {
+  const span = Math.abs(e1 - e0) < 1e-9 ? 1 : (e1 - e0);
+  const t = clamp((x - e0) / span, 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+// ---------------------------------------------------------------------------
+// 1. Relief FBM déterministe & lit de rivière (britannia/terrain_math.py)
+// ---------------------------------------------------------------------------
+function hash2D(ix, iy, seed = 7319) {
+  let n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041);
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+}
+
+function valueNoise2D(x, y, seedOffset = 0, seed = 7319) {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const fx = x - ix;
+  const fy = y - iy;
+  const sx = fx * fx * (3 - 2 * fx);
+  const sy = fy * fy * (3 - 2 * fy);
+  const s = (seed + Math.trunc(seedOffset * 7919)) | 0;
+  const a = hash2D(ix, iy, s);
+  const b = hash2D(ix + 1, iy, s);
+  const c = hash2D(ix, iy + 1, s);
+  const d = hash2D(ix + 1, iy + 1, s);
+  return lerp(lerp(a, b, sx), lerp(c, d, sx), sy) * 2 - 1;
+}
+
+function fbm2D(x, y, octaves = 5, seedOffset = 0, seed = 7319) {
+  let total = 0;
+  let amp = 0.5;
+  let freq = 1;
+  let norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    total += valueNoise2D(x * freq, y * freq, seedOffset + i * 11.31, seed) * amp;
+    norm += amp;
+    freq *= 2.03;
+    amp *= 0.5;
+  }
+  return total / (norm || 1e-9);
+}
+
+function terrainHeight2D(x, y, seed = 7319) {
+  let h = 4.2;
+  h += fbm2D((x + 30) * 0.0065, (y - 10) * 0.005, 5, 1.1, seed) * 10.0;
+  h += fbm2D((x - y) * 0.013, (x + y) * 0.008, 3, 6.7, seed) * 2.2;
+  h += Math.sin((x + 35) * 0.018) * 1.8;
+
+  const ar = Math.hypot((x + 8) / 1.1, (y - 24) / 0.9);
+  const arena = 1 - smoothstep(27, 47, ar);
+  const crown = 5.8 + fbm2D(x * 0.026, y * 0.026, 2, 17, seed) * 0.55;
+  h = lerp(h, crown, arena * 0.82);
+
+  const ry = -12 + Math.sin((x + 42) * 0.023) * 17 + Math.sin((x - 20) * 0.057) * 4.5;
+  const d = Math.abs(y - ry);
+  const rw = 4.8 + 1.15 * Math.sin(x * 0.031 + 0.7);
+  const bank = 1 - smoothstep(rw * 0.65, rw * 2.8, d);
+  const bed = 1 - smoothstep(rw * 0.15, rw * 0.95, d);
+  const flow = 1.4 - ((x + 125) / 250) * 2.4;
+  h -= bank * 1.9;
+  h = lerp(h, flow, bed * 0.88);
+  return h;
+}
+
+// ---------------------------------------------------------------------------
+// 2. Dérivation PBR Height → Normale Tangente Sobel & Roughness (Veilleur)
+// ---------------------------------------------------------------------------
+function deriveNormalFromHeight(hLeft, hRight, hUp, hDown, strength = 8.0) {
+  const dx = hRight - hLeft;
+  const dy = hDown - hUp;
+  const nx = -dx * strength;
+  const ny = -dy * strength;
+  const nz = 1.0;
+  const len = Math.hypot(nx, ny, nz) || 1;
+  return {
+    nx: nx / len,
+    ny: ny / len,
+    nz: nz / len,
+    rgb: [
+      Math.round(clamp((nx / len) * 0.5 + 0.5, 0, 1) * 255),
+      Math.round(clamp((ny / len) * 0.5 + 0.5, 0, 1) * 255),
+      Math.round(clamp((nz / len) * 0.5 + 0.5, 0, 1) * 255),
+    ],
+  };
+}
+
+function deriveRoughnessFromHeight(height01, base = 0.82, gain = 0.22) {
+  return clamp(base + (clamp(height01, 0, 1) - 0.5) * gain, 0.68, 0.96);
+}
+
+// ---------------------------------------------------------------------------
+// 3. Flipbook 4×4 Atlas & Retiming 24 i/s → 120 i/s (AnimeVFXPack)
+// ---------------------------------------------------------------------------
+function retimeFrame24To120(sourceFrame, sourceFps = 24, targetFps = 120) {
+  const ratio = Math.max(1, Math.trunc(targetFps / sourceFps));
+  return 1 + (sourceFrame - 1) * ratio;
+}
+
+function flipbookCellUV(frameIndex, cols = 4, rows = 4) {
+  const total = Math.max(1, cols * rows);
+  const idx = ((Math.trunc(frameIndex) % total) + total) % total;
+  const col = idx % cols;
+  const row = Math.floor(idx / cols);
+  const du = 1 / cols;
+  const dv = 1 / rows;
+  return {
+    index: idx,
+    col,
+    row,
+    u0: col * du,
+    v0: row * dv,
+    u1: (col + 1) * du,
+    v1: (row + 1) * dv,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 4. Extension d'os non-uniforme & Hitbox Capsule (NyoiboController.gd)
+// ---------------------------------------------------------------------------
+function stepNyoiboExtension(state, dt = 1 / 60, params = {}) {
+  const baseLength = params.baseLength ?? 1.45;
+  const maxExt = params.maxExtension ?? 15.0;
+  const extSpeed = params.extendSpeed ?? 25.0;
+  const retSpeed = params.retractSpeed ?? 35.0;
+
+  const targetTop = clamp(state.targetTopExt ?? 0, 0, maxExt);
+  const targetBot = clamp(state.targetBotExt ?? 0, 0, maxExt);
+  const curTop = state.currentTopExt ?? 0;
+  const curBot = state.currentBotExt ?? 0;
+
+  const moveToward = (cur, target, maxDelta) => {
+    if (Math.abs(target - cur) <= maxDelta) return target;
+    return cur + Math.sign(target - cur) * maxDelta;
+  };
+
+  const spdTop = targetTop > curTop ? extSpeed : retSpeed;
+  const spdBot = targetBot > curBot ? extSpeed : retSpeed;
+  const nextTop = moveToward(curTop, targetTop, spdTop * dt);
+  const nextBot = moveToward(curBot, targetBot, spdBot * dt);
+
+  return {
+    currentTopExt: nextTop,
+    currentBotExt: nextBot,
+    targetTopExt: targetTop,
+    targetBotExt: targetBot,
+    capsuleHeight: baseLength + nextTop + nextBot,
+    capsuleCenterY: (nextTop - nextBot) * 0.5,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 5. Cône Lampe Torche, Collision Cercle-vs-AABB & Souffle (Chambre des Marées)
+// ---------------------------------------------------------------------------
+function resolveCircleAabb(px, pz, radius, box) {
+  const cx = clamp(px, box.minX, box.maxX);
+  const cz = clamp(pz, box.minZ, box.maxZ);
+  const dx = px - cx;
+  const dz = pz - cz;
+  const distSq = dx * dx + dz * dz;
+  if (distSq >= radius * radius) return { x: px, z: pz, collided: false };
+
+  if (distSq > 1e-8) {
+    const dist = Math.sqrt(distSq);
+    const push = radius - dist;
+    return { x: px + (dx / dist) * push, z: pz + (dz / dist) * push, collided: true };
+  }
+  const left = Math.abs(px - box.minX);
+  const right = Math.abs(box.maxX - px);
+  const top = Math.abs(pz - box.minZ);
+  const bot = Math.abs(box.maxZ - pz);
+  const m = Math.min(left, right, top, bot);
+  if (m === left) return { x: box.minX - radius, z: pz, collided: true };
+  if (m === right) return { x: box.maxX + radius, z: pz, collided: true };
+  if (m === top) return { x: px, z: box.minZ - radius, collided: true };
+  return { x: px, z: box.maxZ + radius, collided: true };
+}
+
+function spotlightAttenuation(dx, dz, dirX, dirZ, maxDist = 24, halfAngleRad = Math.PI / 7.5) {
+  const dist = Math.hypot(dx, dz);
+  if (dist <= 1e-6) return 1;
+  if (dist >= maxDist) return 0;
+  const cosAngle = (dx * dirX + dz * dirZ) / dist;
+  const cosLimit = Math.cos(halfAngleRad);
+  if (cosAngle <= cosLimit) return 0;
+  const angular = smoothstep(cosLimit, Math.cos(halfAngleRad * 0.45), cosAngle);
+  const radial = Math.pow(1 - dist / maxDist, 1.35);
+  return clamp(angular * radial, 0, 1);
+}
+
+function stepBreathStamina(state, dt = 1 / 60, holding = false) {
+  let breath = state.breath ?? 4;
+  let cooldown = Math.max(0, (state.cooldown ?? 0) - dt);
+  if (holding && cooldown <= 0 && breath > 0) {
+    breath = Math.max(0, breath - dt);
+    if (breath === 0) cooldown = 2.6;
+  } else {
+    breath = Math.min(4, breath + dt * 0.72);
+  }
+  return { breath, cooldown, exhausted: cooldown > 0 };
+}
+
+// ---------------------------------------------------------------------------
+// 6. Cinématique Marche Horreur & Validateur Header GLB 2.0
+// ---------------------------------------------------------------------------
+function sampleHorrorWalkBob(phase01) {
+  const p = ((phase01 % 1) + 1) % 1;
+  const angle = p * Math.PI * 2;
+  return {
+    torsoPitchDeg: 7.0 + Math.sin(angle * 2) * 0.8,
+    torsoBobStuds: -0.06 + Math.cos(angle * 2) * 0.06,
+    headScanYawDeg: Math.sin(angle) * 4.0,
+    flashlightArmPitchDeg: 75.0 - Math.cos(angle * 2) * 1.5,
+  };
+}
+
+function validateGlbContainerHeader(bytes) {
+  if (!bytes || bytes.length < 20) return { ok: false, reason: 'truncated header' };
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const magic = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+  const version = view.getUint32(4, true);
+  const totalLen = view.getUint32(8, true);
+  if (magic !== 'glTF' || version !== 2 || totalLen !== bytes.length) {
+    return { ok: false, reason: 'invalid GLB 2.0 header/length' };
+  }
+  const chunk0Len = view.getUint32(12, true);
+  const chunk0Kind = String.fromCharCode(bytes[16], bytes[17], bytes[18], bytes[19]);
+  if (chunk0Kind !== 'JSON' || 20 + chunk0Len > bytes.length) {
+    return { ok: false, reason: 'missing JSON chunk' };
+  }
+  return { ok: true, version, totalLen, jsonChunkLen: chunk0Len };
+}
+
+const STORAGE_KEY_03 = 'kami_biblio_ouvrage_03_v1';
+
+function readForgeBookmark(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  if (!storage) return { page: 0, demo: 'terrain', tab: 'reader', savedOk: false };
+  try {
+    const raw = storage.getItem(STORAGE_KEY_03);
+    if (!raw) return { page: 0, demo: 'terrain', tab: 'reader', savedOk: true };
+    const p = JSON.parse(raw);
+    const page = Number.isInteger(p?.page) && p.page >= 0 && p.page <= 20 ? p.page : 0;
+    const demo = ['terrain', 'flipbook', 'spotlight', 'nyoibo'].includes(p?.demo) ? p.demo : 'terrain';
+    const tab = ['reader', 'vault'].includes(p?.tab) ? p.tab : 'reader';
+    return { page, demo, tab, savedOk: true };
+  } catch {
+    return { page: 0, demo: 'terrain', tab: 'reader', savedOk: false };
+  }
+}
+
+function writeForgeBookmark(state, storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  if (!storage) return false;
+  try {
+    storage.setItem(STORAGE_KEY_03, JSON.stringify({
+      v: 1,
+      page: state.page ?? 0,
+      demo: state.demo ?? 'terrain',
+      tab: state.tab ?? 'reader',
+      at: new Date().toISOString(),
+    }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function clearForgeBookmark(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  try { storage?.removeItem(STORAGE_KEY_03); } catch {}
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function mountOuvrage03(payload) {
+  const book = payload.ouvrage;
+  const arsenal = payload.arsenal || [];
+  const saved = readForgeBookmark();
+
+  const state = {
+    page: Math.min(saved.page, book.chapitres.length - 1),
+    demo: saved.demo,
+    tab: saved.tab,
+    slider: 0.48,
+    variant: 0,
+    pointerX: 280,
+    pointerY: 170,
+    time: 0,
+    nyoibo: { currentTopExt: 0, currentBotExt: 0, targetTopExt: 6.5, targetBotExt: 1.5 },
+    breath: { breath: 4.0, cooldown: 0 },
+  };
+
+  const chapterNav = document.getElementById('chapter-nav');
+  const pageBadges = document.getElementById('page-badges');
+  const pageTitle = document.getElementById('page-title');
+  const pageBody = document.getElementById('page-body');
+  const pageExtra = document.getElementById('page-extra');
+  const pageIndicator = document.getElementById('page-indicator');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const tabReaderBtn = document.getElementById('tab-reader-btn');
+  const tabVaultBtn = document.getElementById('tab-vault-btn');
+  const readerView = document.getElementById('reader-view');
+  const vaultView = document.getElementById('vault-view');
+  const sliderEl = document.getElementById('main-slider');
+  const simKpis = document.getElementById('sim-kpis');
+  const canvas = document.getElementById('lab-canvas');
+  const ctx = canvas.getContext('2d');
+  const vaultSearch = document.getElementById('vault-search');
+  const vaultPillar = document.getElementById('vault-pillar-filter');
+  const vaultGrid = document.getElementById('vault-grid');
+  const vaultCount = document.getElementById('vault-count');
+
+  const reducedMotion = typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  function persist() { writeForgeBookmark(state); }
+
+  function renderChapter() {
+    const chap = book.chapitres[state.page];
+    chapterNav.innerHTML = '';
+    book.chapitres.forEach((c, idx) => {
+      const b = el('button', '', `Ch.${c.numero}`);
+      b.type = 'button';
+      if (idx === state.page) b.setAttribute('aria-current', 'page');
+      b.addEventListener('click', () => { state.page = idx; persist(); renderChapter(); });
+      chapterNav.appendChild(b);
+    });
+
+    pageBadges.innerHTML = '';
+    pageBadges.appendChild(el('span', `badge qual-${chap.qualification}`, chap.qualification.toUpperCase()));
+    pageBadges.appendChild(el('span', 'badge qual-observe', book.rayonnage));
+
+    pageTitle.textContent = `${chap.numero}. ${chap.titre}`;
+    pageBody.textContent = chap.resume;
+    pageExtra.innerHTML = '';
+
+    if (chap.equations?.length) {
+      const eqBox = el('div', 'eq-box');
+      chap.equations.forEach((eq) => eqBox.appendChild(el('code', '', eq)));
+      pageExtra.appendChild(eqBox);
+    }
+    if (chap.points_cles?.length) {
+      const ul = document.createElement('ul');
+      ul.style.paddingLeft = '18px';
+      chap.points_cles.forEach((pt) => ul.appendChild(el('li', '', pt)));
+      pageExtra.appendChild(ul);
+    }
+
+    pageIndicator.textContent = `Chapitre ${state.page + 1} / ${book.chapitres.length}`;
+    prevBtn.disabled = state.page === 0;
+    nextBtn.disabled = state.page === book.chapitres.length - 1;
+  }
+
+  function setTab(tab) {
+    state.tab = tab;
+    tabReaderBtn.setAttribute('aria-pressed', String(tab === 'reader'));
+    tabVaultBtn.setAttribute('aria-pressed', String(tab === 'vault'));
+    readerView.classList.toggle('hidden', tab !== 'reader');
+    vaultView.classList.toggle('hidden', tab !== 'vault');
+    if (tab === 'vault') renderVault();
+    persist();
+  }
+
+  function renderVault() {
+    const q = (vaultSearch.value || '').trim().toLowerCase();
+    const pil = vaultPillar.value;
+    const filtered = arsenal.filter((a) => {
+      if (pil !== 'all' && a.pilier !== pil) return false;
+      if (!q) return true;
+      return `${a.nom} ${a.pilier} ${a.chemin} ${a.role} ${a.origine}`.toLowerCase().includes(q);
+    });
+    vaultCount.textContent = `${filtered.length} / ${arsenal.length} modules`;
+    vaultGrid.innerHTML = '';
+    filtered.forEach((a) => {
+      const card = el('article', 'item-card');
+      card.appendChild(el('h4', '', a.nom));
+      const row = el('div');
+      row.appendChild(el('span', 'badge qual-verifie', a.pilier.toUpperCase()));
+      row.appendChild(el('span', 'badge qual-observe', a.statut));
+      card.appendChild(row);
+      card.appendChild(el('p', '', a.role));
+      card.appendChild(el('p', 'mono', a.chemin));
+      vaultGrid.appendChild(card);
+    });
+  }
+
+  function setKpis(items) {
+    simKpis.innerHTML = '';
+    items.forEach(([label, value]) => {
+      const box = el('div', 'kpi');
+      box.appendChild(el('span', '', label));
+      box.appendChild(el('strong', '', value));
+      simKpis.appendChild(box);
+    });
+  }
+
+  function drawLab(dt) {
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#040812';
+    ctx.fillRect(0, 0, W, H);
+
+    if (state.demo === 'terrain') {
+      const seed = 7319 + state.variant * 137;
+      const scale = 1.0 + state.slider * 1.4;
+      const cell = 14;
+      let minH = 999, maxH = -999;
+      for (let py = 0; py < H; py += cell) {
+        for (let px = 0; px < W; px += cell) {
+          const wx = ((px - W / 2) / W) * 240 * scale;
+          const wz = ((py - H / 2) / H) * 240 * scale;
+          const h = terrainHeight2D(wx, wz, seed);
+          if (h < minH) minH = h;
+          if (h > maxH) maxH = h;
+          const t = clamp((h + 2) / 22, 0, 1);
+          const isRiver = h < 1.3;
+          ctx.fillStyle = isRiver
+            ? `rgb(18, ${Math.round(90 + t * 90)}, ${Math.round(170 + t * 70)})`
+            : `rgb(${Math.round(28 + t * 90)}, ${Math.round(70 + t * 140)}, ${Math.round(48 + t * 70)})`;
+          ctx.fillRect(px, py, cell, cell);
+        }
+      }
+      const nrm = deriveNormalFromHeight(0.45, 0.58, 0.48, 0.52, 8);
+      const rough = deriveRoughnessFromHeight(state.slider);
+      setKpis([
+        ['Seed Britannia', String(seed)],
+        ['Alt. min / max', `${minH.toFixed(1)} / ${maxH.toFixed(1)} m`],
+        ['Normale Sobel', `(${nrm.rgb.join(',')})`],
+        ['Roughness PBR', rough.toFixed(2)],
+      ]);
+    } else if (state.demo === 'flipbook') {
+      const frame24 = 1 + Math.floor(state.slider * 63);
+      const frame120 = retimeFrame24To120(frame24, 24, 120);
+      const cellIdx = (frame24 - 1 + state.variant) % 16;
+      const uv = flipbookCellUV(cellIdx, 4, 4);
+
+      const gridSize = 220;
+      const gx = 32;
+      const gy = 58;
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const i = r * 4 + c;
+          const active = i === cellIdx;
+          ctx.fillStyle = active ? 'rgba(52, 211, 153, 0.25)' : 'rgba(255,255,255,0.04)';
+          ctx.strokeStyle = active ? '#34d399' : 'rgba(255,255,255,0.16)';
+          ctx.fillRect(gx + c * (gridSize / 4), gy + r * (gridSize / 4), gridSize / 4 - 4, gridSize / 4 - 4);
+          ctx.strokeRect(gx + c * (gridSize / 4), gy + r * (gridSize / 4), gridSize / 4 - 4, gridSize / 4 - 4);
+          ctx.fillStyle = active ? '#fff' : '#94a3b8';
+          ctx.font = '12px monospace';
+          ctx.fillText(`f${i}`, gx + c * (gridSize / 4) + 14, gy + r * (gridSize / 4) + 32);
+        }
+      }
+
+      const cx = 415;
+      const cy = 170;
+      const pulse = (state.time * 1.4 + state.slider) % 1;
+      for (let k = 0; k < 3; k++) {
+        const rad = ((pulse + k * 0.33) % 1) * 95;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(56, 189, 248, ${1 - rad / 95})`;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+      setKpis([
+        ['Frame 24→120 i/s', `${frame24} → ${frame120}`],
+        ['Cellule Flipbook', `${cellIdx} (${uv.col},${uv.row})`],
+        ['UV u0..u1', `${uv.u0.toFixed(2)}..${uv.u1.toFixed(2)}`],
+        ['Atlas Pack', '40 VFX @ 120 FPS'],
+      ]);
+    } else if (state.demo === 'spotlight') {
+      const box = { minX: 220, maxX: 330, minZ: 115, maxZ: 220 };
+      const px = clamp(state.pointerX, 30, W - 30);
+      const pz = clamp(state.pointerY, 30, H - 30);
+      const res = resolveCircleAabb(px, pz, 14, box);
+      const aimAngle = (state.slider - 0.5) * Math.PI * 2;
+      const dirX = Math.cos(aimAngle);
+      const dirZ = Math.sin(aimAngle);
+      const target = { x: 460, z: 170 };
+      const att = spotlightAttenuation(target.x - res.x, target.z - res.z, dirX, dirZ, 380, Math.PI / 6);
+      state.breath = stepBreathStamina(state.breath, dt, state.variant % 2 === 1);
+
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.09)';
+      ctx.fillRect(box.minX, box.minZ, box.maxX - box.minX, box.maxZ - box.minZ);
+      ctx.strokeStyle = res.collided ? '#f43f5e' : '#38bdf8';
+      ctx.strokeRect(box.minX, box.minZ, box.maxX - box.minX, box.maxZ - box.minZ);
+
+      const grad = ctx.createRadialGradient(res.x, res.z, 6, res.x, res.z, 340);
+      grad.addColorStop(0, 'rgba(201, 242, 238, 0.48)');
+      grad.addColorStop(1, 'rgba(201, 242, 238, 0.0)');
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(res.x, res.z);
+      ctx.arc(res.x, res.z, 340, aimAngle - Math.PI / 6, aimAngle + Math.PI / 6);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(res.x, res.z, 14, 0, Math.PI * 2);
+      ctx.fillStyle = '#34d399';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(target.x, target.z, 10, 0, Math.PI * 2);
+      ctx.fillStyle = att > 0.15 ? '#f43f5e' : '#334155';
+      ctx.fill();
+
+      setKpis([
+        ['Collision AABB', res.collided ? 'Repoussé' : 'Libre'],
+        ['Éclairement Veilleur', `${Math.round(att * 100)} %`],
+        ['Souffle (G)', `${state.breath.breath.toFixed(1)} / 4.0 s`],
+        ['Mode Moteur', 'Spot + PCFShadow'],
+      ]);
+    } else {
+      state.nyoibo.targetTopExt = state.slider * 15.0;
+      state.nyoibo.targetBotExt = (state.variant % 3) * 1.5;
+      state.nyoibo = stepNyoiboExtension(state.nyoibo, dt);
+      const bob = sampleHorrorWalkBob(state.time * 0.85);
+
+      const cx = 140;
+      const cy = 220 + bob.torsoBobStuds * 120;
+      const poleLenPx = 50 + state.nyoibo.currentTopExt * 14 + state.nyoibo.currentBotExt * 14;
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(cx, cy - poleLenPx * 0.65, 16, poleLenPx);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(cx, cy - poleLenPx * 0.65, 16, 6);
+      ctx.fillRect(cx, cy - poleLenPx * 0.65 + poleLenPx - 6, 16, 6);
+
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 0; x <= 260; x += 6) {
+        const ph = (x / 260) + state.time * 0.5;
+        const s = sampleHorrorWalkBob(ph);
+        const y = 170 - s.torsoBobStuds * 420;
+        if (x === 0) ctx.moveTo(250 + x, y);
+        else ctx.lineTo(250 + x, y);
+      }
+      ctx.stroke();
+
+      setKpis([
+        ['Extension +Y', `${state.nyoibo.currentTopExt.toFixed(2)} m`],
+        ['Capsule Height', `${state.nyoibo.capsuleHeight.toFixed(2)} m`],
+        ['Pitch Torse', `${bob.torsoPitchDeg.toFixed(1)} °`],
+        ['Scan Tête', `${bob.headScanYawDeg.toFixed(1)} °`],
+      ]);
+    }
+  }
+
+  document.querySelectorAll('#lab-mode-nav button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.demo = btn.dataset.demo;
+      document.querySelectorAll('#lab-mode-nav button').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b === btn))
+      );
+      persist();
+      drawLab(1 / 60);
+    });
+  });
+
+  sliderEl.addEventListener('input', () => {
+    state.slider = Number(sliderEl.value) / 100;
+    drawLab(1 / 60);
+  });
+  document.getElementById('action-a-btn').addEventListener('click', () => { state.variant = Math.max(0, state.variant - 1); drawLab(1 / 60); });
+  document.getElementById('action-b-btn').addEventListener('click', () => { state.variant += 1; drawLab(1 / 60); });
+
+  canvas.addEventListener('pointermove', (ev) => {
+    const r = canvas.getBoundingClientRect();
+    state.pointerX = ((ev.clientX - r.left) / (r.width || 1)) * canvas.width;
+    state.pointerY = ((ev.clientY - r.top) / (r.height || 1)) * canvas.height;
+    if (reducedMotion) drawLab(1 / 60);
+  });
+
+  prevBtn.addEventListener('click', () => { if (state.page > 0) { state.page--; persist(); renderChapter(); } });
+  nextBtn.addEventListener('click', () => { if (state.page < book.chapitres.length - 1) { state.page++; persist(); renderChapter(); } });
+  tabReaderBtn.addEventListener('click', () => setTab('reader'));
+  tabVaultBtn.addEventListener('click', () => setTab('vault'));
+  vaultSearch.addEventListener('input', renderVault);
+  vaultPillar.addEventListener('change', renderVault);
+  document.getElementById('reset-bookmark-btn').addEventListener('click', () => {
+    clearForgeBookmark();
+    state.page = 0; state.demo = 'terrain'; state.tab = 'reader';
+    renderChapter(); setTab('reader'); drawLab(1 / 60);
+  });
+
+  renderChapter();
+  document.querySelectorAll('#lab-mode-nav button').forEach((b) =>
+    b.setAttribute('aria-pressed', String(b.dataset.demo === state.demo))
+  );
+  setTab(state.tab);
+  drawLab(1 / 60);
+
+  if (!reducedMotion && typeof requestAnimationFrame !== 'undefined') {
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = clamp((now - last) / 1000, 1 / 240, 0.05);
+      last = now;
+      state.time += dt;
+      drawLab(dt);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}
+
+const data = JSON.parse(document.getElementById("embedded-book-data").textContent);
+mountOuvrage03(data);
+</script>
+</body>
+</html>

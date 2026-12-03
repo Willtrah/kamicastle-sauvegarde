@@ -26,6 +26,22 @@ import {
 import { validateLibraryIntegrity, searchTechniques, loadBook } from '../gate_of_babylon.mjs';
 import { readBookmark, writeBookmark, clearBookmark } from '../ouvrages/01_liquid_glass/liseuse.mjs';
 import { readAtlasBookmark, writeAtlasBookmark, clearAtlasBookmark } from '../ouvrages/02_atlas_threejs_intelligences/liseuse.mjs';
+import { readForgeBookmark, writeForgeBookmark, clearForgeBookmark } from '../ouvrages/03_forge_3d_vfx_cinematique/liseuse.mjs';
+import {
+  hash2D,
+  fbm2D,
+  terrainHeight2D,
+  deriveNormalFromHeight,
+  deriveRoughnessFromHeight,
+  retimeFrame24To120,
+  flipbookCellUV,
+  stepNyoiboExtension,
+  resolveCircleAabb,
+  spotlightAttenuation,
+  stepBreathStamina,
+  sampleHorrorWalkBob,
+  validateGlbContainerHeader,
+} from '../ouvrages/03_forge_3d_vfx_cinematique/forge3d-engine.mjs';
 import { runIncrementalBatch } from '../pipeline_bibliotheque.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -58,18 +74,24 @@ assert.ok(Math.abs(fresnelSchlick(1, 0.04) - 0.04) < 1e-9, 'Fresnel = F0 en inci
 const etas = dispersionEtas(1.52, 0.5);
 assert.ok(etas.r > etas.g && etas.g > etas.b, 'dispersion RGB ordonnée (eta = 1/n)');
 
-// 2. Intégrité Gate of Babylon (Ouvrages 01 + 02)
+// 2. Intégrité Gate of Babylon (Ouvrages 01 + 02 + 03)
 const integrity = validateLibraryIntegrity();
 assert.equal(integrity.ok, true, 'Intégrité index : ' + integrity.errors.join('; '));
-assert.equal(integrity.ouvrages, 2, 'Ouvrage 01 et Ouvrage 02 enregistrés');
+assert.equal(integrity.ouvrages, 3, 'Ouvrages 01, 02 et 03 enregistrés');
 assert.ok(searchTechniques('snell').length >= 1);
 assert.ok(searchTechniques('orbitwell').length >= 1);
 assert.ok(searchTechniques('vgpu').length >= 1);
+assert.ok(searchTechniques('britannia').length >= 1);
+assert.ok(searchTechniques('nyoibo').length >= 1);
+assert.ok(searchTechniques('kiwi').length >= 1);
 const book = loadBook('01-liquid-glass');
 assert.equal(book.chapitres.length, 6);
 const book02 = loadBook('02-atlas-3d-et-intelligences');
 assert.equal(book02.chapitres.length, 5);
 assert.ok(book02.sources.length >= 9);
+const book03 = loadBook('03-forge-3d-vfx-cinematique');
+assert.equal(book03.chapitres.length, 5);
+assert.ok(book03.sources.length >= 8);
 
 // 3. Reprise checkpoint marque-page (Ouvrage 01 + Ouvrage 02)
 assert.equal(readBookmark(null).savedOk, false);
@@ -94,6 +116,14 @@ assert.equal(r2.demo, 'origami');
 assert.equal(r2.tab, 'vault');
 clearAtlasBookmark(fakeStorage);
 assert.equal(readAtlasBookmark(fakeStorage).demo, 'orbit');
+
+assert.equal(writeForgeBookmark({ page: 4, demo: 'nyoibo', tab: 'vault' }, fakeStorage), true);
+const r3 = readForgeBookmark(fakeStorage);
+assert.equal(r3.page, 4);
+assert.equal(r3.demo, 'nyoibo');
+assert.equal(r3.tab, 'vault');
+clearForgeBookmark(fakeStorage);
+assert.equal(readForgeBookmark(fakeStorage).demo, 'terrain');
 
 // 4. Mathématiques pures Ouvrage #02 (atlas-engine.mjs)
 assert.equal(clampDt(0), 1 / 60);
@@ -157,11 +187,63 @@ assert.equal(man99.statistiques.inedits_uniques, 88);
 const r44 = JSON.parse(fs.readFileSync(path.join(BIBLIO_DIR, 'corpus_selection_99/repos_verifies_github.json'), 'utf8'));
 assert.equal(r44.depots.length, 44, '44 dépôts vérifiés API GitHub');
 
-// 6. HTML autonome sans URL CDN externe (Ouvrages 01 & 02)
+// 6. Mathématiques pures Ouvrage #03 (forge3d-engine.mjs)
+const h01 = hash2D(12, -5, 7319);
+assert.equal(h01, hash2D(12, -5, 7319), 'hash2D déterministe');
+assert.ok(h01 >= 0 && h01 <= 1);
+const fb = fbm2D(3.5, -1.2, 5, 1.1, 7319);
+assert.ok(Number.isFinite(fb) && fb >= -1 && fb <= 1);
+const th = terrainHeight2D(0, 0, 7319);
+assert.ok(Number.isFinite(th));
+
+const nrmFlat = deriveNormalFromHeight(0.5, 0.5, 0.5, 0.5, 8.0);
+assert.equal(nrmFlat.nz, 1);
+assert.deepEqual(nrmFlat.rgb, [128, 128, 255]);
+const nrmSlope = deriveNormalFromHeight(0.2, 0.6, 0.5, 0.5, 8.0);
+assert.ok(nrmSlope.nx < -0.5, 'normale Sobel penche côté pente');
+assert.ok(Math.abs(deriveRoughnessFromHeight(0.5) - 0.82) < 1e-9);
+
+assert.equal(retimeFrame24To120(1, 24, 120), 1);
+assert.equal(retimeFrame24To120(5, 24, 120), 21);
+const uv5 = flipbookCellUV(5, 4, 4);
+assert.deepEqual(uv5, { index: 5, col: 1, row: 1, u0: 0.25, v0: 0.25, u1: 0.5, v1: 0.5 });
+
+const nyoibo0 = stepNyoiboExtension({ currentTopExt: 0, currentBotExt: 0, targetTopExt: 5, targetBotExt: 1 }, 0.1);
+assert.ok(nyoibo0.currentTopExt > 0 && nyoibo0.capsuleHeight > 1.45);
+assert.equal(nyoibo0.capsuleCenterY, (nyoibo0.currentTopExt - nyoibo0.currentBotExt) * 0.5);
+
+const aabbHit = resolveCircleAabb(0.1, 0, 0.4, { minX: -1, maxX: 0, minZ: -1, maxZ: 1 });
+assert.equal(aabbHit.collided, true);
+assert.ok(aabbHit.x >= 0.3999, 'collision AABB repousse hors du mur');
+const attCenter = spotlightAttenuation(4, 0, 1, 0, 24, Math.PI / 7.5);
+const attBehind = spotlightAttenuation(-4, 0, 1, 0, 24, Math.PI / 7.5);
+assert.ok(attCenter > 0.5 && attBehind === 0);
+
+const exhausted = stepBreathStamina({ breath: 0.01, cooldown: 0 }, 0.05, true);
+assert.equal(exhausted.breath, 0);
+assert.equal(exhausted.exhausted, true);
+
+const bob = sampleHorrorWalkBob(0.25);
+assert.ok(Number.isFinite(bob.torsoPitchDeg) && Number.isFinite(bob.headScanYawDeg));
+
+const glbBytes = new Uint8Array(24);
+const glbView = new DataView(glbBytes.buffer);
+glbBytes.set([0x67, 0x6c, 0x54, 0x46], 0); // glTF
+glbView.setUint32(4, 2, true);
+glbView.setUint32(8, 24, true);
+glbView.setUint32(12, 4, true);
+glbBytes.set([0x4a, 0x53, 0x4f, 0x4e], 16); // JSON
+assert.equal(validateGlbContainerHeader(glbBytes).ok, true);
+assert.equal(validateGlbContainerHeader(new Uint8Array(8)).ok, false);
+
+// 7. HTML autonome sans URL CDN externe (Ouvrages 01, 02 & 03)
 const standalone1 = fs.readFileSync(path.join(BIBLIO_DIR, 'ouvrages/01_liquid_glass/Ouvrage_01_Liquid_Glass.html'), 'utf8');
 assert.ok(!/https?:\/\/cdn/i.test(standalone1), 'Aucune dépendance CDN externe dans Ouvrage 01');
 const standalone2 = fs.readFileSync(path.join(BIBLIO_DIR, 'ouvrages/02_atlas_threejs_intelligences/Ouvrage_02_Atlas_3D_Intelligences.html'), 'utf8');
 assert.ok(!/https?:\/\/cdn/i.test(standalone2), 'Aucune dépendance CDN externe dans Ouvrage 02');
+const standalone3 = fs.readFileSync(path.join(BIBLIO_DIR, 'ouvrages/03_forge_3d_vfx_cinematique/Ouvrage_03_Forge_3D_VFX_Cinematique.html'), 'utf8');
+assert.ok(!/https?:\/\/cdn/i.test(standalone3), 'Aucune dépendance CDN externe dans Ouvrage 03');
+assert.ok(fs.existsSync(path.resolve(BIBLIO_DIR, '../16_heritage_forge_3d_frere/README.md')), 'Secteur 16 présent');
 
 console.log('ALL_BIBLIOTHEQUE_UNIT_TESTS_OK', {
   integrity,

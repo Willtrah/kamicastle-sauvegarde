@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masterclass Vecteurs : Seconde • Première • Terminale</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .math-font {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Vecteur arrow notation */
+    .vec {
+      position: relative;
+      display: inline-block;
+      padding-top: 0.18em;
+    }
+    .vec::before {
+      content: "→";
+      position: absolute;
+      top: -0.45em;
+      left: 50%;
+      transform: translateX(-50%) scaleX(1.15);
+      font-size: 0.85em;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.3);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.5);
+    }
+
+    /* Glass effect */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    /* Badge pulse */
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.02); }
+    }
+    .pulse-badge {
+      animation: pulse-subtle 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-indigo-500 selection:text-white custom-scrollbar">
+
+  <!-- TOP HEADER / BANNER -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/85 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- LOGO & TITRE -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 font-black text-xl">
+          <span class="vec">v</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-300 to-pink-400 bg-clip-text text-transparent">
+            Vecteurs 360° : Masterclass Lycée
+          </h1>
+          <p class="text-xs text-slate-400 font-medium flex items-center gap-2">
+            <span>2nde • 1ère • Terminale</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>Programme Officiel & Bac</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- TIMER CHRONO 60 MIN & PROGRESS -->
+      <div class="flex items-center gap-4 bg-slate-900/90 border border-slate-800 px-4 py-2 rounded-2xl shadow-inner">
+        <!-- Chrono -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400">Chrono 60 min :</span>
+          <span id="timerDisplay" class="math-font text-sm font-bold text-amber-400">60:00</span>
+          <button id="timerToggleBtn" onclick="toggleTimer()" class="px-2 py-0.5 text-xs font-medium rounded-md bg-indigo-600 hover:bg-indigo-500 text-white transition">
+            Démarrer
+          </button>
+          <button onclick="resetTimer()" class="p-1 text-slate-400 hover:text-slate-200 transition text-xs" title="Réinitialiser">
+            ↺
+          </button>
+        </div>
+
+        <div class="h-5 w-px bg-slate-800"></div>
+
+        <!-- Mastery score -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400">Progression :</span>
+          <div class="w-24 bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div id="globalProgressBar" class="bg-gradient-to-r from-blue-500 to-emerald-400 h-full w-0 transition-all duration-500"></div>
+          </div>
+          <span id="progressPercent" class="text-xs font-bold text-emerald-400 math-font">0%</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-900 overflow-x-auto custom-scrollbar">
+      <div class="flex space-x-1 sm:space-x-2 py-2 text-sm font-medium whitespace-nowrap">
+        <button onclick="switchTab('plan-60')" id="tabBtn-plan-60" class="tab-btn active px-4 py-2 rounded-xl text-indigo-400 bg-indigo-950/60 border border-indigo-800/80 transition flex items-center gap-2">
+          <span>⏱️</span> <span>Parcours 60 min</span>
+        </button>
+        <button onclick="switchTab('seconde')" id="tabBtn-seconde" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition flex items-center gap-2">
+          <span class="text-emerald-400 font-bold">2nde</span> <span>Fondations & 2D</span>
+        </button>
+        <button onclick="switchTab('premiere')" id="tabBtn-premiere" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition flex items-center gap-2">
+          <span class="text-blue-400 font-bold">1ère</span> <span>Produit Scalaire</span>
+        </button>
+        <button onclick="switchTab('terminale')" id="tabBtn-terminale" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition flex items-center gap-2">
+          <span class="text-pink-400 font-bold">Tle</span> <span>L'Espace 3D</span>
+        </button>
+        <button onclick="switchTab('labo')" id="tabBtn-labo" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition flex items-center gap-2">
+          <span>🧪</span> <span class="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent font-bold">Labo Interactif 2D/3D</span>
+        </button>
+        <button onclick="switchTab('exercices')" id="tabBtn-exercices" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition flex items-center gap-2">
+          <span>🎯</span> <span>Entraînement & Boss Final</span>
+        </button>
+        <button onclick="switchTab('memo')" id="tabBtn-memo" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition flex items-center gap-2">
+          <span>📑</span> <span>Fiche Mémo Bac</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- ========================================================================= -->
+    <!-- ONGLET 0 : PARCOURS GUIDÉ 60 MINUTES                                      -->
+    <!-- ========================================================================= -->
+    <section id="tab-plan-60" class="tab-content block space-y-8">
+      
+      <!-- HERO BANNER -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 border border-indigo-900/40 p-8 sm:p-12 shadow-2xl">
+        <div class="absolute -right-20 -top-20 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
+            <span>⚡ Méthode Haute Efficacité</span>
+            <span>•</span>
+            <span>Comprendre + Visualiser + Pratiquer</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Les Vecteurs : <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-pink-400 bg-clip-text text-transparent">De Zéro au Bac en 1 Heure</span>.
+          </h2>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Les vecteurs sont le couteau suisse des mathématiques et de la physique : navigation spatiale, moteurs de jeux vidéo, modélisation 3D, intelligence artificielle. 
+            Ce guide interactif relie les 3 années de lycée en un fil conducteur limpide.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button onclick="startTimedSession()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-pink-600 hover:from-blue-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition transform hover:-translate-y-0.5">
+              🚀 Lancer la session de 60 minutes
+            </button>
+            <button onclick="switchTab('labo')" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition">
+              🧪 Ouvrir le Labo Interactif direct
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROADMAP CHRONO 60 MIN -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-200 flex items-center gap-2">
+          <span>📅</span> <span>Le Découpage Stratégique (15 min par étape)</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          
+          <!-- Bloc 1 : Seconde -->
+          <div class="bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-5 space-y-3 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">00:00 - 15:00</span>
+                <span class="text-xs text-slate-400 font-semibold">2nde</span>
+              </div>
+              <h4 class="text-base font-bold text-white mt-2">1. Les Fondations 2D</h4>
+              <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                La définition physique, translation, Chasles, règle du parallélogramme, coordonnées $(x, y)$, norme et critère de colinéarité.
+              </p>
+            </div>
+            <button onclick="switchTab('seconde')" class="w-full mt-3 py-2 text-xs font-semibold text-emerald-400 bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-800/60 rounded-xl transition">
+              Étudier le cours 2nde →
+            </button>
+          </div>
+
+          <!-- Bloc 2 : Première -->
+          <div class="bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-5 space-y-3 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20">15:00 - 30:00</span>
+                <span class="text-xs text-slate-400 font-semibold">1ère</span>
+              </div>
+              <h4 class="text-base font-bold text-white mt-2">2. Le Produit Scalaire</h4>
+              <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                Les 4 formules magiques, le lien géométrie/analytique, projection orthogonale, Al-Kashi et équation cartésienne avec vecteur normal.
+              </p>
+            </div>
+            <button onclick="switchTab('premiere')" class="w-full mt-3 py-2 text-xs font-semibold text-blue-400 bg-blue-950/40 hover:bg-blue-900/50 border border-blue-800/60 rounded-xl transition">
+              Étudier le cours 1ère →
+            </button>
+          </div>
+
+          <!-- Bloc 3 : Terminale -->
+          <div class="bg-slate-900/80 border border-slate-800 hover:border-pink-500/50 rounded-2xl p-5 space-y-3 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-pink-500/10 text-pink-400 text-xs font-bold border border-pink-500/20">30:00 - 45:00</span>
+                <span class="text-xs text-slate-400 font-semibold">Tle</span>
+              </div>
+              <h4 class="text-base font-bold text-white mt-2">3. L'Espace 3D</h4>
+              <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                Le repère $(O; \vec{i},\vec{j},\vec{k})$, coplanarité, produit scalaire 3D, équation de plan $ax+by+cz+d=0$, droites paramétriques.
+              </p>
+            </div>
+            <button onclick="switchTab('terminale')" class="w-full mt-3 py-2 text-xs font-semibold text-pink-400 bg-pink-950/40 hover:bg-pink-900/50 border border-pink-800/60 rounded-xl transition">
+              Étudier le cours Tle →
+            </button>
+          </div>
+
+          <!-- Bloc 4 : Pratique & Boss -->
+          <div class="bg-slate-900/80 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-5 space-y-3 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 text-xs font-bold border border-amber-500/20">45:00 - 60:00</span>
+                <span class="text-xs text-slate-400 font-semibold">Défi</span>
+              </div>
+              <h4 class="text-base font-bold text-white mt-2">4. Entraînement & Boss</h4>
+              <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                Exercices corrigés étape par étape, validation directe des réponses et le Grand Quiz du Bac (10 questions chronométrées).
+              </p>
+            </div>
+            <button onclick="switchTab('exercices')" class="w-full mt-3 py-2 text-xs font-semibold text-amber-400 bg-amber-950/40 hover:bg-amber-900/50 border border-amber-800/60 rounded-xl transition">
+              Affronter le Boss Final →
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- LE MINDMAP / CONTINUUM -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span>🧠</span> <span>La Grande Évolution : Comment tout s'emboîte parfaitement</span>
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-3 px-4">Concept Clé</th>
+                <th class="py-3 px-4 text-emerald-400">Seconde (Plan)</th>
+                <th class="py-3 px-4 text-blue-400">Première (Angles & Scalaire)</th>
+                <th class="py-3 px-4 text-pink-400">Terminale (Espace 3D)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60 text-slate-300">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-white">Coordonnées</td>
+                <td class="py-3 px-4 math-font text-emerald-300"><span class="vec">u</span>(x ; y)</td>
+                <td class="py-3 px-4 math-font text-blue-300"><span class="vec">u</span>(x ; y)</td>
+                <td class="py-3 px-4 math-font text-pink-300"><span class="vec">u</span>(x ; y ; z)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-white">Norme / Longueur</td>
+                <td class="py-3 px-4 math-font text-emerald-300">√(x² + y²)</td>
+                <td class="py-3 px-4 math-font text-blue-300">√(x² + y²) = √(<span class="vec">u</span>·<span class="vec">u</span>)</td>
+                <td class="py-3 px-4 math-font text-pink-300">√(x² + y² + z²)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-white">Opération Star</td>
+                <td class="py-3 px-4 text-emerald-300 font-medium">Somme <span class="vec">u</span> + <span class="vec">v</span> (Chasles)</td>
+                <td class="py-3 px-4 text-blue-300 font-medium">Produit Scalaire <span class="vec">u</span>·<span class="vec">v</span> = xx' + yy'</td>
+                <td class="py-3 px-4 text-pink-300 font-medium">Produit Scalaire 3D xx' + yy' + zz'</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-white">Condition Clé</td>
+                <td class="py-3 px-4 text-emerald-300">Colinéarité : xy' - yx' = 0</td>
+                <td class="py-3 px-4 text-blue-300">Orthogonalité : xx' + yy' = 0</td>
+                <td class="py-3 px-4 text-pink-300">Coplanarité & Plan orthogonal</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-white">Géométrie Analytique</td>
+                <td class="py-3 px-4 text-emerald-300">Droite y = mx + p ou ax + by + c = 0</td>
+                <td class="py-3 px-4 text-blue-300">Droite avec <span class="vec">n</span>(a, b) normal : ax + by + c = 0</td>
+                <td class="py-3 px-4 text-pink-300">Plan ax + by + cz + d = 0 & Droite paramétrique</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- ONGLET 1 : CLASSE DE SECONDE (LES FONDATIONS)                              -->
+    <!-- ========================================================================= -->
+    <section id="tab-seconde" class="tab-content hidden space-y-10">
+      
+      <!-- HEADER SECONDE -->
+      <div class="border-l-4 border-emerald-500 pl-4 py-1">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-emerald-400">Niveau Seconde • Durée estimée : 15 min</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Module 1 : Les Fondations du Vecteur</h2>
+        <p class="text-slate-400 text-sm mt-1">Comprendre ce qu'est un vecteur dans le monde réel, maîtriser la somme, Chasles et les coordonnées 2D.</p>
+      </div>
+
+      <!-- SECTION 1.1 : L'INTUITION DU VECTEUR -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <div class="space-y-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-black">1</span>
+              <span>Qu'est-ce qu'un vecteur ? (Attention au piège !)</span>
+            </h3>
+            
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Un vecteur n'est <strong>PAS un point</strong>, et ce n'est <strong>PAS un segment</strong>. 
+              Un vecteur est un <strong>déplacement</strong> (ou une force). Si vous marchez de 3 pas vers le Nord, que vous soyez à Paris ou à Tokyo, le déplacement est exactement le même !
+            </p>
+
+            <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-2">
+              <p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Les 3 Caractéristiques Inséparables :</p>
+              <ul class="text-xs text-slate-300 space-y-2">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-bold">1. La Direction :</span> 
+                  <span>La droite de support (horizontale, verticale, oblique). C'est l'inclinaison.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-bold">2. Le Sens :</span> 
+                  <span>Vers où va la flèche (vers le haut, vers le bas, de gauche à droite).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-bold">3. La Norme :</span> 
+                  <span>La longueur du déplacement, notée <strong>||<span class="vec">u</span>||</strong> ou <strong>AB</strong>. Toujours positive !</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200">
+              ⚠️ <strong>Erreur ultra-fréquente au lycée :</strong> Ne confondez pas <em>Direction</em> (la route) et <em>Sens</em> (vers quelle ville on roule sur cette route). Deux voitures roulant en sens inverse sur la même autoroute ont la <strong>même direction</strong>, mais des <strong>sens opposés</strong> !
+            </div>
+          </div>
+
+          <!-- Égalité et parallélogramme -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-3">
+            <h4 class="text-base font-bold text-white flex items-center gap-2">
+              <span>Égalité & Parallélogramme</span>
+            </h4>
+            <p class="text-sm text-slate-300">
+              Deux vecteurs <span class="vec">AB</span> et <span class="vec">CD</span> sont égaux si et seulement s'ils ont la même direction, le même sens et la même norme.
+            </p>
+            <div class="bg-indigo-950/40 border border-indigo-800/40 rounded-xl p-3 text-center math-font text-sm text-indigo-300">
+              <span class="vec">AB</span> = <span class="vec">CD</span> &nbsp;⟺&nbsp; ABDC est un parallélogramme
+            </div>
+            <p class="text-xs text-slate-400 italic">
+              Notez bien l'ordre des lettres : ABDC (et non pas ABCD !).
+            </p>
+          </div>
+        </div>
+
+        <!-- CANVAS DÉMO INTERACTIF SECONDE -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🎮 Visualiseur Direct 2D : Le Vecteur <span class="vec text-emerald-400">AB</span></span>
+            </h4>
+            <span class="text-xs text-slate-400">Glissez les points A et B</span>
+          </div>
+
+          <!-- Interactive SVG/Canvas for Vector AB -->
+          <div class="relative bg-slate-950 rounded-xl border border-slate-800 h-64 overflow-hidden">
+            <canvas id="canvas2DIntro" class="w-full h-full cursor-crosshair"></canvas>
+            <div class="absolute bottom-2 left-2 bg-slate-900/90 border border-slate-800 rounded-lg p-2 text-xs math-font space-y-1">
+              <div>Point A : (<span id="coordAIntro">1.0</span> ; <span id="coordAIntroY">1.0</span>)</div>
+              <div>Point B : (<span id="coordBIntro">5.0</span> ; <span id="coordBIntroY">4.0</span>)</div>
+              <div class="text-emerald-400 font-bold">Vecteur <span class="vec">AB</span> : (<span id="coordVIntroX">4.0</span> ; <span id="coordVIntroY">3.0</span>)</div>
+              <div class="text-cyan-400 font-bold">Norme ||<span class="vec">AB</span>|| = <span id="normVIntro">5.00</span></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block">Formule des coordonnées :</span>
+              <span class="math-font text-emerald-300 font-semibold block mt-1"><span class="vec">AB</span> = (x_B - x_A ; y_B - y_A)</span>
+              <span class="text-[11px] text-slate-400">"Arrivée MOINS Départ"</span>
+            </div>
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block">Formule de la norme :</span>
+              <span class="math-font text-cyan-300 font-semibold block mt-1">||<span class="vec">AB</span>|| = √((x_B-x_A)² + (y_B-y_A)²)</span>
+              <span class="text-[11px] text-slate-400">Théorème de Pythagore !</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SECTION 1.2 : SOMME VECTORIELLE & CHASLES -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-black">2</span>
+          <span>La Somme de Vecteurs : Les Deux Méthodes Incontournables</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Chasles -->
+          <div class="bg-slate-950 rounded-2xl p-5 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-base font-bold text-emerald-400">A. La Relation de Chasles</h4>
+              <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Bout à bout</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Pour additionner des déplacements successifs : aller de A à B, puis aller de B à C, revient directement à aller de A à C !
+            </p>
+            <div class="bg-emerald-950/30 border border-emerald-800/40 rounded-xl p-3 text-center math-font text-base text-emerald-300 font-bold">
+              <span class="vec">AB</span> + <span class="vec">BC</span> = <span class="vec">AC</span>
+            </div>
+            <p class="text-xs text-slate-400">
+              💡 <strong>Astuce de simplification :</strong> Quand la lettre d'arrivée du 1er vecteur est la lettre de départ du 2nd vecteur, elles "fusionnent" !
+            </p>
+          </div>
+
+          <!-- Règle du parallélogramme -->
+          <div class="bg-slate-950 rounded-2xl p-5 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-base font-bold text-blue-400">B. Règle du Parallélogramme</h4>
+              <span class="text-xs px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Même origine</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Quand deux forces partent du <strong>même point A</strong>, la somme est la diagonale du parallélogramme formé par ces deux vecteurs.
+            </p>
+            <div class="bg-blue-950/30 border border-blue-800/40 rounded-xl p-3 text-center math-font text-base text-blue-300 font-bold">
+              <span class="vec">AB</span> + <span class="vec">AD</span> = <span class="vec">AC</span>
+            </div>
+            <p class="text-xs text-slate-400">
+              💡 Où C est le quatrième sommet tel que ABCD forme un parallélogramme.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECTION 1.3 : COLINÉARITÉ ET DÉTERMINANT -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-black">3</span>
+          <span>Colinéarité : L'Arme Absolue pour Parallélisme & Alignement</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-2">
+            <h4 class="text-sm font-bold text-emerald-400">Définition Géométrique</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Deux vecteurs non nuls <span class="vec">u</span> et <span class="vec">v</span> sont <strong>colinéaires</strong> s'ils ont la <strong>même direction</strong>. Cela signifie qu'il existe un nombre réel k tel que :
+            </p>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 math-font text-sm text-center text-white">
+              <span class="vec">u</span> = k × <span class="vec">v</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-sm font-bold text-cyan-400">Critère Analytique (Le Déterminant)</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Dans un repère, avec <span class="vec">u</span>(x ; y) et <span class="vec">v</span>(x' ; y'), les vecteurs sont colinéaires si et seulement si leur produit en croix est nul :
+            </p>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 math-font text-sm text-center text-cyan-300 font-bold">
+              x · y' - y · x' = 0
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-sm font-bold text-pink-400">Applications dans les Devoirs</h4>
+            <ul class="text-xs text-slate-300 space-y-2">
+              <li class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                • <strong>Droites parallèles :</strong> (AB) // (CD) ⟺ <span class="vec">AB</span> et <span class="vec">CD</span> sont colinéaires.
+              </li>
+              <li class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                • <strong>Points alignés :</strong> A, B, C alignés ⟺ <span class="vec">AB</span> et <span class="vec">AC</span> sont colinéaires.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Démonstration interactive colinéarité rapide -->
+        <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div class="text-xs font-bold text-slate-300">Testeur Instantané de Colinéarité :</div>
+          <div class="flex flex-wrap items-center gap-3 text-xs math-font">
+            <div class="flex items-center gap-1">
+              <span><span class="vec">u</span>(</span>
+              <input type="number" id="colinUx" value="2" class="w-14 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-center text-emerald-400" oninput="testColinearite()">
+              <span>;</span>
+              <input type="number" id="colinUy" value="3" class="w-14 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-center text-emerald-400" oninput="testColinearite()">
+              <span>)</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span><span class="vec">v</span>(</span>
+              <input type="number" id="colinVx" value="4" class="w-14 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-center text-cyan-400" oninput="testColinearite()">
+              <span>;</span>
+              <input type="number" id="colinVy" value="6" class="w-14 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-center text-cyan-400" oninput="testColinearite()">
+              <span>)</span>
+            </div>
+            <div id="colinResultBadge" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+              Colinéaires ! (xy' - yx' = 2×6 - 3×4 = 0)
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- ONGLET 2 : CLASSE DE PREMIÈRE (LE PRODUIT SCALAIRE)                        -->
+    <!-- ========================================================================= -->
+    <section id="tab-premiere" class="tab-content hidden space-y-10">
+      
+      <!-- HEADER PREMIÈRE -->
+      <div class="border-l-4 border-blue-500 pl-4 py-1">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-blue-400">Niveau Première • Durée estimée : 15 min</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Module 2 : La Puissance du Produit Scalaire</h2>
+        <p class="text-slate-400 text-sm mt-1">Comment multiplier deux vecteurs pour obtenir un nombre réel, mesurer les angles et détecter l'orthogonalité.</p>
+      </div>
+
+      <!-- INTRO CONCEPTUELLE -->
+      <div class="bg-gradient-to-r from-blue-950/60 to-indigo-950/60 border border-blue-900/50 rounded-3xl p-6 sm:p-8 space-y-3">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span>⚡ Pourquoi le Produit Scalaire ?</span>
+        </h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          En Seconde, on savait additionner deux vecteurs (le résultat est un <em>vecteur</em>). 
+          En Première, le <strong>produit scalaire</strong> associe à deux vecteurs <span class="vec">u</span> et <span class="vec">v</span> un <strong>NOMBRE RÉEL</strong> (un scalaire).
+          Il permet de calculer des longueurs, des angles et surtout de tester si deux directions sont perpendiculaires à 90° !
+        </p>
+      </div>
+
+      <!-- LES 4 VISAGES DU PRODUIT SCALAIRE -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-white">Les 4 Définitions Équivalentes à Maîtriser au Bout des Doigts :</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- 1. Formule Trigonométrique -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-3 relative overflow-hidden">
+            <div class="w-2 h-full bg-blue-500 absolute left-0 top-0"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Formule 1 : Géométrique / Angle</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">Si on connaît l'angle</span>
+            </div>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center math-font text-lg text-blue-300 font-bold">
+              <span class="vec">u</span> · <span class="vec">v</span> = ||<span class="vec">u</span>|| × ||<span class="vec">v</span>|| × cos(θ)
+            </div>
+            <ul class="text-xs text-slate-300 space-y-1.5 pt-1">
+              <li>• Si θ est aigu (&lt; 90°) : cos(θ) &gt; 0 ⟹ <strong><span class="vec">u</span>·<span class="vec">v</span> &gt; 0</strong></li>
+              <li>• Si θ = 90° (angle droit) : cos(90°) = 0 ⟹ <strong><span class="vec">u</span>·<span class="vec">v</span> = 0</strong> (Orthogonaux !)</li>
+              <li>• Si θ est obtus (&gt; 90°) : cos(θ) &lt; 0 ⟹ <strong><span class="vec">u</span>·<span class="vec">v</span> &lt; 0</strong></li>
+            </ul>
+          </div>
+
+          <!-- 2. Formule Analytique -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-3 relative overflow-hidden">
+            <div class="w-2 h-full bg-emerald-500 absolute left-0 top-0"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Formule 2 : Coordonnées (Repère Orthonormé)</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">La plus rapide !</span>
+            </div>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center math-font text-lg text-emerald-300 font-bold">
+              <span class="vec">u</span> · <span class="vec">v</span> = x · x' + y · y'
+            </div>
+            <p class="text-xs text-slate-300 pt-1">
+              Si <span class="vec">u</span>(x ; y) et <span class="vec">v</span>(x' ; y') dans un repère orthonormé (O; <span class="vec">i</span>, <span class="vec">j</span>).
+            </p>
+            <div class="bg-emerald-950/30 p-2.5 rounded-lg border border-emerald-800/40 text-xs text-emerald-200">
+              ⚡ <strong>Théorème d'orthogonalité :</strong><br>
+              <span class="vec">u</span> ⊥ <span class="vec">v</span> &nbsp;⟺&nbsp; <span class="vec">u</span>·<span class="vec">v</span> = 0 &nbsp;⟺&nbsp; <strong>x·x' + y·y' = 0</strong>
+            </div>
+          </div>
+
+          <!-- 3. Formule Projection Orthogonale -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-3 relative overflow-hidden">
+            <div class="w-2 h-full bg-purple-500 absolute left-0 top-0"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">Formule 3 : Projection Orthogonale</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">Pure géométrie</span>
+            </div>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center math-font text-lg text-purple-300 font-bold">
+              <span class="vec">AB</span> · <span class="vec">AC</span> = <span class="vec">AB</span> · <span class="vec">AH</span> = ± (AB × AH)
+            </div>
+            <p class="text-xs text-slate-300 pt-1">
+              Où H est le projeté orthogonal de C sur la droite (AB).
+            </p>
+            <p class="text-xs text-slate-400">
+              Signe : <strong>+</strong> si <span class="vec">AB</span> et <span class="vec">AH</span> ont le même sens, <strong>-</strong> s'ils sont de sens contraires.
+            </p>
+          </div>
+
+          <!-- 4. Formule des Normes (Identités de polarisation) -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-3 relative overflow-hidden">
+            <div class="w-2 h-full bg-pink-500 absolute left-0 top-0"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-pink-400 uppercase tracking-wider">Formule 4 : Identité de Polarisation</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-pink-500/10 text-pink-300 border border-pink-500/20">Si on a les longueurs</span>
+            </div>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center math-font text-sm text-pink-300 font-bold">
+              <span class="vec">u</span> · <span class="vec">v</span> = ½ [ ||<span class="vec">u</span> + <span class="vec">v</span>||² - ||<span class="vec">u</span>||² - ||<span class="vec">v</span>||² ]
+            </div>
+            <p class="text-xs text-slate-300 pt-1">
+              Cette formule relie directement le produit scalaire aux carrés des longueurs des côtés d'un triangle !
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- APPLICATIONS PHARE DU PRODUIT SCALAIRE -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Al-Kashi -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📐</span>
+            <h4 class="text-base font-bold text-white">Le Théorème d'Al-Kashi (Pythagore Généralisé)</h4>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Dans <strong>N'IMPORTE QUEL TRIANGLE</strong> ABC (même sans angle droit !), si on note a = BC, b = AC et c = AB :
+          </p>
+          <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-center math-font text-base text-amber-300 font-bold">
+            a² = b² + c² - 2·b·c·cos(Â)
+          </div>
+          <p class="text-xs text-slate-400">
+            💡 Remarquez que si l'angle Â = 90°, cos(90°) = 0, et on retrouve exactement le théorème de Pythagore classique : a² = b² + c² !
+          </p>
+        </div>
+
+        <!-- Vecteur Normal et Équation de Droite -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📏</span>
+            <h4 class="text-base font-bold text-white">Vecteur Normal & Équation Cartésienne de Droite</h4>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Un <strong>vecteur normal</strong> <span class="vec">n</span>(a ; b) est orthogonal à tout vecteur directeur de la droite (D).
+          </p>
+          <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-center math-font text-base text-cyan-300 font-bold">
+            (D) : a·x + b·y + c = 0
+          </div>
+          <div class="text-xs text-slate-400 space-y-1">
+            <p>• Vecteur normal : <span class="math-font text-cyan-300 font-semibold"><span class="vec">n</span>(a ; b)</span></p>
+            <p>• Vecteur directeur associé : <span class="math-font text-emerald-300 font-semibold"><span class="vec">u</span>(-b ; a)</span> (car a(-b) + b(a) = -ab + ba = 0 !)</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- ONGLET 3 : CLASSE DE TERMINALE (L'ESPACE 3D)                               -->
+    <!-- ========================================================================= -->
+    <section id="tab-terminale" class="tab-content hidden space-y-10">
+      
+      <!-- HEADER TERMINALE -->
+      <div class="border-l-4 border-pink-500 pl-4 py-1">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-pink-400">Niveau Terminale • Durée estimée : 15 min</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Module 3 : La Géométrie dans l'Espace 3D</h2>
+        <p class="text-slate-400 text-sm mt-1">Quitter le plan pour plonger dans les 3 dimensions : repères (O; i, j, k), équations de plans, droites paramétriques et distances.</p>
+      </div>
+
+      <!-- LE PASSAGE DU PLAN A L'ESPACE -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span>🚀 La Révolution de la 3e Dimension (La cote Z)</span>
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
+            <span class="text-xs font-bold text-pink-400 uppercase">Le Triplet de Coordonnées</span>
+            <p class="text-xs text-slate-300">Dans un repère (O; <span class="vec">i</span>, <span class="vec">j</span>, <span class="vec">k</span>) :</p>
+            <div class="math-font text-sm text-pink-300 font-bold bg-slate-900 p-2 rounded-lg text-center">
+              <span class="vec">u</span>(x ; y ; z)
+            </div>
+            <p class="text-[11px] text-slate-400">x = abscisse, y = ordonnée, z = cote (hauteur).</p>
+          </div>
+
+          <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
+            <span class="text-xs font-bold text-pink-400 uppercase">Norme & Distance 3D</span>
+            <p class="text-xs text-slate-300">Extension naturelle de Pythagore :</p>
+            <div class="math-font text-xs text-pink-300 font-bold bg-slate-900 p-2 rounded-lg text-center">
+              ||<span class="vec">u</span>|| = √(x² + y² + z²)
+            </div>
+            <p class="text-[11px] text-slate-400">AB = √((x_B-x_A)² + (y_B-y_A)² + (z_B-z_A)²)</p>
+          </div>
+
+          <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
+            <span class="text-xs font-bold text-pink-400 uppercase">Produit Scalaire 3D</span>
+            <p class="text-xs text-slate-300">Formule analytique en repère orthonormé :</p>
+            <div class="math-font text-xs text-pink-300 font-bold bg-slate-900 p-2 rounded-lg text-center">
+              <span class="vec">u</span>·<span class="vec">v</span> = x·x' + y·y' + z·z'
+            </div>
+            <p class="text-[11px] text-slate-400"><span class="vec">u</span> ⊥ <span class="vec">v</span> ⟺ x·x' + y·y' + z·z' = 0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DROITES ET PLANS DE L'ESPACE : LE DUEL ESSENTIEL DU BAC -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- DROITE : REPRÉSENTATION PARAMÉTRIQUE -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold text-indigo-400 flex items-center gap-2">
+              <span>📍 Droites dans l'Espace</span>
+            </h4>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">1 Degré de Liberté</span>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Dans l'espace, <strong>une droite n'a PAS d'équation cartésienne simple</strong> (car une équation cartésienne à 3 variables définit un PLAN !). 
+            On la décrit par une <strong>représentation paramétrique</strong> avec un paramètre réel <em>t</em>.
+          </p>
+
+          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
+            <p class="text-xs text-slate-400">Droite (D) passant par <strong class="text-white">A(x_A, y_A, z_A)</strong> et dirigée par <strong class="text-indigo-400"><span class="vec">u</span>(a ; b ; c)</strong> :</p>
+            <div class="math-font text-sm text-indigo-300 font-bold p-3 bg-slate-900 rounded-xl leading-loose">
+              ⎧ x = x_A + a · t<br>
+              ⎨ y = y_A + b · t &nbsp;&nbsp;&nbsp;&nbsp;(t ∈ ℝ)<br>
+              ⎩ z = z_A + c · t
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-400">
+            💡 Chaque valeur du paramètre <em>t</em> correspond à exactement un point de la droite ! Si t = 0, on retrouve le point A.
+          </p>
+        </div>
+
+        <!-- PLAN : ÉQUATION CARTÉSIENNE -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold text-pink-400 flex items-center gap-2">
+              <span>📄 Plans dans l'Espace</span>
+            </h4>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-pink-500/10 text-pink-300 border border-pink-500/20">2 Degrés de Liberté</span>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Un plan <span class="math-font">𝒫</span> est entièrement déterminé par un point <strong class="text-white">A</strong> et un <strong>vecteur normal</strong> non nul <strong class="text-pink-400"><span class="vec">n</span>(a ; b ; c)</strong> qui est perpendiculaire à toute la surface du plan !
+          </p>
+
+          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
+            <p class="text-xs text-slate-400">Un point M(x, y, z) appartient au plan si et seulement si <span class="vec">AM</span> · <span class="vec">n</span> = 0 :</p>
+            <div class="math-font text-base text-pink-300 font-bold p-3 bg-slate-900 rounded-xl text-center">
+              a·x + b·y + c·z + d = 0
+            </div>
+            <p class="text-[11px] text-slate-400 text-center">
+              où <span class="math-font text-pink-400">d = -(a·x_A + b·y_A + c·z_A)</span>
+            </p>
+          </div>
+
+          <div class="p-3 bg-pink-950/30 rounded-xl border border-pink-800/40 text-xs text-pink-200">
+            ⭐ <strong>Formule d'or du Bac : Distance d'un point M à un plan</strong><br>
+            <span class="math-font font-bold">d(M, 𝒫) = |a·x_M + b·y_M + c·z_M + d| / √(a² + b² + c²)</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COPLANARITÉ DE 3 VECTEURS -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
+        <h4 class="text-base font-bold text-white flex items-center gap-2">
+          <span>🧊 Coplanarité : Sont-ils dans le même plan ?</span>
+        </h4>
+        <p class="text-sm text-slate-300">
+          Trois vecteurs <span class="vec">u</span>, <span class="vec">v</span> et <span class="vec">w</span> (avec <span class="vec">u</span> et <span class="vec">v</span> non colinéaires) sont <strong>coplanaires</strong> s'il est possible de fabriquer <span class="vec">w</span> comme combinaison linéaire des deux autres :
+        </p>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-center math-font text-sm text-amber-300 font-bold">
+          <span class="vec">w</span> = α · <span class="vec">u</span> + β · <span class="vec">v</span> &nbsp;&nbsp;&nbsp;&nbsp;(avec α, β ∈ ℝ)
+        </div>
+        <p class="text-xs text-slate-400">
+          Méthode d'examen : poser le système de 3 équations aux 2 inconnues (α, β). Si le système admet une solution unique, ils sont coplanaires !
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- ONGLET 4 : LE LABORATOIRE INTERACTIF 2D ET 3D                             -->
+    <!-- ========================================================================= -->
+    <section id="tab-labo" class="tab-content hidden space-y-8">
+      
+      <!-- HEADER LABO -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs uppercase font-extrabold tracking-widest text-amber-400">Simulateur Physique & Mathématique</span>
+          <h2 class="text-3xl font-extrabold text-white">Le Laboratoire Interactif</h2>
+          <p class="text-slate-400 text-sm mt-1">Expérimentez en direct les lois vectorielles en 2D et faites tourner l'espace en 3D !</p>
+        </div>
+
+        <!-- Sous-onglets Labo : 2D vs 3D vs Calculateur -->
+        <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-2xl border border-slate-800">
+          <button onclick="switchLabMode('2d')" id="labBtn-2d" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">
+            🔬 Simulateur 2D
+          </button>
+          <button onclick="switchLabMode('3d')" id="labBtn-3d" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
+            🌐 Simulateur 3D Rotatif
+          </button>
+          <button onclick="switchLabMode('calc')" id="labBtn-calc" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
+            🧮 Calculateur Pas à Pas
+          </button>
+        </div>
+      </div>
+
+      <!-- VUE 1 : SIMULATEUR 2D -->
+      <div id="lab-view-2d" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        
+        <!-- PANNEAU CONTROLES 2D -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 space-y-5">
+          <h3 class="text-base font-bold text-white flex items-center justify-between">
+            <span>Paramètres des Vecteurs</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300">Plan (x, y)</span>
+          </h3>
+
+          <!-- Mode de visualisation -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-400">Mode d'affichage :</label>
+            <select id="simMode2D" onchange="render2DLab()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="single">Vecteur Unique & Décomposition</option>
+              <option value="sum" selected>Addition Vectorielle (Chasles & Parallélogramme)</option>
+              <option value="dot">Produit Scalaire & Projection Orthogonale</option>
+              <option value="colin">Test de Colinéarité Visuel</option>
+            </select>
+          </div>
+
+          <!-- Vecteur u -->
+          <div class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-400">Vecteur <span class="vec">u</span></span>
+              <span id="labelVecU" class="math-font text-xs text-blue-300 font-semibold">(4 ; 2)</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400"><span>u_x</span><span id="valUx">4</span></div>
+              <input type="range" id="sliderUx" min="-6" max="6" step="0.5" value="4" oninput="updateSliders2D()" class="w-full accent-blue-500">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400"><span>u_y</span><span id="valUy">2</span></div>
+              <input type="range" id="sliderUy" min="-6" max="6" step="0.5" value="2" oninput="updateSliders2D()" class="w-full accent-blue-500">
+            </div>
+          </div>
+
+          <!-- Vecteur v -->
+          <div class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-pink-400">Vecteur <span class="vec">v</span></span>
+              <span id="labelVecV" class="math-font text-xs text-pink-300 font-semibold">(2 ; 4)</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400"><span>v_x</span><span id="valVx">2</span></div>
+              <input type="range" id="sliderVx" min="-6" max="6" step="0.5" value="2" oninput="updateSliders2D()" class="w-full accent-pink-500">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400"><span>v_y</span><span id="valVy">4</span></div>
+              <input type="range" id="sliderVy" min="-6" max="6" step="0.5" value="4" oninput="updateSliders2D()" class="w-full accent-pink-500">
+            </div>
+          </div>
+
+          <!-- Bouton Reset -->
+          <button onclick="resetSliders2D()" class="w-full py-2 text-xs font-semibold text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition">
+            ↺ Réinitialiser les vecteurs
+          </button>
+        </div>
+
+        <!-- CANVAS D'AFFICHAGE 2D ET DASHBOARD -->
+        <div class="lg:col-span-2 space-y-4">
+          
+          <div class="relative bg-slate-950 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl h-[420px]">
+            <canvas id="canvas2DLab" class="w-full h-full"></canvas>
+            
+            <!-- Légende overlay -->
+            <div class="absolute top-3 left-3 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-2 text-xs flex items-center gap-4">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span>
+                <span class="text-slate-300 font-medium"><span class="vec">u</span></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-pink-500 inline-block"></span>
+                <span class="text-slate-300 font-medium"><span class="vec">v</span></span>
+              </div>
+              <div id="legendResultant" class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+                <span class="text-emerald-300 font-medium">Résultat</span>
+              </div>
+            </div>
+
+            <!-- Hint overlay -->
+            <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-slate-400">
+              Grille : 1 graduation = 1 unité
+            </div>
+          </div>
+
+          <!-- ANALYSE ANALYTIQUE EN TEMPS RÉEL -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs math-font">
+            <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
+              <span class="text-slate-400 block text-[11px] mb-1">Norme ||<span class="vec">u</span>||</span>
+              <span id="liveNormU" class="text-blue-400 font-bold text-sm">4.47</span>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
+              <span class="text-slate-400 block text-[11px] mb-1">Norme ||<span class="vec">v</span>||</span>
+              <span id="liveNormV" class="text-pink-400 font-bold text-sm">4.47</span>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
+              <span class="text-slate-400 block text-[11px] mb-1">Produit Scalaire <span class="vec">u</span>·<span class="vec">v</span></span>
+              <span id="liveDotProduct" class="text-emerald-400 font-bold text-sm">16.00</span>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
+              <span class="text-slate-400 block text-[11px] mb-1">Angle entre <span class="vec">u</span> et <span class="vec">v</span></span>
+              <span id="liveAngle" class="text-amber-400 font-bold text-sm">36.9°</span>
+            </div>
+          </div>
+
+          <div id="liveInsightBox" class="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-800/50 text-xs text-indigo-200">
+            <!-- Dynamically populated insight -->
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- VUE 2 : SIMULATEUR 3D ROTATIF (CANVAS PERSPECTIF 360°) -->
+      <div id="lab-view-3d" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        
+        <!-- CONTROLES 3D -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 space-y-5">
+          <h3 class="text-base font-bold text-white flex items-center justify-between">
+            <span>Géométrie dans l'Espace 3D</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-pink-500/10 text-pink-300">Repère (O; x, y, z)</span>
+          </h3>
+
+          <div class="p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-xs text-indigo-300">
+            🖱️ <strong>Contrôle souris / tactile :</strong> Cliquez et faites glisser sur la vue 3D pour faire tourner le cube sous tous les angles !
+          </div>
+
+          <!-- Vecteur 3D u -->
+          <div class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-pink-400">Vecteur <span class="vec">u</span>(x, y, z)</span>
+              <span id="labelVec3DU" class="math-font text-xs text-pink-300 font-semibold">(2 ; 3 ; 4)</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400"><span>x (Rouge)</span><span id="val3DUx">2</span></div>
+              <input type="range" id="slider3DUx" min="-5" max="5" step="0.5" value="2" oninput="update3DParams()" class="w-full accent-red-500">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400"><span>y (Vert)</span><span id="val3DUy">3</span></div>
+              <input type="range" id="slider3DUy" min="-5" max="5" step="0.5" value="3" oninput="update3DParams()" class="w-full accent-emerald-500">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400"><span>z (Bleu - Hauteur)</span><span id="val3DUz">4</span></div>
+              <input type="range" id="slider3DUz" min="-5" max="5" step="0.5" value="4" oninput="update3DParams()" class="w-full accent-blue-500">
+            </div>
+          </div>
+
+          <!-- Plan 3D -->
+          <div class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-cyan-400">Plan 𝒫 : ax + by + cz + d = 0</span>
+              <input type="checkbox" id="checkShowPlane" checked onchange="render3DLab()" class="accent-cyan-500">
+            </div>
+            <p class="text-[11px] text-slate-400">Vecteur normal <span class="vec">n</span>(a ; b ; c) :</p>
+            <div class="grid grid-cols-3 gap-2 text-xs math-font">
+              <div>
+                <span class="text-[10px] text-slate-500">a</span>
+                <input type="number" id="planeA" value="1" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-center text-slate-200" oninput="update3DParams()">
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500">b</span>
+                <input type="number" id="planeB" value="1" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-center text-slate-200" oninput="update3DParams()">
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500">c</span>
+                <input type="number" id="planeC" value="2" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-center text-slate-200" oninput="update3DParams()">
+              </div>
+            </div>
+          </div>
+
+          <button onclick="reset3DView()" class="w-full py-2 text-xs font-semibold text-slate-400 hover:text-white bg-slate-800 rounded-xl transition">
+            ↺ Réinitialiser la caméra 3D
+          </button>
+        </div>
+
+        <!-- CANVAS 3D RENDERING ENGINE -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="relative bg-slate-950 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl h-[460px] cursor-grab active:cursor-grabbing">
+            <canvas id="canvas3DLab" class="w-full h-full"></canvas>
+
+            <!-- 3D OSD OVERLAY -->
+            <div class="absolute top-3 left-3 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl p-3 text-xs space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> <span class="text-slate-300">Axe X (Abscisses)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> <span class="text-slate-300">Axe Y (Ordonnées)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> <span class="text-slate-300">Axe Z (Cote / Hauteur)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> <span class="text-pink-300 font-bold">Vecteur <span class="vec">u</span></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> <span class="text-cyan-300 font-bold">Vecteur Normal <span class="vec">n</span></span>
+              </div>
+            </div>
+
+            <div class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-2 text-xs math-font">
+              <span>Norme 3D ||<span class="vec">u</span>|| = </span>
+              <span id="norm3DValue" class="text-pink-400 font-bold">5.39</span>
+            </div>
+          </div>
+
+          <div class="p-4 bg-slate-900/90 border border-slate-800 rounded-2xl text-xs space-y-1">
+            <span class="font-bold text-white">Observation Spatiale :</span>
+            <p class="text-slate-300">
+              Regardez la "boîte" de projection en pointillés : un vecteur dans l'espace n'est rien d'autre que la diagonale d'un parallélépipède rectangle de côtés |x|, |y| et |z|. La norme vaut donc naturellement <span class="math-font text-pink-300">√(x² + y² + z²)</span>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VUE 3 : CALCULATEUR VECTORIEL UNIVERSEL -->
+      <div id="lab-view-calc" class="hidden space-y-6">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <span>🧮 Calculateur de Géométrie Analytique Pas à Pas</span>
+          </h3>
+          <p class="text-xs text-slate-400">
+            Entrez vos points ou vos vecteurs ci-dessous pour obtenir instantanément tous les calculs rédigés comme sur une copie d'examen !
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Entrée A et B -->
+            <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
+              <span class="text-xs font-bold text-emerald-400 uppercase">Points 2D ou 3D :</span>
+              <div class="grid grid-cols-3 gap-2 text-xs math-font">
+                <div>
+                  <label class="text-[11px] text-slate-400">x_A</label>
+                  <input type="number" id="calcAx" value="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400">y_A</label>
+                  <input type="number" id="calcAy" value="2" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400">z_A</label>
+                  <input type="number" id="calcAz" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-xs math-font">
+                <div>
+                  <label class="text-[11px] text-slate-400">x_B</label>
+                  <input type="number" id="calcBx" value="4" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400">y_B</label>
+                  <input type="number" id="calcBy" value="6" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400">z_B</label>
+                  <input type="number" id="calcBz" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+              </div>
+            </div>
+
+            <!-- Entrée C et D pour comparaison / produit scalaire -->
+            <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
+              <span class="text-xs font-bold text-blue-400 uppercase">Deuxième Vecteur ou Points (C & D) :</span>
+              <div class="grid grid-cols-3 gap-2 text-xs math-font">
+                <div>
+                  <label class="text-[11px] text-slate-400">x_C</label>
+                  <input type="number" id="calcCx" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400">y_C</label>
+                  <input type="number" id="calcCy" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400">z_C</label>
+                  <input type="number" id="calcCz" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-xs math-font">
+                <div>
+                  <label class="text-[11px] text-slate-400">x_D</label>
+                  <input type="number" id="calcDx" value="-4" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400">y_D</label>
+                  <input type="number" id="calcDy" value="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400">z_D</label>
+                  <input type="number" id="calcDz" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-center text-white" oninput="runCalculator()">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RÉSULTATS DÉTAILLÉS DU CALCULATEUR -->
+          <div id="calcOutput" class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4 font-mono text-xs">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- ONGLET 5 : ENTRAÎNEMENT & BOSS FINAL                                       -->
+    <!-- ========================================================================= -->
+    <section id="tab-exercices" class="tab-content hidden space-y-12">
+      
+      <!-- HEADER EXERCICES -->
+      <div class="border-l-4 border-amber-500 pl-4 py-1">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-amber-400">Mise en Application • 15 min</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Salle d'Entraînement & Le Grand Quiz</h2>
+        <p class="text-slate-400 text-sm mt-1">Des exercices progressifs autocorrectifs avec indices étape par étape, suivis du Grand Quiz du Bac.</p>
+      </div>
+
+      <!-- EXERCICES PROGRESSIFS À ÉTAPES -->
+      <div class="space-y-6">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span>🏋️</span> <span>Exercices d'Application Autocorrectifs</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- EXERCICE 1 : SECONDE (COLINÉARITÉ) -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">Exercice 1 • 2nde</span>
+                <span id="exo1Badge" class="text-xs text-slate-500">Non résolu</span>
+              </div>
+              <h4 class="text-sm font-bold text-white">Trouver le paramètre m pour la colinéarité</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Soit <span class="vec">u</span>(3 ; 6) et <span class="vec">v</span>(5 ; m). Pour quelle valeur de <strong>m</strong> ces deux vecteurs sont-ils colinéaires ?
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center gap-2">
+                <input type="number" id="exo1Input" placeholder="Votre valeur de m" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                <button onclick="checkExo1()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold">Valider</button>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px]">
+                <button onclick="toggleHint('exo1Hint')" class="text-indigo-400 hover:underline">💡 Voir l'indice</button>
+                <button onclick="toggleSolution('exo1Sol')" class="text-slate-400 hover:underline">Solution détaillée</button>
+              </div>
+
+              <div id="exo1Hint" class="hidden p-2.5 rounded-lg bg-indigo-950/40 border border-indigo-800 text-[11px] text-indigo-300">
+                Appliquez la formule du déterminant : x·y' - y·x' = 0. Donc 3×m - 6×5 = 0.
+              </div>
+
+              <div id="exo1Sol" class="hidden p-3 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+                <p>3m - 30 = 0 ⟹ 3m = 30 ⟹ <strong>m = 10</strong>.</p>
+                <p class="text-emerald-400">On vérifie : (5 ; 10) = 1.666... × (3 ; 6) ou encore 10/5 = 6/3 = 2.</p>
+              </div>
+
+              <div id="exo1Feedback" class="text-xs font-bold"></div>
+            </div>
+          </div>
+
+          <!-- EXERCICE 2 : PREMIÈRE (PRODUIT SCALAIRE) -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20">Exercice 2 • 1ère</span>
+                <span id="exo2Badge" class="text-xs text-slate-500">Non résolu</span>
+              </div>
+              <h4 class="text-sm font-bold text-white">Calcul de Produit Scalaire & Orthogonalité</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Soit <span class="vec">u</span>(4 ; -2) et <span class="vec">v</span>(3 ; 6). Calculez la valeur exacte du produit scalaire <strong class="text-blue-300"><span class="vec">u</span> · <span class="vec">v</span></strong>.
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center gap-2">
+                <input type="number" id="exo2Input" placeholder="Ex: 0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                <button onclick="checkExo2()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold">Valider</button>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px]">
+                <button onclick="toggleHint('exo2Hint')" class="text-indigo-400 hover:underline">💡 Voir l'indice</button>
+                <button onclick="toggleSolution('exo2Sol')" class="text-slate-400 hover:underline">Solution détaillée</button>
+              </div>
+
+              <div id="exo2Hint" class="hidden p-2.5 rounded-lg bg-indigo-950/40 border border-indigo-800 text-[11px] text-indigo-300">
+                Formule analytique : <span class="vec">u</span>·<span class="vec">v</span> = x·x' + y·y'.
+              </div>
+
+              <div id="exo2Sol" class="hidden p-3 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+                <p><span class="vec">u</span>·<span class="vec">v</span> = 4×3 + (-2)×6 = 12 - 12 = <strong>0</strong>.</p>
+                <p class="text-emerald-400">Le produit scalaire est nul, donc les vecteurs <span class="vec">u</span> et <span class="vec">v</span> sont orthogonaux !</p>
+              </div>
+
+              <div id="exo2Feedback" class="text-xs font-bold"></div>
+            </div>
+          </div>
+
+          <!-- EXERCICE 3 : TERMINALE (PLAN DE L'ESPACE) -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-pink-500/10 text-pink-400 text-xs font-bold border border-pink-500/20">Exercice 3 • Tle</span>
+                <span id="exo3Badge" class="text-xs text-slate-500">Non résolu</span>
+              </div>
+              <h4 class="text-sm font-bold text-white">Terme constant d'un plan 3D</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Le plan 𝒫 passe par A(1 ; 2 ; 3) et a pour vecteur normal <span class="vec">n</span>(2 ; -1 ; 4). Son équation est 2x - y + 4z + d = 0. Quelle est la valeur de <strong>d</strong> ?
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center gap-2">
+                <input type="number" id="exo3Input" placeholder="Ex: -12" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                <button onclick="checkExo3()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold">Valider</button>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px]">
+                <button onclick="toggleHint('exo3Hint')" class="text-indigo-400 hover:underline">💡 Voir l'indice</button>
+                <button onclick="toggleSolution('exo3Sol')" class="text-slate-400 hover:underline">Solution détaillée</button>
+              </div>
+
+              <div id="exo3Hint" class="hidden p-2.5 rounded-lg bg-indigo-950/40 border border-indigo-800 text-[11px] text-indigo-300">
+                Comme A appartient au plan, ses coordonnées vérifient l'équation : 2(x_A) - (y_A) + 4(z_A) + d = 0.
+              </div>
+
+              <div id="exo3Sol" class="hidden p-3 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+                <p>2(1) - (2) + 4(3) + d = 0 ⟹ 2 - 2 + 12 + d = 0 ⟹ 12 + d = 0 ⟹ <strong>d = -12</strong>.</p>
+                <p class="text-emerald-400">L'équation finale du plan est donc 2x - y + 4z - 12 = 0.</p>
+              </div>
+
+              <div id="exo3Feedback" class="text-xs font-bold"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- LE BOSS FINAL : LE GRAND QUIZ DU BAC -->
+      <div class="bg-gradient-to-br from-slate-900 via-indigo-950/70 to-slate-950 border border-indigo-800/40 rounded-3xl p-6 sm:p-10 space-y-8 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold">
+              <span>🏆 Épreuve Finale</span>
+              <span>•</span>
+              <span>10 Questions Intégrales</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Le Grand Défi du Bac</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Testez votre maîtrise complète des 3 niveaux. Validez chaque question pour remporter le Trophée Vectoriel !</p>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 px-5 py-3 rounded-2xl flex items-center gap-4">
+            <div>
+              <span class="text-[11px] text-slate-400 block">Score Quiz</span>
+              <span id="quizScoreDisplay" class="text-xl font-black text-amber-400 math-font">0 / 10</span>
+            </div>
+            <button onclick="restartQuiz()" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold underline">
+              Recommencer
+            </button>
+          </div>
+        </div>
+
+        <!-- ZONE D'AFFICHAGE DE LA QUESTION DU QUIZ -->
+        <div id="quizContainer" class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between">
+            <span id="quizQuestionNumber" class="text-xs font-bold uppercase tracking-wider text-indigo-400">Question 1 sur 10</span>
+            <span id="quizQuestionLevel" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">Seconde</span>
+          </div>
+
+          <h4 id="quizQuestionText" class="text-base sm:text-lg font-bold text-white leading-relaxed">
+            <!-- Dynamically populated -->
+          </h4>
+
+          <div id="quizOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Dynamically populated options -->
+          </div>
+
+          <div id="quizExplanation" class="hidden p-4 rounded-xl text-xs space-y-1">
+            <!-- Dynamically populated feedback -->
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg transition">
+              Question suivante →
+            </button>
+          </div>
+        </div>
+
+        <!-- CERTIFICAT DE RÉUSSITE -->
+        <div id="quizFinalCertificate" class="hidden bg-gradient-to-r from-emerald-950/60 to-indigo-950/60 border border-emerald-500/40 rounded-2xl p-8 text-center space-y-4">
+          <div class="text-5xl">🎖️</div>
+          <h4 class="text-2xl font-black text-white">Félicitations ! Masterclass Validée !</h4>
+          <p id="quizFinalMessage" class="text-sm text-slate-300 max-w-lg mx-auto">
+            Vous avez bouclé le programme complet des vecteurs du lycée.
+          </p>
+          <div class="pt-2">
+            <button onclick="switchTab('memo')" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">
+              Consulter la Fiche Mémo Finale →
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- ONGLET 6 : FICHE MÉMO & FORMULAIRE EXPRESS                                -->
+    <!-- ========================================================================= -->
+    <section id="tab-memo" class="tab-content hidden space-y-8">
+      
+      <!-- HEADER FICHE MÉMO -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs uppercase font-extrabold tracking-widest text-indigo-400">Synthèse Officielle Lycée</span>
+          <h2 class="text-3xl font-extrabold text-white">Le Formulaire Express de Survie au Bac</h2>
+          <p class="text-slate-400 text-sm mt-1">Toutes les formules indispensables regroupées en une seule page imprimable.</p>
+        </div>
+        <button onclick="window.print()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-2">
+          <span>🖨️</span> <span>Imprimer ou Exporter PDF</span>
+        </button>
+      </div>
+
+      <!-- TABLEAU 3 SECTIONS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        
+        <!-- CARTE SECONDE -->
+        <div class="bg-slate-900/90 border border-emerald-500/30 rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-emerald-400">🟢 Seconde (2D)</h3>
+            <span class="text-[11px] text-slate-400">Fondations</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Coordonnées de <span class="vec">AB</span></span>
+              <span class="math-font text-emerald-300 font-bold block mt-1">(x_B - x_A ; y_B - y_A)</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Milieu I de [AB]</span>
+              <span class="math-font text-emerald-300 font-bold block mt-1">((x_A+x_B)/2 ; (y_A+y_B)/2)</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Norme / Longueur AB</span>
+              <span class="math-font text-emerald-300 font-bold block mt-1">√((x_B - x_A)² + (y_B - y_A)²)</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Relation de Chasles</span>
+              <span class="math-font text-emerald-300 font-bold block mt-1"><span class="vec">AB</span> + <span class="vec">BC</span> = <span class="vec">AC</span></span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Critère de Colinéarité</span>
+              <span class="math-font text-emerald-300 font-bold block mt-1">x·y' - y·x' = 0</span>
+              <span class="text-[10px] text-slate-400">⟹ Droites parallèles ou points alignés</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARTE PREMIÈRE -->
+        <div class="bg-slate-900/90 border border-blue-500/30 rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-blue-400">🔵 Première (Scalaire)</h3>
+            <span class="text-[11px] text-slate-400">Angles & Droites</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Produit Scalaire Trigonométrique</span>
+              <span class="math-font text-blue-300 font-bold block mt-1">||<span class="vec">u</span>|| × ||<span class="vec">v</span>|| × cos(θ)</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Produit Scalaire Analytique</span>
+              <span class="math-font text-blue-300 font-bold block mt-1">x·x' + y·y'</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Orthogonalité</span>
+              <span class="math-font text-blue-300 font-bold block mt-1"><span class="vec">u</span> ⊥ <span class="vec">v</span> ⟺ x·x' + y·y' = 0</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Théorème d'Al-Kashi</span>
+              <span class="math-font text-blue-300 font-bold block mt-1">a² = b² + c² - 2bc·cos(Â)</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Droite de vecteur normal <span class="vec">n</span>(a ; b)</span>
+              <span class="math-font text-blue-300 font-bold block mt-1">a·x + b·y + c = 0</span>
+              <span class="text-[10px] text-slate-400">Vecteur directeur : <span class="vec">u</span>(-b ; a)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARTE TERMINALE -->
+        <div class="bg-slate-900/90 border border-pink-500/30 rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-pink-400">🔴 Terminale (3D)</h3>
+            <span class="text-[11px] text-slate-400">Espace 3D</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Norme 3D</span>
+              <span class="math-font text-pink-300 font-bold block mt-1">√(x² + y² + z²)</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Produit Scalaire 3D</span>
+              <span class="math-font text-pink-300 font-bold block mt-1">x·x' + y·y' + z·z'</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Droite Paramétrique (point A, dir <span class="vec">u</span>)</span>
+              <span class="math-font text-pink-300 font-bold block mt-1">x = x_A + at, y = y_A + bt, z = z_A + ct</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Plan avec vecteur normal <span class="vec">n</span>(a ; b ; c)</span>
+              <span class="math-font text-pink-300 font-bold block mt-1">a·x + b·y + c·z + d = 0</span>
+            </div>
+
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 block font-semibold">Distance d'un point M à un plan</span>
+              <span class="math-font text-pink-300 font-bold block mt-1">|ax_M + by_M + cz_M + d| / √(a²+b²+c²)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT COMPLET DU SIMULATEUR ET DE L'APPLICATION -->
+  <script>
+    /* ========================================================================= */
+    /* 1. GESTION DU CHRONO 60 MIN ET DE LA PROGRESSION                          */
+    /* ========================================================================= */
+    let timerTotalSeconds = 60 * 60; // 60 minutes
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timerDisplay');
+      if (display) {
+        display.textContent = formatTime(timerTotalSeconds);
+        if (timerTotalSeconds <= 300) {
+          display.className = "math-font text-sm font-bold text-rose-500 animate-pulse";
+        } else if (timerTotalSeconds <= 900) {
+          display.className = "math-font text-sm font-bold text-amber-400";
+        } else {
+          display.className = "math-font text-sm font-bold text-emerald-400";
+        }
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.textContent = "Reprendre";
+        btn.className = "px-2 py-0.5 text-xs font-medium rounded-md bg-emerald-600 hover:bg-emerald-500 text-white transition";
+      } else {
+        isTimerRunning = true;
+        btn.textContent = "Pause";
+        btn.className = "px-2 py-0.5 text-xs font-medium rounded-md bg-amber-600 hover:bg-amber-500 text-white transition";
+        timerInterval = setInterval(() => {
+          if (timerTotalSeconds > 0) {
+            timerTotalSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            alert("⏰ Les 60 minutes sont écoulées ! Faites le point sur vos connaissances avec le Quiz Final !");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerTotalSeconds = 60 * 60;
+      updateTimerDisplay();
+      const btn = document.getElementById('timerToggleBtn');
+      if (btn) {
+        btn.textContent = "Démarrer";
+        btn.className = "px-2 py-0.5 text-xs font-medium rounded-md bg-indigo-600 hover:bg-indigo-500 text-white transition";
+      }
+    }
+
+    function startTimedSession() {
+      switchTab('seconde');
+      if (!isTimerRunning) {
+        toggleTimer();
+      }
+    }
+
+    // Gestion du tracking de progression
+    const completedItems = new Set();
+    function markProgress(itemKey) {
+      completedItems.add(itemKey);
+      const totalGoals = 8; // 3 modules lus, 3 exos, quiz, lab
+      const percent = Math.min(100, Math.round((completedItems.size / totalGoals) * 100));
+      document.getElementById('globalProgressBar').style.width = percent + '%';
+      document.getElementById('progressPercent').textContent = percent + '%';
+    }
+
+    /* ========================================================================= */
+    /* 2. GESTION DES ONGLETS ET DE LA NAVIGATION                                */
+    /* ========================================================================= */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'text-indigo-400', 'bg-indigo-950/60', 'border-indigo-800/80');
+        btn.classList.add('text-slate-400');
+      });
+
+      const target = document.getElementById('tab-' + tabId);
+      const targetBtn = document.getElementById('tabBtn-' + tabId);
+
+      if (target) target.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.add('active', 'text-indigo-400', 'bg-indigo-950/60', 'border-indigo-800/80');
+        targetBtn.classList.remove('text-slate-400');
+      }
+
+      markProgress(tabId);
+
+      // Rafraîchir les canvas si nécessaire
+      if (tabId === 'seconde') {
+        setTimeout(init2DIntro, 50);
+      } else if (tabId === 'labo') {
+        setTimeout(() => {
+          render2DLab();
+          render3DLab();
+        }, 50);
+      }
+    }
+
+    function switchLabMode(mode) {
+      document.getElementById('lab-view-2d').classList.add('hidden');
+      document.getElementById('lab-view-3d').classList.add('hidden');
+      document.getElementById('lab-view-calc').classList.add('hidden');
+
+      document.getElementById('labBtn-2d').className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition";
+      document.getElementById('labBtn-3d').className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition";
+      document.getElementById('labBtn-calc').className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition";
+
+      if (mode === '2d') {
+        document.getElementById('lab-view-2d').classList.remove('hidden');
+        document.getElementById('labBtn-2d').className = "px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition";
+        render2DLab();
+      } else if (mode === '3d') {
+        document.getElementById('lab-view-3d').classList.remove('hidden');
+        document.getElementById('labBtn-3d').className = "px-4 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white transition";
+        render3DLab();
+      } else if (mode === 'calc') {
+        document.getElementById('lab-view-calc').classList.remove('hidden');
+        document.getElementById('labBtn-calc').className = "px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition";
+        runCalculator();
+      }
+      markProgress('lab_' + mode);
+    }
+
+    /* ========================================================================= */
+    /* 3. SIMULATEUR 2D INTRO (CANVAS SECONDE POINT A ET POINT B)                */
+    /* ========================================================================= */
+    let ptA = { x: 2, y: 2 };
+    let ptB = { x: 6, y: 5 };
+    let isDraggingIntro = null;
+
+    function init2DIntro() {
+      const canvas = document.getElementById('canvas2DIntro');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio || 500;
+      canvas.height = rect.height * window.devicePixelRatio || 250;
+      draw2DIntro();
+
+      canvas.onmousedown = (e) => {
+        const mouse = getCanvasCoords(canvas, e, 8);
+        const distA = Math.hypot(mouse.x - ptA.x, mouse.y - ptA.y);
+        const distB = Math.hypot(mouse.x - ptB.x, mouse.y - ptB.y);
+        if (distA < 0.8) isDraggingIntro = 'A';
+        else if (distB < 0.8) isDraggingIntro = 'B';
+      };
+
+      window.onmousemove = (e) => {
+        if (!isDraggingIntro) return;
+        const mouse = getCanvasCoords(canvas, e, 8);
+        if (isDraggingIntro === 'A') {
+          ptA.x = Math.round(mouse.x * 2) / 2;
+          ptA.y = Math.round(mouse.y * 2) / 2;
+        } else if (isDraggingIntro === 'B') {
+          ptB.x = Math.round(mouse.x * 2) / 2;
+          ptB.y = Math.round(mouse.y * 2) / 2;
+        }
+        draw2DIntro();
+      };
+
+      window.onmouseup = () => { isDraggingIntro = null; };
+    }
+
+    function getCanvasCoords(canvas, e, maxGrid) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+      const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+      const px = (clientX - rect.left) / rect.width;
+      const py = (clientY - rect.top) / rect.height;
+      return {
+        x: px * maxGrid,
+        y: (1 - py) * maxGrid
+      };
+    }
+
+    function draw2DIntro() {
+      const canvas = document.getElementById('canvas2DIntro');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const maxGrid = 8;
+      const scaleX = w / maxGrid;
+      const scaleY = h / maxGrid;
+
+      function toScreen(x, y) {
+        return { x: x * scaleX, y: h - y * scaleY };
+      }
+
+      // Draw Grid
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= maxGrid; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * scaleX, 0);
+        ctx.lineTo(i * scaleX, h);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i * scaleY);
+        ctx.lineTo(w, i * scaleY);
+        ctx.stroke();
+      }
+
+      const scrA = toScreen(ptA.x, ptA.y);
+      const scrB = toScreen(ptB.x, ptB.y);
+
+      // Composantes horizontales et verticales en pointillés
+      ctx.strokeStyle = '#64748b';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(scrA.x, scrA.y);
+      ctx.lineTo(scrB.x, scrA.y);
+      ctx.lineTo(scrB.x, scrB.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Flèche Vecteur AB
+      drawArrow(ctx, scrA.x, scrA.y, scrB.x, scrB.y, '#10b981', 3.5);
+
+      // Points A et B
+      drawPoint(ctx, scrA.x, scrA.y, '#3b82f6', 'A');
+      drawPoint(ctx, scrB.x, scrB.y, '#ec4899', 'B');
+
+      // Update info texts
+      const vx = ptB.x - ptA.x;
+      const vy = ptB.y - ptA.y;
+      const norm = Math.hypot(vx, vy);
+
+      document.getElementById('coordAIntro').textContent = ptA.x.toFixed(1);
+      document.getElementById('coordAIntroY').textContent = ptA.y.toFixed(1);
+      document.getElementById('coordBIntro').textContent = ptB.x.toFixed(1);
+      document.getElementById('coordBIntroY').textContent = ptB.y.toFixed(1);
+      document.getElementById('coordVIntroX').textContent = vx.toFixed(1);
+      document.getElementById('coordVIntroY').textContent = vy.toFixed(1);
+      document.getElementById('normVIntro').textContent = norm.toFixed(2);
+    }
+
+    function drawArrow(ctx, fromX, fromY, toX, toY, color, width) {
+      const headlen = 14;
+      const dx = toX - fromX;
+      const dy = toY - fromY;
+      const angle = Math.atan2(dy, dx);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(fromX, fromY);
+      ctx.lineTo(toX, toY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(toX, toY);
+      ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawPoint(ctx, x, y, color, label) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12px Plus Jakarta Sans';
+      ctx.fillText(label, x + 10, y - 5);
+    }
+
+    /* ========================================================================= */
+    /* 4. SIMULATEUR 2D COMPLET (CHASLES, SOMME, SCALAIRE, COLINÉARITÉ)          */
+    /* ========================================================================= */
+    let vecU = { x: 4, y: 2 };
+    let vecV = { x: 2, y: 4 };
+
+    function updateSliders2D() {
+      vecU.x = parseFloat(document.getElementById('sliderUx').value);
+      vecU.y = parseFloat(document.getElementById('sliderUy').value);
+      vecV.x = parseFloat(document.getElementById('sliderVx').value);
+      vecV.y = parseFloat(document.getElementById('sliderVy').value);
+
+      document.getElementById('valUx').textContent = vecU.x;
+      document.getElementById('valUy').textContent = vecU.y;
+      document.getElementById('valVx').textContent = vecV.x;
+      document.getElementById('valVy').textContent = vecV.y;
+
+      document.getElementById('labelVecU').textContent = `(${vecU.x} ; ${vecU.y})`;
+      document.getElementById('labelVecV').textContent = `(${vecV.x} ; ${vecV.y})`;
+
+      render2DLab();
+    }
+
+    function resetSliders2D() {
+      document.getElementById('sliderUx').value = 4;
+      document.getElementById('sliderUy').value = 2;
+      document.getElementById('sliderVx').value = 2;
+      document.getElementById('sliderVy').value = 4;
+      updateSliders2D();
+    }
+
+    function render2DLab() {
+      const canvas = document.getElementById('canvas2DLab');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio || 700;
+      canvas.height = rect.height * window.devicePixelRatio || 420;
+
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const mode = document.getElementById('simMode2D').value;
+
+      // Calculs mathématiques
+      const normU = Math.hypot(vecU.x, vecU.y);
+      const normV = Math.hypot(vecV.x, vecV.y);
+      const dot = vecU.x * vecV.x + vecU.y * vecV.y;
+      const det = vecU.x * vecV.y - vecU.y * vecV.x;
+      let angleDeg = 0;
+      if (normU > 0 && normV > 0) {
+        const cosAngle = Math.max(-1, Math.min(1, dot / (normU * normV)));
+        angleDeg = (Math.acos(cosAngle) * 180 / Math.PI);
+      }
+
+      document.getElementById('liveNormU').textContent = normU.toFixed(2);
+      document.getElementById('liveNormV').textContent = normV.toFixed(2);
+      document.getElementById('liveDotProduct').textContent = dot.toFixed(2);
+      document.getElementById('liveAngle').textContent = angleDeg.toFixed(1) + '°';
+
+      // Repère centré
+      const origin = { x: w * 0.35, y: h * 0.65 };
+      const scale = Math.min(w, h) / 18;
+
+      function toScreen(x, y) {
+        return { x: origin.x + x * scale, y: origin.y - y * scale };
+      }
+
+      // Draw Grid
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let x = -10; x <= 14; x++) {
+        const scr = toScreen(x, 0);
+        ctx.beginPath();
+        ctx.moveTo(scr.x, 0);
+        ctx.lineTo(scr.x, h);
+        ctx.stroke();
+      }
+      for (let y = -10; y <= 14; y++) {
+        const scr = toScreen(0, y);
+        ctx.beginPath();
+        ctx.moveTo(0, scr.y);
+        ctx.lineTo(w, scr.y);
+        ctx.stroke();
+      }
+
+      // Axes principaux
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, origin.y);
+      ctx.lineTo(w, origin.y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(origin.x, 0);
+      ctx.lineTo(origin.x, h);
+      ctx.stroke();
+
+      const origScr = toScreen(0, 0);
+      const scrU = toScreen(vecU.x, vecU.y);
+      const scrV = toScreen(vecV.x, vecV.y);
+
+      const insight = document.getElementById('liveInsightBox');
+
+      if (mode === 'single') {
+        // Mode 1: Vecteur U seul avec composantes
+        drawArrow(ctx, origScr.x, origScr.y, scrU.x, scrU.y, '#3b82f6', 3.5);
+        ctx.strokeStyle = '#64748b';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(scrU.x, scrU.y);
+        ctx.lineTo(scrU.x, origScr.y);
+        ctx.lineTo(origScr.x, origScr.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        insight.innerHTML = `💡 <strong>Vecteur <span class="vec">u</span> seul :</strong> Coordonnées (${vecU.x} ; ${vecU.y}). Par le théorème de Pythagore, sa norme vaut √(${vecU.x}² + ${vecU.y}²) = ${normU.toFixed(2)}.`;
+      }
+      else if (mode === 'sum') {
+        // Mode 2: Addition (Chasles & Parallélogramme)
+        const scrSum = toScreen(vecU.x + vecV.x, vecU.y + vecV.y);
+
+        // Parallélogramme en pointillés
+        ctx.strokeStyle = '#475569';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(scrU.x, scrU.y);
+        ctx.lineTo(scrSum.x, scrSum.y);
+        ctx.lineTo(scrV.x, scrV.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Vecteurs u, v et somme
+        drawArrow(ctx, origScr.x, origScr.y, scrU.x, scrU.y, '#3b82f6', 3);
+        drawArrow(ctx, origScr.x, origScr.y, scrV.x, scrV.y, '#ec4899', 3);
+        drawArrow(ctx, origScr.x, origScr.y, scrSum.x, scrSum.y, '#10b981', 4);
+
+        insight.innerHTML = `🌟 <strong>Somme vectorielle <span class="vec">w</span> = <span class="vec">u</span> + <span class="vec">v</span> :</strong> Coordonnées = (${vecU.x + vecV.x} ; ${vecU.y + vecV.y}). La flèche verte est exactement la diagonale du parallélogramme !`;
+      }
+      else if (mode === 'dot') {
+        // Mode 3: Produit scalaire & projection
+        drawArrow(ctx, origScr.x, origScr.y, scrU.x, scrU.y, '#3b82f6', 3);
+        drawArrow(ctx, origScr.x, origScr.y, scrV.x, scrV.y, '#ec4899', 3);
+
+        // Projection orthogonale de v sur u
+        if (normU > 0) {
+          const projK = dot / (normU * normU);
+          const projX = projK * vecU.x;
+          const projY = projK * vecU.y;
+          const scrProj = toScreen(projX, projY);
+
+          ctx.strokeStyle = '#eab308';
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(scrV.x, scrV.y);
+          ctx.lineTo(scrProj.x, scrProj.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Segment projeté
+          drawArrow(ctx, origScr.x, origScr.y, scrProj.x, scrProj.y, '#eab308', 4);
+          drawPoint(ctx, scrProj.x, scrProj.y, '#eab308', 'H (Projeté)');
+        }
+
+        let dotVerdict = "";
+        if (Math.abs(dot) < 0.05) dotVerdict = "🟢 <strong>ORTHOGONAUX (Angle droit 90°) !</strong> Le produit scalaire est nul.";
+        else if (dot > 0) dotVerdict = "🔵 <strong>Angle aigu (&lt; 90°) :</strong> Le produit scalaire est positif.";
+        else dotVerdict = "🔴 <strong>Angle obtus (&gt; 90°) :</strong> Le produit scalaire est négatif.";
+
+        insight.innerHTML = `⚡ <strong>Produit Scalaire :</strong> <span class="vec">u</span> · <span class="vec">v</span> = ${dot.toFixed(2)}. ${dotVerdict}`;
+      }
+      else if (mode === 'colin') {
+        // Mode 4: Colinéarité
+        drawArrow(ctx, origScr.x, origScr.y, scrU.x, scrU.y, '#3b82f6', 3);
+        drawArrow(ctx, origScr.x, origScr.y, scrV.x, scrV.y, '#ec4899', 3);
+
+        const isColin = Math.abs(det) < 0.1;
+        insight.innerHTML = isColin 
+          ? `🟢 <strong>COLINÉAIRES !</strong> Déterminant = ${det.toFixed(2)} ≈ 0. Les vecteurs partagent la même direction (lignes parallèles).`
+          : `❌ <strong>NON COLINÉAIRES.</strong> Déterminant x·y' - y·x' = ${det.toFixed(2)} ≠ 0. Les droites sont sécantes.`;
+      }
+    }
+
+    /* ========================================================================= */
+    /* 5. MOTEUR 3D CANVAS PERSPECTIF ROTATIF (TERMINALE)                        */
+    /* ========================================================================= */
+    let camYaw = 0.8;    // Rotation horizontale
+    let camPitch = 0.5;  // Élévation
+    let isDragging3D = false;
+    let lastMouse3D = { x: 0, y: 0 };
+
+    let vec3DU = { x: 2, y: 3, z: 4 };
+
+    function update3DParams() {
+      vec3DU.x = parseFloat(document.getElementById('slider3DUx').value);
+      vec3DU.y = parseFloat(document.getElementById('slider3DUy').value);
+      vec3DU.z = parseFloat(document.getElementById('slider3DUz').value);
+
+      document.getElementById('val3DUx').textContent = vec3DU.x;
+      document.getElementById('val3DUy').textContent = vec3DU.y;
+      document.getElementById('val3DUz').textContent = vec3DU.z;
+
+      document.getElementById('labelVec3DU').textContent = `(${vec3DU.x} ; ${vec3DU.y} ; ${vec3DU.z})`;
+
+      const norm3D = Math.hypot(vec3DU.x, vec3DU.y, vec3DU.z);
+      document.getElementById('norm3DValue').textContent = norm3D.toFixed(2);
+
+      render3DLab();
+    }
+
+    function reset3DView() {
+      camYaw = 0.8;
+      camPitch = 0.5;
+      render3DLab();
+    }
+
+    function setup3DListeners() {
+      const canvas = document.getElementById('canvas3DLab');
+      if (!canvas) return;
+
+      canvas.onmousedown = (e) => {
+        isDragging3D = true;
+        lastMouse3D = { x: e.clientX, y: e.clientY };
+      };
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging3D) return;
+        const dx = e.clientX - lastMouse3D.x;
+        const dy = e.clientY - lastMouse3D.y;
+        camYaw += dx * 0.01;
+        camPitch = Math.max(-1.4, Math.min(1.4, camPitch + dy * 0.01));
+        lastMouse3D = { x: e.clientX, y: e.clientY };
+        render3DLab();
+      });
+
+      window.addEventListener('mouseup', () => { isDragging3D = false; });
+
+      // Support tactile
+      canvas.ontouchstart = (e) => {
+        if (e.touches.length === 1) {
+          isDragging3D = true;
+          lastMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+      };
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging3D || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - lastMouse3D.x;
+        const dy = e.touches[0].clientY - lastMouse3D.y;
+        camYaw += dx * 0.01;
+        camPitch = Math.max(-1.4, Math.min(1.4, camPitch + dy * 0.01));
+        lastMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        render3DLab();
+      });
+      window.addEventListener('touchend', () => { isDragging3D = false; });
+    }
+
+    function project3D(x, y, z, origin, scale) {
+      // Rotation autour de Z (Yaw)
+      const cosY = Math.cos(camYaw);
+      const sinY = Math.sin(camYaw);
+      const x1 = x * cosY - y * sinY;
+      const y1 = x * sinY + y * cosY;
+      const z1 = z;
+
+      // Rotation autour de X (Pitch)
+      const cosP = Math.cos(camPitch);
+      const sinP = Math.sin(camPitch);
+      const x2 = x1;
+      const y2 = y1 * cosP - z1 * sinP;
+      const z2 = y1 * sinP + z1 * cosP;
+
+      // Projection isométrique / perspective douce
+      const fov = 16;
+      const factor = fov / (fov + y2);
+      return {
+        x: origin.x + x2 * scale * factor,
+        y: origin.y - z2 * scale * factor,
+        depth: y2
+      };
+    }
+
+    function render3DLab() {
+      const canvas = document.getElementById('canvas3DLab');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio || 700;
+      canvas.height = rect.height * window.devicePixelRatio || 460;
+
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const origin = { x: w * 0.5, y: h * 0.55 };
+      const scale = Math.min(w, h) / 16;
+
+      // 1. Grille au sol XY (z = 0)
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let i = -5; i <= 5; i++) {
+        const p1 = project3D(i, -5, 0, origin, scale);
+        const p2 = project3D(i, 5, 0, origin, scale);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+
+        const p3 = project3D(-5, i, 0, origin, scale);
+        const p4 = project3D(5, i, 0, origin, scale);
+        ctx.beginPath();
+        ctx.moveTo(p3.x, p3.y);
+        ctx.lineTo(p4.x, p4.y);
+        ctx.stroke();
+      }
+
+      // 2. Axes X, Y, Z
+      const oScr = project3D(0, 0, 0, origin, scale);
+      const xScr = project3D(6, 0, 0, origin, scale);
+      const yScr = project3D(0, 6, 0, origin, scale);
+      const zScr = project3D(0, 0, 6, origin, scale);
+
+      drawArrow(ctx, oScr.x, oScr.y, xScr.x, xScr.y, '#ef4444', 2.5); // X Rouge
+      drawArrow(ctx, oScr.x, oScr.y, yScr.x, yScr.y, '#10b981', 2.5); // Y Vert
+      drawArrow(ctx, oScr.x, oScr.y, zScr.x, zScr.y, '#3b82f6', 2.5); // Z Bleu
+
+      // Labels axes
+      ctx.fillStyle = '#ef4444'; ctx.fillText('X', xScr.x + 8, xScr.y);
+      ctx.fillStyle = '#10b981'; ctx.fillText('Y', yScr.x + 8, yScr.y);
+      ctx.fillStyle = '#3b82f6'; ctx.fillText('Z', zScr.x, zScr.y - 8);
+
+      // 3. Plan 3D (optionnel)
+      const showPlane = document.getElementById('checkShowPlane').checked;
+      if (showPlane) {
+        const pa = parseFloat(document.getElementById('planeA').value) || 0;
+        const pb = parseFloat(document.getElementById('planeB').value) || 0;
+        const pc = parseFloat(document.getElementById('planeC').value) || 1;
+
+        // Trace du plan sous forme de quad dans la grille
+        const ptsPlane = [
+          { x: -4, y: -4 },
+          { x: 4, y: -4 },
+          { x: 4, y: 4 },
+          { x: -4, y: 4 }
+        ].map(p => {
+          const z = pc !== 0 ? (-pa * p.x - pb * p.y) / pc : 0;
+          return project3D(p.x, p.y, z, origin, scale);
+        });
+
+        ctx.fillStyle = 'rgba(6, 182, 212, 0.15)';
+        ctx.strokeStyle = '#06b6d4';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(ptsPlane[0].x, ptsPlane[0].y);
+        ptsPlane.forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Vecteur normal n
+        const nScr = project3D(pa * 1.5, pb * 1.5, pc * 1.5, origin, scale);
+        drawArrow(ctx, oScr.x, oScr.y, nScr.x, nScr.y, '#06b6d4', 3);
+      }
+
+      // 4. Bounding Box en pointillés pour le vecteur u(x, y, z)
+      const uScr = project3D(vec3DU.x, vec3DU.y, vec3DU.z, origin, scale);
+      const groundScr = project3D(vec3DU.x, vec3DU.y, 0, origin, scale);
+      const xOnlyScr = project3D(vec3DU.x, 0, 0, origin, scale);
+      const yOnlyScr = project3D(0, vec3DU.y, 0, origin, scale);
+
+      ctx.strokeStyle = '#ec4899';
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1;
+
+      // Sol vers le point 3D
+      ctx.beginPath();
+      ctx.moveTo(groundScr.x, groundScr.y);
+      ctx.lineTo(uScr.x, uScr.y);
+      ctx.stroke();
+
+      // Projections au sol
+      ctx.beginPath();
+      ctx.moveTo(xOnlyScr.x, xOnlyScr.y);
+      ctx.lineTo(groundScr.x, groundScr.y);
+      ctx.lineTo(yOnlyScr.x, yOnlyScr.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 5. Vecteur 3D U final
+      drawArrow(ctx, oScr.x, oScr.y, uScr.x, uScr.y, '#ec4899', 4);
+      drawPoint(ctx, uScr.x, uScr.y, '#ec4899', 'U(x, y, z)');
+    }
+
+    /* ========================================================================= */
+    /* 6. CALCULATEUR PAS À PAS                                                  */
+    /* ========================================================================= */
+    function runCalculator() {
+      const ax = parseFloat(document.getElementById('calcAx').value) || 0;
+      const ay = parseFloat(document.getElementById('calcAy').value) || 0;
+      const az = parseFloat(document.getElementById('calcAz').value) || 0;
+
+      const bx = parseFloat(document.getElementById('calcBx').value) || 0;
+      const by = parseFloat(document.getElementById('calcBy').value) || 0;
+      const bz = parseFloat(document.getElementById('calcBz').value) || 0;
+
+      const cx = parseFloat(document.getElementById('calcCx').value) || 0;
+      const cy = parseFloat(document.getElementById('calcCy').value) || 0;
+      const cz = parseFloat(document.getElementById('calcCz').value) || 0;
+
+      const dx = parseFloat(document.getElementById('calcDx').value) || 0;
+      const dy = parseFloat(document.getElementById('calcDy').value) || 0;
+      const dz = parseFloat(document.getElementById('calcDz').value) || 0;
+
+      // Vecteur AB
+      const abx = bx - ax;
+      const aby = by - ay;
+      const abz = bz - az;
+      const normAB = Math.hypot(abx, aby, abz);
+
+      // Milieu I
+      const ix = (ax + bx) / 2;
+      const iy = (ay + by) / 2;
+      const iz = (az + bz) / 2;
+
+      // Vecteur CD
+      const cdx = dx - cx;
+      const cdy = dy - cy;
+      const cdz = dz - cz;
+      const normCD = Math.hypot(cdx, cdy, cdz);
+
+      // Produit scalaire AB . CD
+      const dot = abx * cdx + aby * cdy + abz * cdz;
+
+      const output = document.getElementById('calcOutput');
+      output.innerHTML = `
+        <div class="text-emerald-400 font-bold text-sm border-b border-slate-800 pb-2">
+          📋 Rapport de Calculs Réglé & Détaillé :
+        </div>
+
+        <div class="space-y-2 text-slate-300">
+          <p><span class="text-slate-500">1. Vecteur AB :</span> <span class="vec">AB</span> = (x_B - x_A ; y_B - y_A ; z_B - z_A) = (${bx} - ${ax} ; ${by} - ${ay} ; ${bz} - ${az}) = <strong class="text-emerald-400">(${abx} ; ${aby} ; ${abz})</strong></p>
+          <p><span class="text-slate-500">2. Milieu I de [AB] :</span> I = ((${ax}+${bx})/2 ; (${ay}+${by})/2 ; (${az}+${bz})/2) = <strong class="text-cyan-400">(${ix} ; ${iy} ; ${iz})</strong></p>
+          <p><span class="text-slate-500">3. Distance / Norme AB :</span> ||<span class="vec">AB</span>|| = √(${abx}² + ${aby}² + ${abz}²) = √(${abx*abx + aby*aby + abz*abz}) ≈ <strong class="text-pink-400">${normAB.toFixed(3)}</strong></p>
+          <p><span class="text-slate-500">4. Vecteur CD :</span> <span class="vec">CD</span> = <strong class="text-blue-400">(${cdx} ; ${cdy} ; ${cdz})</strong> (Norme: ${normCD.toFixed(3)})</p>
+          <p><span class="text-slate-500">5. Produit Scalaire <span class="vec">AB</span> · <span class="vec">CD</span> :</span> (${abx})×(${cdx}) + (${aby})×(${cdy}) + (${abz})×(${cdz}) = <strong class="text-amber-400">${dot.toFixed(2)}</strong></p>
+          <p class="${Math.abs(dot) < 0.001 ? 'text-emerald-400 font-bold' : 'text-slate-400'}">
+            ${Math.abs(dot) < 0.001 ? '✅ Les vecteurs AB et CD sont ORTHOGONAUX (angle de 90°).' : 'ℹ️ Les vecteurs ne sont pas orthogonaux.'}
+          </p>
+        </div>
+      `;
+    }
+
+    /* ========================================================================= */
+    /* 7. EXERCICES GUIDÉS ET VALIDATION                                         */
+    /* ========================================================================= */
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+
+    function toggleSolution(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+
+    function testColinearite() {
+      const ux = parseFloat(document.getElementById('colinUx').value) || 0;
+      const uy = parseFloat(document.getElementById('colinUy').value) || 0;
+      const vx = parseFloat(document.getElementById('colinVx').value) || 0;
+      const vy = parseFloat(document.getElementById('colinVy').value) || 0;
+
+      const det = ux * vy - uy * vx;
+      const badge = document.getElementById('colinResultBadge');
+      if (Math.abs(det) < 0.001) {
+        badge.className = "px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30";
+        badge.textContent = `Colinéaires ! (${ux}×${vy} - ${uy}×${vx} = 0)`;
+      } else {
+        badge.className = "px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold border border-rose-500/30";
+        badge.textContent = `Non colinéaires (x·y' - y·x' = ${det} ≠ 0)`;
+      }
+    }
+
+    function checkExo1() {
+      const val = parseFloat(document.getElementById('exo1Input').value);
+      const fb = document.getElementById('exo1Feedback');
+      const badge = document.getElementById('exo1Badge');
+      if (val === 10) {
+        fb.className = "text-xs font-bold text-emerald-400";
+        fb.textContent = "✅ Bravo ! m = 10 est la réponse exacte.";
+        badge.className = "text-xs text-emerald-400 font-bold";
+        badge.textContent = "Résolu !";
+        markProgress('exo1');
+      } else {
+        fb.className = "text-xs font-bold text-rose-400";
+        fb.textContent = "❌ Incorrect. Utilisez le produit en croix : 3×m - 6×5 = 0.";
+      }
+    }
+
+    function checkExo2() {
+      const val = parseFloat(document.getElementById('exo2Input').value);
+      const fb = document.getElementById('exo2Feedback');
+      const badge = document.getElementById('exo2Badge');
+      if (val === 0) {
+        fb.className = "text-xs font-bold text-emerald-400";
+        fb.textContent = "✅ Parfait ! Le produit scalaire vaut 0 (vecteurs orthogonaux).";
+        badge.className = "text-xs text-emerald-400 font-bold";
+        badge.textContent = "Résolu !";
+        markProgress('exo2');
+      } else {
+        fb.className = "text-xs font-bold text-rose-400";
+        fb.textContent = "❌ Incorrect. Calculez 4×3 + (-2)×6.";
+      }
+    }
+
+    function checkExo3() {
+      const val = parseFloat(document.getElementById('exo3Input').value);
+      const fb = document.getElementById('exo3Feedback');
+      const badge = document.getElementById('exo3Badge');
+      if (val === -12) {
+        fb.className = "text-xs font-bold text-emerald-400";
+        fb.textContent = "✅ Excellent ! d = -12. Vous maîtrisez les plans 3D !";
+        badge.className = "text-xs text-emerald-400 font-bold";
+        badge.textContent = "Résolu !";
+        markProgress('exo3');
+      } else {
+        fb.className = "text-xs font-bold text-rose-400";
+        fb.textContent = "❌ Incorrect. Remplacez (x, y, z) par (1, 2, 3) dans 2x - y + 4z + d = 0.";
+      }
+    }
+
+    /* ========================================================================= */
+    /* 8. LE BOSS FINAL : GRAND QUIZ DU BAC                                      */
+    /* ========================================================================= */
+    const quizQuestions = [
+      {
+        level: "Seconde",
+        question: "Si A(2 ; 3) et B(5 ; -1), quelles sont les coordonnées du vecteur AB ?",
+        options: [
+          "(3 ; -4)",
+          "(-3 ; 4)",
+          "(7 ; 2)",
+          "(3 ; 2)"
+        ],
+        answer: 0,
+        explanation: "Formule : AB = (x_B - x_A ; y_B - y_A) = (5 - 2 ; -1 - 3) = (3 ; -4)."
+      },
+      {
+        level: "Seconde",
+        question: "D'après la relation de Chasles, que vaut la somme vectorielle AB + BC + CA ?",
+        options: [
+          "Le vecteur nul 0",
+          "2 AC",
+          "Le vecteur AA'",
+          "3 AB"
+        ],
+        answer: 0,
+        explanation: "AB + BC = AC. Puis AC + CA = AA = vecteur nul 0 !"
+      },
+      {
+        level: "Seconde",
+        question: "Deux vecteurs u(2 ; -3) et v(-4 ; 6) sont-ils colinéaires ?",
+        options: [
+          "Oui, car 2×6 - (-3)×(-4) = 12 - 12 = 0",
+          "Non, car ils sont de signes opposés",
+          "Oui, mais seulement si leur norme est identique",
+          "On ne peut pas savoir sans repère orthonormé"
+        ],
+        answer: 0,
+        explanation: "Le déterminant xy' - yx' = 2(6) - (-3)(-4) = 12 - 12 = 0. Ils sont colinéaires (v = -2u)."
+      },
+      {
+        level: "Première",
+        question: "Si ||u|| = 4, ||v|| = 5 et l'angle entre eux est de 60° (avec cos(60°) = 0.5), que vaut u · v ?",
+        options: [
+          "10",
+          "20",
+          "5",
+          "0"
+        ],
+        answer: 0,
+        explanation: "u · v = ||u|| × ||v|| × cos(θ) = 4 × 5 × 0.5 = 10."
+      },
+      {
+        level: "Première",
+        question: "Dans un repère orthonormé, deux vecteurs u(x ; y) et v(x' ; y') sont orthogonaux si et seulement si :",
+        options: [
+          "x·x' + y·y' = 0",
+          "x·y' - y·x' = 0",
+          "x/x' = y/y'",
+          "x + x' = y + y'"
+        ],
+        answer: 0,
+        explanation: "L'orthogonalité correspond au produit scalaire nul, soit xx' + yy' = 0."
+      },
+      {
+        level: "Première",
+        question: "Quelle est l'équation cartésienne d'une droite de vecteur normal n(3 ; -2) passant par l'origine O(0; 0) ?",
+        options: [
+          "3x - 2y = 0",
+          "-2x + 3y = 0",
+          "3x + 2y = 0",
+          "x - y = 0"
+        ],
+        answer: 0,
+        explanation: "Une droite de vecteur normal (a ; b) s'écrit ax + by + c = 0. Avec n(3 ; -2) et passant par (0,0), on obtient 3x - 2y = 0."
+      },
+      {
+        level: "Terminale",
+        question: "Quelle est la norme dans l'espace du vecteur u(2 ; 3 ; 6) ?",
+        options: [
+          "7",
+          "11",
+          "49",
+          "√11"
+        ],
+        answer: 0,
+        explanation: "||u|| = √(2² + 3² + 6²) = √(4 + 9 + 36) = √49 = 7 !"
+      },
+      {
+        level: "Terminale",
+        question: "Une équation de la forme 2x - 3y + 5z - 8 = 0 représente dans l'espace :",
+        options: [
+          "Un plan de vecteur normal n(2 ; -3 ; 5)",
+          "Une droite de vecteur directeur u(2 ; -3 ; 5)",
+          "Une sphère de rayon 8",
+          "Un cylindre infini"
+        ],
+        answer: 0,
+        explanation: "Dans l'espace à 3 dimensions, ax + by + cz + d = 0 est toujours l'équation cartésienne d'un PLAN de vecteur normal (a ; b ; c)."
+      },
+      {
+        level: "Terminale",
+        question: "Si la droite (D) a pour représentation x = 1 + 2t, y = 3 - t, z = 4 + 5t, quel est un vecteur directeur de (D) ?",
+        options: [
+          "u(2 ; -1 ; 5)",
+          "u(1 ; 3 ; 4)",
+          "u(-2 ; 1 ; -5)",
+          "u(2 ; 1 ; 5)"
+        ],
+        answer: 0,
+        explanation: "Les coefficients devant le paramètre t donnent directement les coordonnées du vecteur directeur : (2 ; -1 ; 5)."
+      },
+      {
+        level: "Terminale",
+        question: "Deux plans d'équations x + 2y - z + 4 = 0 et 2x - y + 3 = 0 sont-ils perpendiculaires ?",
+        options: [
+          "Oui, car le produit scalaire de leurs vecteurs normaux est 1(2) + 2(-1) + (-1)(0) = 0",
+          "Non, car le second plan n'a pas de variable z",
+          "Non, car leurs termes constants sont différents",
+          "Oui, seulement au point d'intersection"
+        ],
+        answer: 0,
+        explanation: "Les vecteurs normaux sont n1(1 ; 2 ; -1) et n2(2 ; -1 ; 0). n1 · n2 = 1×2 + 2×(-1) + (-1)×0 = 2 - 2 + 0 = 0. Les plans sont donc perpendiculaires !"
+      }
+    ];
+
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[currentQuizIndex];
+      quizAnswered = false;
+
+      document.getElementById('quizQuestionNumber').textContent = `Question ${currentQuizIndex + 1} sur ${quizQuestions.length}`;
+      document.getElementById('quizQuestionLevel').textContent = q.level;
+      document.getElementById('quizQuestionText').textContent = q.question;
+
+      const optContainer = document.getElementById('quizOptionsContainer');
+      optContainer.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "text-left p-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 font-medium transition flex items-center justify-between";
+        btn.innerHTML = `<span>${opt}</span><span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px]">#${idx+1}</span>`;
+        btn.onclick = () => selectQuizAnswer(idx);
+        optContainer.appendChild(btn);
+      });
+
+      document.getElementById('quizExplanation').className = "hidden";
+      document.getElementById('quizNextBtn').className = "hidden";
+    }
+
+    function selectQuizAnswer(selectedIndex) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizQuestions[currentQuizIndex];
+      const optButtons = document.getElementById('quizOptionsContainer').children;
+
+      if (selectedIndex === q.answer) {
+        quizScore++;
+        optButtons[selectedIndex].className = "text-left p-4 rounded-xl bg-emerald-950/80 border border-emerald-500 text-xs text-emerald-200 font-bold flex items-center justify-between";
+      } else {
+        optButtons[selectedIndex].className = "text-left p-4 rounded-xl bg-rose-950/80 border border-rose-500 text-xs text-rose-200 font-bold flex items-center justify-between";
+        optButtons[q.answer].className = "text-left p-4 rounded-xl bg-emerald-950/80 border border-emerald-500 text-xs text-emerald-200 font-bold flex items-center justify-between";
+      }
+
+      document.getElementById('quizScoreDisplay').textContent = `${quizScore} / ${quizQuestions.length}`;
+
+      const exp = document.getElementById('quizExplanation');
+      exp.className = selectedIndex === q.answer 
+        ? "p-4 rounded-xl bg-emerald-950/40 border border-emerald-800 text-xs text-emerald-300 block space-y-1"
+        : "p-4 rounded-xl bg-rose-950/40 border border-rose-800 text-xs text-rose-300 block space-y-1";
+      exp.innerHTML = `<strong>${selectedIndex === q.answer ? '🎉 Excellente réponse !' : '💡 Explication :'}</strong><br>${q.explanation}`;
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.classList.remove('hidden');
+      if (currentQuizIndex === quizQuestions.length - 1) {
+        nextBtn.textContent = "Terminer le Grand Quiz & Obtenir le Trophée 🏆";
+      } else {
+        nextBtn.textContent = "Question suivante →";
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIndex < quizQuestions.length - 1) {
+        currentQuizIndex++;
+        renderQuizQuestion();
+      } else {
+        showFinalCertificate();
+      }
+    }
+
+    function showFinalCertificate() {
+      document.getElementById('quizContainer').classList.add('hidden');
+      const cert = document.getElementById('quizFinalCertificate');
+      cert.classList.remove('hidden');
+
+      const msg = document.getElementById('quizFinalMessage');
+      if (quizScore >= 8) {
+        msg.textContent = `Score Exceptionnel : ${quizScore} / 10 ! Vous avez une maîtrise totale du programme des vecteurs du lycée. Félicitations Maître des Vecteurs !`;
+      } else if (quizScore >= 5) {
+        msg.textContent = `Bon Score : ${quizScore} / 10. Les bases sont solides, révisez quelques points clés avec le Formulaire Express pour viser l'excellence !`;
+      } else {
+        msg.textContent = `Score : ${quizScore} / 10. Continuez votre entraînement ! Revoyez les modules interactifs et refaites le test pour viser le 10/10.`;
+      }
+
+      markProgress('quiz_completed');
+    }
+
+    function restartQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quizScoreDisplay').textContent = `0 / ${quizQuestions.length}`;
+      document.getElementById('quizContainer').classList.remove('hidden');
+      document.getElementById('quizFinalCertificate').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    /* ========================================================================= */
+    /* 9. INITIALISATION AU CHARGEMENT DE LA PAGE                                */
+    /* ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      init2DIntro();
+      setup3DListeners();
+      updateSliders2D();
+      update3DParams();
+      runCalculator();
+      renderQuizQuestion();
+    });
+  </script>
+
+</body>
+</html>

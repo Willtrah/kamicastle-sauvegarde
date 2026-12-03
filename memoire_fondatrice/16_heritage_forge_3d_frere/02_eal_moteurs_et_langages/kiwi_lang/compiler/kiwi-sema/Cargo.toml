@@ -1,0 +1,13 @@
+[package]
+name = "kiwi-sema"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+kiwi-lexer = { path = "../kiwi-lexer" }
+kiwi-ast = { path = "../kiwi-ast" }
+
+[dev-dependencies]
+kiwi-parser = { path = "../kiwi-parser" }

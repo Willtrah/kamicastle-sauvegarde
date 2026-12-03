@@ -1,0 +1,609 @@
+{
+  "pack": "Anime VFX 40",
+  "style": "original anime-inspired illustrated effects, transparent backgrounds, vivid color cores, crisp silhouettes",
+  "assets": [
+    {
+      "id": "fx_01",
+      "name": "Inferno Burst",
+      "type": "fire_burst",
+      "palette": [
+        "#FFF8D6",
+        "#FF9A32",
+        "#D92E1E"
+      ],
+      "animation": "Expand a compact flame core over 20 frames, kick out sparks, then shrink and fade by frame 116.",
+      "flipbook_path": "assets/flipbooks/fx_01.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_02",
+      "name": "Ember Comet",
+      "type": "fire_projectile",
+      "palette": [
+        "#FFF4C2",
+        "#FFB43A",
+        "#F04A23"
+      ],
+      "animation": "Launch diagonally with a bright head and tapered flame tail; shed embers through frame 126.",
+      "flipbook_path": "assets/flipbooks/fx_02.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_03",
+      "name": "Blazing Ring",
+      "type": "fire_ring",
+      "palette": [
+        "#FFF2B0",
+        "#FF9A2E",
+        "#E33C20"
+      ],
+      "animation": "Draw the ring clockwise in 30 frames, flare at the top, then break into embers by frame 136.",
+      "flipbook_path": "assets/flipbooks/fx_03.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_04",
+      "name": "Volcanic Impact",
+      "type": "impact_burst",
+      "palette": [
+        "#FFF4C8",
+        "#FF821F",
+        "#A62D1B"
+      ],
+      "animation": "Drive flame tongues upward from a ground impact, hold a short flash, and collapse by frame 146.",
+      "flipbook_path": "assets/flipbooks/fx_04.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_05",
+      "name": "Fire Spiral",
+      "type": "fire_vortex",
+      "palette": [
+        "#FFF4BC",
+        "#FF9F2C",
+        "#C93420"
+      ],
+      "animation": "Rotate inward around a hot center, pulse twice, and unravel outward through frame 166.",
+      "flipbook_path": "assets/flipbooks/fx_05.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_06",
+      "name": "Phoenix Wings",
+      "type": "energy_wings",
+      "palette": [
+        "#FFF7D8",
+        "#FFB33D",
+        "#E64D27"
+      ],
+      "animation": "Unfurl mirrored fire wings over 50 frames, hold briefly, then shed sparks and dissolve by frame 206.",
+      "flipbook_path": "assets/flipbooks/fx_06.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_07",
+      "name": "Magma Meteor",
+      "type": "meteor_explosion",
+      "palette": [
+        "#FFF4B8",
+        "#FF8A28",
+        "#6B382B"
+      ],
+      "animation": "Flash at the core, expand jagged hot fragments, and drift dark embers through frame 186.",
+      "flipbook_path": "assets/flipbooks/fx_07.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_08",
+      "name": "Flame Crescent",
+      "type": "fire_slash",
+      "palette": [
+        "#FFF5C9",
+        "#FF9D36",
+        "#D84325"
+      ],
+      "animation": "Sweep a curved flame blade across the frame in 35 frames, then taper and fade by frame 101.",
+      "flipbook_path": "assets/flipbooks/fx_08.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_09",
+      "name": "Azure Lightning",
+      "type": "lightning_arc",
+      "palette": [
+        "#FFFFFF",
+        "#82C9FF",
+        "#2469E8"
+      ],
+      "animation": "Flicker a branching bolt for 50 frames, fork once, then snap out by frame 76.",
+      "flipbook_path": "assets/flipbooks/fx_09.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_10",
+      "name": "Thunder Orb",
+      "type": "energy_orb",
+      "palette": [
+        "#FFFFFF",
+        "#67BFFF",
+        "#174CDC"
+      ],
+      "animation": "Pulse a contained electric sphere twice, intensify its center, then discharge by frame 156.",
+      "flipbook_path": "assets/flipbooks/fx_10.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_11",
+      "name": "Electric Halo",
+      "type": "lightning_ring",
+      "palette": [
+        "#FFFFFF",
+        "#77BFFF",
+        "#2052D8"
+      ],
+      "animation": "Build a broken electric ring segment by segment, rotate it once, and fade by frame 146.",
+      "flipbook_path": "assets/flipbooks/fx_11.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_12",
+      "name": "Lightning Slash",
+      "type": "lightning_slash",
+      "palette": [
+        "#FFFFFF",
+        "#8BE1FF",
+        "#2358E8"
+      ],
+      "animation": "Streak a jagged bolt horizontally in 25 frames, jitter for a short hold, then fade by frame 86.",
+      "flipbook_path": "assets/flipbooks/fx_12.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_13",
+      "name": "Blue Flame Aura",
+      "type": "blue_flame_aura",
+      "palette": [
+        "#F5FFFF",
+        "#72EFFF",
+        "#2688FF"
+      ],
+      "animation": "Raise a cyan flame from a circular base, flicker for 90 frames, and shrink to a spark by frame 156.",
+      "flipbook_path": "assets/flipbooks/fx_13.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_14",
+      "name": "Frost Lance",
+      "type": "ice_projectile",
+      "palette": [
+        "#FFFFFF",
+        "#A9E9FF",
+        "#458BD8"
+      ],
+      "animation": "Shoot a sharp ice lance with a short glint trail; fracture into tiny shards by frame 116.",
+      "flipbook_path": "assets/flipbooks/fx_14.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_15",
+      "name": "Thunder Bloom",
+      "type": "lightning_burst",
+      "palette": [
+        "#FFFFFF",
+        "#70C8FF",
+        "#2358E8"
+      ],
+      "animation": "Flash a bright electric core and branch outward in 40 frames, then retract by frame 111.",
+      "flipbook_path": "assets/flipbooks/fx_15.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_16",
+      "name": "Storm Impact",
+      "type": "lightning_impact",
+      "palette": [
+        "#FFFFFF",
+        "#8DEBFF",
+        "#2467E5"
+      ],
+      "animation": "Hit with a pointed electric burst, pulse once at frame 21, and break into fading arcs by frame 96.",
+      "flipbook_path": "assets/flipbooks/fx_16.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_17",
+      "name": "Water Splash",
+      "type": "water_splash",
+      "palette": [
+        "#FFFFFF",
+        "#87EEFF",
+        "#2797E0"
+      ],
+      "animation": "Burst a crown of water upward, scatter droplets on curved paths, and fade by frame 126.",
+      "flipbook_path": "assets/flipbooks/fx_17.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_18",
+      "name": "Tidal Slash",
+      "type": "water_slash",
+      "palette": [
+        "#F5FFFF",
+        "#66D9FF",
+        "#1672CB"
+      ],
+      "animation": "Sweep a narrow water blade diagonally across frame, leaving a broken spray trail through frame 106.",
+      "flipbook_path": "assets/flipbooks/fx_18.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_19",
+      "name": "Ocean Wave",
+      "type": "water_wave",
+      "palette": [
+        "#FFFFFF",
+        "#76E9FF",
+        "#1679C9"
+      ],
+      "animation": "Roll a crescent wave forward, crest at frame 46, and break into droplets by frame 156.",
+      "flipbook_path": "assets/flipbooks/fx_19.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_20",
+      "name": "Jade Cyclone",
+      "type": "wind_vortex",
+      "palette": [
+        "#F4FFF8",
+        "#A1F0D8",
+        "#4B9D87"
+      ],
+      "animation": "Twist the wind column upward while rotating 90 degrees, then unravel by frame 186.",
+      "flipbook_path": "assets/flipbooks/fx_20.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_21",
+      "name": "Gale Crescent",
+      "type": "wind_slash",
+      "palette": [
+        "#F1FFFC",
+        "#91E7CB",
+        "#43AA90"
+      ],
+      "animation": "Orbit two curved gusts around the center, cross them once, then dissipate by frame 136.",
+      "flipbook_path": "assets/flipbooks/fx_21.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_22",
+      "name": "Crystal Bloom",
+      "type": "ice_spikes",
+      "palette": [
+        "#FFFFFF",
+        "#9EEAFF",
+        "#4188DC"
+      ],
+      "animation": "Grow angular crystals from the ground over 40 frames, catch a bright glint, then chip away by frame 166.",
+      "flipbook_path": "assets/flipbooks/fx_22.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_23",
+      "name": "Ice Shards",
+      "type": "ice_shards",
+      "palette": [
+        "#FFFFFF",
+        "#8EDFFF",
+        "#3679D4"
+      ],
+      "animation": "Burst sharp shards radially; spin each fragment and dim them over 150 frames.",
+      "flipbook_path": "assets/flipbooks/fx_23.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_24",
+      "name": "Frost Star",
+      "type": "ice_burst",
+      "palette": [
+        "#FFFFFF",
+        "#A9E8FF",
+        "#4696E0"
+      ],
+      "animation": "Pop a snowflake-like star, expand a thin frost ring, and dissolve in icy motes by frame 116.",
+      "flipbook_path": "assets/flipbooks/fx_24.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_25",
+      "name": "Shadow Wisps",
+      "type": "shadow_vortex",
+      "palette": [
+        "#DDD4FF",
+        "#5D43A1",
+        "#201832"
+      ],
+      "animation": "Pull dark wisps into a slow spiral, flash a dim violet edge, then disperse by frame 186.",
+      "flipbook_path": "assets/flipbooks/fx_25.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_26",
+      "name": "Void Portal",
+      "type": "portal",
+      "palette": [
+        "#F4E8FF",
+        "#B45CFF",
+        "#30185A"
+      ],
+      "animation": "Open from a slit into a rotating oval, ripple twice, and snap shut by frame 196.",
+      "flipbook_path": "assets/flipbooks/fx_26.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_27",
+      "name": "Crimson Rift",
+      "type": "dark_slash",
+      "palette": [
+        "#FFE4E4",
+        "#D62F45",
+        "#371326"
+      ],
+      "animation": "Rake three dark red strokes across the frame in a quick stagger, then evaporate by frame 106.",
+      "flipbook_path": "assets/flipbooks/fx_27.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_28",
+      "name": "Solar Flash",
+      "type": "light_flash",
+      "palette": [
+        "#FFFFFF",
+        "#FFE477",
+        "#F4A829"
+      ],
+      "animation": "Flash a sharp sunburst for 20 frames and let a thin outer ring fade by frame 86.",
+      "flipbook_path": "assets/flipbooks/fx_28.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_29",
+      "name": "Solar Orbit",
+      "type": "energy_orbit",
+      "palette": [
+        "#FFFFFF",
+        "#FFD85C",
+        "#F09A27"
+      ],
+      "animation": "Rotate the golden energy loop around its center, brighten at the crossing, then fade by frame 166.",
+      "flipbook_path": "assets/flipbooks/fx_29.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_30",
+      "name": "Golden Star",
+      "type": "star_burst",
+      "palette": [
+        "#FFFFFF",
+        "#FFE77A",
+        "#E9A43A"
+      ],
+      "animation": "Pop a four-point star, pulse its rays twice, and shrink to a pinpoint by frame 106.",
+      "flipbook_path": "assets/flipbooks/fx_30.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_31",
+      "name": "Spirit Flames",
+      "type": "floating_flames",
+      "palette": [
+        "#FFFFFF",
+        "#8CEBFF",
+        "#407CE5"
+      ],
+      "animation": "Bob three small flames independently, orbit once, and wink out by frame 216.",
+      "flipbook_path": "assets/flipbooks/fx_31.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_32",
+      "name": "Sakura Bloom",
+      "type": "petal_burst",
+      "palette": [
+        "#FFF7FC",
+        "#FF91C9",
+        "#CF4C9E"
+      ],
+      "animation": "Open curved petals from the center, spin them outward, and fade by frame 176.",
+      "flipbook_path": "assets/flipbooks/fx_32.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_33",
+      "name": "Arcane Sigil",
+      "type": "magic_circle",
+      "palette": [
+        "#FFFFFF",
+        "#63D9FF",
+        "#2783C2"
+      ],
+      "animation": "Reveal concentric marks in sequence, rotate slowly, and flare the rim at frame 116.",
+      "flipbook_path": "assets/flipbooks/fx_33.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_34",
+      "name": "Venom Cloud",
+      "type": "poison_cloud",
+      "palette": [
+        "#F7FFD6",
+        "#A4DB39",
+        "#548F37"
+      ],
+      "animation": "Billow uneven green puffs, pulse their inner glow, and disperse by frame 206.",
+      "flipbook_path": "assets/flipbooks/fx_34.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_35",
+      "name": "Sunfire Aura",
+      "type": "fire_aura",
+      "palette": [
+        "#FFF6C8",
+        "#FFC13B",
+        "#EA7925"
+      ],
+      "animation": "Raise a crown of golden flames around the subject, flicker for 120 frames, then shrink.",
+      "flipbook_path": "assets/flipbooks/fx_35.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_36",
+      "name": "Crimson Slash",
+      "type": "sword_trail",
+      "palette": [
+        "#FFF0E8",
+        "#F25344",
+        "#A51E37"
+      ],
+      "animation": "Sweep three red strokes in quick succession, hold a white-hot glint, then taper by frame 96.",
+      "flipbook_path": "assets/flipbooks/fx_36.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_37",
+      "name": "Heart Impact",
+      "type": "graphic_flash",
+      "palette": [
+        "#FFFFFF",
+        "#FF83C4",
+        "#D83D8C"
+      ],
+      "animation": "Pop a bright heart-shaped anime impact for 30 frames, release small glints, and fade by frame 116.",
+      "flipbook_path": "assets/flipbooks/fx_37.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_38",
+      "name": "Violet Rune Burst",
+      "type": "rune_burst",
+      "palette": [
+        "#F7E8FF",
+        "#BB76FF",
+        "#6428BA"
+      ],
+      "animation": "Flash the rune cards in sequence, burst a violet core, and dissolve by frame 146.",
+      "flipbook_path": "assets/flipbooks/fx_38.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_39",
+      "name": "Dust Shockwave",
+      "type": "dust_impact",
+      "palette": [
+        "#FFF1D6",
+        "#C9A578",
+        "#826047"
+      ],
+      "animation": "Kick a low dust ring outward, break it into puffs, and settle by frame 166.",
+      "flipbook_path": "assets/flipbooks/fx_39.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    },
+    {
+      "id": "fx_40",
+      "name": "Prism Impact",
+      "type": "rainbow_burst",
+      "palette": [
+        "#FFFFFF",
+        "#FF68C9",
+        "#6558FF"
+      ],
+      "animation": "Expand a multicolor starburst in 25 frames, pulse twice, and collapse to a bright point by frame 126.",
+      "flipbook_path": "assets/flipbooks/fx_40.png",
+      "flipbook_grid": "4x4",
+      "flipbook_frame_count": 16,
+      "playback_order": "left-to-right, top-to-bottom"
+    }
+  ],
+  "source_fps": 24,
+  "target_fps": 120,
+  "retiming_factor": 5
+}

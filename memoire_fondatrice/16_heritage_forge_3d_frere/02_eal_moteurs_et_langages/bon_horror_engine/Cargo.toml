@@ -1,0 +1,10 @@
+[package]
+name = "bon_horror_engine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+macroquad = "0.4.16"
+gltf = "1.4"
+libloading = "0.8"
+rodio = { version = "0.19", default-features = false, features = ["symphonia-all"] }

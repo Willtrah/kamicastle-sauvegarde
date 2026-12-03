@@ -1,0 +1,235 @@
+{
+  "id": "03-forge-3d-vfx-cinematique",
+  "version": "1.0.0",
+  "titre": "Forge Procédurale 3D, VFX Temps Réel & Cinématique",
+  "sous_titre": "Du terrain FBM Britannia au sculpt PBR Sobel, aux 40 flipbooks 120 i/s, à La Chambre des marées 3D et aux contrôleurs Godot 4",
+  "rayonnage": "animation_24ips",
+  "statut_ouvrage": "prototype_verifie",
+  "droits": {
+    "resume": "Ouvrage original compilé à partir des créations 3D, VFX, moteurs et scripts du Secteur 16 (héritage PC Antigravity / Codex du petit frère, excluant tout script tiers d'exécuteur Roblox).",
+    "publications_autorisees": true,
+    "limites": [
+      "Conserver les modèles GLB légers (< 2 Mo) et scripts Python/TS sur Git ; régénérer les gros assets (.blend/.fbx) localement via Blender 4.5+.",
+      "Les audits structurels GLB ne remplacent pas un test complet dans le moteur cible (Three.js, Godot 4 ou Roblox Studio) sur matériel physique.",
+      "Respecter la séparation stricte KAMI Original / BÊTA et les règles de mouvement réduit (`prefers-reduced-motion`)."
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-s16-worldforge",
+      "type": "doc_repo",
+      "titre": "Skill V4 WORLD FORGE & Pipeline 8 Portes Qualité",
+      "createur": "Secteur 16 · PC local (Documents/3D/.agents/skills/game-assets-3d-local)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/01_archipel_pipeline_3d/game-assets-3d-local/SKILL.md",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-s16-britannia",
+      "type": "code_repo",
+      "titre": "Britannia Endless Plains V2 — Terrain FBM & Rivières Smoothstep",
+      "createur": "Secteur 16 · PC local (terrain_math.py)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/mondes_et_biomes/britannia_endless_plains_v2/terrain_math.py",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-s16-veilleur-pbr",
+      "type": "code_repo",
+      "titre": "Le Veilleur des Failles — Dérivation PBR Height/Normal/Roughness & Sculpt Blender",
+      "createur": "Secteur 16 · Codex 2026-12-03 (build_surface_maps.py & creer_le_veilleur.py)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/sculpt_et_pbr_veilleur/build_surface_maps.py",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-s16-anime-vfx-pack",
+      "type": "code_repo",
+      "titre": "AnimeVFXPack — 40 Flipbooks 4×4 @ 120 i/s & Retiming 24→120 FPS",
+      "createur": "Secteur 16 · Codex 2026-12-03 (animate_vfx_pack.py)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/vfx_et_shaders_temps_reel/anime_vfx_pack_40/scripts/animate_vfx_pack.py",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-s16-vfx-forge-ai",
+      "type": "code_repo",
+      "titre": "VFX Forge AI — 12 Systèmes Three.js + EffectComposer UnrealBloomPass",
+      "createur": "Secteur 16 · PC local (vfx-forge-ai/frontend/src/engine/VFXEngine.ts)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/vfx_et_shaders_temps_reel/threejs_vfx_engine/engine/VFXEngine.ts",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-s16-chambre-marees",
+      "type": "code_repo",
+      "titre": "La Chambre des marées 3D — Moteur Three.js Survival (Spot, Colliders AABB, NavGrid)",
+      "createur": "Secteur 16 · Codex 2026-12-03 (la-chambre-des-marees-3d/game.js)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/la_chambre_des_marees_3d/game.js",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-s16-nyoibo-godot",
+      "type": "code_repo",
+      "titre": "Goku Nyoibō — Contrôleur Godot 4 Skeleton3D & CapsuleShape3D",
+      "createur": "Secteur 16 · Antigravity/Codex (NyoiboController.gd)",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/armes_et_props_godot/goku_nyoibo/integration/NyoiboController.gd",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-s16-anim-studio",
+      "type": "code_repo",
+      "titre": "Studio d'Animation Biomécanique & Marche Horreur 36 Frames",
+      "createur": "Secteur 16 · Antigravity 2cc08994 & roblox-anim-creator-v4",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/atelier_animation_ia/src/utils/biomechanicalEngine.ts",
+      "qualification": "verifie"
+    },
+    {
+      "id": "src-s16-kiwi-eal",
+      "type": "code_repo",
+      "titre": "Kiwi Core Lang (Rust) & Bon Horror Engine (Macroquad + FFI DLL)",
+      "createur": "Secteur 16 · D:/kiwi-lang & D:/Jeux/bon_horror_engine",
+      "provenance": "kamicastle-sauvegarde:memoire_fondatrice/16_heritage_forge_3d_frere/02_eal_moteurs_et_langages/kiwi_lang/docs/SPEC_TECHNIQUE_KIWI_CORE_v0.1.md",
+      "qualification": "verifie"
+    }
+  ],
+  "chapitres": [
+    {
+      "numero": 1,
+      "titre": "Chaîne Multi-Agents & 8 Portes Qualité (WORLD FORGE V4)",
+      "qualification": "verifie",
+      "resume": "Pour L'Archipel, le workflow WORLD FORGE V4 structure toute production 3D en 8 portes vérifiables (Discover, Direct, Prove, Build, Light & Look, Critique & Revise, Deliver, Report), complétées par une revue parallèle à 3 groupes d'agents (comme sur les 20 biomes RPG d'Atlas V2, dont 05_belfry_archipelago et 20_tidal_star_observatory) et un validateur binaire GLB 2.0 sans dépendance externe.",
+      "equations": [
+        "magic(GLB) == 'glTF' && version == 2 && byteLength == len(raw)",
+        "retime(f_24) = 1 + (f_24 - 1) * (120 / 24)  [synchronisation 24 i/s -> 120 i/s]"
+      ],
+      "extraits_code": [
+        {
+          "lang": "js",
+          "titre": "forge3d-engine.mjs · Pré-validation binaire GLB 2.0",
+          "code": "const res = validateGlbContainerHeader(bytes); // magic='glTF', version=2, chunk0='JSON'"
+        }
+      ],
+      "points_cles": [
+        "Auditer la géométrie (.blend, GLB, manifeste) par scripts déterministes avant toute revue humaine.",
+        "Séparer les variantes texturées et clay dans des collections dédiées tout en vérifiant l'égalité du nombre de triangles.",
+        "Directement transposable aux lots parallèles d'Archipel (Genesis IX/X/XI) et à Nexus Mission Control."
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Relief Procédural FBM, Rivières & Sanctuaire Flottant",
+      "qualification": "verifie",
+      "resume": "Les plaines de Britannia V2 (250×250 m, 4 chunks) démontrent une génération déterministe par hachage entier 32 bits, Value Noise bicubique, FBM à 5 octaves et masques smoothstep sur polyligne/rivière, tandis que le Sanctuaire Flottant (anime_floating_lobby) organise un hub circulaire à 5 arches de portails dimensionnels et îlots satellites.",
+      "equations": [
+        "fbm(x, y) = sum_{i=0..4} (0.5^i * valueNoise(x * 2.03^i, y * 2.03^i)) / norm",
+        "h_final = lerp(h_terrain - 1.9 * mask_bank, h_flow, 0.88 * mask_bed)"
+      ],
+      "extraits_code": [
+        {
+          "lang": "js",
+          "titre": "forge3d-engine.mjs · Hauteur déterministe terrainHeight2D(x, y)",
+          "code": "const y = terrainHeight2D(x, z, 7319); // relief, arène centrale et lit de rivière sinusoïdal"
+        }
+      ],
+      "points_cles": [
+        "Aucune dépendance externe : hachage entier reproductible entre Python (Blender) et JS (Three.js).",
+        "Masques de berge et d'arène par smoothstep évitant toute marche artificielle sur les chemins de jeu.",
+        "Modèle architectural prêt pour le Portail des Dimensions et l'Archipel des Clochers de KAMI BÊTA."
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Sculpt Voxel & Dérivation PBR (Albedo → Normal / Roughness)",
+      "qualification": "verifie",
+      "resume": "Le pipeline du Veilleur des Failles sépare la macro-forme organique (balayage Catmull-Rom + fusion Voxel + découpes booléennes étanches) du micro-relief de surface : la carte height est extraite par passe-haut (base - flou gaussien), puis dérivée par gradient centré (Sobel) en normale tangente RGB et en carte de rugosité mate.",
+      "equations": [
+        "H(u,v) = clamp(0.5 + 3.2 * (L - G_18(L)) + 0.20 * (L - 0.34), 0, 1)",
+        "N = normalize(-dH/dx * s, -dH/dy * s, 1.0) ; R = clamp(0.82 + 0.22 * (H - 0.5), 0.68, 0.96)"
+      ],
+      "extraits_code": [
+        {
+          "lang": "js",
+          "titre": "forge3d-engine.mjs · Normale tangente Sobel & Roughness",
+          "code": "const { nx, ny, nz, rgb } = deriveNormalFromHeight(hL, hR, hU, hD, 8.0);"
+        }
+      ],
+      "points_cles": [
+        "Permet de transformer n'importe quelle texture peinte ou générée en un trio PBR compatible glTF 2.0.",
+        "Le réimport automatique dans une scène Blender vierge vérifie l'embarquement réel des textures dans le GLB.",
+        "Directement réutilisable pour les matériaux papier Washi, cuivre, jade et créatures de Dark Kami."
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "VFX Temps Réel, Flipbooks 4×4 & UnrealBloomPass",
+      "qualification": "verifie",
+      "resume": "La combinaison d'AnimeVFXPack (40 atlas transparents 4×4 cadencés à 120 i/s depuis une base 24 i/s) et de VFX Forge AI (12 systèmes modulaires Three.js sous EffectComposer + UnrealBloomPass + CameraShake + synthétiseur sémantique hors-ligne) offre une boîte à outils complète du slash au rayon d'énergie.",
+      "equations": [
+        "u0 = (idx % 4) * 0.25 ; v0 = floor(idx / 4) * 0.25",
+        "bloom(Three.js): strength = 1.85, radius = 0.45, threshold = 0.16"
+      ],
+      "extraits_code": [
+        {
+          "lang": "js",
+          "titre": "forge3d-engine.mjs · Coordonnées UV d'un flipbook 4×4",
+          "code": "const uv = flipbookCellUV(frameIdx, 4, 4); // retourne { u0, v0, u1, v1 }"
+        }
+      ],
+      "points_cles": [
+        "Les 12 systèmes VFX (Orb, Lightning, Shockwave, Beam, Slash, Debris, Spiral, Fissure, Particle) sont autonomes et typés TypeScript.",
+        "Les GLB animés prêts à l'emploi (Emerald Lightning 748 Ko, Chidori 698 Ko, Black Flash 718 Ko, Kamui 494 Ko) tournent directement en navigateur ou Godot.",
+        "Le backend Python fournit un synthétiseur multi-couches 100 % hors-ligne + pont Ollama optionnel."
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "Jeux Jouables, Contrôleur Godot 4, EAL & Atelier Animation",
+      "qualification": "verifie",
+      "resume": "Trois briques complètent l'écosystème : (1) La Chambre des marées (Three.js FPS horreur : SpotLight avec ombre, colliders AABB glissants, pathfinding grille et jauge de souffle), (2) Goku Nyoibō pour Godot 4 (Skeleton3D à extension non-uniforme sans déformer le rayon, CapsuleShape3D dynamique), et (3) le Studio Roblox Anim Creator + Kiwi Lang (Rust EBNF/VM + pont FFI DLL).",
+      "equations": [
+        "attenuation = smoothstep(cos(theta), cos(0.45*theta), dot(dir, toTarget)) * (1 - d/d_max)^1.35",
+        "H_capsule = L_base + ext_top + ext_bot ; y_center = (ext_top - ext_bot) / 2"
+      ],
+      "extraits_code": [
+        {
+          "lang": "js",
+          "titre": "forge3d-engine.mjs · Résolution collision & extension Nyoibō",
+          "code": "const hit = resolveCircleAabb(px, pz, 0.28, box); const pole = stepNyoiboExtension(state, dt);"
+        }
+      ],
+      "points_cles": [
+        "Les courbes Euler→Quaternion, la timeline de poses et les motion paths de roblox-anim-creator nourrissent directement le Carnet §3 de Joanna.",
+        "La lampe torche et la physique de marche horreur se greffent directement sur le Contrechamp de Dark Kami.",
+        "Kiwi Lang et bon_horror_engine fournissent à EAL un compilateur Rust modulaire et une boucle Macroquad reliée par FFI."
+      ]
+    }
+  ],
+  "usages_chateau": [
+    {
+      "cible": "KAMI Original · Atelier de Joanna (Carnet §3)",
+      "usage": "Réutiliser TimelineUI, Viewport3D, biomechanicalEngine.ts (Euler->Quaternion) et les 36 frames de marche/timing pour faire évoluer la table lumineuse au niveau studio."
+    },
+    {
+      "cible": "KAMI BÊTA & Dark Kami",
+      "usage": "Intégrer l'éclairage SpotLight + FogExp2 + colliders AABB de La Chambre des marées, le Sanctuaire à 5 portails, les plaines Britannia et le contrôleur NyoiboController.gd sous Godot 4."
+    },
+    {
+      "cible": "L'Archipel (Multi-Agent)",
+      "usage": "Adopter le protocole à 8 portes WORLD FORGE V4 et la revue parallèle à 3 groupes (atlas_agent_review_and_changes.md) pour auditer automatiquement chaque île ou lot 3D."
+    },
+    {
+      "cible": "EAL (Langage & Moteurs)",
+      "usage": "Exploiter les crates Rust de Kiwi Core (lexer/parser/sema/eval), le chargeur OBJ + FFI Macroquad (bon_horror_engine) et le synthétiseur VFX hors-ligne (vfx-forge-ai/backend)."
+    }
+  ],
+  "inventions_derivees": [
+    {
+      "nom": "Forge Washi & Normales Sobel",
+      "description": "Générer en temps réel des cartes normales et rugosités Washi/cuivre pour les surfaces du Château Origami grâce à deriveNormalFromHeight() sans stocker de lourds assets 4K."
+    },
+    {
+      "nom": "Pupitre Contrechamp × Chambre des Marées",
+      "description": "Unifier le Contrechamp de Dark Kami (Genesis VIII) avec le SpotLight conique, le souffle et les colliders AABB de La Chambre des marées pour obtenir un mode exploration complet."
+    },
+    {
+      "nom": "Table Lumineuse Studio 24→120 FPS",
+      "description": "Combiner les courbes de vitesse et le retiming 24->120 i/s (AnimeVFXPack + biomechanicalEngine) pour aider Joanna à cadencer ses poses clés au rythme Ankama/Xilam."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Map brief — replace all provisional values
+- Map ID / version / seed:
+- Engine / target platform / camera / player metrics:
+- Original theme / local references / art style / palette:
+- Gameplay goal / spawn / goal / exits:
+- Dimensions / grid / origin / coordinate convention / cell size:
+- Zones and route sequence / alternate paths / landmarks / elevation:
+- Modular kit / hero assets / terrain and foliage / material library:
+- Runtime lighting / collisions / navigation / streaming:
+- Provisional budgets (visible triangles, draw calls, texture memory, frame time):
+- Preview viewpoints / acceptance tests / output scope:
+- Unknowns and decisions:
