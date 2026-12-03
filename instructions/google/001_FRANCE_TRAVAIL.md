@@ -95,3 +95,17 @@ Après accord du propriétaire : inspecter les autorisations de l'application ex
   - Rétablissement additif de `source/client/public/data/offres.json` : **815 offres uniques réelles valides** (fusion dédoublonnée de `offres_833.json` -> 796 uniques + `verif/dist/data/offres.json` +9 + `Explorateur H24` `offres_inedites.json` +10 ; validées Zod `offresFichierSchema` et `dedoublonner()`).
 - **Dossier complet** : `archives/reprise_discussion_antigravity_2026-12-02.md`.
 - **Prochaine action** : vous reconnecter sur `francetravail.io` dans le navigateur intégré (pour re-vérifier l'application `27766` et re-préremplir/valider `/contact`), puis examiner les PRs sur les branches dédiées avant tout merge.
+
+---
+
+## Journal de suivi — Session authentifiée & protection permanente (2026-12-03 — 11 h 20 CET)
+
+- **Navigateur `francetravail.io`** :
+  - Session authentifiée vérifiée (`Sofiene Saidi`), application `Kami` (`27766`, `Client ID` valide jusqu'au `28/10/2027`, **0 API autorisée**, `API Offres d'emploi v2` absente des 18 API libre-service).
+  - Formulaire `https://francetravail.io/contact` pré-rempli en 8 points (`Autre demande`, `Par e-mail`), case CGU cochée par le propriétaire (`Envoyer` activé), **envoi suspendu** uniquement parce que les deux mentions entre crochets (`[À COMPLÉTER : statut juridique...]` et `[À COMPLÉTER : mentions légales / CGU / confidentialité]`) restent à renseigner avant soumission.
+- **Protection permanente des offres (`google/reprise-catalogue-et-france-travail`)** :
+  - Réhydratation automatique (`kami_charger_catalogue_secours()`) dans `veille.php` (`snapshot.json` → `snapshot.bak.json` → `catalogue-reference.json` → `data/offres.json`).
+  - Double confirmation (`a_confirmer` → `retiree` après 2 échecs consécutifs, repassage 6 h) dans `controle_liens.php`.
+  - Garde-fou additif `fusionnerOffresActives()` dans `shared/offres.ts` + `App.tsx`.
+  - Sauvegarde hors-serveur automatisée `.github/workflows/sauvegarder-catalogue-cpanel.yml` vers la branche dédiée `sauvegardes/catalogue-cpanel`.
+  - Tests locaux : `npm run check` (0 erreur), `npm run build` OK, `npx vitest run` (`32/32` fichiers, `290/290` tests).
