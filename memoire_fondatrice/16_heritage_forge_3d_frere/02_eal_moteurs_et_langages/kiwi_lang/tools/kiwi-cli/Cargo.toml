@@ -1,0 +1,18 @@
+[package]
+name = "kiwi-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "kiwi"
+path = "src/main.rs"
+
+[dependencies]
+kiwi-lexer = { path = "../../compiler/kiwi-lexer" }
+kiwi-ast = { path = "../../compiler/kiwi-ast" }
+kiwi-parser = { path = "../../compiler/kiwi-parser" }
+kiwi-sema = { path = "../../compiler/kiwi-sema" }
+kiwi-eval = { path = "../../compiler/kiwi-eval" }
+kiwi-obf = { path = "../../obfuscation/kiwi-obf" }

@@ -1,0 +1,9 @@
+using "std/io" by using print
+
+fn main() {
+    var count = 0
+    repeat 4 {
+        count += 1
+    }
+    print("Repeat count: {count}")
+}

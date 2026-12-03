@@ -1,0 +1,19 @@
+using "std/io" by using print
+
+struct Player {
+    id: i32,
+    active: bool
+}
+
+fn check_status(p: Player) {
+    if p.active {
+        print("Player {p.id} is active")
+    } else {
+        print("Player {p.id} is inactive")
+    }
+}
+
+fn main() {
+    p1 := Player { id: 101, active: true }
+    check_status(p1)
+}

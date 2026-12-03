@@ -44,5 +44,68 @@
 ## 🛡️ Sécurité, Propreté & Limites
 
 - **Aucune clé API, aucun secret, aucun jeton, aucun fichier `.env`** : scan automatique complet (`0` secret détecté).
-- **Taille optimisée** : 202 fichiers sélectionnés (~26,4 Mio au total), aucun fichier texte > 500 Ko (lecture fluide par toutes les IA), aucun binaire lourd (> 2,4 Mio), aucun exécutable (`.exe`/`.dll`/`.apk`) ni dossier `node_modules`/`target`.
-- **Tri strict** : les dépôts/scripts d'exécuteurs ou hubs obfusqués Roblox (`Jotarokujo749/Lan`, `Zamasuhub1`, `Open-Source`, `zmhub`) ainsi que les jeux externes décompilés ont été volontairement laissés hors du Sanctuaire KAMI.
+- **Taille optimisée** : aucun fichier > 20 Mio (max ~15,8 Mio pour `LaChambreDesMarees.blend` et ~14,2 Mio pour `la-chambre-des-marees.glb`), aucun exécutable (`.exe`/`.dll`/`.apk`) ni dossier `node_modules`/`target`.
+- **Tri strict** : les dépôts/scripts d'exécuteurs ou hubs obfusqués Roblox (`Jotarokujo749/Lan`, `Zamasuhub1`, `Open-Source`, `zmhub`) ainsi que les jeux externes décompilés et SFX/musiques tiers sous droits ont été volontairement laissés hors du Sanctuaire KAMI.
+
+---
+
+## 🔄 Sauvegarde de Reprise Ciblée (depuis commit `44632f7`)
+
+Synthèse consolidée des quatre projets ciblés (passations détaillées dans [`04_sources_antigravity_codex_github/PASSATIONS_REPRISE_44632f7.md`](./04_sources_antigravity_codex_github/PASSATIONS_REPRISE_44632f7.md)).
+
+### Tableau d'état : Rejouable / Source partielle / Manquant
+
+| Projet | Statut | Chemin Git | Versions vérifiées | Compléments récupérés & manque éventuel |
+|---|---|---|---|---|
+| **La Chambre des marées 3D** | **Rejouable** | `03_kami_forge_3d_vfx_et_jeux/la_chambre_des_marees_3d/` | Three.js **`0.187.0`** (vendored dans `vendor/` + `_deps/package-lock.json`), Blender **`4.5`** (`build_scene.py`), Python **`3.x`** (`http.server`) | **Ajoutés :** `LaChambreDesMarees.blend`, `assets/la-chambre-des-marees.glb`, 4 textures (`assets/textures/*.png`), `vendor/` (Three.js `0.187.0` sans CDN), `run-game.bat`, `_deps/`, `passation/` (`BIBLE_ET_BLOCKOUT_CHAMBRE_DES_MAREES.md`, `la-chambre-des-marees-pseudo3d.html`).<br>**Manquant :** aucun élément bloquant ; le `.blend1` de sauvegarde Blender a été volontairement omis. |
+| **Atelier Animation IA** | **Rejouable** *(front V4 complet)* / **Source partielle** *(évolution Omega PC non fusionnée)* | `03_kami_forge_3d_vfx_et_jeux/atelier_animation_ia/` *(+ `02_eal_moteurs_et_langages/anim_engine_cpp_rust/`)* | `roblox-anim-creator` **`1.0.0`**, React **`^18.3.1`**, Three.js **`^0.170.0`**, `three-stdlib` **`^2.35.0`**, Vite **`^6.0.0`** (`v6.4.3`), TypeScript **`~5.6.2`**, Tailwind CSS **`^4.3.3`** | **Ajoutés :** `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/index.css`, `src/App.tsx`, `src/components/{AgentRemoteConsole,DiagnosticModal,SidebarPanel,TechStackModal}.tsx`, `public/{R15.obj,R15.mtl,r6.obj,r6.mtl,Rig.glb.gltf,Rig1_diff.png,man_face.webp}`, `lua/RobloxAnimImporter.lua`, `current_animation_state.json`, 4 projets navigateur exportés dans `exported_projects/*.anim.json` et `passation/`.<br>**Source partielle :** les sources déjà commitées en `44632f7` correspondent à la branche **V4** ; une variante ultérieure locale (*Omega* : `GraphEditorUI`, `LayersPanel`, `projectStorage.ts`) restée sur le PC d’origine n’est pas fusionnée ici.<br>**Manquant :** clés API IA utilisateur (`localStorage` volontairement exclu), vidéo MP4 de capture locale et binaire compilé `anim_math.exe` (recompilable depuis `anim_engine_cpp_rust/cpp/`). |
+| **Kiwi Lang** | **Rejouable** | `02_eal_moteurs_et_langages/kiwi_lang/` | Workspace Cargo **`0.4.0`** (MSRV Rust **`1.75`**, `edition = "2021"`, `image 0.24.9`, `minifb 0.29.0`, `ureq 2.12.1`) | **Ajoutés :** `Cargo.lock`, `tools/kiwi-cli/` (`Cargo.toml`, `build.rs`, `src/main.rs`), `tools/kiwi-cdylib-stub/`, `obfuscation/kiwi-obf/`, `include/kiwi_abi.h`, `install.{ps1,bat}`, `update.bat`, `tests/*.kiwi`, exemples core/FFI et `docs/KIWI_FFI_BRIDGE_NOTES.md`.<br>**Manquant :** binaires `.exe`/`.dll` précompilés (recompilables via Cargo) et exemples d’obfuscation Roblox tiers (`roblox_combat*.luau`) volontairement exclus. |
+| **Bon Horror Engine** | **Source partielle** *(moteur Rust + géométrie + source Kiwi complets ; audio tiers externe absent)* | `02_eal_moteurs_et_langages/bon_horror_engine/` | Crate **`0.1.0`** (`edition = "2021"`), `macroquad 0.4.16`, `gltf 1.4.1`, `libloading 0.8.9`, `rodio 0.19.0` | **Ajoutés :** `Cargo.lock`, `bon_solid.obj` (2,72 Mo), `bon_solid.mtl`, `gameplay.kiwi`, `test_dll.kiwi`, `LANCER_JEU.bat`, `GAMEPLAY_DLL_BRIDGE.md`.<br>**Source partielle :** `gameplay.kiwi` d’origine déclare `fn update_ai(...)` (Kiwi `0.3.x`) ; pour recompiler `gameplay.dll` avec Kiwi `0.4.0`, passer à `export fn update_ai(...)` (voir `GAMEPLAY_DLL_BRIDGE.md`).<br>**Manquant :** `gameplay.dll` / `test_dll.dll` précompilés (recompilables), deux fichiers audio tiers référencés en dur dans `src/main.rs` (`D:\Jeux\universfield-...mp3`, `D:\Jeux\jusatti890-...mp3` — optionnels au runtime grâce au test `.exists()`), et `bon_animated.glb` (référencé par l’ancien prototype `server.py`, absent du PC d’origine). |
+
+---
+
+### Preuve de lancement (copie neuve sans chemin PC) & commandes de démarrage / compilation
+
+#### 1. La Chambre des marées 3D *(preuve vérifiée sur copie neuve isolée)*
+
+Depuis une copie neuve contenant uniquement `03_kami_forge_3d_vfx_et_jeux/la_chambre_des_marees_3d/` (sans aucune référence au PC d’origine) :
+
+```powershell
+# Dans le dossier copié la_chambre_des_marees_3d/
+py -m http.server 8765 --bind 127.0.0.1
+# Ou sous Windows : double-cliquer sur run-game.bat
+```
+
+Ouvrir `http://127.0.0.1:8765/`.  
+**Preuve observée :** chargement complet en Chromium headless depuis une copie temporaire isolée : `START_BUTTON: DESCENDRE | DISABLED: False`, `LOAD_STATUS: CARTE 3D PRÊTE · SONS GÉNÉRÉS EN TEMPS RÉEL`, `CONSOLE_ERRORS: 0`, avec `assets/la-chambre-des-marees.glb`, `assets/colliders.json`, les 4 textures PNG et `vendor/` (Three.js `0.187.0`) servis en HTTP `200` et `0` chemin vers le PC d’origine.
+
+#### 2. Atelier Animation IA (`03_kami_forge_3d_vfx_et_jeux/atelier_animation_ia/`)
+
+```powershell
+cd memoire_fondatrice/16_heritage_forge_3d_frere/03_kami_forge_3d_vfx_et_jeux/atelier_animation_ia
+npm ci
+npm run build   # vérifié : tsc && vite build (1881 modules)
+npm run dev     # démarre l'atelier sur http://localhost:3000
+```
+
+#### 3. Kiwi Lang (`02_eal_moteurs_et_langages/kiwi_lang/`)
+
+```powershell
+cd memoire_fondatrice/16_heritage_forge_3d_frere/02_eal_moteurs_et_langages/kiwi_lang
+cargo check --locked
+cargo build --release --locked --package kiwi-cli
+# Exécutable produit : target/release/kiwi.exe (ou target/release/kiwi)
+```
+
+#### 4. Bon Horror Engine + pont `gameplay.dll` (`02_eal_moteurs_et_langages/bon_horror_engine/`)
+
+```powershell
+# 1. Compiler le compilateur Kiwi 0.4.0 (si non installé) puis la DLL (avec `export fn update_ai` en 0.4.0)
+..\kiwi_lang\target\release\kiwi.exe build .\gameplay.kiwi --cdylib -o .\gameplay.dll
+
+# 2. Compiler et lancer le moteur 3D Rust (vérifié : cargo check --locked)
+cargo build --release --locked
+Copy-Item .\gameplay.dll .\target\release\gameplay.dll -Force
+Copy-Item .\bon_solid.obj .\target\release\bon_solid.obj -Force
+.\target\release\bon_horror_engine.exe
+```

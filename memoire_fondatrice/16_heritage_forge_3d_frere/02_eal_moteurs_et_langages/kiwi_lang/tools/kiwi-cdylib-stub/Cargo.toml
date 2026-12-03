@@ -1,0 +1,16 @@
+[package]
+name = "kiwi-cdylib-stub"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+kiwi-ast = { path = "../../compiler/kiwi-ast" }
+kiwi-parser = { path = "../../compiler/kiwi-parser" }
+kiwi-sema = { path = "../../compiler/kiwi-sema" }
+kiwi-eval = { path = "../../compiler/kiwi-eval" }
