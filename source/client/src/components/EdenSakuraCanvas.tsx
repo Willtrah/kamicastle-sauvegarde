@@ -90,6 +90,9 @@ export function EdenSakuraCanvas({
       active: false,
     };
 
+    // Installé après les tableaux de particules : le premier resize prépare la toile,
+    // les suivants redessinent aussi la pose fixe (sinon changer de taille l'efface).
+    let redessiner: (() => void) | null = null;
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth;
@@ -99,6 +102,7 @@ export function EdenSakuraCanvas({
       cv.style.width = `${W}px`;
       cv.style.height = `${H}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redessiner?.();
     };
     resize();
     window.addEventListener('resize', resize);
@@ -169,6 +173,7 @@ export function EdenSakuraCanvas({
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (reduced.matches || document.hidden) return;
       pointer.tx = e.clientX / Math.max(1, W);
       pointer.ty = e.clientY / Math.max(1, H);
       pointer.px = e.clientX;
@@ -180,6 +185,7 @@ export function EdenSakuraCanvas({
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      if (reduced.matches || document.hidden) return;
       spawnRipple(e.clientX, e.clientY, 130);
       // Attirer la carpe Koï la plus proche vers l'onde !
       for (const k of kois) {
@@ -379,10 +385,13 @@ export function EdenSakuraCanvas({
 
     const draw = () => {
       raf = 0;
-      if (reduced.matches || document.hidden) return;
-      t += 0.016;
-      pointer.x += (pointer.tx - pointer.x) * 0.05;
-      pointer.y += (pointer.ty - pointer.y) * 0.05;
+      if (document.hidden) return;
+      const fige = reduced.matches;
+      if (!fige) {
+        t += 0.016;
+        pointer.x += (pointer.tx - pointer.x) * 0.05;
+        pointer.y += (pointer.ty - pointer.y) * 0.05;
+      }
 
       const px = (pointer.x - 0.5) * 48;
       const py = (pointer.y - 0.5) * 28;
@@ -528,11 +537,12 @@ export function EdenSakuraCanvas({
       ctx.restore();
 
       // 5. Nage des Carpes Koï dans le Miroir d'Eau
-      if (Math.random() < 0.03) {
+      if (!fige && Math.random() < 0.03) {
         const rk = kois[Math.floor(Math.random() * kois.length)];
         if (rk) spawnRipple(rk.x, rk.y, 48);
       }
       for (const k of kois) {
+        if (!fige) {
         // Virage progressif
         let diff = k.targetAngle - k.angle;
         while (diff > Math.PI) diff -= Math.PI * 2;
@@ -555,6 +565,7 @@ export function EdenSakuraCanvas({
           k.y = H - 18;
           k.targetAngle = -Math.abs(k.targetAngle) * 0.5;
         }
+        }
 
         drawKoi(k, t);
       }
@@ -562,8 +573,7 @@ export function EdenSakuraCanvas({
       // 6. Ondes concentriques à la surface de l'eau (Ripples)
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i]!;
-        rp.r += 1.35;
-        rp.alpha *= 0.972;
+        if (!fige) { rp.r += 1.35; rp.alpha *= 0.972; }
         ctx.save();
         ctx.strokeStyle = `rgba(255, 244, 214, ${rp.alpha * 0.65})`;
         ctx.lineWidth = 1.3;
@@ -585,7 +595,7 @@ export function EdenSakuraCanvas({
 
       // 7. Lanternes Flottantes (Tōrō Nagashi) sur l'eau
       for (const l of lanterns) {
-        l.x += l.vx;
+        if (!fige) l.x += l.vx;
         if (l.x > W + 40) l.x = -40;
         const ly = H * l.yRatio + Math.sin(t * 1.5 + l.glowPhase) * 2.5;
         const pulse = 0.82 + 0.18 * Math.sin(t * 2.8 + l.glowPhase);
@@ -612,6 +622,7 @@ export function EdenSakuraCanvas({
 
       // 9. Lucioles d'Or & Énergie Wakfu Émeraude qui suivent le doigt
       for (const f of fireflies) {
+        if (!fige) {
         if (pointer.active) {
           const dx = pointer.px - f.x;
           const dy = pointer.py - f.y;
@@ -632,6 +643,7 @@ export function EdenSakuraCanvas({
         }
         if (f.x < -20) f.x = W + 20;
         if (f.x > W + 20) f.x = -20;
+        }
 
         const blink = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * f.speed + f.phase), 2);
         const fg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4.5);
@@ -653,6 +665,7 @@ export function EdenSakuraCanvas({
       // 10. Pluie de Pétales de Sakura 3D portés par la brise
       const windX = Math.sin(t * 0.55) * 0.38;
       for (const p of petals) {
+        if (!fige) {
         p.x += p.vx + windX * p.z + Math.sin(t * 1.4 + p.pitch) * 0.45;
         p.y += p.vy + Math.cos(t * 1.1 + p.rot) * 0.22;
         p.rot += p.vRot;
@@ -664,19 +677,22 @@ export function EdenSakuraCanvas({
           p.y = -25;
           p.x = Math.random() * W;
         }
+        }
 
         drawSakuraPetal(p);
       }
 
-      raf = requestAnimationFrame(draw);
+      if (!fige) raf = requestAnimationFrame(draw);
     };
 
     const activity = () => {
       cancelAnimationFrame(raf);
       raf = 0;
-      if (!reduced.matches && !document.hidden) raf = requestAnimationFrame(draw);
-      else ctx.clearRect(0, 0, W, H);
+      // Une préférence de mouvement réduit fige le sanctuaire ; elle ne le retire
+      // pas. Un onglet masqué garde sa dernière image et ne consomme aucun RAF.
+      if (!document.hidden) draw();
     };
+    redessiner = activity;
     reduced.addEventListener('change', activity);
     document.addEventListener('visibilitychange', activity);
     activity();
