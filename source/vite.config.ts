@@ -1,0 +1,65 @@
+import path from "node:path";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import { yamlPlugin } from "./yaml-plugin";
+
+const root = import.meta.dirname;
+
+export default defineConfig({
+  plugins: [
+    // Zod cite littéralement l’annotation PURE dans deux commentaires explicatifs.
+    // Retirer seulement les citations évite les warnings Rollup ; les vraies
+    // annotations de tree-shaking et tous les autres diagnostics sont conservés.
+    {
+      name: 'zod-comment-pure-citations',
+      enforce: 'pre',
+      transform(code, id) {
+        if (!/\/node_modules\/zod\/v4\/core\/(util|regexes)\.js$/.test(id.replaceAll('\\', '/'))) return;
+        const nettoye = code.replaceAll('`@__PURE__`', '`PURE`');
+        return nettoye === code ? undefined : { code: nettoye, map: null };
+      },
+    },
+    yamlPlugin(), react(), tailwindcss(),
+  ],
+  root: path.resolve(root, "client"),
+  base: "./",
+  resolve: {
+    alias: {
+      "@": path.resolve(root, "client", "src"),
+      "@shared": path.resolve(root, "shared"),
+      "@collector": path.resolve(root, "collector"),
+      "@profil": path.resolve(root, "profil"),
+    },
+  },
+  build: {
+    outDir: path.resolve(root, "dist"),
+    emptyOutDir: true,
+    target: "es2022",
+    // Constellation reste une seconde entrée autonome : l’entrée historique
+    // `index.html` et son parcours Kami V3 ne sont ni remplacés ni redirigés.
+    rollupOptions: {
+      // Three reste chargé uniquement avec l'igloo. Séparer son moteur évite
+      // un gros bloc mêlant le moteur et la scène, sans relever le seuil d'alerte.
+      output: { manualChunks(id) { if (id.replaceAll('\\', '/').includes('/node_modules/three/')) return 'three-igloo'; } },
+      input: {
+        index: path.resolve(root, "client", "index.html"),
+        historique18: path.resolve(root, "client", "historique-20261018.html"),
+        historique25: path.resolve(root, "client", "historique-20261025.html"),
+        constellation: path.resolve(root, "client", "constellation.html"),
+      },
+    },
+  },
+  server: {
+    port: 5173,
+    strictPort: false,
+    host: "127.0.0.1",
+    fs: { allow: [root] },
+    // En développement, la chambre (dans son bac d'essai) et la veille parlent au vrai serveur : il n'y a pas de PHP ici.
+    proxy: {
+      '/chambre': { target: 'https://kamicastle.art', changeOrigin: true, secure: true },
+      '/veille': { target: 'https://kamicastle.art', changeOrigin: true, secure: true },
+    },
+  },
+  preview: { port: 4173, host: "127.0.0.1" },
+});

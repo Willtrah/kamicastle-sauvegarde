@@ -1,0 +1,73 @@
+/* JOA-015 : une feuille calme à l'intérieur de l'observatoire. Les effets du fond
+   s'effacent ici pour laisser la place à l'écriture ; aucun asset ni police ajoutés. */
+.lettre-fond { position:fixed; inset:0; z-index:400; display:grid; place-items:center; padding:20px; background:rgb(11 7 25 / .76); backdrop-filter:blur(14px); }
+.lettre { --lettre-texte:#eee9fc; --lettre-secondaire:#c7bddf; --lettre-ligne:rgb(218 196 255 / .2); color:var(--lettre-texte); width:min(760px,100%); max-height:calc(100dvh - 40px); overflow:auto; overscroll-behavior:contain; padding:28px; border-radius:24px; border:1px solid var(--lettre-ligne); background:#1c1431; box-shadow:0 28px 120px rgb(5 2 18 / .5); animation:lettre-ouverture 180ms ease-out both; }
+.lettre-entete { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:20px; }
+.lettre h2 { margin:0 0 8px; font:italic 400 clamp(1.8rem,4vw,2.3rem)/1.12 'Instrument Serif',serif; letter-spacing:-.02em; text-wrap:balance; color:var(--lettre-texte); }
+.lettre-aide { margin:0; font-size:.86rem; line-height:1.5; color:var(--lettre-secondaire); overflow-wrap:anywhere; }
+.lettre-aide span { display:block; font-weight:600; color:var(--lettre-texte); }
+.lettre button { appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; border:1px solid var(--lettre-ligne); border-radius:11px; padding:9px 14px; background:transparent; color:inherit; font:500 .82rem/1.3 'Space Grotesk','Atkinson Hyperlegible Next Variable',sans-serif; cursor:pointer; transition:background 120ms ease,border-color 120ms ease; }
+.lettre button:hover:not(:disabled) { background:rgb(218 196 255 / .1); border-color:rgb(218 196 255 / .45); }
+.lettre button:disabled { opacity:.35; cursor:default; }
+.lettre button:focus-visible,.lettre summary:focus-visible { outline:2px solid #b8d9ff; outline-offset:3px; }
+.lettre .lettre-fermer { width:44px; padding:0; flex-shrink:0; border-radius:50%; font-size:1.5rem; line-height:1; }
+.lettre-outils { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.lettre-tons,.lettre-historique { display:flex; gap:4px; }
+.lettre .lettre-tons button { border-color:transparent; padding:9px 12px; }
+.lettre .lettre-tons button[aria-pressed="true"] { color:#f6efff; background:#49335f; border-color:#84669c; }
+.lettre-historique button { padding:0; min-width:44px; font:400 1.35rem/1 sans-serif; }
+.lettre-feuille { padding:22px 24px 10px; border-radius:14px; background:#f0eaf8; color:#332547; border:1px solid #e2d4f1; }
+.lettre-label { display:block; font-size:.77rem; font-weight:600; color:#665376; margin-bottom:8px; }
+.lettre textarea { display:block; width:100%; box-sizing:border-box; min-height:290px; padding:0; border:0; border-radius:0; resize:vertical; background:transparent; color:#332547; font:400 1rem/1.65 'Atkinson Hyperlegible Next Variable',sans-serif; caret-color:#6b3689; }
+.lettre textarea:focus { outline:none; }
+.lettre-feuille:focus-within { box-shadow:0 0 0 3px #9474ad; }
+.lettre textarea::selection { background:#d4bde7; }
+.lettre-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid #d9cee4; font-size:.74rem; color:#665376; }
+.lettre .lettre-meta button { color:#5c3f75; padding:7px 0 7px 8px; min-height:44px; border:0; font-size:.73rem; text-decoration:underline; text-underline-offset:3px; }
+.lettre .lettre-meta button:hover { background:transparent; color:#332547; }
+.lettre-compteur.long { color:#7b3856; }
+.lettre-sources { margin:12px 0 0; font-size:.8rem; color:var(--lettre-secondaire); }
+.lettre-sources summary { cursor:pointer; min-height:44px; align-content:center; }
+.lettre-sources ul { margin:2px 0 8px; padding-left:22px; line-height:1.6; }
+.lettre-sources p { margin:0 0 12px; line-height:1.5; }
+.lettre-confirmation { margin-bottom:12px; border:1px solid #8f6ead; background:#362446; border-radius:12px; padding:12px; display:flex; flex-wrap:wrap; gap:8px; }
+.lettre-confirmation p { width:100%; margin:0 0 4px; font-size:.84rem; line-height:1.5; }
+.lettre-pied { margin-top:8px; }
+.lettre-sauvegarde { margin:0 0 12px; color:var(--lettre-secondaire); font-size:.78rem; line-height:1.5; }
+.lettre-sauvegarde.erreur { color:#ffd2dc; }
+.lettre-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.lettre .lettre-copier { color:#2a173b; background:#dbc0ed; border-color:#e8d6f4; font-weight:700; margin-right:auto; }
+.lettre .lettre-copier:hover:not(:disabled) { color:#241430; background:#e9d5f7; border-color:#f2e6fa; }
+.lettre-message { min-height:1.2em; margin:10px 0 0; font-size:.78rem; color:var(--lettre-secondaire); }
+.lettre-impression { display:none; }
+html[data-theme="light"] .lettre { --lettre-texte:#39234f; --lettre-secondaire:#695575; --lettre-ligne:#d4c1e0; background:#faf6ff; }
+html[data-theme="light"] .lettre .lettre-tons button[aria-pressed="true"] { background:#65457d; }
+html[data-theme="light"] .lettre-confirmation { background:#ece0f5; border-color:#b393c6; }
+html[data-theme="light"] .lettre-sauvegarde.erreur { color:#8c2f51; }
+html[data-ice="true"] .lettre { --lettre-ligne:rgb(179 232 245 / .3); }
+@keyframes lettre-ouverture { from { opacity:0; transform:translateY(8px) scale(.995); } to { opacity:1; transform:none; } }
+@media (max-width:560px) {
+  .lettre-fond { padding:8px; }
+  .lettre { padding:18px 14px; max-height:calc(100dvh - 16px); border-radius:18px; }
+  .lettre-entete { margin-bottom:14px; }
+  .lettre-outils { gap:6px; }
+  .lettre .lettre-tons button { padding:8px 9px; font-size:.78rem; }
+  .lettre-historique { gap:2px; }
+  .lettre-feuille { padding:18px 15px 8px; }
+  .lettre textarea { min-height:310px; }
+  .lettre-meta { align-items:flex-start; flex-direction:column; gap:0; }
+  .lettre .lettre-meta button { padding-left:0; }
+  .lettre-actions { display:grid; grid-template-columns:1fr 1fr; }
+  .lettre .lettre-copier { grid-column:1/-1; margin:0; }
+}
+@media (prefers-reduced-motion:reduce) { .lettre { animation:none; } .lettre button { transition:none; } }
+@media print {
+  body > *:not(.lettre-fond) { display:none !important; }
+  html,body { overflow:visible !important; background:white !important; color:black !important; }
+  .lettre-fond { position:static; display:block; padding:0; background:white; backdrop-filter:none; }
+  .lettre { display:block; width:auto; max-height:none; overflow:visible; margin:0; padding:16mm; border:0; border-radius:0; box-shadow:none; background:white !important; color:black; animation:none; }
+  .lettre > *:not(.lettre-impression) { display:none !important; }
+  .lettre-impression { display:block; color:black; font:11pt/1.65 Arial,sans-serif; }
+  .lettre-impression p { white-space:pre-wrap; }
+  .lettre-objet { font-weight:700; margin-bottom:12mm; }
+}

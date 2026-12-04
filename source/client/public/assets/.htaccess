@@ -1,0 +1,5 @@
+# Fichiers construits par Vite, nommés par leur empreinte (index-Dgiohx60.js…) : leur contenu ne change jamais
+# sous le même nom, ils peuvent être gardés un an sans revérification.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

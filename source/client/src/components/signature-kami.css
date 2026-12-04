@@ -1,0 +1,72 @@
+/* Signature originale, aucune police ni image ; la palette de Joanna est souveraine. */
+.signature-kami {
+  display: inline-block;
+  flex: none;
+  width: 120px;
+  max-width: 100%;
+  color: var(--ink);
+  line-height: 0;
+  vertical-align: middle;
+  --signature-ombre: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+.signature-kami > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.signature-kami__papier { fill: currentColor; }
+.signature-kami__accent { fill: color-mix(in srgb, var(--ink) 76%, var(--pal-violet)); }
+.signature-kami__pli { fill: none; stroke: var(--paper); stroke-width: .8; opacity: .28; }
+.signature-kami__attache { fill: var(--kraft); stroke: var(--paper); stroke-width: .65; }
+.signature-kami__fente { fill: none; stroke: var(--paper); stroke-width: .65; opacity: .8; }
+.signature-kami__lettre { filter: drop-shadow(1px 2px 1px var(--signature-ombre)); }
+.signature-kami__bras-pose, .signature-kami__bras { transform-origin: 27px 58px; }
+.signature-kami__k { transform-origin: 27px 58px; }
+.signature-kami__a { transform-origin: 137px 50px; }
+.signature-kami__m { transform-origin: 171px 50px; }
+.signature-kami__i, .signature-kami__i-pose { transform-origin: 277px 50px; }
+.signature-kami--cle .signature-kami__bras-pose { transform: rotate(-9deg); animation: signature-kami-idle-bras 3.6s steps(12, end) infinite alternate; }
+.signature-kami--attente .signature-kami__i-pose { transform: rotate(5deg); animation: signature-kami-idle-i 4.2s steps(12, end) infinite alternate; }
+@keyframes signature-kami-idle-bras {
+  0%   { transform: rotate(-11deg); }
+  50%  { transform: rotate(8deg); }
+  100% { transform: rotate(-6deg); }
+}
+@keyframes signature-kami-idle-i {
+  0%   { transform: rotate(5deg) translateY(0); }
+  50%  { transform: rotate(-6deg) translateY(-3px); }
+  100% { transform: rotate(4deg) translateY(1px); }
+}
+
+/* 24 poses sur deux secondes = 12 images/s. Les sous-pièces arrivent sans délai
+   cumulé : chaque mouvement termine à 2 s et expose ensuite sa pose liée aux offres. */
+.signature-kami--joue .signature-kami__k { animation: signature-kami-k 2s steps(24, end); }
+.signature-kami--joue .signature-kami__a { animation: signature-kami-a 2s steps(24, end); }
+.signature-kami--joue .signature-kami__m { animation: signature-kami-m 2s steps(24, end); }
+.signature-kami--joue .signature-kami__i { animation: signature-kami-i 2s steps(24, end); }
+.signature-kami--joue .signature-kami__bras { animation: signature-kami-bras 2s steps(24, end); }
+@keyframes signature-kami-k {
+  0%   { transform: translateY(-9px) rotate(-14deg); opacity: .55; }
+  45%  { transform: translateY(3px) rotate(6deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes signature-kami-a {
+  0%   { transform: translateY(7px) rotate(16deg); opacity: .55; }
+  50%  { transform: translateY(-4px) rotate(-8deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes signature-kami-m {
+  0%   { transform: translateY(-6px) rotate(-11deg); opacity: .55; }
+  55%  { transform: translateY(3px) rotate(5deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes signature-kami-i {
+  0%   { transform: translateY(8px) rotate(22deg); opacity: .55; }
+  60%  { transform: translateY(-5px) rotate(-10deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes signature-kami-bras {
+  0%   { transform: rotate(28deg); }
+  45%  { transform: rotate(-16deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature-kami .signature-kami__lettre,
+  .signature-kami .signature-kami__bras { animation: none !important; }
+}

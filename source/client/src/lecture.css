@@ -1,0 +1,53 @@
+/* Choix de Joanna : la lecture est l'entrée par défaut. Les dimensions restent
+   disponibles dans Immersion ; ces présentations ne sont pas des copies d'anciennes API. */
+.presentation-site { display:grid; gap:4px; font-size:.75rem; color:var(--ink); text-align:left; }
+.presentation-site select { min-height:44px; max-width:100%; padding:8px 30px 8px 12px; border:1px solid var(--line); border-radius:10px; color:var(--ink); background:var(--sheet); font:inherit; font-size:.85rem; }
+.presentation-site small { color:var(--graphite); font-size:.66rem; }
+html:not([data-presentation="immersif"]) { --ink:#292138; --graphite:#62596c; --sheet:#fffdfa; --line:#d9d1e2; --line-soft:#e8e1ec; --glass-elevated:#fffdfa; --glass:#fffdfa; --kraft:#76521f; --pal-cool:#7552a3; background:#f5f1f7; }
+html:not([data-presentation="immersif"]) body { background:#f5f1f7; color:#292138; }
+html:not([data-presentation="immersif"]) *, html:not([data-presentation="immersif"]) *::before, html:not([data-presentation="immersif"]) *::after { animation:none!important; text-shadow:none!important; }
+html:not([data-presentation="immersif"]) .tabs,
+html:not([data-presentation="immersif"]) .panel,
+html:not([data-presentation="immersif"]) .offer-panel,
+html:not([data-presentation="immersif"]) .astral-deck-unified { background:#fffdfa; color:#292138; border:1px solid #ddd4e5; box-shadow:0 3px 14px #38234908; backdrop-filter:none; }
+html:not([data-presentation="immersif"]) .offer-panel { transform:none!important; border-radius:14px; }
+html:not([data-presentation="immersif"]) .offer-panel h3 a { color:#292138; font-size:1.12rem; line-height:1.45; }
+html:not([data-presentation="immersif"]) .offer-panel .company,
+html:not([data-presentation="immersif"]) .offer-panel .meta,
+html:not([data-presentation="immersif"]) .offer-panel .fit { color:#62596c; }
+html:not([data-presentation="immersif"]) .card-botanical-watermark,
+html:not([data-presentation="immersif"]) .card-light-glow,
+html:not([data-presentation="immersif"]) .deck-blue-signature-right,
+html:not([data-presentation="immersif"]) .changement-plan,
+html:not([data-presentation="immersif"]) .offer-panel::before,
+html:not([data-presentation="immersif"]) .offer-panel::after { display:none!important; }
+html:not([data-presentation="immersif"]) .hero { display:block; }
+html:not([data-presentation="immersif"]) .hero h1 { font-size:clamp(2rem,4vw,3rem); color:#362842; }
+html:not([data-presentation="immersif"]) .astral-deck-unified { padding:24px; border-radius:16px; }
+html:not([data-presentation="immersif"]) .hero-paths .primary { background:#69448c; color:#fff; box-shadow:none; }
+html:not([data-presentation="immersif"]) .day-sheet dd { color:#69448c; }
+html:not([data-presentation="immersif"]) .filters { background:#fffdfa; border:1px solid #ddd4e5; color:#292138; }
+html:not([data-presentation="immersif"]) .topbar { align-items:start; }
+html:not([data-presentation="immersif"]) .btn-card-action { box-shadow:none; }
+html[data-presentation="lecture"] .kami-stories-bar,
+html[data-presentation="lecture"] .hero-atelier,
+html[data-presentation="lecture"] .villes-rapides,
+html[data-presentation="lecture"] .day-sheet,
+html[data-presentation="lecture"] .frames,
+html[data-presentation="lecture"] .score-caption { display:none; }
+html[data-presentation="lecture"] .hero { padding:0; }
+html[data-presentation="lecture"] .intro { margin-block:10px 16px; }
+html[data-presentation="lecture"] .offers { grid-template-columns:1fr; }
+@media(max-width:699px) {
+  .presentation-site { width:100%; }
+  html:not([data-presentation="immersif"]) .topbar-actions { width:100%; }
+  html:not([data-presentation="immersif"]) .astral-deck-unified { padding:18px; }
+}
+
+.historique-offres { margin-bottom:18px; padding:16px; }
+.historique-offres summary { cursor:pointer; min-height:32px; font-weight:600; }
+.historique-offres ul { padding-left:20px; max-height:420px; overflow:auto; }
+.historique-offres li { padding:10px 0; }
+.historique-offres li a { color:var(--ink); text-decoration:underline; }
+.historique-offres small { display:block; color:var(--graphite); margin-top:4px; }
+.archive-avertissement { padding:18px; border:2px solid #b88c37; }

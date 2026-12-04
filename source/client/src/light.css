@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Papier clair : un vrai papier lumineux, pas un thème sombre inversé.
+   (chargé après index.css, donc ces règles l'emportent à spécificité égale)
+   ========================================================================== */
+html[data-theme="light"] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 78% -8%, rgba(var(--pal-cool-rgb), 0.17), transparent 68%),
+    radial-gradient(ellipse 65% 50% at 18% 4%, rgba(var(--pal-violet-rgb), 0.17), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 94% 30%, rgba(var(--pal-hot-rgb), 0.1), transparent 66%),
+    linear-gradient(180deg, #faf7ff 0%, #f3eefc 55%, #ede7f8 100%);
+}
+
+/* Les fenêtres de démonstration (astrolabe, planète, hologramme) restent des vitrines sombres :
+   on leur redonne localement les couleurs claires du texte. */
+html[data-theme="light"] .stage,
+html[data-theme="light"] .hologram-999-stage,
+html[data-theme="light"] .observatory-planet-stage {
+  --ink: #f6f5ff;
+  --graphite: #a5a2c8;
+  --kraft: #f2d59b;
+  --line: rgba(148, 163, 232, 0.2);
+  --line-soft: rgba(148, 163, 232, 0.1);
+  color: #f6f5ff;
+}
+
+html[data-theme="light"] .selection-filter-pill,
+html[data-theme="light"] .btn-bookmark-inline {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  border-color: rgba(91, 75, 219, 0.28);
+}
+html[data-theme="light"] .selection-filter-pill strong { color: var(--kraft); }
+html[data-theme="light"] .selection-filter-pill:hover,
+html[data-theme="light"] .selection-filter-pill.is-active,
+html[data-theme="light"] .btn-bookmark-inline:hover,
+html[data-theme="light"] .btn-bookmark-inline.is-saved {
+  background: rgba(var(--pal-cool-rgb), 0.16);
+  color: var(--ink);
+  border-color: var(--cobalt);
+}
+
+/* Dans les vitrines sombres, les interrupteurs gardent leur habit sombre. */
+html[data-theme="light"] .stage .mode-switch { background: rgba(8, 9, 20, 0.6); color: #f6f5ff; }
+html[data-theme="light"] .stage .mode-switch-etat { background: rgba(255, 255, 255, 0.05); }
+html[data-theme="light"] .stage .mode-glace { --accent: 125, 211, 252; }
+
+/* Les icônes de la barre des modes suivent la couleur du texte (le flocon avait sa propre teinte pâle). */
+.mode-switch .ice-crystal-svg, .mode-switch .nexus-icon-svg { width: 18px; height: 18px; color: currentColor; filter: none; }
+.mode-switch.compact .ice-crystal-svg { width: 14px; height: 14px; }
+.mode-switch .ice-crystal-svg { animation: none; }
+.mode-glace.est-actif .ice-crystal-svg { animation: ice-crystal-spin 9s linear infinite; }

@@ -1,0 +1,340 @@
+/* 25/10 — Sublimation Immersion : Verre astral & glacial translucide,
+   cristaux 3D permanents, anneaux lumineux et sillon Men-in-Black restaurés. */
+:root {
+  --navigation-hauteur:76px;
+  --zone-sure-bas:env(safe-area-inset-bottom,0px);
+  --dock-hauteur:58px;
+  --dock-ecart:12px;
+  --studio-surface:color-mix(in srgb,var(--sheet) 82%,transparent);
+}
+.topbar-identite { display:flex; align-items:center; gap:16px; }
+.topbar-identite > .signature-kami { width:94px; }
+.topbar-identite > span:last-child { display:flex; flex-wrap:wrap; align-items:center; gap:0 5px; font-size:.73rem; max-width:350px; }
+.topbar-identite > span:last-child > .nom-site-texte.est-nom-defaut { display:none; }
+.est-edition .topbar-identite > span:last-child > .nom-site-texte { display:inline; }
+.topbar { padding-block:8px 22px; margin-bottom:20px; }
+.topbar-actions { flex-wrap:wrap; justify-content:flex-end; }
+.chambre-entree svg { width:18px; height:18px; }
+.tabs .nav-brand .signature-kami { width:128px; }
+.tabs .nav-brand .signature-kami svg { width:100%; height:auto; }
+.tabs .nav-brand > span:last-child { text-transform:none; font-size:.73rem; letter-spacing:.04em; }
+.modes-barre { border:1px solid color-mix(in srgb,var(--ink) 12%,transparent); background:color-mix(in srgb,var(--sheet) 62%,transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-radius:16px; }
+.modes-etiquette { text-transform:none; letter-spacing:0; font-size:.8rem; }
+.mode-switch { background:color-mix(in srgb,var(--sheet) 58%,transparent); }
+.page-context,.hero .page-context,.stories-kicker,.day-sheet dt,.filters-head h2,
+.offer-panel .specialite,.offer-panel .badge,.offer-panel .fit dt,.villes-rapides span { text-transform:none; letter-spacing:0; }
+.hero .page-context { font-size:.79rem; color:var(--graphite); }
+.astral-deck-unified {
+  background:linear-gradient(125deg,color-mix(in srgb,var(--sheet) 64%,transparent),color-mix(in srgb,var(--sheet) 46%,transparent));
+  border-color:color-mix(in srgb,var(--ink) 16%,transparent);
+  border-radius:30px 30px 8px 30px;
+  backdrop-filter:blur(16px) saturate(135%); -webkit-backdrop-filter:blur(16px) saturate(135%);
+  box-shadow:0 24px 68px rgba(var(--shadow),.32),inset 0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent);
+  padding:clamp(22px,3vw,42px);
+}
+.hero { align-items:center; gap:clamp(24px,3vw,42px); }
+.hero h1,html[data-theme="dark"] .hero h1 { font-size:clamp(3.6rem,5.4vw,5.5rem); line-height:1.01; letter-spacing:-.025em; margin:16px 0 22px; }
+.hero .intro { max-width:44ch; font-size:1rem; line-height:1.65; }
+.hero .intro strong { color:var(--ink); }
+.hero .day-sheet { border:0; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding:22px 0; margin:0; }
+.day-sheet > div { border-right:0; border-left:1px solid var(--line); padding:0 0 0 12px; }
+.day-sheet dt { font-size:.75rem; line-height:1.5; min-height:0; overflow-wrap:normal; }
+.day-sheet dd { font-size:2.05rem; line-height:1.4; font-weight:600; }
+.day-sheet dd.small { font-size:.8rem; line-height:1.4; padding-top:8px; }
+.hero-search-hub { background:var(--glass-elevated); border:1px solid var(--line); padding:6px 12px; border-radius:12px; }
+.hero-search-hub input { font-size:16px; }
+.hub-icon svg { width:20px; height:20px; display:block; }
+.hero-paths { margin:22px 0 10px; }
+.shell .btn.primary,.shell .btn.primary:hover {
+  color:var(--paper); background:var(--ink); border:1px solid color-mix(in srgb,var(--pal-cool) 45%,var(--ink));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 20%,transparent),0 6px 20px rgba(var(--shadow),.18);
+  font-weight:700;
+}
+.shell .btn.primary:hover { outline:1px solid var(--pal-cool); outline-offset:3px; }
+.stage {
+  background:radial-gradient(ellipse at 60% 40%,rgba(var(--pal-violet-rgb),.2),transparent 70%),color-mix(in srgb,var(--sheet) 52%,transparent);
+  border-radius:24px 24px 8px 24px;
+  border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);
+  padding-top:74px;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent),0 18px 50px rgba(var(--shadow),.24);
+}
+.stage.est-large { border-radius:22px; }
+.stage-mode-switch { top:16px; width:calc(100% - 32px); border-radius:13px; background:var(--glass-elevated); border-color:var(--line); }
+.stage-mode-switch button { color:var(--graphite); font-size:.69rem; min-height:44px; }
+.stage-mode-switch button.is-active { color:var(--ink); background:rgba(var(--pal-violet-rgb),.22); border-radius:9px; }
+.field-guide { opacity:.22; }
+.peg-bar { opacity:.45; }
+.deck-blue-signature-right { opacity:.95; }
+.villes-rapides { gap:5px; margin-top:12px; }
+.villes-rapides button { min-height:44px; padding:5px 10px; font-size:.73rem; border-color:transparent; }
+.villes-rapides button:hover,.villes-rapides button.is-active { border-color:var(--line); }
+.kami-stories-bar { padding-top:22px; margin-top:8px; border-top:1px solid var(--line-soft); }
+.stories-kicker { font:500 .85rem 'Space Grotesk',sans-serif; color:var(--ink); }
+.stories-handle { color:var(--graphite); }
+.stories-grid { gap:10px; }
+.story-medallion { background:color-mix(in srgb,var(--sheet) 54%,transparent); border:1px solid var(--line-soft); border-radius:12px; transition:transform 220ms cubic-bezier(.22,1,.36,1),border-color 220ms ease,box-shadow 220ms ease; }
+.story-medallion:hover { transform:translateY(-3px); }
+.story-core svg { width:24px; height:24px; color:var(--ink); overflow:visible; }
+.glyphe-atelier .glyphe-piece-a { transform-origin:16px 16px; animation:glyphe-studio-a 3.2s steps(12,end) infinite alternate; }
+.glyphe-atelier .glyphe-piece-b { transform-origin:16px 16px; animation:glyphe-studio-b 2.6s steps(12,end) infinite alternate; }
+@keyframes glyphe-studio-a {
+  0% { transform:rotate(-7deg) scale(.97); }
+  100% { transform:rotate(8deg) scale(1.04); }
+}
+@keyframes glyphe-studio-b {
+  0% { transform:translateY(-1.5px) rotate(6deg); }
+  100% { transform:translateY(1.5px) rotate(-8deg); }
+}
+.story-title { font-size:.78rem; text-transform:none; letter-spacing:0; }
+.story-sub { font-size:.7rem; }
+.offers .offer-panel { background:var(--studio-surface); border:1px solid var(--line); border-radius:8px 22px 8px 22px; padding:26px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.offers .offer-panel.featured { background:linear-gradient(120deg,rgba(var(--pal-violet-rgb),.1),transparent 65%),var(--studio-surface); }
+.offer-panel .offer-body { gap:22px; margin-top:24px; }
+.offer-panel .metadata { font-size:.9rem; line-height:1.6; }
+.offer-panel .company { color:var(--ink); font-weight:500; }
+.offer-panel .fit dt { font-size:.75rem; font-weight:600; color:var(--graphite); }
+.offer-panel .fit dd { font-size:.95rem; line-height:1.6; }
+.offer-panel .badge { font-size:.7rem; }
+.tri-bascule button { min-height:44px; padding-inline:12px; }
+.tri-bascule button[aria-pressed="true"] { color:var(--paper); background:var(--ink); box-shadow:none; }
+.tabs a.add .plus { color:#24152f; }
+.offer-panel .card-botanical-watermark { opacity:.08; }
+.offer-panel .score-block { background:transparent; border-color:transparent; }
+.offer-panel .tilt-glare {
+  background:radial-gradient(ellipse 380px 220px at var(--carte-x,50%) var(--carte-y,0%),rgba(var(--pal-cool-rgb),.14),transparent 75%);
+  pointer-events:none;
+}
+.layout-reperes { position:absolute; inset:12px; pointer-events:none; color:var(--rough); opacity:.45; }
+.layout-reperes i { position:absolute; width:10px; height:10px; border:0 solid currentColor; }
+.layout-reperes i:nth-child(1) { top:0; left:0; border-width:1px 0 0 1px; }
+.layout-reperes i:nth-child(2) { top:0; right:0; border-width:1px 1px 0 0; }
+.layout-reperes i:nth-child(3) { bottom:0; left:0; border-width:0 0 1px 1px; }
+.layout-reperes i:nth-child(4) { bottom:0; right:0; border-width:0 1px 1px 0; }
+.atelier-hero { border-radius:28px 28px 8px 28px; }
+.atelier .polaroid { box-shadow:3px 5px 0 color-mix(in srgb,var(--paper) 75%,transparent),0 16px 35px rgba(var(--shadow),.18); }
+.atelier .mur { padding-block:20px; gap:28px; }
+.changement-plan { position:fixed; inset:0; z-index:45; pointer-events:none; background:var(--paper); animation:changement-plan 260ms ease-out both; }
+@keyframes changement-plan { from { opacity:.2; } to { opacity:0; visibility:hidden; } }
+html[data-theme="light"]:not([data-ice="true"]):not([data-nexus="true"]) .astral-deck-unified {
+  background:color-mix(in srgb,var(--sheet) 88%,transparent);
+  box-shadow:2px 3px 0 color-mix(in srgb,var(--ink) 8%,transparent),0 16px 50px rgba(var(--shadow),.08);
+}
+html[data-theme="light"] .hero .page-context,html[data-theme="light"] .hero .intro strong { color:var(--ink); }
+html[data-ice="true"] .astral-deck-unified {
+  background:linear-gradient(135deg,rgba(6,22,46,0.52),rgba(10,38,74,0.38));
+  border-color:rgba(125,211,252,0.38);
+  box-shadow:0 24px 70px rgba(2,12,28,0.55),inset 0 1px 0 rgba(224,242,254,0.35),0 0 42px rgba(56,189,248,0.16);
+}
+html[data-ice="true"] .stage {
+  background:radial-gradient(ellipse at 55% 40%,rgba(56,189,248,0.22),transparent 72%),rgba(5,18,38,0.44);
+  border-color:rgba(125,211,252,0.36);
+}
+html[data-ice="true"] .frost-icicles-top { opacity:.86; }
+html[data-ice="true"] .frost-corner { opacity:.74; }
+/* Les cristaux de glace 3D et stalactites restent visibles en mode Glace, sous le contenu (main.shell est à 1) : ils ne couvrent jamais un texte. */
+.kaguya-frost-overlay { z-index:0; pointer-events:none; }
+.kaguya-frost-overlay.is-frozen { opacity:1; transition:opacity 450ms ease; }
+.kaguya-frost-overlay.is-freezing { opacity:1; z-index:38; }
+
+/* ── SUPERCHARGED ICE MODE ("Ice Ice Ice" : blocs de cristal, stalactites & réfraction) ── */
+html[data-ice="true"] .frost-crystal-cluster {
+  opacity: 0.9 !important;
+  filter: drop-shadow(0 0 22px rgba(0, 255, 225, 0.52)) drop-shadow(0 0 44px rgba(56, 189, 248, 0.35));
+}
+html[data-ice="true"] .offers .offer-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(6, 26, 54, 0.72), rgba(4, 15, 34, 0.62));
+  border: 1px solid rgba(103, 232, 249, 0.48);
+  box-shadow:
+    0 18px 46px rgba(2, 10, 24, 0.65),
+    inset 0 1px 0 rgba(240, 253, 255, 0.55),
+    inset 0 0 26px rgba(0, 255, 225, 0.12),
+    0 0 28px rgba(56, 189, 248, 0.16);
+}
+html[data-ice="true"] .offers .offer-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(224, 242, 254, 0.65) 0 3px,
+      transparent 3px 16px,
+      rgba(103, 232, 249, 0.45) 16px 18px,
+      transparent 18px 34px
+    ),
+    linear-gradient(180deg, rgba(224, 242, 254, 0.48), transparent);
+  opacity: 0.85;
+}
+html[data-ice="true"] .offers .offer-panel:hover {
+  border-color: rgba(0, 255, 225, 0.82);
+  box-shadow:
+    0 22px 54px rgba(2, 12, 28, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 38px rgba(0, 255, 225, 0.22),
+    0 0 38px rgba(0, 255, 225, 0.32);
+}
+
+/* ── 4e DIMENSION : « SANCTUAIRE SAKURA · ÉDEN DE KAMI » (html[data-eden="true"]) ── */
+html[data-eden="true"] {
+  --pal-cool: #f472b6;
+  --pal-cool-rgb: 244, 114, 182;
+  --pal-cool-lt: #fbcfe8;
+  --pal-cool-lt-rgb: 251, 207, 232;
+  --pal-warm: #fbbf24;
+  --pal-warm-rgb: 251, 191, 36;
+  --pal-violet: #34d399;
+  --pal-violet-rgb: 52, 211, 153;
+}
+html[data-eden="true"] .astral-deck-unified {
+  background: linear-gradient(135deg, rgba(16, 44, 41, 0.68), rgba(62, 30, 48, 0.56));
+  border-color: rgba(251, 207, 232, 0.36);
+  box-shadow:
+    0 24px 68px rgba(8, 24, 22, 0.48),
+    inset 0 1px 0 rgba(254, 243, 199, 0.38),
+    0 0 44px rgba(244, 114, 182, 0.16);
+}
+html[data-eden="true"] .stage {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(251, 191, 36, 0.18), transparent 70%),
+    linear-gradient(160deg, rgba(14, 40, 38, 0.64), rgba(48, 24, 40, 0.58));
+  border-color: rgba(251, 207, 232, 0.34);
+}
+html[data-eden="true"] .offers .offer-panel {
+  background: linear-gradient(145deg, rgba(16, 44, 41, 0.74), rgba(44, 24, 38, 0.66));
+  border-color: rgba(251, 207, 232, 0.32);
+  box-shadow:
+    0 16px 42px rgba(8, 24, 22, 0.44),
+    inset 0 1px 0 rgba(254, 243, 199, 0.28);
+}
+html[data-eden="true"] .offers .offer-panel.featured {
+  border-color: rgba(251, 191, 36, 0.52);
+  box-shadow:
+    0 18px 48px rgba(8, 24, 22, 0.52),
+    inset 0 1px 0 rgba(254, 243, 199, 0.45),
+    0 0 32px rgba(244, 114, 182, 0.18);
+}
+html[data-eden="true"] .offer-panel .card-botanical-watermark {
+  opacity: 0.24;
+  color: #fbcfe8;
+}
+
+/* ── Scène Sanctuaire Kami (Arbre de Kami & Lanternes de Vœux) ── */
+.sanctuaire-kami .sanctuaire-filtres {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.sanctuaire-kami .sanctuaire-filtres::-webkit-scrollbar { display: none; }
+.sanctuaire-kami .sanctuaire-filtres button { flex: 0 0 auto; min-height: 44px; }
+/* La bulle ne doit pas cacher la scène : deux lignes, touche pour tout lire. */
+.sanctuaire-kami .sanctuaire-dit { padding: 8px 12px; gap: 10px; align-items: center; cursor: pointer; }
+.sanctuaire-kami .sanctuaire-dit p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.sanctuaire-kami .sanctuaire-dit.est-ouvert p { -webkit-line-clamp: unset; line-clamp: unset; }
+.sanctuaire-kami .sanctuaire-dit .kami-portrait { font-size: 1.2rem; flex: 0 0 auto; }
+.sanctuaire-kami .sanctuaire-legende { max-width: 58%; padding: 8px 12px; }
+.sanctuaire-kami .sanctuaire-legende strong { font-size: 1.1rem; line-height: 1.15; }
+.sanctuaire-kami .sanctuaire-legende span { display: none; }
+.sanctuaire-kami .sanctuaire-filtres button {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 207, 232, 0.35);
+  background: rgba(15, 42, 38, 0.76);
+  color: #fef3c7;
+  font: 600 0.72rem 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.sanctuaire-kami .sanctuaire-filtres button:hover,
+.sanctuaire-kami .sanctuaire-filtres button.is-active {
+  background: linear-gradient(120deg, rgba(244, 114, 182, 0.42), rgba(16, 185, 129, 0.38));
+  border-color: #fde047;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.sanctuaire-hanami-btn {
+  background: linear-gradient(120deg, rgba(244, 63, 94, 0.38), rgba(251, 191, 36, 0.32)) !important;
+  border-color: rgba(253, 224, 71, 0.55) !important;
+  color: #fffbeb !important;
+}
+.kami-voix-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(120deg, rgba(244, 114, 182, 0.28), rgba(168, 85, 247, 0.28)) !important;
+  border: 1px solid rgba(251, 207, 232, 0.45) !important;
+  color: #fff0f8 !important;
+}
+
+@media(min-width:1050px) {
+  .topbar { flex-wrap:wrap; }
+  .hero { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .tabs { background:color-mix(in srgb,var(--sheet) 82%,transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-right:1px solid var(--line); box-shadow:none; }
+  .tabs a[aria-current="page"]:not(.add) { background:rgba(var(--pal-violet-rgb),.16); color:var(--ink); }
+  .tabs .nav-brand { padding:16px 0 28px; }
+}
+@media(max-width:1049px) {
+  .tabs { height:calc(var(--navigation-hauteur) + var(--zone-sure-bas)); padding-bottom:calc(6px + var(--zone-sure-bas)); }
+  .shell { padding-bottom:calc(var(--navigation-hauteur) + var(--zone-sure-bas) + 28px); }
+  .shell[data-dock="true"] { padding-bottom:calc(var(--navigation-hauteur) + var(--zone-sure-bas) + var(--dock-hauteur) + 36px); }
+  .dock { bottom:calc(var(--navigation-hauteur) + var(--zone-sure-bas) + var(--dock-ecart)); min-height:var(--dock-hauteur); }
+  .kami-panneau { bottom:calc(var(--navigation-hauteur) + var(--zone-sure-bas) + var(--dock-ecart) + var(--dock-hauteur) + 10px); height:calc(100dvh - var(--navigation-hauteur) - var(--zone-sure-bas) - var(--dock-hauteur) - 48px); }
+}
+@media(max-width:599px) {
+  .topbar { gap:14px; margin-bottom:14px; padding-top:10px; }
+  .topbar-identite { gap:14px; width:100%; }
+  .topbar-identite > .signature-kami { width:84px; }
+  .topbar-identite > span:last-child { max-width:230px; font-size:.68rem; }
+  .topbar-actions { width:100%; justify-content:flex-start; gap:5px; }
+  .topbar-actions .studio-sound { min-height:44px; padding:6px 9px; font-size:.66rem; }
+  .topbar-actions .chambre-entree { padding-inline:10px; font-size:.7rem; }
+  .topbar-actions .studio-mode-link { display:none; }
+  .astral-deck-unified { padding:22px 18px 16px; border-radius:22px 22px 6px 22px; }
+  .hero h1,html[data-theme="dark"] .hero h1 { font-size:clamp(2.8rem,13vw,3.7rem); margin:16px 0; }
+  .hero .intro { font-size:1rem; }
+  .hero .page-context { font-size:.72rem; line-height:1.6; }
+  .hero .day-sheet { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding-block:18px; }
+  .day-sheet dt { font-size:.7rem; min-height:0; }
+  .day-sheet dd { font-size:1.85rem; }
+  .day-sheet dd.small { font-size:.9rem; }
+  .hero-paths { flex-wrap:wrap; gap:8px 16px; margin-block:14px 4px; }
+  .hero-paths .btn { min-height:48px; font-size:.85rem; }
+  .hero-atelier { font-size:.82rem; }
+  .stage { padding-top:78px; }
+  .stage-mode-switch { top:14px; width:calc(100% - 16px); }
+  .stage-mode-switch button { font-size:.66rem; }
+  .story-medallion { flex-basis:205px; }
+  .story-title { font-size:.78rem; }
+  .story-sub { font-size:.7rem; }
+  .offers .offer-panel { padding:22px 18px; }
+  .offer-panel .offer-body { gap:10px; }
+  .offer-panel .fit dd { font-size:1rem; }
+  .villes-rapides { gap:3px; }
+  .villes-rapides button { min-height:44px; font-size:.73rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .changement-plan { display:none; animation:none; }
+  .decor-pause { display:none; }
+  .signature-wrap { transform:none !important; transition:none !important; }
+  .atelier .polaroid:hover { transform:none; }
+  .dock,.kami-panneau { animation:none; }
+  .offer-panel { transform:none !important; }
+  .tilt-glare { display:none; }
+}
