@@ -1,0 +1,145 @@
+70 annonce(s), 35.8 s
+
+real	0m35.851s
+user	0m1.098s
+sys	0m0.135s
+
+duree 35.8 s ; offres 70
+ok         0  ankama: 8 annonces examinées, 0 retenue pour Joanna.
+ok         0  embark: 12 annonces examinées, 0 retenue pour Joanna.
+ok         0  sharkmob: 7 annonces examinées, 0 retenue pour Joanna.
+ok         1  superprod: 4 annonces examinées, 1 retenue pour Joanna.
+ok         3  ashby-voodoo: 107 annonces examinées, 3 retenues pour Joanna.
+ok         0  lever-larian: 71 annonces examinées, 0 retenue pour Joanna.
+ok         0  lever-illumination: 0 annonce examinée, 0 retenue pour Joanna.
+ok         0  lever-skydance: 1 annonce examinée, 0 retenue pour Joanna.
+ok         4  bamboohr-amuseanimation: 8 annonces examinées, 4 retenues pour Joanna.
+ok         0  ashby-supercell: 27 annonces examinées, 0 retenue pour Joanna.
+ok         0  greenhouse-manvsmachine: 1 annonce examinée, 0 retenue pour Joanna.
+ok         0  smartrecruiters-dontnod: 3 annonces examinées, 0 retenue pour Joanna.
+ok         0  workable-dwarf: 0 annonce examinée, 0 retenue pour Joanna.
+ok         0  greenhouse-tripledotstudios: 117 annonces examinées, 0 retenue pour Joanna.
+ok         3  greenhouse-scopely: 158 annonces examinées, 3 retenues pour Joanna.
+ok         1  smartrecruiters-Gameloft: 41 annonces examinées, 1 retenue pour Joanna.
+ok         2  smartrecruiters-cdprojektred: 56 annonces examinées, 2 retenues pour Joanna.
+ok         1  smartrecruiters-Ubisoft2: 156 annonces examinées, 1 retenue pour Joanna.
+non_configuree   0  alertes-email: Boîte alertes@kamicastle.art introuvable sur le serveur.
+ok         0  magelis: 8 annonces examinées, 0 retenue pour Joanna.
+ok         2  afjv: 92 annonces examinées, 2 retenues pour Joanna.
+ok        23  jobvfx: 80 annonces examinées, 23 retenues pour Joanna. 4 annonce(s) disparue(s) écartée(s). 13 lien(s) direct(s) vers
+ok         5  artstation: 105 annonces examinées, 5 retenues pour Joanna.
+non_configuree   0  france-travail: Clés France Travail à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur francetrava
+ok         6  eures: 498 annonces examinées, 6 retenues pour Joanna. 10 recherche(s) lue(s).
+non_configuree   0  adzuna: Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur developer.adzuna.co
+ok        26  himalayas: 310 annonces examinées, 26 retenues pour Joanna. 20 recherche(s) lue(s).
+ok         1  jobicy: 49 annonces examinées, 1 retenue pour Joanna.
+ok         0  remoteok: 0 annonce examinée, 0 retenue pour Joanna.
+ok         0  dribbble: 42 annonces examinées, 0 retenue pour Joanna.
+ok         0  wwr-design: 41 annonces examinées, 0 retenue pour Joanna.
+
+jobicy | Senior 2D Artist | Playson | À distance None | 2026-12-04 | https://jobicy.com/jobs/152350-senior-2d-artist
+himalayas | Senior 2D Artist (Slots) | Enjoy Gaming LLC | None SK | 2026-12-02 | https://himalayas.app/companies/enjoy-gaming-llc/jobs/senior-2d-artist-slots
+smartrecruiters-cdprojektred | Senior 2D Motion Designer | CD Projekt Red | Warsaw PL | 2026-12-02 | https://jobs.smartrecruiters.com/CDPROJEKTRED/744000164772149-senior-2d-motion-designer
+smartrecruiters-cdprojektred | Senior 3D Motion Designer | CD Projekt Red | Warsaw PL | 2026-12-02 | https://jobs.smartrecruiters.com/CDPROJEKTRED/744000164770925-senior-3d-motion-designer
+himalayas | Concept Artist – Environments (Freelance) | Warpfrog | None FR | 2026-12-01 | https://himalayas.app/companies/warpfrog/jobs/concept-artist-environments-freelance
+eures | Motion Designer (H/F) | EDISER | None FR | 2026-12-01 | https://europa.eu/eures/portal/jv-se/jv-details/OTM3NDA2NyA5?lang=fr
+jobvfx | Storyboard Artist | Blue Zoo Animation | London GB | 2026-12-01 | https://careers.blue-zoo.co.uk/vacancies/1384/uk-only--feature-storyboard-artist.html
+ashby-voodoo | 2D Artist - Puzzle Unit | Voodoo | Europe FR | 2026-11-28 | https://jobs.ashbyhq.com/voodoo/44fbdad4-60c3-4794-9ab6-a34aba07ce5c
+bamboohr-amuseanimation | 2D ANIMATORS / CUT-OUT & TRADITIONAL (All levels) | Amuse Animation | Las Palmas de Gran Canaria ES | 2026-11-27 | https://amuseanimation.bamboohr.com/careers/184
+bamboohr-amuseanimation | 2D ANIMATORS / CUT-OUT (All levels) | Amuse Animation | Las Palmas de Gran Canaria ES | 2026-11-27 | https://amuseanimation.bamboohr.com/careers/185
+himalayas | 2D Concept Artist (Stylized Cartoon / Mobile Games) | iLogos Game Studios | None EE | 2026-11-26 | https://himalayas.app/companies/ilogos-game-studios/jobs/2d-concept-artist-stylized-cartoon-mobile-games
+himalayas | 2D Game Artist (Stylized) | iLogos Game Studios | None EE | 2026-11-26 | https://himalayas.app/companies/ilogos-game-studios/jobs/2d-game-artist-stylized
+afjv | Illustrator | Abrakam Entertainement | None FR | 2026-11-26 | https://emploi.afjv.com/emploi-jeux-video/EINF1034-29200
+eures | Vi søker en motion designer / videoprodusent til vårt team | AVONOVA HELSE AS AVD LARVIK | None NO | 2026-11-26 | https://europa.eu/eures/portal/jv-se/jv-details/NTkxODg2NjYtOWIxNC00OWRkLTk3MWYtNjQwNTRhODhmYjViIDI2MQ?lang=fr
+eures | Illustrator | Employeur non précisé | None NL | 2026-11-25 | https://europa.eu/eures/portal/jv-se/jv-details/NjExMmUzOGQtYWQwMS04MzlkLWUwNjMtNjg5M2IyMGE5YjNhIDQy?lang=fr
+artstation | Senior Character Concept Artist (Remote/Permanent) [European Union] | beffio | None SE | 2026-11-25 | https://www.artstation.com/jobs/4y6M
+artstation | Senior Character Concept Artist (Stylized Games | Character Design) Europe | beffio | À distance None | 2026-11-25 | https://www.artstation.com/jobs/bXDg
+artstation | Senior Pixel Artist (Stylized Games | 2D Art) Europe | beffio | À distance None | 2026-11-25 | https://www.artstation.com/jobs/4ynz
+artstation | Senior Storyboard Concept Artist (Games | Visual Storytelling) Europe | beffio | À distance None | 2026-11-25 | https://www.artstation.com/jobs/YK7L
+jobvfx | Animator, 2D | EggBug Studio | Bristol GB | 2026-11-24 | https://jobvfx.com/jobs/animator-2d-bristol-united-kingdom-england-november-23-2026-eggbug-studio
+himalayas | Digital Illustrator | Partyhat | None BG | 2026-11-23 | https://himalayas.app/companies/partyhat/jobs/digital-illustrator-7389798820
+jobvfx | 2D Artist | Voodoo | Paris FR | 2026-11-21 | https://jobs.ashbyhq.com/voodoo/44fbdad4-60c3-4794-9ab6-a34aba07ce5c
+himalayas | 2D Slot Animator (Middle+ / Senior) | iLogos Game Studios | None EE | 2026-11-21 | https://himalayas.app/companies/ilogos-game-studios/jobs/2d-slot-animator-middle-senior
+himalayas | Mid- or Senior-Level Motion Graphics Designer (Healthcare/Corporate, strong typo | Authentica Media | None GB | 2026-11-21 | https://himalayas.app/companies/authentica-media/jobs/mid-or-senior-level-motion-graphics-designer-healthcare-corporate-strong-typo
+himalayas | 2D Slot Artist (Middle+ / Senior) | iLogos Game Studios | None EE | 2026-11-20 | https://himalayas.app/companies/ilogos-game-studios/jobs/2d-slot-artist-middle-senior
+jobvfx | Storyboard Artist | Green Wall Designs | Stockholm SE | 2026-11-20 | https://jobvfx.com/jobs/storyboard-artist-stockholm-uppland-sweden-november-19-2026-green-wall-designs
+himalayas | 2D ANIMATOR ARTISTS FOR VARIOUS PROJECTS (ALL LEVELS) | Hampa Studio | None ES | 2026-11-19 | https://himalayas.app/companies/hampa-studio/jobs/2d-animator-artists-for-various-projects-all-levels
+himalayas | 2D Artist for Real-Money Slots Studio | RecruitPro | None CZ | 2026-11-19 | https://himalayas.app/companies/recruitpro/jobs/2d-artist-for-real-money-slots-studio
+himalayas | Concept Artist | Airship | None GB | 2026-11-19 | https://himalayas.app/companies/goairship/jobs/concept-artist
+eures | Grafikdesigner:in / Motion Designer:in | siehe Beschreibung | None AT | 2026-11-19 | https://europa.eu/eures/portal/jv-se/jv-details/MTc0MjY2NjAgNDM?lang=fr
+himalayas | Middle+/Senior 2D Artist for AAA-slots Studio | RecruitPro | None BG | 2026-11-19 | https://himalayas.app/companies/recruitpro/jobs/middle-senior-2d-artist-for-aaa-slots-studio
+himalayas | Motion Designer | Paintgun | None DE | 2026-11-19 | https://himalayas.app/companies/paintgun/jobs/motion-designer
+himalayas | Motion Graphic Designer (Contract) | Pearmill | None AT | 2026-11-19 | https://himalayas.app/companies/pearmill/jobs/motion-graphic-designer-contract
+himalayas | Senior Manager, Motion Designer (EU) | Athletic Greens | None AT | 2026-11-19 | https://himalayas.app/companies/athletic-greens/jobs/senior-manager-motion-designer-eu
+himalayas | Senior Motion Designer | Novra | Guyane FR | 2026-11-19 | https://himalayas.app/companies/novra/jobs/senior-motion-designer
+smartrecruiters-Ubisoft2 | 2D Pixel Artist | Ubisoft | Barcelona ES | 2026-11-18 | https://jobs.smartrecruiters.com/Ubisoft2/744000162310612-2d-pixel-artist
+jobvfx | Animator, 2D | Rokyn Animation | Granada ES | 2026-11-18 | https://jobvfx.com/jobs/animator-2d-granada-spain-november-17-2026-rokyn-animation
+jobvfx | Animator, 2D (Cut-Out) | Fabrique d’Images | Differdange LU | 2026-11-18 | https://www.fabrique-d-images.com/job-cards/
+jobvfx | Animator, 2D (Cut-Out & Traditional) | Amuse Animation | Las Palmas ES | 2026-11-17 | https://amuseanimation.bamboohr.com/careers/184
+jobvfx | Animator, 2D (Cut-Out) | Amuse Animation | Las Palmas ES | 2026-11-17 | https://amuseanimation.bamboohr.com/careers/185
+afjv | Stage Game Artist 2D H/F/NB | Dowino | Lyon FR | 2026-11-16 | https://emploi.afjv.com/emploi-jeux-video/SINF1069-29206
+greenhouse-scopely | Senior Motion Designer | Scopely | Barcelona ES | 2026-11-13 | https://job-boards.greenhouse.io/scopely/jobs/5428967008?gh_jid=5428967008
+eures | GRAPHISTE - MOTION DESIGNER H/F (H/F) | FRANCE MEDIAS MONDE | None FR | 2026-11-12 | https://europa.eu/eures/portal/jv-se/jv-details/MjE2SkJGWSA5?lang=fr
+himalayas | Video Editor / Storyboard Writer (Worldwide) | RYZE Superfoods | None RO | 2026-11-12 | https://himalayas.app/companies/ryze-superfoods/jobs/video-editor-storyboard-writer-worldwide
+eures | Concept Artist H/F (H/F) | KREPE STUDIO | None FR | 2026-11-10 | https://europa.eu/eures/portal/jv-se/jv-details/MjE2SEZKSyA5?lang=fr
+jobvfx | Animator, 2D | Light & Wonder, Inc. | Sofia BG | 2026-11-07 | https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers/job/Sofia-Bulgaria/Game-Animator_R323083
+jobvfx | Background Artist | ZAG STUDIOS | Paris FR | 2026-11-06 | https://jobvfx.com/jobs/background-artist-paris-ile-de-france-france-november-5-2026-zag-studios
+ashby-voodoo | Unreal Engine Motion Designer - Mob Control | Voodoo | Paris FR | 2026-11-06 | https://jobs.ashbyhq.com/voodoo/efa492d2-1133-4fbf-b8b7-dc2dc4df0cad
+jobvfx | Storyboard Artist | Animatò | Turin IT | 2026-11-04 | https://jobvfx.com/jobs/storyboard-artist-turin-italy-november-3-2026-animato
+jobvfx | Animator, 2D | A Productions | Bristol GB | 2026-11-03 | https://aproductions.co.uk/careers/junior-2d-animator-3/
+jobvfx | Animator, 2D | Red Monk Studio | Milan IT | 2026-11-03 | https://careers.werecruit.io/en/superprod/offers/2d-artists-designers-lo-artists-animators-riggers-c3d7a0
+jobvfx | Animator, 2D | Kavaleer Productions | Dublin IE | 2026-11-03 | https://jobvfx.com/jobs/animator-2d-dublin-ireland-november-2-2026-kavaleer
+jobvfx | Background/Layout Artist, 2D | Red Monk Studio | Milan IT | 2026-11-03 | https://careers.werecruit.io/en/superprod/offers/2d-artists-designers-lo-artists-animators-riggers-c3d7a0
+himalayas | FREELANCE MOTION DESIGNER / VIDEO EDITOR | Spot | None GB | 2026-11-03 | https://himalayas.app/companies/wearespot/jobs/freelance-motion-designer-video-editor
+jobvfx | Rigging Artist, 2D | Red Monk Studio | Milan IT | 2026-11-03 | https://careers.werecruit.io/en/superprod/offers/2d-artists-designers-lo-artists-animators-riggers-c3d7a0
+jobvfx | Rigging Artist, 2D | Studio Meala | Boyle IE | 2026-11-03 | https://jobvfx.com/jobs/rigging-artist-2d-boyle-ireland-november-2-2026-studio-meala
+greenhouse-scopely | Senior 2D Marketing Artist | Scopely | Barcelona ES | 2026-11-03 | https://job-boards.greenhouse.io/scopely/jobs/5466060008?gh_jid=5466060008
+jobvfx | Storyboard Artist | Kavaleer Productions | Dublin IE | 2026-11-03 | https://jobvfx.com/jobs/storyboard-artist-dublin-ireland-november-2-2026-kavaleer
+jobvfx | Animator, 2D | PFX | Prague CZ | 2026-11-02 | https://pfx.teamtailor.com/jobs/8638791-2d-animation-intern
+jobvfx | Storyboard Artist | ZAG STUDIOS | Paris FR | 2026-10-30 | https://jobvfx.com/jobs/storyboard-artist-paris-ile-de-france-france-october-28-2026-zag-studios
+jobvfx | Storyboard Artist | Big Bang Box | Madrid ES | 2026-10-30 | https://jobvfx.com/jobs/storyboard-artist-madrid-spain-october-28-2026-big-bang-box
+artstation | UI Animator | Aristocrat | None ES | 2026-10-29 | https://www.artstation.com/jobs/6yOX
+himalayas | Motion Designer (Cyprus) | Sunflower Electric Power Corporation | None CY | 2026-10-25 | https://himalayas.app/companies/sunflower-electric-power-corporation/jobs/motion-designer-cyprus
+smartrecruiters-Gameloft | Video Editor & Motion Designer | Gameloft | Bucharest RO | 2026-10-20 | https://jobs.smartrecruiters.com/Gameloft/744000156541495-video-editor-motion-designer
+himalayas | Animator | Partyhat | None LV | 2026-10-16 | https://himalayas.app/companies/partyhat/jobs/animator
+ashby-voodoo | 2D Generalist Artist - Midcore Games | Voodoo | Warsaw PL | 2026-10-12 | https://jobs.ashbyhq.com/voodoo/d266b35c-ef05-4689-9389-f3c4b8aa0ae5
+bamboohr-amuseanimation | STORYBOARD ARTIST | Amuse Animation | Las Palmas de Gran Canaria ES | 2026-09-29 | https://amuseanimation.bamboohr.com/careers/183
+greenhouse-scopely | Lead 2D Artist | Scopely | Barcelona ES | 2026-09-21 | https://job-boards.greenhouse.io/scopely/jobs/5409495008?gh_jid=5409495008
+superprod | Production Designer, Adult Animated Series | Superprod | Paris FR | 2026-09-04 | https://careers.werecruit.io/en/superprod/offers/production-designer-adult-animated-series-899bac
+bamboohr-amuseanimation | 2D CONCEPT DESIGN ARTIST | Amuse Animation | Las Palmas de Gran Canaria ES | 2026-09-01 | https://amuseanimation.bamboohr.com/careers/180
+
+JOURNAL
+13:23:34 relecture démarrée
+13:23:34 ankama : ok — 8 annonces examinées, 0 retenue pour Joanna.
+13:23:35 embark : ok — 12 annonces examinées, 0 retenue pour Joanna.
+13:23:36 sharkmob : ok — 7 annonces examinées, 0 retenue pour Joanna.
+13:23:39 superprod : ok — 4 annonces examinées, 1 retenue pour Joanna.
+13:23:40 ashby-voodoo : ok — 107 annonces examinées, 3 retenues pour Joanna.
+13:23:40 lever-larian : ok — 71 annonces examinées, 0 retenue pour Joanna.
+13:23:40 lever-illumination : ok — 0 annonce examinée, 0 retenue pour Joanna.
+13:23:40 lever-skydance : ok — 1 annonce examinée, 0 retenue pour Joanna.
+13:23:41 bamboohr-amuseanimation : ok — 8 annonces examinées, 4 retenues pour Joanna.
+13:23:41 ashby-supercell : ok — 27 annonces examinées, 0 retenue pour Joanna.
+13:23:41 greenhouse-manvsmachine : ok — 1 annonce examinée, 0 retenue pour Joanna.
+13:23:41 smartrecruiters-dontnod : ok — 3 annonces examinées, 0 retenue pour Joanna.
+13:23:41 workable-dwarf : ok — 0 annonce examinée, 0 retenue pour Joanna.
+13:23:41 greenhouse-tripledotstudios : ok — 117 annonces examinées, 0 retenue pour Joanna.
+13:23:41 greenhouse-scopely : ok — 158 annonces examinées, 3 retenues pour Joanna.
+13:23:42 smartrecruiters-Gameloft : ok — 41 annonces examinées, 1 retenue pour Joanna.
+13:23:42 smartrecruiters-cdprojektred : ok — 56 annonces examinées, 2 retenues pour Joanna.
+13:23:42 smartrecruiters-Ubisoft2 : ok — 156 annonces examinées, 1 retenue pour Joanna.
+13:23:42 alertes-email : non_configuree — Boîte alertes@kamicastle.art introuvable sur le serveur.
+13:23:46 magelis : ok — 8 annonces examinées, 0 retenue pour Joanna.
+13:23:47 afjv : ok — 92 annonces examinées, 2 retenues pour Joanna.
+13:24:01 annonce retirée par l’employeur, écartée : Animator, 2D (Topdeck Productions)
+13:24:01 jobvfx : ok — 80 annonces examinées, 23 retenues pour Joanna. 4 annonce(s) disparue(s) écartée(s). 13 lien(s) direct(s) vers l’employeur.
+13:24:02 artstation : ok — 105 annonces examinées, 5 retenues pour Joanna.
+13:24:02 france-travail : non_configuree — Clés France Travail à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur francetravail.io.
+13:24:07 eures : ok — 498 annonces examinées, 6 retenues pour Joanna. 10 recherche(s) lue(s).
+13:24:07 adzuna : non_configuree — Clés Adzuna à poser dans la chambre (tiroir Mes comptes emploi) : inscription gratuite sur developer.adzuna.com.
+13:24:08 himalayas : ok — 310 annonces examinées, 26 retenues pour Joanna. 20 recherche(s) lue(s).
+13:24:08 jobicy : ok — 49 annonces examinées, 1 retenue pour Joanna.
+13:24:09 remoteok : ok — 0 annonce examinée, 0 retenue pour Joanna.
+13:24:09 dribbble : ok — 42 annonces examinées, 0 retenue pour Joanna.
+13:24:10 wwr-design : ok — 41 annonces examinées, 0 retenue pour Joanna.
+13:24:10 terminé : 70 annonce(s) en 35.8 s
