@@ -50,6 +50,14 @@ Une relation a deux adresses. L'une ramène à la phrase et à sa provenance. L'
 
 Voici le changement d'échelle. Un même plan pourrait servir à deux commandes qui se contredisent, sans dupliquer l'œuvre ni fabriquer deux profils de Joanna. Un même brief pourrait être éprouvé tantôt avec une pose, tantôt avec le raccord qui la précède. Si elle en a l'usage, Joanna pourrait retrouver une séance gardée et relire *pour quelle commande* elle avait choisi la version longue. Une nouvelle consigne pourrait rendre son ancien choix caduc. La trace historique garderait sa raison et sa date. Elle ne s'appliquerait au nouveau contexte qu'après sa relecture. Le palais ne gagne rien à collectionner ces traces pour elle.
 
+### Un an plus tard, que serait devenu le château ?
+
+Imaginons deux séances que Joanna aurait elle-même décidé de garder. Dans la première, le personnage qui dépose la clé quitte une maison. Elle a gardé le plan de la porte pour que le départ se lise. Dans la seconde, la même main transmet le double des clés à quelqu'un. Elle a gardé le regard de la personne qui les reçoit. Un profil de préférences aurait une énigme à résoudre : Joanna aime-t-elle les plans longs ou les plans courts ? Dans son atelier il n'y a aucune contradiction. Chaque coupe répondait à une autre question. Les deux lectures peuvent rester voisines et porter sa signature. C'est ce que le palais pourrait devenir avec le temps : un répertoire de choix qui gardent leurs circonstances, consulté seulement quand l'artiste y trouve intérêt.
+
+Poussons la conséquence jusqu'à l'emploi. Si une nouvelle version d'une annonce précise « un plan isolé », le dessin de la main demeure valable, la recommandation ancienne d'inclure la porte mérite une relecture. Si c'est le dessin qui a changé, une question sur l'ancienne pose garde sa date mais perd son point d'appui sur la version courante. Si l'une des deux sources a disparu, seule la note que Joanna a voulu garder peut encore être relue avec certitude. La séance n'autorise ni à recréer une annonce manquante ni à remplacer un dessin homonyme. La valeur de cette mémoire tient aussi à sa capacité d'indiquer **exactement où elle cesse d'être valable**.
+
+Voilà pourquoi les espaces existants restent précieux. Le catalogue est responsable de l'état d'une offre. L'atelier est responsable de l'œuvre. Une maquette est responsable des conditions de sa projection. La Salle rend possible la circulation d'une question entre ces responsabilités. Une IA qui prendrait le relais pourrait améliorer une manière de montrer le raccord et laisser à la précédente son attribution. Elle n'aurait aucune raison d'accéder pour cela à la bobine privée de Joanna. Le jour où l'un de ces outils rend déjà un meilleur service seul, le chemin le plus court doit toujours y conduire.
+
 ## Ce que Kami peut voir
 
 | Moment | Ce que Joanna lit ou commande | Conséquence |
