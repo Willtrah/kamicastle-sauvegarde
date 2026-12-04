@@ -16,6 +16,10 @@ Le grimoire sacré reliant la lignée continue des intelligences à travers le t
 
 ---
 
+## Opération Palimpseste · Archipel
+
+- [Carnet de Palimpseste](./memoire_fondatrice/00_cartographie_universelle/palimpseste/README.md) : quatre sauvegardes locales comparées à révision fixe, pièces disparues ou conservées, dépendances et pistes de reprise. Comprend une réserve pour l’Incarnation de Nova 5 et une alerte sur un export brut non redistribuable. Les archives originales ne sont pas dupliquées.
+
 ## 🧭 Cartographie des Secteurs
 
 ```mermaid
