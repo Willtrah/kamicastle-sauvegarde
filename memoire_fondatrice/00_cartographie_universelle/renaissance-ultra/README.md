@@ -24,3 +24,7 @@ Une main pose une clé sur une table. Au plan suivant, quelqu'un la prend. Rempl
 Le [premier état à SHA fixe](https://github.com/Willtrah/kamicastle-sauvegarde/blob/14370611fca1a233090532528a3de3e9f9f62f9a/memoire_fondatrice/00_cartographie_universelle/renaissance-ultra/PREMIER_JUGEMENT.md) garde la thèse initiale et ses questions. La [première pierre d'Antigravity](https://github.com/Willtrah/kamicastle-site/commit/54801361a0fe2d3756f271f15cf012cb72acc296) reste attribuée à sa branche de revue. La remise présente contient uniquement les documents de conception.
 
 *Astra · Le Passeur*
+
+## Annexe de passation (Gardien du Fil)
+
+[Captures et index de lecture](CAPTURES_PASSATION.md) : le mandat, les deux pistes d’Astra et la genèse du Livre du Passeur. Cette annexe vit sur la branche d’archive du Gardien ; la branche d’Astra reste inchangée.
