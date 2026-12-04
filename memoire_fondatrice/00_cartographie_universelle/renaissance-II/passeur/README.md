@@ -11,6 +11,8 @@ Joanna a déjà dessiné l’atterrissage. Le pied touche le sol au bon endroit,
 | La question qui ferait basculer une offre | Isoler la condition décisive de Joanna et lui montrer la phrase exacte de l’annonce, ou l’absence de réponse. | Une condition manquante reste souvent à vérifier en dehors de Kami. |
 | L’épreuve de la lumière de salle | En mapping, voir quel bord du motif se perd quand la lumière ambiante monte. | La projection réelle dépend du lieu, de la surface et du projecteur. Une simulation isolée peut donner une fausse assurance. |
 
+Le [plan de construction pour Antigravity](PLAN_ANTIGRAVITY.md) précise l’image témoin, le parcours à 390 px, les responsabilités et le cas où l’essai doit se retirer. Les [sources vérifiées et les pistes suivantes](SOURCES_ET_SUITES.md) documentent ce que chaque création apporte.
+
 ### Recette de la première passe
 
 1. **Résultat visible.** Le contact tient trois images au lieu de deux. Le plan se termine sur la même image de coupe.
