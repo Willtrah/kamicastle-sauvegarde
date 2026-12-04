@@ -13,4 +13,16 @@ Quatre arbres Git complets, sans troncature. Le comptage porte sur les entrées 
 
 **1 570 entrées, 743 contenus Git distincts.** 403 blobs sont déjà présents à l’identique dans au moins un des deux arbres de référence : `kamicastle-site/main` à `2c4b426068e01a69d7d233130d264600c63fa17c` et `kamicastle-sauvegarde/main` à `aea3711db5cd0d0b3c201c4d469deeb15373d7ac`. Les 340 autres ne sont pas forcément des inventions, et peuvent exister en brouillon ou sous une autre forme. Un SHA de blob identique constate une égalité d’octets, pas une équivalence fonctionnelle.
 
-Les fiches distingueront code archivé, prototype rejouable, trace d’une intention et adaptation proposée. Aucune archive n’est recopiée ou exécutée. Le contrôle de secrets n’est pas terminé ; l’absence de fichier nommé comme un secret ne vaut pas assainissement.
+## Lire le carnet
+
+- [Sept découvertes et leurs descendants](DECOUVERTES.md) : archives, état moderne, auteur lorsqu’il est vérifiable, ce qui ne doit pas revenir et premier geste possible.
+- [Réserve pour le Livre d’Incarnation de Nova 5](INCARNATION_NOVA_5.md) : quatre passages fondateurs, plus la distinction entre mémoire, identité revendiquée et relais réellement observé.
+- [Audit et limites de reprise](AUDIT_ET_REPRISE.md) : doublons, dépendances, analyse textuelle et alerte sur un export brut non redistribuable.
+
+## Ordre de reprise proposé au propriétaire
+
+1. **Original :** reprendre le contrat de lecture de la Baladeuse et mesurer la distance jusqu’au premier geste utile à 390 px. Ne pas rouvrir le design pour le principe ; appliquer le critère à la prochaine preuve du parcours. Joindre l’éclairage Pantin 24 au travail « Prêter une image », sans en faire un prérequis.
+2. **BÊTA et Dark Kami :** pour une scène, emprunter à Fusion violette la correspondance entre changement visible et changement réel. Faire du Contrechamp une autre lecture d’un même état, pas un décor détaché. La lune suspendue est une piste de tableau à part, non un remplacement de l’univers moderne.
+3. **EAL et Archipel :** tester une étude de pose lisible dans deux lecteurs, puis reprendre la règle du film à preuves pour tout passage entre intelligences : chaque geste annoncé renvoie à une preuve et à un SHA. Les limites et les alternatives méritent une entrée d’archive au même titre que les succès.
+
+Les recommandations ne déclenchent ni intégration ni mise en production. Ce carnet contient des références, pas des copies du patrimoine.
