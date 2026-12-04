@@ -1,0 +1,80 @@
+name: Publier le site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['source/**', '.github/workflows/publier.yml']
+permissions:
+  contents: read
+concurrency: serveur
+jobs:
+  # Construire et tester sur une machine sans aucun secret : c'est la seule où le code du dépôt s'exécute.
+  construire:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Construire et tester
+        working-directory: source
+        run: |
+          npm ci --no-audit --no-fund
+          php scripts/filtrer-catalogue.php
+          npm run build
+          npx vitest run
+          npm run check > ../types.txt 2>&1 || echo TYPES_ECHEC >> ../types.txt
+      - name: "Garde-fou - aucune offre fictive dans le site construit"
+        run: |
+          if grep -rl "example.invalid\|Démonstration fictive\|\"origine\":\"exemple\"\|\[EXEMPLE\] " source/dist; then echo "OFFRE FICTIVE DETECTEE"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: |
+            source/dist
+            types.txt
+          include-hidden-files: true
+          retention-days: 3
+
+  # Mettre en ligne depuis une machine neuve : elle reçoit le site construit et n'exécute rien du dépôt.
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: .
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Mettre en ligne
+        env:
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+        run: |
+          set -eu
+          P="K$(openssl rand -hex 16)!a"; echo "::add-mask::$P"
+          curl -sS -H "Authorization: cpanel jaunbxbm:$CPANEL_TOKEN" --get "https://server702.web-hosting.com:2083/execute/Ftp/passwd" --data-urlencode "user=Claude" --data-urlencode "domain=kamicastle.art" --data-urlencode "pass=$P" | grep -q '"status":1'
+          O="set ftp:ssl-allow yes; set ssl:verify-certificate no; set net:max-retries 2"
+          # Les dossiers geres par le serveur (veille, chambre) gardent leurs donnees : on n'envoie que le code
+          lftp -u "Claude@kamicastle.art,$P" server702.web-hosting.com -e "$O; mirror -R --verbose source/dist /public_html; bye" | tee publication.txt
+          # Le nouveau filtre est maintenant en ligne : le secours doit utiliser son résultat public.
+          curl --fail --silent --show-error --max-time 30 'https://kamicastle.art/veille/veille.php?a=etat' -o /tmp/etat-public.json
+          python3 - <<'PY'
+          import json
+          s = json.load(open('/tmp/etat-public.json'))
+          assert s.get('ok') and isinstance(s.get('offres', {}).get('offres'), list)
+          json.dump(s['offres'], open('source/dist/data/offres.json', 'w'), ensure_ascii=False)
+          print(len(s['offres']['offres']), 'offres après filtre, dans le secours')
+          PY
+          lftp -u "Claude@kamicastle.art,$P" server702.web-hosting.com -e "$O; put source/dist/data/offres.json -o /public_html/data/offres.json; bye"
+      - name: Journal
+        run: |
+          mkdir -p verif && mv publication.txt verif/ || true; mv types.txt verif/ || true; rm -rf verif/dist && cp -r source/dist verif/dist
+          git config user.name claude-bot; git config user.email noreply@anthropic.com
+          git add verif && git commit -m "journal de publication" || true
+          git pull --rebase && git push

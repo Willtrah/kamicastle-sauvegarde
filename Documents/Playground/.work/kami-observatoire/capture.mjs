@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module';
+const require = createRequire('C:/Users/jawad/Documents/joanna-albert-site/package.json');
+const {chromium} = require('@playwright/test');
+const browser = await chromium.launch({channel:'chrome', headless:true});
+const mobile=process.argv[3]==='mobile';
+const page = await browser.newPage({viewport:{width:mobile?390:1440,height:mobile?844:1000},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile});
+await page.goto('http://127.0.0.1:5193/',{waitUntil:'networkidle'});
+await page.waitForTimeout(1500);
+await page.screenshot({path:`C:/Users/jawad/Documents/Playground/SITE_JOANNA/06_CONTROLES/JOA_013_OBSERVATOIRE/${process.argv[2]||'avant'}.png`,fullPage:true});
+await browser.close();

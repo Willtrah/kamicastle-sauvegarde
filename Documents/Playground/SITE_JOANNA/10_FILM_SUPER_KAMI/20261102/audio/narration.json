@@ -1,0 +1,65 @@
+{
+  "created_date": "2026-11-02",
+  "voice": "fr-FR-EloiseNeural",
+  "rate": "+5%",
+  "pitch": "+8Hz",
+  "service": "Microsoft Edge text-to-speech, via edge-tts 7.3.1",
+  "source": "Original French script supplied by the film's creative director; no voice cloning.",
+  "total_duration_seconds": 61.44,
+  "segments": [
+    {
+      "id": 1,
+      "file": "voix_01.mp3",
+      "text": "Tu connaissais Kami. Voici Super Kami.",
+      "duration_seconds": 3.96
+    },
+    {
+      "id": 2,
+      "file": "voix_02.mp3",
+      "text": "Une clé. Et ta petite planète devient ton alliée privée.",
+      "duration_seconds": 4.752
+    },
+    {
+      "id": 3,
+      "file": "voix_03.mp3",
+      "text": "Ton courrier professionnel s'ouvre ici, sans deuxième mot de passe. Kami compte les messages du jour.",
+      "duration_seconds": 7.008
+    },
+    {
+      "id": 4,
+      "file": "voix_04.mp3",
+      "text": "Sélectionne tes emails, pose ta question. Elle t'aide à comprendre les réponses des studios, avec ton accord.",
+      "duration_seconds": 7.824
+    },
+    {
+      "id": 5,
+      "file": "voix_05.mp3",
+      "text": "Une offre te plaît ? Prépare une lettre courte, personnalisée. Relis-la. Ajuste-la.",
+      "duration_seconds": 7.872
+    },
+    {
+      "id": 6,
+      "file": "voix_06.mp3",
+      "text": "Pour toutes les offres qui publient un email, prépare tes candidatures en série. Tu valides. Elle envoie.",
+      "duration_seconds": 7.848
+    },
+    {
+      "id": 7,
+      "file": "voix_07.mp3",
+      "text": "Jusqu'à vingt envois par jour. Pour les autres offres, direction leur formulaire officiel. Tu gardes toujours la main.",
+      "duration_seconds": 8.52
+    },
+    {
+      "id": 8,
+      "file": "voix_08.mp3",
+      "text": "Et elle reste Kami : vivante, expressive, à tes côtés dans chaque univers.",
+      "duration_seconds": 5.4
+    },
+    {
+      "id": 9,
+      "file": "voix_09.mp3",
+      "text": "Moins de démarches. Plus de place pour ton talent. Super Kami. Sur Kami Castle point art.",
+      "duration_seconds": 8.256
+    }
+  ]
+}

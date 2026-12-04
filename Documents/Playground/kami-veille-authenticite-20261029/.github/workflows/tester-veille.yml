@@ -1,0 +1,52 @@
+name: Tester la veille (sans toucher au site)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['source/client/public/veille/**', '.github/workflows/tester-veille.yml']
+permissions:
+  contents: read
+jobs:
+  tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relecture complete dans un dossier de test
+        run: |
+          php -m | grep -E "^(curl|mbstring|json)$" || sudo apt-get install -y -qq php-curl php-mbstring
+          mkdir -p /tmp/t/public_html/veille /tmp/t/public_html/data /tmp/t/kami_prive/veille
+          cp source/client/public/veille/* /tmp/t/public_html/veille/
+          cp source/client/public/data/* /tmp/t/public_html/data/
+          cd /tmp/t/public_html/veille && (time KAMI_DIAG=/tmp/rejets.jsonl php veille.php) > /tmp/sortie.txt 2>&1 || true
+      - name: Resume
+        run: |
+          mkdir -p verif
+          python3 - <<'PY' > verif/veille_test.txt
+          import json, collections
+          print(open('/tmp/sortie.txt').read()[-600:])
+          s = json.load(open('/tmp/t/kami_prive/veille/snapshot.json'))
+          print('duree', s.get('duree'), 's ; offres', len(s['offres']))
+          for e in s.get('sources', []):
+              print(f"{e.get('statut'):8} {e.get('nbOffres'):>3}  {e.get('id')}: {e.get('message','')[:110]}")
+          print()
+          for o in s['offres']:
+              print(o['sources'][0]['sourceId'], '|', o['titre'], '|', o['entreprise'], '|', o['lieu'].get('ville'), o['lieu'].get('codePays'), '|', o['datePublication'], '|', o['urlOrigine'])
+          import os
+          if os.path.exists('/tmp/rejets.jsonl'):
+              rej = [json.loads(l) for l in open('/tmp/rejets.jsonl') if l.strip()]
+              par = collections.defaultdict(list)
+              for r in rej: par[r['s']].append(r)
+              print('\nECARTEES (diagnostic)')
+              for src, lst in sorted(par.items()):
+                  c = collections.Counter(r['r'].split(' ')[0] for r in lst)
+                  print(f"== {src}: {len(lst)} écartées {dict(c)}")
+                  for r in lst[:60]:
+                      print('   ', r['r'], '|', r['t'][:90], '|', r['l'][:60])
+          print('\nJOURNAL'); print('\n'.join(s.get('journal', [])[-40:]))
+          PY
+      - name: Conserver le rapport sans modifier la branche
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veille-${{ github.run_id }}
+          path: verif/*.txt
+          retention-days: 14

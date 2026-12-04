@@ -1,0 +1,7 @@
+
+## Étape 00 ter — Recadrage produit — 7 octobre 2026
+- Agent / modèle : Manus (conseil)
+- Statut : TERMINÉ
+- Fait : retrait de la dédicace « Pensé pour Joanna par Sofiene » et de la tonalité personnelle ; priorité explicite aux offres, aux filtres, aux contacts publiés et au score expliqué. Maquette conservée mais compactée sur mobile, avec accès direct aux offres et données de démonstration signalées.
+- Fichiers principaux : AGENTS.md, docs/DIRECTION_ARTISTIQUE.md, PLAN_DE_MISSION.md, PROMPTS/02_ANTIGRAVITY_interface.txt, design/planche-kami.html, MANIFEST.md.
+- Reste à faire : Codex commence l’étape 01 ; la maquette ne représente pas encore le site fonctionnel.

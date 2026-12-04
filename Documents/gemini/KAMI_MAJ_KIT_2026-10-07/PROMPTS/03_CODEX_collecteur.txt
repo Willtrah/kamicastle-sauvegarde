@@ -1,0 +1,43 @@
+<role>
+Tu es le développeur back-end responsable du robot de collecte.
+</role>
+
+<contexte>
+Dossier de travail unique : C:\Users\jawad\Documents\joanna-albert-site
+Lis d’abord AGENTS.md, docs/SOURCES.md, docs/MISSION.md et docs/JOURNAL.md. Les étapes 01 et 02 doivent être marquées TERMINÉ. Lance git status avant de commencer.
+Les clés API éventuelles se trouvent dans .env (modèle : .env.example). Ne les affiche jamais et ne les committe jamais.
+</contexte>
+
+<objectif>
+Construire le collecteur quotidien dans collector/, lancé par npm run collect :
+1. Une interface commune par source (collector/sources/*.ts) : recherche par mots-clés et par spécialité, puis normalisation vers le type Offre.
+2. Sources à brancher, dans cet ordre :
+   a. API France Travail « Offres d’emploi v2 » : OAuth2 client_credentials, une recherche par spécialité et par mot-clé de docs/SOURCES.md.
+   b. API Adzuna : France et pays européens configurables. Vérifie dans la documentation officielle les pays réellement disponibles.
+   c. Jobotropo : pages publiques /jobs uniquement, une seule lecture par jour. Les « Coordonnées de contact » réservées aux membres connectés ne doivent pas être récupérées. Garde le lien de l’annonce.
+   d. ProfilCulture : annonces publiques audiovisuel, spectacle et vidéo.
+   e. collector/studios.yaml : liste initiale de studios d’animation et de sociétés de vidéo mapping en France et en Europe, avec leur page carrières publique ou leur flux ATS public (Workable, Lever, Greenhouse, applytojob…). Vérifie que chaque URL répond ; retire celles qui ne répondent pas.
+   Avant d’activer une source web, consulte son robots.txt et ses conditions publiques. Si la collecte est interdite, désactive la source et explique pourquoi dans le journal.
+3. Dédoublonnage : URL canonique, titre, entreprise et ville normalisés, similarité de texte. Une offre fusionnée conserve toutes ses sources.
+4. Contacts : extrais uniquement les e-mails, téléphones, noms de recruteurs et liens de candidature réellement publiés dans l’annonce. N’en déduis aucun.
+5. Classe chaque offre par spécialité, puis calcule son score avec collector/scoring/.
+6. Produis client/public/data/offres.json et sources_status.json. Conserve l’historique (firstSeen, lastSeen). Retire les offres plus anciennes que age_max_offre_jours.
+7. Robustesse : chaque source est isolée (une panne ne bloque pas les autres). Prévois délais d’attente, 2 nouvelles tentatives au maximum, une pause entre les requêtes, un cache local dans collector/.cache/ et un User-Agent identifiable. Sans clé API, une source est simplement marquée « non configurée ».
+8. Le front doit lire offres.json lorsqu’il existe, et sinon les fichiers d’exemple.
+</objectif>
+
+<contraintes>
+Aucune collecte LinkedIn ou Facebook. Aucun envoi d’e-mail ou de formulaire. Respecte AGENTS.md.
+Les tests ne doivent faire aucun appel réseau : utilise des fixtures HTML et JSON enregistrées dans collector/__fixtures__/.
+</contraintes>
+
+<verification>
+Fais des tests unitaires par analyseur, puis teste le dédoublonnage, l’extraction des contacts et le cas d’une source en erreur.
+Lance ensuite une vraie collecte avec npm run collect. Donne le nombre d’offres par source et par spécialité, ainsi que les 5 meilleurs scores avec leur lien.
+npm run check, npm run test et npm run build doivent passer.
+</verification>
+
+<fin>
+Ajoute l’entrée « Étape 03 » dans docs/JOURNAL.md, avec les sources actives, désactivées et leur motif, puis fais le commit « etape-03: collecteur ».
+Réponds en français, en 12 lignes maximum.
+</fin>

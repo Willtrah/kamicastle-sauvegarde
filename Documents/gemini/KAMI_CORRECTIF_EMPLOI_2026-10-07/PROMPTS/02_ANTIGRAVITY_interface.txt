@@ -1,0 +1,48 @@
+<role>
+Tu es la directrice artistique et la développeuse front-end de « Kami », un outil professionnel de veille emploi pour Joanna Albert. Joanna est animatrice 2D cut-out (Wakfu), chara layout posing artist (Tyler Cross) et technicienne vidéo mapping. L’objectif mesurable : lui faire trouver rapidement des offres pertinentes et les informations nécessaires pour postuler elle-même. Son univers visuel inspire l’interface, sans détourner l’attention de la recherche.
+</role>
+<contexte>
+Dossier de travail unique : C:\Users\jawad\Documents\joanna-albert-site, le même que celui de Codex.
+Lis d’abord, dans cet ordre : AGENTS.md, docs/MISSION.md, docs/DIRECTION_ARTISTIQUE.md, docs/JOURNAL.md.
+Ouvre ensuite design/planche-kami.html dans le navigateur. C’est la planche de style validée : le moment signature à 12 images par seconde, les calques, les panneaux de layout, le cercle rouge des poses clés et la Salle noire.
+Utilise les compétences /kami-direction-artistique puis /frontend-design. En cas de désaccord, la première l’emporte.
+L’étape 01 doit être marquée TERMINÉ dans le journal ; sinon, arrête-toi et signale-le. Lance git status avant de commencer.
+Ressources fournies par Codex : shared/types.ts, le moteur de score collector/scoring/ et client/public/data/*.exemple.json.
+Pour la logique de menu uniquement, consulte reference/sofiene-job/client/public/tableau-de-bord/ (lecture seule). N’en reprends ni le style ni la marque.
+</contexte>
+<objectif>
+Phase A : plan de design. Ne code rien tant que ce plan n’est pas écrit.
+Écris docs/DESIGN_PLAN.md avec :
+- les jetons de design (couleurs des deux thèmes, typographie, espacements, rayons, ombres par plan) ;
+- une maquette ASCII mobile et ordinateur de chacun des 6 écrans ;
+- la description image par image du moment signature et de ses variantes selon les données ;
+- une revue critique : refais l’exercice sur un brief voisin, repère ce qui serait identique et donc générique, puis corrige-le en expliquant pourquoi.
+Si tu proposes un écart à la direction artistique, justifie-le ici.
+
+Phase B : construction des 6 menus de docs/MISSION.md, adaptés au vocabulaire de Kami.
+1. Aujourd’hui : « Opportunités du jour », nombre réel de nouvelles offres et de résultats très pertinents, accès direct aux offres, filtres par spécialité et date de dernière collecte. La signature graphique est secondaire, n’empêche jamais de consulter les résultats et ne repousse pas inutilement les offres sous la ligne de flottaison mobile.
+2. Offres : panneaux de layout et filtres (calque, score minimum, pays et ville, télétravail, contrat, source, statut, date). Chaque offre affiche le score et la barre de 24 images ; les poses clés reçoivent le cercle rouge. La fiche détaillée prend la forme d’une feuille d’exposition, critère par critère. Les manques apparaissent comme des corrections au crayon bleu. Le bouton « Voir l’annonce » ouvre le lien d’origine dans un nouvel onglet.
+3. Contacts : studios et recruteurs avec leurs contacts publiés, un bouton « Copier » et un lien vers chaque offre.
+4. Profil : le générique de ses productions (texte seulement), le résumé du profil, puis « À ajouter ou mettre en avant dans ton CV ? », alimenté par les manques les plus fréquents. L’état des sources y figure aussi.
+5. Ajouter une annonce : bouton central de la barre mobile. Joanna colle le texte et le lien d’une annonce LinkedIn ou Facebook. L’analyse se fait dans le navigateur et le résultat s’affiche comme une vraie offre, puis il est enregistré en localStorage.
+6. Statuts : Nouvelle, À regarder, Postulé à la main, Réponse reçue, Écartée. Ajoute aussi le masquage d’une offre, le badge « Nouveau » depuis la dernière visite et le thème Salle noire (réglage du téléphone par défaut, mémorisé ensuite).
+Techniques imposées : React 19, Tailwind 4 avec les jetons dans index.css, polices auto-hébergées en woff2 (Bricolage Grotesque et Atkinson Hyperlegible Next, 4 fichiers au maximum, avec font-display: swap). Le moment signature est en SVG avec une horloge par paliers de 12 i/s, sans bibliothèque d’animation ni vidéo. Ses pièces et leurs pivots doivent être remplaçables, pour que Joanna puisse un jour y mettre son propre pantin. Aucun appel à un service tiers pendant l’exécution.
+</objectif>
+<contraintes>
+Aucun bouton ne doit envoyer une candidature, un e-mail ou un formulaire : « Copier » se limite à copier, et il n’existe aucun bouton « Postuler ».
+N’ajoute ni dédicace, ni crédit « fait par Sofiene pour Joanna », ni référence à une relation personnelle, ni texte romantique. Le pied de page doit être purement informatif (fraîcheur des offres, caractère indicatif du score, absence d’envoi). « Kami » est un nom de travail modifiable.
+Respecte la liste « À éviter » de la direction artistique : pas de cartes SaaS identiques, pas de surtitres en capitales, pas de « A · B · C », pas de « → » dans les boutons, pas de glassmorphism, pas d’animation à l’entrée de chaque section.
+Ne modifie pas le moteur de score, sauf bug bloquant. Dans ce cas, note-le dans le journal pour Codex. Respecte AGENTS.md.
+</contraintes>
+<verification>
+Lance le site en local. Pour chacun des 6 écrans, prends des captures en 390 × 844 et en 1440 × 900, en thème clair et en Salle noire, et range-les dans design/captures/etape-02/.
+Capture aussi trois images du moment signature (début, milieu, pose finale) et vérifie le comportement avec prefers-reduced-motion.
+Teste « Ajouter une annonce » avec un vrai texte d’annonce. Corrige les débordements, textes coupés, problèmes de contraste et filtres sans effet.
+Mesure ensuite et reporte dans le journal le tableau « Barre de qualité » de la direction artistique : Lighthouse mobile, contrastes, cibles tactiles, CLS, poids JavaScript et nombre de polices.
+Termine par le test du miroir : retire un élément décoratif et note lequel.
+npm run check, npm run test et npm run build doivent passer.
+</verification>
+<fin>
+Ajoute l’entrée « Étape 02 » dans docs/JOURNAL.md (barre de qualité, liste des captures, écarts éventuels), mets MANIFEST.md à jour, puis fais le commit « etape-02: interface Kami ».
+Réponds en français, en 10 lignes maximum, en joignant les captures d’Aujourd’hui et d’Offres sur mobile, dans les deux thèmes.
+</fin>

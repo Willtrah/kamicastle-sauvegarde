@@ -1,0 +1,62 @@
+{
+  "controles": "Moteur réel transpilé, profil YAML actuel, aucune écriture dans l’application",
+  "offres": 24,
+  "combinaisons": 216,
+  "motsMaximum": 86,
+  "mesures": [
+    {
+      "specialite": "cut_out_2d",
+      "ton": "naturel",
+      "mots": 69,
+      "texte": "Bonjour,\n\nJe vous écris pour le poste de « Animatrice 2D » chez Studio Exemple.\n\nMon travail comprend l’acting et le lip-sync. Mon parcours comprend notamment « Wakfu ». Je travaille avec Toon Boom Harmony, cité dans votre annonce.\n\nJe serais ravie de vous montrer mon travail et d’en apprendre davantage sur votre production. Si mon profil vous intéresse, je suis partante pour un échange.\n\nBonne journée,\nJoanna Albert"
+    },
+    {
+      "specialite": "cut_out_2d",
+      "ton": "direct",
+      "mots": 72,
+      "texte": "Bonjour,\n\nJe vous propose ma candidature au poste de « Animatrice 2D » chez Studio Exemple.\n\nMon travail comprend l’acting et le lip-sync. Mon parcours comprend notamment « Wakfu ». Je travaille avec Toon Boom Harmony, cité dans votre annonce.\n\nJe peux vous présenter mon travail lors d’un échange pour voir comment mon expérience pourrait répondre à vos besoins. Je serais ravie d’en savoir plus sur le poste.\n\nBonne journée,\nJoanna Albert"
+    },
+    {
+      "specialite": "cut_out_2d",
+      "ton": "creatif",
+      "mots": 75,
+      "texte": "Bonjour,\n\nJ’aimerais rejoindre Studio Exemple pour le poste de « Animatrice 2D » et apporter mon regard à votre production.\n\nMon travail comprend l’acting et le lip-sync. Mon parcours comprend notamment « Wakfu ». Je travaille avec Toon Boom Harmony, cité dans votre annonce.\n\nJe serais ravie de vous présenter mon travail, de découvrir votre projet et d’échanger sur la place que je pourrais y prendre. Au plaisir de faire connaissance.\n\nBonne journée,\nJoanna Albert"
+    },
+    {
+      "specialite": "layout_posing",
+      "ton": "naturel",
+      "mots": 76,
+      "texte": "Bonjour,\n\nJe vous écris pour le poste de « Animatrice 2D » chez Studio Exemple.\n\nMon travail comprend la mise en scène et les poses d’action et d’acting. Mon parcours comprend notamment « Tyler Cross ». Je travaille avec Toon Boom Harmony, cité dans votre annonce.\n\nJe serais ravie de vous montrer mon travail et d’en apprendre davantage sur votre production. Si mon profil vous intéresse, je suis partante pour un échange.\n\nBonne journée,\nJoanna Albert"
+    },
+    {
+      "specialite": "layout_posing",
+      "ton": "direct",
+      "mots": 79,
+      "texte": "Bonjour,\n\nJe vous propose ma candidature au poste de « Animatrice 2D » chez Studio Exemple.\n\nMon travail comprend la mise en scène et les poses d’action et d’acting. Mon parcours comprend notamment « Tyler Cross ». Je travaille avec Toon Boom Harmony, cité dans votre annonce.\n\nJe peux vous présenter mon travail lors d’un échange pour voir comment mon expérience pourrait répondre à vos besoins. Je serais ravie d’en savoir plus sur le poste.\n\nBonne journée,\nJoanna Albert"
+    },
+    {
+      "specialite": "layout_posing",
+      "ton": "creatif",
+      "mots": 82,
+      "texte": "Bonjour,\n\nJ’aimerais rejoindre Studio Exemple pour le poste de « Animatrice 2D » et apporter mon regard à votre production.\n\nMon travail comprend la mise en scène et les poses d’action et d’acting. Mon parcours comprend notamment « Tyler Cross ». Je travaille avec Toon Boom Harmony, cité dans votre annonce.\n\nJe serais ravie de vous présenter mon travail, de découvrir votre projet et d’échanger sur la place que je pourrais y prendre. Au plaisir de faire connaissance.\n\nBonne journée,\nJoanna Albert"
+    },
+    {
+      "specialite": "video_mapping",
+      "ton": "naturel",
+      "mots": 67,
+      "texte": "Bonjour,\n\nJe vous écris pour le poste de « Animatrice 2D » chez Studio Exemple.\n\nMon travail comprend l’animation 2D pour le vidéo mapping et le motion design. Mon parcours comprend notamment « The Tiny Cabaret ».\n\nJe serais ravie de vous montrer mon travail et d’en apprendre davantage sur votre production. Si mon profil vous intéresse, je suis partante pour un échange.\n\nBonne journée,\nJoanna Albert"
+    },
+    {
+      "specialite": "video_mapping",
+      "ton": "direct",
+      "mots": 70,
+      "texte": "Bonjour,\n\nJe vous propose ma candidature au poste de « Animatrice 2D » chez Studio Exemple.\n\nMon travail comprend l’animation 2D pour le vidéo mapping et le motion design. Mon parcours comprend notamment « The Tiny Cabaret ».\n\nJe peux vous présenter mon travail lors d’un échange pour voir comment mon expérience pourrait répondre à vos besoins. Je serais ravie d’en savoir plus sur le poste.\n\nBonne journée,\nJoanna Albert"
+    },
+    {
+      "specialite": "video_mapping",
+      "ton": "creatif",
+      "mots": 73,
+      "texte": "Bonjour,\n\nJ’aimerais rejoindre Studio Exemple pour le poste de « Animatrice 2D » et apporter mon regard à votre production.\n\nMon travail comprend l’animation 2D pour le vidéo mapping et le motion design. Mon parcours comprend notamment « The Tiny Cabaret ».\n\nJe serais ravie de vous présenter mon travail, de découvrir votre projet et d’échanger sur la place que je pourrais y prendre. Au plaisir de faire connaissance.\n\nBonne journée,\nJoanna Albert"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<role>
+Tu es chargée de la recette du produit : interface et pertinence des résultats.
+</role>
+
+<contexte>
+Dossier de travail unique : C:\Users\jawad\Documents\joanna-albert-site
+Lis d’abord AGENTS.md, docs/MISSION.md, docs/DIRECTION_ARTISTIQUE.md, docs/DESIGN_PLAN.md et docs/JOURNAL.md. L’étape 03 doit être marquée TERMINÉ. Lance git status avant de commencer.
+Utilise la compétence /kami-direction-artistique.
+client/public/data/offres.json contient désormais de vraies offres.
+</contexte>
+
+<objectif>
+1. Lance le site en local avec les vraies données. Vérifie chaque menu sur ordinateur (1440 px) et sur mobile (390 px).
+2. Adapte l’interface aux données réelles : titres très longs, offres en anglais, lieu ou date absents, nombreuses sources fusionnées, absence de contact publié, liste vide pour un filtre.
+3. Contrôle la pertinence de 10 offres réelles : 3 par spécialité et 1 hors sujet. Pour chacune, compare le pourcentage affiché avec ta lecture de l’annonce. Note les écarts dans le journal, sous « Anomalies de score pour Codex » : offre, score affiché, score attendu, raison.
+4. Teste « Ajouter une annonce » avec un vrai texte d’annonce LinkedIn collé.
+5. Vérifie que chaque bouton « Voir l’annonce » ouvre la bonne page d’origine. Vérifie aussi qu’aucun bouton ne déclenche un envoi.
+6. Avec les vraies données, vérifie que la direction artistique tient. Le moment signature doit refléter les vraies poses clés du jour, et la barre de 24 images comme le cercle rouge doivent rester justes. Les titres de 80 caractères ne doivent rien casser, et aucun mot ne doit rester seul en fin de ligne. Remesure enfin la barre de qualité et compare-la à celle de l’étape 02.
+</objectif>
+
+<contraintes>
+Ne modifie pas le moteur de score ni le collecteur. Signale les anomalies à Codex dans le journal. Respecte AGENTS.md.
+</contraintes>
+
+<verification>
+Prends des captures avant et après chaque correction visible. npm run check, npm run test et npm run build doivent passer.
+</verification>
+
+<fin>
+Ajoute l’entrée « Étape 04 » dans docs/JOURNAL.md, mets MANIFEST.md à jour, puis fais le commit « etape-04: recette données réelles ».
+Réponds en français, en 10 lignes maximum, avec les captures principales et le nombre d’anomalies de score transmises.
+</fin>

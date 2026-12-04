@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kami · planche de style</title>
+<!-- Planche de référence : en production, les polices sont auto-hébergées (voir DIRECTION_ARTISTIQUE.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F6FA; --sheet:#FCFDFE; --ink:#1F1D4D; --graphite:#565B73;
+  --rough:#4D86D9; --key:#C8174F; --kraft:#B98A5E; --violet:#6F4BFF;
+  --line:rgba(31,29,77,.14); --shadow:31,29,77; --piece:#1F1D4D; --brad:#B98A5E; --brad-hi:#F3E3CF;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --text:"Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --nav-h:72px;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --paper:#15133A; --sheet:#1C1A49; --ink:#EDEFF7; --graphite:#A9AEC4;
+  --rough:#8DB4F0; --key:#FF5C86; --kraft:#D6AE84; --violet:#9C85FF;
+  --line:rgba(237,239,247,.16); --shadow:5,4,24; --piece:#EDEFF7; --brad:#D6AE84; --brad-hi:#FFF4E6;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font:400 1rem/1.5 var(--text); color:var(--ink); background:var(--paper);
+  font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);
+}
+html[data-theme="dark"] body{
+  background:radial-gradient(120% 60% at 50% -12%, rgba(156,133,255,.20), transparent 62%) fixed, var(--paper);
+}
+h1,h2,h3{font-family:var(--display); margin:0; text-wrap:balance}
+p{margin:0; text-wrap:pretty}
+button{font:inherit; color:inherit}
+:focus-visible{outline:2.5px solid var(--rough); outline-offset:3px; border-radius:4px}
+
+/* ---------- Structure ---------- */
+.shell{max-width:1120px; margin:0 auto; padding:12px 16px 0}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+.who{font-weight:600; color:var(--graphite); font-size:.9375rem}
+.theme-btn{
+  display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px;
+  background:transparent; border:1.5px solid var(--line); border-radius:999px; cursor:pointer; font-weight:600; font-size:.9375rem;
+}
+.theme-btn svg{width:20px; height:20px}
+
+/* ---------- Feuille d'animation (hero) ---------- */
+.sheet{
+  position:relative; background:var(--sheet); border-radius:3px;
+  box-shadow:0 1px 0 rgba(var(--shadow),.10), 0 10px 30px -12px rgba(var(--shadow),.28);
+  padding:26px 18px 18px;
+}
+.pegs{position:absolute; top:10px; left:50%; transform:translateX(-50%); width:120px; height:14px; color:var(--line)}
+.hero{display:grid; gap:8px}
+.kami{width:100%; max-width:280px; height:auto; display:block; overflow:visible}
+.piece{will-change:transform}
+.d1{filter:drop-shadow(0 1.5px 0 rgba(var(--shadow),.30)) drop-shadow(0 4px 5px rgba(var(--shadow),.16))}
+.d2{filter:drop-shadow(0 2px 0 rgba(var(--shadow),.26)) drop-shadow(0 8px 9px rgba(var(--shadow),.18))}
+.d3{filter:drop-shadow(0 3px 0 rgba(var(--shadow),.22)) drop-shadow(0 13px 14px rgba(var(--shadow),.20))}
+.piece .paper{fill:var(--piece)}
+.brad{fill:var(--brad)} .brad-hi{fill:var(--brad-hi)}
+.hello{font:700 clamp(1.75rem,6.4vw,2.6rem)/1.08 var(--display); font-variation-settings:"wdth" 88; letter-spacing:-.01em}
+.today{margin-top:5px; font-size:1.0625rem; color:var(--graphite); max-width:34ch}
+.today strong{color:var(--ink); font-weight:700}
+.hero-actions{display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin-top:10px}
+.replay{min-height:44px; padding:0 2px; background:none; border:0; color:var(--graphite); text-decoration:underline; text-underline-offset:3px; cursor:pointer; font-size:.9375rem}
+
+/* ---------- Calques ---------- */
+.layers{margin:18px 0 8px}
+.section-title{font:700 1.25rem/1.2 var(--display); font-variation-settings:"wdth" 92; margin-bottom:10px}
+.layer-list{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0}
+.layer{
+  display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 14px 0 10px;
+  border:1.5px solid var(--line); border-radius:8px; background:var(--sheet); cursor:pointer; font-weight:600;
+}
+.layer .eye{width:22px; height:22px; color:var(--graphite)}
+.layer .eye .closed{display:none}
+.layer[aria-pressed="false"]{color:var(--graphite); background:transparent}
+.layer[aria-pressed="false"] .eye .open{display:none}
+.layer[aria-pressed="false"] .eye .closed{display:inline}
+.layer[aria-pressed="false"] .dot{opacity:.35}
+.dot{width:12px; height:12px; border-radius:50%; flex:none}
+.c-cut{background:var(--kraft)} .c-lay{background:var(--rough)} .c-map{background:var(--violet)}
+
+/* ---------- Panneaux d'offres ---------- */
+.offers{display:grid; gap:18px; margin-top:14px}
+.panel{
+  --m:var(--rough); --t:1.5px; --l:15px;
+  position:relative; background:var(--sheet); border-radius:2px; padding:22px 20px 20px;
+  background-image:
+    linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m)),
+    linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m)),
+    linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m)),
+    linear-gradient(var(--m),var(--m)), linear-gradient(var(--m),var(--m));
+  background-repeat:no-repeat;
+  background-size:var(--l) var(--t), var(--t) var(--l), var(--l) var(--t), var(--t) var(--l),
+                  var(--l) var(--t), var(--t) var(--l), var(--l) var(--t), var(--t) var(--l);
+  background-position:8px 8px, 8px 8px, calc(100% - 8px) 8px, calc(100% - 8px) 8px,
+                      8px calc(100% - 8px), 8px calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px);
+  box-shadow:0 1px 0 rgba(var(--shadow),.08), 0 6px 18px -10px rgba(var(--shadow),.25);
+}
+.panel[hidden]{display:none}
+.spec{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:.9375rem; color:var(--graphite)}
+.panel h3{margin-top:8px; font:700 1.3125rem/1.2 var(--display); font-variation-settings:"wdth" 90}
+.meta{margin-top:4px; color:var(--graphite); font-size:.9375rem}
+.score{display:flex; align-items:flex-end; gap:16px; margin-top:16px}
+.pct{position:relative; display:inline-block; padding:6px 10px 2px}
+.pct b{font:750 clamp(3rem,13vw,3.75rem)/.95 var(--display); font-variation-settings:"wdth" 75,"opsz" 96; letter-spacing:-.02em}
+.pct small{font:700 1.5rem/1 var(--display); font-variation-settings:"wdth" 80; margin-left:.12em}
+.ring{position:absolute; inset:-10px -16px -8px -14px; width:calc(100% + 30px); height:calc(100% + 18px); overflow:visible; pointer-events:none}
+.ring path{fill:none; stroke:var(--key); stroke-width:3.2; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0}
+.score-side{padding-bottom:6px}
+.keylabel{font-weight:700; color:var(--key); font-size:.9375rem}
+.frames-label{font-size:.875rem; color:var(--graphite)}
+.frames{display:grid; grid-template-columns:repeat(24,1fr); gap:2px; margin-top:12px}
+.frames i{height:12px; border-radius:1px; box-shadow:inset 0 0 0 1.2px var(--line)}
+.frames i.on{background:var(--ink); box-shadow:none}
+.is-key .frames i.on{background:var(--key)}
+.fit{margin-top:16px; display:grid; gap:10px; font-size:.9375rem}
+.fit dt{font-weight:700}
+.fit dd{margin:2px 0 0; text-wrap:pretty}
+.fit .gap dd{border-left:2.5px solid var(--rough); padding-left:10px}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px;
+  border-radius:6px; font-weight:700; font-size:.9375rem; text-decoration:none; cursor:pointer;
+  transition:transform 140ms cubic-bezier(.23,1,.32,1);
+}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--ink); color:var(--paper); border:1.5px solid var(--ink)}
+.btn-alt{background:transparent; color:var(--ink); border:1.5px solid var(--ink)}
+.empty{display:none; margin-top:18px; color:var(--graphite)}
+.note{margin:34px 0 0; color:var(--graphite); font-size:.875rem}
+
+/* ---------- Navigation ---------- */
+.tabs{
+  position:fixed; inset:auto 0 0 0; z-index:10; height:calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom); background:var(--sheet);
+  box-shadow:0 -1px 0 var(--line); display:grid; grid-template-columns:repeat(5,1fr); align-items:center;
+}
+.tabs a{display:grid; justify-items:center; gap:3px; min-height:48px; color:var(--graphite); text-decoration:none; font-size:.75rem; font-weight:600}
+.tabs a[aria-current="page"]{color:var(--ink)}
+.tabs svg{width:22px; height:22px}
+.tabs .add span.plus{display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:var(--ink); color:var(--paper)}
+.tabs .add .lbl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+@media (min-width:960px){
+  body{padding-bottom:40px}
+  .tabs{inset:0 auto 0 0; width:208px; height:auto; grid-template-columns:none; grid-auto-rows:min-content; align-content:start; gap:4px; padding:96px 14px 0; box-shadow:1px 0 0 var(--line)}
+  .tabs a{display:flex; align-items:center; gap:12px; padding:0 12px; font-size:.9375rem; border-radius:6px}
+  .tabs a[aria-current="page"]{background:var(--paper)}
+  .tabs .add{order:-1; margin-bottom:10px}
+  .tabs .add span.plus{width:30px; height:30px}
+  .tabs .add .lbl{position:static; width:auto; height:auto; clip:auto; color:var(--ink)}
+  .shell{margin-left:208px; max-width:1180px; padding:24px 40px 0}
+  .sheet{padding:44px 40px 32px}
+  .kami{max-width:440px}
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:end; gap:40px}
+  .offers{grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+}
+@media (min-width:1360px){ .offers{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (prefers-reduced-motion:reduce){ .btn{transition:none} }
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Navigation principale">
+  <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17h18"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 6v2M5.6 9.6l1.4 1.4M18.4 9.6 17 11"/></svg>Aujourd’hui</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="7" width="13" height="13" rx="1.5"/><path d="M8 4h11.5A.5.5 0 0 1 20 4.5V16"/></svg>Offres</a>
+  <a href="#" class="add"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span><span class="lbl">Ajouter une annonce</span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>Contacts</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Profil</a>
+</nav>
+
+<main class="shell">
+  <div class="topbar">
+    <span class="who">Veille emploi · Joanna</span>
+    <button class="theme-btn" id="theme" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="8" width="11" height="8" rx="1.5"/><path d="m14 10 7-3v10l-7-3"/><circle cx="7" cy="12" r="1.6"/></svg>
+      <span id="theme-label">Salle noire</span>
+    </button>
+  </div>
+
+  <section class="sheet" aria-labelledby="hello">
+    <svg class="pegs" viewBox="0 0 120 14" aria-hidden="true"><rect x="4" y="3" width="34" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="82" y="3" width="34" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <div class="hero">
+      <svg class="kami" id="kami" viewBox="0 -10 520 200" role="img" aria-label="Kami">
+        <!-- K -->
+        <g class="piece d2" data-px="37" data-py="100" data-r0="-24" data-delay="0"><rect class="paper" x="20" y="20" width="34" height="160" rx="3"/></g>
+        <g class="piece d3" id="k-arm" data-px="48" data-py="114" data-r0="38" data-delay="3"><rect class="paper" x="48" y="97" width="112" height="34" rx="3" transform="rotate(-50 48 114)"/></g>
+        <g class="piece d1" data-px="62" data-py="104" data-r0="-30" data-delay="5"><rect class="paper" x="62" y="87" width="104" height="34" rx="3" transform="rotate(50 62 104)"/></g>
+        <!-- a -->
+        <g class="piece d2" data-px="214" data-py="132" data-r0="28" data-delay="2"><path class="paper" fill-rule="evenodd" d="M214 82a50 50 0 1 1 0 100a50 50 0 1 1 0-100Zm0 34a16 16 0 1 0 0 32a16 16 0 1 0 0-32Z"/></g>
+        <g class="piece d3" data-px="262" data-py="96" data-r0="-20" data-delay="6"><rect class="paper" x="246" y="76" width="34" height="104" rx="3"/></g>
+        <!-- m -->
+        <g class="piece d1" data-px="344" data-py="140" data-r0="22" data-delay="4"><path class="paper" d="M300 180V124a44 44 0 0 1 88 0V180H354V124a10 10 0 0 0-20 0V180Z"/></g>
+        <g class="piece d2" data-px="398" data-py="140" data-r0="-26" data-delay="7"><path class="paper" d="M354 180V124a44 44 0 0 1 88 0V180H408V124a10 10 0 0 0-20 0V180Z"/></g>
+        <!-- i -->
+        <g class="piece d2" data-px="482" data-py="125" data-r0="18" data-delay="8"><rect class="paper" x="465" y="80" width="34" height="100" rx="3"/></g>
+        <g class="piece d3" id="i-dot" data-px="482" data-py="40" data-r0="0" data-delay="10"><circle class="paper" cx="482" cy="40" r="19"/></g>
+        <!-- attaches parisiennes -->
+        <g id="brads">
+          <g transform="translate(40 112)"><circle class="brad" r="6.5"/><circle class="brad-hi" cx="-1.8" cy="-1.8" r="2"/></g>
+          <g transform="translate(260 150)"><circle class="brad" r="6.5"/><circle class="brad-hi" cx="-1.8" cy="-1.8" r="2"/></g>
+          <g transform="translate(371 128)"><circle class="brad" r="6.5"/><circle class="brad-hi" cx="-1.8" cy="-1.8" r="2"/></g>
+        </g>
+      </svg>
+      <div>
+        <h1 class="hello" id="hello">Offres du jour</h1>
+        <p class="today"><strong>3 nouvelles offres</strong>, dont <strong>2&nbsp;très pertinentes</strong>. Données fictives de démonstration.</p>
+        <div class="hero-actions"><a class="btn btn-main" href="#offers">Voir les offres</a><button class="replay" id="replay" type="button">Rejouer l’animation</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="layers" aria-labelledby="calques">
+    <h2 class="section-title" id="calques">Calques</h2>
+    <ul class="layer-list">
+      <li><button class="layer" type="button" aria-pressed="true" data-layer="cut"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><g class="open"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g><g class="closed"><path d="M3 9.5c2.2 3 5.3 4.5 9 4.5s6.8-1.5 9-4.5"/><path d="m6.5 13.2-1.5 2.3M12 14v2.6M17.5 13.2l1.5 2.3"/></g></svg><span class="dot c-cut"></span>Cut-out 2D</button></li>
+      <li><button class="layer" type="button" aria-pressed="true" data-layer="lay"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><g class="open"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g><g class="closed"><path d="M3 9.5c2.2 3 5.3 4.5 9 4.5s6.8-1.5 9-4.5"/><path d="m6.5 13.2-1.5 2.3M12 14v2.6M17.5 13.2l1.5 2.3"/></g></svg><span class="dot c-lay"></span>Layout posing</button></li>
+      <li><button class="layer" type="button" aria-pressed="true" data-layer="map"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><g class="open"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g><g class="closed"><path d="M3 9.5c2.2 3 5.3 4.5 9 4.5s6.8-1.5 9-4.5"/><path d="m6.5 13.2-1.5 2.3M12 14v2.6M17.5 13.2l1.5 2.3"/></g></svg><span class="dot c-map"></span>Vidéo mapping</button></li>
+    </ul>
+  </section>
+
+  <section aria-label="Annonces du jour">
+    <div class="offers" id="offers">
+      <article class="panel is-key" data-layer="cut" data-score="82">
+        <span class="spec"><span class="dot c-cut"></span>Cut-out 2D</span>
+        <h3>Animatrice ou animateur 2D cut-out, série TV</h3>
+        <p class="meta">Studio Papier Lune, Angoulême. CDDU de 5&nbsp;mois, sur site.</p>
+        <div class="score">
+          <span class="pct"><b>82</b><small>&#8239;%</small><svg class="ring" viewBox="0 0 140 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 44C10 20 52 6 96 9c30 2 40 26 30 44-10 18-48 24-80 18C20 66 6 52 10 36c4-14 22-24 44-26"/></svg></span>
+          <span class="score-side"><span class="keylabel">Pose clé</span><br><span class="frames-label" data-frames></span></span>
+        </div>
+        <div class="frames" aria-hidden="true"></div>
+        <dl class="fit">
+          <div><dt>Ce qui colle</dt><dd>Toon Boom Harmony, acting et lip-sync, expérience en série TV.</dd></div>
+          <div class="gap"><dt>Ce qui manque</dt><dd>Moho est demandé, absent de ton&nbsp;CV.</dd></div>
+        </dl>
+        <div class="actions"><a class="btn btn-main" href="#" target="_blank" rel="noopener">Voir l’annonce</a><button class="btn btn-alt" type="button" data-copy="recrutement@exemple.fr">Copier l’e-mail</button></div>
+      </article>
+
+      <article class="panel is-key" data-layer="map" data-score="74">
+        <span class="spec"><span class="dot c-map"></span>Vidéo mapping</span>
+        <h3>Technicienne ou technicien vidéo mapping pour un festival</h3>
+        <p class="meta">Collectif Faisceau, Lyon. Intermittence, tournée d’été.</p>
+        <div class="score">
+          <span class="pct"><b>74</b><small>&#8239;%</small><svg class="ring" viewBox="0 0 140 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M20 40C14 18 56 8 98 11c28 2 38 24 28 42-12 18-50 22-80 16C22 64 8 50 12 34c4-12 20-22 42-24"/></svg></span>
+          <span class="score-side"><span class="keylabel">Pose clé</span><br><span class="frames-label" data-frames></span></span>
+        </div>
+        <div class="frames" aria-hidden="true"></div>
+        <dl class="fit">
+          <div><dt>Ce qui colle</dt><dd>Formation de technicienne vidéo mapping, After Effects, beat-sync.</dd></div>
+          <div class="gap"><dt>Ce qui manque</dt><dd>MadMapper et permis B sont demandés. Le CV n’en parle&nbsp;pas.</dd></div>
+        </dl>
+        <div class="actions"><a class="btn btn-main" href="#" target="_blank" rel="noopener">Voir l’annonce</a><button class="btn btn-alt" type="button" data-copy="contact@exemple.fr">Copier l’e-mail</button></div>
+      </article>
+
+      <article class="panel" data-layer="lay" data-score="48">
+        <span class="spec"><span class="dot c-lay"></span>Layout posing</span>
+        <h3>Layout artist 2D, long métrage</h3>
+        <p class="meta">Studio Contre-Plongée, Bruxelles. CDD, anglais&nbsp;courant.</p>
+        <div class="score">
+          <span class="pct"><b>48</b><small>&#8239;%</small></span>
+          <span class="score-side"><span class="frames-label" data-frames></span></span>
+        </div>
+        <div class="frames" aria-hidden="true"></div>
+        <dl class="fit">
+          <div><dt>Ce qui colle</dt><dd>Layout posing sur Tyler Cross et Bestiale, Toon Boom Harmony.</dd></div>
+          <div class="gap"><dt>Ce qui manque</dt><dd>Layout décor et anglais courant demandés. Ton niveau d’anglais n’est pas précisé.</dd></div>
+        </dl>
+        <div class="actions"><a class="btn btn-main" href="#" target="_blank" rel="noopener">Voir l’annonce</a></div>
+      </article>
+    </div>
+    <p class="empty" id="empty">Tous les calques sont masqués. Rallume un calque pour revoir les annonces.</p>
+  </section>
+
+  <p class="note">Démonstration : annonces, studios et contacts fictifs. Scores indicatifs. Aucune candidature envoyée.</p>
+</main>
+
+<script>
+(() => {
+  /* ---------- Thème ---------- */
+  const root = document.documentElement, tbtn = document.getElementById('theme'), tlab = document.getElementById('theme-label');
+  const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const urlTheme = new URLSearchParams(location.search).get('theme');
+  const setTheme = (t) => { root.dataset.theme = t; tbtn.setAttribute('aria-pressed', t === 'dark'); tlab.textContent = t === 'dark' ? 'Lumière' : 'Salle noire'; };
+  setTheme(urlTheme || localStorage.getItem('kami-theme') || (prefersDark ? 'dark' : 'light'));
+  tbtn.addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(t); localStorage.setItem('kami-theme', t); });
+
+  /* ---------- Barres de 24 images ---------- */
+  document.querySelectorAll('.panel').forEach(p => {
+    const s = +p.dataset.score, on = Math.round(s / 100 * 24), bar = p.querySelector('.frames');
+    for (let i = 0; i < 24; i++) { const c = document.createElement('i'); if (i < on) c.className = 'on'; bar.appendChild(c); }
+    p.querySelector('[data-frames]').textContent = on + ' images sur 24';
+  });
+
+  /* ---------- Calques ---------- */
+  const updateEmpty = () => { document.getElementById('empty').style.display = document.querySelectorAll('.panel:not([hidden])').length ? 'none' : 'block'; };
+  document.querySelectorAll('.layer').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+    document.querySelectorAll(`.panel[data-layer="${b.dataset.layer}"]`).forEach(p => p.hidden = !on); updateEmpty();
+  }));
+
+  /* ---------- Copier l'e-mail (copie uniquement, aucun envoi) ---------- */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
+    const t = b.textContent; b.textContent = 'E-mail copié'; setTimeout(() => b.textContent = t, 1600);
+  }));
+
+  /* ---------- Ouverture en papier découpé : 12 images/s, par paliers ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FPS = 12, LAND = 8, KEYPOSES = 2;
+  const pieces = [...document.querySelectorAll('#kami .piece')], brads = document.getElementById('brads');
+  const arm = document.getElementById('k-arm'), dot = document.getElementById('i-dot');
+  const rings = [...document.querySelectorAll('.ring path')];
+  const backOut = t => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  const LAST = Math.max(...pieces.map(p => +p.dataset.delay)) + LAND;   // 18 images
+  const END = LAST + 6;                                                 // 24 images = 2 s
+  function draw(f) {
+    pieces.forEach(p => {
+      const d = +p.dataset.delay, t = Math.min(1, Math.max(0, (f - d) / LAND)), e = backOut(t);
+      let dy = (1 - e) * -240, r = (1 - e) * +p.dataset.r0;
+      if (p === arm && KEYPOSES > 0) r += -16 * Math.min(1, Math.max(0, (f - LAST) / 3));        // pose clé : le K lève le bras
+      if (p === dot) dy += (f === LAST + 2 || f === LAST + 3) ? -16 : (f === LAST + 4 ? -6 : 0); // le point du i rebondit
+      p.style.opacity = t > 0 ? 1 : 0;
+      p.setAttribute('transform', `translate(0 ${dy.toFixed(1)}) rotate(${r.toFixed(1)} ${p.dataset.px} ${p.dataset.py})`);
+    });
+    brads.style.opacity = f >= LAST - 1 ? 1 : 0;
+    const k = Math.min(1, Math.max(0, (f - LAST) / 6));                    // cercle rouge tracé en 6 images
+    rings.forEach(r => r.style.strokeDashoffset = (1 - k).toFixed(3));
+  }
+  let timer = null;
+  function play() {
+    clearInterval(timer);
+    if (reduce) { draw(END); return; }
+    let f = 0; draw(0);
+    timer = setInterval(() => { f++; draw(f); if (f >= END) clearInterval(timer); }, 1000 / FPS);
+  }
+  const skip = () => { if (timer) { clearInterval(timer); timer = null; draw(END); } };
+  document.getElementById('kami').addEventListener('pointerdown', skip);
+  addEventListener('keydown', e => { if (e.key === 'Escape') skip(); });
+  document.getElementById('replay').addEventListener('click', play);
+  const frameParam = new URLSearchParams(location.search).get('frame');   // contrôle visuel : ?frame=10
+  if (frameParam !== null) draw(+frameParam); else play();
+})();
+</script>
+</body>
+</html>

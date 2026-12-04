@@ -1,0 +1,48 @@
+{
+  "publication_verified": false,
+  "published_commit": null,
+  "demo_count": null,
+  "captures": {
+    "cockpit": null,
+    "lettre": null,
+    "serie": null,
+    "revue": null
+  },
+  "demo": [
+    {
+      "file": null,
+      "portrait_crop": null,
+      "title": "Deux candidatures. Un seul départ.",
+      "voice": "demo_1_deux",
+      "duration": 6.0,
+      "evidence": null
+    },
+    {
+      "file": null,
+      "portrait_crop": null,
+      "title": "Tes mots. Chaque studio.",
+      "voice": "demo_2",
+      "duration": 6.8,
+      "evidence": null
+    },
+    {
+      "file": null,
+      "portrait_crop": null,
+      "title": "Une à une. En toute clarté.",
+      "voice": "demo_3",
+      "duration": 7.2,
+      "evidence": null
+    },
+    {
+      "file": null,
+      "portrait_crop": null,
+      "title": null,
+      "voice": null,
+      "duration": 4.0,
+      "evidence": null
+    }
+  ],
+  "privacy_reviewed": false,
+  "result_caption": null,
+  "rule": "Fichiers de captures réelles seulement. Aucun rendu final avant preuve et statut observés. Ne jamais rejouer un envoi réel pour une prise."
+}

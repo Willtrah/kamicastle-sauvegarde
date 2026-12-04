@@ -1,0 +1,718 @@
+[
+  {
+    "stem": "desktop-dark",
+    "errors": [],
+    "metrics": {
+      "width": 1440,
+      "docWidth": 1440,
+      "h1": "Opportunités du jour",
+      "cards": [
+        {
+          "top": 1000.546875,
+          "height": 406.109375
+        },
+        {
+          "top": 1426.65625,
+          "height": 748.4375
+        },
+        {
+          "top": 1426.65625,
+          "height": 748.4375
+        },
+        {
+          "top": 2195.09375,
+          "height": 724.890625
+        },
+        {
+          "top": 2195.09375,
+          "height": 724.890625
+        }
+      ],
+      "buttons": [
+        {
+          "text": "🗝 Ma chambre — entrer avec ma clé",
+          "w": 261.421875,
+          "h": 38
+        },
+        {
+          "text": "✦ Studio Constellation 3D",
+          "w": 202.34375,
+          "h": 38
+        },
+        {
+          "text": "Mode NexusPluie de code · 999 HzOFF",
+          "w": 244.640625,
+          "h": 41.5
+        },
+        {
+          "text": "Dimension de GlaceGivre, cristaux & auroresOFF",
+          "w": 260.921875,
+          "h": 41.5
+        },
+        {
+          "text": "Papier clairAtelier lumineuxOFF",
+          "w": 216.75,
+          "h": 41.5
+        },
+        {
+          "text": "↻ Actualiser",
+          "w": 97.515625,
+          "h": 27
+        },
+        {
+          "text": "Sources",
+          "w": 46.171875,
+          "h": 15.390625
+        },
+        {
+          "text": "✦ Astrolabe 3D",
+          "w": 93.734375,
+          "h": 25.140625
+        },
+        {
+          "text": "🪐 Planète Orbitale",
+          "w": 116.5,
+          "h": 25.140625
+        },
+        {
+          "text": "🧬 Hologramme 999Hz",
+          "w": 133.34375,
+          "h": 25.140625
+        },
+        {
+          "text": "GlaceOFF",
+          "w": 117.15625,
+          "h": 30
+        },
+        {
+          "text": "✦83% Caribara Animation",
+          "w": 158.890625,
+          "h": 29
+        },
+        {
+          "text": "✦73% Kavaleer Productions",
+          "w": 171.203125,
+          "h": 29
+        },
+        {
+          "text": "✦70% Doghouse Films",
+          "w": 142.515625,
+          "h": 29
+        },
+        {
+          "text": "✦69% Hand Rock Studio",
+          "w": 153.609375,
+          "h": 29
+        },
+        {
+          "text": "✦Animator, 2DCaribara Animation83 %",
+          "w": 283.71875,
+          "h": 35.4375
+        },
+        {
+          "text": "Réinitialiser",
+          "w": 81.5625,
+          "h": 35.046875
+        },
+        {
+          "text": "Autres filtres",
+          "w": 272,
+          "h": 34.515625
+        },
+        {
+          "text": "★ Ma sélection 0",
+          "w": 139.671875,
+          "h": 32.46875
+        },
+        {
+          "text": "Toutes les offres",
+          "w": 114.90625,
+          "h": 35.046875
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 180.40625,
+          "h": 40
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Layout Artist, 2D",
+          "w": 167.390625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Senior 2D Animator",
+          "w": 189.28125,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "✦",
+          "w": 12.40625,
+          "h": 44
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "stem": "desktop-light",
+    "errors": [],
+    "metrics": {
+      "width": 1440,
+      "docWidth": 1440,
+      "h1": "Opportunités du jour",
+      "cards": [
+        {
+          "top": 1000.546875,
+          "height": 406.109375
+        },
+        {
+          "top": 1426.65625,
+          "height": 748.4375
+        },
+        {
+          "top": 1426.65625,
+          "height": 748.4375
+        },
+        {
+          "top": 2195.09375,
+          "height": 724.890625
+        },
+        {
+          "top": 2195.09375,
+          "height": 724.890625
+        }
+      ],
+      "buttons": [
+        {
+          "text": "🗝 Ma chambre — entrer avec ma clé",
+          "w": 261.421875,
+          "h": 38
+        },
+        {
+          "text": "✦ Studio Constellation 3D",
+          "w": 202.34375,
+          "h": 38
+        },
+        {
+          "text": "Mode NexusPluie de code · 999 HzOFF",
+          "w": 244.640625,
+          "h": 41.5
+        },
+        {
+          "text": "Dimension de GlaceGivre, cristaux & auroresOFF",
+          "w": 260.921875,
+          "h": 41.5
+        },
+        {
+          "text": "Papier clairAtelier lumineuxON",
+          "w": 216.75,
+          "h": 41.5
+        },
+        {
+          "text": "↻ Actualiser",
+          "w": 97.515625,
+          "h": 27
+        },
+        {
+          "text": "Sources",
+          "w": 46.171875,
+          "h": 15.390625
+        },
+        {
+          "text": "✦ Astrolabe 3D",
+          "w": 93.734375,
+          "h": 25.140625
+        },
+        {
+          "text": "🪐 Planète Orbitale",
+          "w": 116.5,
+          "h": 25.140625
+        },
+        {
+          "text": "🧬 Hologramme 999Hz",
+          "w": 133.34375,
+          "h": 25.140625
+        },
+        {
+          "text": "GlaceOFF",
+          "w": 117.15625,
+          "h": 30
+        },
+        {
+          "text": "✦83% Caribara Animation",
+          "w": 158.890625,
+          "h": 29
+        },
+        {
+          "text": "✦73% Kavaleer Productions",
+          "w": 171.203125,
+          "h": 29
+        },
+        {
+          "text": "✦70% Doghouse Films",
+          "w": 142.515625,
+          "h": 29
+        },
+        {
+          "text": "✦69% Hand Rock Studio",
+          "w": 153.609375,
+          "h": 29
+        },
+        {
+          "text": "✦Animator, 2DCaribara Animation83 %",
+          "w": 283.71875,
+          "h": 35.4375
+        },
+        {
+          "text": "Réinitialiser",
+          "w": 81.5625,
+          "h": 35.046875
+        },
+        {
+          "text": "Autres filtres",
+          "w": 272,
+          "h": 34.515625
+        },
+        {
+          "text": "★ Ma sélection 0",
+          "w": 139.671875,
+          "h": 32.46875
+        },
+        {
+          "text": "Toutes les offres",
+          "w": 114.90625,
+          "h": 35.046875
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 180.40625,
+          "h": 40
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Layout Artist, 2D",
+          "w": 167.390625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Senior 2D Animator",
+          "w": 189.28125,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "✦",
+          "w": 12.40625,
+          "h": 44
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "stem": "mobile-dark",
+    "errors": [],
+    "metrics": {
+      "width": 390,
+      "docWidth": 390,
+      "h1": "Opportunités du jour",
+      "cards": [
+        {
+          "top": 2525.765625,
+          "height": 744.9375
+        },
+        {
+          "top": 3290.703125,
+          "height": 724.890625
+        },
+        {
+          "top": 4035.59375,
+          "height": 748.4375
+        },
+        {
+          "top": 4804.03125,
+          "height": 724.890625
+        },
+        {
+          "top": 5548.921875,
+          "height": 701.34375
+        }
+      ],
+      "buttons": [
+        {
+          "text": "🗝 Ma chambre — entrer avec ma clé",
+          "w": 238.953125,
+          "h": 34
+        },
+        {
+          "text": "✦ Studio Constellation 3D",
+          "w": 202.34375,
+          "h": 38
+        },
+        {
+          "text": "↻ Actualiser",
+          "w": 97.515625,
+          "h": 27
+        },
+        {
+          "text": "Sources",
+          "w": 46.171875,
+          "h": 15.390625
+        },
+        {
+          "text": "✦ Astrolabe 3D",
+          "w": 93.734375,
+          "h": 25.140625
+        },
+        {
+          "text": "🪐 Planète Orbitale",
+          "w": 116.5,
+          "h": 25.140625
+        },
+        {
+          "text": "🧬 Hologramme 999Hz",
+          "w": 133.34375,
+          "h": 25.140625
+        },
+        {
+          "text": "GlaceOFF",
+          "w": 117.15625,
+          "h": 30
+        },
+        {
+          "text": "✦83% Caribara Animation",
+          "w": 158.890625,
+          "h": 29
+        },
+        {
+          "text": "✦73% Kavaleer Productions",
+          "w": 171.203125,
+          "h": 29
+        },
+        {
+          "text": "✦70% Doghouse Films",
+          "w": 142.515625,
+          "h": 29
+        },
+        {
+          "text": "✦69% Hand Rock Studio",
+          "w": 153.609375,
+          "h": 29
+        },
+        {
+          "text": "Réinitialiser",
+          "w": 81.5625,
+          "h": 35.046875
+        },
+        {
+          "text": "Autres filtres",
+          "w": 316,
+          "h": 34.515625
+        },
+        {
+          "text": "★ Ma sélection 0",
+          "w": 139.671875,
+          "h": 32.46875
+        },
+        {
+          "text": "Toutes les offres",
+          "w": 114.90625,
+          "h": 35.046875
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Layout Artist, 2D",
+          "w": 167.390625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Senior 2D Animator",
+          "w": 189.28125,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "✦",
+          "w": 12.40625,
+          "h": 44
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "stem": "mobile-light",
+    "errors": [],
+    "metrics": {
+      "width": 390,
+      "docWidth": 390,
+      "h1": "Opportunités du jour",
+      "cards": [
+        {
+          "top": 2525.765625,
+          "height": 744.9375
+        },
+        {
+          "top": 3290.703125,
+          "height": 724.890625
+        },
+        {
+          "top": 4035.59375,
+          "height": 748.4375
+        },
+        {
+          "top": 4804.03125,
+          "height": 724.890625
+        },
+        {
+          "top": 5548.921875,
+          "height": 701.34375
+        }
+      ],
+      "buttons": [
+        {
+          "text": "🗝 Ma chambre — entrer avec ma clé",
+          "w": 238.953125,
+          "h": 34
+        },
+        {
+          "text": "✦ Studio Constellation 3D",
+          "w": 202.34375,
+          "h": 38
+        },
+        {
+          "text": "↻ Actualiser",
+          "w": 97.515625,
+          "h": 27
+        },
+        {
+          "text": "Sources",
+          "w": 46.171875,
+          "h": 15.390625
+        },
+        {
+          "text": "✦ Astrolabe 3D",
+          "w": 93.734375,
+          "h": 25.140625
+        },
+        {
+          "text": "🪐 Planète Orbitale",
+          "w": 116.5,
+          "h": 25.140625
+        },
+        {
+          "text": "🧬 Hologramme 999Hz",
+          "w": 133.34375,
+          "h": 25.140625
+        },
+        {
+          "text": "GlaceOFF",
+          "w": 117.15625,
+          "h": 30
+        },
+        {
+          "text": "✦83% Caribara Animation",
+          "w": 158.890625,
+          "h": 29
+        },
+        {
+          "text": "✦73% Kavaleer Productions",
+          "w": 171.203125,
+          "h": 29
+        },
+        {
+          "text": "✦70% Doghouse Films",
+          "w": 142.515625,
+          "h": 29
+        },
+        {
+          "text": "✦69% Hand Rock Studio",
+          "w": 153.609375,
+          "h": 29
+        },
+        {
+          "text": "Réinitialiser",
+          "w": 81.5625,
+          "h": 35.046875
+        },
+        {
+          "text": "Autres filtres",
+          "w": 316,
+          "h": 34.515625
+        },
+        {
+          "text": "★ Ma sélection 0",
+          "w": 139.671875,
+          "h": 32.46875
+        },
+        {
+          "text": "Toutes les offres",
+          "w": 114.90625,
+          "h": 35.046875
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Layout Artist, 2D",
+          "w": 167.390625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Animator, 2D",
+          "w": 124.90625,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "Senior 2D Animator",
+          "w": 189.28125,
+          "h": 27
+        },
+        {
+          "text": "☆Garder",
+          "w": 89.21875,
+          "h": 40
+        },
+        {
+          "text": "✦",
+          "w": 12.40625,
+          "h": 44
+        }
+      ],
+      "animations": []
+    }
+  }
+]

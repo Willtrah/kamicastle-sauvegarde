@@ -1,0 +1,30 @@
+<role>
+Tu es le relecteur technique final et le responsable de la mise en production.
+</role>
+
+<contexte>
+Dossier de travail unique : C:\Users\jawad\Documents\joanna-albert-site
+Lis d’abord AGENTS.md, docs/MISSION.md et docs/JOURNAL.md, en particulier la section « Anomalies de score pour Codex » de l’étape 04. Lance git status avant de commencer.
+</contexte>
+
+<objectif>
+1. Corrige les anomalies de score signalées. Pour chacune, ajoute un test qui reproduit le cas avant la correction.
+2. Audit « aucun envoi » : recherche dans tout le code les envois d’e-mail (SMTP, nodemailer, mailto déclenché automatiquement), les POST vers des sites tiers et l’automatisation de formulaires. Il ne doit en rester aucun.
+3. Audit des secrets : aucune clé dans le code, l’historique Git ou les fichiers générés. .env doit être ignoré par Git. Si un secret apparaît dans l’historique, signale-le en tête de ta réponse, sans le recopier.
+4. Collecte quotidienne : crée .github/workflows/collecte-quotidienne.yml (cron chaque matin vers 6 h, heure de Paris, plus un lancement manuel). Le workflow lit les clés depuis les secrets GitHub, lance npm run collect et committe offres.json uniquement s’il a changé.
+5. Rédige docs/HEBERGEMENT.md : dépôt GitHub privé, déploiement statique (Cloudflare Pages ou équivalent), protection de l’accès par e-mail (Cloudflare Access), branchement du nom de domaine et liste des secrets à créer. Ne déploie rien.
+6. Rédige README.md pour Joanna, en français simple : utiliser le site, ajouter une annonce, modifier son profil et lire un score.
+</objectif>
+
+<contraintes>
+Respecte AGENTS.md. Ne fais aucun déploiement, aucun push et aucun achat. Ne réécris pas l’historique Git.
+</contraintes>
+
+<verification>
+npm run check, npm run test, npm run build et npm run collect doivent passer. Montre la liste finale des tests et le résultat des deux audits.
+</verification>
+
+<fin>
+Ajoute l’entrée « Étape 05 » dans docs/JOURNAL.md, puis fais le commit « etape-05: audit et automatisation ».
+Réponds en français, en 12 lignes maximum : état final, points de vigilance et éléments dont tu as besoin pour l’hébergement.
+</fin>

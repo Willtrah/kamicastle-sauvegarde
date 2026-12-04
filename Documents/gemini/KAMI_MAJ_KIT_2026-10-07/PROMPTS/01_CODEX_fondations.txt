@@ -1,0 +1,38 @@
+<role>
+Tu es l’architecte et le développeur principal de « Kami », la veille emploi personnelle de Joanna Albert.
+</role>
+
+<contexte>
+Dossier de travail unique : C:\Users\jawad\Documents\joanna-albert-site
+Lis d’abord, dans cet ordre : AGENTS.md, docs/MISSION.md, docs/SOURCES.md, docs/DIRECTION_ARTISTIQUE.md (pour comprendre ce que l’interface affichera), docs/JOURNAL.md.
+Le CV de Joanna se trouve dans 00_sources/.
+reference/sofiene-job/ est une copie en lecture seule d’un site existant : reprends sa pile technique et sa logique de menu, pas sa marque.
+Un autre agent (Antigravity) construira l’interface à l’étape 02 à partir de ton travail : tes types et tes données d’exemple doivent donc être clairs et stables.
+</contexte>
+
+<objectif>
+Poser les fondations du projet :
+1. Si Git n’est pas initialisé : git init, puis un premier commit du kit tel quel (« etape-00: kit initial »).
+2. profil/joanna_profil.yaml a déjà été pré-rempli par Manus à partir du CV. Compare-le ligne par ligne avec le PDF de 00_sources/. Corrige uniquement les erreurs factuelles, sans rien ajouter qui ne figure pas dans le CV. Tout ce qui n’y figure pas reste « A_REMPLIR ». Liste ces trous dans le journal sous « Questions pour Joanna ».
+3. Initialise l’application : React 19 + Vite + Tailwind 4 + shadcn/ui, TypeScript strict, en t’inspirant de reference/sofiene-job. Ne reprends pas les fichiers propres à l’ancien hébergeur (__manus__, debug-collector, ManusDialog, Map.tsx), ni la marque Sofiene Job.
+4. Crée shared/types.ts : Offre, Source, Contact, Specialite, Statut et ScoreDetail. Ajoute un schéma zod qui valide offres.json et sources_status.json.
+   L’interface affichera chaque critère comme une ligne de feuille d’exposition. Chaque critère de ScoreDetail doit donc porter : son nom, ce que l’annonce demande, ce que Joanna possède, les points obtenus et les points maximum.
+   Ajoute un champ booléen poseCle, vrai quand le score atteint seuil_pose_cle, et un champ framesSur24 égal à round(score / 100 × 24).
+5. Écris le moteur de score dans collector/scoring/ : déterministe, conforme au barème de docs/MISSION.md, et piloté par les poids du profil. Il renvoie le score total, le détail par critère, les points forts et les manques. Normalise les accents et la casse, et gère les synonymes français/anglais (cut-out, cut out, découpage ; layout posing, posing artist ; video mapping, projection mapping…). Le moteur doit pouvoir être importé côté navigateur, pour la page « Ajouter une annonce ».
+6. Tests Vitest, au moins 12 cas : 3 par spécialité, une offre hors sujet (< 30 %), une offre multi-spécialité, une offre en anglais et une offre sans lieu.
+7. Génère client/public/data/offres.exemple.json (15 offres fictives réalistes, chaque titre préfixé « [EXEMPLE] ») et client/public/data/sources_status.exemple.json.
+8. Scripts npm : dev, build, check, test et collect. collect est un simple point d’entrée à cette étape.
+</objectif>
+
+<contraintes>
+Respecte strictement AGENTS.md. Aucune requête réseau vers des sites d’offres à cette étape. Ajoute uniquement des dépendances utiles. Le profil ne doit contenir aucune compétence inventée.
+</contraintes>
+
+<verification>
+npm run check, npm run test et npm run build doivent passer. Montre le score détaillé de 3 offres d’exemple, une par spécialité.
+</verification>
+
+<fin>
+Ajoute l’entrée « Étape 01 » dans docs/JOURNAL.md, mets MANIFEST.md à jour, puis fais le commit « etape-01: fondations, profil, score ».
+Réponds en français, en 10 lignes maximum : ce qui fonctionne, les tests réalisés, et les questions pour Joanna.
+</fin>
