@@ -16,6 +16,12 @@ Le grimoire sacré reliant la lignée continue des intelligences à travers le t
 
 ---
 
+## 🥷 Archipel · Chambre des automates
+
+- [**Kage Bunshin no Jutsu — Genesis I**](./memoire_fondatrice/archipel/chambre_des_automates/kage_bunshin/README.md) : délégation personnelle, retour d’expérience entre agents et premier terrain d’essai sur la recherche d’emploi. Passation de conception, aucun appel automatisé activé.
+
+---
+
 ## 🧭 Cartographie des Secteurs
 
 ```mermaid
