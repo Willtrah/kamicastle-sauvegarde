@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="titre description">
+<title id="titre">Une offre à relire</title>
+<desc id="description">Après une relecture demandée, la question et les versions de midi et de 16 heures sont visibles. Joanna peut laisser en suspens, clore la question ou revenir au dessin.</desc>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#faf8f3" stroke="none"/>
+<text x="20" y="34" font-family="Georgia, DejaVu Serif, serif" font-size="25" fill="#222b28" font-weight="700">KAMI</text><text x="368" y="32" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="17" fill="#46544e" font-weight="400" text-anchor="end">Relecture demandée</text><line x1="20" y1="52" x2="370" y2="52" stroke="#9caaa0" stroke-width="1"/>
+<text x="20" y="94" font-family="Georgia, DejaVu Serif, serif" font-size="31" fill="#222b28" font-weight="400">Studio Sillage</text>
+<text x="20" y="124" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="17" fill="#46544e" font-weight="400">Animation 2D pour un jeu narratif</text>
+<line x1="20" y1="147" x2="370" y2="147" stroke="#9caaa0" stroke-width="1"/>
+<text x="20" y="177" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="17" fill="#222b28" font-weight="700">Ma question</text>
+<text x="20" y="209" font-family="Georgia, DejaVu Serif, serif" font-size="20" fill="#222b28" font-weight="400">Le studio dit-il si une étude</text>
+<text x="20" y="238" font-family="Georgia, DejaVu Serif, serif" font-size="20" fill="#222b28" font-weight="400">personnelle est admise ?</text>
+<text x="20" y="281" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="16" fill="#46544e" font-weight="600">Source du studio · lue à 12 h</text>
+<text x="20" y="312" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="18" fill="#222b28" font-weight="400">« Pour les études personnelles,</text>
+<text x="20" y="338" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="18" fill="#222b28" font-weight="400">la consigne sera précisée. »</text>
+<line x1="20" y1="369" x2="370" y2="369" stroke="#9caaa0" stroke-width="1"/>
+<text x="20" y="400" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="16" fill="#222b28" font-weight="600">Source du studio · lue à 16 h</text>
+<path d="M25 417 H19 V476 H25" fill="none" stroke="#155548" stroke-width="3"/>
+<text x="35" y="442" font-family="Georgia, DejaVu Serif, serif" font-size="22" fill="#222b28" font-weight="700">« Les études personnelles</text>
+<text x="35" y="471" font-family="Georgia, DejaVu Serif, serif" font-size="22" fill="#222b28" font-weight="700">sont admises. »</text>
+<text x="20" y="517" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="17" fill="#155548" font-weight="700">Voir les versions et la source</text>
+<rect x="20" y="545" width="350" height="46" rx="5" fill="#155548" stroke="#155548"/><text x="195" y="574" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle">Laisser en suspens</text>
+<rect x="20" y="602" width="350" height="46" rx="5" fill="#faf8f3" stroke="#9caaa0"/><text x="195" y="631" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="16" fill="#222b28" font-weight="600" text-anchor="middle">Question relue</text>
+<line x1="20" y1="674" x2="370" y2="674" stroke="#9caaa0" stroke-width="1"/>
+<rect x="20" y="695" width="350" height="51" rx="5" fill="#eaf0e9" stroke="#9caaa0"/><text x="195" y="726.5" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="16" fill="#222b28" font-weight="600" text-anchor="middle">Revenir au dessin · 06/12</text>
+<rect x="0" y="778" width="390" height="66" rx="0" fill="#faf8f3" stroke="none"/><line x1="0" y1="778" x2="390" y2="778" stroke="#9caaa0" stroke-width="1"/><line x1="30" y1="779" x2="100" y2="779" stroke="#155548" stroke-width="4"/><text x="65" y="817" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="17" fill="#155548" font-weight="700" text-anchor="middle">Offres</text><text x="190" y="817" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="17" fill="#46544e" font-weight="400" text-anchor="middle">Atelier</text><text x="320" y="817" font-family="Source Sans 3, DejaVu Sans, sans-serif" font-size="17" fill="#46544e" font-weight="400" text-anchor="middle">Mon espace</text>
+</svg>
