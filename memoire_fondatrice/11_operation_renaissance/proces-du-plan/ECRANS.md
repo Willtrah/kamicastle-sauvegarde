@@ -6,13 +6,13 @@ Papier ivoire, encre sombre, grands titres d’édition, commandes regroupées s
 
 ![Accueil fictif de KAMI. Les offres récentes sont triées par date. Le champ de recherche et le bouton facultatif Demander à Kami précèdent la première annonce du Studio Sillage.](01-offres.svg)
 
-**À l’ouverture.** La première offre est lisible en entier. « Voir la fiche » et « Garder l’offre » sont indépendants. « Atelier » mène à la surface de travail. Le raccourci « Table lumineuse » évite le détour par l’atelier général un matin de dessin. Dans la liste générale, le champ appartient à Joanna : elle peut filtrer et lire sans démarrer d’aide. Si elle touche « Demander à Kami », le champ d’aide s’ouvre avec ses critères modifiables et sa commande de fermeture. Les mêmes critères restent accessibles à la main.
+**À l’ouverture.** La première offre est lisible en entier. « Voir la fiche » et « Garder l’offre » sont indépendants. « Atelier » mène à la surface de travail. Le raccourci « Table lumineuse » évite le détour par l’atelier général un matin de dessin. Dans la liste générale, Joanna peut saisir, filtrer et lire sans démarrer d’aide. Si elle touche « Demander à Kami », le champ d’aide s’ouvre avec ses critères modifiables et sa commande de fermeture. Les mêmes critères restent accessibles à la main.
 
 ## 2 · Relire la réponse dans la fiche
 
 ![La question de Joanna cite le sujet des études personnelles. La version de midi différait la consigne. Celle de 16 heures les admet. Les deux citations ont leur auteur et leur heure. La commande de retour mène au dessin en image 06 sur 12.](02-relecture.svg)
 
-**Chemin jusque-là.** Depuis la fiche ordinaire : « Revoir si… » → choisir la question → « Garder la question ». Ultérieurement, Joanna appelle « Relire mes questions » dans Offres. Pour la seule fiche du scénario, la commande présente directement ses deux passages. Avec plusieurs fiches, il faudrait encore choisir laquelle lire. La sélection du matin, où Sillage demandait seulement un extrait, est accessible sous « Voir les versions et la source ». Le passage de midi permet de comprendre pourquoi ce n’était pas encore une réponse.
+**Chemin jusque-là.** Depuis la fiche ordinaire, toucher « Revoir si… », choisir la question, puis « Garder la question ». Ultérieurement, Joanna appelle « Relire mes questions » dans Offres. Pour la seule fiche du scénario, la commande présente directement ses deux passages. Avec plusieurs fiches, il faudrait encore choisir laquelle lire. La sélection du matin, où Sillage demandait seulement un extrait, est accessible sous « Voir les versions et la source ». Le passage de midi permet de comprendre pourquoi ce n’était pas encore une réponse.
 
 **Ce que les boutons décident.** « Laisser en suspens » laisse la question disponible. « Question relue » clôt sa relecture et permet de la rouvrir dans Mon espace. Aucune des deux commandes ne choisit une pièce à montrer, ni ne remplit un dossier. « Revenir au dessin · 06/12 » révèle la feuille déjà ouverte dans cet onglet. Si aucune feuille n’est ouverte, la commande affiche simplement « Atelier » et ne promet aucun numéro d’image.
 
