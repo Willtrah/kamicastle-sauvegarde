@@ -1,0 +1,5441 @@
+{
+  "total": 99,
+  "duplicates_sha": 11,
+  "new_unique": 88,
+  "board_paths": [
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_01.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_02.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_03.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_04.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_05.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_06.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_07.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_08.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_09.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_10.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_11.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_12.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_13.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_14.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_15.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_16.jpg",
+    "/home/antigravity/incoming_wetransfer_99/boards_99/board_17.jpg"
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "id": "sel99_01",
+      "filename": "#nightclubs #nightclubdesign #ktvprojects #ktv #6D ktvdesign party partyroom.mp4",
+      "size_bytes": 11734802,
+      "size_mb": 11.19,
+      "sha256": "9beb7f5705b463a53ac333564dead92f6b8863d14a6e4bb45c761b2ebbb55a98",
+      "duplicate_of": null,
+      "duration_sec": 24.93,
+      "width": 1276,
+      "height": 720,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 89.7,
+        "densite_bords": 26.8,
+        "saturation_moy": 142.6,
+        "mouvement_interframe": 48.7,
+        "palette_dominante": [
+          "#0e1a35",
+          "#4a849e",
+          "#282323",
+          "#302a2a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v01.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v01_f0.png",
+        "/tmp/ocr_frames_99/v01_f1.png",
+        "/tmp/ocr_frames_99/v01_f2.png",
+        "/tmp/ocr_frames_99/v01_f3.png",
+        "/tmp/ocr_frames_99/v01_f4.png",
+        "/tmp/ocr_frames_99/v01_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "ee | i lle cm",
+          "| ee | ‘ _—",
+          "WE ie ee",
+          "ae 4 abi — = i",
+          "Hd) ORES | Lar",
+          "1 Sells _",
+          "7 ral a WN: iS N =~",
+          "e a“ =.",
+          "@ ~~ eee ih £ :",
+          "\\ . . ” = J",
+          "Te k= —ar-",
+          "< % -,”- - m~ .7y",
+          "— a i ae P. o",
+          "Tue =",
+          "; / 1 ne _- <= =",
+          ": v wee \\ 5) my",
+          "Ae aoe | 4 /",
+          "ian Ey",
+          "( ' —\\* =N",
+          "; SS = : —. sue",
+          ". Pie: : SS eae I if 4 at \" ~",
+          "ae\" 2 Ll BOOS | | — — ie > 2 i ber iat",
+          "S&S ¥ =: a . r Bes hee an | 4 ay i",
+          "a N's ee",
+          "\"4 cS - a as Py ; py =_ we 4a",
+          "ra *. — i."
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 2,
+      "id": "sel99_02",
+      "filename": "1 command. 15 Parts. 2.7 Million views.Every frame is drawn by code. No camera, no editing app, .mp4",
+      "size_bytes": 1522632,
+      "size_mb": 1.45,
+      "sha256": "3435f7a4384ac1e7a875060d4c4733eb5f066138ed1e45e3511568fa35fcfa0a",
+      "duplicate_of": null,
+      "duration_sec": 22.5,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 35.0,
+        "densite_bords": 9.6,
+        "saturation_moy": 46.0,
+        "mouvement_interframe": 10.5,
+        "palette_dominante": [
+          "#1b1b18",
+          "#1c1b18",
+          "#1b1a16",
+          "#12120f"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v02.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v02_f0.png",
+        "/tmp/ocr_frames_99/v02_f1.png",
+        "/tmp/ocr_frames_99/v02_f2.png",
+        "/tmp/ocr_frames_99/v02_f3.png",
+        "/tmp/ocr_frames_99/v02_f4.png",
+        "/tmp/ocr_frames_99/v02_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "= 3% Your Trainer Arc 0/3",
+          "One skill. Three commands.",
+          "Watch the views.",
+          "/arc-lab-series you wake up",
+          "in the Poké|",
+          "Cy wa en fers (otis (sya) un ft on ep",
+          "a s d f g h j k 1",
+          "z x ¢ v b nm",
+          "123 space return",
+          "— %& Your Trainer Arc 1/3",
+          "every part on a vote.",
+          "& Part 1- ready",
+          "N\\A ARP AMM)",
+          "ANT Wise al Ant",
+          "NAN AA ELRN EY",
+          "Part 1+ Your Trainer Arc",
+          "drawn by code - voted by you",
+          "> 328K views",
+          "= % Your Trainer Arc 3/3",
+          "/arc-lab-series next part. The vote",
+          "said CARRY.",
+          "& Part 3+ ready",
+          "YOU'RE CARRYING",
+          "A WILD PIKACHU.",
+          "Part 3 - Your Trainer Arc",
+          "> 186K views"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 3,
+      "id": "sel99_03",
+      "filename": "75,000 AI agents inside 8GB of RAM 🤯💻AWS and UC Berkeley just open-sourced Infinity (Apache 2..mp4",
+      "size_bytes": 9199333,
+      "size_mb": 8.77,
+      "sha256": "68ecf0d992afb1c927e9ecb3d930c7fe4aab7d0de666db6b4f791b9497ef77ad",
+      "duplicate_of": null,
+      "duration_sec": 65.47,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 13.5,
+        "densite_bords": 9.5,
+        "saturation_moy": 220.7,
+        "mouvement_interframe": 4.9,
+        "palette_dominante": [
+          "#030a16",
+          "#01040f",
+          "#020c19",
+          "#020611"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v03.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v03_f0.png",
+        "/tmp/ocr_frames_99/v03_f1.png",
+        "/tmp/ocr_frames_99/v03_f2.png",
+        "/tmp/ocr_frames_99/v03_f3.png",
+        "/tmp/ocr_frames_99/v03_f4.png",
+        "/tmp/ocr_frames_99/v03_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "ANS INFINITY // CONCURRENCY ENGINE oo:01:16",
+          "[01] CONCURRENCY BREAKTHROUGH",
+          "29,166 AGENTS",
+          "IN JUST 8GB RAM",
+          "29,166 8.0 GB <2MS",
+          "75 ,000 ACTIVE Al",
+          "© ANS INFINETY // CONCURRENCY ENGINE 00:25:96",
+          "[02] THE IDLE conpuTe crrszs",
+          "AGENTS SPEND 90%",
+          "OF TIME WAITING",
+          "BLOCKED we z",
+          "90.0% $$$ PINNED",
+          "RUNNING THE ENTIRE TIVE.",
+          "Aus INFINETY // CONCURRENCY ENGINE 00:46:26",
+          "[03] STATELESS CoROUTINE SLICES",
+          "FLUSH TO DISK",
+          "ZERO RAM WASTED",
+          "EVACUATING ACTIVE MEHORY SLICE",
+          "a ZERO BYTES HELD IN RAM (HIBERNATED)",
+          "100 KB 0.00% 100%",
+          "WITH ZERO MEMORY AND"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 4,
+      "id": "sel99_04",
+      "filename": "A basic earth spell does damage and nothing moves. Ten upgrades later, the ground launches them .mp4",
+      "size_bytes": 4026839,
+      "size_mb": 3.84,
+      "sha256": "0559c612d85b7f5c466d8088e8868bfd395e34a1a92a2dcb22a2629d9d6f70c6",
+      "duplicate_of": null,
+      "duration_sec": 61.77,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 30.5,
+        "densite_bords": 8.1,
+        "saturation_moy": 87.6,
+        "mouvement_interframe": 6.4,
+        "palette_dominante": [
+          "#151721",
+          "#1b1b27",
+          "#0c0e14",
+          "#10141c"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v04.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v04_f0.png",
+        "/tmp/ocr_frames_99/v04_f1.png",
+        "/tmp/ocr_frames_99/v04_f2.png",
+        "/tmp/ocr_frames_99/v04_f3.png",
+        "/tmp/ocr_frames_99/v04_f4.png",
+        "/tmp/ocr_frames_99/v04_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "10 UPGRADES. 1 EARTH SPELL.",
+          "LIKE THIS.",
+          "LEVEL UP AN EARTH SPELL",
+          "SOUND + SHAKE",
+          "ARUMBLE,",
+          "ecoo@®",
+          "AFTERMATH",
+          "CRUMBLES.",
+          "eceoooeo@®"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 5,
+      "id": "sel99_05",
+      "filename": "A beautiful night by the ocean, do you like it 🌊🌙✨#surreal #dreamcore #escapism #hdr #starrysk.mp4",
+      "size_bytes": 4519030,
+      "size_mb": 4.31,
+      "sha256": "5a9b6b2210b71f6c16fbb7af82d6816a90494f59ed2e539a95c96f0ca021b8e3",
+      "duplicate_of": null,
+      "duration_sec": 8.07,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 33.0,
+        "densite_bords": 16.0,
+        "saturation_moy": 169.3,
+        "mouvement_interframe": 7.1,
+        "palette_dominante": [
+          "#111044",
+          "#111122",
+          "#151528",
+          "#111124"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v05.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v05_f0.png",
+        "/tmp/ocr_frames_99/v05_f1.png",
+        "/tmp/ocr_frames_99/v05_f2.png",
+        "/tmp/ocr_frames_99/v05_f3.png",
+        "/tmp/ocr_frames_99/v05_f4.png",
+        "/tmp/ocr_frames_99/v05_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 6,
+      "id": "sel99_06",
+      "filename": "A customer dashboard as a living 3D galaxy- a churn storm turns it red, a click sends a shockwav.mp4",
+      "size_bytes": 1940669,
+      "size_mb": 1.85,
+      "sha256": "f8ed5606817b8e658e4fb695c62bd410864090fbec272aa0dd3a6435575acd82",
+      "duplicate_of": null,
+      "duration_sec": 16.5,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 13.3,
+        "densite_bords": 14.7,
+        "saturation_moy": 77.0,
+        "mouvement_interframe": 2.1,
+        "palette_dominante": [
+          "#000000",
+          "#06060c",
+          "#0f0e14",
+          "#010002"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v06.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v06_f0.png",
+        "/tmp/ocr_frames_99/v06_f1.png",
+        "/tmp/ocr_frames_99/v06_f2.png",
+        "/tmp/ocr_frames_99/v06_f3.png",
+        "/tmp/ocr_frames_99/v06_f4.png",
+        "/tmp/ocr_frames_99/v06_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 7,
+      "id": "sel99_07",
+      "filename": "A frosted sign-in floating on a liquid-chrome field, with a glass blob that chases your cursor. .mp4",
+      "size_bytes": 1678570,
+      "size_mb": 1.6,
+      "sha256": "122aedebc6e948ecdcc3abdaa93f4bcd3bcf663db035031bd2f637eeb8b6b8a5",
+      "duplicate_of": null,
+      "duration_sec": 17.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 31.9,
+        "densite_bords": 19.9,
+        "saturation_moy": 72.8,
+        "mouvement_interframe": 7.3,
+        "palette_dominante": [
+          "#000000",
+          "#605269",
+          "#191221",
+          "#060304"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v07.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v07_f0.png",
+        "/tmp/ocr_frames_99/v07_f1.png",
+        "/tmp/ocr_frames_99/v07_f2.png",
+        "/tmp/ocr_frames_99/v07_f3.png",
+        "/tmp/ocr_frames_99/v07_f4.png",
+        "/tmp/ocr_frames_99/v07_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 8,
+      "id": "sel99_08",
+      "filename": "A glass login card floating in a field of violet shards- Forgot password turns it into an envelo.mp4",
+      "size_bytes": 2948096,
+      "size_mb": 2.81,
+      "sha256": "4a60343569cbc68c9d7e8fd753683ab5626b68adc30ff48e31726e16a7759ac2",
+      "duplicate_of": null,
+      "duration_sec": 16.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 45.1,
+        "densite_bords": 19.9,
+        "saturation_moy": 76.2,
+        "mouvement_interframe": 16.2,
+        "palette_dominante": [
+          "#000000",
+          "#b4b1d5",
+          "#8a66a7",
+          "#050303"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v08.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v08_f0.png",
+        "/tmp/ocr_frames_99/v08_f1.png",
+        "/tmp/ocr_frames_99/v08_f2.png",
+        "/tmp/ocr_frames_99/v08_f3.png",
+        "/tmp/ocr_frames_99/v08_f4.png",
+        "/tmp/ocr_frames_99/v08_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 9,
+      "id": "sel99_09",
+      "filename": "A glass sidebar over a real-time 3D planet- every page jumps through hyperspace to a new world, .mp4",
+      "size_bytes": 1623773,
+      "size_mb": 1.55,
+      "sha256": "8c3f28418471a0955b7843215e325405b14774de95ac0685361f64e662795c9a",
+      "duplicate_of": null,
+      "duration_sec": 16.5,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 23.9,
+        "densite_bords": 15.3,
+        "saturation_moy": 67.7,
+        "mouvement_interframe": 5.8,
+        "palette_dominante": [
+          "#000000",
+          "#0a0a11",
+          "#100b11",
+          "#744941"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v09.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v09_f0.png",
+        "/tmp/ocr_frames_99/v09_f1.png",
+        "/tmp/ocr_frames_99/v09_f2.png",
+        "/tmp/ocr_frames_99/v09_f3.png",
+        "/tmp/ocr_frames_99/v09_f4.png",
+        "/tmp/ocr_frames_99/v09_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 10,
+      "id": "sel99_10",
+      "filename": "A glass tab bar with a liquid notch- every tab flies the camera into its own live 3D world, from.mp4",
+      "size_bytes": 2418356,
+      "size_mb": 2.31,
+      "sha256": "8f495b0eda15549d43384f7a82be4fba0e1dcbdf45b7c2431c05b2b4632b52a2",
+      "duplicate_of": null,
+      "duration_sec": 17.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 17.1,
+        "densite_bords": 16.1,
+        "saturation_moy": 83.3,
+        "mouvement_interframe": 5.7,
+        "palette_dominante": [
+          "#000000",
+          "#0a090f",
+          "#000002",
+          "#07070d"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v10.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v10_f0.png",
+        "/tmp/ocr_frames_99/v10_f1.png",
+        "/tmp/ocr_frames_99/v10_f2.png",
+        "/tmp/ocr_frames_99/v10_f3.png",
+        "/tmp/ocr_frames_99/v10_f4.png",
+        "/tmp/ocr_frames_99/v10_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 11,
+      "id": "sel99_11",
+      "filename": "A particle storm forms a hologram bust, every keystroke glitches it, a wrong key tears it red an.mp4",
+      "size_bytes": 1209804,
+      "size_mb": 1.15,
+      "sha256": "d680234b8da040bc1bbc25ad319e73bc2d3d9555afddbc475e380fdb0c1d1857",
+      "duplicate_of": null,
+      "duration_sec": 16.5,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 22.4,
+        "densite_bords": 15.9,
+        "saturation_moy": 88.2,
+        "mouvement_interframe": 6.3,
+        "palette_dominante": [
+          "#000000",
+          "#05060c",
+          "#12151c",
+          "#000003"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v11.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v11_f0.png",
+        "/tmp/ocr_frames_99/v11_f1.png",
+        "/tmp/ocr_frames_99/v11_f2.png",
+        "/tmp/ocr_frames_99/v11_f3.png",
+        "/tmp/ocr_frames_99/v11_f4.png",
+        "/tmp/ocr_frames_99/v11_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 12,
+      "id": "sel99_12",
+      "filename": "A sidebar built around a crystal spine- light splits into a rainbow through the prism, and every.mp4",
+      "size_bytes": 1409410,
+      "size_mb": 1.34,
+      "sha256": "966fb5e00aa77de4f5129b41d82244d95de5e1cf31e44dbe0445a833e68dc334",
+      "duplicate_of": null,
+      "duration_sec": 17.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 42.0,
+        "densite_bords": 17.9,
+        "saturation_moy": 70.3,
+        "mouvement_interframe": 12.7,
+        "palette_dominante": [
+          "#000000",
+          "#949492",
+          "#050202",
+          "#25172a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v12.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v12_f0.png",
+        "/tmp/ocr_frames_99/v12_f1.png",
+        "/tmp/ocr_frames_99/v12_f2.png",
+        "/tmp/ocr_frames_99/v12_f3.png",
+        "/tmp/ocr_frames_99/v12_f4.png",
+        "/tmp/ocr_frames_99/v12_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 13,
+      "id": "sel99_13",
+      "filename": "A travel planner staged in four live 3D worlds- a dotted globe with flight arcs, a contour-terra.mp4",
+      "size_bytes": 1477855,
+      "size_mb": 1.41,
+      "sha256": "1d520f6af021691aba688ae81f065abdbda086faddfc2da355f02e0984e422ed",
+      "duplicate_of": null,
+      "duration_sec": 17.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 23.5,
+        "densite_bords": 19.3,
+        "saturation_moy": 82.3,
+        "mouvement_interframe": 11.3,
+        "palette_dominante": [
+          "#000000",
+          "#0d0f17",
+          "#3b585a",
+          "#74748a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v13.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v13_f0.png",
+        "/tmp/ocr_frames_99/v13_f1.png",
+        "/tmp/ocr_frames_99/v13_f2.png",
+        "/tmp/ocr_frames_99/v13_f3.png",
+        "/tmp/ocr_frames_99/v13_f4.png",
+        "/tmp/ocr_frames_99/v13_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 14,
+      "id": "sel99_14",
+      "filename": "ASCII art dragon made with AI- the dragon awakens in pure text and code 🐉A celestial dance of t.mp4",
+      "size_bytes": 8303057,
+      "size_mb": 7.92,
+      "sha256": "c4cf00a68613d36a6ce53c89bb393eece69b6a2293d34a2d3d571a0e1029e99c",
+      "duplicate_of": "manifeste_105:res_103",
+      "duration_sec": 17.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 31.6,
+        "densite_bords": 25.6,
+        "saturation_moy": 156.1,
+        "mouvement_interframe": 22.6,
+        "palette_dominante": [
+          "#090c18",
+          "#1e223d",
+          "#0f132b",
+          "#020617"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v14.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 15,
+      "id": "sel99_15",
+      "filename": "Across infinity •••••#digitalart #unrealengine5 #dreamworld #renderlovers #motiongraphics.mp4",
+      "size_bytes": 2914104,
+      "size_mb": 2.78,
+      "sha256": "9c6bffffe491eec97641eb5d0753c958c42cbedfc45a6b342e15936abed5eff5",
+      "duplicate_of": null,
+      "duration_sec": 7.03,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 62.9,
+        "densite_bords": 13.4,
+        "saturation_moy": 192.7,
+        "mouvement_interframe": 19.6,
+        "palette_dominante": [
+          "#00040d",
+          "#316f8f",
+          "#459fbb",
+          "#020f1e"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v15.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v15_f0.png",
+        "/tmp/ocr_frames_99/v15_f1.png",
+        "/tmp/ocr_frames_99/v15_f2.png",
+        "/tmp/ocr_frames_99/v15_f3.png",
+        "/tmp/ocr_frames_99/v15_f4.png",
+        "/tmp/ocr_frames_99/v15_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 16,
+      "id": "sel99_16",
+      "filename": "Amazon is officially entering the open-weight LLM race! 🚀@amazonwebservices just unveiled Amazo.mp4",
+      "size_bytes": 1092598,
+      "size_mb": 1.04,
+      "sha256": "f98d5ab794d99ad07aa6cfd04a3b8239bd0f3cbcb0d0618b311b6c9cf50bd9c0",
+      "duplicate_of": null,
+      "duration_sec": 7.83,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 32.7,
+        "densite_bords": 10.8,
+        "saturation_moy": 183.6,
+        "mouvement_interframe": 19.8,
+        "palette_dominante": [
+          "#01000b",
+          "#090924",
+          "#211836",
+          "#090147"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v16.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v16_f0.png",
+        "/tmp/ocr_frames_99/v16_f1.png",
+        "/tmp/ocr_frames_99/v16_f2.png",
+        "/tmp/ocr_frames_99/v16_f3.png",
+        "/tmp/ocr_frames_99/v16_f4.png",
+        "/tmp/ocr_frames_99/v16_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "POV: watching Amazon launch",
+          "their first open weight LLM #",
+          "oe \\ _—",
+          "® yy",
+          "~’ \\",
+          "—_\"™",
+          "} SWE FMR-Bench . pess@1-0-100",
+          "sst vs open weight models a —andinthe",
+          "eo _ -—™ 7 Ousss —",
+          "mad ————————_— | (a ao",
+          "—— ——____________ a, Ss",
+          "——————_——",
+          "ySparkOpen mm on",
+          "10 ———————_—_ on",
+          "_ He» Wh coe wets —"
+        ],
+        "urls": [],
+        "handles": [
+          "@amazonwebservices"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 17,
+      "id": "sel99_17",
+      "filename": "Amazon recently introduced Ergo, a massive 1.1-trillion-parameter open-weights AI model designed.mp4",
+      "size_bytes": 5112551,
+      "size_mb": 4.88,
+      "sha256": "65edd17872bf416cc14f3e3c53908e64188bde7df7b07a6155142523f19c7dba",
+      "duplicate_of": null,
+      "duration_sec": 31.6,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 32.3,
+        "densite_bords": 12.6,
+        "saturation_moy": 37.4,
+        "mouvement_interframe": 33.7,
+        "palette_dominante": [
+          "#000000",
+          "#090f17",
+          "#090e15",
+          "#010001"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v17.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v17_f0.png",
+        "/tmp/ocr_frames_99/v17_f1.png",
+        "/tmp/ocr_frames_99/v17_f2.png",
+        "/tmp/ocr_frames_99/v17_f3.png",
+        "/tmp/ocr_frames_99/v17_f4.png",
+        "/tmp/ocr_frames_99/v17_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 18,
+      "id": "sel99_18",
+      "filename": "BLUELOCK ANIMATION CAP293 (ANIMATION).mp4",
+      "size_bytes": 18538318,
+      "size_mb": 17.68,
+      "sha256": "44cc17c3bf80d2a7344bf30e794c38ff9424133f96b146254684161f99e615c6",
+      "duplicate_of": "manifeste_105:res_010",
+      "duration_sec": 149.67,
+      "width": 854,
+      "height": 480,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 150.6,
+        "densite_bords": 21.8,
+        "saturation_moy": 58.3,
+        "mouvement_interframe": 100.9,
+        "palette_dominante": [
+          "#000000",
+          "#fdfdfd",
+          "#772f38",
+          "#a777aa"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v18.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 19,
+      "id": "sel99_19",
+      "filename": "Bluelock 293 yoichi isagi Last goal versus PXG.mp4",
+      "size_bytes": 3159125,
+      "size_mb": 3.01,
+      "sha256": "d9641fde86375c8e80e3e9a335cb2a7851473afe5b1b4c561feae9a436a93242",
+      "duplicate_of": "manifeste_105:res_012",
+      "duration_sec": 48.4,
+      "width": 640,
+      "height": 358,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 97.5,
+        "densite_bords": 17.8,
+        "saturation_moy": 21.9,
+        "mouvement_interframe": 47.0,
+        "palette_dominante": [
+          "#000000",
+          "#fef9fc",
+          "#fcfafb",
+          "#b3b8cc"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v19.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 20,
+      "id": "sel99_20",
+      "filename": "CSS blur isn’t glass. This is.Left- backdrop-filter- blur(). Right- a real water surface in WebG.mp4",
+      "size_bytes": 4690301,
+      "size_mb": 4.47,
+      "sha256": "82a9e8c0a945c31eba699dd372a24c99ee56fa174020e60f612a01df98349a7c",
+      "duplicate_of": "manifeste_105:res_104",
+      "duration_sec": 17.2,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 85.1,
+        "densite_bords": 27.3,
+        "saturation_moy": 124.0,
+        "mouvement_interframe": 54.0,
+        "palette_dominante": [
+          "#3d3937",
+          "#b0a598",
+          "#c1beba",
+          "#6b6a6b"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v20.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 21,
+      "id": "sel99_21",
+      "filename": "Claude Fable 5.2 vs Claude Opus 5.5 vs Gemini 4 Carbon vs GPT-6 Astra 🧊Fable 5.2 is the best by.mp4",
+      "size_bytes": 3767185,
+      "size_mb": 3.59,
+      "sha256": "61d1f5b4a664790ec3d9990824aa9f6bb477cbcd4b78b647af8454742295f965",
+      "duplicate_of": null,
+      "duration_sec": 25.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": null,
+      "has_audio": false,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 42.7,
+        "densite_bords": 17.2,
+        "saturation_moy": 99.3,
+        "mouvement_interframe": 14.4,
+        "palette_dominante": [
+          "#000000",
+          "#19395e",
+          "#214063",
+          "#193758"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v21.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v21_f0.png",
+        "/tmp/ocr_frames_99/v21_f1.png",
+        "/tmp/ocr_frames_99/v21_f2.png",
+        "/tmp/ocr_frames_99/v21_f3.png",
+        "/tmp/ocr_frames_99/v21_f4.png",
+        "/tmp/ocr_frames_99/v21_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 22,
+      "id": "sel99_22",
+      "filename": "Claude Fable 5.2 vs Claude Opus 5.5Fable 5.2 nerfed already! Only 3 days after launch! 😱Because.mp4",
+      "size_bytes": 6457825,
+      "size_mb": 6.16,
+      "sha256": "1a2b9ab799b20683e63fa49db5b9dd3103d925e2f1f7ed63677bb7aecba7fe4b",
+      "duplicate_of": null,
+      "duration_sec": 25.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": null,
+      "has_audio": false,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 71.6,
+        "densite_bords": 20.1,
+        "saturation_moy": 103.5,
+        "mouvement_interframe": 40.9,
+        "palette_dominante": [
+          "#404a63",
+          "#3c4a6d",
+          "#43506e",
+          "#050b14"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v22.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v22_f0.png",
+        "/tmp/ocr_frames_99/v22_f1.png",
+        "/tmp/ocr_frames_99/v22_f2.png",
+        "/tmp/ocr_frames_99/v22_f3.png",
+        "/tmp/ocr_frames_99/v22_f4.png",
+        "/tmp/ocr_frames_99/v22_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Claude Fable 5.2 $72.12 4h 50m 58s",
+          "es aie a:",
+          ". vs ls —_",
+          "Claude Opus 5.5 $23.46 4h 52m 56s",
+          ", ee",
+          "a _ ln =",
+          "2 <n eg ee Poa? —-",
+          "—— sehen iti",
+          "i N he a# : . oe",
+          "AT —",
+          "ee Oe) y",
+          "Wf NA 7 .",
+          "| ee N. , ) =",
+          "ae (IN \\\\ 7 ee",
+          "Se Y \\ im”",
+          "~ LF ee",
+          "vs a",
+          "—_ = WZ",
+          "r—-/ — ee |",
+          "— ar",
+          "=. \"“ * . f : i",
+          "= a ee",
+          "_.- = = | 0",
+          "UO —— C= —_ <i",
+          "SSS om,",
+          "<0 . J",
+          "—S py y",
+          "- g Y",
+          "ne v./",
+          "P 2 fm a “| , A “s",
+          ": ()” Yi, js ~",
+          "YY Yo",
+          "a ll"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 23,
+      "id": "sel99_23",
+      "filename": "Claude Opus 5.5 Motion Graphics. Having a lot of fun experimenting with different styles.I’m fin.mp4",
+      "size_bytes": 1148719,
+      "size_mb": 1.1,
+      "sha256": "377553ecf9f539595bab4c6764d6c5763caadee3e291e66f9021bc91d1c69dd2",
+      "duplicate_of": null,
+      "duration_sec": 15.97,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 13.7,
+        "densite_bords": 11.7,
+        "saturation_moy": 56.1,
+        "mouvement_interframe": 2.9,
+        "palette_dominante": [
+          "#000000",
+          "#26190f",
+          "#080c10",
+          "#0c0704"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v23.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v23_f0.png",
+        "/tmp/ocr_frames_99/v23_f1.png",
+        "/tmp/ocr_frames_99/v23_f2.png",
+        "/tmp/ocr_frames_99/v23_f3.png",
+        "/tmp/ocr_frames_99/v23_f4.png",
+        "/tmp/ocr_frames_99/v23_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 24,
+      "id": "sel99_24",
+      "filename": "Claude et ChatGPT peuvent maintenant partager la même mémoire 👇Obsidian vient de sortir ses con.mp4",
+      "size_bytes": 10516286,
+      "size_mb": 10.03,
+      "sha256": "6bb15189a06866b2d0643bcf7a1db7219e17e25edf1dba1f407e4fa1ee98ee4e",
+      "duplicate_of": null,
+      "duration_sec": 46.13,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 52.4,
+        "densite_bords": 20.9,
+        "saturation_moy": 165.3,
+        "mouvement_interframe": 49.0,
+        "palette_dominante": [
+          "#040117",
+          "#0f0824",
+          "#140b1f",
+          "#37273c"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v24.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v24_f0.png",
+        "/tmp/ocr_frames_99/v24_f1.png",
+        "/tmp/ocr_frames_99/v24_f2.png",
+        "/tmp/ocr_frames_99/v24_f3.png",
+        "/tmp/ocr_frames_99/v24_f4.png",
+        "/tmp/ocr_frames_99/v24_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 25,
+      "id": "sel99_25",
+      "filename": "Click Big sale and the reactor fires bolts and confetti while revenue jumps. Orders become orb.mp4",
+      "size_bytes": 1542761,
+      "size_mb": 1.47,
+      "sha256": "7d2c17c7b5137fcb204583a6933e4eaa286d212b3eea1055eb8831a1be30c653",
+      "duplicate_of": null,
+      "duration_sec": 18.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 25.6,
+        "densite_bords": 17.2,
+        "saturation_moy": 82.5,
+        "mouvement_interframe": 6.7,
+        "palette_dominante": [
+          "#000000",
+          "#0d0b18",
+          "#0e0c19",
+          "#0c0a18"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v25.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v25_f0.png",
+        "/tmp/ocr_frames_99/v25_f1.png",
+        "/tmp/ocr_frames_99/v25_f2.png",
+        "/tmp/ocr_frames_99/v25_f3.png",
+        "/tmp/ocr_frames_99/v25_f4.png",
+        "/tmp/ocr_frames_99/v25_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 26,
+      "id": "sel99_26",
+      "filename": "Comente “NJP”#inteligenciaartificial.mp4",
+      "size_bytes": 4878681,
+      "size_mb": 4.65,
+      "sha256": "039be42cce58d2172497cb12b680b843aa874a30e19a5f745ee3a76fb31fb1e6",
+      "duplicate_of": null,
+      "duration_sec": 37.67,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 45.4,
+        "densite_bords": 14.6,
+        "saturation_moy": 67.7,
+        "mouvement_interframe": 25.7,
+        "palette_dominante": [
+          "#000000",
+          "#111114",
+          "#0b0f17",
+          "#212023"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v26.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v26_f0.png",
+        "/tmp/ocr_frames_99/v26_f1.png",
+        "/tmp/ocr_frames_99/v26_f2.png",
+        "/tmp/ocr_frames_99/v26_f3.png",
+        "/tmp/ocr_frames_99/v26_f4.png",
+        "/tmp/ocr_frames_99/v26_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Nas - —== J",
+          "r j — a",
+          "” NG CGD aunt \\ f",
+          "Greft » v0?",
+          "“ €) GitHub",
+          "ft oFJ]IX0",
+          "oN }",
+          "ies a Agency Agents",
+          "Codebase Memory Agency Agents",
+          "github que estao",
+          "SEBO a",
+          "(3/4) “ ene éa tat",
+          "eo Mab.",
+          "“CT e bee.",
+          "Codebase Memory MCP",
+          "%*& 45,9 mil - MIT",
+          "Transforma 0 repositério num",
+          "grafo de conhecimento pro agente",
+          "codebase memory",
+          "J N ,",
+          ")& > Dashboard",
+          "gents",
+          "3 232 246",
+          "ped nl ae",
+          "== Com 232 © san",
+          "& = { = ."
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 27,
+      "id": "sel99_27",
+      "filename": "Comment ANIMATE and Ill send you every prompt10 more animation styles, every one made with a si.mp4",
+      "size_bytes": 3752343,
+      "size_mb": 3.58,
+      "sha256": "4ba7773fb46a3578e581e80ffc3d68acea0d30ca0fa7c49fa4c249aa2289bda7",
+      "duplicate_of": null,
+      "duration_sec": 17.83,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 59.7,
+        "densite_bords": 13.5,
+        "saturation_moy": 152.5,
+        "mouvement_interframe": 22.2,
+        "palette_dominante": [
+          "#25150b",
+          "#24140b",
+          "#2e190e",
+          "#151215"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v27.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v27_f0.png",
+        "/tmp/ocr_frames_99/v27_f1.png",
+        "/tmp/ocr_frames_99/v27_f2.png",
+        "/tmp/ocr_frames_99/v27_f3.png",
+        "/tmp/ocr_frames_99/v27_f4.png",
+        "/tmp/ocr_frames_99/v27_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "10 CLAUDE",
+          "Animation styl",
+          "THAT WENT VIRAL",
+          "lie =I",
+          "01 GLOBE ARCS iad ‘22",
+          "2. sa",
+          "05 *. >",
+          "07 Yj",
+          "hg ; Sea aml",
+          "Mee i pips a ai",
+          "Ir =i",
+          "@1 GLOBE ARCS",
+          "@2 DEEP TIME",
+          "@3 3D MAP ROUTE",
+          "04 CARD FLIP",
+          "05 HOLOGRAM et 1g Pee |",
+          "“I Sf < og bs 4",
+          "06 N gy",
+          "07 \\ Fue",
+          "P an ae",
+          "2 i is sz Beate al",
+          "Ir 71",
+          "02 DEEP TIME Orbe One",
+          "@4 CARD FLIP ee",
+          "| + 360°",
+          "05 HOLOGRAM _",
+          "06 STAT CHART |",
+          "@7 INK DOODLE eC —",
+          "08 TURNTABLE",
+          "ey ee",
+          "Mite ey Ee 7 epee -",
+          "jy 1 2 one cea ‘"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 28,
+      "id": "sel99_28",
+      "filename": "Comment ROCKET for all 10 prompts.One rocket launch made with Claude in ten animation styles, .mp4",
+      "size_bytes": 2244665,
+      "size_mb": 2.14,
+      "sha256": "19db710ef9ce658edaae6aa913b0f844876869958fd0754c761e7fade747f7eb",
+      "duplicate_of": null,
+      "duration_sec": 20.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 55.2,
+        "densite_bords": 15.4,
+        "saturation_moy": 152.6,
+        "mouvement_interframe": 21.5,
+        "palette_dominante": [
+          "#070b1f",
+          "#0b112b",
+          "#0f1632",
+          "#0f1631"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v28.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v28_f0.png",
+        "/tmp/ocr_frames_99/v28_f1.png",
+        "/tmp/ocr_frames_99/v28_f2.png",
+        "/tmp/ocr_frames_99/v28_f3.png",
+        "/tmp/ocr_frames_99/v28_f4.png",
+        "/tmp/ocr_frames_99/v28_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "10 Claude* »",
+          "Animation styles",
+          "1) Watercolor",
+          "6) —",
+          "7 Kr ;",
+          "8) | 1",
+          "9) KY.",
+          "10) ro |e",
+          "Watercolor",
+          "Rocket lifts off ~",
+          "Comment for all 10 prompts <7)",
+          "10 Claude -",
+          "BN) Nest",
+          "3) Isometric",
+          "4) Blueprint 7",
+          "x =e a _",
+          "6) ; say a",
+          "—AT .",
+          "9) Ss —",
+          "(0) rm rs",
+          "Blueprint",
+          "2) Mosaic",
+          "3) Isometric ;",
+          "4) Blueprint",
+          "5) Ink-Wash",
+          "6) Paper- (\\",
+          "per-Cutout fo]",
+          "7) Pixel-Art",
+          ": NJ",
+          "8) Three.js-3D | al tN 1",
+          "9) Claymation",
+          "(oS Te <= Sat",
+          "10) Neon-Synth (ies ; eO))",
+          "Neon-Synth"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 29,
+      "id": "sel99_29",
+      "filename": "Comment TOKYO and Ill send you the full prompt for free.⠀Top- the grey Blender previz. Middle.mp4",
+      "size_bytes": 3376242,
+      "size_mb": 3.22,
+      "sha256": "31c86ecf5c97b3a1271613d1259e22128cdae36519de89e3dbca185f02aed9f4",
+      "duplicate_of": null,
+      "duration_sec": 15.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 57.6,
+        "densite_bords": 25.5,
+        "saturation_moy": 42.1,
+        "mouvement_interframe": 21.7,
+        "palette_dominante": [
+          "#727071",
+          "#020203",
+          "#4e4948",
+          "#242021"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v29.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v29_f0.png",
+        "/tmp/ocr_frames_99/v29_f1.png",
+        "/tmp/ocr_frames_99/v29_f2.png",
+        "/tmp/ocr_frames_99/v29_f3.png",
+        "/tmp/ocr_frames_99/v29_f4.png",
+        "/tmp/ocr_frames_99/v29_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "MAGI-2 = INSANE &",
+          "| BLENDER the onlyinput :",
+          "es |",
+          "[a | |! |)",
+          "CEES 18 reste or 1080p Pi ii =",
+          "eT pee 2",
+          "4 J I ' aio",
+          "ua = a",
+          "[ SEEDANCE?.5 ] Mleredts for 1080p 7 st Pa",
+          "| me ¢",
+          "a ae",
+          "BLENDER the only input i | 1 eG",
+          "|| We, at =",
+          "F oy sect",
+          "rE 14S credits or 1080p rit} , P A",
+          "a pinky Ee a",
+          "—at ' ” '",
+          "Pasi }",
+          "[se=ance 2s OScredits for 1080p :",
+          "i“ ,",
+          "EEED the ony input el i= —_—aan",
+          "[ae \\",
+          "al a |",
+          "\"= : 7 — =",
+          "oo te for 1080p",
+          "(Pe => &",
+          "SEEDANCE 2.5 | 179 credits for 1080p !",
+          "- : SS ‘",
+          ", -_."
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 30,
+      "id": "sel99_30",
+      "filename": "Comment “CLAUDE” and I’ll send you the link + prompt🏡❤️HOW TO USE IT IN CLAUDE👇#realestatemark.mp4",
+      "size_bytes": 7753458,
+      "size_mb": 7.39,
+      "sha256": "649387583d7ff1b986096aebd6dccc4374514ddba01f6d1c16f6f737ae92b743",
+      "duplicate_of": null,
+      "duration_sec": 40.43,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 128.4,
+        "densite_bords": 17.2,
+        "saturation_moy": 68.6,
+        "mouvement_interframe": 64.4,
+        "palette_dominante": [
+          "#725c37",
+          "#513912",
+          "#231614",
+          "#a0a2ad"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v30.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v30_f0.png",
+        "/tmp/ocr_frames_99/v30_f1.png",
+        "/tmp/ocr_frames_99/v30_f2.png",
+        "/tmp/ocr_frames_99/v30_f3.png",
+        "/tmp/ocr_frames_99/v30_f4.png",
+        "/tmp/ocr_frames_99/v30_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Wtf Claude??* ci)",
+          "‘RealiEstate",
+          "\\ <a",
+          "' >a",
+          "ugin_015Fx3qRJ2MtUGHhyKob4RJZ",
+          "< Plugins",
+          "Shortyedit",
+          "Custom connector + mep.shortyedit.com",
+          "Overview Permissions.",
+          "Connectors",
+          "Connector URL https://mcp.shortyedit.com/mep Q",
+          "Interactive tools add_background_music, add_footage",
+          "analysis_capabilities, analyze_audio,",
+          "analyze_reference, apply_blob_tracke",
+          "Read-only tools account_status",
+          "Show all 69",
+          "N eal 7 >",
+          "i ——— eee",
+          "auee oes",
+          "am } :",
+          "+s . w",
+          "e TR 7’ el ew ‘ -"
+        ],
+        "urls": [
+          "https://mcp.shortyedit.com/mep"
+        ],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 31,
+      "id": "sel99_31",
+      "filename": "Comment “DATA” and I’ll drop you the link to use it.Speed was never why scrapers fail.They get b.mp4",
+      "size_bytes": 2768839,
+      "size_mb": 2.64,
+      "sha256": "e63b8b41f210f7906abf33c0a35f082dc8ee0b367ad90d0db0fd53ffec62b947",
+      "duplicate_of": null,
+      "duration_sec": 24.47,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 105.0,
+        "densite_bords": 12.1,
+        "saturation_moy": 78.0,
+        "mouvement_interframe": 134.1,
+        "palette_dominante": [
+          "#fbfbfb",
+          "#121212",
+          "#efefea",
+          "#0f1319"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v31.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v31_f0.png",
+        "/tmp/ocr_frames_99/v31_f1.png",
+        "/tmp/ocr_frames_99/v31_f2.png",
+        "/tmp/ocr_frames_99/v31_f3.png",
+        "/tmp/ocr_frames_99/v31_f4.png",
+        "/tmp/ocr_frames_99/v31_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Scrapling",
+          "* 70,998 *",
+          "is over",
+          "\" Ay \\§",
+          "©. ‘",
+          "oa _— a",
+          "! » . od",
+          "; —— .",
+          "I” i =",
+          "ae” Gr, \" N ¢ x",
+          "a ma kN",
+          "4 ‘2 es",
+          "ie” Not Y",
+          "ey \" = ~~",
+          "4 : ta L",
+          ": spa > 4",
+          "~ . ae \"4",
+          "% b ™ ¥ a;",
+          "not even",
+          "rs -",
+          "a Di",
+          "sing built-in storage, Al, and compute primitives.",
+          "inage KV stores, and more.",
+          "kv_namespace_create kv_namespace_delete",
+          "workers. get.» JUST plug in into.",
+          "2_bucket_delete di_databases_list",
+          "et di_database_query hyperdrive_configs_list",
+          "yerdrive_config_get hyperdrive_config_edit",
+          "onnector URL",
+          "‘tps://bindings.mcp.cloudflare.com/mcp"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 32,
+      "id": "sel99_32",
+      "filename": "Commente AGENTS et je tenvoie le lien du repo.Tous les milliardaires de la planète se sont mi.mp4",
+      "size_bytes": 3928338,
+      "size_mb": 3.75,
+      "sha256": "5f89796d360def1cda166efff0af45738750a3d4e7fd33caa849d72a691adb89",
+      "duplicate_of": null,
+      "duration_sec": 45.08,
+      "width": 720,
+      "height": 1280,
+      "fps": 25.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 160.4,
+        "densite_bords": 14.6,
+        "saturation_moy": 45.2,
+        "mouvement_interframe": 105.3,
+        "palette_dominante": [
+          "#fcfcfc",
+          "#eee6db",
+          "#fcfcfb",
+          "#0f1010"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v32.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v32_f0.png",
+        "/tmp/ocr_frames_99/v32_f1.png",
+        "/tmp/ocr_frames_99/v32_f2.png",
+        "/tmp/ocr_frames_99/v32_f3.png",
+        "/tmp/ocr_frames_99/v32_f4.png",
+        "/tmp/ocr_frames_99/v32_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "ee \\e",
+          "n Ae % P",
+          ", 4 4",
+          "') -.",
+          "an ji»",
+          "RAMS",
+          "Y Directeur général",
+          "Marketing CTO",
+          "© _ Directeur marketing (Directeur |",
+          "ton CEO,",
+          "e CEO CTO",
+          "Directeur général Directeur technique",
+          "Développeurs Marketing",
+          "ils codent Directeur marketing",
+          "> $ oO",
+          "Montn spena Pend",
+          "Unlimited budget 0 sta",
+          "Combien chacun coite",
+          "ago ®)_make sure the dashboard blocks a",
+          "et tu gardes"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 33,
+      "id": "sel99_33",
+      "filename": "Commente GUIDE et je tenvoie mon guide pour installer ces 10 dépôts avec Claude Code.Jolt Physi.mp4",
+      "size_bytes": 8802827,
+      "size_mb": 8.4,
+      "sha256": "10fbbfc20f023079b4ebf6fd30d7e1b6bdd344d4493f3af4a4e890c5b7dbd9a7",
+      "duplicate_of": null,
+      "duration_sec": 57.4,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 171.4,
+        "densite_bords": 21.3,
+        "saturation_moy": 35.7,
+        "mouvement_interframe": 37.6,
+        "palette_dominante": [
+          "#f1ebe1",
+          "#321b2f",
+          "#161717",
+          "#393633"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v33.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v33_f0.png",
+        "/tmp/ocr_frames_99/v33_f1.png",
+        "/tmp/ocr_frames_99/v33_f2.png",
+        "/tmp/ocr_frames_99/v33_f3.png",
+        "/tmp/ocr_frames_99/v33_f4.png",
+        "/tmp/ocr_frames_99/v33_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "recastnavigation meshoptimizer bgfx",
+          "Effekseer JoltPhysics",
+          "godot_voxel Terrain3D",
+          "© ¢ @",
+          "FastNoise2 material-maker 0zz-animation",
+          "Github*.y)\"",
+          "oats wv",
+          "_| 4 i",
+          "= a Wi >» ' ]",
+          "pi ae ed Uk",
+          "» — |",
+          "‘) -",
+          "i 2) LA,",
+          "| ~~) , |",
+          ", 7 ’ !",
+          "= <r",
+          "v . \\ A i",
+          "(4 f ) l\\|",
+          "@ ; eth",
+          "ia Rodzill4 / ey",
+          "USS material-maker Public",
+          "A procedural textures authoring and 3D model",
+          "painting tool based on the Godot game engine",
+          "textures godot-engine",
+          "@GDscript 8 MIT license",
+          "= wW Star 63k +",
+          "wy &",
+          "less a",
+          "|| j",
+          ". Baw",
+          "SS We \\ | |",
+          "rae > \"A = | \\",
+          "vy 4 rN A Uk _",
+          "= N ‘y |",
+          "y ) l\\|"
+        ],
+        "urls": [],
+        "handles": [
+          "@GDscript"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 34,
+      "id": "sel99_34",
+      "filename": "Commente PLUGINS et je tenvoie les 30 liens.Les 30 meilleurs plugins Claude sur GitHub en ce .mp4",
+      "size_bytes": 3834070,
+      "size_mb": 3.66,
+      "sha256": "e79e74e6d7b79d878ecb1fcfd7bbe98aef06f64bc47f7e48e63c44557e6b5cb0",
+      "duplicate_of": null,
+      "duration_sec": 50.97,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 202.0,
+        "densite_bords": 19.3,
+        "saturation_moy": 57.4,
+        "mouvement_interframe": 46.2,
+        "palette_dominante": [
+          "#12a07c",
+          "#ffffff",
+          "#f2eadd",
+          "#f3ebe0"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v34.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v34_f0.png",
+        "/tmp/ocr_frames_99/v34_f1.png",
+        "/tmp/ocr_frames_99/v34_f2.png",
+        "/tmp/ocr_frames_99/v34_f3.png",
+        "/tmp/ocr_frames_99/v34_f4.png",
+        "/tmp/ocr_frames_99/v34_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "tes 30 meilleurs",
+          "plugins ° Claude",
+          "feceseo0ese",
+          "O58 265° 000",
+          "(ANY a 5",
+          "©@3e0 ,O6 2",
+          "MEILLEURS PLUGINS",
+          "% ry",
+          "> e ” =a re -",
+          "i 7 Ye",
+          "4 5 ? oe",
+          "— ; .",
+          "11/30 eneeseeenee",
+          "Chercher et comprendre",
+          "Graphify",
+          "Transforme ton code en carte",
+          "a Agent Reach",
+          "SF claude lit Reddit, X et YouTube",
+          "Understand Anything",
+          "La visite guidée de n'importe quel projet",
+          "> Last 30 Days",
+          "Se Ce qui s'est dit ce mois-ci",
+          "© Career Ops m4",
+          "career-ops-hq/career-ops",
+          "Trouve des offres, adapte ton CV",
+          "PASM CLOM le lal",
+          "Ecriture et vidéo",
+          "AN) Skills by Anthropic",
+          "Les skills officiels d’Anthropic",
+          "OpenMontage 26",
+          "OpenMontageinc/OpenMontage",
+          "Ton IA devient un studio vidéo"
+        ],
+        "urls": [],
+        "handles": [
+          "@3e0"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 35,
+      "id": "sel99_35",
+      "filename": "Contrôle tes vidéos IA comme un réalisateur, sans maîtriser Blender ! 🤯Arrête de laisser lIA d.mp4",
+      "size_bytes": 6310545,
+      "size_mb": 6.02,
+      "sha256": "38d25c04f446c2673534174668f81d5f1fa277a4c03ae94054bfbb0ad4f04751",
+      "duplicate_of": null,
+      "duration_sec": 49.9,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 98.6,
+        "densite_bords": 14.3,
+        "saturation_moy": 67.8,
+        "mouvement_interframe": 98.7,
+        "palette_dominante": [
+          "#0f1014",
+          "#436a9f",
+          "#fbfbfb",
+          "#090d1b"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v35.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v35_f0.png",
+        "/tmp/ocr_frames_99/v35_f1.png",
+        "/tmp/ocr_frames_99/v35_f2.png",
+        "/tmp/ocr_frames_99/v35_f3.png",
+        "/tmp/ocr_frames_99/v35_f4.png",
+        "/tmp/ocr_frames_99/v35_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "@ maci-2 ¢ ‘",
+          "NS -",
+          "a ( 7",
+          "© BLENDER",
+          "7 r de comtréter",
+          "Boss",
+          "va a. ©)",
+          "Que veux-tu créer |",
+          "Crée une scéne de 12 secondes dans Blender",
+          "que je pourrai utiliser comme vidéo de référence",
+          "pour MAGI-2. Format vertical 9:16. Un petit avion",
+          "blanc vole au-dessus de canyons rouges. Un",
+          "homme en sweat aca",
+          "© Blender Opus 5.5",
+          "leo Edit Video",
+          "s and falls into a skydive. \\",
+          "> camera and timing of Video",
+          "Ss New 5s",
+          "‘nerations 2 left e@",
+          "metsg 050",
+          "Generate 412.5"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 36,
+      "id": "sel99_36",
+      "filename": "Day18+19+20 Probably the most complex TouchDesigner project we have ever made. 🧠Reconstructed a.mp4",
+      "size_bytes": 5313382,
+      "size_mb": 5.07,
+      "sha256": "9393c5e37146964a77dc369c4add36ba2f402a429eed1eda3812f88947bdbe94",
+      "duplicate_of": null,
+      "duration_sec": 42.73,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 56.4,
+        "densite_bords": 21.2,
+        "saturation_moy": 25.6,
+        "mouvement_interframe": 45.3,
+        "palette_dominante": [
+          "#000000",
+          "#030406",
+          "#655754",
+          "#d9d6d2"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v36.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v36_f0.png",
+        "/tmp/ocr_frames_99/v36_f1.png",
+        "/tmp/ocr_frames_99/v36_f2.png",
+        "/tmp/ocr_frames_99/v36_f3.png",
+        "/tmp/ocr_frames_99/v36_f4.png",
+        "/tmp/ocr_frames_99/v36_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Gm Sree. Loe",
+          ") 6 8 6 ’ Le Regions _R insu (gross prosy)",
+          "ray Case Reemamaen",
+          "ss S oy .",
+          "de Lf ==",
+          "re 7 ee",
+          "S22) E>) >) ioe",
+          "ont S = Se >",
+          "| x 2 | SS |",
+          "a4 Ss \\h eee",
+          "Me _00:00:01:12 72 (iain Eas =",
+          "Cony Ea",
+          "V% Lm» yu Happy 0.00 0.07 0.23 Misa 0.12",
+          "{ ab & ASD Fay geared hel",
+          "e000 fee",
+          "6 a Pe",
+          "a Ete ONS 7»",
+          "y ‘ = Seif MSR B08, kon sen",
+          "MRI brain slices are",
+          "based on the MNI-",
+          "ICBM2009c template and",
+          "CerebrA anatomical",
+          "atlas, enabling precise",
+          "visualization of different",
+          "brain regions (Manera et",
+          "al., 2020)."
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 37,
+      "id": "sel99_37",
+      "filename": "Design concept- bringing coastal observation to life. 🌊Saltmere’s design draws inspiration from.mp4",
+      "size_bytes": 5999153,
+      "size_mb": 5.72,
+      "sha256": "a1115f3dce96c237311dc7d0a40446c3b094d980ff9c14d22adbc9551b3baa8b",
+      "duplicate_of": null,
+      "duration_sec": 59.0,
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 29.9,
+        "densite_bords": 13.2,
+        "saturation_moy": 59.2,
+        "mouvement_interframe": 19.4,
+        "palette_dominante": [
+          "#090909",
+          "#0b0b0e",
+          "#0d0e14",
+          "#0d0e12"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v37.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v37_f0.png",
+        "/tmp/ocr_frames_99/v37_f1.png",
+        "/tmp/ocr_frames_99/v37_f2.png",
+        "/tmp/ocr_frames_99/v37_f3.png",
+        "/tmp/ocr_frames_99/v37_f4.png",
+        "/tmp/ocr_frames_99/v37_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 38,
+      "id": "sel99_38",
+      "filename": "Digital Rain Ring#jewelry #ring #contemporaryart #design #wearableart.mp4",
+      "size_bytes": 438484,
+      "size_mb": 0.42,
+      "sha256": "67da95bb8278771dbeeba480a3d9620a1fbaa79dd3855d0d8400dcdb71c02537",
+      "duplicate_of": null,
+      "duration_sec": 9.63,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 109.8,
+        "densite_bords": 9.2,
+        "saturation_moy": 47.1,
+        "mouvement_interframe": 1.5,
+        "palette_dominante": [
+          "#5a524a",
+          "#53463d",
+          "#54463d",
+          "#89736b"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v38.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v38_f0.png",
+        "/tmp/ocr_frames_99/v38_f1.png",
+        "/tmp/ocr_frames_99/v38_f2.png",
+        "/tmp/ocr_frames_99/v38_f3.png",
+        "/tmp/ocr_frames_99/v38_f4.png",
+        "/tmp/ocr_frames_99/v38_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "y < ——",
+          "Digital Rain Ring",
+          "| — |",
+          "bh 2"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 39,
+      "id": "sel99_39",
+      "filename": "Dont find time to post recently so here is a quick video of Volute rendered in Soleil. Volute i.mp4",
+      "size_bytes": 5106084,
+      "size_mb": 4.87,
+      "sha256": "6a5c5b90f0312b3d48ad4622faf2c1cad48146c21e84a9235cdc5e8397e3f5a1",
+      "duplicate_of": null,
+      "duration_sec": 44.73,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 43.1,
+        "densite_bords": 9.8,
+        "saturation_moy": 95.7,
+        "mouvement_interframe": 15.2,
+        "palette_dominante": [
+          "#0e070a",
+          "#080507",
+          "#1b0f12",
+          "#191013"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v39.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v39_f0.png",
+        "/tmp/ocr_frames_99/v39_f1.png",
+        "/tmp/ocr_frames_99/v39_f2.png",
+        "/tmp/ocr_frames_99/v39_f3.png",
+        "/tmp/ocr_frames_99/v39_f4.png",
+        "/tmp/ocr_frames_99/v39_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "o™ , «",
+          "Ro ¥",
+          ", a ae",
+          "ae a” |",
+          "io SS e",
+          "a ae ' :",
+          "‘ --_ ae N",
+          ".- < e",
+          "\"Se; eee |)",
+          "e i.",
+          "fon £",
+          "a ee \\",
+          "= § d",
+          "’ \\ eM"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 40,
+      "id": "sel99_40",
+      "filename": "Every keystroke is a hammer blow on a shield- a weak password cracks it red, a strong one turns .mp4",
+      "size_bytes": 1472491,
+      "size_mb": 1.4,
+      "sha256": "f9737bdbb842f63c245bc5a417c40a3106b66ed6f832ca041d6c7f586dce532f",
+      "duplicate_of": null,
+      "duration_sec": 17.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 38.0,
+        "densite_bords": 18.1,
+        "saturation_moy": 66.8,
+        "mouvement_interframe": 11.0,
+        "palette_dominante": [
+          "#000000",
+          "#131017",
+          "#16151b",
+          "#676f65"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v40.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v40_f0.png",
+        "/tmp/ocr_frames_99/v40_f1.png",
+        "/tmp/ocr_frames_99/v40_f2.png",
+        "/tmp/ocr_frames_99/v40_f3.png",
+        "/tmp/ocr_frames_99/v40_f4.png",
+        "/tmp/ocr_frames_99/v40_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 41,
+      "id": "sel99_41",
+      "filename": "Every release like this is a genuine win for the opensource community, I’m literally so happy th.mp4",
+      "size_bytes": 8965175,
+      "size_mb": 8.55,
+      "sha256": "42702c8f2207f4e4e92d1b0ccbfc802661a0cd1f5bb043d8c0821325f47044b6",
+      "duplicate_of": null,
+      "duration_sec": 34.17,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 88.9,
+        "densite_bords": 17.4,
+        "saturation_moy": 115.5,
+        "mouvement_interframe": 98.2,
+        "palette_dominante": [
+          "#010002",
+          "#08050b",
+          "#7b7c89",
+          "#1b1519"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v41.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v41_f0.png",
+        "/tmp/ocr_frames_99/v41_f1.png",
+        "/tmp/ocr_frames_99/v41_f2.png",
+        "/tmp/ocr_frames_99/v41_f3.png",
+        "/tmp/ocr_frames_99/v41_f4.png",
+        "/tmp/ocr_frames_99/v41_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 42,
+      "id": "sel99_42",
+      "filename": "Fable 5.2 + @arcads_ai MCP is impressiveThis is what Claude Code can build with Blender and Seed.mp4",
+      "size_bytes": 6472924,
+      "size_mb": 6.17,
+      "sha256": "0727ec1e05a98cb4979574b21db15a8d76cf784b6c1a2907735e6f09c447f0cc",
+      "duplicate_of": null,
+      "duration_sec": 29.92,
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 72.8,
+        "densite_bords": 20.0,
+        "saturation_moy": 47.1,
+        "mouvement_interframe": 31.5,
+        "palette_dominante": [
+          "#000000",
+          "#8f807f",
+          "#705c57",
+          "#c4b3b3"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v42.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v42_f0.png",
+        "/tmp/ocr_frames_99/v42_f1.png",
+        "/tmp/ocr_frames_99/v42_f2.png",
+        "/tmp/ocr_frames_99/v42_f3.png",
+        "/tmp/ocr_frames_99/v42_f4.png",
+        "/tmp/ocr_frames_99/v42_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "_ Fi",
+          "al, 4 Be AN ;",
+          "Sees He MER i az —_",
+          "SEEDANCE 2.5",
+          "Sr belay | Fa: :",
+          "ean =. sf eae \\s",
+          ": omy 5 y ay pee ES E a : . .",
+          "via #4 arcads MCP",
+          "\\s of a. =",
+          ": tal aL a —| _ mee",
+          "ee SS aie",
+          "SS f —",
+          "via 4: arcads MCP",
+          "aoe =",
+          "=e emes| Gane leoe Ay itgsecee",
+          "Set mee it ine",
+          "; < tate poly",
+          "—<<=F- \\Q /",
+          "— SS e",
+          "= —<—— |",
+          "a / iv = “="
+        ],
+        "urls": [],
+        "handles": [
+          "@arcads_ai"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 43,
+      "id": "sel99_43",
+      "filename": "Fable 5.2 vs GPT-6.2 Astra vs Opus 5.5 vs GPT-6.2 Sol 🌋Astra vs Fable 5.2 was really hard to pi.mp4",
+      "size_bytes": 3776135,
+      "size_mb": 3.6,
+      "sha256": "7cbb05539ec206417900f694873501433b610fcec20e346a211967984382333e",
+      "duplicate_of": null,
+      "duration_sec": 25.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": null,
+      "has_audio": false,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 32.7,
+        "densite_bords": 13.8,
+        "saturation_moy": 83.9,
+        "mouvement_interframe": 15.4,
+        "palette_dominante": [
+          "#000000",
+          "#171927",
+          "#191b29",
+          "#181a28"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v43.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v43_f0.png",
+        "/tmp/ocr_frames_99/v43_f1.png",
+        "/tmp/ocr_frames_99/v43_f2.png",
+        "/tmp/ocr_frames_99/v43_f3.png",
+        "/tmp/ocr_frames_99/v43_f4.png",
+        "/tmp/ocr_frames_99/v43_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Fable 5.2 GPT-6.2-Astra",
+          "$41.11 2h42m27s $10.19 ~43m 54s",
+          "—_——s i",
+          "— ; aN .",
+          "= SE 3/ SS",
+          "\\ i a a Pint",
+          "i th ae ene",
+          "r Mel >. Se",
+          "= g Aime. a >",
+          "Opus 5.5 “* GPT-6.2-Sol",
+          "$32.46 3h42m52s $2.99 = 44m 4s",
+          "> see = ts =",
+          "re \" a rh *",
+          "‘ ae",
+          "} lie 4 be “ -",
+          "lip j ’ =a\"",
+          "me If » fA “ih 4y",
+          "eee a",
+          "Opus 5.5 GPT-6.2-Sol",
+          "¢ 3 < :",
+          "a Ni",
+          "\\ q |",
+          "\\ a a",
+          "a ‘em",
+          "— 2)",
+          "aa =",
+          "=\" 0",
+          "sere Pol .",
+          "—_ w=",
+          "ge ¢",
+          "Ml Ba",
+          "\\ j 7",
+          "5 tee",
+          "nee _ s"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 44,
+      "id": "sel99_44",
+      "filename": "Five shader planets ride a tilted orbit as a navigation rail. Hit Next or drag and the orbit swi.mp4",
+      "size_bytes": 1300825,
+      "size_mb": 1.24,
+      "sha256": "2f5da0bc25e1fa7922482403cfe542927fbd3029b3aa3fbc363851c88ee6c416",
+      "duplicate_of": null,
+      "duration_sec": 17.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 18.3,
+        "densite_bords": 17.5,
+        "saturation_moy": 58.2,
+        "mouvement_interframe": 2.9,
+        "palette_dominante": [
+          "#000000",
+          "#08070e",
+          "#020001",
+          "#251c24"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v44.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v44_f0.png",
+        "/tmp/ocr_frames_99/v44_f1.png",
+        "/tmp/ocr_frames_99/v44_f2.png",
+        "/tmp/ocr_frames_99/v44_f3.png",
+        "/tmp/ocr_frames_99/v44_f4.png",
+        "/tmp/ocr_frames_99/v44_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 45,
+      "id": "sel99_45",
+      "filename": "GPT-6.2 Astra vs Fable 5.2 vs Opus 5.5 vs GPT-6.2 Sol 🌊Its always kind of hard to create real .mp4",
+      "size_bytes": 5277370,
+      "size_mb": 5.03,
+      "sha256": "0bec9203c0b923c797c1c895a1fa78ac34cb51fed0a9e263c54a720d0defca93",
+      "duplicate_of": null,
+      "duration_sec": 25.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": null,
+      "has_audio": false,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 65.8,
+        "densite_bords": 15.7,
+        "saturation_moy": 81.3,
+        "mouvement_interframe": 17.0,
+        "palette_dominante": [
+          "#000000",
+          "#37666a",
+          "#1b5e63",
+          "#376264"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v45.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v45_f0.png",
+        "/tmp/ocr_frames_99/v45_f1.png",
+        "/tmp/ocr_frames_99/v45_f2.png",
+        "/tmp/ocr_frames_99/v45_f3.png",
+        "/tmp/ocr_frames_99/v45_f4.png",
+        "/tmp/ocr_frames_99/v45_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "GPT-6.2-Astra Fable 5.2",
+          "$12.52 46m54s $74.26 2h7m57s",
+          "a ae ye",
+          "= <a a",
+          "= eH ee",
+          "~ ‘ j > a AWS SES",
+          "= vs = =",
+          "Opus 5.5 GPT-6.2-Sol",
+          "$34.51 2h43m25s $3.26 39m 54s",
+          "coma ze",
+          "zm <—ve",
+          "F rs",
+          "cag Le",
+          "ri Was",
+          "FZ) : ~ a 4 ;",
+          "= ve",
+          "ug why",
+          "4 en i",
+          "Z4 - oi ——_",
+          "a if * ¥ ames",
+          "ya “oes",
+          "SSS e) 2",
+          "C—O —",
+          "a —— ta",
+          "accel",
+          "—}y es J",
+          "ug pe =",
+          "é <LBe —",
+          "Ss _——, -",
+          "i lie —_ *"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 46,
+      "id": "sel99_46",
+      "filename": "GPT-6.2 Astra vs Fable 5.2 🌊The movement of the stingray is incredible! 😱Even in Three.js. Im.mp4",
+      "size_bytes": 7593242,
+      "size_mb": 7.24,
+      "sha256": "5a40fda768514e2769db96c548330464b24fe2b6fc3291a433930e692fbc584f",
+      "duplicate_of": null,
+      "duration_sec": 25.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": null,
+      "has_audio": false,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 91.7,
+        "densite_bords": 26.6,
+        "saturation_moy": 135.4,
+        "mouvement_interframe": 30.6,
+        "palette_dominante": [
+          "#45746e",
+          "#259694",
+          "#524936",
+          "#0f211f"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v46.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v46_f0.png",
+        "/tmp/ocr_frames_99/v46_f1.png",
+        "/tmp/ocr_frames_99/v46_f2.png",
+        "/tmp/ocr_frames_99/v46_f3.png",
+        "/tmp/ocr_frames_99/v46_f4.png",
+        "/tmp/ocr_frames_99/v46_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 47,
+      "id": "sel99_47",
+      "filename": "GPT-6.2 Astra vs GPT-6.2 Sol vs Fable 5.2 vs Opus 5.5 🚡Once again, GPT-6.2 Astra takes it on ev.mp4",
+      "size_bytes": 3291762,
+      "size_mb": 3.14,
+      "sha256": "8bed66c43a3836467183b49c46f00165ad9f2378c72c012c427fc0520a016861",
+      "duplicate_of": null,
+      "duration_sec": 25.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": null,
+      "has_audio": false,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 58.8,
+        "densite_bords": 19.9,
+        "saturation_moy": 74.5,
+        "mouvement_interframe": 17.3,
+        "palette_dominante": [
+          "#000000",
+          "#000101",
+          "#3c4f48",
+          "#3d514c"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v47.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v47_f0.png",
+        "/tmp/ocr_frames_99/v47_f1.png",
+        "/tmp/ocr_frames_99/v47_f2.png",
+        "/tmp/ocr_frames_99/v47_f3.png",
+        "/tmp/ocr_frames_99/v47_f4.png",
+        "/tmp/ocr_frames_99/v47_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 48,
+      "id": "sel99_48",
+      "filename": "GPT-6.2 Sol is way better than Claude Opus 5.5 at chess.mp4",
+      "size_bytes": 3676530,
+      "size_mb": 3.51,
+      "sha256": "1877d9545fcb2a64684d74870075a76cb4fa164b2920f5171b1cd1a0a4b93039",
+      "duplicate_of": null,
+      "duration_sec": 99.1,
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 106.0,
+        "densite_bords": 36.8,
+        "saturation_moy": 51.4,
+        "mouvement_interframe": 12.6,
+        "palette_dominante": [
+          "#18171c",
+          "#212025",
+          "#7f9561",
+          "#7c9260"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v48.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v48_f0.png",
+        "/tmp/ocr_frames_99/v48_f1.png",
+        "/tmp/ocr_frames_99/v48_f2.png",
+        "/tmp/ocr_frames_99/v48_f3.png",
+        "/tmp/ocr_frames_99/v48_f4.png",
+        "/tmp/ocr_frames_99/v48_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "wi 2 2a ee v2",
+          "Black accuracy",
+          "The opening",
+          "Moves 1-14 - Closed Ruy Lopez, Chigorin line",
+          "gz z gz z z z z 1. e4 eS 2. Nf3 Ne6 3. BbS a6 4. Bad",
+          "‘ +0.",
+          "4 © 2...Nc6 Oe",
+          "Best - Stockfish's first choice.",
+          "i Evaluation",
+          "| moO 2a 2 Tilo Reamer 972",
+          "0.2] Sag White © High thinking accuracy",
+          "¥ 1] Claude Opus 5.5 ¥i2t 89.5",
+          ": Black accuracy",
+          "Both sides miss it",
+          "Moves 25-27",
+          "z zg z Bxc5 Qxc5 26. Qxb3° Rb8” 27. Qe3 Qxc3 28. bxc3 Rb",
+          "| : 4 © 27.0c3 ma",
+          "| Blunder - Stockfish prefers Qxb8+",
+          "W g g | Misses Qxb8+ and a free rook.",
+          "Evaluation",
+          "+ Wek | emmeinielh",
+          "0. | Be White - High thinking accuracy",
+          "iB Claude Opus 5.5 #¥¥ fares 89.5",
+          "Q Black accuracy",
+          "The d-pawn runs",
+          "Moves 43-49",
+          "g z d2 f6 46. Kxc2 g5 47. d6 Ke3 48. d7 hS 49. d8=Q Ki",
+          "LZ © 48.d7 he",
+          "OE he",
+          "GPT-6.2 Sol MRAM @ 92.3",
+          "Sag White «High thinking accuracy"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 49,
+      "id": "sel99_49",
+      "filename": "GPT-6.2 Sol vs Opus 5.5 🛩️GPT-6.2 Sol is just insane. 🤯Its over 15x cheaper and over 5x faste.mp4",
+      "size_bytes": 3721687,
+      "size_mb": 3.55,
+      "sha256": "a0ecbf4f9373efb078a7825a17c6b7d4383d96d5f06b58d5c5b71043bdb8b4e4",
+      "duplicate_of": null,
+      "duration_sec": 25.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": null,
+      "has_audio": false,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 93.4,
+        "densite_bords": 18.6,
+        "saturation_moy": 78.8,
+        "mouvement_interframe": 22.7,
+        "palette_dominante": [
+          "#49616c",
+          "#425f68",
+          "#4c595d",
+          "#565554"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v49.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v49_f0.png",
+        "/tmp/ocr_frames_99/v49_f1.png",
+        "/tmp/ocr_frames_99/v49_f2.png",
+        "/tmp/ocr_frames_99/v49_f3.png",
+        "/tmp/ocr_frames_99/v49_f4.png",
+        "/tmp/ocr_frames_99/v49_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 50,
+      "id": "sel99_50",
+      "filename": "Hitting usage walls inside ChatGPT Plus or paying extra for specialized coding environments just.mp4",
+      "size_bytes": 1196942,
+      "size_mb": 1.14,
+      "sha256": "41f7b730dc38fd9dc95fe31455bf8374ad8d9b52cd9120ea87b05e7d55d49859",
+      "duplicate_of": null,
+      "duration_sec": 46.33,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 12.1,
+        "densite_bords": 8.0,
+        "saturation_moy": 11.7,
+        "mouvement_interframe": 1.1,
+        "palette_dominante": [
+          "#000000",
+          "#181818",
+          "#30343d",
+          "#010001"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v50.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v50_f0.png",
+        "/tmp/ocr_frames_99/v50_f1.png",
+        "/tmp/ocr_frames_99/v50_f2.png",
+        "/tmp/ocr_frames_99/v50_f3.png",
+        "/tmp/ocr_frames_99/v50_f4.png",
+        "/tmp/ocr_frames_99/v50_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Global Al Taam @",
+          "OPEN-SOURCE TOOL UNLOCKS",
+          "INFINITE GPT-6.2 INSIDE",
+          "CHATGPT PLUS",
+          "COMMENT AI FOR THE LINK",
+          "Global Al Team @",
+          "— ae 6"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 51,
+      "id": "sel99_51",
+      "filename": "Hover a nav item and a sheet of glass shatters into the mega-menu columns; a link flies the came.mp4",
+      "size_bytes": 2736312,
+      "size_mb": 2.61,
+      "sha256": "b046d0ac650f8b763250170045e3b79ad57fab8b9311acaed92917b9ca448d5c",
+      "duplicate_of": "manifeste_105:res_102",
+      "duration_sec": 16.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 23.6,
+        "densite_bords": 22.9,
+        "saturation_moy": 96.6,
+        "mouvement_interframe": 8.1,
+        "palette_dominante": [
+          "#000000",
+          "#010004",
+          "#06050c",
+          "#05050c"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v51.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 52,
+      "id": "sel99_52",
+      "filename": "How it feels being able to explain backpropagation, gradient descent, loss function, learning ra.mp4",
+      "size_bytes": 2012348,
+      "size_mb": 1.92,
+      "sha256": "be562a53b75a7d4e4bd00eb7a0f404918ebbe619c825c6a7f89dc4d9fc47f711",
+      "duplicate_of": null,
+      "duration_sec": 10.43,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 86.2,
+        "densite_bords": 14.6,
+        "saturation_moy": 45.7,
+        "mouvement_interframe": 16.2,
+        "palette_dominante": [
+          "#13151b",
+          "#13141a",
+          "#5e6268",
+          "#66666c"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v52.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v52_f0.png",
+        "/tmp/ocr_frames_99/v52_f1.png",
+        "/tmp/ocr_frames_99/v52_f2.png",
+        "/tmp/ocr_frames_99/v52_f3.png",
+        "/tmp/ocr_frames_99/v52_f4.png",
+        "/tmp/ocr_frames_99/v52_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "| physically a girl,",
+          "\\ mentally Tony Stark,",
+          "’ financially Peter Parker .",
+          "x } \\",
+          "3 Le 4",
+          "= y ‘ '",
+          "-_ A '",
+          "physically a girl,",
+          "mentally Tony Stark,",
+          "’ financially Peter Parker",
+          "‘ ij",
+          "a THeunscra' ‘1es",
+          "financially Peter Parker"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 53,
+      "id": "sel99_53",
+      "filename": "How to make shots juicy.mp4",
+      "size_bytes": 4808476,
+      "size_mb": 4.59,
+      "sha256": "9b73b9b619537ee3aac04fa25a3d9b21d8922a4ff2687a8bd5d142aa770c292f",
+      "duplicate_of": null,
+      "duration_sec": 52.17,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 25.2,
+        "densite_bords": 9.3,
+        "saturation_moy": 163.0,
+        "mouvement_interframe": 5.8,
+        "palette_dominante": [
+          "#0c1428",
+          "#090c1a",
+          "#11182f",
+          "#0a1121"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v53.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v53_f0.png",
+        "/tmp/ocr_frames_99/v53_f1.png",
+        "/tmp/ocr_frames_99/v53_f2.png",
+        "/tmp/ocr_frames_99/v53_f3.png",
+        "/tmp/ocr_frames_99/v53_f4.png",
+        "/tmp/ocr_frames_99/v53_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "HOW To:",
+          "MAKE GUNFIRE PUNCHY!",
+          "(3) THE Ht",
+          "Spal asian KNOCK BACK.",
+          "©900000",
+          "[MAKE GUNFIRE PUNCHY!",
+          "(©) souno!",
+          "CRACK aS ‘=",
+          ". eee",
+          "* CRACK, WHIZ, THUD, PING.",
+          "©000600"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 54,
+      "id": "sel99_54",
+      "filename": "I asked Claude to build a website for a synthetic crystal lab, then watched it put LATTICE toget.mp4",
+      "size_bytes": 5863785,
+      "size_mb": 5.59,
+      "sha256": "d4958a796f59941018bd99d95feeb6f0add7751a29fa15ca211b09131bf75f3f",
+      "duplicate_of": null,
+      "duration_sec": 43.47,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 25.5,
+        "densite_bords": 14.9,
+        "saturation_moy": 89.3,
+        "mouvement_interframe": 11.3,
+        "palette_dominante": [
+          "#1a1a20",
+          "#030304",
+          "#040304",
+          "#040305"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v54.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v54_f0.png",
+        "/tmp/ocr_frames_99/v54_f1.png",
+        "/tmp/ocr_frames_99/v54_f2.png",
+        "/tmp/ocr_frames_99/v54_f3.png",
+        "/tmp/ocr_frames_99/v54_f4.png",
+        "/tmp/ocr_frames_99/v54_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Wateh Claude buily",
+          "Is Site, live.",
+          "ra \\ Me s aes *e",
+          "Wateh Claud, buily",
+          "Fie chambers Sowing",
+          "hh By",
+          "ee mms : >",
+          "Grown, Ms =",
+          "- zp... byatom.",
+          "«2 _"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 55,
+      "id": "sel99_55",
+      "filename": "I gave four Claude models the same prompt- build a voxel city that builds itself.Top to bottom- .mp4",
+      "size_bytes": 5047458,
+      "size_mb": 4.81,
+      "sha256": "7d87d7b3e9ebbb8abd71646a7879727c4d66b635c367759c3806803265ab6a2e",
+      "duplicate_of": null,
+      "duration_sec": 12.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 81.7,
+        "densite_bords": 30.1,
+        "saturation_moy": 109.4,
+        "mouvement_interframe": 14.4,
+        "palette_dominante": [
+          "#000000",
+          "#1875b5",
+          "#73746e",
+          "#1a6caa"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v55.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v55_f0.png",
+        "/tmp/ocr_frames_99/v55_f1.png",
+        "/tmp/ocr_frames_99/v55_f2.png",
+        "/tmp/ocr_frames_99/v55_f3.png",
+        "/tmp/ocr_frames_99/v55_f4.png",
+        "/tmp/ocr_frames_99/v55_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 56,
+      "id": "sel99_56",
+      "filename": "I let Claude Code run non-stop for 96 hours to build this entire interactive 3D Rome web applica.mp4",
+      "size_bytes": 2903618,
+      "size_mb": 2.77,
+      "sha256": "f8c15857df18daa8399983156272ecce0bb2885b016e08203de819d0efe1f203",
+      "duplicate_of": null,
+      "duration_sec": 19.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 125.9,
+        "densite_bords": 24.9,
+        "saturation_moy": 60.7,
+        "mouvement_interframe": 30.8,
+        "palette_dominante": [
+          "#cfc2b8",
+          "#110f1b",
+          "#100e1a",
+          "#100d18"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v56.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v56_f0.png",
+        "/tmp/ocr_frames_99/v56_f1.png",
+        "/tmp/ocr_frames_99/v56_f2.png",
+        "/tmp/ocr_frames_99/v56_f3.png",
+        "/tmp/ocr_frames_99/v56_f4.png",
+        "/tmp/ocr_frames_99/v56_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "y , x ‘ -",
+          "7 = 4 ‘2s",
+          "Rome wasn't built in a day.",
+          "e== IttookClaude96hours. =",
+          "“= - =",
+          "— - * -",
+          "“S = ~~",
+          "je: |ttookClaude96hours. som",
+          "hs.)",
+          "\\ ho -",
+          ". = —~s",
+          "PU Oe. eee",
+          "ER Oe ae RS Oo",
+          "sees c~ <a",
+          "oo \\. Je",
+          "g ato ee ee ol =<",
+          "Po es",
+          "S HENS"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 57,
+      "id": "sel99_57",
+      "filename": "J’ai demandé à une IA de faire mon métier.Une minute pour expliquer à Claude Fable 5.2 ce que je.mp4",
+      "size_bytes": 8754431,
+      "size_mb": 8.35,
+      "sha256": "1d44c6a05da50cc73de20930966d91ef7361edc9046d4afd371cf14d3e4b7b97",
+      "duplicate_of": null,
+      "duration_sec": 64.72,
+      "width": 720,
+      "height": 1280,
+      "fps": 25.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 73.3,
+        "densite_bords": 22.9,
+        "saturation_moy": 101.3,
+        "mouvement_interframe": 44.6,
+        "palette_dominante": [
+          "#d12d50",
+          "#1a1431",
+          "#1d1820",
+          "#241c20"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v57.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v57_f0.png",
+        "/tmp/ocr_frames_99/v57_f1.png",
+        "/tmp/ocr_frames_99/v57_f2.png",
+        "/tmp/ocr_frames_99/v57_f3.png",
+        "/tmp/ocr_frames_99/v57_f4.png",
+        "/tmp/ocr_frames_99/v57_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "— we",
+          "J SS",
+          "NG ™ X.",
+          "rn :",
+          "gai litnn.® Cate",
+          "+ i 7 Stee ey >",
+          "ty, my 72S s ,",
+          "= Cie) ti:",
+          "CO hf",
+          "Wy a",
+          "“yy 4",
+          "apprendre a faire ga",
+          "or (@ ye | ee oe ant a",
+          "ae pmekerz",
+          "oe = eet wal @",
+          "a)! ii",
+          "YL SRS se a ea ota",
+          "San) Se eae el P",
+          "en es Oh eee",
+          "| ape eater ae D cam",
+          "ZZ coals ‘ ie |",
+          "eo be ane gis ae",
+          "nr ' — als 83! RENE net",
+          ": en oe weHtia",
+          "électronique, la carte",
+          "Pe Ea 0 Q % & \\ \\",
+          "1 2 3 4 5 6 aC",
+          "a} é x aa",
+          "a we",
+          "we -",
+          "masere a 3 ‘",
+          "RhavlfK rn",
+          "commander pour etré’sir"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 58,
+      "id": "sel99_58",
+      "filename": "L’IA a trouvé la preuve de l’hypothèse de Riemann 🤯Le 20 novembre 2026, le mathématicien Levent.mp4",
+      "size_bytes": 2719449,
+      "size_mb": 2.59,
+      "sha256": "1d434499a83281573f5359093ab3f89e8797b61f84998c1c0644da708dc13914",
+      "duplicate_of": null,
+      "duration_sec": 82.9,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 6.4,
+        "densite_bords": 8.5,
+        "saturation_moy": 45.6,
+        "mouvement_interframe": 7.2,
+        "palette_dominante": [
+          "#000000",
+          "#020109",
+          "#010001",
+          "#0e0b19"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v58.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v58_f0.png",
+        "/tmp/ocr_frames_99/v58_f1.png",
+        "/tmp/ocr_frames_99/v58_f2.png",
+        "/tmp/ocr_frames_99/v58_f3.png",
+        "/tmp/ocr_frames_99/v58_f4.png",
+        "/tmp/ocr_frames_99/v58_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "00 novembre 2026 - Annonce |",
+          "L'IA a trouve",
+          "la preuve de",
+          "Riemann.",
+          "Regardez bien :",
+          ".. al",
+          "Avec Riemann généralisé",
+          "Certifier",
+          "en un eclair.",
+          "2 305 843 009 213 693 951",
+          "qu'un nombre géant est premier :",
+          "Selon Levent Alpége",
+          "Claude I’a",
+          "depasse.",
+          "Selon lui, Claude I'a dépassé :"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 59,
+      "id": "sel99_59",
+      "filename": "Microsoft’s new AI model ❌doesn’t write answers. ✅It makes decisions.𝗘𝘅𝗮𝗺𝗽𝗹𝗲𝘀💬 Social m.mp4",
+      "size_bytes": 945638,
+      "size_mb": 0.9,
+      "sha256": "22f4601f3fa0de762f291aa092877f32b7f0e2cbf78df75b05e1675b4f75b886",
+      "duplicate_of": null,
+      "duration_sec": 8.7,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 28.0,
+        "densite_bords": 17.4,
+        "saturation_moy": 156.0,
+        "mouvement_interframe": 9.9,
+        "palette_dominante": [
+          "#000000",
+          "#010217",
+          "#242d6f",
+          "#000003"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v59.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v59_f0.png",
+        "/tmp/ocr_frames_99/v59_f1.png",
+        "/tmp/ocr_frames_99/v59_f2.png",
+        "/tmp/ocr_frames_99/v59_f3.png",
+        "/tmp/ocr_frames_99/v59_f4.png",
+        "/tmp/ocr_frames_99/v59_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 60,
+      "id": "sel99_60",
+      "filename": "My 1v1 type #viral #animation #stickman #basket.mp4",
+      "size_bytes": 3419169,
+      "size_mb": 3.26,
+      "sha256": "3b518cf34c6e5833656e4e2912a06fbeb0ec0b087d186da77a90fd97ed9bf709",
+      "duplicate_of": null,
+      "duration_sec": 69.1,
+      "width": 576,
+      "height": 576,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 102.3,
+        "densite_bords": 17.1,
+        "saturation_moy": 43.2,
+        "mouvement_interframe": 49.1,
+        "palette_dominante": [
+          "#000000",
+          "#ffffff",
+          "#e7fdfe",
+          "#b2f9fe"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v60.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v60_f0.png",
+        "/tmp/ocr_frames_99/v60_f1.png",
+        "/tmp/ocr_frames_99/v60_f2.png",
+        "/tmp/ocr_frames_99/v60_f3.png",
+        "/tmp/ocr_frames_99/v60_f4.png",
+        "/tmp/ocr_frames_99/v60_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "ony Tvl",
+          "fT a]",
+          "my IwAitype"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 61,
+      "id": "sel99_61",
+      "filename": "My boyfriend- Im not scared of anything. Also him during horror movies- 😂🤷_♀️ - Follow @cou.mp4",
+      "size_bytes": 3252756,
+      "size_mb": 3.1,
+      "sha256": "1d9f181ceed7ec97672881343248c7532cb6d23e21fb4261b4bddfe282764fc3",
+      "duplicate_of": null,
+      "duration_sec": 13.43,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 68.9,
+        "densite_bords": 11.2,
+        "saturation_moy": 103.0,
+        "mouvement_interframe": 36.3,
+        "palette_dominante": [
+          "#030102",
+          "#030103",
+          "#0b1218",
+          "#394c5a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v61.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v61_f0.png",
+        "/tmp/ocr_frames_99/v61_f1.png",
+        "/tmp/ocr_frames_99/v61_f2.png",
+        "/tmp/ocr_frames_99/v61_f3.png",
+        "/tmp/ocr_frames_99/v61_f4.png",
+        "/tmp/ocr_frames_99/v61_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Ahahah4ae&",
+          "F Lj",
+          "rw wc",
+          "— _——= «",
+          "Ahahah@42&",
+          "Aahah@oe",
+          "\\\\ N\\\\",
+          "YY aN) : , f",
+          "| Xi \\",
+          "iy aaa"
+        ],
+        "urls": [],
+        "handles": [
+          "@42",
+          "@cou.mp4",
+          "@oe"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 62,
+      "id": "sel99_62",
+      "filename": "Neomas #obsidian #notion #secondbrain #apprentissage #jarvis.mp4",
+      "size_bytes": 5724913,
+      "size_mb": 5.46,
+      "sha256": "c73501e237186ac8c35c37ab09300c2c6f02015ae670351ba427236ce63455b3",
+      "duplicate_of": null,
+      "duration_sec": 16.9,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 15.5,
+        "densite_bords": 14.7,
+        "saturation_moy": 121.7,
+        "mouvement_interframe": 11.0,
+        "palette_dominante": [
+          "#000000",
+          "#000001",
+          "#0e0a13",
+          "#01000b"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v62.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v62_f0.png",
+        "/tmp/ocr_frames_99/v62_f1.png",
+        "/tmp/ocr_frames_99/v62_f2.png",
+        "/tmp/ocr_frames_99/v62_f3.png",
+        "/tmp/ocr_frames_99/v62_f4.png",
+        "/tmp/ocr_frames_99/v62_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 63,
+      "id": "sel99_63",
+      "filename": "Never poke a random e floating in the void.Watch until 0-35 in 2K 60fps with headphones.Built .mp4",
+      "size_bytes": 11701523,
+      "size_mb": 11.16,
+      "sha256": "98d2d5851ce428c30e5ade79ada3d21b7fe059377cd0951885f5750596ebc705",
+      "duplicate_of": null,
+      "duration_sec": 38.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 18.5,
+        "densite_bords": 17.6,
+        "saturation_moy": 52.6,
+        "mouvement_interframe": 30.0,
+        "palette_dominante": [
+          "#000000",
+          "#000101",
+          "#020202",
+          "#989797"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v63.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v63_f0.png",
+        "/tmp/ocr_frames_99/v63_f1.png",
+        "/tmp/ocr_frames_99/v63_f2.png",
+        "/tmp/ocr_frames_99/v63_f3.png",
+        "/tmp/ocr_frames_99/v63_f4.png",
+        "/tmp/ocr_frames_99/v63_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "RULE #1",
+          "Never poke random math.",
+          "Xr , ®",
+          "if Soe",
+          "Graph",
+          "or €",
+          "2 ee",
+          "A tis",
+          "Vie.",
+          "= i),",
+          "oS a /|",
+          "aN =",
+          "OP: ® “ye A 7",
+          "ow ® 7 |",
+          "YEP my",
+          "Wy tye \\f J",
+          "aN WS, NK, c = %,",
+          "= VN Pa: @",
+          "ADS »~_| ~ a>",
+          "Bee DP,",
+          "CF) (4S \"he. -",
+          "OS —— ww,"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 64,
+      "id": "sel99_64",
+      "filename": "New updates dropped by @github universe 👾 what are your honest takesComment ‘ github ’ for the upda.mp4",
+      "size_bytes": 2753618,
+      "size_mb": 2.63,
+      "sha256": "3c388debad3bff07ff66900b7ce6c429f7f8a42786e79baf34a50bfff859b1fb",
+      "duplicate_of": null,
+      "duration_sec": 12.17,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 113.2,
+        "densite_bords": 29.6,
+        "saturation_moy": 55.2,
+        "mouvement_interframe": 41.3,
+        "palette_dominante": [
+          "#c7c4c6",
+          "#c2bdbf",
+          "#2a2830",
+          "#1a1b21"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v64.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v64_f0.png",
+        "/tmp/ocr_frames_99/v64_f1.png",
+        "/tmp/ocr_frames_99/v64_f2.png",
+        "/tmp/ocr_frames_99/v64_f3.png",
+        "/tmp/ocr_frames_99/v64_f4.png",
+        "/tmp/ocr_frames_99/v64_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Sy m\\% -",
+          "S < ; z A. —",
+          "ASN ey van A \\ 2 me's ue a",
+          "eS . “\\ \\ -& . o ao",
+          "pw \\\\aee ap” oF",
+          "La WO FT",
+          "> - Ne Se tal:",
+          "‘ Se \"8",
+          "WSS IS a a",
+          "=\"’Githubjjust dropped",
+          "see we 4 axes",
+          "<—Majorupda es” |",
+          "bis a on",
+          "bd 4h ret",
+          "y \\ 2 rN lire | a",
+          "=: “a ‘ a) ‘",
+          "SS \\ Ly Se \\eA\\ . |",
+          "KO a <-H",
+          "NN eel",
+          "Ssh \\ sae 2",
+          "Se 4 a \\\\;",
+          "y eye ye 7 |",
+          "zt € j ' ——",
+          "ps Malonupdates |",
+          "«8 \\ |",
+          "4 PN , a: 4 y",
+          "et, 2a. —",
+          "i» @-h2 3 TS]",
+          "i) — =",
+          "fa ¢ |",
+          "~ — :",
+          "S aM \\ Zp g,",
+          "ce & ee 7 ty",
+          "\\N - os IS ;",
+          "\\ As"
+        ],
+        "urls": [],
+        "handles": [
+          "@github"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 65,
+      "id": "sel99_65",
+      "filename": "Next Level - Ink Dragon 🐉A skeleton dragon made of ink and bone, in pure HTML, CSS and JS. 🦴 B.mp4",
+      "size_bytes": 2780117,
+      "size_mb": 2.65,
+      "sha256": "f044e0c8a41c4c25cbd593a949906c12d749d11dceed813ea7ef3e15a0f18a3f",
+      "duplicate_of": null,
+      "duration_sec": 23.93,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 106.7,
+        "densite_bords": 12.8,
+        "saturation_moy": 73.6,
+        "mouvement_interframe": 4.8,
+        "palette_dominante": [
+          "#07080f",
+          "#ede4d6",
+          "#010204",
+          "#eee5d7"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v65.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v65_f0.png",
+        "/tmp/ocr_frames_99/v65_f1.png",
+        "/tmp/ocr_frames_99/v65_f2.png",
+        "/tmp/ocr_frames_99/v65_f3.png",
+        "/tmp/ocr_frames_99/v65_f4.png",
+        "/tmp/ocr_frames_99/v65_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 66,
+      "id": "sel99_66",
+      "filename": "One hungry python. One clever otter. One VERY confused eagle. 🦦🐍🦅💥This otter thought he was .mp4",
+      "size_bytes": 2941248,
+      "size_mb": 2.8,
+      "sha256": "715b384f5230862a451a87727c978ca4bd19a5bbe386f40688e3a16865c1ea2e",
+      "duplicate_of": null,
+      "duration_sec": 29.63,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 71.7,
+        "densite_bords": 27.2,
+        "saturation_moy": 58.5,
+        "mouvement_interframe": 22.9,
+        "palette_dominante": [
+          "#000000",
+          "#ddd0c0",
+          "#d8c9bb",
+          "#604848"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v66.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v66_f0.png",
+        "/tmp/ocr_frames_99/v66_f1.png",
+        "/tmp/ocr_frames_99/v66_f2.png",
+        "/tmp/ocr_frames_99/v66_f3.png",
+        "/tmp/ocr_frames_99/v66_f4.png",
+        "/tmp/ocr_frames_99/v66_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 67,
+      "id": "sel99_67",
+      "filename": "Part 2 - Sukunas Blade Reaches Gojo - 🔥🥶 Gojo Vs SukunaJjk Fan Animation 🔥#jujutsukaisen #ju.mp4",
+      "size_bytes": 8557486,
+      "size_mb": 8.16,
+      "sha256": "b07bfaf8804ac7c24b48017fc0f30898d1514df5a682494d771353be1946eeae",
+      "duplicate_of": "manifeste_105:res_049",
+      "duration_sec": 90.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 192.8,
+        "densite_bords": 16.6,
+        "saturation_moy": 56.0,
+        "mouvement_interframe": 32.9,
+        "palette_dominante": [
+          "#ffffff",
+          "#eea780",
+          "#1b121e",
+          "#1a405a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v67.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 68,
+      "id": "sel99_68",
+      "filename": "Physics vs. Mathematics. Full animated battle.Physics bends gravity to 2,400 m-s^2, spawns 24 qu.mp4",
+      "size_bytes": 12654678,
+      "size_mb": 12.07,
+      "sha256": "cfea46df9f3d27a6c982453cc546fc5bb0f0d290afa0d555f526ac0b4a35f641",
+      "duplicate_of": null,
+      "duration_sec": 113.07,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 83.7,
+        "densite_bords": 5.0,
+        "saturation_moy": 15.9,
+        "mouvement_interframe": 52.6,
+        "palette_dominante": [
+          "#000000",
+          "#fafaf3",
+          "#f2f3f6",
+          "#eff1f5"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v68.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v68_f0.png",
+        "/tmp/ocr_frames_99/v68_f1.png",
+        "/tmp/ocr_frames_99/v68_f2.png",
+        "/tmp/ocr_frames_99/v68_f3.png",
+        "/tmp/ocr_frames_99/v68_f4.png",
+        "/tmp/ocr_frames_99/v68_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "ee 2",
+          "e we S—= —_— e",
+          ": . 0 ia _ .",
+          "ig Se ;",
+          "dej :",
+          "0 ee 7"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 69,
+      "id": "sel99_69",
+      "filename": "Quelquun vient de créer le skill Claude le plus puissant que jaie jamais vu, mais personne ne .mp4",
+      "size_bytes": 7073289,
+      "size_mb": 6.75,
+      "sha256": "858b70cca965bd96ef20769412d01346ee17927456cb8f8d992c427fa6017145",
+      "duplicate_of": null,
+      "duration_sec": 47.1,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 22.2,
+        "densite_bords": 13.4,
+        "saturation_moy": 1.8,
+        "mouvement_interframe": 21.3,
+        "palette_dominante": [
+          "#030303",
+          "#0c0c0c",
+          "#111111",
+          "#020202"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v69.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v69_f0.png",
+        "/tmp/ocr_frames_99/v69_f1.png",
+        "/tmp/ocr_frames_99/v69_f2.png",
+        "/tmp/ocr_frames_99/v69_f3.png",
+        "/tmp/ocr_frames_99/v69_f4.png",
+        "/tmp/ocr_frames_99/v69_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "—— EEE",
+          ". le skill Claude",
+          "AGO GE OE OSGi",
+          "VIII IVI",
+          "OGG G BOM",
+          "SiocG/ol\\Cjolgigiolo",
+          "skills Claude dumonde. __",
+          ": : Vavebavey",
+          "4 Po iivisi As",
+          "seeeers ElE=I) deve",
+          "c'est que ce truc a déja"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 70,
+      "id": "sel99_70",
+      "filename": "Really cool repo for markerless motion capture. It captures movement in great detail, including .mp4",
+      "size_bytes": 2397926,
+      "size_mb": 2.29,
+      "sha256": "65f3b03151d189ddac877a63e46cccc468418ee88898e4278dac84f4604f9572",
+      "duplicate_of": null,
+      "duration_sec": 11.9,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 65.7,
+        "densite_bords": 17.0,
+        "saturation_moy": 36.5,
+        "mouvement_interframe": 11.9,
+        "palette_dominante": [
+          "#3b373b",
+          "#1f1d21",
+          "#2b272b",
+          "#3a363a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v70.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v70_f0.png",
+        "/tmp/ocr_frames_99/v70_f1.png",
+        "/tmp/ocr_frames_99/v70_f2.png",
+        "/tmp/ocr_frames_99/v70_f3.png",
+        "/tmp/ocr_frames_99/v70_f4.png",
+        "/tmp/ocr_frames_99/v70_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 71,
+      "id": "sel99_71",
+      "filename": "Repo for my builds!!! You can find them here! Or soon! Link in bio. Repo.augmaimaginarium.com an.mp4",
+      "size_bytes": 3247345,
+      "size_mb": 3.1,
+      "sha256": "f32bfb0a42e57e3a04317e84eb29db30840d21f1b96414beb8cb19ae47eba034",
+      "duplicate_of": null,
+      "duration_sec": 25.83,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 12.9,
+        "densite_bords": 9.3,
+        "saturation_moy": 149.7,
+        "mouvement_interframe": 10.6,
+        "palette_dominante": [
+          "#010105",
+          "#0e0b0f",
+          "#030308",
+          "#07050a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v71.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v71_f0.png",
+        "/tmp/ocr_frames_99/v71_f1.png",
+        "/tmp/ocr_frames_99/v71_f2.png",
+        "/tmp/ocr_frames_99/v71_f3.png",
+        "/tmp/ocr_frames_99/v71_f4.png",
+        "/tmp/ocr_frames_99/v71_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 72,
+      "id": "sel99_72",
+      "filename": "Robotics Ecosystem 2027 — All-in-One ROS2 Workflow UI ⚡Most ROS2 tools visualize data, but still.mp4",
+      "size_bytes": 4858478,
+      "size_mb": 4.63,
+      "sha256": "37bd5e0ea619ad14f0a260dfc86a9ac6cb00cd8c54d91a8b5513447e58b34299",
+      "duplicate_of": null,
+      "duration_sec": 24.2,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 42.8,
+        "densite_bords": 30.1,
+        "saturation_moy": 160.5,
+        "mouvement_interframe": 33.0,
+        "palette_dominante": [
+          "#0e1321",
+          "#1b2d46",
+          "#0e1a32",
+          "#06020b"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v72.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v72_f0.png",
+        "/tmp/ocr_frames_99/v72_f1.png",
+        "/tmp/ocr_frames_99/v72_f2.png",
+        "/tmp/ocr_frames_99/v72_f3.png",
+        "/tmp/ocr_frames_99/v72_f4.png",
+        "/tmp/ocr_frames_99/v72_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 73,
+      "id": "sel99_73",
+      "filename": "Shattered glass hero in React- the title is broken across 16 glass shards 🪟Every shard tilts an.mp4",
+      "size_bytes": 452328,
+      "size_mb": 0.43,
+      "sha256": "d0e7ba124b18b8dcedded38d00acab05dc426738158121e614ca0fab09b72980",
+      "duplicate_of": null,
+      "duration_sec": 8.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 23.0,
+        "densite_bords": 16.7,
+        "saturation_moy": 48.3,
+        "mouvement_interframe": 1.1,
+        "palette_dominante": [
+          "#090909",
+          "#131215",
+          "#020207",
+          "#3f4145"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v73.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v73_f0.png",
+        "/tmp/ocr_frames_99/v73_f1.png",
+        "/tmp/ocr_frames_99/v73_f2.png",
+        "/tmp/ocr_frames_99/v73_f3.png",
+        "/tmp/ocr_frames_99/v73_f4.png",
+        "/tmp/ocr_frames_99/v73_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 74,
+      "id": "sel99_74",
+      "filename": "Si Claude te donne de mauvaises réponses, fais combattre cent versions de Claude.Arena lance jus.mp4",
+      "size_bytes": 5738323,
+      "size_mb": 5.47,
+      "sha256": "2c778612aaeb3bba357b75bea973597478d2828a936e544cce4f297482eb7ebc",
+      "duplicate_of": null,
+      "duration_sec": 33.53,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 218.8,
+        "densite_bords": 31.0,
+        "saturation_moy": 19.2,
+        "mouvement_interframe": 23.6,
+        "palette_dominante": [
+          "#f5f5f3",
+          "#f4f4f2",
+          "#f2f2f0",
+          "#f5f5f4"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v74.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v74_f0.png",
+        "/tmp/ocr_frames_99/v74_f1.png",
+        "/tmp/ocr_frames_99/v74_f2.png",
+        "/tmp/ocr_frames_99/v74_f3.png",
+        "/tmp/ocr_frames_99/v74_f4.png",
+        "/tmp/ocr_frames_99/v74_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "100 £3 Claude en duel",
+          "1réponse gagnante",
+          "x bas",
+          "0 &C 00",
+          "yw Ee. a",
+          "a Ws",
+          "Imauvaises)",
+          "Fini de reformuler",
+          "Les Claude se critiquent",
+          "Etape 3",
+          "50 duels 1 gagnant",
+          "P EJ Eq Ea EEd Eded Ede Ege Ee",
+          "EE ESEd BEd EE Ede Ede Ede Ede Ede ee",
+          "Eo ES Ee EE EE Ede Edie Ede colo ele ee",
+          "EES Bed Ede EdEo Edd Ede Ede eed Ede Ed El",
+          "ESE EES EdEd Ede Ede Gd Goede bob bobo!",
+          "haga"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 75,
+      "id": "sel99_75",
+      "filename": "Sukuna vs Jujutsu kaisen....1997년 개봉한 영화 Titanic은 잭과 로즈의 운명적인 사랑을 통해 비극 속에서도 오래 남는 감정의 깊이를 보여주는.mp4",
+      "size_bytes": 22815563,
+      "size_mb": 21.76,
+      "sha256": "3c3df434c0d7e2a50b8b2329547cdbdd91cfcfff77dc7c9268fd86523dc93e78",
+      "duplicate_of": "manifeste_105:res_057",
+      "duration_sec": 117.13,
+      "width": 1020,
+      "height": 576,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 170.8,
+        "densite_bords": 20.6,
+        "saturation_moy": 30.7,
+        "mouvement_interframe": 122.8,
+        "palette_dominante": [
+          "#fdfdfd",
+          "#fdfafe",
+          "#96928b",
+          "#cdcace"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v75.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 76,
+      "id": "sel99_76",
+      "filename": "TVアニメ 『佐々木とピーちゃん Season2』 第1 話は1時間スペシャル! 新キャラクターのキャストが解禁! さらにOP主題歌&メインPVも公開!.mp4",
+      "size_bytes": 10810892,
+      "size_mb": 10.31,
+      "sha256": "da178e56b8be139e566c6352ba16f86fac0de7c29f73d655428f8a634da5ab9f",
+      "duplicate_of": "manifeste_105:res_058",
+      "duration_sec": 54.53,
+      "width": 720,
+      "height": 720,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 149.8,
+        "densite_bords": 18.9,
+        "saturation_moy": 59.8,
+        "mouvement_interframe": 65.4,
+        "palette_dominante": [
+          "#446c76",
+          "#f5ebe6",
+          "#394544",
+          "#1d1a1a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v76.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 77,
+      "id": "sel99_77",
+      "filename": "This automated strategy returned +682� vs +131� for buy and hold.Vesper is an automated intraday.mp4",
+      "size_bytes": 2611524,
+      "size_mb": 2.49,
+      "sha256": "57d4732be4e6ef8f58b32539c779d6f4cca5a393b14b031649c22b02213bf758",
+      "duplicate_of": null,
+      "duration_sec": 16.5,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 23.4,
+        "densite_bords": 8.1,
+        "saturation_moy": 102.2,
+        "mouvement_interframe": 3.0,
+        "palette_dominante": [
+          "#0a090e",
+          "#244442",
+          "#192928",
+          "#0c0911"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v77.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v77_f0.png",
+        "/tmp/ocr_frames_99/v77_f1.png",
+        "/tmp/ocr_frames_99/v77_f2.png",
+        "/tmp/ocr_frames_99/v77_f3.png",
+        "/tmp/ocr_frames_99/v77_f4.png",
+        "/tmp/ocr_frames_99/v77_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "VESPER ALGO MNQ vs NASDAQ-100",
+          "25K Stating Capa | 2021-06-19",
+          "05 o",
+          ") 10",
+          "18 wo",
+          "2 A ot",
+          "25 PAL Distribution Surface",
+          "Loy E",
+          "PF() = —*—, ox, = P&L,/R",
+          "— - Vesper Algo",
+          "Tr waco a Yaw Ts $35,878",
+          "waeen",
+          "$27,355",
+          "‘$90,000 ‘ae",
+          "3 sooo ‘pha",
+          "H 34%",
+          "10900 Trases",
+          "quantstackai.com",
+          "nor221 oy 2021 ‘2021",
+          "25K Stating Capa | 2023-05-29",
+          "“25 250",
+          "7 As 300 a",
+          "“95 a",
+          "° 360",
+          "en, os",
+          "15 ou",
+          "aL Distribution Surtace",
+          "38 as",
+          "Logg Ei =",
+          "PRY) = —@2—, x, = P&L,/R",
+          "= - Vesper Algo",
+          "Tr waco Yow Ts $96,096",
+          "0000",
+          "waean",
+          "2000 $28,058"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 78,
+      "id": "sel99_78",
+      "filename": "This describes a quantitative market-making and arbitrage strategy for Polymarkets short-term B.mp4",
+      "size_bytes": 3088043,
+      "size_mb": 2.94,
+      "sha256": "5686e6197e2f6b166756b68046ee6ea70e8fb8e373e5ff42d9f501e34ea2f2b6",
+      "duplicate_of": null,
+      "duration_sec": 21.7,
+      "width": 720,
+      "height": 900,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 39.5,
+        "densite_bords": 28.7,
+        "saturation_moy": 112.1,
+        "mouvement_interframe": 5.6,
+        "palette_dominante": [
+          "#0b1019",
+          "#0f131f",
+          "#0b101a",
+          "#171623"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v78.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v78_f0.png",
+        "/tmp/ocr_frames_99/v78_f1.png",
+        "/tmp/ocr_frames_99/v78_f2.png",
+        "/tmp/ocr_frames_99/v78_f3.png",
+        "/tmp/ocr_frames_99/v78_f4.png",
+        "/tmp/ocr_frames_99/v78_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Oe at ecm am as Ee SY tener",
+          "ST a",
+          "19521,00) pp 5 ee",
+          "le a ie =e",
+          "ieee XY\" > ———",
+          "[os ae | a",
+          "ca ey | =",
+          "a <=,",
+          "eer ime = isn Se",
+          "<a ho E",
+          "aS i eo eres",
+          "1$521.089 in RI",
+          "A ee",
+          "[= Sovesee en priax — oo rma bo",
+          "ew 42 > a",
+          "Ik oft AO ae",
+          "| @iah— @ C \\ 2 a,",
+          "etme ft oe",
+          "Sell UF BiB cen =",
+          "le aaa — ——-",
+          "i= 7 ak",
+          "ee ae pe",
+          "ei a —",
+          "ae ee",
+          "Ss a Ses",
+          "19921187 sr eM",
+          "le a Sete eee — re = os",
+          "oral GEFs Ss",
+          "a hg oS . oe",
+          "(> ie aaa Bhsee= |"
+        ],
+        "urls": [],
+        "handles": [
+          "@iah"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 79,
+      "id": "sel99_79",
+      "filename": "This is how I made my agents native browser use so fast and efficient.mp4",
+      "size_bytes": 5752046,
+      "size_mb": 5.49,
+      "sha256": "3436b746f2282ef107ba2a507fb6be852b7a7926cf77d3a34a8c2488311b6966",
+      "duplicate_of": null,
+      "duration_sec": 36.63,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 105.9,
+        "densite_bords": 22.0,
+        "saturation_moy": 77.1,
+        "mouvement_interframe": 37.1,
+        "palette_dominante": [
+          "#181617",
+          "#171616",
+          "#121115",
+          "#785c48"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v79.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v79_f0.png",
+        "/tmp/ocr_frames_99/v79_f1.png",
+        "/tmp/ocr_frames_99/v79_f2.png",
+        "/tmp/ocr_frames_99/v79_f3.png",
+        "/tmp/ocr_frames_99/v79_f4.png",
+        "/tmp/ocr_frames_99/v79_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 80,
+      "id": "sel99_80",
+      "filename": "Tierlist des meilleures métriques #trading #finance #tradingfr.mp4",
+      "size_bytes": 6960017,
+      "size_mb": 6.64,
+      "sha256": "071813e0a04dfc9bba479837f7da0b046ad4608f0c3642c093d855229852a007",
+      "duplicate_of": null,
+      "duration_sec": 131.7,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 19.6,
+        "densite_bords": 9.1,
+        "saturation_moy": 74.4,
+        "mouvement_interframe": 10.7,
+        "palette_dominante": [
+          "#0a0b0e",
+          "#0c0b0e",
+          "#0b0b0e",
+          "#2a2d31"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v80.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v80_f0.png",
+        "/tmp/ocr_frames_99/v80_f1.png",
+        "/tmp/ocr_frames_99/v80_f2.png",
+        "/tmp/ocr_frames_99/v80_f3.png",
+        "/tmp/ocr_frames_99/v80_f4.png",
+        "/tmp/ocr_frames_99/v80_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "\\ Quanta Falcon ¢ Tier list - 01",
+          "96% +3,6R",
+          "Attendez,",
+          "Quanta Falcon Tier B - 07",
+          "Ge |",
+          "E[R] = pG — (1-p)P",
+          "ce que vous gagnez",
+          "en moyenne par trade",
+          "\\~ Quanta Falcon Tier $+ 11",
+          "ra fer com",
+          "une sorte de mix"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 81,
+      "id": "sel99_81",
+      "filename": "Tu lui montres une animation, et Claude la refait en code.Ça sappelle Reanimate, et cest un sk.mp4",
+      "size_bytes": 6961850,
+      "size_mb": 6.64,
+      "sha256": "fb29a70146dd303b9b84aff2f8962956a92219101d1988016bc9a3578639f834",
+      "duplicate_of": null,
+      "duration_sec": 47.37,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 179.7,
+        "densite_bords": 23.2,
+        "saturation_moy": 43.4,
+        "mouvement_interframe": 66.1,
+        "palette_dominante": [
+          "#ffffff",
+          "#fffffe",
+          "#191919",
+          "#fafaf5"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v81.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v81_f0.png",
+        "/tmp/ocr_frames_99/v81_f1.png",
+        "/tmp/ocr_frames_99/v81_f2.png",
+        "/tmp/ocr_frames_99/v81_f3.png",
+        "/tmp/ocr_frames_99/v81_f4.png",
+        "/tmp/ocr_frames_99/v81_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Ce skill devrait étre",
+          ": R om INTERDIT — \\",
+          "Nk Ny, [- - Be CANN \\\\\\",
+          "Vik j . f",
+          "Y, j ji = 4",
+          "4 My",
+          "y, GL",
+          "- 4 my",
+          "eco spec + card-issuing",
+          "0,08 s 1,28 s 2,45 s 3,70 s 4,95 s",
+          "élément début durée de>a easing @ 1000 2000",
+          "Card - rotation ease-in-out ms",
+          "33 ms + 1767 ms - -@.174 > @.262 rad",
+          "Card - translateY ease-out",
+          "33 ms - 1200 ms - @ > -12 px",
+          "Light - opacity linear",
+          "12@ ms - 900 ms - @.2 91",
+          "Shadow - blur ease-out",
+          "33 ms - 1500 ms - 24 > 48 px",
+          "accélere ease-in-out",
+          "S e cubic-bezier(@.42, @, @.58, 1)",
+          "ralentt progression 108 %",
+          "; S = RALENTIT : \\",
+          "TP >sS IN \\",
+          "~ K Yay Wy oa |N \\ WN)",
+          "~ We FH Vy + ia HK GS, Y/",
+          "VA) NEN: V7",
+          ": W 4 ti \\ Wi /;",
+          "CO 4f/ YJ aN y",
+          "ald i Vy",
+          "e — =.) ~ | 1",
+          "eee claude",
+          "$ npx skills add Niall",
+          "() Gratuit",
+          "C'EST GRATUIT ET"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 82,
+      "id": "sel99_82",
+      "filename": "Un modèle de 284 milliards de paramètres sur un simple processeur, sans carte graphique  Cest c.mp4",
+      "size_bytes": 2023767,
+      "size_mb": 1.93,
+      "sha256": "290c52ac8352874dcadcd36463ee2bd3ec213e6eb25c3c7bdf68e30548ce59dc",
+      "duplicate_of": null,
+      "duration_sec": 25.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 32.6,
+        "densite_bords": 12.0,
+        "saturation_moy": 71.4,
+        "mouvement_interframe": 9.6,
+        "palette_dominante": [
+          "#171619",
+          "#171b21",
+          "#17191f",
+          "#171d24"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v82.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v82_f0.png",
+        "/tmp/ocr_frames_99/v82_f1.png",
+        "/tmp/ocr_frames_99/v82_f2.png",
+        "/tmp/ocr_frames_99/v82_f3.png",
+        "/tmp/ocr_frames_99/v82_f4.png",
+        "/tmp/ocr_frames_99/v82_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Q geekus",
+          "@geekusfr",
+          "4 ACTU IA @ LLM LOCAUX",
+          "284B parametres",
+          "O carte graphique",
+          "milliards de",
+          "TAILLE SUR DISQUE",
+          "Avant 76.87 GiB",
+          "ee EE ae",
+          "DeepSeek fond",
+          "modchip claude",
+          "4 Claude Code",
+          "Moteur local",
+          "moteur local,"
+        ],
+        "urls": [],
+        "handles": [
+          "@geekusfr"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 83,
+      "id": "sel99_83",
+      "filename": "Video by marcocido.mp4",
+      "size_bytes": 50784251,
+      "size_mb": 48.43,
+      "sha256": "e502ab20d87c3bab771783023557d0d3551d6dbcd8b1a69a1cc543d8a2ef7deb",
+      "duplicate_of": "manifeste_105:res_064",
+      "duration_sec": 76.88,
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "vcodec": "vp9",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 129.4,
+        "densite_bords": 23.4,
+        "saturation_moy": 16.4,
+        "mouvement_interframe": 168.8,
+        "palette_dominante": [
+          "#020202",
+          "#ffffff",
+          "#030102",
+          "#f5f5f5"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v83.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 84,
+      "id": "sel99_84",
+      "filename": "Walk through a forest made of 70,000 letters.The wired wood from my myconet parallax pack- six l.mp4",
+      "size_bytes": 4950438,
+      "size_mb": 4.72,
+      "sha256": "8fd49f3aa1afd6e3c0741639fe87c67ace0f856ee28f5b67547e66357afc60f7",
+      "duplicate_of": "manifeste_105:res_105",
+      "duration_sec": 15.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 24.2,
+        "densite_bords": 14.1,
+        "saturation_moy": 115.9,
+        "mouvement_interframe": 6.9,
+        "palette_dominante": [
+          "#070b11",
+          "#06090f",
+          "#181623",
+          "#0e0c18"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v84.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 85,
+      "id": "sel99_85",
+      "filename": "We mistake the familiar for the absolute, forgetting how little of infinity we have seen. •••••#.mp4",
+      "size_bytes": 2750615,
+      "size_mb": 2.62,
+      "sha256": "5e0949c41231e7f219eca9f64c63302558f848ef105a887f8e6206a9f3c3e5fe",
+      "duplicate_of": null,
+      "duration_sec": 10.83,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 33.5,
+        "densite_bords": 12.3,
+        "saturation_moy": 224.5,
+        "mouvement_interframe": 9.2,
+        "palette_dominante": [
+          "#02060d",
+          "#09475a",
+          "#062e3d",
+          "#030b14"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v85.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v85_f0.png",
+        "/tmp/ocr_frames_99/v85_f1.png",
+        "/tmp/ocr_frames_99/v85_f2.png",
+        "/tmp/ocr_frames_99/v85_f3.png",
+        "/tmp/ocr_frames_99/v85_f4.png",
+        "/tmp/ocr_frames_99/v85_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "» > ae oe ao .",
+          "A a ae ty ‘in",
+          "af i ne Ss",
+          "| me — ar or",
+          "—— ¢ % and iy ay a Sy ~",
+          "> a ee",
+          "ed q = 2 ¥ Pras",
+          "iit Se",
+          "> ere 4 a 2",
+          "~~ a yA : oth. -",
+          "ie a ¥ ‘ ia e re / ¥",
+          "a °. ° a’ . La",
+          "* .. eo .° a",
+          "a : o te e- _ > >? ‘a",
+          "a hts",
+          "i r r : :—",
+          "_ ee - ae a, 4",
+          "ge ie s— Py 4",
+          "=. = oe a",
+          "a ie",
+          "oe a) f inl = ~*~, ~",
+          "¥ e 2, » : Ps =. x : er .",
+          "et Oe ae",
+          "a “seed ) 9",
+          ". s We nr Oe ~",
+          "<i ) OL ‘ Lan",
+          "‘es ‘ ” Pi Pi : é",
+          "y z > a \" 2\" > all sm",
+          "oak *; We ck ey",
+          ", “e B » . | .",
+          "1 Sere",
+          "ss ee ;",
+          "SA a ae",
+          "| . a \\ oe . 4 a “",
+          "+ Sy * ."
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 86,
+      "id": "sel99_86",
+      "filename": "Your name prints on a paper sheet as you type, every step folds it, and Launch turns it into a p.mp4",
+      "size_bytes": 1547138,
+      "size_mb": 1.48,
+      "sha256": "a4566a7e8e05206f0918f254f3dcc232462b3bc6421082245273554c611dda98",
+      "duplicate_of": null,
+      "duration_sec": 18.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 27.0,
+        "densite_bords": 17.5,
+        "saturation_moy": 88.6,
+        "mouvement_interframe": 7.4,
+        "palette_dominante": [
+          "#000000",
+          "#080d10",
+          "#0c1114",
+          "#0d1215"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v86.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v86_f0.png",
+        "/tmp/ocr_frames_99/v86_f1.png",
+        "/tmp/ocr_frames_99/v86_f2.png",
+        "/tmp/ocr_frames_99/v86_f3.png",
+        "/tmp/ocr_frames_99/v86_f4.png",
+        "/tmp/ocr_frames_99/v86_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 87,
+      "id": "sel99_87",
+      "filename": "a silly little eye (abridged).mp4",
+      "size_bytes": 1587741,
+      "size_mb": 1.51,
+      "sha256": "108202ac0afca59f9446e6f4b4bd83b1436b6a12303bcc7c26eb89e71c664a22",
+      "duplicate_of": null,
+      "duration_sec": 7.97,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 99.9,
+        "densite_bords": 11.0,
+        "saturation_moy": 140.7,
+        "mouvement_interframe": 29.6,
+        "palette_dominante": [
+          "#814fa9",
+          "#2e216b",
+          "#d181cf",
+          "#9969c1"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v87.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v87_f0.png",
+        "/tmp/ocr_frames_99/v87_f1.png",
+        "/tmp/ocr_frames_99/v87_f2.png",
+        "/tmp/ocr_frames_99/v87_f3.png",
+        "/tmp/ocr_frames_99/v87_f4.png",
+        "/tmp/ocr_frames_99/v87_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "roe ed",
+          "your own c a",
+          "ep fr |",
+          ", ‘Ld WY",
+          "My A",
+          "; j a",
+          "y Aid| .",
+          "yy, = of",
+          "a. @).",
+          "p B, a 6 ! ») aI",
+          "f iis y cs 7 yj",
+          "| a Ay '"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 88,
+      "id": "sel99_88",
+      "filename": "ascii art with python 🦋repo in discordfollow @edjonesai if you like software#ascii #python #art.mp4",
+      "size_bytes": 1519710,
+      "size_mb": 1.45,
+      "sha256": "cb257ca88c98d9820305e060c4bfba6c48a099e1c6b598fe7442698e709fbf2e",
+      "duplicate_of": null,
+      "duration_sec": 9.23,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 25.6,
+        "densite_bords": 11.2,
+        "saturation_moy": 186.2,
+        "mouvement_interframe": 6.3,
+        "palette_dominante": [
+          "#010002",
+          "#010004",
+          "#34120e",
+          "#3d2523"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v88.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v88_f0.png",
+        "/tmp/ocr_frames_99/v88_f1.png",
+        "/tmp/ocr_frames_99/v88_f2.png",
+        "/tmp/ocr_frames_99/v88_f3.png",
+        "/tmp/ocr_frames_99/v88_f4.png",
+        "/tmp/ocr_frames_99/v88_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [
+          "@edjonesai"
+        ],
+        "timeout": true
+      }
+    },
+    {
+      "index": 89,
+      "id": "sel99_89",
+      "filename": "bombo kick @higgsfield.ai #HiggsfieldCreator #bomboclat #animation #3danimation #whatif #hypothe.mp4",
+      "size_bytes": 19586023,
+      "size_mb": 18.68,
+      "sha256": "785ddefdab8ddcf728f63df1a1258b8e78aa93aeb6ebf9219cc54dffcd400b55",
+      "duplicate_of": null,
+      "duration_sec": 98.63,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 147.4,
+        "densite_bords": 17.5,
+        "saturation_moy": 68.9,
+        "mouvement_interframe": 69.4,
+        "palette_dominante": [
+          "#a90000",
+          "#a99153",
+          "#120e1b",
+          "#bca990"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v89.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v89_f0.png",
+        "/tmp/ocr_frames_99/v89_f1.png",
+        "/tmp/ocr_frames_99/v89_f2.png",
+        "/tmp/ocr_frames_99/v89_f3.png",
+        "/tmp/ocr_frames_99/v89_f4.png",
+        "/tmp/ocr_frames_99/v89_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "e al kick.",
+          "=— =",
+          "i \\ 5 WN < =",
+          "\\ \\ : AN Ry",
+          "\\ : —_,",
+          ": — i",
+          "i Pnnan",
+          "ti i avaieaiecg cor",
+          "E a in mL",
+          "~ ee «7 i",
+          "ie |",
+          "i ! mf =",
+          "By ew»,",
+          "4 Be P Vad",
+          "ze @ /",
+          "4 Yo f WT",
+          "~ Sf ay ~ : V 4 ae ~"
+        ],
+        "urls": [
+          "higgsfield.ai"
+        ],
+        "handles": [
+          "@higgsfield.ai"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 90,
+      "id": "sel99_90",
+      "filename": "e vs pie- Part 5.mp4",
+      "size_bytes": 19716013,
+      "size_mb": 18.8,
+      "sha256": "c6fbf58af62d110669fcc7313e5a1119baba991a466514e15e6f68d1362ad1cd",
+      "duplicate_of": null,
+      "duration_sec": 179.2,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 9.1,
+        "densite_bords": 5.9,
+        "saturation_moy": 191.9,
+        "mouvement_interframe": 13.4,
+        "palette_dominante": [
+          "#010205",
+          "#010206",
+          "#000104",
+          "#1a181d"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v90.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v90_f0.png",
+        "/tmp/ocr_frames_99/v90_f1.png",
+        "/tmp/ocr_frames_99/v90_f2.png",
+        "/tmp/ocr_frames_99/v90_f3.png",
+        "/tmp/ocr_frames_99/v90_f4.png",
+        "/tmp/ocr_frames_99/v90_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Pi @:",
+          "WM | > Me",
+          "Ee? i"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 91,
+      "id": "sel99_91",
+      "filename": "interactive point cloud controlled by hand gestures made with #mediapipe #touchdesigner #digital.mp4",
+      "size_bytes": 10908598,
+      "size_mb": 10.4,
+      "sha256": "cdeb2d6470e68fec3796a2f88968a11c70b86bffd47a0761f9fa6817c73eeeae",
+      "duplicate_of": null,
+      "duration_sec": 20.67,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 63.0,
+        "densite_bords": 19.5,
+        "saturation_moy": 159.9,
+        "mouvement_interframe": 27.1,
+        "palette_dominante": [
+          "#09070a",
+          "#472f1f",
+          "#6c5743",
+          "#01101a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v91.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v91_f0.png",
+        "/tmp/ocr_frames_99/v91_f1.png",
+        "/tmp/ocr_frames_99/v91_f2.png",
+        "/tmp/ocr_frames_99/v91_f3.png",
+        "/tmp/ocr_frames_99/v91_f4.png",
+        "/tmp/ocr_frames_99/v91_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 92,
+      "id": "sel99_92",
+      "filename": "this is fcking gold. Anthropic pays its engineers 6 figures to build these Claude configs. then .mp4",
+      "size_bytes": 6034196,
+      "size_mb": 5.75,
+      "sha256": "fa9ad80e33002120fedb4eb0904b64b69115d046fbedc853dfb64712d299f7c5",
+      "duplicate_of": null,
+      "duration_sec": 21.0,
+      "width": 720,
+      "height": 900,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 233.2,
+        "densite_bords": 38.9,
+        "saturation_moy": 17.6,
+        "mouvement_interframe": 14.9,
+        "palette_dominante": [
+          "#ffffff",
+          "#fdfdfd",
+          "#fcf9fc",
+          "#f8eff7"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v92.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v92_f0.png",
+        "/tmp/ocr_frames_99/v92_f1.png",
+        "/tmp/ocr_frames_99/v92_f2.png",
+        "/tmp/ocr_frames_99/v92_f3.png",
+        "/tmp/ocr_frames_99/v92_f4.png",
+        "/tmp/ocr_frames_99/v92_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 93,
+      "id": "sel99_93",
+      "filename": "will mappa cook.mp4",
+      "size_bytes": 12432869,
+      "size_mb": 11.86,
+      "sha256": "1f66ff54b9fc5fec904662399426792e75cbbf6933a300f18adc66a4fed5427a",
+      "duplicate_of": "manifeste_105:res_095",
+      "duration_sec": 91.97,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 50.8,
+        "densite_bords": 10.5,
+        "saturation_moy": 125.5,
+        "mouvement_interframe": 10.2,
+        "palette_dominante": [
+          "#3a2526",
+          "#150605",
+          "#3a2626",
+          "#302531"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v93.jpg",
+      "ocr_frame_paths": [],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 94,
+      "id": "sel99_94",
+      "filename": "限界まで叫んで歌った「少女A」🥺💧#cover #少女a #ボカロ #歌ってみた #vocaloid #singing.mp4",
+      "size_bytes": 17291431,
+      "size_mb": 16.49,
+      "sha256": "daeb839caeb953111f106c1b34047f2bde5752e2827c5deaabf4cf9352134d09",
+      "duplicate_of": null,
+      "duration_sec": 32.32,
+      "width": 720,
+      "height": 1280,
+      "fps": 25.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 145.3,
+        "densite_bords": 24.6,
+        "saturation_moy": 68.1,
+        "mouvement_interframe": 84.5,
+        "palette_dominante": [
+          "#100e13",
+          "#a3a2cf",
+          "#100d14",
+          "#0e0b12"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v94.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v94_f0.png",
+        "/tmp/ocr_frames_99/v94_f1.png",
+        "/tmp/ocr_frames_99/v94_f2.png",
+        "/tmp/ocr_frames_99/v94_f3.png",
+        "/tmp/ocr_frames_99/v94_f4.png",
+        "/tmp/ocr_frames_99/v94_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "a s =).",
+          "Ese G6",
+          "? } ‘",
+          "Dw Ls :",
+          "6 tM ye",
+          "KY \\ ee)",
+          "/ y \\ 4 za \\",
+          "Sy A 'K\\ \\ NZ) i 77 ) \"\\ J\\* : ~)",
+          "i \\ ty 2 be ] a",
+          "SN k lV > i xh) |",
+          "V\\ : SS he. 0 ) sS \"",
+          "/, Le 2 7 \\ ai( (<",
+          ") = ¢: Wess",
+          "7 ) ad",
+          "Bi -Y San e",
+          "= es» o¢",
+          "| Iso ead > ml",
+          "100 1/250 =f <P",
+          "REC |",
+          "FEUY",
+          "| $3 250 S",
+          "324810203",
+          "i (al fd",
+          "a eae. L)",
+          "Y)] | a 4 \\ |",
+          "| | / La ( al : f) J",
+          "NY\\ \\ AS ae | f",
+          "Sh \\ VL, SS",
+          "\\) ee S ey",
+          "GK LAY",
+          "\\ | OY",
+          "Xn. = | A",
+          "\\ :. BK =\\",
+          "( Sa Da), <r",
+          ", : “> i 7 ( if"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 95,
+      "id": "sel99_95",
+      "filename": "🇹🇯 Bringing a new digital experience to Somon Air. ✈️A modern mobile app concept designed to m.mp4",
+      "size_bytes": 6726722,
+      "size_mb": 6.42,
+      "sha256": "9aef1b435db32dc482d0831bc4f3f044cf9d0135187eef2b747d8d3c453f2919",
+      "duplicate_of": null,
+      "duration_sec": 30.7,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 87.2,
+        "densite_bords": 21.7,
+        "saturation_moy": 82.1,
+        "mouvement_interframe": 45.1,
+        "palette_dominante": [
+          "#110821",
+          "#120541",
+          "#a49b97",
+          "#372740"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v95.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v95_f0.png",
+        "/tmp/ocr_frames_99/v95_f1.png",
+        "/tmp/ocr_frames_99/v95_f2.png",
+        "/tmp/ocr_frames_99/v95_f3.png",
+        "/tmp/ocr_frames_99/v95_f4.png",
+        "/tmp/ocr_frames_99/v95_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 96,
+      "id": "sel99_96",
+      "filename": "🌌 Thousands of Particles. One Magical Bloom✨What if thousands of tiny particles could create so.mp4",
+      "size_bytes": 5769328,
+      "size_mb": 5.5,
+      "sha256": "36b79c66731b41ea985d18c5d131ae8a677d3965d43723f415de20ee15c41e5c",
+      "duplicate_of": null,
+      "duration_sec": 53.83,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 22.5,
+        "densite_bords": 11.9,
+        "saturation_moy": 82.4,
+        "mouvement_interframe": 12.2,
+        "palette_dominante": [
+          "#111013",
+          "#121114",
+          "#010106",
+          "#171619"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v96.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v96_f0.png",
+        "/tmp/ocr_frames_99/v96_f1.png",
+        "/tmp/ocr_frames_99/v96_f2.png",
+        "/tmp/ocr_frames_99/v96_f3.png",
+        "/tmp/ocr_frames_99/v96_f4.png",
+        "/tmp/ocr_frames_99/v96_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [],
+        "urls": [],
+        "handles": [],
+        "timeout": true
+      }
+    },
+    {
+      "index": 97,
+      "id": "sel99_97",
+      "filename": "👀Elle na plus besoin de manette !.mp4",
+      "size_bytes": 16774135,
+      "size_mb": 16.0,
+      "sha256": "f49054c2e94c4e50e1589967ff76c9fd988a2d7be4a70d45cbc992632f00dd9d",
+      "duplicate_of": null,
+      "duration_sec": 101.76,
+      "width": 720,
+      "height": 1280,
+      "fps": 25.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 91.3,
+        "densite_bords": 15.0,
+        "saturation_moy": 70.9,
+        "mouvement_interframe": 52.9,
+        "palette_dominante": [
+          "#404040",
+          "#181818",
+          "#1d1418",
+          "#bea58a"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v97.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v97_f0.png",
+        "/tmp/ocr_frames_99/v97_f1.png",
+        "/tmp/ocr_frames_99/v97_f2.png",
+        "/tmp/ocr_frames_99/v97_f3.png",
+        "/tmp/ocr_frames_99/v97_f4.png",
+        "/tmp/ocr_frames_99/v97_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "7h ae te UH Ae Sy",
+          "A aed | ¢ a aN $ }",
+          "» Ae meat",
+          "\\ <4 Rec. + WER < an",
+          "Axi 40 . ou y",
+          "¥ o> Y = a a= ae",
+          "_ a ,",
+          "ye “ay 3°",
+          "BLaM",
+          ". Wt @perrkaryal",
+          "- =f } Py",
+          "Cs os }",
+          "% 5%",
+          "bs oe",
+          "~~ vk} :",
+          "— A \\\\ seh |e",
+          "a”) » thy 4 as i",
+          "Sige > ° |",
+          "fre y 4 ash",
+          "~ fu 6 = =",
+          "- a” ae , ~ |",
+          "se _s Re ik ne Ke ‘",
+          "“en jouant a Elden Ring «~~ _",
+          "-_ \"” oe . » —_~",
+          "ie oe: y >* y =",
+          "co * {oom",
+          "— ae | SEY,",
+          "alert NEALE",
+          "PP a ."
+        ],
+        "urls": [],
+        "handles": [
+          "@perrkaryal"
+        ],
+        "timeout": false
+      }
+    },
+    {
+      "index": 98,
+      "id": "sel99_98",
+      "filename": "🚀 This AI created this card reader for me!🤖 Comment PCB and we’ll send you the link!Imagine cr.mp4",
+      "size_bytes": 1356706,
+      "size_mb": 1.29,
+      "sha256": "2790406e9a29e993cdecd3d8df101418f4d4c7421edfda091eee8385271f7517",
+      "duplicate_of": null,
+      "duration_sec": 21.37,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 41.3,
+        "densite_bords": 8.5,
+        "saturation_moy": 26.4,
+        "mouvement_interframe": 25.0,
+        "palette_dominante": [
+          "#000000",
+          "#ffffff",
+          "#492b27",
+          "#0a0a0f"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v98.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v98_f0.png",
+        "/tmp/ocr_frames_99/v98_f1.png",
+        "/tmp/ocr_frames_99/v98_f2.png",
+        "/tmp/ocr_frames_99/v98_f3.png",
+        "/tmp/ocr_frames_99/v98_f4.png",
+        "/tmp/ocr_frames_99/v98_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "This Al created this card reader",
+          "” pe. —@ :",
+          "ae % + ee",
+          "o * east Ae Y",
+          "{=| BuildPCB@",
+          "lasked todesignaPCB",
+          "[-} oe ON",
+          ": \\ a Wane:",
+          "..and drew the full Bay) + eso"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    },
+    {
+      "index": 99,
+      "id": "sel99_99",
+      "filename": "🤖 Et si les futurs modèles d’IA n’avaient plus besoin de générer du texte token par token Des c.mp4",
+      "size_bytes": 8152983,
+      "size_mb": 7.78,
+      "sha256": "d2aa1c6338e0c5c58d9511bbcfbb991ffa1fbdd86f5175dff019f2e7a45a9ca7",
+      "duplicate_of": null,
+      "duration_sec": 100.17,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "has_audio": true,
+      "audio_rms_sample": 0.0,
+      "visual": {
+        "luminance_moy": 234.1,
+        "densite_bords": 14.8,
+        "saturation_moy": 21.9,
+        "mouvement_interframe": 12.0,
+        "palette_dominante": [
+          "#f4f3fa",
+          "#eef1fb",
+          "#ecf1fb",
+          "#ebf1fb"
+        ]
+      },
+      "strip_path": "/home/antigravity/incoming_wetransfer_99/strips_99/v99.jpg",
+      "ocr_frame_paths": [
+        "/tmp/ocr_frames_99/v99_f0.png",
+        "/tmp/ocr_frames_99/v99_f1.png",
+        "/tmp/ocr_frames_99/v99_f2.png",
+        "/tmp/ocr_frames_99/v99_f3.png",
+        "/tmp/ocr_frames_99/v99_f4.png",
+        "/tmp/ocr_frames_99/v99_f5.png"
+      ],
+      "ocr": {
+        "clean_lines": [
+          "Une nouvelle",
+          "architecture",
+          "Ke.9]",
+          "Une approche",
+          "différente",
+          "Stanford",
+          "Résumer",
+          "des articles",
+          "plus rapide",
+          "ey (Ger)",
+          "c.o}"
+        ],
+        "urls": [],
+        "handles": [],
+        "timeout": false
+      }
+    }
+  ]
+}

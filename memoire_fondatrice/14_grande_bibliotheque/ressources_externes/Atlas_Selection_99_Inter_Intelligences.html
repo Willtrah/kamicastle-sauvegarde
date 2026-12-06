@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%231b4f6e'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%2374d9ff'/%3E%3C/svg%3E" />
+  <title>Atlas Sélection 99 — Concepts Three.js, Shaders &amp; IA Inter-Intelligences</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 m-0">
+  <div class="max-w-6xl mx-auto space-y-4 min-w-0">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Grande Bibliothèque KAMI · Sélection 99 WeTransfer</div>
+        <h1 class="text-lg font-bold tracking-tight mt-0.5">Atlas Three.js, Origami, WebGPU &amp; Architectures Multi-Intelligences</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">99 vidéos analysées par planches · 88 inédites · 11 doublons SHA-256 · 44 dépôts GitHub vérifiés par API · 5 moteurs interactifs testés</p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">88 Inédites</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">44 Dépôts Vérifiés</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">11 Doublons SHA</span>
+      </div>
+    </header>
+
+    <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)] text-xs" role="tablist">
+      <button type="button" data-view="lab" aria-pressed="true" class="nav-tab px-3 py-2 rounded-lg font-semibold border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Laboratoire 5 Moteurs 3D/IK</button>
+      <button type="button" data-view="axes" aria-pressed="false" class="nav-tab px-3 py-2 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">7 Axes Inter-Intelligences</button>
+      <button type="button" data-view="bench" aria-pressed="false" class="nav-tab px-3 py-2 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Benchmarks Modèles &amp; Coûts</button>
+      <button type="button" data-view="repos" aria-pressed="false" class="nav-tab px-3 py-2 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Dépôts GitHub Vérifiés</button>
+      <button type="button" data-view="infinity" aria-pressed="false" class="nav-tab px-3 py-2 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Simulateur Infinity &amp; Cascade</button>
+    </nav>
+
+    <section id="view-lab" class="space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">Bac à Sable Cinématique (Extrait Vidéos #44, #65, #73, #86, #96)</h2>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" data-demo="orbit" aria-pressed="true" class="demo-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Orbitwell #44</button>
+              <button type="button" data-demo="shards" aria-pressed="false" class="demo-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">16 Éclats #73</button>
+              <button type="button" data-demo="dragon" aria-pressed="false" class="demo-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Ink Dragon #65</button>
+              <button type="button" data-demo="bloom" aria-pressed="false" class="demo-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Cosmic Bloom #96</button>
+              <button type="button" data-demo="origami" aria-pressed="false" class="demo-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Origami #86</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+            <canvas id="stage" width="640" height="360" class="block w-full h-auto touch-none"></canvas>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+            <label class="flex flex-col gap-1 text-[var(--muted-foreground)]">
+              <span id="slider-caption">Inclinaison orbitale &amp; vitesse (45%)</span>
+              <input id="demo-slider" type="range" min="0" max="100" value="45" class="accent-[var(--primary)] w-full" />
+            </label>
+            <div class="flex items-end gap-2">
+              <button id="planet-prev" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Planète -1</button>
+              <button id="planet-next" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Planète +1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <h2 id="tech-title" class="text-sm font-bold">Orbitwell (`sel99_44` · dev3.tech)</h2>
+          <p id="tech-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          <pre id="tech-code" class="text-xs font-mono p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--code-foreground)] overflow-x-auto whitespace-pre-wrap"></pre>
+          <div class="grid grid-cols-2 gap-2 text-xs pt-1" id="tech-kpis"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-axes" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+    <section id="view-bench" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div>
+        <h2 class="text-sm font-bold">Benchmarks Chiffrés Extraits Directement des Vidéos</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Comparatifs relevés sur les images clés de la Sélection 99 (`sel99_17`, `#21`, `#22`, `#43`, `#45`, `#46`, `#47`, `#48`, `#49`, `#55`). Ces relevés reflètent les tests présentés par leurs auteurs respectifs (`[OBSERVÉ]`, non re-mesurés hors vidéo).</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3">Vidéo</th>
+              <th class="py-2 pr-3">Épreuve Technique</th>
+              <th class="py-2 pr-3">Modèles &amp; Coûts Observés</th>
+              <th class="py-2">Enseignement KAMI</th>
+            </tr>
+          </thead>
+          <tbody id="bench-tbody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-repos" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
+        <input id="repo-search" type="search" placeholder="Filtrer par nom, licence ou usage (MIT, vgpu, modchip, reanimate, jolt, skills...)" class="text-xs px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] w-full sm:max-w-md" />
+        <span id="repo-counter" class="text-xs text-[var(--muted-foreground)] font-mono"></span>
+      </div>
+      <div id="repo-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <section id="view-infinity" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+      <div>
+        <h2 class="text-sm font-bold">Dimensionnement Sobriété (`sel99_03 Infinity` × `sel99_59 Decision-1.1`)</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Simulez l’économie mémoire par vidage disque des agents inactifs (tranches ~100 Ko) et le filtrage sans LLM avant appel frontière.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <label class="flex flex-col gap-1 text-[var(--muted-foreground)]">
+          Agents gérés : <strong id="lbl-agents" class="text-[var(--foreground)]">75 000</strong>
+          <input id="sim-agents" type="range" min="1000" max="100000" step="1000" value="75000" class="accent-[var(--primary)]" />
+        </label>
+        <label class="flex flex-col gap-1 text-[var(--muted-foreground)]">
+          Actifs simultanés : <strong id="lbl-active" class="text-[var(--foreground)]">10 %</strong>
+          <input id="sim-active" type="range" min="1" max="100" step="1" value="10" class="accent-[var(--primary)]" />
+        </label>
+        <label class="flex flex-col gap-1 text-[var(--muted-foreground)]">
+          Filtrés par règles sans LLM : <strong id="lbl-rules" class="text-[var(--foreground)]">70 %</strong>
+          <input id="sim-rules" type="range" min="0" max="95" step="5" value="70" class="accent-[var(--primary)]" />
+        </label>
+      </div>
+      <div id="sim-cards" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs"></div>
+    </section>
+  </div>
+
+  <script>
+    const AXES = [
+      { title: '1. Essaims Hibernants & Inférence CPU (`#03 Infinity`, `#82 modchip`, `#99 NCM`, `#59 Decision`)', tag: 'Intelligences', points: ['Infinity (AWS + UC Berkeley) : sérialiser sur disque (~100 Ko/tranche) les agents en attente I/O -> réveil < 2 ms, 75 000 agents dans 8 Go RAM.', 'llama-modchip (`1 455★ Apache-2.0`) : exécute DeepSeek-V4-Flash 284B sur simple CPU sans GPU en 56,56 Go DDR5 via AVX-512BW/SWAR.', 'Microsoft Decision 1.1 & Stanford NCM : classifieurs ultra-légers (200x moins chers) et raffinement itératif global vs token-par-token.'] },
+      { title: '2. WebGPU Agent-First & Verre Liquide (`#41 vgpu`, `#07`, `#12`, `#73 BrokenByDesign`)', tag: 'Matières & Lumière', points: ['vercel-labs/vgpu (`2 820★ MIT`) : exécute et vérifie des shaders `.wgsl` en Node.js headless CI comme dans le navigateur.', 'BrokenByDesign (`#73`) : 16 éclats de verre React inclinables au pointeur avec reflets de bord, étendant res_102 Voronoi.', 'Liquid Glass Login (`#07`) & Crystal Spine (`#12`) : goutte réfractive poursuivant le curseur + dispersion arc-en-ciel directionnelle.'] },
+      { title: '3. Three.js Planétaire & Pliage Origami (`#44 Orbitwell`, `#86 Foldwell`, `#09`, `#13`)', tag: 'Géométrie & Pliage', points: ['Orbitwell (`#44`) : 5 planètes shader sur orbite inclinée pilotées par ressort critique (42 / 9) et lumière `Lvec` dynamique.', 'Foldwell (`#86`) : la saisie s’imprime sur une feuille 3D -> pliage progressif -> vol avion origami + confettis (`THREE.InstancedMesh`).', 'Travel Planner (`#13`) : vol caméra `gsap.timeline()` entre globe pointillé, topographie `Atlas`, météo `Skycast` et arcs `Flights`.'] },
+      { title: '4. Briques Moteur 3D Open-Source & Previz Blender (`#33`, `#29 MAGI-2`, `#35`, `#42`)', tag: 'Moteurs Natifs', points: ['10 briques vérifiées MIT/Zlib/BSD (`#33`) : JoltPhysics, recastnavigation, meshoptimizer, bgfx, Effekseer, FastNoise2, material-maker, ozz-animation, godot_voxel, Terrain3D.', 'Pipeline Hybride : l’agent génère une scène Blender grise exacte (`bpy`) pour figer caméra et géométrie avant rendu `MAGI-2` ou `Seedance 2.5`.'] },
+      { title: '5. Animation Code-Driven & Rétro-Ingénierie (`#81 reanimate`, `#65 Ink Dragon`, `#04/#53 Juice`)', tag: 'Animation 24 i/s', points: ['NiazMorshed2007/reanimate (`3 085★ MIT`) : découpe une vidéo frame-par-frame, extrait courbes `cubic-bezier` et vérifie la parité du mouvement.', 'Ink Dragon V1 (`#65`) : squelette serpent à distance contrainte et encre humide fading sur papier washi en pur HTML/CSS/JS `oklch()`.', 'Anatomie du Juice (`#04/#53`) : réponse physique/sonore dès l’image 0 (`kick + flash`), hitstop avant éjection.'] },
+      { title: '6. Mémoire Partagée & Graphe Skills (`#24 Obsidian`, `#26 Codebase-Memory`, `#34`, `#92`)', tag: 'Mémoire Multi-IA', points: ['DeusData/codebase-memory-mcp (`49 505★ MIT`) & Graphify (`156 162★ Apache-2.0`) : transformer dépôts et notes en graphes persistants partagés.', '30 plugins Claude (`#34`) & 1 058 skills cartographiés (`#92`) : standard `SKILL.md` (`anthropics`, `vercel-labs`, `huggingface`, `NVIDIA`, `career-ops`).', 'goodnight000/api-anything (`4 176★ MIT`) & D4Vinci/Scrapling (`107 633★ BSD-3-Clause`) : collecte rapide et workflows durables.'] },
+      { title: '7. Robotique ROS2, MoCap, EEG BCI & Vigilance Épistémique (`#70`, `#72`, `#91`, `#97`, `#58`)', tag: 'Monde Physique & Éthique', points: ['Robotics 2027 ROS2 UI (`#72`), Markerless MoCap -> Blender (`#70`), MediaPipe Point Cloud (`#91`) & EEG BCI (`#97 @perrkaryal`).', 'PRUDENCE ÉPISTÉMIQUE (`#58`) : l’annonce Riemann/Lean est marquée [REVENDICATION NON VÉRIFIÉE].', 'PRUDENCE CGU (`#50`) : proscrire tout pont CLI exploitant des jetons OAuth d’abonnements web grand public.'] }
+    ];
+
+    const BENCHMARKS = [
+      ['#17', 'PCB électronique `tscircuit` TSX', 'Amazon Ergo 1.0 (1,1T open-weights): $2,52 / 32m vs Fable 5.2: $26,87 / 1h04', 'Modèles spécialisés open-weights 11x moins chers'],
+      ['#21', 'Three.js Arctique (Iceberg + Baleine)', 'Gemini 4 Carbon $8,83 · Astra $17,51 · Opus 5.5 $45,97 · Fable 5.2 $81,10', 'Écart de 9x en coût API pour qualité proche'],
+      ['#43', 'Three.js Volcan + Lave émissive', 'GPT-6.2 Sol $2,99 (44m) · Astra $10,19 (43m) · Opus 5.5 $32,46 · Fable $41,11', 'Sol excellent en prototypage économique'],
+      ['#45', 'Three.js Vague tubulaire surf', 'GPT-6.2 Sol $3,26 · Astra $12,52 · Opus 5.5 $34,51 · Fable 5.2 $74,26', 'Astra/Sol maîtrisent les shaders réfractifs'],
+      ['#47', 'Three.js Téléphérique canyon alpin', 'GPT-6.2 Sol $1,62 · Astra $10,10 · Opus 5.5 $27,53 · Fable 5.2 $136,66', 'Ratio 84x entre Sol et Fable'],
+      ['#49', 'Three.js Hydravion fjord miroir', 'GPT-6.2 Sol $2,07 (30m) vs Opus 5.5 $31,85 (2h45)', '15x moins cher et 5x plus rapide sur eau planaire'],
+      ['#55', 'Ville Voxel Claude (4 niveaux)', 'Haiku 5.5 $0,50 · Sonnet 5.5 $2,12 · Opus 5.5 $5,14 · Fable 5.2 $12,35', 'Sonnet 5.5 = meilleur équilibre prix/rendu'],
+      ['#48', 'Échecs Stockfish prof. 20', 'GPT-6.2 Sol (92,9%) bat Claude Opus 5.5 (90,3%) en 52 coups', 'Contrôle tactique supérieur de Sol en endgame']
+    ];
+
+    const TOP_REPOS = [
+      ['morluto/rea', 486924, 'MIT', '#34', 'Rétro-ingénierie structurée d’applications'],
+      ['mattpocock/skills', 337663, 'MIT', '#34', 'Skills d’architecture TypeScript & ingénierie'],
+      ['obra/superpowers', 331126, 'MIT', '#34', 'Planification & TDD obligatoires avant code'],
+      ['affaan-m/ECC', 315034, 'MIT', '#34', 'Everything Claude Code · agents & hooks'],
+      ['multica-ai/andrej-karpathy-skills', 238000, 'Custom', '#34', 'Règles anti-erreurs LLM inspirées de Karpathy'],
+      ['anthropics/skills', 203529, 'Official', '#34, #92', 'Catalogue officiel des Skills Anthropic'],
+      ['msitarzewski/agency-agents', 172722, 'MIT', '#26', 'Équipe complète de rôles IA spécialisés'],
+      ['nextlevelbuilder/ui-ux-pro-max-skill', 157375, 'MIT', '#34', 'Système d’intelligence UI/UX & accessibilité'],
+      ['Graphify-Labs/graphify', 156162, 'Apache-2.0', '#34', 'Code + docs + SQL transformés en graphe'],
+      ['garrytan/gstack', 143249, 'MIT', '#34', 'Chaîne produit / revue / QA complète'],
+      ['Leonxlnx/taste-skill', 124497, 'MIT', '#34', 'Direction artistique anti-générique'],
+      ['JuliusBrussee/caveman', 124396, 'Apache-2.0', '#34', 'Compression drastique de tokens via proxy'],
+      ['thedotmack/claude-mem', 121324, 'Apache-2.0', '#34', 'Mémoire persistante inter-sessions'],
+      ['pbakaus/impeccable', 120752, 'Apache-2.0', '#34', 'Finition visuelle & hiérarchie typo'],
+      ['Panniantong/Agent-Reach', 116659, 'MIT', '#34', 'Veille multi-sources Reddit / X / YouTube'],
+      ['D4Vinci/Scrapling', 107633, 'BSD-3-Clause', '#31', 'Scraping adaptatif résilient + MCP'],
+      ['tt-a1i/archify', 102407, 'Apache-2.0', '#34', 'Diagrammes d’architecture auto-générés'],
+      ['Egonex-AI/Understand-Anything', 95161, 'MIT', '#34', 'Visite guidée interactive de tout dépôt'],
+      ['career-ops-hq/career-ops', 86108, 'MIT', '#34', 'Recherche d’offres & scoring CV ciblé'],
+      ['OpenMontageInc/OpenMontage', 85056, 'AGPL-3.0', '#34', 'Studio vidéo agentique open-source'],
+      ['headroomlabs-ai/headroom', 81349, 'Apache-2.0', '#34', 'Compression logs/fichiers avant contexte'],
+      ['mvanhorn/last30days-skill', 79362, 'MIT', '#34', 'Agrégation des tendances sur 30 jours'],
+      ['DeusData/codebase-memory-mcp', 49505, 'MIT', '#26', 'Graphe MCP statique (-99% tokens)'],
+      ['anthropics/knowledge-work-plugins', 37521, 'Apache-2.0', '#92', 'Plugins bureautiques officiels'],
+      ['vercel-labs/agent-skills', 35340, 'Official', '#92', 'Bonnes pratiques React/Next officielles'],
+      ['bkaradzic/bgfx', 17696, 'BSD-2-Clause', '#33', 'Moteur de rendu C++ multi-API'],
+      ['jrouwe/JoltPhysics', 12675, 'MIT', '#33', 'Physique rigide multithread (jeux AAA)'],
+      ['open-gsd/gsd-core', 11996, 'MIT', '#34', 'Planification incrémentale étape par étape'],
+      ['huggingface/skills', 11458, 'Apache-2.0', '#92', 'Skills modèles & évaluation Hugging Face'],
+      ['zeux/meshoptimizer', 9038, 'MIT', '#33', 'Optimisation maillages 3D / GLTF'],
+      ['recastnavigation/recastnavigation', 8375, 'Zlib', '#33', 'NavMesh et pathfinding 3D standard'],
+      ['RodZill4/material-maker', 6366, 'MIT', '#33', 'Générateur nodal de textures PBR'],
+      ['TokisanGames/Terrain3D', 5000, 'MIT', '#33', 'Terrains éditables haute performance'],
+      ['NVIDIA/skills', 4301, 'Apache-2.0', '#92', 'Skills CUDA, RAG et Physical AI'],
+      ['Zylann/godot_voxel', 4212, 'MIT', '#33', 'Monde voxel temps réel pour Godot'],
+      ['goodnight000/api-anything', 4176, 'MIT', '#79', 'Frontend -> API directe auto-réparante'],
+      ['cloudflare/skills', 3576, 'Apache-2.0', '#92', 'Skills Workers, Workflows & Edge'],
+      ['guillaumeblanc/ozz-animation', 3236, 'Zlib', '#33', 'Animation squelettique C++ rapide'],
+      ['NiazMorshed2007/reanimate', 3085, 'MIT', '#81', 'Extraction d’animation vidéo vers code'],
+      ['vercel-labs/vgpu', 2820, 'MIT', '#41', 'WebGPU minimal headless + navigateur'],
+      ['effekseer/Effekseer', 2321, 'MIT', '#33', 'Effets de particules & VFX multi-plateformes'],
+      ['awslabs/cli-agent-orchestrator', 1823, 'Apache-2.0', '#92', 'Orchestration tmux multi-agents AWS'],
+      ['Auburn/FastNoise2', 1640, 'MIT', '#33', 'Bruits procéduraux SIMD temps réel'],
+      ['synchopate/llama-modchip', 1455, 'Apache-2.0', '#82', 'MoE 284B sur CPU pur sans GPU']
+    ];
+
+    const DEMO_META = {
+      orbit: {
+        title: 'Orbitwell · Carrousel Planétaire (`sel99_44` / `dev3.tech`)',
+        desc: 'Ressort critique (raideur 42, amortissement 9) avec pas de temps borné, distance angulaire circulaire wrapD et vecteur lumière Lvec réactif au curseur.',
+        code: 'const acc = (target - pos) * 42 - vel * 9;\nvel += acc * dt; pos += vel * dt;\nLvec.set(-0.6 + pt.x*1.6, 0.5 - pt.y*1.2, 0.9).normalize();'
+      },
+      shards: {
+        title: 'BrokenByDesign · Verre Fragmenté 16 Éclats (`sel99_73` & `res_102`)',
+        desc: 'Découpe l’écran en 16 polygones vitrés sur deux anneaux. Chaque éclat s’incline, glisse et capte un reflet spéculaire selon la distance au pointeur.',
+        code: '<BrokenByDesign title="broken by design." sound={true} interactive={true} />\n// Plafonner à 16 facettes sur mobile + repli reduced-motion'
+      },
+      dragon: {
+        title: 'Ink Dragon V1 · Squelette d’Encre Pur HTML/CSS/JS (`sel99_65`)',
+        desc: 'Chaîne cinématique à espacement fixe de 22 vertèbres avec ondulation de nage sinusoïdale, ailes stylisées et traînée d’encre sur papier washi.',
+        code: '--trail-glow: color-mix(in oklab, var(--c) 58%, white);\n// Distance constante entre vertèbres + profil effilé r(u)'
+      },
+      bloom: {
+        title: 'Cosmic Bloom · Attracteur Galaxie -> Lotus (`sel99_96`)',
+        desc: 'Interpolation lisse par smoothstep entre une galaxie spirale logarithmique à deux bras et un lotus formé par l’angle d’or phyllotactique (137,508°).',
+        code: 'const GOLDEN = Math.PI * (3 - Math.sqrt(5));\nconst x = lerp(galaxyX, lotusX, smoothstep(0, 1, morph));'
+      },
+      origami: {
+        title: 'Foldwell · Feuille -> Avion Origami (`sel99_86` · Joanna Paper)',
+        desc: 'Chaque étape de saisie plie les coins supérieurs puis le pli médian en vallée jusqu’à transformer la lettre en avion origami prêt à décoller.',
+        code: 'const corner = smoothstep(0.05, 0.45, p);\nconst crease = smoothstep(0.35, 0.72, p);\nconst wingSpread = lerp(1.0, 0.42, crease);'
+      }
+    };
+
+    const PLANETS = [
+      { n: 'Cinder', a: '#ff6d3b', b: '#7c1d0d', r: false },
+      { n: 'Mire', a: '#22c55e', b: '#064e3b', r: false },
+      { n: 'Marina', a: '#38bdf8', b: '#1e3a8a', r: false },
+      { n: 'Glacia', a: '#bae6fd', b: '#0369a1', r: true },
+      { n: 'Veil', a: '#a855f7', b: '#4c1d95', r: true }
+    ];
+
+    const state = {
+      view: 'lab',
+      demo: 'orbit',
+      slider: 0.45,
+      px: 0,
+      py: 0,
+      pxCanvas: 320,
+      pyCanvas: 180,
+      time: 0,
+      orbit: { pos: 2, vel: 0, target: 2, ptX: 0, ptY: 0 },
+      spine: Array.from({ length: 22 }, (_, i) => ({ x: 320 - i * 11, y: 180, angle: 0, r: 9 - i * 0.3 })),
+      shards: (() => {
+        const list = [];
+        let id = 0;
+        for (let r = 0; r < 2; r++) {
+          const rIn = r === 0 ? 0.06 : 0.48, rOut = r === 0 ? 0.50 : 1.0;
+          for (let s = 0; s < 8; s++) {
+            const j0 = (Math.sin(id * 31 + 1) * 0.5) * 0.14;
+            const j1 = (Math.sin(id * 17 + 2) * 0.5) * 0.14;
+            const a0 = (s / 8) * Math.PI * 2 + j0, a1 = ((s + 1) / 8) * Math.PI * 2 + j1;
+            const pts = [
+              { x: Math.cos(a0) * 230 * rIn, y: Math.sin(a0) * 105 * rIn },
+              { x: Math.cos(a0) * 230 * rOut, y: Math.sin(a0) * 105 * rOut },
+              { x: Math.cos(a1) * 230 * rOut, y: Math.sin(a1) * 105 * rOut },
+              { x: Math.cos(a1) * 230 * rIn, y: Math.sin(a1) * 105 * rIn }
+            ];
+            list.push({ id: id++, pts, cx: pts.reduce((a, p) => a + p.x, 0) / 4, cy: pts.reduce((a, p) => a + p.y, 0) / 4 });
+          }
+        }
+        return list;
+      })()
+    };
+
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a || 1), 0, 1); return t * t * (3 - 2 * t); };
+
+    function getThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      return {
+        isLight,
+        bg: cs.getPropertyValue('--background').trim() || (isLight ? '#f8fafc' : '#0b0e17'),
+        card: cs.getPropertyValue('--card').trim() || (isLight ? '#ffffff' : '#131726'),
+        fg: cs.getPropertyValue('--foreground').trim() || (isLight ? '#0f172a' : '#f1f5f9'),
+        muted: cs.getPropertyValue('--muted-foreground').trim() || (isLight ? '#475569' : '#94a3b8'),
+        accent: cs.getPropertyValue('--accent').trim() || '#38bdf8'
+      };
+    }
+
+    function drawStage(dt = 1 / 60) {
+      const th = getThemeColors();
+      const w = canvas.width, h = canvas.height, cx = w * 0.5, cy = h * 0.5;
+      ctx.fillStyle = state.demo === 'dragon' ? (th.isLight ? '#f4ede1' : '#1c1815') : th.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      if (state.demo === 'orbit') {
+        const d = clamp(dt, 1 / 240, 0.05);
+        state.orbit.vel += ((state.orbit.target - state.orbit.pos) * 42 - state.orbit.vel * 9) * d;
+        state.orbit.pos += state.orbit.vel * d;
+        state.orbit.ptX += (state.px - state.orbit.ptX) * 0.06;
+        state.orbit.ptY += (state.py - state.orbit.ptY) * 0.06;
+        const tilt = 0.25 + state.slider * 0.45;
+        ctx.save();
+        ctx.strokeStyle = th.accent;
+        ctx.globalAlpha = 0.35;
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 6, 195, 72 * Math.cos(tilt) + 18, tilt * 0.2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        const projected = PLANETS.map((p, i) => {
+          let wd = (((i - state.orbit.pos) % 5) + 5) % 5;
+          if (wd > 2.5) wd -= 5;
+          const ang = (wd / 5) * Math.PI * 2;
+          const x = Math.sin(ang) * 195, z = Math.cos(ang) * 175;
+          const y = Math.sin(ang) * 68 * Math.sin(tilt) - Math.cos(ang) * 68 * Math.cos(tilt);
+          const f = (z + 175) / 350;
+          return { p, x: cx + x, y: cy + y, z, scale: lerp(0.35, 1, f), alpha: lerp(0.32, 1, f) };
+        }).sort((a, b) => a.z - b.z);
+
+        projected.forEach(({ p, x, y, scale, alpha }) => {
+          const rad = 42 * scale;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const g = ctx.createRadialGradient(x - rad * 0.3, y - rad * 0.3, rad * 0.1, x, y, rad);
+          g.addColorStop(0, p.a); g.addColorStop(1, p.b);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+          if (p.r) {
+            ctx.strokeStyle = th.fg; ctx.lineWidth = 2 * scale;
+            ctx.beginPath(); ctx.ellipse(x, y, rad * 1.65, rad * 0.35, -0.22, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.fillStyle = th.fg; ctx.font = 'bold 12px system-ui, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(p.n, x, y + rad + 16);
+          ctx.restore();
+        });
+      } else if (state.demo === 'shards') {
+        ctx.save(); ctx.translate(cx, cy);
+        state.shards.forEach((sh) => {
+          const dx = sh.cx - state.px * 190, dy = sh.cy - state.py * 90;
+          const dist = Math.hypot(dx, dy) || 1;
+          const prox = clamp(1 - dist / 240, 0, 1);
+          const spread = (6 + prox * 28) * state.slider;
+          ctx.save();
+          ctx.translate(sh.cx + (dx / dist) * spread, sh.cy + (dy / dist) * spread);
+          ctx.rotate(((dx * 0.05 - dy * 0.04) * state.slider * Math.PI) / 180);
+          ctx.translate(-sh.cx, -sh.cy);
+          ctx.beginPath();
+          sh.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+          ctx.closePath();
+          ctx.fillStyle = th.accent; ctx.globalAlpha = 0.1 + prox * 0.22; ctx.fill();
+          ctx.globalAlpha = 0.55 + prox * 0.45; ctx.strokeStyle = th.fg; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.restore();
+        });
+        ctx.fillStyle = th.fg; ctx.font = 'bold 20px system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('BROKEN BY DESIGN', 0, 7);
+        ctx.restore();
+      } else if (state.demo === 'dragon') {
+        const amp = 0.4 + state.slider * 1.1;
+        const tx = Math.abs(state.px) + Math.abs(state.py) > 0.06 ? state.pxCanvas : cx + Math.sin(state.time * 1.45) * 175 * amp;
+        const ty = Math.abs(state.px) + Math.abs(state.py) > 0.06 ? state.pyCanvas : cy + Math.sin(state.time * 2.9) * 78 * amp;
+        state.spine[0].x = lerp(state.spine[0].x, tx, 0.28);
+        state.spine[0].y = lerp(state.spine[0].y, ty, 0.28);
+        for (let i = 1; i < state.spine.length; i++) {
+          const prev = state.spine[i - 1], cur = state.spine[i];
+          const ang = Math.atan2(cur.y - prev.y, cur.x - prev.x) + Math.sin(state.time * 6.2 - i * 0.5) * 0.14 * (i / 22);
+          cur.x = prev.x + Math.cos(ang) * 11;
+          cur.y = prev.y + Math.sin(ang) * 11;
+          cur.angle = ang;
+        }
+        const ink = th.isLight ? '#231c18' : '#e2d9c8';
+        for (let i = state.spine.length - 1; i >= 0; i--) {
+          const s = state.spine[i];
+          ctx.fillStyle = i === 0 ? '#e11d48' : ink;
+          ctx.globalAlpha = clamp(1 - i / 22, 0.25, 0.95);
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+          if (i === 4) {
+            ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + Math.cos(s.angle + 1.25) * 32, s.y + Math.sin(s.angle + 1.25) * 32);
+            ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + Math.cos(s.angle - 1.25) * 32, s.y + Math.sin(s.angle - 1.25) * 32);
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      } else if (state.demo === 'bloom') {
+        const golden = Math.PI * (3 - Math.sqrt(5)), m = smooth(0, 1, state.slider), N = 300;
+        ctx.save(); ctx.translate(cx, cy);
+        for (let i = 0; i < N; i++) {
+          const u = (i + 0.5) / N;
+          const ag = u * 8 + (i % 2) * Math.PI + state.time * 0.35, rg = Math.sqrt(u) * 145;
+          const gx = Math.cos(ag) * rg, gy = Math.sin(ag) * rg * 0.62;
+          const thL = i * golden + state.time * 0.16, rl = Math.sqrt(u) * 124 * (0.72 + 0.36 * Math.abs(Math.cos(thL * 4)));
+          const lx = Math.cos(thL) * rl, ly = Math.sin(thL) * rl - 10;
+          ctx.fillStyle = state.slider > 0.55 ? '#f59e0b' : th.accent;
+          ctx.globalAlpha = 0.35 + (1 - Math.sqrt(u)) * 0.65;
+          ctx.beginPath(); ctx.arc(lerp(gx, lx, m), lerp(gy, ly, m), 2.1, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      } else {
+        const c = smooth(0.05, 0.45, state.slider), cr = smooth(0.35, 0.72, state.slider), lift = smooth(0.85, 1, state.slider);
+        const span = 108 * lerp(1, 0.42, cr), nose = 72 * lerp(0.5, 1.18, smooth(0.62, 0.92, state.slider));
+        ctx.save();
+        ctx.translate(cx + lift * 90, cy - lift * 52);
+        ctx.rotate(lerp(0, -0.34, lift));
+        ctx.fillStyle = '#f8f5f0'; ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(nose, 0); ctx.lineTo(-82, -span); ctx.lineTo(-65, -8 * (1 - cr)); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e2dcd0';
+        ctx.beginPath(); ctx.moveTo(nose, 0); ctx.lineTo(-65, 8 * (1 - cr)); ctx.lineTo(-82, span); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#be123c'; ctx.font = 'bold 12px system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('JOANNA PAPER', -14, 4);
+        ctx.restore();
+      }
+    }
+
+    function updateDemoPanel() {
+      const m = DEMO_META[state.demo];
+      document.getElementById('tech-title').textContent = m.title;
+      document.getElementById('tech-desc').textContent = m.desc;
+      document.getElementById('tech-code').textContent = m.code;
+      const labels = {
+        orbit: `Inclinaison orbite (${Math.round(state.slider * 100)}%)`,
+        shards: `Éclatement 16 facettes (${Math.round(state.slider * 100)}%)`,
+        dragon: `Amplitude d'onde (${Math.round(state.slider * 100)}%)`,
+        bloom: `Morphing Galaxie -> Lotus (${Math.round(state.slider * 100)}%)`,
+        origami: `Pliage Feuille -> Avion (${Math.round(state.slider * 100)}%)`
+      };
+      document.getElementById('slider-caption').textContent = labels[state.demo];
+      const kpis = document.getElementById('tech-kpis');
+      kpis.replaceChildren();
+      const pIdx = ((Math.round(state.orbit.pos) % 5) + 5) % 5;
+      [['Mode actif', state.demo], ['Paramètre', `${Math.round(state.slider * 100)} %`], ['Planète orbite', PLANETS[pIdx].n], ['Réduction mouvement', window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Actif' : '60 Hz']].forEach(([l, v]) => {
+        const d = document.createElement('div');
+        d.className = 'p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]';
+        const s1 = document.createElement('div'); s1.className = 'text-[var(--muted-foreground)]'; s1.textContent = l;
+        const s2 = document.createElement('div'); s2.className = 'font-bold mt-0.5'; s2.textContent = v;
+        d.append(s1, s2); kpis.appendChild(d);
+      });
+    }
+
+    function renderStaticSections() {
+      const axEl = document.getElementById('view-axes');
+      axEl.replaceChildren();
+      AXES.forEach((ax) => {
+        const card = document.createElement('article');
+        card.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2';
+        const tag = document.createElement('span');
+        tag.className = 'inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+        tag.textContent = ax.tag;
+        const h = document.createElement('h3'); h.className = 'text-sm font-bold'; h.textContent = ax.title;
+        const ul = document.createElement('ul'); ul.className = 'space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc pl-4';
+        ax.points.forEach((pt) => { const li = document.createElement('li'); li.textContent = pt; ul.appendChild(li); });
+        card.append(tag, h, ul);
+        axEl.appendChild(card);
+      });
+
+      const tb = document.getElementById('bench-tbody');
+      tb.replaceChildren();
+      BENCHMARKS.forEach((row) => {
+        const tr = document.createElement('tr');
+        row.forEach((cell, ci) => {
+          const td = document.createElement('td');
+          td.className = ci === 0 ? 'py-2.5 pr-3 font-mono font-bold' : 'py-2.5 pr-3 text-[var(--muted-foreground)]';
+          td.textContent = cell;
+          tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+    }
+
+    function renderRepos() {
+      const q = document.getElementById('repo-search').value.trim().toLowerCase();
+      const rows = TOP_REPOS.filter((r) => !q || r.join(' ').toLowerCase().includes(q));
+      document.getElementById('repo-counter').textContent = `${rows.length} / ${TOP_REPOS.length} dépôts vérifiés API`;
+      const grid = document.getElementById('repo-grid');
+      grid.replaceChildren();
+      rows.forEach(([slug, stars, lic, vids, desc]) => {
+        const c = document.createElement('article');
+        c.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1.5 text-xs';
+        const top = document.createElement('div'); top.className = 'flex items-center justify-between gap-2';
+        const b1 = document.createElement('span'); b1.className = 'font-bold text-[var(--accent)] truncate'; b1.textContent = slug;
+        const b2 = document.createElement('span'); b2.className = 'font-mono text-[var(--muted-foreground)]'; b2.textContent = `★ ${stars.toLocaleString('fr-FR')}`;
+        top.append(b1, b2);
+        const sub = document.createElement('div'); sub.className = 'font-mono text-[var(--muted-foreground)]'; sub.textContent = `${lic} · ${vids}`;
+        const p = document.createElement('p'); p.className = 'text-[var(--foreground)]'; p.textContent = desc;
+        c.append(top, sub, p);
+        grid.appendChild(c);
+      });
+    }
+
+    function renderInfinity() {
+      const n = Number(document.getElementById('sim-agents').value);
+      const act = Number(document.getElementById('sim-active').value) / 100;
+      const rules = Number(document.getElementById('sim-rules').value) / 100;
+      document.getElementById('lbl-agents').textContent = n.toLocaleString('fr-FR');
+      document.getElementById('lbl-active').textContent = `${Math.round(act * 100)} %`;
+      document.getElementById('lbl-rules').textContent = `${Math.round(rules * 100)} %`;
+
+      const actN = Math.round(n * act), hibN = n - actN;
+      const naiveGo = (n * 24) / 1024;
+      const hibGo = (actN * 24 + (hibN * 8) / 1024) / 1024;
+      const diskGo = ((hibN * 100) / 1024) / 1024;
+      const rem = Math.max(0, 1 - rules);
+      const clsRatio = Math.min(rem, 0.25);
+      const frontRatio = Math.max(0, rem - clsRatio);
+      const baseCost = 10000 * 0.03;
+      const casCost = 10000 * (clsRatio * 0.00015 + frontRatio * 0.03);
+
+      const cards = document.getElementById('sim-cards');
+      cards.replaceChildren();
+      [
+        ['RAM Naïve (24 Mo/agent)', `${naiveGo.toFixed(1)} Go`],
+        ['RAM Infinity Hibernée', `${hibGo.toFixed(2)} Go`],
+        ['Facteur Compression RAM', `${(naiveGo / Math.max(0.01, hibGo)).toFixed(1)}x`],
+        ['Stockage Disque Tranches', `${diskGo.toFixed(2)} Go`],
+        ['Coût Brut 10k Tâches LLM', `$${baseCost.toFixed(2)}`],
+        ['Coût Cascade H24', `$${casCost.toFixed(2)} (${(baseCost / Math.max(0.001, casCost)).toFixed(1)}x)`]
+      ].forEach(([l, val]) => {
+        const box = document.createElement('div');
+        box.className = 'p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]';
+        const d1 = document.createElement('div'); d1.className = 'text-[var(--muted-foreground)]'; d1.textContent = l;
+        const d2 = document.createElement('div'); d2.className = 'text-base font-bold mt-1 text-[var(--accent)] tabular-nums'; d2.textContent = val;
+        box.append(d1, d2); cards.appendChild(box);
+      });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        document.querySelectorAll('.nav-tab').forEach((b) => {
+          const on = b === btn;
+          b.setAttribute('aria-pressed', String(on));
+          b.className = `nav-tab px-3 py-2 rounded-lg font-semibold border border-[var(--border)] ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] text-[var(--foreground)]'}`;
+        });
+        ['lab', 'axes', 'bench', 'repos', 'infinity'].forEach((v) => {
+          document.getElementById(`view-${v}`).classList.toggle('hidden', v !== state.view);
+        });
+      });
+    });
+
+    document.querySelectorAll('.demo-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.demo = btn.dataset.demo;
+        document.querySelectorAll('.demo-btn').forEach((b) => {
+          const on = b === btn;
+          b.setAttribute('aria-pressed', String(on));
+          b.className = `demo-btn px-2.5 py-1 rounded-md border border-[var(--border)] font-medium ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}`;
+        });
+        updateDemoPanel();
+        drawStage(1 / 60);
+      });
+    });
+
+    document.getElementById('demo-slider').addEventListener('input', (e) => {
+      state.slider = Number(e.target.value) / 100;
+      updateDemoPanel();
+      drawStage(1 / 60);
+    });
+    document.getElementById('planet-prev').addEventListener('click', () => { state.orbit.target -= 1; updateDemoPanel(); });
+    document.getElementById('planet-next').addEventListener('click', () => { state.orbit.target += 1; updateDemoPanel(); });
+    canvas.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      state.pxCanvas = ((e.clientX - r.left) / Math.max(1, r.width)) * canvas.width;
+      state.pyCanvas = ((e.clientY - r.top) / Math.max(1, r.height)) * canvas.height;
+      state.px = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+      state.py = ((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1;
+    });
+
+    document.getElementById('repo-search').addEventListener('input', renderRepos);
+    ['sim-agents', 'sim-active', 'sim-rules'].forEach((id) => document.getElementById(id).addEventListener('input', renderInfinity));
+    window.addEventListener('themechange', () => drawStage(1 / 60));
+
+    renderStaticSections();
+    renderRepos();
+    renderInfinity();
+    updateDemoPanel();
+    drawStage(1 / 60);
+
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!rm && typeof requestAnimationFrame === 'function') {
+      let last = performance.now();
+      const loop = (now) => {
+        const dt = (now - last) / 1000;
+        last = now;
+        state.time += dt;
+        if (state.view === 'lab') drawStage(dt);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>
