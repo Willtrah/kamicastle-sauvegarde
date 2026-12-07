@@ -1,9 +1,10 @@
 # KAMI Original — L’épreuve du top 1
-7 décembre 2026 · Direction artistique · Astra
+Direction artistique · 7 décembre 2026 · Astra
 
-**Périmètre :** le regard sur l’Original entier. Aucune fonction nouvelle, aucune modification du site, de ses données, de ses destinations ou de ses gestes. Livrables de conception et démonstrateur isolé uniquement.
+[Lire la lecture sourcée](01_LECTURE.md) · [Comparer les deux directions](02_DIRECTIONS.md) · [Reprendre](REPRISE.md)
 
-## Lecture avant dessin
-[État de lecture et sources](01_LECTURE.md) · [Reprise exacte](REPRISE.md)
+![La Chambre des calques](planches/direction-A-accueil.webp)
 
-Les quatre étapes seront déposées successivement sur la branche `docs/astra-top1-chambre-des-calques-20261207`. Ce premier dépôt contient la lecture, avant toute nouvelle maquette. La présence d’un fichier dans GitHub prouve son archivage, pas son intégration à l’Original.
+La Chambre des calques ouvre le ciel dans la matière du métier de Joanna. Le Plateau d’encre explore l’autre extrême : la proximité d’une vraie table, sans horizon.
+
+Maquettes de conception uniquement. Même destinations et gestes à préserver ; aucun code produit, aucune donnée réelle, aucune fusion ou publication.

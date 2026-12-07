@@ -1,18 +1,16 @@
 # REPRISE — KAMI Original, top 1
-
 ## Dernier état prouvé
-Lecture achevée ; branche dédiée créée depuis `dd38535b4c41c10a8ba94350caf4dc3cfc831895` de `Willtrah/kamicastle-sauvegarde`. Ce commit constitue l’étape 1, avant toute maquette nouvelle. Son SHA est celui du commit contenant ce fichier ; ne pas inventer un auto-SHA.
+Étape 1 poussée et relue : `eadd2b48bc54a3f486e7f7a5e99470efc68adf78`.
+Étape 2 : deux directions documentées, deux accueils composés et examinés visuellement. Le commit contenant ce fichier archive les planches et leurs sources. Aucune modification du site.
 
-## Fichiers
-- `README.md` : entrée de la mission.
-- `01_LECTURE.md` : sources épinglées, livraisons distinguées des annonces, vues jugées et limites.
-- `REPRISE.md` : présent état.
+## Chemins
+`01_LECTURE.md` ; `02_DIRECTIONS.md` ; `planches/direction-{A,B}-accueil.webp` ; `maquettes/assets/` ; `scripts/composer.py` ; `PROMPTS_VISUELS.json`.
 
-## Première action exacte après une coupure
-Lire le HEAD distant de `docs/astra-top1-chambre-des-calques-20261207`, vérifier qu’il contient `01_LECTURE.md`, puis concevoir deux mises en espace opposées sur ces invariants. Produire une preuve visuelle par piste ; déposer et vérifier l’étape 2 avant de développer l’arbitrage.
+## Première action exacte
+Après vérification du HEAD distant de `docs/astra-top1-chambre-des-calques-20261207`, ouvrir les deux planches et `02_DIRECTIONS.md`. Composer la même fiche Studio Sillage que le témoin Original à 390×844, puis la table lumineuse, et mettre A à l’épreuve sans étoile puis avec un passage animé. Déposer l’arbitrage avant la passation.
 
-## Manques
-Fil ChatGPT complet inaccessible ; aucune observation de production du jour ; aucun avis de Joanna. Les livrables Banc-titre/Plein champ sont accessibles dans GitHub à `246725a6e59b6d2dd6a0df05ecb3f7a9e0cba362`.
+## Limites / sources manquantes
+Fil ChatGPT complet inaccessible. Pas de vue de production actuelle, pas d’avis de Joanna. Navigateur d’aperçu incapable d’ouvrir l’étude locale ; planches composées hors navigateur. L’Original témoin à `2c4b426` et la reprise Plein champ à `246725a` sont identifiés dans la lecture.
 
-## Frontières
-Pas de code produit, de données réelles, de modification d’une PR existante, de fusion ou déploiement. Démonstrateur fictif et fichiers de direction uniquement.
+## Reproduire
+Python et Pillow : `python scripts/composer.py` depuis ce dossier. Les peintures et polices sont locales. Pas de secret, CDN, API, catalogue ou fichier de Joanna requis.
