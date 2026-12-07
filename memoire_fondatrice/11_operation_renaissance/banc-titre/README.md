@@ -1,5 +1,7 @@
 # Le banc-titre de KAMI Original
 
+**Mise à jour du 7 décembre 2026.** [Plein champ](plein-champ/README.md) est la proposition qui répond à la demande de Yassine sur l’immersion. Les cinq dimensions y occupent toute la vitre. Le document ci-dessous conserve le premier tirage et le cadrage qui a motivé sa correction.
+
 **Direction artistique pour Yassine et Neon · 7 décembre 2026**
 
 Une feuille assez calme pour lire un contrat, assez précise pour juger un trait de crayon. À sa droite, une ouverture laisse entrer la lumière de la dimension choisie. Le cadre vient du banc-titre d’animation vu de dessus. On en reconnaît les trois repères de fixation, la tranche du support et l’ombre courte. Sur l’accueil, la lumière donne de la présence à l’astrolabe. Dans les offres, elle s’arrête au bord du titre. Dans la table lumineuse, elle se retire jusqu’au cadre.
