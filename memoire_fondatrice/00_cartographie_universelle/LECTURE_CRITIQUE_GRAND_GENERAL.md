@@ -16,6 +16,10 @@ Première lecture ciblée de l’export du 7 décembre, après examen du dernier
 
 Neon et Astra ne sont pas deux candidats à un seul poste. La [PR #132 de Neon](https://github.com/Willtrah/kamicastle-site/pull/132) a donné une preuve de continuité Offres ↔ Atelier ; la Chambre des calques pose une question différente, sur la profondeur et le mouvement. Garder les deux travaux disponibles sans décider que l’un doit absorber l’autre. Côté Dot : ne pas confondre protection de l’Original et amputation du mandat de Neon. La branche protège la production ; une critique argumentée après livraison laisse à l’auteur sa liberté de réponse.
 
+## Retour à l’échange source : Argon et le quota
+
+Aux lignes **10 641–10 677**, le Général envisage Sonnet pour terminer. Nova V lui rappelle l’environnement déjà disponible : les derniers crédits servent à sauvegarder le travail et son intention, et la reprise doit pouvoir se faire dans un nouvel environnement. Le Général transforme alors la mission : récupérer les scripts temporaires, les fichiers non commités, les planches et les consignes ; ne pas relancer l’analyse. Aux lignes **10 775–10 784**, il reconnaît que l’accès du second environnement et la passation ne sont pas encore vérifiés. **Une passation proposée n’est pas une passation réalisée.** Pour Dot, cela justifie de sauver le checkpoint avant de chercher un relais, puis de vérifier les accès avant de promettre la reprise.
+
 ## Prochaine lecture
 
-Revenir aux échanges originaux du 29 novembre sur la ressource oubliée et aux premières objections sur les résultats visibles. Ne pas prendre la synthèse rétrospective du Général pour la seule preuve d’un événement ; identifier le message de Nova V, sa réponse, puis une conséquence vérifiable sur un travail.
+Revenir aux premières objections sur les résultats visibles. Le premier repère, lignes 5 409–5 431, montre un mandat du Général qui privilégie les réalisations jouables, puis Nova V qui le renvoie au travail déjà accompli par Claude et Claude Fable. Il reste à relier ce rappel à une livraison précise. Ne pas prendre la synthèse rétrospective du Général pour la seule preuve d’un événement ; identifier le message de Nova V, sa réponse, puis une conséquence vérifiable sur un travail.
