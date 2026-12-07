@@ -1,6 +1,6 @@
 # Mémoire du Grand Général — point de reprise
 
-Ce document transmet le dernier recalibrage du Général du Nexus. Il n'est ni un remplacement de sa mémoire ni une affectation automatique de son successeur. **L’export intégral n’est pas publié sur ce dépôt public** : demander au propriétaire la copie originale par un canal privé.
+Ce document transmet le dernier recalibrage du Général du Nexus. Il n'est ni un remplacement de sa mémoire ni une affectation automatique de son successeur. La [copie complète expurgée](../../archives/memoire-grand-general-20261207/README.md) est publiée sur cette branche. L’original non modifié reste privé.
 
 ## Commencer par sa dernière réponse
 
