@@ -4,7 +4,7 @@
 
 Yassine a contesté le premier banc-titre parce qu’enfermer les étoiles dans le bandeau faisait perdre l’immersion de l’Original. Dans **Plein champ**, le banc-titre sert à placer les plans en profondeur. Le ciel et le relief occupent la vitre entière. L’étoile passe derrière la crête. Les titres, les commandes puis les fiches se lisent devant ce même monde.
 
-[Voir la traversée sur téléphone · 12 secondes](Traverse_ecran.mp4) · [Comparer l’Original et la proposition](Avant-apres_Offres.webp) · [Ouvrir les huit planches](Plein_champ_KAMI_Original.pdf) · [Télécharger les six décors WebP](Decors_Plein-champ.zip)
+[Voir la traversée sur téléphone · 12 secondes](Traverse_ecran.mp4) · [Comparer l’Original et la proposition](Avant-apres_Offres.webp) · [Ouvrir les huit planches](Plein_champ_KAMI_Original.pdf) · [Télécharger les six décors WebP et les masques de la crête](Decors_Plein-champ.zip)
 
 ## La preuve sur téléphone
 
@@ -27,7 +27,7 @@ Dans le film, l’étoile entre par le haut à droite à 0,55 s. Sa tête ambré
 1. **Poser le monde.** Une seule peinture couvre le viewport, y compris derrière le rail et la barre du bas. La liste défile devant elle. Sur téléphone portrait, employer la peinture dédiée de la nuit. Elle remonte la coupole et conserve la profondeur du lac. Les cinq autres fichiers sont les compositions larges.
 2. **Poser le texte à distance de lecture.** Instrument Serif italique pour les grands titres, Bricolage Grotesque autour de 710 pour les intitulés d’offre, Atkinson Hyperlegible Next pour les conditions, l’atout et le point à vérifier. Sur le téléphone de référence, le titre de page mesure environ 49 px, celui de l’annonce 25 px, les métadonnées 15 px, les commandes au moins 44 px de haut. Sur une zone brillante, renforcer d’abord le fond local de lecture.
 3. **Régler les transparences.** En mode clair, le calque de la fiche passe de 93 % d’opacité sur son bord de lecture à 71 % sur le bord opposé. Encre principale `#182631`, secondaire `#33424B`. En mode sombre, employer un calque bleu encre à 94–78 % et un texte ivoire `#F8F3E9`. Une bordure suffit à matérialiser son épaisseur. Le dessin de l’atelier conserve ses propres couleurs.
-4. **Régler le mouvement.** Placer la trajectoire dans le plan du ciel. Tracer son masque sur la silhouette de la montagne, du toit et de l’arbre. Garder la tête et la traîne sous les commandes. Pour le raccord filmé vers Glace, utiliser les cinq poses 0, 18, 52, 86 et 100 % à 0, 83, 167, 250 et 333 ms. Avec la pause du décor ou la préférence de mouvement réduit, présenter immédiatement la peinture d’arrivée, fixe. Appliquer cette direction à la présentation immersive existante.
+4. **Régler le mouvement.** Placer la trajectoire dans le plan du ciel. Superposer le masque fourni à la peinture de même format. Sa partie blanche laisse passer la traîne. Sa partie noire la fait disparaître derrière la montagne, le toit et l’arbre. Garder la tête et la traîne sous les commandes. Pour le raccord filmé vers Glace, utiliser les cinq poses 0, 18, 52, 86 et 100 % à 0, 83, 167, 250 et 333 ms. Avec la pause du décor ou la préférence de mouvement réduit, présenter immédiatement la peinture d’arrivée, fixe. Appliquer cette direction à la présentation immersive existante.
 
 | Dimension | Forme qui doit rester lisible en gris | Éclairage et cadrage pour Neon |
 |---|---|---|
