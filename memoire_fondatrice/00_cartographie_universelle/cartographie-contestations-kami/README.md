@@ -2,6 +2,10 @@
 
 **Point de reprise du 7 décembre 2026. Rapport en préparation ; le schéma ci-dessous est une hypothèse de synthèse, pas une validation.** Ce chantier documente les changements de cap et les décisions. Il ne modifie aucun produit.
 
+## Passe nocturne
+
+La [matrice des objections et de la couverture](03_OBJECTIONS_SOURCES_ET_COUVERTURE.md) ajoute des sources anciennes directement attribuées, l’archive récente du Général et le statut vérifié de la PR Neon #132. La tête livrée le soir est différente du brouillon vu plus tôt : PR fusionnée et workflow de publication vert. Ce constat ne vaut pas validation artistique ni recette sur téléphone réel.
+
 ## Première chaîne de décisions
 
 | La correction | Ce qu'elle change | Statut et preuve |
@@ -16,7 +20,7 @@
 
 ## Schéma de travail à mettre à l'épreuve
 
-- **KAMI Original** : Yassine conçoit et code ; Joanna utilise le site pour son activité professionnelle. Les offres, l'atelier et l’espace personnel restent utilisables. Sur la passe actuelle : refonte visuelle de l'ensemble, pas de changement de fonction, de contrat ou de stockage. À 390 px, la profondeur visuelle ne doit masquer ni une action ni le dessin. La personnalisation par Joanna reste une ambition, pas un lot décidé ici.
+- **KAMI Original** : Yassine conçoit et code ; Joanna utilise le site pour son activité professionnelle. Les offres, l'atelier et l’espace personnel restent utilisables. Le brief d’Astra portait sur la refonte visuelle de l’ensemble. Le mandat distinct de Neon a ensuite ouvert plus largement le champ, et la #132 est observée fusionnée. Ne pas traiter les ajouts de Neon comme si Astra avait reçu le même périmètre, ni déduire une validation artistique de la fusion. À 390 px, la profondeur visuelle ne doit masquer ni une action ni le dessin. La personnalisation par Joanna reste une ambition, pas un lot décidé ici.
 - **BÊTA / Château de papier** : terrain distinct pour une création spectaculaire et l’EGO collectif, avec sa propre histoire. L’Original garde le droit d’être immersif. Faire passer des principes ou des mécanismes éprouvés, pas forcément des scènes ou un lot entier.
 - **Dark Kami, Genesis, Paper, Nexus** : ne pas les mettre au même niveau sans relire la charte ; distinguer dimension d’expérience, personnage et séquence de production. Les filiations restent à vérifier.
 - **Grande Bibliothèque / Forge / Archives** : les techniques et leurs preuves alimentent les créations ; elles n’autorisent ni l’import de tout un prototype ni l’usage de médias de tiers. **Livre Magique** : raisons, bifurcations et décisions ; **Bureau du Nexus** : relais et points de reprise. EAL et l’Archipel ne se réduisent pas à une décoration de KAMI.
