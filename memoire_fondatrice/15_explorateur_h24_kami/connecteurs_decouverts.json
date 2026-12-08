@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "afjv",
+    "slug": "emploi.afjv.com",
+    "connector_type": "afjv_public_listing",
+    "endpoint": "https://emploi.afjv.com/index.php",
+    "from": "https://emploi.afjv.com/",
+    "status": "connecteur_pret_pour_addition",
+    "deja_dans_kamicastle": false,
+    "verified": true,
+    "jobs_count": 190,
+    "cle": "afjv:emploi.afjv.com"
+  },
+  {
+    "kind": "portal",
+    "slug": "workwithindies",
+    "connector_type": "html_directory_plus_jsonld",
+    "endpoint": "https://www.workwithindies.com/",
+    "from": "https://www.workwithindies.com/",
+    "status": "connecteur_pret_pour_addition",
+    "deja_dans_kamicastle": false,
+    "verified": true,
+    "jobs_count": 96,
+    "cle": "portal:workwithindies"
+  },
+  {
+    "kind": "lever",
+    "slug": "asobostudio",
+    "connector_type": "lever_json_eu",
+    "endpoint": "https://api.eu.lever.co/v0/postings/asobostudio?mode=json",
+    "status": "connecteur_pret_pour_addition",
+    "jobs_count": 5,
+    "from": "https://www.asobostudio.com/",
+    "deja_dans_kamicastle": false,
+    "verified": true,
+    "cle": "lever:asobostudio"
+  },
+  {
+    "kind": "personio",
+    "slug": "bigpoint",
+    "connector_type": "personio_xml_de",
+    "endpoint": "https://bigpoint.jobs.personio.de/xml",
+    "status": "connecteur_pret_pour_addition",
+    "jobs_count": 1,
+    "from": "https://www.bigpoint.net/",
+    "deja_dans_kamicastle": false,
+    "verified": true,
+    "cle": "personio:bigpoint"
+  },
+  {
+    "kind": "recruitee",
+    "slug": "focushomeinteractive",
+    "connector_type": "recruitee_json",
+    "endpoint": "https://focushomeinteractive.recruitee.com/api/offers/",
+    "status": "connecteur_pret_pour_addition",
+    "jobs_count": 3,
+    "from": "https://www.focus-entmt.com/en",
+    "deja_dans_kamicastle": false,
+    "verified": true,
+    "cle": "recruitee:focushomeinteractive"
+  },
+  {
+    "kind": "recruitee",
+    "slug": "crazygames",
+    "connector_type": "recruitee_json",
+    "endpoint": "https://crazygames.recruitee.com/api/offers/",
+    "status": "connecteur_pret_pour_addition",
+    "jobs_count": 0,
+    "from": "https://www.crazygames.com/",
+    "deja_dans_kamicastle": false,
+    "verified": true,
+    "cle": "recruitee:crazygames"
+  },
+  {
+    "kind": "rss",
+    "slug": "www.flega.be",
+    "connector_type": "rss_flux",
+    "endpoint": "https://www.flega.be/category/jobs/feed/",
+    "from": "https://www.flega.be/",
+    "status": "connecteur_pret_pour_addition",
+    "deja_dans_kamicastle": false,
+    "verified": true,
+    "jobs_count": 4,
+    "cle": "rss:www.flega.be"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "cycle_numero": 4,
+  "premier_cycle_initialisation": false,
+  "horodatage_utc": "2026-12-01T22:24:22Z",
+  "candidature_automatique": false,
+  "dependance_llm": false,
+  "resume": {
+    "nouvelles_offres_nettes": 0,
+    "nouvelles_offres_pose_cle_70_plus": 0,
+    "total_offres_inedites_actives": 10,
+    "nouveaux_connecteurs_decouverts": 2,
+    "studios_uniques_audites_total": 316,
+    "file_studios_restante": 554,
+    "empreinte_ressources": {
+      "dependance_llm": false,
+      "appels_llm": 0,
+      "cout_financier_tokens": 0.0,
+      "duree_cycle_secondes": 72.27,
+      "pic_ram_tracemalloc_mo": 23.37,
+      "pic_ram_os_vmhwm_mo": 61.5,
+      "requetes_http_collecte": 58,
+      "budget_http_max": 240
+    }
+  },
+  "nouveaux_connecteurs": [
+    {
+      "kind": "recruitee",
+      "slug": "crazygames",
+      "connector_type": "recruitee_json",
+      "endpoint": "https://crazygames.recruitee.com/api/offers/",
+      "status": "connecteur_pret_pour_addition",
+      "jobs_count": 0,
+      "from": "https://www.crazygames.com/",
+      "deja_dans_kamicastle": false,
+      "verified": true,
+      "cle": "recruitee:crazygames"
+    },
+    {
+      "kind": "rss",
+      "slug": "www.flega.be",
+      "connector_type": "rss_flux",
+      "endpoint": "https://www.flega.be/category/jobs/feed/",
+      "from": "https://www.flega.be/",
+      "status": "connecteur_pret_pour_addition",
+      "deja_dans_kamicastle": false,
+      "verified": true,
+      "jobs_count": 4,
+      "cle": "rss:www.flega.be"
+    }
+  ],
+  "nouvelles_offres": []
+}

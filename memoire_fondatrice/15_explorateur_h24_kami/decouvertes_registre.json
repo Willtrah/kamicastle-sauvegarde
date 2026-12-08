@@ -1,0 +1,2942 @@
+{
+  "schema": 1,
+  "hub_cursor": 4,
+  "hubs": [
+    {
+      "id": "gamedevmap-fr",
+      "url": "https://www.gamedevmap.com/index.php?country=France",
+      "kind": "annuaire_studios",
+      "region": "FR"
+    },
+    {
+      "id": "afjv-emploi",
+      "url": "https://emploi.afjv.com/",
+      "kind": "portail_offres",
+      "region": "FR"
+    },
+    {
+      "id": "animationireland",
+      "url": "https://animationireland.com/studios/",
+      "kind": "annuaire_studios",
+      "region": "IE"
+    },
+    {
+      "id": "magelis-annuaire",
+      "url": "https://www.magelis.org/annuaire/",
+      "kind": "annuaire_studios",
+      "region": "FR"
+    },
+    {
+      "id": "reca-animation",
+      "url": "https://www.reca-animation.com/",
+      "kind": "portail_animation",
+      "region": "FR"
+    },
+    {
+      "id": "workwithindies",
+      "url": "https://www.workwithindies.com/",
+      "kind": "portail_offres",
+      "region": "REMOTE"
+    },
+    {
+      "id": "gamedevmap-de",
+      "url": "https://www.gamedevmap.com/index.php?country=Germany",
+      "kind": "annuaire_studios",
+      "region": "DE"
+    },
+    {
+      "id": "gamedevmap-be",
+      "url": "https://www.gamedevmap.com/index.php?country=Belgium",
+      "kind": "annuaire_studios",
+      "region": "BE"
+    },
+    {
+      "id": "gamedevmap-es",
+      "url": "https://www.gamedevmap.com/index.php?country=Spain",
+      "kind": "annuaire_studios",
+      "region": "ES"
+    },
+    {
+      "id": "gamedevmap-nl",
+      "url": "https://www.gamedevmap.com/index.php?country=Netherlands",
+      "kind": "annuaire_studios",
+      "region": "NL"
+    },
+    {
+      "id": "gamedevmap-se",
+      "url": "https://www.gamedevmap.com/index.php?country=Sweden",
+      "kind": "annuaire_studios",
+      "region": "SE"
+    },
+    {
+      "id": "gamedevmap-fi",
+      "url": "https://www.gamedevmap.com/index.php?country=Finland",
+      "kind": "annuaire_studios",
+      "region": "FI"
+    },
+    {
+      "id": "gamedevmap-dk",
+      "url": "https://www.gamedevmap.com/index.php?country=Denmark",
+      "kind": "annuaire_studios",
+      "region": "DK"
+    },
+    {
+      "id": "gamedevmap-pl",
+      "url": "https://www.gamedevmap.com/index.php?country=Poland",
+      "kind": "annuaire_studios",
+      "region": "PL"
+    }
+  ],
+  "studio_queue": [
+    "https://www.rogueside.com/",
+    "https://www.saltylemonentertainment.com/",
+    "https://www.sandbaggames.com/",
+    "https://www.sayitlabs.com/",
+    "https://www.sixtyfour.be/",
+    "https://slappyinc.com/",
+    "https://studiotolima.com/",
+    "https://studiowaterzooi.com/",
+    "https://www.tale-of-tales.com/",
+    "https://www.terragamecenter.com/",
+    "https://www.the-artistocrats.com/",
+    "https://www.tovenaargames.be/",
+    "https://www.triangle-factory.be/",
+    "https://www.vetasoft.com/",
+    "https://vigo-creative.com/",
+    "https://www.walga.be/",
+    "https://www.warcave.com/",
+    "http://weetaps.com/",
+    "https://games.brussels/",
+    "https://hello.withvr.app/",
+    "https://www.2awesomestudio.com/",
+    "https://2kmadrid.com/",
+    "https://thirtyfirstunion.com/",
+    "https://333-studios.com/",
+    "https://www.hellofanoffice.com/",
+    "https://abonfireofsouls.com/",
+    "https://www.aaagamestudios.com/",
+    "https://abylight.com/",
+    "https://abylightstudios.com/",
+    "https://aeternathegame.com/",
+    "https://aheartfulofgames.com/",
+    "http://akaonistudio.com/",
+    "https://alenar-soft.itch.io/",
+    "https://alikestudio.com/",
+    "https://alkimiainteractive.com/",
+    "https://selacogame.com/",
+    "https://anchor-point.com/",
+    "https://elementallis.com/",
+    "https://antiherostudios.com/",
+    "https://appnormals.com/",
+    "https://arrowfistgames.com/",
+    "https://arumastudios.com/",
+    "https://astralpixel.itch.io/",
+    "https://atico.itch.io/",
+    "https://awexstudios.com/",
+    "https://awitagames.com/",
+    "https://axesinmotion.com/",
+    "https://www.ereban.com/",
+    "https://bandainamcomobile.com/",
+    "https://www.barbed-wire.eu/",
+    "https://baroquedecay.com/",
+    "https://www.monsterprom.pizza/",
+    "https://beetlewing.pl/",
+    "https://bespokepixel.studio/",
+    "https://www.bloompixstudios.com/",
+    "https://boltzentertainment.com/",
+    "https://brokenbirdgames.com/",
+    "https://www.caligarigames.net/",
+    "https://www.canaryislandsgames.com/",
+    "https://cheer.gs/",
+    "https://chibig.com/",
+    "https://codemanu.itch.io/",
+    "https://www.crazybitsstudios.com/",
+    "https://crema.gg/",
+    "https://www.riseofindustry.com/",
+    "https://www.darkcurry.com/",
+    "https://www.daydreamsoftware.es/",
+    "https://www.deconstructeam.com/",
+    "https://www.devilishgames.com/",
+    "http://digital-legends.com/",
+    "https://dgmind.com/",
+    "https://digitalsungames.com/",
+    "https://dojo-system.com/",
+    "http://doloresentertainment.com/",
+    "https://www.drkuchogames.com/",
+    "https://www.dragonresonance.com/",
+    "https://drakharstudio.com/",
+    "https://www.dreamssoftgames.com/",
+    "https://www.dropofpixel.com/",
+    "http://dyagames.com/",
+    "https://www.ea.com/",
+    "http://eclipse-games.net/",
+    "https://ef.games/",
+    "https://air-institute.com/",
+    "https://www.emkcapital.com/",
+    "https://www.endflame.com/",
+    "https://www.entaltostudios.com/",
+    "https://www.epictellers.com/",
+    "https://www.erepublik.com/",
+    "https://everguild.com/",
+    "https://www.femdevs.es/",
+    "https://www.fictiorama.com/",
+    "https://www.finalboss-games.com/",
+    "https://finalscrew.com/",
+    "https://www.finalbossgame.com/",
+    "https://www.flyingbeastlabs.com/",
+    "https://www.fortisgames.com/",
+    "https://www.foxterstudio.com/",
+    "https://www.game.eus/",
+    "https://gamebcn.co/",
+    "https://www.gamehouse.com/",
+    "https://www.gameloft.com/",
+    "https://elizarfaft1aq.wixsite.com/",
+    "https://geckoders.es/",
+    "https://scopely.com/",
+    "https://studios.ggtech.gg/",
+    "https://www.gocagames.com/",
+    "http://gronzraguer.es/",
+    "https://groundga.com/",
+    "https://gtzastudio.com/",
+    "https://www.herobeatstudios.com/",
+    "https://cigames.com/",
+    "https://heynaugames.com/",
+    "https://4growth.com/",
+    "https://4players-studio.com/",
+    "https://8d-games.nl/",
+    "https://abbeygames.com/",
+    "https://abstraction.games/",
+    "https://activetheory.net/",
+    "https://adriaan.games/",
+    "https://appelmoes.games/",
+    "https://arcgames.com/",
+    "https://artificialcore.com/",
+    "https://azerion.com/",
+    "http://www.bearbitstudios.com/",
+    "https://www.bhvr.com/",
+    "https://bigbangstudio.nl/",
+    "https://blackcubegames.com/",
+    "https://blackmillgames.com/",
+    "https://blastmode.games/",
+    "https://studio.blender.org/",
+    "https://www.blewscreen.com/",
+    "https://blueboxgamestudios.com/",
+    "https://www.bohemia.net/",
+    "https://computermuseum.nl/",
+    "https://www.bonte-avond.com/",
+    "https://www.boterjan.com/",
+    "https://www.brokenbaggames.com/",
+    "https://bucketheadentertainment.com/",
+    "https://bybleep.com/",
+    "https://www.caboodle.games/",
+    "https://celineveltman.com/",
+    "https://www.chimpworksgames.com/",
+    "https://chronixpulse.com/",
+    "https://www.clevr.net/",
+    "https://www.codenamered.nl/",
+    "https://dont-blink.collateral-damage-games.com/",
+    "https://www.convoy-games.com/",
+    "https://www.coolgames.com/",
+    "https://www.coppercoin.nl/",
+    "http://www.caromble.com.s3-website.eu-central-1.amazonaws.com/",
+    "https://www.critical-bit.com/",
+    "https://www.blackdesertonline.com/",
+    "https://www.deadbugprojects.com/",
+    "https://www.degoma.net/",
+    "https://denda-corporate.com/",
+    "https://digitaldreamsgames.com/",
+    "https://www.thedolphinswimclub.com/",
+    "https://dragonspiritgames.nl/",
+    "https://www.ducklandgames.com/",
+    "https://www.dutchgamestudio.com/",
+    "https://www.dutchgamesassociation.nl/",
+    "https://www.tinybuild.com/",
+    "https://www.enchantedworks.nl/",
+    "https://engine-software.com/",
+    "https://ewoud.dev/",
+    "https://extra-nice.net/",
+    "https://fablegate.net/",
+    "https://fantastimaker.studio/",
+    "https://fantazm.com/",
+    "https://feelfreegames.com/",
+    "https://www.fgl.com/",
+    "https://www.firigames.com/",
+    "https://freshgamestudio.com/",
+    "https://herecomesniko.com/",
+    "https://www.froglet.games/",
+    "https://www.herecomesniko.com/",
+    "https://www.galaxy-grove.com/",
+    "https://www.gametailors.com/",
+    "https://www.gamebasics.nl/",
+    "https://www.gamedia.nl/",
+    "https://gamepiegames.com/",
+    "https://www.gamepoint.com/",
+    "https://gamesqule.com/",
+    "https://www.gamious.com/",
+    "https://geertverhoeff.com/",
+    "https://www.ghoulschool.games/",
+    "https://www.goal043.nl/",
+    "https://www.goodshepherd.games/",
+    "https://www.grimmwyrdstudios.com/",
+    "https://www.guerrilla-games.com/",
+    "https://nl.joinhackshield.com/",
+    "https://www.hautetechnique.com/",
+    "https://hilkojj.nl/",
+    "https://www.homebearstudio.com/",
+    "https://www.homecomputermuseum.nl/",
+    "https://hulan.nl/",
+    "https://huuugegames.com/",
+    "https://www.iceberg-games.com/",
+    "https://www.ijsfontein.nl/",
+    "https://improvive.com/",
+    "https://www.indietopia.org/",
+    "https://www.jagaco.com/",
+    "https://linktr.ee/",
+    "https://www.jaywalkersinteractive.com/",
+    "https://joto.games/",
+    "https://kakaogamescorp.com/",
+    "https://10chambers.com/",
+    "https://1337gamedesign.com/",
+    "http://2play.se/",
+    "https://www.5fortress.com/",
+    "https://abitago.se/",
+    "https://acreativeendeavor.se/",
+    "https://www.amillionflies.com/",
+    "https://www.asmallgame.com/",
+    "https://www.actnone.com/",
+    "https://actfirstgames.com/",
+    "https://www.activequiz.com/",
+    "https://www.adventurepartygames.com/",
+    "https://aegik.se/",
+    "https://www.aftnareld.com/",
+    "https://www.toss-vr.com/",
+    "https://hejalbert.se/",
+    "https://studio.aldgard.se/",
+    "https://www.allscope.se/",
+    "https://www.amase.se/",
+    "https://www.amberwing.se/",
+    "https://www.anotterteam.com/",
+    "https://www.anananasstudio.se/",
+    "https://ancientwell.io/",
+    "https://angrydemonstudio.com/",
+    "https://antediluvianinteractive.com/",
+    "https://www.anyonesgame.se/",
+    "https://aonic.co/",
+    "https://www.apoglabs.com/",
+    "https://apprope.com/",
+    "https://apskeppet.se/",
+    "https://arcticbones.com/",
+    "https://arcticgame.se/",
+    "https://www.arcticmill.com/",
+    "https://www.arkislandstudio.com/",
+    "https://arokogamestudio.com/",
+    "https://arrowheadgamestudios.com/",
+    "https://gonnergame.com/",
+    "https://www.athleticdesign.se/",
+    "https://atomicelbow.com/",
+    "https://atvis.com/",
+    "https://www.auroraartsstudio.com/",
+    "https://www.aurorapunks.com/",
+    "https://avalanchestudios.com/",
+    "https://averagearcade.com/",
+    "https://avokodo.com/",
+    "https://axolotgames.com/",
+    "https://ballisticpork.se/",
+    "https://www.bambinogames.com/",
+    "https://www.bandanakid.com/",
+    "https://www.bandit-island.com/",
+    "https://www.battlecamp.com/",
+    "https://beardybird.com/",
+    "https://beartwigs.com/",
+    "https://behold.vc/",
+    "https://beyondframes.com/",
+    "https://bigmood.se/",
+    "https://www.bitwavegames.com/",
+    "https://blackvoyagegames.com/",
+    "https://www.blackdoor-studio.com/",
+    "https://www.blackdropinteractive.com/",
+    "https://www.blackfoxstudios.se/",
+    "https://blamoramagames.com/",
+    "https://www.blastbit.net/",
+    "https://www.bloomandgloom.games/",
+    "https://bluescarab.com/",
+    "https://bodengamecamp.com/",
+    "https://borrowedsoul.com/",
+    "https://boxdragon.se/",
+    "https://aniwars.com/",
+    "https://brightgambit.com/",
+    "https://brimstone.games/",
+    "https://bullethellstudios.com/",
+    "https://www.bumblebee-studios.se/",
+    "https://www.burningplanet.se/",
+    "https://www.caketowninteractive.com/",
+    "https://www.campground.se/",
+    "https://carlcadium.itch.io/",
+    "https://carrycastle.se/",
+    "https://catalope.co/",
+    "https://chessiverse.com/",
+    "https://chiefrebel.com/",
+    "https://chimeragarden.com/",
+    "https://choofun.com/",
+    "https://christofferbodegard.com/",
+    "https://www.chronocle.com/",
+    "https://www.clearrivergames.com/",
+    "https://www.clifftopgames.com/",
+    "https://cloudberrypine.com/",
+    "http://codeclub.se/",
+    "https://codeborn.se/",
+    "https://coffeestain.com/",
+    "https://www.coffeestainstudios.com/",
+    "https://coilworks.se/",
+    "https://10tons.com/",
+    "https://simpanen.carbonmade.com/",
+    "https://grimrock.net/",
+    "https://aniway.com/",
+    "https://www.turbosliders.com/",
+    "https://jestercraft.com/",
+    "https://bit-odd.com/",
+    "https://www.bsstudios.co/",
+    "https://borbware.itch.io/",
+    "http://bugbeargames.com/",
+    "https://bugbyte.fi/",
+    "https://www.channel37.co/",
+    "https://www.colossalorder.fi/",
+    "https://coquitogames.com/",
+    "https://www.cosmicdivision.com/",
+    "https://www.criticalforce.fi/",
+    "http://www.deadcow.ru/",
+    "https://www.dodreams.com/",
+    "https://domesticatedantgames.com/",
+    "https://www.draconus.com/",
+    "https://www.dragonbox.fi/",
+    "https://www.dreamloop.net/",
+    "https://paradigmisland.blog/",
+    "https://epicgames.com/",
+    "https://www.espoo.fi/",
+    "https://www.everyweargames.com/",
+    "https://expa.fi/",
+    "https://www.fakefishgames.com/",
+    "https://fingersoft.com/",
+    "https://www.vapriikki.fi/",
+    "https://www.fractilegames.com/",
+    "http://www.frogmindgames.com/",
+    "https://www.frozenbyte.com/",
+    "https://www.funacademy.fi/",
+    "https://www.futuremark.com/",
+    "https://www.futureplaygames.com/",
+    "https://gamecitykajaani.fi/",
+    "http://www.gripstudios.com/",
+    "https://rayharry.itch.io/",
+    "https://hemisquare.net/",
+    "https://www.hempuli.com/",
+    "https://hologram-monster.com/",
+    "https://horsefly.games/",
+    "https://www.housemarque.com/",
+    "https://www.hyperkani.com/",
+    "https://iceflake.com/",
+    "https://www.iceflake.com/",
+    "https://www.igda.fi/",
+    "https://www.instantkingdom.com/",
+    "https://www.jetdogs.com/",
+    "https://www.joinplaygames.com/",
+    "https://joinplaygames.com/",
+    "https://jmyllys.com/",
+    "https://www.kallagameworks.com/",
+    "http://www.kaskujastudio.com/",
+    "https://www.kokoongames.com/",
+    "https://www.kuuasema.com/",
+    "https://www.lightheart.games/",
+    "https://www.lingonstudios.com/",
+    "https://www.lgin.fi/",
+    "https://loisteinteractive.com/",
+    "https://gamesbyloren.com/",
+    "https://www.ludocraft.com/",
+    "https://lyra-creative.com/",
+    "https://themainframe.com/",
+    "https://www.metacoregames.com/",
+    "https://mitale.itch.io/",
+    "http://www.mitorahgames.com/",
+    "https://www.fashionpolicesquad.com/",
+    "https://murska.digital/",
+    "https://neogames.fi/",
+    "https://www.nextgames.com/",
+    "https://www.nitrogames.com/",
+    "https://www.nollagames.com/",
+    "https://www.oddlatent.com/",
+    "https://onetrick.games/",
+    "http://www.runningwithrifles.com/",
+    "https://www.palringo.com/",
+    "https://www.panicartstudios.com/",
+    "https://www.panzerdog.com/",
+    "https://www.paradoxinteractive.com/",
+    "https://www.parttimemonkey.com/",
+    "https://www.partagames.com/",
+    "https://platonicpartnership.com/",
+    "https://playstack.com/",
+    "https://www.playtika.com/",
+    "https://plebeianstudio.com/",
+    "https://psyongames.com/",
+    "https://quicksave.fi/",
+    "https://realitycrisis.io/",
+    "https://redbeakgames.com/",
+    "https://www.redlygames.com/",
+    "https://www.remedygames.com/",
+    "https://bedtime.io/",
+    "https://thingonitsown.itch.io/",
+    "https://betadwarf.com/",
+    "https://www.bolverkgames.com/",
+    "https://campfirecabal.com/",
+    "https://carlsengames.com/",
+    "https://chopchop.dk/",
+    "https://www.copenhagengamecollective.org/",
+    "https://cornerstudiogames.com/",
+    "https://crinklecutgames.com/",
+    "https://flashbulbgames.com/",
+    "https://flatponies.com/",
+    "https://www.framebunker.com/",
+    "https://www.frecle.net/",
+    "https://fundaygames.dk/",
+    "https://gamehubdenmark.com/",
+    "https://www.game-swing.com/",
+    "https://www.gameclub.io/",
+    "https://gamesdenmark.dk/",
+    "https://gearsforbreakfast.com/",
+    "https://geometricinteractive.com/",
+    "https://ghostship.dk/",
+    "https://www.grynsoft.com/",
+    "https://www.guppyworks.com/",
+    "https://halfpastyellow.com/",
+    "https://houseonfire.dk/",
+    "https://hovgaard.com/",
+    "https://hutlihut.dk/",
+    "https://mind-diver.com/",
+    "https://invisiblewalls.co/",
+    "https://ioi.dk/",
+    "http://joypacgames.com/",
+    "https://www.kiloo.com/",
+    "https://www.klassefilm.dk/",
+    "https://www.kongorange.com/",
+    "https://www.lightbrick.com/",
+    "https://lostumbrellagames.com/",
+    "https://lunchmoney.games/",
+    "https://necessegame.com/",
+    "https://www.meetinvr.com/",
+    "https://www.moonmengames.com/",
+    "https://corporate.moviestarplanet.com/",
+    "https://mp2.dk/",
+    "https://napnokgames.com/",
+    "https://neonaurelius.com/",
+    "https://www.northplay.co/",
+    "https://www.othertalesinteractive.com/",
+    "https://www.pinecreekgames.com/",
+    "https://www.playdead.com/",
+    "https://rawpowergames.com/",
+    "https://www.rhombicogames.com/",
+    "https://rovio.com/",
+    "https://pro.kb.dk/",
+    "https://www.runevision.com/",
+    "http://www.savivo.com/",
+    "https://www.seriousgames.net/",
+    "https://silkroadstudios.net/",
+    "https://slipgate-ironworks.com/",
+    "https://www.sybogames.com/",
+    "https://www.tactilegames.com/",
+    "https://theouterzone.itch.io/",
+    "https://www.throughlinegames.com/",
+    "https://www.triband.net/",
+    "https://www.triheart.dk/",
+    "https://www.trophy-games.com/",
+    "https://www.unity3d.com/",
+    "https://wizardsandwarlords.net/",
+    "https://virsabi.com/",
+    "https://www.vrunicorns.com/",
+    "https://www.wiredfly.dk/",
+    "https://www.wombogames.com/",
+    "https://11bitstudios.com/",
+    "https://2dynamic.azurewebsites.net/",
+    "https://abovethedesk.games/",
+    "https://adriagames.com/",
+    "https://afterburn.games/",
+    "https://allingames.com/",
+    "https://anawiki.com/",
+    "https://ancientforgestudio.com/",
+    "https://shadowoftheroad.com/",
+    "https://ansharstudios.com/",
+    "https://antistaticstudios.net/",
+    "https://www.arclightcreations.pl/",
+    "https://art-games.com/",
+    "https://artifexmundi.com/",
+    "https://artificer.com/",
+    "https://wizardsofthecode.itch.io/",
+    "https://awesomegamesstudio.com/",
+    "http://www.babybisongames.com/",
+    "https://www.bakedgames.pl/",
+    "https://beardedbrothers.games/",
+    "https://www.bitgolemgames.com/",
+    "https://bitrunner.pl/",
+    "https://blacklanterncollective.com/",
+    "https://blankgamestudios.com/",
+    "https://www.blooberteam.com/",
+    "http://bluesunsetgames.com/",
+    "https://boombit.com/",
+    "https://www.broken-spear.com/",
+    "http://www.buckshotsoftware.pl/",
+    "https://bytebarrel.com/",
+    "https://www.carbonstudio.pl/",
+    "https://cat-astrophe-games.com/",
+    "https://www.cdprojektred.com/",
+    "https://cenega.pl/",
+    "https://chaosforge.org/",
+    "https://cherrypickgames.com/",
+    "https://www.chessandcheckers.io/",
+    "https://awakenrealms.com/",
+    "https://www.codehorizon.pl/",
+    "https://www.codejungle.pl/",
+    "https://cogwheelsoftware.com/",
+    "https://covenant.dev/",
+    "https://www.crazylabs.com/",
+    "https://www.creativeforge.pl/",
+    "https://creepyjar.com/",
+    "https://www.crimsonpine.com/",
+    "https://criticalhit.games/",
+    "http://www.crunchingkoalas.com/",
+    "https://darkjay.com/",
+    "https://www.deepwaterstudios.com/",
+    "https://demolish-games.com/",
+    "https://desertfox.itch.io/",
+    "https://destructivecreations.com/",
+    "http://www.detalion.com/",
+    "https://differenttales.com/",
+    "https://digifox.games/",
+    "https://digitaldaredevils.pl/",
+    "https://accelerator.digitaldragons.pl/",
+    "https://digitalmelody.eu/",
+    "https://vortex.game/",
+    "https://disco-angels.itch.io/",
+    "https://www.donkey.team/",
+    "https://www.drago-entertainment.com/",
+    "https://drawdistance.dev/",
+    "https://www.egobounds.com/",
+    "https://keeperrl.com/",
+    "https://www.activision.com/",
+    "https://eremitegames.com/",
+    "https://www.evehor.com/",
+    "https://evilentity.itch.io/",
+    "https://www.exorstudios.com/",
+    "https://www.farfromhomegames.com/",
+    "https://flyingwildhog.com/",
+    "https://foolstheory.com/",
+    "https://forever-entertainment.com/",
+    "https://foreverseedfund.com/",
+    "https://fracturedbyte.com/",
+    "https://www.freefallgames.dev/",
+    "https://frozendistrict.com/",
+    "https://frozenwaygames.com/",
+    "https://fulqrum.games/",
+    "https://tarkovsky.itch.io/",
+    "https://www.fumigames.com/",
+    "https://www.g2a.co/",
+    "https://www.gamedust.co/",
+    "https://gamehunters-studio.com/",
+    "https://gameload.gg/",
+    "https://games-i.com/",
+    "https://www.gameops.pl/",
+    "https://www.gamesture.com/"
+  ],
+  "audited_studios": {
+    "isitlove.com": {
+      "url": "https://isitlove.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "1p2p-studio.com": {
+      "url": "http://1p2p-studio.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "2054games.net": {
+      "url": "https://www.2054games.net/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "505games.com": {
+      "url": "https://505games.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "playmemoriapolis.com": {
+      "url": "https://playmemoriapolis.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "8sec.games": {
+      "url": "https://8sec.games/",
+      "status": "erreur_reseau",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "aarise.games": {
+      "url": "https://www.aarise.games/",
+      "status": "erreur_reseau",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "abidingbridge.com": {
+      "url": "https://abidingbridge.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "accidentalqueens.com": {
+      "url": "https://accidentalqueens.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "adictiz.com": {
+      "url": "https://www.adictiz.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "oupasav.com": {
+      "url": "https://oupasav.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "allforonestudios.com": {
+      "url": "https://allforonestudios.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "almedia.fr": {
+      "url": "https://almedia.fr/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "altshift.fr": {
+      "url": "https://altshift.fr/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "alven.co": {
+      "url": "https://alven.co/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "amazongames.com": {
+      "url": "https://www.amazongamestudios.com/en-us",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "amplitude-studios.com": {
+      "url": "https://www.amplitude-studios.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "anarkisgaming.com": {
+      "url": "https://www.anarkisgaming.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "angelcorp.org": {
+      "url": "https://angelcorp.org/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "ankama.com": {
+      "url": "https://www.ankama.com/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "anklebreaker-studio.com": {
+      "url": "https://anklebreaker-studio.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "arcsystemworks.fr": {
+      "url": "https://www.arcsystemworks.fr/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "aridide-production.com": {
+      "url": "http://aridide-production.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "arkane-studios.com": {
+      "url": "https://www.arkane-studios.com/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "theblindprophetgame.com": {
+      "url": "https://theblindprophetgame.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "arte.tv": {
+      "url": "https://www.arte.tv/en/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "artefacts-studio.fr": {
+      "url": "https://artefacts-studio.fr/",
+      "status": "erreur_reseau",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "artisangamestudios.com": {
+      "url": "https://artisangamestudios.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "asobostudio.com": {
+      "url": "https://www.asobostudio.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "assoupi.com": {
+      "url": "https://assoupi.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "atari.com": {
+      "url": "https://atari.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "atlangames.com": {
+      "url": "https://www.atlangames.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "atlantisstudio.fr": {
+      "url": "https://atlantisstudio.fr/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "atlasv.io": {
+      "url": "https://atlasv.io/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "auroragamestudio.com": {
+      "url": "https://auroragamestudio.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "awaceb.com": {
+      "url": "https://www.awaceb.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "backlight.fr": {
+      "url": "https://backlight.fr/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "en.bandainamcoent.eu": {
+      "url": "https://en.bandainamcoent.eu/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bastinus-rex.itch.io": {
+      "url": "https://bastinus-rex.itch.io/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bblackstudio.com": {
+      "url": "https://bblackstudio.com/cranked-up/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "beemoov.com": {
+      "url": "https://www.beemoov.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bethesda.net": {
+      "url": "https://bethesda.net/en-US",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bnf.fr": {
+      "url": "https://www.bnf.fr/",
+      "status": "erreur_reseau",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bigbadwolf-studio.com": {
+      "url": "https://bigbadwolf-studio.com/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bigpoint.net": {
+      "url": "https://www.bigpoint.net/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "blacksheep-studio.com": {
+      "url": "http://www.blacksheep-studio.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bluebansheegames.com": {
+      "url": "https://bluebansheegames.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "blueramen.fr": {
+      "url": "https://blueramen.fr/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "hk-devblog.com": {
+      "url": "https://hk-devblog.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "brainup-studio.com": {
+      "url": "https://www.brainup-studio.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "breadpandagames.com": {
+      "url": "https://www.breadpandagames.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "breakfirst.games": {
+      "url": "https://www.breakfirst.games/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "breakpoint-games.com": {
+      "url": "https://www.breakpoint-games.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "brokestudio.fr": {
+      "url": "https://www.brokestudio.fr/",
+      "status": "erreur_reseau",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bruteforcegame.com": {
+      "url": "https://www.bruteforcegame.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bulwarkstudios.com": {
+      "url": "http://bulwarkstudios.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bureau81.com": {
+      "url": "https://bureau81.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "capcom-europe.com": {
+      "url": "https://capcom-europe.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "capital-games.org": {
+      "url": "https://capital-games.org/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "carpoolstudio.com": {
+      "url": "https://www.carpoolstudio.com/en-US",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "celsius-online.com": {
+      "url": "https://www.celsius-online.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "chapatiz.com": {
+      "url": "https://www.chapatiz.com/home",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "chonkyfrogstudio.com": {
+      "url": "https://chonkyfrogstudio.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "clubsandwich.itch.io": {
+      "url": "https://clubsandwich.itch.io/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cosmografik.itch.io": {
+      "url": "https://cosmografik.itch.io/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "couchgamecrafters.com": {
+      "url": "https://www.couchgamecrafters.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cowcatgames.com": {
+      "url": "https://www.cowcatgames.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "onirismthegame.com": {
+      "url": "https://www.onirismthegame.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "curapy.com": {
+      "url": "https://www.curapy.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cyanide-studio.com": {
+      "url": "https://cyanide-studio.com/fr/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "darenn.github.io": {
+      "url": "https://darenn.github.io/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "darjeelingprod.com": {
+      "url": "https://darjeelingprod.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "darkscreengames.com": {
+      "url": "https://www.darkscreengames.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "daysofwonder.com": {
+      "url": "https://www.daysofwonder.com/",
+      "status": "audite",
+      "ts": 1796163482,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dearvillagers.com": {
+      "url": "https://dearvillagers.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "deepnight.net": {
+      "url": "https://deepnight.net/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "deimos.games": {
+      "url": "https://deimos.games/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "deneosproduction.com": {
+      "url": "https://deneosproduction.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "digixart.com": {
+      "url": "https://www.digixart.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dont-nod.com": {
+      "url": "https://dont-nod.com/en/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "dodoot.itch.io": {
+      "url": "https://dodoot.itch.io/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dotemu.com": {
+      "url": "https://www.dotemu.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "doublejack.io": {
+      "url": "https://maestro-game.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "focus-entmt.com": {
+      "url": "https://www.focus-entmt.com/en",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "dowino.com": {
+      "url": "https://www.dowino.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "drakestar.com": {
+      "url": "https://www.drakestar.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "studiosdrama.com": {
+      "url": "https://studiosdrama.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "drawmeapixel.com": {
+      "url": "https://drawmeapixel.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dreamcentury.com": {
+      "url": "https://www.dreamcentury.com/playbox/site/index.asp",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "ea.com": {
+      "url": "https://www.ea.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "edalbung.itch.io": {
+      "url": "https://edalbung.itch.io/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "edengames.com": {
+      "url": "https://www.edengames.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "ekosystem.com": {
+      "url": "http://www.ekosystem.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "elseware-experience.com": {
+      "url": "https://www.elseware-experience.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "embers.games": {
+      "url": "https://embers.games/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "forms.gle": {
+      "url": "https://forms.gle/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "afjv.com": {
+      "url": "https://afjv.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "freelancersguide.ie": {
+      "url": "https://freelancerstoolkit.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "nationaltalentacademies.ie": {
+      "url": "https://www.nationaltalentacademies.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "animationirelandmeitheal.ie": {
+      "url": "https://www.animationirelandmeitheal.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "irishanimationawards.ie": {
+      "url": "https://www.irishanimationawards.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "algorithm.ie": {
+      "url": "https://www.algorithm.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "altanimation.com": {
+      "url": "https://www.altanimation.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "andmapsandplans.com": {
+      "url": "http://andmapsandplans.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bouldermedia.tv": {
+      "url": "https://bouldermedia.tv/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "brownbagfilms.com": {
+      "url": "https://www.brownbagfilms.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cantilever.media": {
+      "url": "https://www.cantilever.media/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cartoonsaloon.ie": {
+      "url": "http://www.cartoonsaloon.ie/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "curiositystudio.com": {
+      "url": "https://curiositystudio.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "distilleryfilms.ie": {
+      "url": "https://www.distilleryfilms.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cheersdogears.com": {
+      "url": "https://cheersdogears.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dreamlogic.ie": {
+      "url": "http://www.dreamlogic.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dulamanstudios.com": {
+      "url": "https://www.dulamanstudios.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "elkstudios.tv": {
+      "url": "https://www.elkstudios.tv/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "engine-house.co.uk": {
+      "url": "https://www.engine-house.co.uk/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "enteryes.com": {
+      "url": "https://www.enteryes.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "giantanimation.ie": {
+      "url": "https://giantanimation.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "iglooanimations.com": {
+      "url": "https://www.iglooanimations.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "ink-and-light.com": {
+      "url": "https://www.ink-and-light.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "jammedia.com": {
+      "url": "https://www.jammedia.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "kavaleer.com": {
+      "url": "http://kavaleer.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "lazysunday.ie": {
+      "url": "https://www.lazysunday.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "lighthousestudios.ie": {
+      "url": "https://www.lighthousestudios.ie/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "littlemoonanimation.com": {
+      "url": "https://www.littlemoonanimation.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "maverickfilms.ie": {
+      "url": "http://www.maverickfilms.ie/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "moetionfilms.com": {
+      "url": "http://moetionfilms.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "monsterentertainment.tv": {
+      "url": "http://www.monsterentertainment.tv/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "paperowlfilms.com": {
+      "url": "https://paperowlfilms.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "paperpanther.ie": {
+      "url": "https://www.paperpanther.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "pictor.ie": {
+      "url": "https://www.pictor.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "pikkukala.com": {
+      "url": "https://pikkukala.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "pioneertownproductions.com": {
+      "url": "http://www.pioneertownproductions.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "piranhabar.ie": {
+      "url": "https://piranhabar.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "revelatorstudio.com": {
+      "url": "https://revelatorstudio.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "sanam.ie": {
+      "url": "https://buddybugzz.wixsite.com/buddybugzz-2020/sanam",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "scoredrawmedia.com": {
+      "url": "https://www.scoredrawmedia.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "sixteensouth.tv": {
+      "url": "https://sixteensouth.tv/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "stiuideofia.ie": {
+      "url": "https://www.stiuideofia.ie/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "studio9.ie": {
+      "url": "http://studio9.ie/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "studiomeala.com": {
+      "url": "https://studiomeala.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "telegael.com": {
+      "url": "https://www.telegael.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "treehouserepublic.com": {
+      "url": "http://treehouserepublic.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "trickshotfilms.com": {
+      "url": "http://www.trickshotfilms.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "triggerfish.com": {
+      "url": "https://www.triggerfish.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "trinitymotionpictures.com": {
+      "url": "https://www.trinitymotionpictures.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "turnipandduck.com": {
+      "url": "https://www.turnipandduck.com/",
+      "status": "audite",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "whackala.com": {
+      "url": "https://www.whackala.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "wiggleywoo.com": {
+      "url": "http://www.wiggleywoo.com/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "safetocreate.ie": {
+      "url": "https://www.safetocreate.ie/",
+      "status": "erreur_reseau",
+      "ts": 1796163584,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "statcounter.com": {
+      "url": "https://statcounter.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "fete-anim-angouleme.fr": {
+      "url": "https://www.fete-anim-angouleme.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "gameconf.fr": {
+      "url": "https://gameconf.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "radi-raf.org": {
+      "url": "https://www.radi-raf.org/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "immersity.fr": {
+      "url": "https://www.immersity.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "lacharente.fr": {
+      "url": "https://www.lacharente.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "poitou-charentes.fr": {
+      "url": "http://www.poitou-charentes.fr/",
+      "status": "erreur_reseau",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "grandangouleme.fr": {
+      "url": "https://www.grandangouleme.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "angouleme.fr": {
+      "url": "https://www.angouleme.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cnc.fr": {
+      "url": "https://www.cnc.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "audiens.org": {
+      "url": "https://www.audiens.org/accueil.html",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "gamingcampus.fr": {
+      "url": "https://gamingcampus.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "ficam.fr": {
+      "url": "https://www.ficam.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "magelis.org": {
+      "url": "https://www.magelis.org/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "sacd.fr": {
+      "url": "https://www.sacd.fr/fr",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cpnef-av.fr": {
+      "url": "https://www.cpnef-av.fr/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "unrealengine.com": {
+      "url": "https://www.unrealengine.com/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "praxinos.coop": {
+      "url": "https://praxinos.coop/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "guillaume-rondet.com": {
+      "url": "https://guillaume-rondet.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cdn.prod.website-files.com": {
+      "url": "https://cdn.prod.website-files.com/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "workwithindies.us19.list-manage.com": {
+      "url": "https://mailchimp.com/about/mcsv-static",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "workwithindies.bandcamp.com": {
+      "url": "https://workwithindies.bandcamp.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "1000orks.com": {
+      "url": "https://1000orks.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "2tainment.com": {
+      "url": "https://www.2tainment.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "3d-io.com": {
+      "url": "https://www.3d-io.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "42bits-entertainment.com": {
+      "url": "https://www.42bits-entertainment.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "5thplanetgames.com": {
+      "url": "https://www.5thplanetgames.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "a4vr.com": {
+      "url": "https://a4vr.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "activision.com": {
+      "url": "https://activision.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "actrio-studio.de": {
+      "url": "https://actrio-studio.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "ad-artists.de": {
+      "url": "https://www.ad-artists.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "aeriagames.net": {
+      "url": "https://aeriagames.net/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "aerosoft.com": {
+      "url": "https://www.aerosoft.com/us/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "aesir-interactive.com": {
+      "url": "https://aesir-interactive.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "alchemical-works.com": {
+      "url": "https://www.alchemical-works.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "alchemist.email": {
+      "url": "http://www.alchemist-interactive.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "aldamami-games.itch.io": {
+      "url": "https://aldamami-games.itch.io/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "amberdive-interactive.com": {
+      "url": "https://amberdive-interactive.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "animationarts.de": {
+      "url": "https://animationarts.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "application-systems.co.uk": {
+      "url": "https://application-systems.co.uk/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "applovin.com": {
+      "url": "https://applovin.com/en",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "argonwood.com": {
+      "url": "https://www.argonwood.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "aruba-studios.de": {
+      "url": "https://aruba-studios.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "lnk.bio": {
+      "url": "https://lnk.bio/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "astragon.com": {
+      "url": "https://www.astragon.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "b-alive.de": {
+      "url": "http://www.b-alive.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "badmonkee.de": {
+      "url": "https://badmonkee.de/en/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "barrelrollgames.com": {
+      "url": "https://barrelrollgames.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "beamng.gmbh": {
+      "url": "https://www.beamng.gmbh/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 2,
+      "jsonld": 0
+    },
+    "beyond-bytes.com": {
+      "url": "https://www.beyond-bytes.com/en/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bigben-interactive.de": {
+      "url": "https://www.bigben-interactive.de/",
+      "status": "erreur_reseau",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "binaryimpact.de": {
+      "url": "https://www.binaryimpact.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bippinbits.com": {
+      "url": "https://bippinbits.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bitbeast-games.com": {
+      "url": "https://bitbeast-games.com/",
+      "status": "erreur_reseau",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bitcomposer.com": {
+      "url": "https://bitcomposer.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bitfallstudios.de": {
+      "url": "https://bitfallstudios.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "black-forest-games.com": {
+      "url": "https://black-forest-games.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "blackpants.de": {
+      "url": "https://www.blackpants.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bleakmill.com": {
+      "url": "https://bleakmill.com/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bluebackpackgames.com": {
+      "url": "https://bluebackpack.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bonuslevel.com": {
+      "url": "https://www.bonuslevel.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "boombytegames.com": {
+      "url": "https://www.boombytegames.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "boxelware.com": {
+      "url": "https://boxelware.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "brightfuture.de": {
+      "url": "https://www.traviangames.com:443/de/bright-future",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "brokenworm.com": {
+      "url": "https://www.brokenworm.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "brutalhack.com": {
+      "url": "https://brutalhack.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "btf.de": {
+      "url": "https://btf.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "buckfish.itch.io": {
+      "url": "https://buckfish.itch.io/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bulkhead.com": {
+      "url": "https://bulkhead.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "butterbythefish.com": {
+      "url": "https://www.butterbythefish.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "byterockers.games": {
+      "url": "https://www.byterockers.games/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bytro.com": {
+      "url": "https://bytro.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "caipirinhagames.de": {
+      "url": "https://www.caipirinhagames.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cannonsandsparrows.com": {
+      "url": "https://www.cannonsandsparrows.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "causacreations.net": {
+      "url": "https://www.causacreations.net/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "chasing-carrots.com": {
+      "url": "https://www.chasing-carrots.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "chimera-entertainment.com": {
+      "url": "https://chimera-entertainment.com/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "cipsoft.com": {
+      "url": "https://www.cipsoft.com/de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "claritygames.de": {
+      "url": "https://www.claritygames.de/",
+      "status": "audite",
+      "ts": 1796163679,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "claymore-games.com": {
+      "url": "https://claymore-games.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cloudimperiumgames.com": {
+      "url": "https://cloudimperiumgames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cobalt-lane.com": {
+      "url": "https://cobalt-lane.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "codepeas.itch.io": {
+      "url": "https://codepeas.itch.io/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "colognegamelab.de": {
+      "url": "https://colognegamelab.de/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "prim-game.com": {
+      "url": "https://prim-game.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "computerspielemuseum.de": {
+      "url": "https://www.computerspielemuseum.de/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "craftinglegends.com": {
+      "url": "https://www.craftinglegends.com/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "creature-factory.com": {
+      "url": "https://creature-factory.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "crnggames.com": {
+      "url": "https://crnggames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "crowdpark.com": {
+      "url": "https://www.bw-gaming.net/online-games/slots",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "crunchyleafgames.com": {
+      "url": "https://crunchyleafgames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "crytek.com": {
+      "url": "https://www.crytek.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "paper-animal-rpg.carrd.co": {
+      "url": "https://paper-animal-rpg.carrd.co/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cureosity.de": {
+      "url": "https://www.cureosity.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "curiocompass.carrd.co": {
+      "url": "https://curiocompass.carrd.co/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "curvaturegames.com": {
+      "url": "https://curvaturegames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "daedalic.com": {
+      "url": "https://daedalic.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "laurahunt.itch.io": {
+      "url": "https://laurahunt.itch.io/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "decagames.com": {
+      "url": "https://decagames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "deck13.com": {
+      "url": "https://www.deck13.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "spotlight.deck13.com": {
+      "url": "https://spotlight.deck13.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "deepsilver.com": {
+      "url": "https://www.deepsilver.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "deepskygames.com": {
+      "url": "https://deepskygames.com/",
+      "status": "bloquee_par_robots",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dev-zoo.net": {
+      "url": "https://dev-zoo.net/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "digitales.games": {
+      "url": "https://digitales.games/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "digitalmindsoft.eu": {
+      "url": "https://digitalmindsoft.eu/en",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dionicsoftware.com": {
+      "url": "https://dionicsoftware.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "fadingskies.com": {
+      "url": "https://fadingskies.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dopavision.com": {
+      "url": "https://dopavision.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "pajamallama.be": {
+      "url": "https://www.pajamallama.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "abonneer-games.com": {
+      "url": "https://abonneer-games.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "abrakam.com": {
+      "url": "https://www.abrakam.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "altereyes.com": {
+      "url": "https://altereyes.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "appeal-studios.com": {
+      "url": "https://www.appeal-studios.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "belgiangames.be": {
+      "url": "https://www.belgiangames.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "bitemegames.com": {
+      "url": "https://www.bitemegames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "boltblastergames.com": {
+      "url": "https://www.thespellbrigade.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "dungeonalchemist.com": {
+      "url": "https://www.dungeonalchemist.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "businessgoose.be": {
+      "url": "https://www.businessgoose.be/",
+      "status": "erreur_reseau",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "caspercroes.com": {
+      "url": "https://www.caspercroes.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "catlab.eu": {
+      "url": "https://www.catlab.eu/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "claeysbrothers.be": {
+      "url": "https://claeysbrothers.be/",
+      "status": "erreur_reseau",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "crazygames.com": {
+      "url": "https://www.crazygames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 1,
+      "jsonld": 0
+    },
+    "cronos-interactive.be": {
+      "url": "https://cronos-interactive.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cyberneticwalrus.com": {
+      "url": "https://www.cyberneticwalrus.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "cyborn.be": {
+      "url": "https://www.cyborn.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "daisygames.org": {
+      "url": "https://daisygames.org/",
+      "status": "erreur_reseau",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "ervyastudios.com": {
+      "url": "https://www.ervyastudios.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "eurosis.org": {
+      "url": "https://www.eurosis.org/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "evilpug.games": {
+      "url": "https://evilpug.games/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "exiin.com": {
+      "url": "https://exiin.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "fancycatinteractive.com": {
+      "url": "https://fancycatinteractive.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "fishingcactus.com": {
+      "url": "http://fishingcactus.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "flandersgamehub.be": {
+      "url": "https://www.flandersgamehub.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "flega.be": {
+      "url": "https://www.flega.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "flipitgames.com": {
+      "url": "https://www.flipitgames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "fors.vc": {
+      "url": "https://fors.vc/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "funtomata.com": {
+      "url": "https://www.funtomata.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "blazingsails.com": {
+      "url": "https://www.blazingsails.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "glhf.be": {
+      "url": "https://www.glhf.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "glowfishinteractive.com": {
+      "url": "https://glowfishinteractive.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "godspeargames.com": {
+      "url": "https://godspeargames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "gradientgames.net": {
+      "url": "https://gradientgames.net/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "happyvolcano.com": {
+      "url": "https://www.happyvolcano.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "hyperion-entertainment.biz": {
+      "url": "https://www.hyperion-entertainment.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "i-illusions.com": {
+      "url": "https://i-illusions.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "igorsandman.net": {
+      "url": "http://www.igorsandman.net/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "larian.com": {
+      "url": "https://larian.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "lugus-studios.be": {
+      "url": "https://www.lugus-studios.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "mantis.games": {
+      "url": "https://mantis.games/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "maracas-studio.com": {
+      "url": "https://maracas-studio.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "maratusgames.com": {
+      "url": "https://www.maratusgames.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "moonmonster.be": {
+      "url": "https://www.moonmonster.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "n-zone.be": {
+      "url": "https://www.n-zone.be/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "neopica.com": {
+      "url": "https://www.neopica.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "oddshot.gg": {
+      "url": "https://oddshot.gg/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "paintingvr.xyz": {
+      "url": "https://www.paintingvr.xyz/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "tumblr.com": {
+      "url": "https://www.tumblr.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "orointeractive.com": {
+      "url": "https://www.orointeractive.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "poppinswayne.com": {
+      "url": "https://poppinswayne.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "potipoti.studio": {
+      "url": "https://www.potipoti.studio/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "previewlabs.com": {
+      "url": "https://previewlabs.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "quaternionsoftware.com": {
+      "url": "https://quaternionsoftware.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "rablo.games": {
+      "url": "https://rablo.games/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "30birdsgame.com": {
+      "url": "https://30birdsgame.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "rebelle-productions.be": {
+      "url": "https://www.arteam-interactive.com/fr/accueil/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    },
+    "rocketvulture.com": {
+      "url": "https://www.rocketvulture.com/",
+      "status": "audite",
+      "ts": 1796163790,
+      "ats_count": 0,
+      "jsonld": 0
+    }
+  },
+  "discovered_connectors": {
+    "afjv:emploi.afjv.com": {
+      "kind": "afjv",
+      "slug": "emploi.afjv.com",
+      "connector_type": "afjv_public_listing",
+      "endpoint": "https://emploi.afjv.com/index.php",
+      "from": "https://emploi.afjv.com/",
+      "status": "connecteur_pret_pour_addition",
+      "deja_dans_kamicastle": false,
+      "verified": true,
+      "jobs_count": 190
+    },
+    "portal:workwithindies": {
+      "kind": "portal",
+      "slug": "workwithindies",
+      "connector_type": "html_directory_plus_jsonld",
+      "endpoint": "https://www.workwithindies.com/",
+      "from": "https://www.workwithindies.com/",
+      "status": "connecteur_pret_pour_addition",
+      "deja_dans_kamicastle": false,
+      "verified": true,
+      "jobs_count": 96
+    },
+    "lever:asobostudio": {
+      "kind": "lever",
+      "slug": "asobostudio",
+      "connector_type": "lever_json_eu",
+      "endpoint": "https://api.eu.lever.co/v0/postings/asobostudio?mode=json",
+      "status": "connecteur_pret_pour_addition",
+      "jobs_count": 5,
+      "from": "https://www.asobostudio.com/",
+      "deja_dans_kamicastle": false,
+      "verified": true
+    },
+    "personio:bigpoint": {
+      "kind": "personio",
+      "slug": "bigpoint",
+      "connector_type": "personio_xml_de",
+      "endpoint": "https://bigpoint.jobs.personio.de/xml",
+      "status": "connecteur_pret_pour_addition",
+      "jobs_count": 1,
+      "from": "https://www.bigpoint.net/",
+      "deja_dans_kamicastle": false,
+      "verified": true
+    },
+    "recruitee:focushomeinteractive": {
+      "kind": "recruitee",
+      "slug": "focushomeinteractive",
+      "connector_type": "recruitee_json",
+      "endpoint": "https://focushomeinteractive.recruitee.com/api/offers/",
+      "status": "connecteur_pret_pour_addition",
+      "jobs_count": 3,
+      "from": "https://www.focus-entmt.com/en",
+      "deja_dans_kamicastle": false,
+      "verified": true
+    },
+    "recruitee:crazygames": {
+      "kind": "recruitee",
+      "slug": "crazygames",
+      "connector_type": "recruitee_json",
+      "endpoint": "https://crazygames.recruitee.com/api/offers/",
+      "status": "connecteur_pret_pour_addition",
+      "jobs_count": 0,
+      "from": "https://www.crazygames.com/",
+      "deja_dans_kamicastle": false,
+      "verified": true
+    },
+    "rss:www.flega.be": {
+      "kind": "rss",
+      "slug": "www.flega.be",
+      "connector_type": "rss_flux",
+      "endpoint": "https://www.flega.be/category/jobs/feed/",
+      "from": "https://www.flega.be/",
+      "status": "connecteur_pret_pour_addition",
+      "deja_dans_kamicastle": false,
+      "verified": true,
+      "jobs_count": 4
+    }
+  },
+  "candidate_portals": {},
+  "cycles_completed": 4,
+  "last_cycle_ts": 1796163790
+}

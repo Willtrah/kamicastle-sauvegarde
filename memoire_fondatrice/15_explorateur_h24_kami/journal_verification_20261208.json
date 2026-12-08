@@ -1,0 +1,154 @@
+{
+  "mission": "Mission AG · Prospecteur du Nexus (Preuve vivante navigateur)",
+  "dateExecution": "2026-12-08T15:41:28.118Z",
+  "garanties": {
+    "aucuneCandidatureEnvoyee": true,
+    "aucuneModificationCatalogueActif": true,
+    "aucuneModificationVeilleOuChambre": true,
+    "aucunContournementAntiBotOu403": true
+  },
+  "catalogueReference": {
+    "offresActives": 797,
+    "offresArchive": 99,
+    "genereLe": "2026-12-02T11:45:00Z"
+  },
+  "verificationsSourcesEtBlocages": [
+    {
+      "domaine": "https://www.awn.com/jobs",
+      "statut": "bloque_ignore_sans_contournement",
+      "detailRobots": {
+        "autorise": false,
+        "statutHttp": 403,
+        "robotsUrl": "https://www.awn.com/robots.txt",
+        "raison": "Accès refusé dès robots.txt (HTTP 403) — domaine ignoré sans contournement."
+      }
+    },
+    {
+      "domaine": "https://animatedjobs.com",
+      "statut": "autorise",
+      "detailRobots": {
+        "autorise": true,
+        "statutHttp": 200,
+        "robotsUrl": "https://animatedjobs.com/robots.txt",
+        "raison": "Autorisé par robots.txt"
+      }
+    },
+    {
+      "domaine": "https://copernicusstudios.bamboohr.com",
+      "statut": "autorise",
+      "detailRobots": {
+        "autorise": true,
+        "statutHttp": 200,
+        "robotsUrl": "https://copernicusstudios.bamboohr.com/robots.txt",
+        "raison": "Autorisé par robots.txt"
+      }
+    },
+    {
+      "domaine": "https://www.workwithindies.com",
+      "statut": "autorise",
+      "detailRobots": {
+        "autorise": true,
+        "statutHttp": 200,
+        "robotsUrl": "https://www.workwithindies.com/robots.txt",
+        "raison": "Autorisé par robots.txt"
+      }
+    }
+  ],
+  "pistesEcarteesMotifHonnete": [
+    {
+      "source": "https://animatedjobs.com/job/2606496-freelance-storyboard-artist-copernicus-studios -> https://copernicusstudios.bamboohr.com/careers/65",
+      "motif": "Preuve décisive de la remontée jusqu'à la fiche d'origine : le relais AnimatedJobs affichait un poste Freelance Remote sans restriction visible, mais la lecture complète de la fiche officielle BambooHR révèle la clause « Candidates must be located in Canada and must be currently eligible to work in Canada ». Écartée honnêtement pour Joanna (connecteur BambooHR conservé pour veille future)."
+    },
+    {
+      "source": "https://www.workwithindies.com/careers/topdeck-productions-experienced-2d-character-animator",
+      "motif": "Doublon inter-domaines détecté et écarté automatiquement : bien que cette URL WorkWithIndies soit absente du catalogue, le couple (Topdeck Productions, Experienced 2D Character Animator) figure déjà dans offres.json sous google-jobs-dataforseo-4cdbd04597 (via thehive.games)."
+    },
+    {
+      "source": "https://www.awn.com/jobs",
+      "motif": "HTTP 403 dès la requête initiale / robots.txt — ignoré immédiatement sans tentative de contournement."
+    },
+    {
+      "source": "https://animatedjobs.com/go/2605635 (Tomavision Studio)",
+      "motif": "Délai dépassé (timeout > 12s) sur le serveur cible tomavision.net lors de la remontée vers la fiche d’origine — écarté faute de fiche originale joignable."
+    },
+    {
+      "source": "https://www.workwithindies.com (Uni Dreams — 2D Animator)",
+      "motif": "Champ JSON-LD applicantLocationRequirements restreint aux États-Unis uniquement (US-only) — incompatible avec le profil France/Europe."
+    },
+    {
+      "source": "https://emploi.afjv.com (Studio Dowino — Animateur 2D)",
+      "motif": "Contrat de Stage étudiant — écarté au profit de postes professionnels (CDI / Freelance)."
+    }
+  ],
+  "offresRetenuesDetail": [
+    {
+      "id": "prospecteur-lanthr-2d-animation-harmony-2607670",
+      "studio": "LANTHR",
+      "poste": "2D Animation Production Team — Junior & Experienced Artists (Toon Boom Harmony)",
+      "chaineNavigation": [
+        "https://animatedjobs.com/",
+        "https://animatedjobs.com/job/2607670-junior-and-experience-animation-team-lanthr"
+      ],
+      "natureOrigine": "Annonce primaire directe déposée sur AnimatedJobs ($59 Job Post sans redirection externe /go/, bouton Apply en mailto direct vers lanthrbusiness@gmail.com)",
+      "httpOrigine": 200,
+      "datePublicationOrigine": "2026-12-01",
+      "dateLimiteCandidature": "2026-12-21",
+      "logicielsRequis": [
+        "Toon Boom Harmony",
+        "Adobe Photoshop",
+        "Clip Studio Paint",
+        "Adobe After Effects"
+      ],
+      "contactDirectPublie": "lanthrbusiness@gmail.com",
+      "dedoublonnage": {
+        "doublonUrl": false,
+        "doublonCouple": false
+      }
+    },
+    {
+      "id": "prospecteur-nacho-media-games-2d-character-animator",
+      "studio": "Nacho Media Games",
+      "poste": "2D Character Animator",
+      "chaineNavigation": [
+        "https://www.workwithindies.com",
+        "https://www.workwithindies.com/careers/nacho-media-games-2d-character-animator"
+      ],
+      "siteStudioVerifie": "https://nachomediagames.com",
+      "httpOrigine": 200,
+      "datePublicationOrigine": "2026-12-02",
+      "contactDirectPublie": "info@nachomediagames.com",
+      "dedoublonnage": {
+        "doublonUrl": false,
+        "doublonCouple": false
+      }
+    },
+    {
+      "id": "prospecteur-marula-games-2d-backgrounds-game-artist",
+      "studio": "Marula Games",
+      "poste": "Game Artist — 2D Backgrounds, Assets & UI (2.5D Handcrafted)",
+      "chaineNavigation": [
+        "https://www.workwithindies.com",
+        "https://www.workwithindies.com/careers/marula-games-game-artist-ui-assets-backgrounds",
+        "https://forms.gle/awsegoknhRN7YHKA8",
+        "https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/forms/d/e/1FAIpQLSfRGjl0MNKmpDWymffbm2pyx7qRkQ24UJCkOFQkdnvYy2Hifw/viewform?usp%3Dsend_form&followup=https://docs.google.com/forms/d/e/1FAIpQLSfRGjl0MNKmpDWymffbm2pyx7qRkQ24UJCkOFQkdnvYy2Hifw/viewform?usp%3Dsend_form&ltmpl=forms&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-433653732:1796744495943109"
+      ],
+      "httpListing": 200,
+      "httpFormulaireOrigine": 200,
+      "datePublicationOrigine": "2026-12-07",
+      "dedoublonnage": {
+        "doublonUrl": false,
+        "doublonCouple": false
+      }
+    }
+  ],
+  "connecteursPermanentsDecouverts": [
+    {
+      "type": "bamboohr_json",
+      "entreprise": "Copernicus Studios",
+      "endpointListe": "https://copernicusstudios.bamboohr.com/careers/list",
+      "endpointDetail": "https://copernicusstudios.bamboohr.com/careers/{id}/detail",
+      "nbPostesOuvertsVerifies": 2,
+      "ajoutPossibleVeillePhp": "Ajouter 'copernicusstudios' au tableau BambooHR de veille.php"
+    }
+  ]
+}
