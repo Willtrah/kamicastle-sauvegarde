@@ -1,0 +1,485 @@
+{
+  "mission": "004_EXPLORATEUR_H24",
+  "version": "2.0-autonome",
+  "date_mesure": "2026-12-01T22:24:22Z",
+  "principe": "Addition de capacités (APIs existantes + Explorateur autonome), zéro substitution",
+  "baseline": {
+    "kamicastle_site_main_offres": 99,
+    "kamicastle_site_pr120_offres": 833,
+    "total_urls_connues": 850,
+    "ats_deja_cables_veille_php": 61
+  },
+  "decouverte_autonome": {
+    "cycles_completes": 4,
+    "hubs_interroges_ce_cycle": 2,
+    "hubs_actifs_totaux": 14,
+    "studios_scannes_ce_cycle": 90,
+    "studios_uniques_audites_total": 316,
+    "file_studios_restante": 554,
+    "portails_candidats_decouverts": 0,
+    "nouveaux_connecteurs_verifies_ce_cycle": 2,
+    "connecteurs_autonomes_totaux": 7
+  },
+  "mesures": {
+    "sources_collectees_ou_auditees": 9,
+    "connecteurs_candidats_valides": 9,
+    "ats_sortants_detectes_en_page": 0,
+    "offres_brutes_inspectees": 107,
+    "offres_pertinentes_profil": 11,
+    "offres_pose_cle_70_plus": 2,
+    "doublons_deja_dans_baseline": 1,
+    "doublons_intra_collecte": 0,
+    "offres_inedites_pertinentes": 10,
+    "rejets_filtrage_profil": {
+      "hors_metier_exclu": 3,
+      "aucune_specialite_reconnue": 89,
+      "3d_pur_hors_specialites_2d": 2,
+      "hors_zone_europe": 1,
+      "stage_ou_alternance_hors_cible": 1,
+      "senior_eleve_hors_profil_2_3_ans": 0,
+      "score_insuffisant": 0
+    }
+  },
+  "empreinte_ressources": {
+    "dependance_llm": false,
+    "appels_llm": 0,
+    "cout_financier_tokens": 0.0,
+    "duree_cycle_secondes": 72.27,
+    "pic_ram_tracemalloc_mo": 23.37,
+    "pic_ram_os_vmhwm_mo": 61.5,
+    "requetes_http_collecte": 58,
+    "budget_http_max": 240
+  },
+  "apport_par_source": {
+    "workwithindies": 7,
+    "weworkremotely-design": 2,
+    "auto-afjv-emploi.afjv.com": 1
+  },
+  "connecteurs_candidats": [
+    {
+      "source_id": "auto-afjv-emploi.afjv.com",
+      "url": "https://emploi.afjv.com/index.php",
+      "type_connecteur": "afjv_public_listing",
+      "origine_decouverte": "decouverte_autonome",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "Découvert depuis https://emploi.afjv.com/; endpoint public vérifié + robots.txt conforme",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 24
+    },
+    {
+      "source_id": "auto-portal-workwithindies",
+      "url": "https://www.workwithindies.com/",
+      "type_connecteur": "html_directory_plus_jsonld",
+      "origine_decouverte": "decouverte_autonome",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "Découvert depuis https://www.workwithindies.com/; endpoint public vérifié + robots.txt conforme",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 23
+    },
+    {
+      "source_id": "auto-lever-asobostudio",
+      "url": "https://api.eu.lever.co/v0/postings/asobostudio?mode=json",
+      "type_connecteur": "lever_json_eu",
+      "origine_decouverte": "decouverte_autonome",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "Découvert depuis https://www.asobostudio.com/; endpoint public vérifié + robots.txt conforme",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 5
+    },
+    {
+      "source_id": "auto-personio-bigpoint",
+      "url": "https://bigpoint.jobs.personio.de/xml",
+      "type_connecteur": "personio_xml_de",
+      "origine_decouverte": "decouverte_autonome",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "Découvert depuis https://www.bigpoint.net/; endpoint public vérifié + robots.txt conforme",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 1
+    },
+    {
+      "source_id": "auto-recruitee-focushomeinteractive",
+      "url": "https://focushomeinteractive.recruitee.com/api/offers/",
+      "type_connecteur": "recruitee_json",
+      "origine_decouverte": "decouverte_autonome",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "Découvert depuis https://www.focus-entmt.com/en; endpoint public vérifié + robots.txt conforme",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 3
+    },
+    {
+      "source_id": "auto-recruitee-crazygames",
+      "url": "https://crazygames.recruitee.com/api/offers/",
+      "type_connecteur": "recruitee_json",
+      "origine_decouverte": "decouverte_autonome",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "Découvert depuis https://www.crazygames.com/; endpoint public vérifié + robots.txt conforme",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 0
+    },
+    {
+      "source_id": "auto-rss-www.flega.be",
+      "url": "https://www.flega.be/category/jobs/feed/",
+      "type_connecteur": "rss_flux",
+      "origine_decouverte": "decouverte_autonome",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "Découvert depuis https://www.flega.be/; endpoint public vérifié + robots.txt conforme",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 4
+    },
+    {
+      "source_id": "weworkremotely-design",
+      "url": "https://weworkremotely.com/categories/remote-design-jobs.rss",
+      "type_connecteur": "rss_flux",
+      "origine_decouverte": "portail_complementaire_hors_veille",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "Flux RSS public WeWorkRemotely Design",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 39
+    },
+    {
+      "source_id": "jobicy-animation",
+      "url": "https://jobicy.com/api/v2/remote-jobs?count=50&tag=animation",
+      "type_connecteur": "jobicy_api_v2",
+      "origine_decouverte": "portail_complementaire_hors_veille",
+      "robots_txt": {
+        "robots_checked": true,
+        "robots_status": 200,
+        "allowed": true
+      },
+      "sans_authentification": true,
+      "sans_contournement_antibot": true,
+      "conditions_note": "API publique Jobicy v2 (attribution & lien canonique)",
+      "statut": "candidate_validee_pour_revue",
+      "offres_lues": 8
+    }
+  ],
+  "offres_inedites": [
+    {
+      "id": "wwi-dead-mage-pixel-art-animator",
+      "titre": "Pixel Art Animator",
+      "entreprise": "Dead Mage",
+      "lieu": "Remote Europe/Monde",
+      "compatibilite_geo": "remote_a_verifier",
+      "code_pays": null,
+      "teletravail": "total",
+      "contrat": "Inconnu",
+      "experience": {
+        "niveau": "non_precise",
+        "annees_demandees": null
+      },
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/dead-mage-pixel-art-animator",
+      "score_profil": 74,
+      "pose_cle": true,
+      "frames_sur_24": 18,
+      "specialites": [
+        "cut_out_2d"
+      ],
+      "logiciels_possedes": [],
+      "signaux": [
+        "animator",
+        "pixel art animator"
+      ]
+    },
+    {
+      "id": "wwi-gilgamesh-enterprises-inc-pixelart-animator",
+      "titre": "Pixelart Animator",
+      "entreprise": "Gilgamesh Enterprises Inc",
+      "lieu": "Remote Europe/Monde",
+      "compatibilite_geo": "remote_a_verifier",
+      "code_pays": null,
+      "teletravail": "total",
+      "contrat": "Inconnu",
+      "experience": {
+        "niveau": "non_precise",
+        "annees_demandees": null
+      },
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/gilgamesh-enterprises-inc-pixelart-animator",
+      "score_profil": 74,
+      "pose_cle": true,
+      "frames_sur_24": 18,
+      "specialites": [
+        "cut_out_2d"
+      ],
+      "logiciels_possedes": [],
+      "signaux": [
+        "animator",
+        "pixelart animator"
+      ]
+    },
+    {
+      "id": "rss-8748419911",
+      "titre": "Senior Matte Painter",
+      "entreprise": "Lightbox Animation",
+      "lieu": "Europe Only",
+      "compatibilite_geo": "remote_ouvert_europe",
+      "code_pays": "EU",
+      "teletravail": "total",
+      "contrat": "Inconnu",
+      "experience": {
+        "niveau": "confirme_exigeant",
+        "annees_demandees": null
+      },
+      "datePublication": "2026-11-22",
+      "source_decouverte": "weworkremotely-design",
+      "urlOrigine": "https://weworkremotely.com/remote-jobs/lightbox-animation-senior-matte-painter",
+      "score_profil": 68,
+      "pose_cle": false,
+      "frames_sur_24": 16,
+      "specialites": [
+        "video_mapping"
+      ],
+      "logiciels_possedes": [
+        "photoshop"
+      ],
+      "signaux": [
+        "projection mapping"
+      ]
+    },
+    {
+      "id": "rss-7614860809",
+      "titre": "Senior Storyboard Artist",
+      "entreprise": "Lightbox Animation",
+      "lieu": "Europe Only",
+      "compatibilite_geo": "remote_ouvert_europe",
+      "code_pays": "EU",
+      "teletravail": "total",
+      "contrat": "Inconnu",
+      "experience": {
+        "niveau": "confirme_exigeant",
+        "annees_demandees": null
+      },
+      "datePublication": "2026-11-22",
+      "source_decouverte": "weworkremotely-design",
+      "urlOrigine": "https://weworkremotely.com/remote-jobs/lightbox-animation-senior-storyboard-artist",
+      "score_profil": 63,
+      "pose_cle": false,
+      "frames_sur_24": 15,
+      "specialites": [
+        "layout_posing"
+      ],
+      "logiciels_possedes": [],
+      "signaux": [
+        "staging",
+        "storyboard"
+      ]
+    },
+    {
+      "id": "afjv-EINF2297-29189",
+      "titre": "Technical Animator (100% Télétravail)",
+      "entreprise": "Genius Game FZCO",
+      "lieu": "France",
+      "compatibilite_geo": "remote_ouvert_europe",
+      "code_pays": "FR",
+      "teletravail": "total",
+      "contrat": "Freelance",
+      "experience": {
+        "niveau": "non_precise",
+        "annees_demandees": null
+      },
+      "datePublication": null,
+      "source_decouverte": "auto-afjv-emploi.afjv.com",
+      "urlOrigine": "https://emploi.afjv.com/emploi-jeux-video/EINF2297-29189",
+      "score_profil": 62,
+      "pose_cle": false,
+      "frames_sur_24": 15,
+      "specialites": [
+        "cut_out_2d"
+      ],
+      "logiciels_possedes": [
+        "blender"
+      ],
+      "signaux": [
+        "animator",
+        "rig",
+        "rigging"
+      ]
+    },
+    {
+      "id": "wwi-arc-forge-animator",
+      "titre": "Animator",
+      "entreprise": "Arc Forge",
+      "lieu": "Remote Europe/Monde",
+      "compatibilite_geo": "remote_a_verifier",
+      "code_pays": null,
+      "teletravail": "total",
+      "contrat": "Inconnu",
+      "experience": {
+        "niveau": "non_precise",
+        "annees_demandees": null
+      },
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/arc-forge-animator",
+      "score_profil": 60,
+      "pose_cle": false,
+      "frames_sur_24": 14,
+      "specialites": [
+        "cut_out_2d"
+      ],
+      "logiciels_possedes": [],
+      "signaux": [
+        "animator"
+      ]
+    },
+    {
+      "id": "wwi-eleon-co-2d-artist",
+      "titre": "2D Artist",
+      "entreprise": "Eleon Co",
+      "lieu": "Remote Europe/Monde",
+      "compatibilite_geo": "remote_a_verifier",
+      "code_pays": null,
+      "teletravail": "total",
+      "contrat": "Inconnu",
+      "experience": {
+        "niveau": "non_precise",
+        "annees_demandees": null
+      },
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/eleon-co-2d-artist",
+      "score_profil": 60,
+      "pose_cle": false,
+      "frames_sur_24": 14,
+      "specialites": [
+        "cut_out_2d"
+      ],
+      "logiciels_possedes": [],
+      "signaux": [
+        "2d artist"
+      ]
+    },
+    {
+      "id": "wwi-papercraft-games-2d-artist",
+      "titre": "2D Artist",
+      "entreprise": "Papercraft Games",
+      "lieu": "Remote Europe/Monde",
+      "compatibilite_geo": "remote_a_verifier",
+      "code_pays": null,
+      "teletravail": "total",
+      "contrat": "Inconnu",
+      "experience": {
+        "niveau": "non_precise",
+        "annees_demandees": null
+      },
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/papercraft-games-2d-artist",
+      "score_profil": 60,
+      "pose_cle": false,
+      "frames_sur_24": 14,
+      "specialites": [
+        "cut_out_2d"
+      ],
+      "logiciels_possedes": [],
+      "signaux": [
+        "2d artist"
+      ]
+    },
+    {
+      "id": "wwi-grim-prophecy-senior-animator",
+      "titre": "Senior Animator",
+      "entreprise": "Grim Prophecy",
+      "lieu": "Remote Europe/Monde",
+      "compatibilite_geo": "remote_a_verifier",
+      "code_pays": null,
+      "teletravail": "total",
+      "contrat": "Inconnu",
+      "experience": {
+        "niveau": "confirme_exigeant",
+        "annees_demandees": null
+      },
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/grim-prophecy-senior-animator",
+      "score_profil": 58,
+      "pose_cle": false,
+      "frames_sur_24": 14,
+      "specialites": [
+        "cut_out_2d"
+      ],
+      "logiciels_possedes": [],
+      "signaux": [
+        "animator"
+      ]
+    },
+    {
+      "id": "wwi-half-mermaid-senior-gameplay-animator",
+      "titre": "Senior Gameplay Animator",
+      "entreprise": "Half Mermaid",
+      "lieu": "Remote Europe/Monde",
+      "compatibilite_geo": "remote_a_verifier",
+      "code_pays": null,
+      "teletravail": "total",
+      "contrat": "Inconnu",
+      "experience": {
+        "niveau": "confirme_exigeant",
+        "annees_demandees": null
+      },
+      "datePublication": null,
+      "source_decouverte": "workwithindies",
+      "urlOrigine": "https://www.workwithindies.com/careers/half-mermaid-senior-gameplay-animator",
+      "score_profil": 58,
+      "pose_cle": false,
+      "frames_sur_24": 14,
+      "specialites": [
+        "cut_out_2d"
+      ],
+      "logiciels_possedes": [],
+      "signaux": [
+        "animator"
+      ]
+    }
+  ]
+}
