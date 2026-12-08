@@ -1,6 +1,6 @@
 # Cartographie KAMI par les contestations de Nova V
 
-**Point de reprise du 7 décembre 2026. Rapport en préparation ; le schéma ci-dessous est une hypothèse de synthèse, pas une validation.** Ce chantier documente les changements de cap et les décisions. Il ne modifie aucun produit.
+**Rapport du 8 décembre : [schéma cible et diagramme](05_RAPPORT_SCHEMA_KAMI.md).** Cette page conserve les étapes de la recherche ; le rapport fixe le verdict, l’état vérifié de la #133 et les limites. Aucun produit modifié.
 
 ## Passe nocturne
 
