@@ -2,59 +2,39 @@
   "operation": "CARBON — OPÉRATION INCARNATION : LE CHÂTEAU VIVANT",
   "doctrine": "EGO (Excellence, Grandeur, Originalité) — Top 1",
   "mandat_date": "2026-12-09",
-  "derniere_mise_a_jour": "2026-12-09T11:14:00+01:00",
+  "derniere_mise_a_jour": "2026-12-09T11:26:00+01:00",
   "quota_initial_estime_pct": 55,
-  "repartition_indicative_points": {
-    "acte_1_planetes_communicantes": 30,
-    "acte_2_cinematisation_chateau": 15,
-    "consolidation_tests_passation": 10
-  },
   "depots": {
     "code_source": {
       "repo": "Willtrah/kamicastle-site",
       "branche": "feat/carbon-operation-incarnation",
-      "base_main_sha": "34e8f6e66b8485ce1d3475be474fb1aa47f0b794",
-      "statut": "initialized"
+      "draft_pr": "https://github.com/Willtrah/kamicastle-site/pull/138",
+      "dernier_sha_verifie": "b214ca426ef047557633cfe2edbef7e4b2bb2964",
+      "tests_reference": "42/42 files passed (343/343 tests)"
     },
     "memoire_permanente": {
       "repo": "Willtrah/kamicastle-sauvegarde",
       "branche": "archives/carbon-operation-incarnation",
+      "draft_pr": "https://github.com/Willtrah/kamicastle-sauvegarde/pull/16",
       "dossier": "memoire_fondatrice/operation_incarnation_carbon/",
-      "base_main_sha": "110e8b96de158603424de190704dfa281038c83f",
-      "statut": "initialized"
-    }
-  },
-  "atelier_local": {
-    "racine": "D:\\KAMI\\CARBON_INCARNATION",
-    "espace_libre_d_go": 81.47,
-    "cpu": "Intel Core i5-9400F (6 cores @ 2.90GHz)",
-    "gpu": "NVIDIA GeForce GTX 1650 (4 GB VRAM)",
-    "ram_go": 15.94,
-    "outils_verifies": {
-      "blender": "5.1.2",
-      "ffmpeg": true,
-      "ffprobe": true,
-      "godot": true,
-      "node": "v26.13.1",
-      "python": "3.11.9",
-      "gh": true
+      "commit_initial_sha": "f5115f71e4bf45734c16e0aaf672a85969b65a5c"
     }
   },
   "jalons": [
     {
       "id": "J0_CONTINUITE",
-      "titre": "Création des branches officielles, Draft PRs et Coffre permanent",
+      "titre": "Création des branches officielles, Draft PRs (#138, #16) et Coffre permanent",
       "statut": "completed"
     },
     {
       "id": "ACTE_0_ATELIER",
-      "titre": "Audit de l'atelier local D:\\KAMI\\CARBON_INCARNATION et du patrimoine",
-      "statut": "in_progress"
+      "titre": "Audit de l'atelier local D:\\KAMI\\CARBON_INCARNATION, baseline 343 tests et visionnage Higgsfield",
+      "statut": "completed"
     },
     {
       "id": "ACTE_I_PLANETES",
-      "titre": "Renaissance conversationnelle, vocale et visuelle de Planète Kami et Dark Kami",
-      "statut": "pending"
+      "titre": "Renaissance conversationnelle, mémorielle, vocale et visuelle de Planète Kami et Dark Kami",
+      "statut": "in_progress"
     },
     {
       "id": "ACTE_I_EPREUVE",
@@ -72,5 +52,5 @@
       "statut": "pending"
     }
   ],
-  "prochaine_action": "Auditer les composants actuels de Planète Kami, Dark Kami, du Château de papier et des PR patrimoniales (#97, #99, #132, #133, #135, #137), puis concevoir le moteur conversationnel souverain de l'Acte I."
+  "prochaine_action": "Implémenter memoire-planetes.ts, cerveau-kami.ts V2, CarnetMemoirePlanete.tsx et les incarnations enrichies de PlaneteKami.tsx et DarkKamiScene.tsx, puis sauvegarder sur GitHub."
 }

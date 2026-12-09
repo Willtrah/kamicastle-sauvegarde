@@ -20,4 +20,11 @@
 - Création effective des branches `feat/carbon-operation-incarnation` et `archives/carbon-operation-incarnation`.
 - Initialisation complète du coffre permanent `memoire_fondatrice/operation_incarnation_carbon/` (10 documents + `experiences/`, `preuves/`, `scripts/`).
 - Ajout des renvois officiels depuis `INDEX_INTELLIGENCES.md` et `memoire_fondatrice/14_grande_bibliotheque/RENVOI_OPERATION_INCARNATION_CARBON.md`.
-- Publication initiale sur GitHub, vérification des SHA distants et ouverture des deux Pull Requests en brouillon (*Draft PR*).
+- Publication initiale sur GitHub (`kamicastle-site` SHA `b214ca4` · Draft PR #138 ; `kamicastle-sauvegarde` SHA `f5115f7` · Draft PR #16) et vérification à 100 % des SHA distants.
+
+### `11:21 — 11:26` · Acte 0 Complet, Baseline 343 Tests & Visionnage Inédit des Cinématiques Higgsfield (Jalon J1)
+- Installation des dépendances Node avec cache redirigé sur `D:\KAMI\CARBON_INCARNATION\caches\npm`.
+- Résolution de la particularité Node `v26.13.1` (`NODE_OPTIONS=--no-experimental-webstorage`) : **42/42 fichiers de tests (343/343 tests Vitest)** passent à 100 %.
+- Audit croisé approfondi de `PlaneteKami.tsx`, `DarkKamiScene.tsx`, `cerveau-kami.ts`, `dialogue-planete.ts`, `voix-kami.ts`, `parole-kami.ts`, `PortailChateauNeon.tsx` et des PR patrimoniales **#97** (Bible Dark Kami), **#99** (Voix vivante & Carnet) et **#137** (Éclipse Noire), ainsi que de la **Grande Bibliothèque** (`biblio-002`).
+- Récupération et premier visionnage multimodal sur planches de contact des 5 productions **Higgsfield 1080p24** (`v-chateau-entree.mp4`, `v-chateau-portes.mp4`, `v-chateau-dessus.mp4`, `v-chateau-nuit-vivante.mp4`, `v-chateau-depliage.mp4`) sur `D:\KAMI\CARBON_INCARNATION\medias\higgsfield\` : découverte que `v-chateau-entree.mp4` traverse littéralement la porte du Château dans un halo lumineux chaud permettant un fondu organique direct vers les pièces interactives.
+- Sauvegarde GitHub du Jalon J1 et démarrage immédiat du développement de l'**Acte I (Renaissance des Planètes Communicantes)**.
