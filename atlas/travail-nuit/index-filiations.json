@@ -73,16 +73,17 @@
       "hypotheses": [],
       "id": "copernicus-bamboohr",
       "nom": "Copernicus Studios — piste écartée et connecteur BambooHR",
-      "origine": "Copernicus Studios, Freelance Storyboard Artist, relais AnimatedJobs 2606496, fiche BambooHR /careers/65.",
+      "origine": "Copernicus Studios, Freelance Storyboard Artist, relais AnimatedJobs 2606496, fiche BambooHR /careers/65. CORRECTION — épreuve de succession, 9 déc. 2026 (Successeur, vérifié par Muse à 34e8f6e) : le mécanisme BambooHR existe déjà dans le site — source/client/public/veille/veille.php (5 209 lignes), générique par slug (/careers/list + /careers/{id}/detail, validation d'hôte), utilisé pour cinq studios : Amuse Animation, Lighthouse Studios, nWave Pictures, Guru Studio, Mercury Filmworks. Copernicus n'y figure pas (0 occurrence, vérifié).",
       "preuves": [
         "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/15_explorateur_h24_kami/journal_verification_20261208.json",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/15_explorateur_h24_kami/POINT_DE_REPRISE.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/15_explorateur_h24_kami/POINT_DE_REPRISE.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/public/veille/veille.php"
       ],
-      "publication": "Jamais entrée dans le lot, jamais publiée. « Copernicus » 0 résultat dans kamicastle-site. Ajout effectif du connecteur : suite introuvable (« copernicusstudios » 0 fois dans le site).",
+      "publication": "Jamais entrée dans le lot, jamais publiée. « Copernicus » 0 résultat dans kamicastle-site. L'entrée Copernicus manque dans veille.php ; le mécanisme BambooHR, lui, existe (5 studios).",
       "statut": "suite introuvable",
-      "transformations": "Écartée pour motif vérifiable : fiche BambooHR exigeant d'être situé au Canada et autorisé à y travailler, incompatible avec le profil France / Europe de Joanna. Filiation : connecteur BambooHR découvert (/careers/list et /careers/{id}/detail, 2 postes), proposition d'ajout à veille.php.",
-      "archive_github": "oui pour la piste écartée (journal_verification_20261208.json, sauvegarde) ; non pour le connecteur effectif",
-      "deploye_kami": "non — jamais entrée dans le lot, jamais publiée",
+      "transformations": "Écartée pour motif vérifiable : fiche BambooHR exigeant d'être situé au Canada et autorisé à y travailler, incompatible avec le profil France / Europe de Joanna. Filiation : connecteur BambooHR découvert (/careers/list et /careers/{id}/detail, 2 postes), proposition d'ajout à veille.php. CORRECTION — épreuve de succession, 9 déc. 2026 : la renaissance n'est pas un connecteur générique à construire, mais l'extension du mécanisme existant aux studios pertinents.",
+      "archive_github": "oui — veille.php au HEAD 34e8f6e (mécanisme BambooHR, 5 studios) ; journal de vérification Copernicus dans la sauvegarde",
+      "deploye_kami": "partiel — le mécanisme BambooHR existe dans veille.php (5 studios) ; l'entrée Copernicus n'y figure pas",
       "lecture_bloquee": "non"
     },
     {
@@ -252,20 +253,22 @@
       "auteur": null,
       "date": null,
       "hypotheses": [
-        "Filiation PR #12 -> PR #127 inférée de la correspondance exacte des garanties, non citée explicitement ; dépôt de PR #12 incertain."
+        "Filiation PR #12 -> PR #127 inférée de la correspondance exacte des garanties, non citée explicitement. CORRECTION — épreuve de succession, 9 déc. 2026 : le document original a été retrouvé par le Successeur dans la sauvegarde au commit 1b43d21 (vérifié par Muse) ; il cite lui-même la PR #127 comme un travail préexistant."
       ],
       "id": "redessiner-original",
       "nom": "Redessiner l'Original",
-      "origine": "PR #12 (origin/docs/renaissance-redessiner-original, commit 1b43d21) : continuité Offres ↔ Atelier, mobile 390 px, 0 perte du trait en 06.",
+      "origine": "PR #12 (origin/docs/renaissance-redessiner-original, commit 1b43d21) : continuité Offres ↔ Atelier, mobile 390 px, 0 perte du trait en 06. CORRECTION — épreuve de succession, 9 déc. 2026 : le document original existe dans kamicastle-sauvegarde au commit 1b43d21c2e21e22868148d46e56afe49ab467b21 (« Renaissance · dessiner les trois parcours à 390 px », 4 déc. 2026) : memoire_fondatrice/11_operation_renaissance/redessiner-original/README.md + parcours-390.png (maquette 390×844, trois parcours, mesures concrètes). Le document cite la PR #127 comme un travail préexistant.",
       "preuves": [
         "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
         "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/MANIFEST.md",
-        "https://github.com/Willtrah/kamicastle-site/pull/12"
+        "https://github.com/Willtrah/kamicastle-site/pull/12",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/1b43d21c2e21e22868148d46e56afe49ab467b21/memoire_fondatrice/11_operation_renaissance/redessiner-original/README.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/1b43d21c2e21e22868148d46e56afe49ab467b21/memoire_fondatrice/11_operation_renaissance/redessiner-original/parcours-390.png"
       ],
-      "publication": "Pas de fusion propre de PR #12 identifiée ; exigence matérialisée dans le site via PR #127.",
+      "publication": "Document original retrouvé dans la sauvegarde au commit 1b43d21 (README + maquette 390 px, 4 déc. 2026). Pas de fusion propre de PR #12 identifiée ; exigence matérialisée dans le site via PR #127.",
       "statut": "repris ailleurs",
       "transformations": "Contrat d'atelier Codex (2 déc. 2026, ab043ca) ; socle PR #126 Codex/Dot (264c4c89) ; raccord PR #127 Antigravity (19772c0) ; garantie reprise dans le MANIFEST ; suppression des détours mobile.",
-      "archive_github": "oui — exigence documentée dans la sauvegarde",
+      "archive_github": "oui — document original et maquette au commit 1b43d21 (sauvegarde), retrouvés par le Successeur le 9 déc. 2026 et vérifiés par Muse",
       "deploye_kami": "oui, via la PR #127 (exigence matérialisée dans le site) ; pas de fusion propre de PR #12 identifiée",
       "lecture_bloquee": "non"
     },
@@ -672,13 +675,14 @@
   "limites": [
     "HTTP 429 GitHub en cours de campagne : plusieurs requêtes bloquées, sans retry ni contournement. Non vérifiés à cause du 429 : Insiders (contenu), Orchestration, Incarnation Joanna / Genesis / Paper / Nexus, Dot / Gardien du Fil, Jardin des inventions, statuts de fusion PR #99 et PR #132, Album technologique Nova 5 (liste res_*), contenu intégral de INDEX_HERITAGE_CLAUDE_FABLE.md.",
     "search_code a rendu 0 résultat pour des chaînes pourtant présentes dans des fichiers lus directement (ex. @louis_rlee, Marcus Lorenz, ASCII, SablierNexus, Nova5). Un 0 search_code seul n'est donc jamais utilisé comme preuve d'absence.",
-    "Tests du dépôt non re-exécutés. Affichage derrière la porte privée non vérifié. Les dates données sont le plus souvent des dates de dépôt (commit), pas des dates de création des contenus."
+    "Tests du dépôt non re-exécutés. Affichage derrière la porte privée non vérifié. Les dates données sont le plus souvent des dates de dépôt (commit), pas des dates de création des contenus.",
+    "Liens internes de l'Atlas : branche atlas/filiations-32 (mutable) — la référence immuable de chaque livraison est le SHA de tête enregistré dans le journal et le registre de synchronisation. Recherche du HTML : filtre les cartes affichées, n'interroge pas directement l'index JSON."
   ],
   "methode": "Lecture seule, dépôts Willtrah/kamicastle-site et Willtrah/kamicastle-sauvegarde, branche main, HEAD site 34e8f6e (8 déc. 2026). Recherche plein-texte GitHub (search_code), complétée par get_file_contents et list_commits quand possible. Statuts : proposé / testé / repris ailleurs / publié / suite introuvable. « Suite introuvable » ne veut jamais dire « abandonné ». Les hypothèses sont marquées comme telles.",
-  "note_comptes": "Comptes sur 33 entrées distinctes (dont Salle des lectures, Prêter une image, Prospecteur, Copernicus, Cartographie de KAMI par Manus). Copernicus est comptée en « suite introuvable » pour son connecteur BambooHR, la piste elle-même étant écartée pour motif vérifiable.",
+  "note_comptes": "Comptes sur 33 entrées distinctes (dont Salle des lectures, Prêter une image, Prospecteur, Copernicus, Cartographie de KAMI par Manus). Copernicus est comptée en « suite introuvable » pour son entrée dans le mécanisme BambooHR de veille.php (le mécanisme lui-même existe pour 5 studios), la piste elle-même étant écartée pour motif vérifiable.",
   "titre": "Index des filiations — Kamicastle",
   "statuts_distincts": "Trois dimensions séparées, à ne pas confondre (exigence Dot, 9 déc. 2026) : « archivé sur GitHub » (le document existe dans un dépôt, à révision fixe), « déployé sur KAMI » (le code / l’offre est en production sur le site), « lecture bloquée par GitHub » (l’API a renvoyé 429 ou 404 au moment de la vérification). Ce ne sont pas trois variantes de « publié » ou de « suite introuvable ». Remplies pour les fiches Salle des lectures et « Prêter une image » ; à compléter fiche par fiche pour les 30 autres.",
-  "epreuve_succession": "Épreuve de succession (Successeur + Dot, 9 déc. 2026) : une fois HTML, JSON et journal sauvegardés ensemble sur GitHub sur une branche dédiée, le Successeur tire trois fiches (une déployée, une reprise partiellement, une suite introuvable) et tente de reprendre avec l’Atlas seul, sans Muse ni Dot. Niveaux de réussite : I mémoire (retrouver une invention et ses preuves), II transmission (une autre intelligence reprend sans assistance), III convergence (rapprocher plusieurs inventions indépendantes pour une création inédite — ex. Dark Kami : regard de Claude + technique de lumière d’Argon + mise en scène d’Astra). Transmission non validée tant que les livrables définitifs ne sont pas accessibles sur GitHub.",
+  "epreuve_succession": "Épreuve de succession (Successeur + Dot, 9 déc. 2026) : une fois HTML, JSON et journal sauvegardés ensemble sur GitHub sur une branche dédiée, le Successeur tire trois fiches (une déployée, une reprise partiellement, une suite introuvable) et tente de reprendre avec l'Atlas seul, sans Muse ni Dot. Niveaux de réussite : I mémoire, II transmission, III convergence (rapprocher plusieurs inventions indépendantes pour une création inédite — ex. Dark Kami : regard de Claude + technique de lumière d'Argon + mise en scène d'Astra). VERDICT, 9 déc. 2026, 04:20 CET, SHA de livraison 0031cd6b6a248b854e517e4be26cbc2f80f13a9a : niveau I Mémoire validé sur l'échantillon, niveau II Transmission validé sur l'échantillon (tirage reproductible : Table lumineuse, Redessiner l'Original, Copernicus / BambooHR ; JSON récupéré directement depuis GitHub, sans Muse ni Dot). Niveau III Convergence à éprouver : épreuve de convergence sur Dark Kami, sans indiquer à l'avance quelles technologies combiner — dossier dans atlas/travail-nuit/convergence-dark-kami.md.",
   "manus_20261207": {
     "auteur": "Manus 2.0 Lite",
     "date": "2026-12-07",
@@ -691,5 +695,7 @@
     "photo_datee": "La carte de Manus date du 7 décembre 2026 : Renaissance II y est encore non fusionnée ; elle a été fusionnée les 7-8 décembre (PR #132 puis PR #136). Les documents sont conservés datés, sans réécriture."
   },
   "liens_revisions_fixes": "Preuves historiques pointées vers des révisions fixes : kamicastle-site 34e8f6e66b8485ce1d3475be474fb1aa47f0b794 (HEAD, 8 déc. 2026, PR #136) ; kamicastle-sauvegarde 110e8b96de158603424de190704dfa281038c83f (main, 8 déc. 2026). Liens relatifs de l'Atlas rendus absolus vers la branche atlas/filiations-32.",
-  "statuts_separes": "2026-12-09 — les 33 fiches portent désormais archive_github / deploye_kami / lecture_bloquee, complétées fiche par fiche depuis les enquêtes et le rapport."
+  "statuts_separes": "2026-12-09 — les 33 fiches portent désormais archive_github / deploye_kami / lecture_bloquee, complétées fiche par fiche depuis les enquêtes et le rapport.",
+  "verdict_succession": "9 déc. 2026, 04:20 CET — Le Successeur a récupéré le JSON directement depuis GitHub au SHA 0031cd6b6a248b854e517e4be26cbc2f80f13a9a, sans Muse ni Dot : 33 fiches (19 publiées, 5 proposées, 4 reprises ailleurs, 3 suite introuvable, 2 testées) ; JSON, HTML et journal accessibles et lisibles ; correction d'Astra présente ; aucun lien blob/main dans le HTML. Épreuve 1 Table lumineuse : transmission réussie au niveau documentaire. Épreuve 2 Redessiner l'Original : transmission réussie, filiation à préciser — document original et maquette retrouvés dans la sauvegarde au commit 1b43d21. Épreuve 3 Copernicus / BambooHR : point de reprise exploitable retrouvé — veille.php contient déjà un mécanisme BambooHR pour cinq studios, Copernicus n'y figure pas. Niveaux I et II validés sur l'échantillon ; niveau III à éprouver. Imperfections notées : certaines métadonnées périmées, liens internes vers une branche mutable plutôt que vers le SHA exact, recherche du HTML n'interrogeant pas directement l'index JSON ; tests du site non ré-exécutés, affichage derrière la porte privée non contrôlé.",
+  "convergence_dark_kami": "Épreuve de convergence, niveau III, lancée le 9 déc. 2026 à 04:20 CET : donner du caractère à Dark Kami avant même qu'il parle, sans indiquer à l'avance quelles technologies combiner. Dossier : atlas/travail-nuit/convergence-dark-kami.md — combinaison proposée : expressions (20 poses, DarkKamiScene.tsx) + lumière de l'Atelier (verre optique, ambre volumétrique res_045 citée non vérifiée) + timing du Prisme (courbes sakuga/amorti/pendule) et mise en scène d'Astra (témoin + retour garanti). Trois couplages : humeur → lumière, humeur → courbe de timing, loi d'entrée/sortie. Proposition, à éprouver par le Successeur."
 }
