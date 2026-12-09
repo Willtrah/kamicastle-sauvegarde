@@ -34,6 +34,7 @@ flowchart TD
     FONDATION --> S8[08_heritage_claude_fable]
     FONDATION --> S9[09_orchestration_universelle_kami]
     FONDATION --> S10[10_incarnation_joanna]
+    FONDATION --> SCARB[operation_incarnation_carbon]
 
     ARCHIVES --> FRAG[archives/fragments/]
     FRAG --> F1[reprendre_kami - 16 fragments]
@@ -152,6 +153,14 @@ flowchart TD
 - [`archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/`](./archives/fragments/archive_Reprendre_le_projet_Kami_6af9d721/) : 16 fragments de ~350 Ko (1 840 messages).
 - [`archives/fragments/archive_Mise___jour_du_site_6af98102/`](./archives/fragments/archive_Mise___jour_du_site_6af98102/) : 9 fragments de ~350 Ko (704 messages).
 - [`archives/fragments/archive_Plan_montage_vid_o_IA_6afacb8f/`](./archives/fragments/archive_Plan_montage_vid_o_IA_6afacb8f/) : 8 fragments de ~350 Ko (702 messages).
+
+---
+
+### 12. 👑 `operation_incarnation_carbon` — Opération Incarnation · Le Château Vivant (Carbon)
+*Le coffre permanent et le point de reprise continu de l'Opération Incarnation (Renaissance de Planète Kami & Dark Kami + Cinématisation du Château de papier).*
+- 🚪 **Porte d'Entrée Officielle & Point de Reprise** : [`POINT_DE_REPRISE.md`](./memoire_fondatrice/operation_incarnation_carbon/POINT_DE_REPRISE.md) & [`ETAT_MISSION.json`](./memoire_fondatrice/operation_incarnation_carbon/ETAT_MISSION.json).
+- 📜 **Mandat, Architecture & Atelier Local** : [`MANDAT.md`](./memoire_fondatrice/operation_incarnation_carbon/MANDAT.md), [`ARCHITECTURE.md`](./memoire_fondatrice/operation_incarnation_carbon/ARCHITECTURE.md), [`ATELIER_LOCAL.md`](./memoire_fondatrice/operation_incarnation_carbon/ATELIER_LOCAL.md) & [`PASSATION.md`](./memoire_fondatrice/operation_incarnation_carbon/PASSATION.md).
+- 📚 **Renvoi Grande Bibliothèque** : [`RENVOI_OPERATION_INCARNATION_CARBON.md`](./memoire_fondatrice/14_grande_bibliotheque/RENVOI_OPERATION_INCARNATION_CARBON.md).
 
 ---
 

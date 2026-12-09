@@ -1,0 +1,76 @@
+{
+  "operation": "CARBON — OPÉRATION INCARNATION : LE CHÂTEAU VIVANT",
+  "doctrine": "EGO (Excellence, Grandeur, Originalité) — Top 1",
+  "mandat_date": "2026-12-09",
+  "derniere_mise_a_jour": "2026-12-09T11:14:00+01:00",
+  "quota_initial_estime_pct": 55,
+  "repartition_indicative_points": {
+    "acte_1_planetes_communicantes": 30,
+    "acte_2_cinematisation_chateau": 15,
+    "consolidation_tests_passation": 10
+  },
+  "depots": {
+    "code_source": {
+      "repo": "Willtrah/kamicastle-site",
+      "branche": "feat/carbon-operation-incarnation",
+      "base_main_sha": "34e8f6e66b8485ce1d3475be474fb1aa47f0b794",
+      "statut": "initialized"
+    },
+    "memoire_permanente": {
+      "repo": "Willtrah/kamicastle-sauvegarde",
+      "branche": "archives/carbon-operation-incarnation",
+      "dossier": "memoire_fondatrice/operation_incarnation_carbon/",
+      "base_main_sha": "110e8b96de158603424de190704dfa281038c83f",
+      "statut": "initialized"
+    }
+  },
+  "atelier_local": {
+    "racine": "D:\\KAMI\\CARBON_INCARNATION",
+    "espace_libre_d_go": 81.47,
+    "cpu": "Intel Core i5-9400F (6 cores @ 2.90GHz)",
+    "gpu": "NVIDIA GeForce GTX 1650 (4 GB VRAM)",
+    "ram_go": 15.94,
+    "outils_verifies": {
+      "blender": "5.1.2",
+      "ffmpeg": true,
+      "ffprobe": true,
+      "godot": true,
+      "node": "v26.13.1",
+      "python": "3.11.9",
+      "gh": true
+    }
+  },
+  "jalons": [
+    {
+      "id": "J0_CONTINUITE",
+      "titre": "Création des branches officielles, Draft PRs et Coffre permanent",
+      "statut": "completed"
+    },
+    {
+      "id": "ACTE_0_ATELIER",
+      "titre": "Audit de l'atelier local D:\\KAMI\\CARBON_INCARNATION et du patrimoine",
+      "statut": "in_progress"
+    },
+    {
+      "id": "ACTE_I_PLANETES",
+      "titre": "Renaissance conversationnelle, vocale et visuelle de Planète Kami et Dark Kami",
+      "statut": "pending"
+    },
+    {
+      "id": "ACTE_I_EPREUVE",
+      "titre": "Épreuve de vérité conversationnelle multi-tours et mobile",
+      "statut": "pending"
+    },
+    {
+      "id": "ACTE_II_CHATEAU",
+      "titre": "Moteur cinématographique des passages du Château de papier et Chambre de Joanna",
+      "statut": "pending"
+    },
+    {
+      "id": "ACTE_VII_PASSATION",
+      "titre": "Consolidation finale, preuves, non-régression et passation scellée",
+      "statut": "pending"
+    }
+  ],
+  "prochaine_action": "Auditer les composants actuels de Planète Kami, Dark Kami, du Château de papier et des PR patrimoniales (#97, #99, #132, #133, #135, #137), puis concevoir le moteur conversationnel souverain de l'Acte I."
+}
