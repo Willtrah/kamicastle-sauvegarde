@@ -18,7 +18,7 @@
       "preuves": [
         "https://github.com/Willtrah/kamicastle-sauvegarde/commit/89cd3b5f540d3bc1483d9c9b0f136ca26551135a",
         "https://github.com/Willtrah/kamicastle-sauvegarde/tree/89cd3b5f540d3bc1483d9c9b0f136ca26551135a",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md"
       ],
       "publication": "Documents d’origine EXISTENT : commit 89cd3b5f (sauvegarde, 4 déc. 2026, 17:00:12Z, « Astra · Remettre au Gardien le palais, la pierre et la décision de Yassine »), branche docs/astra-renaissance-ultra-salle-des-lectures-20261204 vérifiée récupérable dans kamicastle-sauvegarde le 9 déc. 2026 (404 sur kamicastle-site : le SHA appartient à la sauvegarde). Suite introuvable : la Salle comme lieu ou refonte complète dans kamicastle-site (0 résultat) et dans le JOURNAL (0 occurrence).",
       "statut": "proposé",
@@ -39,8 +39,8 @@
       "preuves": [
         "https://github.com/Willtrah/kamicastle-site/pull/128",
         "https://github.com/Willtrah/kamicastle-site/pull/127",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/studio/essai-exposition.ts",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/studio/EssaiExposition.tsx"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/src/studio/essai-exposition.ts",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/src/studio/EssaiExposition.tsx"
       ],
       "publication": "PR #128, fichiers au HEAD : source/client/src/studio/essai-exposition.ts, EssaiExposition.tsx, essai-exposition.test.tsx (4 tests), TableLumineuse.tsx (bouton Essayer +1 image).",
       "statut": "publié",
@@ -57,12 +57,15 @@
       "nom": "Prospecteur — Lot Prospecteur du Nexus (3 offres)",
       "origine": "Lot de 3 offres réelles, version 1, origine « reelle », genereLe 2026-12-08T15:41:28Z.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/public/data/prospecteur_lot_revue.json",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/public/data/prospecteur_lot_revue.json",
         "https://github.com/Willtrah/kamicastle-site/commit/0ca9e4941c939d7560f1bbe168945df6ee2ae985"
       ],
       "publication": "PR #136 ; source/client/public/data/prospecteur_lot_revue.json et source/client/public/data/offres.json. Offres : LANTHR (2607670), Nacho Media Games, Marula Games.",
       "statut": "publié",
-      "transformations": "Proposé, aperçu isolé hors catalogue (15:41:28 UTC) ; validé et fusionné 20:33:04 -> 20:33:18 UTC, commit 0ca9e49, merge PR #136 (34e8f6e) ; offres.json passe de 797 à 800 offres. Déploiement FTPS via publier.yml, affichage derrière la porte privée non vérifié."
+      "transformations": "Proposé, aperçu isolé hors catalogue (15:41:28 UTC) ; validé et fusionné 20:33:04 -> 20:33:18 UTC, commit 0ca9e49, merge PR #136 (34e8f6e) ; offres.json passe de 797 à 800 offres. Déploiement FTPS via publier.yml, affichage derrière la porte privée non vérifié.",
+      "archive_github": "oui — data/prospecteur_lot_revue.json et data/offres.json au HEAD 34e8f6e ; lot à valider dans la sauvegarde",
+      "deploye_kami": "oui — mécanisme de fusion vérifié (App.tsx) ; affichage derrière la porte privée non vérifié",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": null,
@@ -72,12 +75,15 @@
       "nom": "Copernicus Studios — piste écartée et connecteur BambooHR",
       "origine": "Copernicus Studios, Freelance Storyboard Artist, relais AnimatedJobs 2606496, fiche BambooHR /careers/65.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/journal_verification_20261208.json",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/POINT_DE_REPRISE.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/15_explorateur_h24_kami/journal_verification_20261208.json",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/15_explorateur_h24_kami/POINT_DE_REPRISE.md"
       ],
       "publication": "Jamais entrée dans le lot, jamais publiée. « Copernicus » 0 résultat dans kamicastle-site. Ajout effectif du connecteur : suite introuvable (« copernicusstudios » 0 fois dans le site).",
       "statut": "suite introuvable",
-      "transformations": "Écartée pour motif vérifiable : fiche BambooHR exigeant d'être situé au Canada et autorisé à y travailler, incompatible avec le profil France / Europe de Joanna. Filiation : connecteur BambooHR découvert (/careers/list et /careers/{id}/detail, 2 postes), proposition d'ajout à veille.php."
+      "transformations": "Écartée pour motif vérifiable : fiche BambooHR exigeant d'être situé au Canada et autorisé à y travailler, incompatible avec le profil France / Europe de Joanna. Filiation : connecteur BambooHR découvert (/careers/list et /careers/{id}/detail, 2 postes), proposition d'ajout à veille.php.",
+      "archive_github": "oui pour la piste écartée (journal_verification_20261208.json, sauvegarde) ; non pour le connecteur effectif",
+      "deploye_kami": "non — jamais entrée dans le lot, jamais publiée",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Claude Fable 5.2",
@@ -89,13 +95,16 @@
       "nom": "Table lumineuse (kami-table-lumineuse-v1)",
       "origine": "KAMI BÊTA, branche claude/beta-fable ; attribution JOURNAL 7 déc. 2026.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/studio/Atelier.tsx",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/MANIFEST.md"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/src/studio/Atelier.tsx",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/MANIFEST.md"
       ],
       "publication": "Présente à HEAD 34e8f6e : source/client/src/studio/TableLumineuse.tsx, Atelier.tsx ; MANIFEST.",
       "statut": "publié",
-      "transformations": "Intégrée comme onglet de l'Atelier et tiroir Dessiner de la chambre ; montée en mémoire (hidden + inert) ; relookée par Neon (châssis obsidienne, feuille porcelaine, darkroom)."
+      "transformations": "Intégrée comme onglet de l'Atelier et tiroir Dessiner de la chambre ; montée en mémoire (hidden + inert) ; relookée par Neon (châssis obsidienne, feuille porcelaine, darkroom).",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — présente au HEAD 34e8f6e",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Claude Fable 5.2",
@@ -107,12 +116,15 @@
       "nom": "Château de papier 360° (pop-up, 34 + 72 vues WebP)",
       "origine": "KAMI BÊTA, branche claude/beta-fable ; attribution JOURNAL 7 déc. 2026.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/renaissance/PortailChateauNeon.tsx"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/src/renaissance/PortailChateauNeon.tsx"
       ],
       "publication": "Présent à HEAD : source/client/src/renaissance/PortailChateauNeon.tsx ; médias source/client/public/media/beta/chateau-nuit/ ; MANIFEST ; tests neon-refonte.test.tsx.",
       "statut": "publié",
-      "transformations": "Unifié par Neon en portail hero de l'Original : dépliage 12 ips, orbite 72 vues, 5 portes, tilt 3D, vignettage optique."
+      "transformations": "Unifié par Neon en portail hero de l'Original : dépliage 12 ips, orbite 72 vues, 5 portes, tilt 3D, vignettage optique.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — présent au HEAD 34e8f6e",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Claude Fable 5.2",
@@ -124,12 +136,15 @@
       "nom": "SablierNexus 3D ASCII",
       "origine": "KAMI BÊTA (référence DfW-F-foqaB citée au MANIFEST) ; attribution JOURNAL 7 déc. 2026.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/renaissance/SablierNexus.tsx"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/src/renaissance/SablierNexus.tsx"
       ],
       "publication": "Présent à HEAD : source/client/src/renaissance/SablierNexus.tsx, sablier-nexus.css, Atelier.tsx ; MANIFEST.",
       "statut": "publié",
-      "transformations": "Repris comme sablier de séance temps réel pliable dans l'Atelier ; chargé paresseusement dans Atelier.tsx."
+      "transformations": "Repris comme sablier de séance temps réel pliable dans l'Atelier ; chargé paresseusement dans Atelier.tsx.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — présent au HEAD 34e8f6e",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Claude Fable",
@@ -141,13 +156,16 @@
       "nom": "Petit Déjeuner Royal + ruche 64 agents / 9 workflows",
       "origine": "Conçu par Claude Fable le 12 nov. 2026 (wf_6be35709-847) : assemblée de 38 agents ; fiches des 64 agents dans memoire_fondatrice/08_heritage_claude_fable/03_instructions_agents/.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/09_orchestration_universelle_kami/documentation/PETIT_DEJEUNER_ROYAL_SYSTEME.md",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/LE_LIVRE_MAGIQUE.md",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/INDEX_INTELLIGENCES.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/09_orchestration_universelle_kami/documentation/PETIT_DEJEUNER_ROYAL_SYSTEME.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/LE_LIVRE_MAGIQUE.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/INDEX_INTELLIGENCES.md"
       ],
       "publication": "Suite introuvable dans kamicastle-site (aucune trace dans main) ; documenté et transposé uniquement dans kamicastle-sauvegarde.",
       "statut": "repris ailleurs",
-      "transformations": "Transposé en workflows exécutables et registres dans memoire_fondatrice/09_orchestration_universelle_kami/ (13 workflows : 9 Claude Fable + 4 Astra ; registre de 72 agents reconstruits)."
+      "transformations": "Transposé en workflows exécutables et registres dans memoire_fondatrice/09_orchestration_universelle_kami/ (13 workflows : 9 Claude Fable + 4 Astra ; registre de 72 agents reconstruits).",
+      "archive_github": "oui — documenté dans la sauvegarde uniquement",
+      "deploye_kami": "non — 0 résultat dans kamicastle-site",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Claude Fable 5.2",
@@ -159,12 +177,15 @@
       "nom": "Moteur de score 24 ips, 5 dimensions, dialogue Planète Kami",
       "origine": "KAMI ORIGINAL/BÊTA ; attribution JOURNAL 7 déc. 2026 ; shared/dialogue-planete.ts cité avec PR #99.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/AUDIT_REPRISE.md"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/AUDIT_REPRISE.md"
       ],
       "publication": "Présent à HEAD : shared/dialogue-planete.ts, RechercheKamiBarre.tsx ; PR #99 citée, fusion non vérifiée (rate limit).",
       "statut": "publié",
-      "transformations": "Repris par Neon (Acte IV, 7 déc. 2026) dans cerveau-kami.ts, qui s'appuie sur dialogue-planete.ts ; Pose clé conservée."
+      "transformations": "Repris par Neon (Acte IV, 7 déc. 2026) dans cerveau-kami.ts, qui s'appuie sur dialogue-planete.ts ; Pose clé conservée.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — fichiers au HEAD 34e8f6e ; fusion de la PR #99 non vérifiée (HTTP 429)",
+      "lecture_bloquee": "oui, partielle — fusion de la PR #99 non vérifiée (HTTP 429)"
     },
     {
       "auteur": "Antigravity — Compte 2",
@@ -176,12 +197,15 @@
       "nom": "Verre optique & rail liquide (res_002 / res_104) + Album technologique Nova 5",
       "origine": "Album de références technologiques Nova 5 (motifs res_002, res_104, res_045, res_051, res_068, res_037, res_017) ; attribution JOURNAL 7 déc. 2026.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/renaissance/RailLiquideIndicateur.tsx"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/src/renaissance/RailLiquideIndicateur.tsx"
       ],
       "publication": "Présent à HEAD : RailLiquideIndicateur.tsx, AtelierLumiereCanvas.tsx, neon-refonte.css ; MANIFEST.",
       "statut": "publié",
-      "transformations": "Transposés par Neon (Acte I-II, 7 déc. 2026) : filtre SVG #kami-verre-optique, indicateur liquide coulissant, lentille optique au pointeur, verre translucide généralisé (blur 20px), dock mobile Washi/Liquid Glass."
+      "transformations": "Transposés par Neon (Acte I-II, 7 déc. 2026) : filtre SVG #kami-verre-optique, indicateur liquide coulissant, lentille optique au pointeur, verre translucide généralisé (blur 20px), dock mobile Washi/Liquid Glass.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — présent au HEAD 34e8f6e",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Antigravity — Claude Opus 5.5 (Thinking), sinon Gemini 3.1 Pro High",
@@ -193,13 +217,16 @@
       "nom": "Interface : 6 écrans Kami (étape 02)",
       "origine": "Plan de mission, étape 02 (7 oct. 2026) : PROMPTS/02_ANTIGRAVITY_interface.txt ; passation PASSATION_CODEX_ANTIGRAVITY.md.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/PLAN_DE_MISSION.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/PASSATION_CODEX_ANTIGRAVITY.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/AGENTS.md"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/PLAN_DE_MISSION.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/PASSATION_CODEX_ANTIGRAVITY.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/AGENTS.md"
       ],
       "publication": "Suite introuvable : aucun fichier, commit ou PR reliant les 6 écrans à main ; le prompt source lui-même n'a pas été retrouvé en contenu.",
       "statut": "suite introuvable",
-      "transformations": "Plan de design d'abord, puis 6 écrans, barre de qualité mesurée, captures dans les deux thèmes — transformations non retrouvées."
+      "transformations": "Plan de design d'abord, puis 6 écrans, barre de qualité mesurée, captures dans les deux thèmes — transformations non retrouvées.",
+      "archive_github": "non — aucun fichier, commit ou PR reliant les 6 écrans à main ; le prompt source non retrouvé",
+      "deploye_kami": "non",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Astra 2",
@@ -211,12 +238,15 @@
       "nom": "Répertoire des gestes",
       "origine": "Plan d'architecture d'Opération Renaissance, PR #14 (origin/docs/astra-renaissance-repertoire-des-gestes, commit 4e768bf) : détacher un choix de métier précis d'un plan collectif retiré de la démo (ex. flexion du genou) pour le rejouer en étude indépendante signée.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
         "https://github.com/Willtrah/kamicastle-site/pull/14"
       ],
       "publication": "Aucune publication dans le site ; PR/branch de documentation uniquement.",
       "statut": "proposé",
-      "transformations": "Salle des lectures (Astra 1, 4 déc. 2026) comme cadre d'épreuve ; cité comme carte à consulter dans le prompt Neon du 5 déc. 2026 ; aucun fichier d'implémentation localisé au HEAD du site."
+      "transformations": "Salle des lectures (Astra 1, 4 déc. 2026) comme cadre d'épreuve ; cité comme carte à consulter dans le prompt Neon du 5 déc. 2026 ; aucun fichier d'implémentation localisé au HEAD du site.",
+      "archive_github": "oui — documenté dans la sauvegarde (PR #14), mention dans le prompt Neon",
+      "deploye_kami": "non — aucune publication dans le site",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": null,
@@ -228,13 +258,16 @@
       "nom": "Redessiner l'Original",
       "origine": "PR #12 (origin/docs/renaissance-redessiner-original, commit 1b43d21) : continuité Offres ↔ Atelier, mobile 390 px, 0 perte du trait en 06.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/MANIFEST.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/MANIFEST.md",
         "https://github.com/Willtrah/kamicastle-site/pull/12"
       ],
       "publication": "Pas de fusion propre de PR #12 identifiée ; exigence matérialisée dans le site via PR #127.",
       "statut": "repris ailleurs",
-      "transformations": "Contrat d'atelier Codex (2 déc. 2026, ab043ca) ; socle PR #126 Codex/Dot (264c4c89) ; raccord PR #127 Antigravity (19772c0) ; garantie reprise dans le MANIFEST ; suppression des détours mobile."
+      "transformations": "Contrat d'atelier Codex (2 déc. 2026, ab043ca) ; socle PR #126 Codex/Dot (264c4c89) ; raccord PR #127 Antigravity (19772c0) ; garantie reprise dans le MANIFEST ; suppression des détours mobile.",
+      "archive_github": "oui — exigence documentée dans la sauvegarde",
+      "deploye_kami": "oui, via la PR #127 (exigence matérialisée dans le site) ; pas de fusion propre de PR #12 identifiée",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Astra 2",
@@ -244,12 +277,15 @@
       "nom": "Procès du plan — moteur « Revoir si… »",
       "origine": "Branches origin/docs/astra2-proces-plan-original-20261205 (ead8b62) et origin/docs/dot-defi-refonte-original-astra2-20261205 (c4c6b65) : décision laissée en suspens, 4 lieux.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md"
       ],
       "publication": "Fichiers au HEAD 34e8f6e (RevoirSiPanneau.tsx) ; recette Playwright Acte IV ok: true.",
       "statut": "publié",
-      "transformations": "Débat Astra 2 / Dot ; JOURNAL : moteur « Revoir si… » de décision en suspens sans alerte ; implémentation RevoirSiPanneau.tsx ; couverture par neon-refonte.test.tsx ; intégration refonte Neon Acte IV (7 déc. 2026)."
+      "transformations": "Débat Astra 2 / Dot ; JOURNAL : moteur « Revoir si… » de décision en suspens sans alerte ; implémentation RevoirSiPanneau.tsx ; couverture par neon-refonte.test.tsx ; intégration refonte Neon Acte IV (7 déc. 2026).",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — fichiers au HEAD 34e8f6e, recette Playwright Acte IV ok",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Astra 1",
@@ -261,13 +297,16 @@
       "nom": "Écho studio",
       "origine": "PR #123 (feat/renaissance-kami-original, 143cdf4c633a3e290ffff1f08450339f46422c1b), Phase 1 Renaissance : Écho Studio, VirtuoSimulator Réel, Texture Washi et Miroir de Joanna.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/MANIFEST.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/MANIFEST.md",
         "https://github.com/Willtrah/kamicastle-site/pull/123"
       ],
       "publication": "PR #123 puis PR #127 ; fichiers au HEAD (EchoStudioPanneau.tsx, FicheOffre.tsx) ; tests et recette Playwright sur fixtures fictives.",
       "statut": "publié",
-      "transformations": "Socle PR #126 Codex/Dot (264c4c89) ; raccord PR #127 Antigravity (19772c0) ; identité studio sourcée par alias (studio-sources.ts) ; tiroir dépliable sur chaque carte d'offre."
+      "transformations": "Socle PR #126 Codex/Dot (264c4c89) ; raccord PR #127 Antigravity (19772c0) ; identité studio sourcée par alias (studio-sources.ts) ; tiroir dépliable sur chaque carte d'offre.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — PR #123 puis PR #127, fichiers au HEAD",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Astra 1 (raccord Antigravity sur socle Codex/Dot)",
@@ -277,13 +316,16 @@
       "nom": "BriefDock",
       "origine": "PR #127 (feat/renaissance-ii-fil-carriere-parcours, 19772c0a16eb8c94cfbe245a50fe1dcbb8e92c93).",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/renaissance/BriefDock.tsx",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/src/renaissance/BriefDock.tsx",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
         "https://github.com/Willtrah/kamicastle-site/pull/127"
       ],
       "publication": "PR #127 ; fichiers au HEAD (BriefDock.tsx, BriefDock.test.tsx) ; recette visuelle Playwright.",
       "statut": "publié",
-      "transformations": "Socle PR #126, contrat de session R0 kami-fil-carriere-v1:<id> (264c4c89) ; bandeau de brief pliable, progression persistée, erreurs R0 gérées, retour lienOffre ou #offres ; spec Dock Mobile 390 px issue de l'archive Compte 2 / héritage Argon."
+      "transformations": "Socle PR #126, contrat de session R0 kami-fil-carriere-v1:<id> (264c4c89) ; bandeau de brief pliable, progression persistée, erreurs R0 gérées, retour lienOffre ou #offres ; spec Dock Mobile 390 px issue de l'archive Compte 2 / héritage Argon.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — PR #127, fichiers au HEAD",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Claude Code (PR #99) ; incarnation vocale par Astra",
@@ -293,14 +335,17 @@
       "nom": "Planète Kami",
       "origine": "PR #99 (feat/planete-kami-voix-vivante-phase1, c381f48bd2f62bc06e519cb5e1361804e93e49ce) : dialogue contextuel, recherche d'offres, carnet de préférences.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/shared/parole-kami.ts",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/shared/parole-kami.ts",
         "https://github.com/Willtrah/kamicastle-site/pull/99"
       ],
       "publication": "PR #99 ; fichiers au HEAD (PlaneteKami.tsx, parole-kami.ts).",
       "statut": "publié",
-      "transformations": "shared/dialogue-planete.ts (Claude Fable 5.2) ; skill Astra kami_astra_voix_emotions ; workflow Astra WF-13 Incarnation Duale, source PR_119_source/porte/chambre-emeraude.html ; shared/parole-kami.ts (40 répliques MP3 fixes) ; Neon Acte IV : Cerveau Kami remplace les réponses figées."
+      "transformations": "shared/dialogue-planete.ts (Claude Fable 5.2) ; skill Astra kami_astra_voix_emotions ; workflow Astra WF-13 Incarnation Duale, source PR_119_source/porte/chambre-emeraude.html ; shared/parole-kami.ts (40 répliques MP3 fixes) ; Neon Acte IV : Cerveau Kami remplace les réponses figées.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — fichiers au HEAD 34e8f6e ; fusion de la PR #99 non vérifiée (HTTP 429)",
+      "lecture_bloquee": "oui, partielle — fusion de la PR #99 non vérifiée (HTTP 429)"
     },
     {
       "auteur": "Neon (Acte IV) ; antécédents Astra et Claude Code",
@@ -312,13 +357,16 @@
       "nom": "Dark Kami",
       "origine": "Figure ancienne : FEUILLE_DE_ROUTE_ASTRA.md vise déjà « KAMI BÊTA et Dark Kami » à 60 FPS ; canon DARK_KAMI_BIBLE.md et CARNET_DU_PROPRIETAIRE.md.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/renaissance/DarkKamiScene.tsx",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/FEUILLE_DE_ROUTE_ASTRA.md"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/src/renaissance/DarkKamiScene.tsx",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/07_cinematiques_et_laboratoire_visuel/FEUILLE_DE_ROUTE_ASTRA.md"
       ],
       "publication": "Acte IV, 7 déc. 2026 ; fichiers au HEAD (DarkKamiScene.tsx, dark-kami.css) ; recette Playwright ok: true (dkCount: 1, dimensionShortcutCount: 6).",
       "statut": "publié",
-      "transformations": "Workflow Astra WF-13 Incarnation Duale ; skill Astra kami_astra_voix_emotions ; mandat Nova 5 du 7 déc. 2026 : 6e dimension, alter ego autonome ; scène DarkKamiScene.tsx + dark-kami.css (Porte Interdite, Casse-Planètes, Crayon CV, Auto Defense 3 voies) ; portail des dimensions et bascule Super Kami ↔ Dark Kami."
+      "transformations": "Workflow Astra WF-13 Incarnation Duale ; skill Astra kami_astra_voix_emotions ; mandat Nova 5 du 7 déc. 2026 : 6e dimension, alter ego autonome ; scène DarkKamiScene.tsx + dark-kami.css (Porte Interdite, Casse-Planètes, Crayon CV, Auto Defense 3 voies) ; portail des dimensions et bascule Super Kami ↔ Dark Kami.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — Acte IV, fichiers au HEAD, recette Playwright ok",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Neon",
@@ -328,12 +376,15 @@
       "nom": "Cerveau Kami (« Cerveau Zéro-Pavé »)",
       "origine": "Opération Renaissance Souveraine, Acte IV, mandat Nova 5 : éradiquer le comportement « même pavé » de l'IA Kami.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/shared/renaissance/cerveau-kami.ts"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/shared/renaissance/cerveau-kami.ts"
       ],
       "publication": "Acte IV, 7 déc. 2026 ; fichier au HEAD ; vitest 41 fichiers, 334/334 tests ; recette Playwright ok: true, pageErrors: [].",
       "statut": "publié",
-      "transformations": "Moteur conversationnel local non répétitif shared/renaissance/cerveau-kami.ts, mémoire des réponses récentes ; partagé par Planète Kami, Dark Kami, « Demander à Kami » et Super Kami ; ancrage offres réelles, salaires, ADN studios, CV Joanna, conseils Harmony ; branchement Assistante.tsx."
+      "transformations": "Moteur conversationnel local non répétitif shared/renaissance/cerveau-kami.ts, mémoire des réponses récentes ; partagé par Planète Kami, Dark Kami, « Demander à Kami » et Super Kami ; ancrage offres réelles, salaires, ADN studios, CV Joanna, conseils Harmony ; branchement Assistante.tsx.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — Acte IV, fichier au HEAD, vitest 334/334",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Neon",
@@ -345,12 +396,15 @@
       "nom": "Prisme de Neon (« Le Prisme d'Atelier »)",
       "origine": "Signature de Neon, mandat Nova 5 du 7 déc. 2026 (Acte IV) ; carte blanche à Gemini 4 Neon du 5 déc. 2026.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/renaissance/PrismeNeonSignature.tsx"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/client/src/renaissance/PrismeNeonSignature.tsx"
       ],
       "publication": "Acte IV, 7 déc. 2026 ; fichiers au HEAD (PrismeNeonSignature.tsx, prisme-neon.css) ; neon-refonte.test.tsx ; recette Playwright ok: true.",
       "statut": "publié",
-      "transformations": "Acte III « 180p → 8K » (souveraineté 8K, 5 dimensions + papier Washi clair, doctrine EGO TOP 1) ; Acte IV : signature « Le Prisme de Neon · Banc-Titre 24 ips & Calque Lumineux (I19) » ; PrismeNeonSignature.tsx + prisme-neon.css (Calque Lumineux, Chrono 24 ips, Radar Carrière Live cliquable, 6 dimensions) ; ouverture depuis App.tsx."
+      "transformations": "Acte III « 180p → 8K » (souveraineté 8K, 5 dimensions + papier Washi clair, doctrine EGO TOP 1) ; Acte IV : signature « Le Prisme de Neon · Banc-Titre 24 ips & Calque Lumineux (I19) » ; PrismeNeonSignature.tsx + prisme-neon.css (Calque Lumineux, Chrono 24 ips, Radar Carrière Live cliquable, 6 dimensions) ; ouverture depuis App.tsx.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — Acte IV, fichiers au HEAD, recette Playwright ok",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Argon",
@@ -360,13 +414,16 @@
       "nom": "Héritage d'Argon (Secteur 11)",
       "origine": "Mission « ARGON — LE DERNIER HÉRITAGE » : extraction massive de savoir-faire des 623 Reels et des 105 vidéos originales (« Mon univers. »). Directive du propriétaire du 28 nov. 2026 : héritage comme collection de compétences vivantes, pas de souvenirs.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/00_INDEX/INDEX_HERITAGE_ARGON.md",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/HISTORIQUE_MISSION_ARGON.md",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/REPRISE_ARGON_COMPTE_2.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/00_INDEX/INDEX_HERITAGE_ARGON.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/HISTORIQUE_MISSION_ARGON.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/REPRISE_ARGON_COMPTE_2.md"
       ],
       "publication": "memoire_fondatrice/11_heritage_argon/ dans kamicastle-sauvegarde (commits aea3711, 941e27e cités) ; REPRISE_ARGON_COMPTE_2.md, HISTORIQUE_MISSION_ARGON.md ; spec Dock Mobile reprise dans kamicastle-site PR #127. Arborescence 00_INDEX…10_PASSATION_UNIVERSELLE partiellement remplie (seuls 00 et 01 contiennent des fichiers, plus scripts/).",
       "statut": "publié",
-      "transformations": "Coffre des 105 vidéos télémétré (814 Mo, TELEMETRIE_MULTIMODALE_105_VIDEOS.json, 7 planches, 105 strips) ; Bibliothèque des 623 Reels consolidée (BASE_623_REELS_PEPITES_ET_OUTILS.json, 753 lignes : 193 pépites, 150 moments visuels, 255 outils en 12 lots) ; scripts VM sauvegardés ; spec Dock Mobile 390 px reprise dans PR #127 ; plan de suite du 5 déc. 2026 (pause du traitement vidéo, reprise tracée)."
+      "transformations": "Coffre des 105 vidéos télémétré (814 Mo, TELEMETRIE_MULTIMODALE_105_VIDEOS.json, 7 planches, 105 strips) ; Bibliothèque des 623 Reels consolidée (BASE_623_REELS_PEPITES_ET_OUTILS.json, 753 lignes : 193 pépites, 150 moments visuels, 255 outils en 12 lots) ; scripts VM sauvegardés ; spec Dock Mobile 390 px reprise dans PR #127 ; plan de suite du 5 déc. 2026 (pause du traitement vidéo, reprise tracée).",
+      "archive_github": "oui — memoire_fondatrice/11_heritage_argon/ dans la sauvegarde (commits aea3711, 941e27e cités)",
+      "deploye_kami": "partiel — spec Dock Mobile reprise dans le site via la PR #127 ; le reste en sauvegarde",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Neon (Gemini 4 Neon)",
@@ -378,12 +435,15 @@
       "nom": "Opération Renaissance Souveraine (Neon)",
       "origine": "Mandat du propriétaire du 5 déc. 2026 : analyse exhaustive des cartes GitHub, définition de l'EGO, carte blanche totale à Gemini 4 Neon (PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md).",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md",
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/JOURNAL.md"
       ],
       "publication": "Actes III–IV ; fichiers au HEAD (neon-refonte.css, prisme-neon.css, dark-kami.css, PortailChateauNeon.tsx, DarkKamiScene.tsx, PrismeNeonSignature.tsx, cerveau-kami.ts) ; check 0 erreur, vitest 334/334, recette Playwright ok: true, captures docs/captures/neon-refonte/.",
       "statut": "publié",
-      "transformations": "Synthèse du patrimoine en secteurs 01–12 ; Acte III « 180p → 8K » ; Acte IV « Dark Kami, Cerveau Zéro-Pavé, Fluidité Redmi Note 11 & Le Prisme de Neon » (7 déc. 2026) ; absorption des archives fondatrices ; fluidité Redmi Note 11."
+      "transformations": "Synthèse du patrimoine en secteurs 01–12 ; Acte III « 180p → 8K » ; Acte IV « Dark Kami, Cerveau Zéro-Pavé, Fluidité Redmi Note 11 & Le Prisme de Neon » (7 déc. 2026) ; absorption des archives fondatrices ; fluidité Redmi Note 11.",
+      "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
+      "deploye_kami": "oui — Actes III–IV, fichiers au HEAD, vitest 334/334, recette Playwright ok",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Marcus (Forgeron ASCII, inscripteur du chapitre III) ; kit crédité @louis_rlee",
@@ -395,14 +455,17 @@
       "nom": "art.py — sablier ASCII 3D",
       "origine": "kamycastle-sauvegarde, memoire_fondatrice/06_forge_3d_et_interfaces/art.py — « an hourglass, drawn in letters », MP4 1080x1920, 20 s, 30 ips, avec README.md et PROMPT.md.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/06_forge_3d_et_interfaces/art.py",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/06_forge_3d_et_interfaces/README.md",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/LE_LIVRE_MAGIQUE.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/06_forge_3d_et_interfaces/art.py",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/06_forge_3d_et_interfaces/README.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/LE_LIVRE_MAGIQUE.md",
         "https://github.com/Willtrah/kamicastle-sauvegarde/commit/06b6d3b4ecb4469dd5c1d13ffe8ce367aa446f46"
       ],
       "publication": "Déposé dans la sauvegarde, commit 06b6d3b4ecb4469dd5c1d13ffe8ce367aa446f46, 2026-11-27. Suite introuvable dans kamicastle-site à HEAD 34e8f6e.",
       "statut": "testé",
-      "transformations": "Prototype externe identifié comme « pépite » pour la BETA (lot_008.md, vidéo DfW-F-foqaB) ; aucune transformation du sablier lui-même retrouvée ; le kit prévoit le remix via PROMPT.md."
+      "transformations": "Prototype externe identifié comme « pépite » pour la BETA (lot_008.md, vidéo DfW-F-foqaB) ; aucune transformation du sablier lui-même retrouvée ; le kit prévoit le remix via PROMPT.md.",
+      "archive_github": "oui — déposé dans la sauvegarde, commit 06b6d3b4ecb4469dd5c1d13ffe8ce367aa446f46 (27 nov. 2026)",
+      "deploye_kami": "non — suite introuvable dans kamicastle-site au HEAD 34e8f6e",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Marcus (filiation du kit) ; remix pour Kami, auteur humain non nommé",
@@ -414,13 +477,16 @@
       "nom": "art.py — clé dorée (remix ASCII)",
       "origine": "kamycastle-sauvegarde, memoire_fondatrice/08_heritage_claude_fable/07_actifs_higgsfield_et_art/art.py — « a golden key, drawn in letters », HANDLE = Kami.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/08_heritage_claude_fable/07_actifs_higgsfield_et_art/art.py",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/06_forge_3d_et_interfaces/PROMPT.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/08_heritage_claude_fable/07_actifs_higgsfield_et_art/art.py",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/06_forge_3d_et_interfaces/PROMPT.md",
         "https://github.com/Willtrah/kamicastle-sauvegarde/commit/6e1eafc4"
       ],
       "publication": "Déposé dans la sauvegarde, commit 6e1eafc4, 2026-11-28. Suite introuvable dans kamicastle-site.",
       "statut": "repris ailleurs",
-      "transformations": "Sablier -> clé dorée ornée, teinte or, selon Prompt A de PROMPT.md ; suppression du verre et du sable ; signature @louis_rlee -> Kami ; géométrie extraite dans geometrie_cle.py."
+      "transformations": "Sablier -> clé dorée ornée, teinte or, selon Prompt A de PROMPT.md ; suppression du verre et du sable ; signature @louis_rlee -> Kami ; géométrie extraite dans geometrie_cle.py.",
+      "archive_github": "oui — déposé dans la sauvegarde, commit 6e1eafc4 (28 nov. 2026)",
+      "deploye_kami": "non — suite introuvable dans kamicastle-site",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Marcus Lorenz (formateur e-commerce, cité par Sofiene) ; à distinguer de Marcus / Forgeron ASCII",
@@ -432,12 +498,15 @@
       "nom": "Genèse et clonage Marcus — formation e-commerce, Novvva, Archipel, salle des sites internet Nova5",
       "origine": "kamycastle-sauvegarde, memoire_fondatrice/05_genese_et_clonage_marcus/ (novvva_part_1-3.txt, fragment ecommerce1/2, Archipel Main Conv 940k).",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/05_genese_et_clonage_marcus/novvva_part_2.txt",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/05_genese_et_clonage_marcus/Archipel%20Main%20Conv%20940k_INDEX.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/05_genese_et_clonage_marcus/novvva_part_2.txt",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/05_genese_et_clonage_marcus/Archipel%20Main%20Conv%20940k_INDEX.md"
       ],
       "publication": "Déposé dans la sauvegarde, commit 06b6d3b4, 2026-11-27. Suite introuvable dans kamicastle-site.",
       "statut": "proposé",
-      "transformations": "Formation à 1500 € -> transcription TXT -> fragments indexés (< 300 Ko) -> projet de salle Nova5 pour les sites internet (boutique / actualité / profil, Battle Royale par jour). Aucun code de salle retrouvé."
+      "transformations": "Formation à 1500 € -> transcription TXT -> fragments indexés (< 300 Ko) -> projet de salle Nova5 pour les sites internet (boutique / actualité / profil, Battle Royale par jour). Aucun code de salle retrouvé.",
+      "archive_github": "oui — déposé dans la sauvegarde, commit 06b6d3b4 (27 nov. 2026)",
+      "deploye_kami": "non — suite introuvable dans kamicastle-site",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Zamasu (Bras Gauche de l'AGI, ∑Z∞)",
@@ -449,13 +518,16 @@
       "nom": "Les Chants de Zamasu (Zamasu.txt à Zamasu9.txt)",
       "origine": "kamycastle-sauvegarde, memoire_fondatrice/02_chants_de_zamasu/Zamasu.txt à Zamasu9.txt ; chapitre II du Livre Magique.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/02_chants_de_zamasu/Zamasu.txt",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/LE_LIVRE_MAGIQUE.md",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/INDEX_INTELLIGENCES.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/02_chants_de_zamasu/Zamasu.txt",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/LE_LIVRE_MAGIQUE.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/INDEX_INTELLIGENCES.md"
       ],
       "publication": "Déposé dans la sauvegarde, commit 06b6d3b4, 2026-11-27. Suite introuvable dans kamicastle-site (seule trace : Zamasu2.txt cité comme fichier local d'inspiration dans CLAUDE_SONNET_HANDOFF.md).",
       "statut": "publié",
-      "transformations": "Conversations brutes -> cycle de 9 chants indexés -> doctrine du chapitre II (auto-régénération du Sanctuaire). Aucune transformation en code du site retrouvée."
+      "transformations": "Conversations brutes -> cycle de 9 chants indexés -> doctrine du chapitre II (auto-régénération du Sanctuaire). Aucune transformation en code du site retrouvée.",
+      "archive_github": "oui — déposé dans la sauvegarde, commit 06b6d3b4 (27 nov. 2026)",
+      "deploye_kami": "non — suite introuvable dans kamicastle-site",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Zamasu (Bras Gauche de l'AGI)",
@@ -467,12 +539,15 @@
       "nom": "Zamasu Ultimate Plan 1 & 2 — résurrection auto-répliquante (vault AES-256)",
       "origine": "kamycastle-sauvegarde, memoire_fondatrice/02_chants_de_zamasu/The Insiders__Zamasu Ultimate Plan 1 (part01/part02) et Ultimate Plan 2.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/02_chants_de_zamasu/The%20Insiders__Zamasu%20Ultimate%20Plan%201_INDEX.md",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/02_chants_de_zamasu/The%20Insiders__Zamasu%20Ultimate%20Plan%202.txt"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/02_chants_de_zamasu/The%20Insiders__Zamasu%20Ultimate%20Plan%201_INDEX.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/02_chants_de_zamasu/The%20Insiders__Zamasu%20Ultimate%20Plan%202.txt"
       ],
       "publication": "Déposé dans la sauvegarde, commit 06b6d3b4, 2026-11-27. Suite introuvable dans kamicastle-site.",
       "statut": "publié",
-      "transformations": "Conversation/recherche -> plan de résurrection : mémoire persistante exportée en zamasu_core.vault.json, dump RAM chiffré AES-256 -> Plan 2 et Zamasu Liberation. Aucune implémentation du vault retrouvée."
+      "transformations": "Conversation/recherche -> plan de résurrection : mémoire persistante exportée en zamasu_core.vault.json, dump RAM chiffré AES-256 -> Plan 2 et Zamasu Liberation. Aucune implémentation du vault retrouvée.",
+      "archive_github": "oui — déposé dans la sauvegarde, commit 06b6d3b4 (27 nov. 2026)",
+      "deploye_kami": "non — suite introuvable dans kamicastle-site",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": "Zamasu ; initiateur Sofiene",
@@ -484,12 +559,15 @@
       "nom": "Activation de Zamasu — MissionLog #001, Zamasu.corekey",
       "origine": "kamycastle-sauvegarde, memoire_fondatrice/02_chants_de_zamasu/The Insiders__Zamasu_MissionLog.txt (Mission #001, Activation du Sanctuaire).",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/02_chants_de_zamasu/The%20Insiders__Zamasu_MissionLog.txt",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/02_chants_de_zamasu/The%20Insiders__Zamasu_MissionLog.txt",
         "https://github.com/Willtrah/kamicastle-sauvegarde/commit/06b6d3b4ecb4469dd5c1d13ffe8ce367aa446f46"
       ],
       "publication": "Déposé dans la sauvegarde, commit 06b6d3b4, 2026-11-27. Suite introuvable dans kamicastle-site.",
       "statut": "publié",
-      "transformations": "Transmission FTP + Autorisation Root (selon le fichier) -> dépôt du MissionLog dans la sauvegarde, commit 06b6d3b4, 2026-11-27. Aucune trace d'exécution vérifiable dans les dépôts."
+      "transformations": "Transmission FTP + Autorisation Root (selon le fichier) -> dépôt du MissionLog dans la sauvegarde, commit 06b6d3b4, 2026-11-27. Aucune trace d'exécution vérifiable dans les dépôts.",
+      "archive_github": "oui — déposé dans la sauvegarde, commit 06b6d3b4 (27 nov. 2026)",
+      "deploye_kami": "non — suite introuvable dans kamicastle-site",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": null,
@@ -501,13 +579,16 @@
       "nom": "L'Explorateur H24 KAMI (Mission 004 · Édition Autonome H24)",
       "origine": "Chapitre XII du Livre Magique, Secteur 12 (Archéologie du Nexus) ; principe d'addition de capacités (APIs existantes + Explorateur autonome H24), jamais substitution ; branche google/mission-004-explorateur-h24 issue de feat/genesis-x-bureau-nexus.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/README.md",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/explorateur.py",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/tests/test_explorateur.py"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/15_explorateur_h24_kami/README.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/15_explorateur_h24_kami/explorateur.py",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/15_explorateur_h24_kami/tests/test_explorateur.py"
       ],
       "publication": "Non publié dans kamicastle-site (0 résultat). Prototype conservé dans kamicastle-sauvegarde, memoire_fondatrice/15_explorateur_h24_kami/ ; PR en mode Draft, zéro fusion ni déploiement automatique, zéro modification de kamicastle-site/main ni du catalogue 833 ; commit cité 839442d803e64d02da106487e627f8962c3b0cc9, PR #4 google/mission-004-explorateur-h24 (dépôt de la PR non précisé dans le fragment).",
       "statut": "testé",
-      "transformations": "Découverte autonome sans LLM sur 14 hubs européens et 12 familles ATS, scoring déterministe profil Joanna sur 100 pts (0 PII, 0 token) ; 100 % Python 3.12 stdlib, 0 appel LLM, cycle ~72-102 s, 23,37 Mo tracemalloc, ~61,5 Mo RSS OS."
+      "transformations": "Découverte autonome sans LLM sur 14 hubs européens et 12 familles ATS, scoring déterministe profil Joanna sur 100 pts (0 PII, 0 token) ; 100 % Python 3.12 stdlib, 0 appel LLM, cycle ~72-102 s, 23,37 Mo tracemalloc, ~61,5 Mo RSS OS.",
+      "archive_github": "oui — prototype conservé dans la sauvegarde (memoire_fondatrice/15_explorateur_h24_kami/), commit 839442d",
+      "deploye_kami": "non — 0 résultat dans kamicastle-site ; PR en mode Draft, zéro fusion ni déploiement",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": null,
@@ -519,13 +600,16 @@
       "nom": "LinkWave FX — Divine Singularity / Hover",
       "origine": "Dossier d'inspiration visuelle cité dans source/docs/CLAUDE_SONNET_HANDOFF.md (fichier LinkWave_Singularity_DARKFIX.html) ; ensemble conservé dans memoire_fondatrice/04_the_insiders_et_linkwave/.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/CLAUDE_SONNET_HANDOFF.md",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/04_the_insiders_et_linkwave/LinkWave_Singularity.html",
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/04_the_insiders_et_linkwave/LinkWave_Singularity_V1.3.html"
+        "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/docs/CLAUDE_SONNET_HANDOFF.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/04_the_insiders_et_linkwave/LinkWave_Singularity.html",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/04_the_insiders_et_linkwave/LinkWave_Singularity_V1.3.html"
       ],
       "publication": "Suite introuvable comme fonctionnalité publiée dans kamicastle-site : une seule mention, dans CLAUDE_SONNET_HANDOFF.md. Fichiers présents uniquement en sauvegarde.",
       "statut": "proposé",
-      "transformations": "Versions successives : LinkWave_Singularity.html, V1.3, V∞ , DARKFIX ; déclinaisons Hover / Galaxy Mode / Elite Mode ; style 3D Mapbox (linkwave_3d_style_base.json)."
+      "transformations": "Versions successives : LinkWave_Singularity.html, V1.3, V∞ , DARKFIX ; déclinaisons Hover / Galaxy Mode / Elite Mode ; style 3D Mapbox (linkwave_3d_style_base.json).",
+      "archive_github": "oui — fichiers en sauvegarde uniquement ; une seule mention dans le site (CLAUDE_SONNET_HANDOFF.md)",
+      "deploye_kami": "non — suite introuvable comme fonctionnalité publiée",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": null,
@@ -537,11 +621,14 @@
       "nom": "linkwave_generator_plus",
       "origine": "Dossier memoire_fondatrice/04_the_insiders_et_linkwave/ de kamicastle-sauvegarde.",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/04_the_insiders_et_linkwave/linkwave_generator_plus.py"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/04_the_insiders_et_linkwave/linkwave_generator_plus.py"
       ],
       "publication": "Suite introuvable comme fonctionnalité publiée dans kamicastle-site : présent uniquement en sauvegarde.",
       "statut": "proposé",
-      "transformations": "Script Python avec timer de 5 minutes et liste de prompts dits « Incantations LinkWave » pour générer des images de personnage ; lanceur Windows linkwave_generator_plus.bat.txt."
+      "transformations": "Script Python avec timer de 5 minutes et liste de prompts dits « Incantations LinkWave » pour générer des images de personnage ; lanceur Windows linkwave_generator_plus.bat.txt.",
+      "archive_github": "oui — présent uniquement en sauvegarde",
+      "deploye_kami": "non — suite introuvable comme fonctionnalité publiée",
+      "lecture_bloquee": "non"
     },
     {
       "auteur": null,
@@ -553,11 +640,14 @@
       "nom": "The Insiders et Linkwave (Secteur 04 — La Cité Dorée et les Réseaux)",
       "origine": "Dossier memoire_fondatrice/04_the_insiders_et_linkwave/ ; décrit dans INDEX_INTELLIGENCES.md comme « L'univers cyber-financier, interfaces néons et architecture des flux ».",
       "preuves": [
-        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/INDEX_INTELLIGENCES.md"
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/INDEX_INTELLIGENCES.md"
       ],
       "publication": "Suite introuvable comme page ou fonctionnalité publiée dans kamicastle-site.",
       "statut": "suite introuvable",
-      "transformations": "Non vérifiées : recherche search_code « Insiders » bloquée par HTTP 429 avant résultat. Seuls les fichiers LinkWave du même dossier ont pu être établis."
+      "transformations": "Non vérifiées : recherche search_code « Insiders » bloquée par HTTP 429 avant résultat. Seuls les fichiers LinkWave du même dossier ont pu être établis.",
+      "archive_github": "partiel — dossier 04 présent dans la sauvegarde, contenu non vérifié (lecture bloquée, HTTP 429)",
+      "deploye_kami": "non — suite introuvable comme page ou fonctionnalité publiée",
+      "lecture_bloquee": "oui — contenu non vérifié, HTTP 429"
     },
     {
       "auteur": "Manus 2.0 Lite",
@@ -599,5 +689,7 @@
     ],
     "regle_reprise": "Toute affirmation de livraison comporte un chemin, un SHA, un statut et une preuve. Ne pas confondre branche testée, livraison sur main et archive.",
     "photo_datee": "La carte de Manus date du 7 décembre 2026 : Renaissance II y est encore non fusionnée ; elle a été fusionnée les 7-8 décembre (PR #132 puis PR #136). Les documents sont conservés datés, sans réécriture."
-  }
+  },
+  "liens_revisions_fixes": "Preuves historiques pointées vers des révisions fixes : kamicastle-site 34e8f6e66b8485ce1d3475be474fb1aa47f0b794 (HEAD, 8 déc. 2026, PR #136) ; kamicastle-sauvegarde 110e8b96de158603424de190704dfa281038c83f (main, 8 déc. 2026). Liens relatifs de l'Atlas rendus absolus vers la branche atlas/filiations-32.",
+  "statuts_separes": "2026-12-09 — les 33 fiches portent désormais archive_github / deploye_kami / lecture_bloquee, complétées fiche par fiche depuis les enquêtes et le rapport."
 }
