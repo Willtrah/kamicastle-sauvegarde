@@ -52,3 +52,8 @@ rapport-approfondi.md rédigé : ce qui a été vérifié, ce qui reste suite in
 - Statuts désormais séparés sur ces deux fiches : archivé sur GitHub / déployé sur KAMI / lecture bloquée par GitHub. À compléter fiche par fiche pour les 30 autres.
 - Reste en attente : autorisation explicite de Nova5 pour pousser HTML + JSON + journal sur une branche dédiée GitHub (règle : lecture seule sur les dépôts). Tant que ce n'est pas fait, la transmission n'est pas validée.
 - Recherches bloquées par le 429 (Insiders, Orchestration, Dot, Jardin des inventions, PR #99/#132) : à relancer après dissipation, pas de contournement.
+
+## 2026-12-09, 03:54 CET — Manus retrouvé, fiche « Cartographie de KAMI »
+- Nova5 a transmis les trois documents de Manus 2.0 Lite (7 déc. 2026) : carte de vérité opérationnelle, message de passation, MANIFEST. Manus avait déjà reçu la mission de mettre de l'ordre dans KAMI ; ses documents étaient restés dans son environnement local, sans sauvegarde GitHub — le travail avait été oublié, même par celui qui l'avait commandé.
+- Documents copiés tels quels, datés, sans réécriture, dans atlas/manus-20261207/ (même branche). Règles de classement de Manus reprises dans l'Atlas : livré = sur main + vérifié en copie propre + observable ; branche testée ≠ livraison ; archive ≠ exécutable ; chaque affirmation de livraison = chemin + SHA + statut + preuve.
+- Fiche « Cartographie de KAMI » ajoutée à l'Atlas et 33e entrée dans l'index JSON (statut : repris ailleurs). Correction datée : la carte de Manus présente Renaissance II comme non fusionnée, mais elle a été fusionnée les 7-8 déc. (PR #132 puis PR #136). Une seule cartographie : Manus les lieux, Muse les inventions, Dot le fil.

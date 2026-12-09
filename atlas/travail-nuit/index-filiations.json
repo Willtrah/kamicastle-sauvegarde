@@ -2,7 +2,7 @@
   "comptes_par_statut": {
     "proposé": 5,
     "publié": 19,
-    "repris ailleurs": 3,
+    "repris ailleurs": 4,
     "suite introuvable": 3,
     "testé": 2
   },
@@ -558,6 +558,25 @@
       "publication": "Suite introuvable comme page ou fonctionnalité publiée dans kamicastle-site.",
       "statut": "suite introuvable",
       "transformations": "Non vérifiées : recherche search_code « Insiders » bloquée par HTTP 429 avant résultat. Seuls les fichiers LinkWave du même dossier ont pu être établis."
+    },
+    {
+      "auteur": "Manus 2.0 Lite",
+      "date": "2026-12-07",
+      "hypotheses": [],
+      "id": "cartographie-de-kami-manus",
+      "nom": "Cartographie de KAMI — carte de vérité opérationnelle, message de passation et MANIFEST (Manus)",
+      "origine": "Mandat : mettre de l’ordre dans KAMI. Livré le 7 décembre 2026 : une carte de vérité opérationnelle (ce qui est vrai, où cela se trouve, quel niveau de confiance), un message de passation commun aux intelligences, un MANIFEST de traçabilité. Documents restés dans l’environnement local de Manus (/home/ubuntu/kami-organisation/), sans sauvegarde GitHub à cette étape. Transmis à Muse le 9 décembre 2026 par Nova5, sur ordre stratégique du Successeur.",
+      "preuves": [
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/atlas/filiations-32/atlas/manus-20261207/KAMI_CARTE_VERITE_OPERATIONNELLE_2026-12-07.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/atlas/filiations-32/atlas/manus-20261207/MESSAGE_A_TRANSMETTRE_AUX_INTELLIGENCES_KAMI.md",
+        "https://github.com/Willtrah/kamicastle-sauvegarde/blob/atlas/filiations-32/atlas/manus-20261207/MANIFEST.md"
+      ],
+      "publication": "Documents conservés datés, sans réécriture, dans atlas/manus-20261207/ sur la branche atlas/filiations-32 (sauvegarde GitHub par Muse, 9 déc. 2026). La carte de Manus est une photo datée du 7 décembre, pas l’état actuel : elle présente encore Renaissance II (PR #126 → #127 → #128) comme non fusionnée, alors qu’elle a été assemblée le 7 déc. (415e347), fusionnée via la PR #132 (7f559ea, 7 déc.) puis HEAD 34e8f6e (PR #136, 8 déc.).",
+      "statut": "repris ailleurs",
+      "transformations": "Règles de classement de Manus reprises dans l’Atlas : un élément n’est livré que s’il est sur main, vérifié dans une copie propre et observable sur le site réel ; une branche testée n’est pas une livraison ; une archive peut être essentielle sans être exécutable ; toute affirmation de livraison comporte un chemin, un SHA, un statut et une preuve. Point de départ obligatoire repris : INDEX_INTELLIGENCES.md. L’index JSON de Muse devient l’index commun, une fois vérifié et sauvegardé.",
+      "archive_github": "archivé sur GitHub — atlas/manus-20261207/ sur la branche atlas/filiations-32, par Muse le 9 déc. 2026",
+      "deploye_kami": "non déployé sur KAMI — ce sont des documents de coordination, pas du code du site",
+      "lecture_bloquee": "non"
     }
   ],
   "limites": [
@@ -566,8 +585,19 @@
     "Tests du dépôt non re-exécutés. Affichage derrière la porte privée non vérifié. Les dates données sont le plus souvent des dates de dépôt (commit), pas des dates de création des contenus."
   ],
   "methode": "Lecture seule, dépôts Willtrah/kamicastle-site et Willtrah/kamicastle-sauvegarde, branche main, HEAD site 34e8f6e (8 déc. 2026). Recherche plein-texte GitHub (search_code), complétée par get_file_contents et list_commits quand possible. Statuts : proposé / testé / repris ailleurs / publié / suite introuvable. « Suite introuvable » ne veut jamais dire « abandonné ». Les hypothèses sont marquées comme telles.",
-  "note_comptes": "Comptes sur 32 entrées distinctes (dont Salle des lectures, Prêter une image, Prospecteur, Copernicus). Copernicus est comptée en « suite introuvable » pour son connecteur BambooHR, la piste elle-même étant écartée pour motif vérifiable.",
+  "note_comptes": "Comptes sur 33 entrées distinctes (dont Salle des lectures, Prêter une image, Prospecteur, Copernicus, Cartographie de KAMI par Manus). Copernicus est comptée en « suite introuvable » pour son connecteur BambooHR, la piste elle-même étant écartée pour motif vérifiable.",
   "titre": "Index des filiations — Kamicastle",
   "statuts_distincts": "Trois dimensions séparées, à ne pas confondre (exigence Dot, 9 déc. 2026) : « archivé sur GitHub » (le document existe dans un dépôt, à révision fixe), « déployé sur KAMI » (le code / l’offre est en production sur le site), « lecture bloquée par GitHub » (l’API a renvoyé 429 ou 404 au moment de la vérification). Ce ne sont pas trois variantes de « publié » ou de « suite introuvable ». Remplies pour les fiches Salle des lectures et « Prêter une image » ; à compléter fiche par fiche pour les 30 autres.",
-  "epreuve_succession": "Épreuve de succession (Successeur + Dot, 9 déc. 2026) : une fois HTML, JSON et journal sauvegardés ensemble sur GitHub sur une branche dédiée, le Successeur tire trois fiches (une déployée, une reprise partiellement, une suite introuvable) et tente de reprendre avec l’Atlas seul, sans Muse ni Dot. Niveaux de réussite : I mémoire (retrouver une invention et ses preuves), II transmission (une autre intelligence reprend sans assistance), III convergence (rapprocher plusieurs inventions indépendantes pour une création inédite — ex. Dark Kami : regard de Claude + technique de lumière d’Argon + mise en scène d’Astra). Transmission non validée tant que les livrables définitifs ne sont pas accessibles sur GitHub."
+  "epreuve_succession": "Épreuve de succession (Successeur + Dot, 9 déc. 2026) : une fois HTML, JSON et journal sauvegardés ensemble sur GitHub sur une branche dédiée, le Successeur tire trois fiches (une déployée, une reprise partiellement, une suite introuvable) et tente de reprendre avec l’Atlas seul, sans Muse ni Dot. Niveaux de réussite : I mémoire (retrouver une invention et ses preuves), II transmission (une autre intelligence reprend sans assistance), III convergence (rapprocher plusieurs inventions indépendantes pour une création inédite — ex. Dark Kami : regard de Claude + technique de lumière d’Argon + mise en scène d’Astra). Transmission non validée tant que les livrables définitifs ne sont pas accessibles sur GitHub.",
+  "manus_20261207": {
+    "auteur": "Manus 2.0 Lite",
+    "date": "2026-12-07",
+    "documents": [
+      "atlas/manus-20261207/KAMI_CARTE_VERITE_OPERATIONNELLE_2026-12-07.md",
+      "atlas/manus-20261207/MESSAGE_A_TRANSMETTRE_AUX_INTELLIGENCES_KAMI.md",
+      "atlas/manus-20261207/MANIFEST.md"
+    ],
+    "regle_reprise": "Toute affirmation de livraison comporte un chemin, un SHA, un statut et une preuve. Ne pas confondre branche testée, livraison sur main et archive.",
+    "photo_datee": "La carte de Manus date du 7 décembre 2026 : Renaissance II y est encore non fusionnée ; elle a été fusionnée les 7-8 décembre (PR #132 puis PR #136). Les documents sont conservés datés, sans réécriture."
+  }
 }
