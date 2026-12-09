@@ -90,7 +90,7 @@
       "auteur": "Claude Fable 5.2",
       "date": null,
       "hypotheses": [
-        "Mention la plus ancienne JOA-015 (18 oct. 2026), déjà préparée ; date de création de la branche claude/beta-fable non établie : list_commits ne se résout pas (404 outil, comme pour main) ; seule l’attribution JOURNAL 7 déc. 2026 existe."
+        "Mention la plus ancienne JOA-015 (18 oct. 2026), déjà préparée ; date de création de la branche claude/beta-fable non établie : GitHub n'affiche pas de date de création distincte pour la branche (interface web, vérifié 9 déc. 2026 ~09:11 CET) ; dernier commit connu : 12 nov. 2026, 22:57 UTC, e08cd0db69492787fdc348d9375f0a8cda7e4217, « feat(beta): brouillon sous calque dans la lettre de candidature ». Attribution JOURNAL 7 déc. 2026."
       ],
       "id": "fable-table-lumineuse",
       "nom": "Table lumineuse (kami-table-lumineuse-v1)",
@@ -105,13 +105,13 @@
       "transformations": "Intégrée comme onglet de l'Atelier et tiroir Dessiner de la chambre ; montée en mémoire (hidden + inert) ; relookée par Neon (châssis obsidienne, feuille porcelaine, darkroom).",
       "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
       "deploye_kami": "oui — présente au HEAD 34e8f6e",
-      "lecture_bloquee": "oui, partielle — date de la branche claude/beta-fable non vérifiable (list_commits 404, accès outil ; pas un 429)"
+      "lecture_bloquee": "partielle — date de création de la branche non affichée par GitHub (interface web, 9 déc. 2026) ; dernier commit connu 12 nov. 2026, 22:57 UTC (e08cd0d)"
     },
     {
       "auteur": "Claude Fable 5.2",
       "date": null,
       "hypotheses": [
-        "Date de création de la branche claude/beta-fable non établie : list_commits ne se résout pas (404 outil, comme pour main) ; seule l’attribution JOURNAL 7 déc. 2026 existe."
+        "Date de création de la branche claude/beta-fable non établie : GitHub n'affiche pas de date de création distincte pour la branche (interface web, vérifié 9 déc. 2026 ~09:11 CET) ; dernier commit connu : 12 nov. 2026, 22:57 UTC, e08cd0db69492787fdc348d9375f0a8cda7e4217, « feat(beta): brouillon sous calque dans la lettre de candidature ». Attribution JOURNAL 7 déc. 2026."
       ],
       "id": "fable-chateau-papier-360",
       "nom": "Château de papier 360° (pop-up, 34 + 72 vues WebP)",
@@ -125,14 +125,14 @@
       "transformations": "Unifié par Neon en portail hero de l'Original : dépliage 12 ips, orbite 72 vues, 5 portes, tilt 3D, vignettage optique.",
       "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
       "deploye_kami": "oui — présent au HEAD 34e8f6e",
-      "lecture_bloquee": "oui, partielle — date de la branche claude/beta-fable non vérifiable (list_commits 404, accès outil ; pas un 429)"
+      "lecture_bloquee": "partielle — date de création de la branche non affichée par GitHub (interface web, 9 déc. 2026) ; dernier commit connu 12 nov. 2026, 22:57 UTC (e08cd0d)"
     },
     {
       "auteur": "Claude Fable 5.2",
       "date": null,
       "hypotheses": [
         "Le sens exact de l'identifiant DfW-F-foqaB n'est pas établi.",
-        "Date de création de la branche claude/beta-fable non établie : list_commits ne se résout pas (404 outil, comme pour main) ; seule l’attribution JOURNAL 7 déc. 2026 existe."
+        "Date de création de la branche claude/beta-fable non établie : GitHub n'affiche pas de date de création distincte pour la branche (interface web, vérifié 9 déc. 2026 ~09:11 CET) ; dernier commit connu : 12 nov. 2026, 22:57 UTC, e08cd0db69492787fdc348d9375f0a8cda7e4217, « feat(beta): brouillon sous calque dans la lettre de candidature ». Attribution JOURNAL 7 déc. 2026."
       ],
       "id": "fable-sablier-nexus",
       "nom": "SablierNexus 3D ASCII",
@@ -146,7 +146,7 @@
       "transformations": "Repris comme sablier de séance temps réel pliable dans l'Atelier ; chargé paresseusement dans Atelier.tsx.",
       "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
       "deploye_kami": "oui — présent au HEAD 34e8f6e",
-      "lecture_bloquee": "oui, partielle — date de la branche claude/beta-fable non vérifiable (list_commits 404, accès outil ; pas un 429)"
+      "lecture_bloquee": "partielle — date de création de la branche non affichée par GitHub (interface web, 9 déc. 2026) ; dernier commit connu 12 nov. 2026, 22:57 UTC (e08cd0d)"
     },
     {
       "auteur": "Claude Fable",
@@ -337,7 +337,7 @@
     },
     {
       "auteur": "Claude Code (PR #99) ; incarnation vocale par Astra",
-      "date": null,
+      "date": "2026-11-17",
       "hypotheses": [],
       "id": "planete-kami",
       "nom": "Planète Kami",
@@ -348,7 +348,7 @@
         "https://github.com/Willtrah/kamicastle-site/blob/34e8f6e66b8485ce1d3475be474fb1aa47f0b794/source/shared/parole-kami.ts",
         "https://github.com/Willtrah/kamicastle-site/pull/99"
       ],
-      "publication": "PR #99 OUVERTE, NON FUSIONNÉE — vérifié le 9 déc. 2026 à 08:12 CET via l'API publique GitHub (state open, merged false, merged_at null) : feat/planete-kami-voix-vivante-phase1, tête c381f48bd2f62bc06e519cb5e1361804e93e49ce confirmée. Ses contenus (parole/voix locales) ont atteint main par une autre voie : la PR #135 fusionnée cite explicitement « Parole fidèle locale (intégration Claude Code PR #99) » (parole-kami.ts, voix-kami.ts). La PR #99 elle-même reste ouverte.",
+      "publication": "PR #99 OUVERTE, NON FUSIONNÉE — vérifié le 9 déc. 2026 à 08:12 CET via l'API publique GitHub (state open, merged false, merged_at null) : feat/planete-kami-voix-vivante-phase1, tête c381f48bd2f62bc06e519cb5e1361804e93e49ce confirmée. Ses contenus (parole/voix locales) ont atteint main par une autre voie : la PR #135 fusionnée cite explicitement « Parole fidèle locale (intégration Claude Code PR #99) » (parole-kami.ts, voix-kami.ts). La PR #99 elle-même reste ouverte. Création : 17 nov. 2026, 13:28 UTC — premier événement de la chronologie (premier commentaire de Willtrah et ajout des 9 premiers commits, même heure), interface web GitHub, vérifié le 9 déc. 2026 ~09:11 CET ; l'interface n'affiche pas de champ « created_at » distinct. Tête : commit c381f48 du 18 nov. 2026, 15:54 UTC, « etape-18: réserver toute la largeur du portrait dans la bulle mobile ».",
       "statut": "publié",
       "transformations": "shared/dialogue-planete.ts (Claude Fable 5.2) ; skill Astra kami_astra_voix_emotions ; workflow Astra WF-13 Incarnation Duale, source PR_119_source/porte/chambre-emeraude.html ; shared/parole-kami.ts (40 répliques MP3 fixes) ; Neon Acte IV : Cerveau Kami remplace les réponses figées.",
       "archive_github": "oui — fichiers au HEAD 34e8f6e (révision fixe)",
@@ -775,7 +775,7 @@
     "Relance 429 du 9 déc. 2026 (07:00 CET, appels 01-42, un par un, 65 s d’intervalle) : AUCUN 429 — la limite de la nuit s’était dissipée. Nouveau blocage, différent : tous les outils de lecture autres que search_code renvoient 404 (« failed to get repository info » / « Not Found ») sur les deux dépôts — pull_request_read, list_pull_requests, get_file_contents, list_commits — y compris sur main. Seul search_code répond. Un 404 d’un jeton sans accès ne prouve pas l’absence : les fusions PR #99 et PR #132, le contenu intégral de INDEX_HERITAGE_CLAUDE_FABLE.md, le contenu de PROMPTS/02_ANTIGRAVITY_interface.txt et la date de claude/beta-fable restent non vérifiés, par 404 d’accès outil et non plus par 429. À re-vérifier après contrôle de l’installation GitHub (dépôts sélectionnés pour l’app Muse).",
     "search_code a rendu 0 résultat pour des chaînes pourtant présentes dans des fichiers lus directement (ex. @louis_rlee, Marcus Lorenz, ASCII, SablierNexus, Nova5). Un 0 search_code seul n’est donc jamais utilisé comme preuve d’absence.",
     "Tests du dépôt non re-exécutés. Affichage derrière la porte privée non vérifié. Les dates données sont le plus souvent des dates de dépôt (commit), pas des dates de création des contenus.",
-    "Liens internes de l’Atlas : branche atlas/filiations-32 (mutable) — la référence immuable de chaque livraison est le SHA de tête enregistré dans le journal et le registre de synchronisation. Recherche du HTML : filtre les cartes affichées, n’interroge pas directement l’index JSON."
+    "Liens internes de l’Atlas : branche atlas/filiations-32 (mutable) — la référence immuable de chaque livraison est le SHA de tête enregistré dans le journal et le registre de synchronisation. Recherche du HTML : filtre les cartes affichées, n’interroge pas directement l’index JSON. — Résolu le 9 déc. 2026 (~09:11 CET) : la section « Index complet » de l’Atlas est générée depuis l’index (travail-nuit/generer-atlas.py) et contient le texte intégral des 37 fiches ; la recherche de la page couvre donc tout le texte de l’index. L’index JSON reste la source de vérité."
   ],
   "methode": "Lecture seule, dépôts Willtrah/kamicastle-site et Willtrah/kamicastle-sauvegarde, branche main, HEAD site 34e8f6e (8 déc. 2026). Recherche plein-texte GitHub (search_code), complétée par get_file_contents et list_commits quand possible. Statuts : proposé / testé / repris ailleurs / publié / suite introuvable. « Suite introuvable » ne veut jamais dire « abandonné ». Les hypothèses sont marquées comme telles.",
   "note_comptes": "Comptes sur 37 entrées distinctes (33 + 4 nouvelles fiches de la relance 429 du 9 déc. 2026 : Incarnation Joanna — 4 dimensions, Orchestration universelle, Dot / Gardien du Fil, Jardin des inventions). Copernicus est comptée en « suite introuvable » pour son entrée dans le mécanisme BambooHR de veille.php (le mécanisme lui-même existe pour 5 studios), la piste elle-même étant écartée pour motif vérifiable.",
