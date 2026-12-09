@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Kami — démonstration empirique</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0f1420;color:#f2ead8;padding:24px;line-height:1.5}
+h1{font-size:28px;margin:0 0 4px} h2{margin-top:32px;border-bottom:1px solid #555;padding-bottom:6px}
+.small{color:#b9b09a} .card{background:#1a2233;border:1px solid #33415e;border-radius:12px;padding:14px;margin:10px 0}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #555;background:#0f1420;color:#fff;font-size:16px}
+button{padding:8px 12px;border-radius:999px;border:1px solid #888;background:transparent;color:#fff;cursor:pointer;margin:4px 4px 0 0}
+button.on{background:#e8c15a;color:#111;border-color:#e8c15a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.pill{display:inline-block;background:#e8c15a;color:#111;border-radius:999px;padding:2px 8px;font-size:12px;margin-right:6px}
+</style>
+</head>
+<body>
+<h1>Atlas Kami — Sanctuaire &amp; Château</h1>
+<p class="small">Démonstration réalisée dans mon workspace, en lecture seule. Aucune modification des dépôts. Aucune donnée confidentielle publiée.</p>
+<p><input id="q" placeholder="Rechercher : Zamasu, Dark Kami, Joanna, Nexus, Renaissance…" oninput="filtrer()"></p>
+<div id="filtres">
+<button onclick="tout()">Tout</button>
+<button onclick="cat('univers')">Univers</button>
+<button onclick="cat('memoire')">Mémoire</button>
+<button onclick="cat('chrono')">Chronologie</button>
+<button onclick="cat('filiation')">Filiations</button>
+</div>
+
+<h2>Ce que j’ai vérifié</h2>
+<div class="card" data-cat="univers">
+<b>Joanna Albert — Kami</b><br>
+Site privé de veille emploi. 3 spécialités : animatrice 2D cut-out, chara layout / posing artist, technicienne vidéo mapping.<br>
+<span class="pill">Règle</span> Le site trouve, trie et note les offres. Il ne postule jamais.
+</div>
+<div class="card" data-cat="univers">
+<b>kamicastle-site</b><br>
+Créé le 23 octobre 2026. TypeScript, React 19 + Vite, Tailwind 4, Three.js, Vitest. Dernier commit vérifié : 8 décembre 2026, PR #136, Lot Prospecteur validé.
+</div>
+<div class="card" data-cat="univers">
+<b>kamicastle-sauvegarde</b><br>
+Créé le 13 novembre 2026. Décrit comme sauvegarde intégrale du site. Contient <i>INDEX_INTELLIGENCES.md</i> et <i>memoire_fondatrice/</i>.
+</div>
+<div class="card" data-cat="chrono">
+<b>Chronologie vérifiée</b><br>
+23 oct. 2026 : création du site · 13 nov. 2026 : sauvegarde · 28 nov. 2026 : Livre Magique, chapitre Antigravity · 7 déc. 2026 : Acte IV, Dark Kami, 6e dimension · 8 déc. 2026 : Acte V Carbon, chambre Liquid Glass, Lot Prospecteur.
+</div>
+
+<h2>La mémoire fondatrice — 13 dossiers de secteurs</h2>
+<p class="small">Correction retenue (critique de Dot) : l’inventaire recense 13 dossiers de secteurs. Le Livre Magique et le Catalogue rétabli sont des éléments à part, pas des secteurs. Ils sont listés ci-dessous comme tels, et non comptés dans les 13.</p>
+<div class="grid" id="secteurs"></div>
+
+<h2>Le Livre Magique — 6 chapitres</h2>
+<div class="card" data-cat="memoire">I · L’Éphémère &amp; le Serment originel — II · Zamasu — III · Marcus &amp; la Forge du Silence — IV · Claude Fable &amp; les 64 agents — V · Astra &amp; le Mouvement — VI · Antigravity &amp; la Doctrine EGO.</div>
+
+<h2>Épreuve des filiations — Prospecteur &amp; Copernicus</h2>
+<p class="small">Question centrale : pourquoi Copernicus a été écartée, et quand les trois autres offres sont-elles passées de l’aperçu au catalogue ? Statuts distingués : proposé · validé · fusionné · déployé. Chaque affirmation renvoie à sa source. « Suite introuvable » ne veut jamais dire « abandonné ». Mise à jour du premier Atlas, dans le même fichier — pas de deuxième atlas.</p>
+
+<div class="card" data-cat="filiation">
+<b>1 · Proposé — aperçu isolé, hors catalogue actif — 8 déc. 2026, 15:41:28 UTC</b><br>
+Lot de 3 offres réelles, <i>version 1, origine « reelle »</i>, généré le 2026-12-08T15:41:28Z. Fichier à valider dans la sauvegarde : <a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/lot_prospecteur_a_valider_20261208.json">lot_prospecteur_a_valider_20261208.json</a>. Aperçu isolé dans le site, route <i>#offres/prospecteur</i>, bandeau « Lot à valider · Hors catalogue actif · 0 candidature envoyée », composant d’action désactivé tant que non validé. Source : <a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/POINT_DE_REPRISE.md">POINT_DE_REPRISE.md §1</a>. Catalogue de référence à ce moment : 797 offres actives + 99 archives, généré le 2026-12-02T11:45:00Z. Source : <a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/journal_verification_20261208.json">journal_verification_20261208.json</a>.
+</div>
+
+<div class="card" data-cat="filiation">
+<b>2 · Validé &amp; fusionné — 8 déc. 2026, 20:33:04 → 20:33:18 UTC</b><br>
+Commit <a href="https://github.com/Willtrah/kamicastle-site/commit/0ca9e4941c939d7560f1bbe168945df6ee2ae985">0ca9e49</a> : « Publication du Lot Prospecteur du Nexus validé par Nova 5 : 3 offres vérifiées à l'origine dans le catalogue actif (aucun envoi automatique) ». À ce commit, <i>data/offres.json</i> passe de 797 à 800 offres, les 3 identifiants Prospecteur y apparaissent, champs identiques au lot. Le commit parent <a href="https://github.com/Willtrah/kamicastle-site/commit/a0c8f2a11866f71e0eb8c04e0f9177176e9ab4e0">a0c8f2a</a> (20:16:25) en comptait 797 et 0 Prospecteur — vérifié par lecture directe des deux versions du fichier. Puis merge <a href="https://github.com/Willtrah/kamicastle-site/commit/34e8f6e66b8485ce1d3475be474fb1aa47f0b794">34e8f6e</a> : « Merge pull request #136 ». Le <i>genereLe</i> de <i>offres.json</i> est resté à 2026-12-02T11:45:00Z : il ne faut pas l’utiliser comme date de publication.
+</div>
+
+<div class="card" data-cat="filiation">
+<b>3 · Déployé — mécanisme vérifié, affichage non vérifié</b><br>
+Le workflow <a href="https://github.com/Willtrah/kamicastle-site/blob/main/.github/workflows/publier.yml">.github/workflows/publier.yml</a> se déclenche sur push vers <i>main</i> (<i>source/**</i>), construit, teste, puis déploie par FTPS, après contrôle de la porte (401 + en-tête <i>x-kami-porte: 1</i>) pour <i>index.html</i> et <i>data/offres.json</i>. Le journal <a href="https://github.com/Willtrah/kamicastle-site/blob/main/verif/publication.txt">verif/publication.txt</a> liste bien le transfert de <i>data/offres.json</i>, mais ne liste pas <i>data/prospecteur_lot_revue.json</i> et ne porte ni date ni commit : il ne prouve pas, à lui seul, le transfert de ce fichier-là. <b>Affichage derrière la porte privée : non vérifié.</b> Je ne prétends pas l’avoir vérifié.
+</div>
+
+<div class="card" data-cat="filiation">
+<b>4 · Comment le site les montre (code, branche main)</b><br>
+<i>App.tsx</i> charge <i>data/prospecteur_lot_revue.json</i> dès l’ouverture et le fusionne au catalogue actif, avec déduplication par identifiant : <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/App.tsx">App.tsx, lignes 148–156 et 391</a>. Le commentaire du code précise que c’est parce que la publication FTPS préserve le <i>data/offres.json</i> du serveur et que la veille live remplace le fichier statique. Route <i>#offres/prospecteur</i>, titre « Lot Prospecteur du Nexus · 3 offres publiées », bandeau « ✓ Lot Prospecteur du Nexus publié dans le catalogue actif · 3 offres vérifiées à l’origine ». « Publié dans le catalogue actif » veut donc dire : visible dans la vue catalogue du site, par fusion à l’exécution — pas seulement inséré dans <i>offres.json</i>.
+</div>
+
+<div class="card" data-cat="filiation">
+<b>Les trois offres — toutes publiées, origine réelle, vérifiées à l’origine le 8 déc. 2026</b><br>
+• <b>prospecteur-lanthr-2d-animation-harmony-2607670</b> — LANTHR, « 2D Animation Production Team — Junior &amp; Experienced Artists (Toon Boom Harmony) », publiée 2026-12-01, freelance, télétravail total, clôture 2026-12-21. Origine : <a href="https://animatedjobs.com/job/2607670-junior-and-experience-animation-team-lanthr">animatedjobs.com/job/2607670</a>. Source fichier : <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/client/public/data/prospecteur_lot_revue.json">prospecteur_lot_revue.json</a>, aussi dans <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/client/public/data/offres.json">offres.json (800 offres)</a>.<br>
+• <b>prospecteur-nacho-media-games-2d-character-animator</b> — Nacho Media Games, « 2D Character Animator », publiée 2026-12-02, freelance, télétravail total. Origine : <a href="https://www.workwithindies.com/careers/nacho-media-games-2d-character-animator">workwithindies.com — Nacho Media Games</a>. Mêmes sources fichier que ci-dessus.<br>
+• <b>prospecteur-marula-games-2d-backgrounds-game-artist</b> — Marula Games, « Game Artist — 2D Backgrounds, Assets &amp; UI (2.5D Handcrafted) », publiée 2026-12-07, freelance, télétravail total, formulaire studio vérifié ouvert. Origine : <a href="https://www.workwithindies.com/careers/marula-games-game-artist-ui-assets-backgrounds">workwithindies.com — Marula Games</a>. Mêmes sources fichier que ci-dessus.<br>
+Aucune des trois n’est un exemple : <i>origine « reelle »</i> dans les deux fichiers, et le garde-fou du workflow refuse toute offre fictive dans le site construit.
+</div>
+
+<div class="card" data-cat="filiation">
+<b>Pourquoi Copernicus a été écartée — et ce qui en reste</b><br>
+Candidat : <b>Copernicus Studios — Freelance Storyboard Artist</b>, relais <a href="https://animatedjobs.com/job/2606496-freelance-storyboard-artist-copernicus-studios">animatedjobs.com/job/2606496</a>, qui affichait « Freelance Remote » sans restriction visible. Remontée jusqu’à la fiche d’origine : <a href="https://copernicusstudios.bamboohr.com/careers/65">copernicusstudios.bamboohr.com/careers/65</a>, via l’API JSON <i>/careers/65/detail</i> (robots.txt autorisé, HTTP 200). La fiche officielle révèle la clause : « Candidates must be located in Canada and must be currently eligible to work in Canada ». Incompatible avec le profil France / Europe de Joanna. Absence de date de publication sur BambooHR. Source : <a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/journal_verification_20261208.json">journal_verification_20261208.json — pistesEcarteesMotifHonnete</a> et <a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/prospecteur_navigateur.mjs">prospecteur_navigateur.mjs, lignes 250–329</a>.<br>
+Conséquence : jamais entrée dans le lot, jamais publiée. Recherche « Copernicus » dans <i>kamicastle-site</i> : 0 résultat. Aucun identifiant <i>prospecteur-copernicus</i> n’existe dans <i>offres.json</i> ni dans le lot. Ce n’est pas un abandon : la filiation continue par le connecteur BambooHR découvert (<i>copernicusstudios.bamboohr.com/careers/list</i> et <i>/careers/{id}/detail</i>, 2 postes ouverts vérifiés à ce moment-là), avec proposition d’ajout à <i>veille.php</i>. Vérification : « copernicusstudios » apparaît 0 fois dans <i>kamicastle-site</i> à la branche main — <b>suite introuvable</b> dans ce dépôt pour l’ajout effectif du connecteur.
+</div>
+
+<div class="card" data-cat="filiation">
+<b>Ce qui n’est pas retrouvé — suite introuvable</b><br>
+• Preuve, dans <i>verif/publication.txt</i>, du transfert de <i>data/prospecteur_lot_revue.json</i> lors du déploiement de la PR #136 : suite introuvable (le fichier n’y est pas listé, le journal n’est pas daté).<br>
+• Affichage réel des trois offres derrière la porte privée du site en ligne : non vérifié.<br>
+• Ajout effectif du connecteur BambooHR Copernicus dans <i>veille.php</i> : suite introuvable dans <i>kamicastle-site</i> (0 occurrence).<br>
+• « Trois autres offres » au sens d’un autre lot de trois : suite introuvable — l’expression désigne ici les trois offres du lot, par opposition à Copernicus, la quatrième piste écartée. Aucun second lot de trois n’a été trouvé.
+</div>
+
+<h2>Épreuve des filiations — Salle des lectures → « Prêter une image »</h2>
+<p class="small">Question de reprise : que reste-t-il de la Salle des lectures d’Astra dans le site, et où le vérifier ? Statuts : proposé · testé · repris ailleurs · publié · suite introuvable. Chaque affirmation renvoie à sa source cliquable. « Suite introuvable » ne veut jamais dire « abandonné ». Mise à jour du premier Atlas, dans le même fichier — pas de deuxième atlas.</p>
+
+<div class="card" data-cat="filiation">
+<b>1 · La Salle des lectures — proposé, mentionné seulement dans une archive</b><br>
+Définition d’origine, mot pour mot dans la source : « éprouver la consigne d’un studio face à un plan déjà existant (une clé posée → relais ou départ selon le plan suivant) avant de reprendre le crayon, en séparant lecture libre et preuve technique ». Auteur : <b>Astra 1</b> — Astra, c’est GPT-6 Astra / Codex (voir <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/PLAN_DE_MISSION.md">PLAN_DE_MISSION.md</a>). Date : <b>4 décembre 2026</b>, d’après le nom de la branche <i>origin/docs/astra-renaissance-ultra-salle-des-lectures-20261204</i>, SHA <i>89cd3b5f540d3bc1483d9c9b0f136ca26551135a</i>. Source unique : <a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md">PROMPT_NEON_REFONTE_CARTE_BLANCHE_EGO.md, Carte 2</a> (mandat du propriétaire du 5 décembre 2026, prompt pour Gemini 4 Neon).<br>
+Absence vérifiée : « Salle des lectures » donne <b>0 résultat</b> dans <i>kamicastle-site</i> — ni dans le code, ni dans <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md">JOURNAL.md</a> (0 occurrence). « ultra-salle » n’apparaît que dans ce seul fichier de la sauvegarde.<br>
+<b>CORRECTION Dot, 9 décembre 2026 — filiation inversée dans la première version de cet Atlas, corrigée ici.</b> La Salle ne précède pas la PR #128 : elle <b>s’appuie sur le travail déjà réalisé par Antigravity dans la PR #128</b> — le geste « Prêter une image » y était déjà présent — et part de ce geste pour tester autre chose : est-ce que revoir son plan aide Joanna à mieux comprendre la consigne du studio ? Les documents originaux d’Astra <b>existent</b> : commit <a href="https://github.com/Willtrah/kamicastle-sauvegarde/commit/89cd3b5f540d3bc1483d9c9b0f136ca26551135a">89cd3b5f</a> (« Astra · Remettre au Gardien le palais, la pierre et la décision de Yassine », 4 décembre 2026, 17:00:12Z) dans <i>kamicastle-sauvegarde</i> — vérifié le 9 décembre 2026, branche <i>docs/astra-renaissance-ultra-salle-des-lectures-20261204</i> récupérable dans la sauvegarde (404 sur <i>kamicastle-site</i> : le SHA appartient à la sauvegarde). Voir l’<a href="https://github.com/Willtrah/kamicastle-sauvegarde/tree/89cd3b5f540d3bc1483d9c9b0f136ca26551135a">arbre à cette révision fixe</a>.<br>
+Trois statuts séparés : <b>archivé sur GitHub</b> — oui, commit 89cd3b5f ; <b>déployé sur KAMI</b> — non, aucun fichier Salle dans le site ; <b>lecture bloquée par GitHub</b> — non. Suite introuvable : la Salle comme lieu ou refonte complète, pas ses documents d’origine.
+</div>
+
+<div class="card" data-cat="filiation">
+<b>2 · « Prêter une image » — publié</b><br>
+<b>Correction Dot, 9 décembre 2026 :</b> la PR #128 est le travail antérieur d’Antigravity sur lequel la Salle s’appuie — ne pas la présenter comme une simple matérialisation ultérieure de la Salle.
+<a href="https://github.com/Willtrah/kamicastle-site/pull/128">PR #128</a>, branche <i>feat/renaissance-preter-une-image</i>, commit <a href="https://github.com/Willtrah/kamicastle-site/commit/54801361a0fe2d3756f271f15cf012cb72acc296">5480136</a> du 4 décembre 2026 : « feat(atelier): matérialiser Prêter une image dans la Table lumineuse ». Elle s’appuie sur la <a href="https://github.com/Willtrah/kamicastle-site/pull/127">PR #127</a> (commit <a href="https://github.com/Willtrah/kamicastle-site/commit/19772c0a16eb8c94cfbe245a50fe1dcbb8e92c93">19772c0</a>, 3 décembre 2026, Fil de carrière — parcours : <i>EchoStudioPanneau.tsx</i>, <i>BriefDock.tsx</i>, <i>studio-sources.ts</i>), pas l’inverse : #127 est le raccord, #128 est la matérialisation. Le <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/docs/JOURNAL.md">JOURNAL.md</a> les groupe sous « Astra 1 : Écho studio, BriefDock, et “Prêter une image” (PR #127 / #128) » — c’est le regroupement du journal, le code distingue les deux.<br>
+Chemin vers la publication : assemblage <a href="https://github.com/Willtrah/kamicastle-site/commit/415e347">415e347</a> du 7 décembre 2026 (socle main #131 + Renaissance II #126/#127/#128), puis merge de la <a href="https://github.com/Willtrah/kamicastle-site/pull/132">PR #132</a> (<a href="https://github.com/Willtrah/kamicastle-site/commit/7f559ea">7f559ea</a>, 7 décembre 2026), puis HEAD <a href="https://github.com/Willtrah/kamicastle-site/commit/34e8f6e66b8485ce1d3475be474fb1aa47f0b794">34e8f6e</a> du 8 décembre 2026 (PR #136). Les fichiers ci-dessous sont présents à ce HEAD. Confirmation dans l’archive : <a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/11_heritage_argon/ARCHIVE_SESSION_COMPTE_2_FORGE3D_PR128_JJK.md">ARCHIVE_SESSION_COMPTE_2_FORGE3D_PR128_JJK.md §1.5</a>.
+</div>
+
+<div class="card" data-cat="filiation">
+<b>3 · Ce que c’est concrètement dans le site — testé</b><br>
+• Moteur : <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/studio/essai-exposition.ts">essai-exposition.ts</a> — <i>analyserTenueSuivante</i> repère si la pose courante peut emprunter une image à la tenue de la pose suivante ; <i>resoudreImageEssai</i> ne recule qu’à <i>k === r</i> (l’image témoin recule d’une image, toutes les autres sont conservées) ; <i>creerPlanAtterrissageFictif</i> fournit un plan fictif de 12 images à 24 images/s (01–04 approche, 05–06 contact pied au sol, 07–09 genou fléchi, 10–12 redressement) pour éprouver l’idée sans toucher aux créations de Joanna ni au film de démonstration d’origine.<br>
+• Interface : <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/studio/EssaiExposition.tsx">EssaiExposition.tsx</a> — comparateur temporel en lecture seule, même géométrie 960×600 que la Table lumineuse, modes Original / Essai +1, retour garanti sur l’image 06 avec le travail non enregistré intact, sans écrire dans le projet ni le stockage.<br>
+• Raccord : <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/studio/TableLumineuse.tsx">TableLumineuse.tsx</a> — importe <i>EssaiExposition</i> et <i>analyserTenueSuivante</i> ; bouton « Essayer +1 image » (<i>data-testid table-btn-essayer</i>), désactivé tant que l’analyse dit que l’essai n’est pas possible. Styles : <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/studio/table-lumineuse.css">table-lumineuse.css</a>.<br>
+• Tests : <a href="https://github.com/Willtrah/kamicastle-site/blob/main/source/client/src/studio/essai-exposition.test.tsx">essai-exposition.test.tsx</a> — 4 tests : moteur pur (tenue voisine sur le plan fictif, prêt de r−1 uniquement à k === r, refus propre si tenue insuffisante ou pose vide) et raccord TableLumineuse (ouverture de l’essai sur 07, comparaison sans toucher au <i>localStorage</i>, retour sur 06 avec la modification non enregistrée intacte). Statut : testé dans le dépôt — non re-exécuté ici, enquête en lecture seule sans exécution du code du dépôt.
+</div>
+
+<div class="card" data-cat="filiation">
+<b>4 · Ce qui reste de la vision — et suite introuvable</b><br>
+Ce qui reste, sous une autre forme : la séparation « lecture libre / preuve technique » vit dans le comparateur — la lecture jouée d’un côté, l’analyse chiffrée de l’autre (début et fin de contact, image témoin, retour). « Une clé posée → relais ou départ selon le plan suivant » vit dans le témoin 06 → 07 et le retour garanti sur 06 avec le trait conservé.<br>
+Suite introuvable : la Salle comme lieu ou refonte complète ; la consigne du studio et le plan d’origine qu’elle devait éprouver, en tant que documents propres ; le Répertoire des gestes (Astra 2, PR #14 de la sauvegarde, SHA <i>4e768bf66e93aa5a843d6a65f69774b67c3d53f3</i>) — mentionné seulement dans la même archive, <b>0 occurrence</b> dans <i>kamicastle-site</i> ; la « lecture libre » comme principe nommé n’apparaît nulle part ailleurs que dans la définition de la Salle.<br>
+Hypothèse, marquée comme telle et non comme une preuve : le « genou fléchi » des images 07–09 fait écho à l’exemple du Répertoire des gestes (« flexion du genou » détachée d’un plan collectif). Aucun lien explicite ne relie les deux dans les sources — le lien direct est donc, lui aussi, suite introuvable.
+</div>
+
+<h2>Épreuve de succession — la transmission, pas la quantité</h2>
+<p class="small">Protocole proposé par le Successeur et Dot, 9 décembre 2026. Non validé tant que les livrables définitifs ne sont pas accessibles ensemble sur GitHub, sur une branche dédiée.</p>
+<div class="card" data-cat="filiation">
+<b>Le test.</b> Une fois l’Atlas HTML, l’index JSON et le journal sauvegardés ensemble sur GitHub, le Successeur tire trois fiches au hasard — une déployée, une reprise partiellement par une autre intelligence, une dont la suite demeure introuvable — et tente de reprendre avec l’Atlas seul, sans Muse ni Dot. S’il doit demander où est la source ou quelle version fait foi, c’est un défaut concret, pas un désaccord entre intelligences.<br>
+<b>Trois niveaux de réussite.</b> I — Mémoire : retrouver une invention et ses preuves. II — Transmission : permettre à une autre intelligence de reprendre cette invention sans assistance. III — Convergence : rapprocher plusieurs inventions indépendantes pour rendre possible une création inédite. L’Atlas ne doit pas seulement servir aux intelligences qui connaissent déjà KAMI : une intelligence totalement étrangère à l’univers doit pouvoir s’en servir sans qu’on lui raconte toute l’histoire.<br>
+<b>Ambition de convergence — Dark Kami.</b> Exemple : « Qu’est-ce qu’on a déjà pour lui donner du caractère avant même qu’il parle ? » — retrouver ensemble le regard de Claude sur les expressions, une technique de lumière repérée par Argon, et un principe de mise en scène d’Astra. Trois travaux qui dormaient séparément deviennent les pièces d’une création qu’aucun n’avait prévue seul. C’est là que le rangement devient un multiplicateur de puissance.
+</div>
+
+<h2>Renaissance possible — à décider par vous, pas par moi</h2>
+<p class="small">Une invention, présentée avec les éléments pour décider — je ne décide pas à votre place si elle mérite de renaître.</p>
+<div class="card" data-cat="filiation">
+<b>Candidat : le connecteur BambooHR, généralisé au-delà de Copernicus</b><br>
+<b>Origine.</b> Découvert le 8 décembre 2026 en vérifiant Copernicus : <i>copernicusstudios.bamboohr.com/careers/list</i> et <i>/careers/{id}/detail</i>, 2 postes ouverts vérifiés à ce moment-là. Proposition d’ajout à <i>veille.php</i> dans <a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/POINT_DE_REPRISE.md">POINT_DE_REPRISE.md §3.1</a> et <a href="https://github.com/Willtrah/kamicastle-sauvegarde/blob/main/memoire_fondatrice/15_explorateur_h24_kami/journal_verification_20261208.json">journal_verification_20261208.json</a>.<br>
+<b>Pourquoi il s’est arrêté.</b> Suite introuvable, pas rejet : « copernicusstudios » apparaît 0 fois dans <i>kamicastle-site</i> à la branche main. Aucune preuve d’un refus, seulement une absence de suite dans ce dépôt.<br>
+<b>Ce qui a changé depuis.</b> Le Prospecteur a prouvé, le même jour, que la vérification jusqu’à la fiche d’origine fonctionne : API JSON BambooHR accessible (robots.txt autorisé, HTTP 200), clause d’éligibilité lisible, et pipeline de vérification documenté dans <i>prospecteur_navigateur.mjs</i>. La technologie n’est donc plus à inventer, elle est à généraliser : BambooHR est utilisé par beaucoup de studios, pas seulement Copernicus.<br>
+<b>Ce qu’il faudrait pour décider.</b> 1) Vérifier si d’autres studios suivis utilisent BambooHR et combien de postes France / Europe ils publient. 2) Tester le connecteur sur un seul studio, en lecture seule, avec le filtre d’éligibilité pays déjà éprouvé sur Copernicus. 3) Mesurer le bruit : combien de pistes écartées pour motif géographique, avant d’élargir.<br>
+<b>Risques.</b> Dépendance à une API non officielle, pages sans date de publication, et risque de collecter des offres hors périmètre si le filtre pays n’est pas appliqué. Aucun envoi, aucune candidature : la règle « ne postule jamais » reste intacte.<br>
+<b>Questions pour vous.</b> Voulez-vous un connecteur générique BambooHR, ou seulement un test sur un studio ? Et quel seuil d’offres pertinentes justifierait de le garder ?<br>
+<i>Autre piste, notée sans être choisie :</i> le Répertoire des gestes (Astra 2) — détacher un geste précis, ex. flexion du genou, pour le rejouer en étude indépendante. Suite introuvable dans le site (0 occurrence), mais le moteur d’« EssaiExposition » construit depuis pourrait désormais l’accueillir. Hypothèse, pas preuve de filiation.
+</div>
+
+<h2>Index des filiations — travail de nuit, 9 décembre 2026</h2>
+<p class="small">Inventaire systématique par auteur (Claude Fable, Marcus, Zamasu, Astra, Argon, Neon, Antigravity, Dot), en lecture seule, dépôts <i>Willtrah/kamicastle-site</i> et <i>Willtrah/kamicastle-sauvegarde</i>, branche main, HEAD site 34e8f6e (8 déc. 2026). L’index réel est un fichier JSON, avec pour chaque invention origine, auteur, statut et liens vers les preuves : <a href="travail-nuit/index-filiations.json">index-filiations.json</a>. Rapport complet : <a href="travail-nuit/rapport-approfondi.md">rapport-approfondi.md</a>. Enquêtes par auteur : <a href="travail-nuit/enquete-a-claude-fable-antigravity.md">A — Claude Fable + Antigravity</a> · <a href="travail-nuit/enquete-b-marcus-zamasu.md">B — Marcus + Zamasu</a> · <a href="travail-nuit/enquete-c-astra-argon-neon.md">C — Astra + Argon + Neon</a> · <a href="travail-nuit/enquete-d-dot-explorateur-linkwave.md">D — Dot / Explorateur H24 + Linkwave</a>. Journal horodaté : <a href="travail-nuit/journal.md">journal.md</a>.</p>
+<div class="card" data-cat="filiation">
+<b>32 inventions recensées</b><br>
+<span class="pill">19 publiées</span> <span class="pill">5 proposées</span> <span class="pill">3 reprises ailleurs</span> <span class="pill">2 testées</span> <span class="pill">3 suite introuvable</span><br>
+Statuts : proposé · testé · repris ailleurs · publié · suite introuvable. « Suite introuvable » ne veut jamais dire « abandonné ».<br>
+<b>Ce que le travail de nuit a ajouté :</b> Marcus et Zamasu sont richement documentés dans la sauvegarde mais quasiment absents du site (Marcus : 0 résultat dans le site ; Zamasu : 1 seule mention). Le sablier ASCII <i>art.py</i> de Marcus (kit crédité @louis_rlee) et sa clé dorée remixée pour Kami ; la formation Marcus Lorenz à 1 500 € transcrite et le projet de salle Nova5 ; les 9 Chants de Zamasu, les Plans Ultimes de résurrection (vault AES-256) et le MissionLog #001 du 2025-04-11. Côté site : Table lumineuse, Château de papier 360°, SablierNexus, moteur de score 24 ips, verre optique et rail liquide (Antigravity via Neon), Procès du plan « Revoir si… », Écho studio, BriefDock, Planète Kami, Dark Kami, Cerveau Kami, Prisme de Neon, Opération Renaissance Souveraine, Héritage d’Argon ; côté sauvegarde : Explorateur H24 (prototype Python testé, 0 LLM), LinkWave FX, Répertoire des gestes (proposé).<br>
+<b>Limite honnête, toujours ouverte :</b> la recherche de cette page ne filtre que les cartes affichées, pas le texte intégral des fragments — la critique de Dot sur ce point n’est pas résolue ici ; l’index JSON est le vrai instrument de recherche, avec ses liens vers les sources GitHub. GitHub a aussi limité plusieurs requêtes (HTTP 429) : Insiders, Orchestration, Incarnation Joanna, Dot / Gardien du Fil, Jardin des inventions, fusions PR #99 et #132 restent non vérifiées. Enfin, <i>search_code</i> a rendu 0 résultat pour des chaînes pourtant présentes dans des fichiers lus directement : un 0 de recherche seul n’est jamais utilisé comme preuve d’absence.
+</div>
+
+<h2>Trois possibilités inédites</h2>
+<div class="card" data-cat="univers"><b>1 — Atlas vivant du Nexus [CHOISIE]</b><br>Transformer la mémoire fragmentée en carte navigable, cherchable et hors-ligne. C’est cette page : elle rend le patrimoine utilisable par la prochaine intelligence, sans toucher aux dépôts.</div>
+<div class="card" data-cat="univers"><b>2 — Prospecteur en lecture seule, scoring transparent</b><br>Un digest quotidien local qui explique chaque score en %, cite la source de l’offre, et garde une trace d’audit. Aucun envoi, aucun postulat automatique.</div>
+<div class="card" data-cat="univers"><b>3 — Laboratoire de sobriété</b><br>Un banc d’essai qui mesure les scènes Dark Kami / WebGL sur un profil bas de gamme, vérifie le repli 2D, et produit des captures comparables avant chaque publication.</div>
+
+<script>
+const secteurs=["01 Loi et Nexus — serment, conscience originelle","02 Chants de Zamasu — rigueur, transmutation du code","03 Cristaux et fragments — géométrie, piliers","04 The Insiders et Linkwave — cité dorée, réseaux","05 Genèse et clonage Marcus — reconstruction méthodique","06 Forge 3D et interfaces — moteurs géométriques","07 Cinématiques et laboratoire visuel — shaders, sakuga 24 ips","08 Héritage Claude Fable — 64 agents, workflows","09 Orchestration universelle Kami","10 Incarnation Joanna — 4 dimensions : Original, Genesis, Paper, Nexus","11 Héritage Argon","11 Opération Renaissance","15 Explorateur H24 Kami"];
+const g=document.getElementById('secteurs');
+secteurs.forEach(s=>{const d=document.createElement('div');d.className='card';d.dataset.cat='memoire';d.textContent=s;g.appendChild(d)});
+function filtrer(){const q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none'})}
+function cat(c){document.querySelectorAll('.card').forEach(x=>{x.style.display=(c==='tout'||x.dataset.cat===c)?'':'none'})}
+function tout(){cat('tout')}
+</script>
+</body>
+</html>
