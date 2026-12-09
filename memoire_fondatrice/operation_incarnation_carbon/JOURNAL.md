@@ -27,4 +27,11 @@
 - Résolution de la particularité Node `v26.13.1` (`NODE_OPTIONS=--no-experimental-webstorage`) : **42/42 fichiers de tests (343/343 tests Vitest)** passent à 100 %.
 - Audit croisé approfondi de `PlaneteKami.tsx`, `DarkKamiScene.tsx`, `cerveau-kami.ts`, `dialogue-planete.ts`, `voix-kami.ts`, `parole-kami.ts`, `PortailChateauNeon.tsx` et des PR patrimoniales **#97** (Bible Dark Kami), **#99** (Voix vivante & Carnet) et **#137** (Éclipse Noire), ainsi que de la **Grande Bibliothèque** (`biblio-002`).
 - Récupération et premier visionnage multimodal sur planches de contact des 5 productions **Higgsfield 1080p24** (`v-chateau-entree.mp4`, `v-chateau-portes.mp4`, `v-chateau-dessus.mp4`, `v-chateau-nuit-vivante.mp4`, `v-chateau-depliage.mp4`) sur `D:\KAMI\CARBON_INCARNATION\medias\higgsfield\` : découverte que `v-chateau-entree.mp4` traverse littéralement la porte du Château dans un halo lumineux chaud permettant un fondu organique direct vers les pièces interactives.
-- Sauvegarde GitHub du Jalon J1 et démarrage immédiat du développement de l'**Acte I (Renaissance des Planètes Communicantes)**.
+- Sauvegarde GitHub du Jalon J1 (`6fdfc93`) et démarrage immédiat du développement de l'**Acte I (Renaissance des Planètes Communicantes)**.
+
+### `11:27 — 11:42` · Accomplissement & Épreuve de l'Acte I — Planète Kami & Dark Kami Souverains (Jalon J2)
+- Création de `memoire-planetes.ts` (coffre `localStorage` contrôlable, exportable, effaçable, filtrage anti-secrets strict, persistance multi-sessions des fils de discussion).
+- Création du Cerveau V2 dans `cerveau-kami.ts` : continuité discursive multi-tours (`EtatDiscoursKami`), résolution anaphorique (*« la première »*, *« et la deuxième ? »*, *« j'hésite entre les deux »*), détection de l'ambiguïté, pause hors-boulot (*« changeons de sujet »*), célébration des entretiens obtenus, commandes conversationnelles de navigation dans le Château, zéro recherche parasite sur *« Yo »* ou une blague.
+- Création de `CarnetMemoirePlanete.tsx` + enrichissement expressif de `PlaneteKami.tsx` (6 émotions faciales Canvas `VISAGES_KAMI` + pulsation labiale) et `DarkKamiScene.tsx` (esthétique *Éclipse Noire* PR #137 + coup de pied cartoon d'entrée PR #97 + dictée vocale `🎤` + fil persistant).
+- Création et validation de `incarnation-planetes.test.tsx` (7 scénarios multi-tours inédits + 12 tests `neon-refonte.test.tsx` → 19/19 verts).
+- Sauvegarde GitHub Jalon J2 sur `kamicastle-site` (`a3a470a`) et `kamicastle-sauvegarde`, puis lancement immédiat de l'**Acte II (Cinématisation du Château de Papier)**.

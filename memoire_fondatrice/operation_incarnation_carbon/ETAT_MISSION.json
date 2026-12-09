@@ -2,55 +2,28 @@
   "operation": "CARBON — OPÉRATION INCARNATION : LE CHÂTEAU VIVANT",
   "doctrine": "EGO (Excellence, Grandeur, Originalité) — Top 1",
   "mandat_date": "2026-12-09",
-  "derniere_mise_a_jour": "2026-12-09T11:26:00+01:00",
-  "quota_initial_estime_pct": 55,
+  "derniere_mise_a_jour": "2026-12-09T11:42:00+01:00",
   "depots": {
     "code_source": {
       "repo": "Willtrah/kamicastle-site",
       "branche": "feat/carbon-operation-incarnation",
       "draft_pr": "https://github.com/Willtrah/kamicastle-site/pull/138",
-      "dernier_sha_verifie": "b214ca426ef047557633cfe2edbef7e4b2bb2964",
-      "tests_reference": "42/42 files passed (343/343 tests)"
+      "dernier_sha_acte_1": "a3a470ab866c692120309a29ad6b9673657511da"
     },
     "memoire_permanente": {
       "repo": "Willtrah/kamicastle-sauvegarde",
       "branche": "archives/carbon-operation-incarnation",
       "draft_pr": "https://github.com/Willtrah/kamicastle-sauvegarde/pull/16",
-      "dossier": "memoire_fondatrice/operation_incarnation_carbon/",
-      "commit_initial_sha": "f5115f71e4bf45734c16e0aaf672a85969b65a5c"
+      "dossier": "memoire_fondatrice/operation_incarnation_carbon/"
     }
   },
   "jalons": [
-    {
-      "id": "J0_CONTINUITE",
-      "titre": "Création des branches officielles, Draft PRs (#138, #16) et Coffre permanent",
-      "statut": "completed"
-    },
-    {
-      "id": "ACTE_0_ATELIER",
-      "titre": "Audit de l'atelier local D:\\KAMI\\CARBON_INCARNATION, baseline 343 tests et visionnage Higgsfield",
-      "statut": "completed"
-    },
-    {
-      "id": "ACTE_I_PLANETES",
-      "titre": "Renaissance conversationnelle, mémorielle, vocale et visuelle de Planète Kami et Dark Kami",
-      "statut": "in_progress"
-    },
-    {
-      "id": "ACTE_I_EPREUVE",
-      "titre": "Épreuve de vérité conversationnelle multi-tours et mobile",
-      "statut": "pending"
-    },
-    {
-      "id": "ACTE_II_CHATEAU",
-      "titre": "Moteur cinématographique des passages du Château de papier et Chambre de Joanna",
-      "statut": "pending"
-    },
-    {
-      "id": "ACTE_VII_PASSATION",
-      "titre": "Consolidation finale, preuves, non-régression et passation scellée",
-      "statut": "pending"
-    }
+    { "id": "J0_CONTINUITE", "titre": "Branches officielles, Draft PRs (#138, #16) et Coffre permanent", "statut": "completed" },
+    { "id": "ACTE_0_ATELIER", "titre": "Atelier D:\\KAMI\\CARBON_INCARNATION, baseline 343 tests et visionnage Higgsfield", "statut": "completed" },
+    { "id": "ACTE_I_PLANETES", "titre": "Renaissance conversationnelle, mémorielle, vocale et visuelle de Planète Kami et Dark Kami", "statut": "completed" },
+    { "id": "ACTE_I_EPREUVE", "titre": "Épreuve de vérité conversationnelle multi-tours (19/19 tests dédiés verts)", "statut": "completed" },
+    { "id": "ACTE_II_CHATEAU", "titre": "Forge Blender 5.1/FFmpeg & Moteur cinématographique des passages du Château de papier", "statut": "in_progress" },
+    { "id": "ACTE_VII_PASSATION", "titre": "Consolidation finale, preuves, non-régression complète et passation scellée", "statut": "pending" }
   ],
-  "prochaine_action": "Implémenter memoire-planetes.ts, cerveau-kami.ts V2, CarnetMemoirePlanete.tsx et les incarnations enrichies de PlaneteKami.tsx et DarkKamiScene.tsx, puis sauvegarder sur GitHub."
+  "prochaine_action": "Forger les cinématiques optimisées des portes du Château (Blender 5.1.2 + FFmpeg + Higgsfield) et intégrer PassageChateauOverlay.tsx dans App.tsx et PortailChateauNeon.tsx."
 }
