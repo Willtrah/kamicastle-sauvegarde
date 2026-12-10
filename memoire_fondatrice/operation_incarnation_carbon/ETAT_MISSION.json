@@ -1,0 +1,42 @@
+{
+  "operation": "CARBON — OPÉRATION INCARNATION : LE CHÂTEAU VIVANT",
+  "doctrine": "EGO (Excellence, Grandeur, Originalité) — Top 1",
+  "mandat_date": "2026-12-09",
+  "statut_global": "COMPLETED",
+  "derniere_mise_a_jour": "2026-12-10T10:38:00+01:00",
+  "depots": {
+    "code_source": {
+      "repo": "Willtrah/kamicastle-site",
+      "branche": "feat/carbon-operation-incarnation",
+      "draft_pr": "https://github.com/Willtrah/kamicastle-site/pull/138",
+      "sha_acte_1": "253196f9ff9ea0796fe0f187870b039b7f7c6e6e",
+      "sha_acte_2": "706a668d5ff29cd7437e0654ad9999c75db72060",
+      "dernier_sha_final": "969fb9431f8a94f5c84eeae052f0da732519be53"
+    },
+    "memoire_permanente": {
+      "repo": "Willtrah/kamicastle-sauvegarde",
+      "branche": "archives/carbon-operation-incarnation",
+      "draft_pr": "https://github.com/Willtrah/kamicastle-sauvegarde/pull/16",
+      "dossier": "memoire_fondatrice/operation_incarnation_carbon/"
+    }
+  },
+  "metriques_qualite": {
+    "vitest_suites": "44/44 passed",
+    "vitest_tests": "355/355 passed",
+    "typescript_errors": 0,
+    "production_build": "vite build OK (363 modules)",
+    "passages_forges": 5,
+    "poids_moyen_passage_kb": 264.7,
+    "catalogue_et_prospecteur_intacts": true,
+    "aucune_fusion_main": true
+  },
+  "jalons": [
+    { "id": "J0_CONTINUITE", "titre": "Branches officielles, Draft PRs (#138, #16) et Coffre permanent", "statut": "completed" },
+    { "id": "ACTE_0_ATELIER", "titre": "Atelier D:\\KAMI\\CARBON_INCARNATION, baseline 343 tests et visionnage Higgsfield", "statut": "completed" },
+    { "id": "ACTE_I_PLANETES", "titre": "Renaissance conversationnelle, mémorielle, vocale et visuelle de Planète Kami et Dark Kami", "statut": "completed" },
+    { "id": "ACTE_I_EPREUVE", "titre": "Épreuve de vérité conversationnelle multi-tours (19/19 tests dédiés verts)", "statut": "completed" },
+    { "id": "ACTE_II_CHATEAU", "titre": "Forge Blender 5.1.2/FFmpeg & Moteur cinématographique des 5 passages du Château de papier", "statut": "completed" },
+    { "id": "ACTE_VII_PASSATION", "titre": "Consolidation finale, preuves navigateur desktop/mobile, 355/355 tests et passation scellée", "statut": "completed" }
+  ],
+  "prochaine_action": "Revue par Nova V de la Draft PR #138 (kamicastle-site) et de la Draft PR #16 (kamicastle-sauvegarde) avant toute décision d'intégration."
+}
