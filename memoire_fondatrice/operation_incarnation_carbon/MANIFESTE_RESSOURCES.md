@@ -36,3 +36,18 @@ Récupérées depuis les URLs patrimoniales `ACTIFS_HIGGSFIELD.md` (Secteur 08 C
 
 - **Grande Bibliothèque (`origin/biblio-002` / PR #8)** : Architecture *Gate of Babylon* (`ETUDE_ET_ARCHITECTURE_GRANDE_BIBLIOTHEQUE.md`), dégradation gracieuse à 3 niveaux (WebGL2/Vidéo → Canvas 2D → CSS/Poster calme sous `prefers-reduced-motion: reduce`), tolérance au refus de `localStorage` et ergonomie mobile `390x844` — principes intégralement repris dans notre Moteur des Passages (Acte II), la bibliothèque 3D complète restant réservée à la BÊTA conformément au mandat.
 - **Secteur 07 (`INDEX_CINEMATIQUES.md`)** : 105 vidéos indexées sur Google Drive + recettes Liquid Glass (`res_002`, `res_017`), Sakuga 24 ips (`02_sakuga_et_decoupage_24ips.md`) et Cymatique Chladni.
+
+
+---
+
+## 4. Médias Finaux Forgés pour l'Acte II (`source/client/public/media/passages/`)
+
+Générés reproductiblement par `forge_passages_chateau.py` (Higgsfield 1080p24 + Blender 5.1.2 EEVEE + FFmpeg `libx264 -movflags +faststart` @ `960x540` 24 ips) :
+
+| Porte (`PorteChateauId`) | Source Higgsfield + Seuil 3D Blender 5.1.2 | Fichier Vidéo (`size_kb`) | Poster WebP (`poster_kb`) | Empreinte SHA-256 Vérifiée |
+|---|---|---|---|---|
+| `chambre` | `v-chateau-entree.mp4` + Clé dorée origami & lucioles | `passage-chambre.mp4` (`271.0 Ko`) | `passage-chambre.webp` (`14.3 Ko`) | `ef4f99c6ad92af17...` (voir `manifest.json`) |
+| `atelier` | `v-chateau-entree.mp4` + Tenons & feuilles cellulo 24 ips | `passage-atelier.mp4` (`269.4 Ko`) | `passage-atelier.webp` (`14.0 Ko`) | `050ffe0baac1338c...` (voir `manifest.json`) |
+| `vigie` | `v-chateau-portes.mp4` + Astrolabe laiton à 3 anneaux | `passage-vigie.mp4` (`232.1 Ko`) | `passage-vigie.webp` (`15.3 Ko`) | `175a05ff7e546112...` (voir `manifest.json`) |
+| `mur` | `v-chateau-dessus.mp4` + Galerie d'œuvres suspendues | `passage-mur.mp4` (`278.0 Ko`) | `passage-mur.webp` (`10.3 Ko`) | `62f43f654d7b4b04...` (voir `manifest.json`) |
+| `observatoire` | `v-chateau-dessus.mp4` + Mobile céleste doré | `passage-observatoire.mp4` (`273.1 Ko`) | `passage-observatoire.webp` (`12.5 Ko`) | `10c058c37e1ffdc2...` (voir `manifest.json`) |

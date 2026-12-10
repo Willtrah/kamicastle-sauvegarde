@@ -35,3 +35,19 @@
 - Création de `CarnetMemoirePlanete.tsx` + enrichissement expressif de `PlaneteKami.tsx` (6 émotions faciales Canvas `VISAGES_KAMI` + pulsation labiale) et `DarkKamiScene.tsx` (esthétique *Éclipse Noire* PR #137 + coup de pied cartoon d'entrée PR #97 + dictée vocale `🎤` + fil persistant).
 - Création et validation de `incarnation-planetes.test.tsx` (7 scénarios multi-tours inédits + 12 tests `neon-refonte.test.tsx` → 19/19 verts).
 - Sauvegarde GitHub Jalon J2 sur `kamicastle-site` (`a3a470a`) et `kamicastle-sauvegarde`, puis lancement immédiat de l'**Acte II (Cinématisation du Château de Papier)**.
+
+
+### `11:43 — 11:56` (09/12) & `10:35 — 10:39` (10/12) · Accomplissement de l'Acte II, Preuves Réelles & Passation Finale (Jalon J3)
+- Conception et exécution de la Forge 3D locale sous **Blender 5.1.2 EEVEE** (`forge_passages_blender.py`) et **FFmpeg** (`forge_passages_chateau.py`) :
+  - Génération de 5 seuils intérieurs 3D en papier washi/origami à 24 ips en clair-obscur chaud (après audit visuel sur planche de contact et correction d'exposition pour éviter tout flash blanc) : `chambre` (Clé dorée de Joanna & lucioles), `atelier` (tenons & feuilles 24 ips), `vigie` (astrolabe à 3 anneaux), `mur` (galerie suspendue), `observatoire` (mobile céleste).
+  - Assemblage optique `xfade=transition=fade` avec les plans **Higgsfield 1080p24** (`v-chateau-entree.mp4`, `v-chateau-portes.mp4`, `v-chateau-dessus.mp4`) en MP4 H.264 `faststart` ultra-légers (`232–278 Ko`) + posters WebP (`10–15 Ko`) + `manifest.json` SHA-256.
+- Création du moteur déclaratif `source/shared/renaissance/passages-chateau.ts` et du portail `PassageChateauOverlay.tsx` + `passage-chateau.css` :
+  - Pré-montage de la destination sous le seuil lumineux et dissolution optique finale (`480 ms`) sans coupure.
+  - Condensation automatique lors des visites répétées (`~1,1 s`), bouton `Passer ⇥` / touche `Échap`, changement de destination en plein vol, réglage de sobriété, respect de `prefers-reduced-motion` et repli optique sur erreur média.
+  - Raccordement dans `PortailChateauNeon.tsx` (bureau & mobile), `App.tsx`, `PlaneteKami.tsx` et `DarkKamiScene.tsx`.
+- Validation complète :
+  - `passages-chateau.test.tsx` (5 tests dédiés) + suite complète du dépôt : **44/44 fichiers de tests — 355/355 tests passés à 100 %**.
+  - `npx tsc --noEmit` : **0 erreur**.
+  - `npm run build` (`vite build`) : **succès en 5,68 s**.
+  - Capture sur le build de production (`vite preview` + Chrome headless Playwright) des preuves desktop (`1440x900`) et mobile (`390x844`) dans `preuves/`.
+- Publication GitHub de l'Acte II sur `Willtrah/kamicastle-site` (`feat/carbon-operation-incarnation` · SHA vérifié **`706a668d5ff29cd7437e0654ad9999c75db72060`**) et scellement final du coffre dans `Willtrah/kamicastle-sauvegarde` (`archives/carbon-operation-incarnation`).

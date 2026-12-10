@@ -1,43 +1,55 @@
-# ARCHITECTURE TECHNIQUE — OPÉRATION INCARNATION
+# ARCHITECTURE TECHNIQUE FINALE — OPÉRATION INCARNATION
 
-> Document évolutif consignant les choix d'architecture de Carbon pour **l'Acte I (Renaissance des Planètes Communicantes)** et **l'Acte II (Cinématisation du Château de Papier)**.
-
----
-
-## 1. Principes Directeurs (Souveraineté & Continuité)
-
-1. **Zéro dépendance fragile** : Le site KAMI doit fonctionner durablement sur son hébergement réel (`jaune.lol` / PHP cPanel + client React/TypeScript/Vite) **sans dépendre** du PC local de développement ni du compte Antigravity.
-2. **Zéro secret exposé** : Aucune clé API dans le code client ni dans les dépôts GitHub publics. Si une passerelle serveur PHP optionnelle (`source/client/public/planete/api.php`) est présente sur l'hébergement, elle est exploitée proprement avec timeout court ; lorsqu'elle est absente ou hors-ligne, un **cerveau conversationnel souverain embarqué** assure une intelligence multi-tours riche, contextuelle et fidèle aux deux personnalités, sans jamais retomber dans un automate rigide à 3 mots-clés.
-3. **Protection absolue du cœur métier** : Le catalogue des offres, la veille, le Prospecteur, les candidatures et la Chambre de Joanna restent intacts. KAMI ne postule jamais automatiquement.
+> Architecture livrée et vérifiée par **Carbon** sur `Willtrah/kamicastle-site` (branche `feat/carbon-operation-incarnation`, SHA `706a668d5ff29cd7437e0654ad9999c75db72060`).
 
 ---
 
-## 2. Acte I — Architecture du Cerveau Conversationnel Dual
+## 1. Principes de Souveraineté & Continuité
 
-### 2.1. Pipeline Cognitif Partagé (Deux Personnalités, Un Patrimoine Commun)
-1. **Analyseur NLU & Détecteur d'Intentions (`Intent & Discourse Engine`)** :
-   - Distinction stricte entre :
-     - **Conversation sociale & relationnelle** (salutations comme *« Yo »*, *« Ça va ? »*, humour, confidences, humeur, fatigue, encouragements, méta-questions sur KAMI/Dark Kami/le Château) → **aucun déclenchement abusif de recherche d'offres**.
-     - **Continuité anaphorique & référentielle** (*« et à Lille ? »*, *« plutôt en télétravail »*, *« tu te souviens de ce que je t'ai dit ? »*, *« pourquoi tu dis ça ? »*, *« change de ton »*) → résolution sur l'état du dialogue multi-tours.
-     - **Navigation & commandes du Château** (*« emmène-moi dans ma chambre »*, *« ouvre la table lumineuse »*, *« passe chez Dark Kami »*, *« montre le château »*).
-     - **Recherche & conseil professionnel ciblé** (studios d'animation 2D, cutout, layout, storyboard, Toon Boom Harmony, Moho, villes, salaires, offres récentes du catalogue réel).
-2. **Mémoire Persistante Contrôlable (`KamiMemoryVault`)** :
-   - Stockage local structuré (`localStorage` versionné et isolé par compagnon + mémoire partagée du Château) : préférences exprimées par Joanna, sujets marquants récents, humeur/relationnel, derniers studios ou villes évoqués, compteur de rencontres.
-   - **Contrôle transparent & souverain par Joanna** : panneau/commandes permettant d'inspecter ce que la planète retient, d'oublier un souvenir précis ou de réinitialiser intégralement la mémoire en un geste.
-3. **Moteur d'Incarnation Duale (Persona, Émotion, Voix & Regard)** :
-   - **Planète Kami (Lumière)** : féminine, douce, espiègle, kawaii, bienveillante ; prosodie vocale française claire et chaleureuse (banque audio existante `/audio/kami-voix/*` + synthèse vocale française nuancée Web Speech API synchronisée aux états émotionnels + micro-expressions visuelles, regard suivant l'attention, respiration lumineuse).
-   - **Dark Kami (Éclipse)** : masculin, blasé, sarcastique, tsundere attachant (fidèle à la Bible PR #97 et à l'esthétique Éclipse Noire PR #137), jamais horrifique, toujours kawaii malgré ses airs supérieurs ; timbre vocal grave/posé distinct, silences expressifs, soupirs, détournement du regard quand il aide Joanna « par pure charité cosmique ».
+1. **Autonomie d'hébergement totale** : Le moteur conversationnel V2 et le moteur cinématographique fonctionnent 100 % côté client/statique sur l'hébergement réel de KAMI (`jaune.lol`), sans dépendre ni du PC local utilisé pour les rendus Blender/FFmpeg, ni de l'abonnement Antigravity, ni d'aucun service payant externe.
+2. **Zéro secret exposé** : Aucune clé API dans le code public ; le coffre `memoire-planetes.ts` embarque un bloqueur lexical (`contientDonneeSensible`) qui refuse d'enregistrer en `localStorage` tout mot de passe, jeton API ou coordonnée bancaire.
+3. **Préservation absolue (Acte V)** : Le catalogue `offres.json`, le lot `prospecteur_lot_revue.json`, les connecteurs `source/collector/` et les flux de candidature manuelle de la Chambre de Joanna sont strictement intacts.
 
 ---
 
-## 3. Acte II — Architecture du Moteur Cinématographique des Passages
+## 2. Acte I — Cerveau Conversationnel Dual & Mémoire Souveraine
 
-1. **Moteur Réutilisable (`PassageCinematiqueEngine`)** :
-   - Intercepte l'entrée dans les pièces depuis le Château de papier sans casser la navigation directe ni l'état React.
-   - Registre déclaratif des passages par destination (`chambre`, `offres` / observatoire, `table-lumineuse` / atelier, `dark-kami`, `salaires` / constellation...).
-   - **Raccord organique (Seamless Dissolve)** : approche visuelle → franchissement du seuil lumineux → fondu croisé géométrique et chromatique direct dans l'interface interactive pré-montée en arrière-plan (zéro écran noir, zéro coupure brutale).
-2. **Respect de l'Expérience Utilisateur & Mobile** :
-   - **Visite initiale vs visites répétées** : traversée complète lors de la première entrée de session, transition condensée ultra-fluide lors des passages répétés (avec option pour rejouer la traversée complète).
-   - **Contrôle total** : bouton **« Passer »** immédiat (`Échap` / tap / clic), annulation propre en cas de changement de destination, respect automatique de `prefers-reduced-motion` et du mode Sobriété, préchargement non-bloquant et repli instantané (< 150 ms) si un média vidéo/séquence est indisponible ou lent sur réseau mobile.
+### Modules Livrés
+- `source/shared/renaissance/memoire-planetes.ts` :
+  - Coffre `localStorage` versionné (`kami-incarnation-memoire-v1`) partagé entre **Planète Kami** et **Dark Kami**, avec repli mémoire transparent si le stockage navigateur est restreint.
+  - Détection de commandes naturelles (`detecterCommandeMemoire` : mémoriser une préférence de ville/studio/contrat/logiciel, consulter ce qui est retenu, oublier un souvenir ou tout effacer).
+  - Enrichissement contextuel doux (`enrichirDemandeAvecMemoire`) lors des demandes ouvertes (*« Tu as des pistes pour moi ? »*) sans écraser un critère explicite du tour courant.
+  - Persistance multi-sessions des fils de discussion (`lireFilPlanetePersistant` / `ecrireFilPlanetePersistant`).
+- `source/shared/renaissance/cerveau-kami.ts` :
+  - État discursif multi-tours `EtatDiscoursKami` conservant la liste d'offres active (`conserverListeDiscours: true`) à travers les zooms anaphoriques (*« parle-moi de la première »* → *« et la deuxième ? »* → *« j'hésite entre les deux »*).
+  - Priorité donnée aux intentions sociales, à l'humour, au rappel immédiat du fil (*« tu te souviens de ce que je viens de te dire ? »*), au changement de sujet (*« changeons de sujet »* active `enPauseBoulot`), à la règle sacrée de non-candidature automatique et aux questions ambiguës sans antécédent (*« et là-bas ? »* demande une clarification naturelle au lieu de lancer une recherche arbitraire).
+  - Détection d'intentions de déplacement (`navigationChateau: NavigationChateauSuggeree`) reliée directement au moteur cinématographique de l'Acte II.
+- `source/client/src/renaissance/CarnetMemoirePlanete.tsx` + `carnet-memoire.css` :
+  - Tiroir interactif accessible depuis les deux planètes (`✿ Mémoire` / `🧠 Mémoire`) permettant d'ajouter des préférences en un clic, d'exporter ses souvenirs en JSON, d'en retirer un ou de tout purger.
+- `source/client/src/components/PlaneteKami.tsx` & `source/client/src/renaissance/DarkKamiScene.tsx` :
+  - **Planète Kami** : connexion temps réel des 6 émotions de `VISAGES_KAMI` dans le rendu Canvas 2D (`dessinerVisage` : inclinaison des sourcils, échelle pupillaire, rougeur kawaii, direction du regard et synchronisation labiale parlée ou silencieuse) + détection hors-ligne.
+  - **Dark Kami** : fusion de l'observatoire *Éclipse Noire* (PR #137), des bottes cartoon éphémères du coup de pied d'entrée (Bible PR #97), de la dictée vocale navigateur (`🎤`), du fil persistant déroulant et de la mémoire partagée avec répliques tsundere dédiées.
 
-*(Ce document sera enrichi avec les diagrammes de flux précis et les chemins des modules créés au fil des Actes I et II.)*
+---
+
+## 3. Acte II — Forge Locale Blender 5.1.2 & Moteur des Passages du Château
+
+### Chaîne de Production Locale Reproductible
+- `source/scripts/forge_passages_blender.py` :
+  - Génère en mode headless sous **Blender 5.1.2 EEVEE** (`960x540` @ 24 ips, exposition `-0.35`, clair-obscur washi sans saturation blanche) 5 traversées architecturales intérieures propres à chaque porte :
+    - `chambre` : arche rose-acajou, lucioles chaudes et **Clé dorée en origami de Joanna** pivotant devant le seuil.
+    - `atelier` : barre à tenons d'animatrice et feuilles cellulo 24 ips qui s'ouvrent de part et d'autre de la table lumineuse.
+    - `vigie` : couloir bleu-nuit et astrolabe orbital à 3 anneaux de laiton tournants.
+    - `mur` : galerie scénique violette à cadres d'œuvres suspendus.
+    - `observatoire` : mobile céleste d'astres dorés sous coupole nocturne.
+- `source/scripts/forge_passages_chateau.py` :
+  - Découpe et étalonne les plans **Higgsfield 1080p24** (`v-chateau-entree.mp4`, `v-chateau-portes.mp4`, `v-chateau-dessus.mp4`), les fond par `xfade=transition=fade` avec les séquences 3D Blender, encode 5 MP4 H.264 `faststart` (`232–278 Ko`) et 5 affiches `.webp` (`10–15 Ko`) dans `source/client/public/media/passages/` accompagnés de `manifest.json` (empreintes SHA-256).
+
+### Moteur d'Exécution Client
+- `source/shared/renaissance/passages-chateau.ts` :
+  - Registre typé `PASSAGES_CHATEAU` des 5 portes (`chambre`, `atelier`, `vigie`, `mur`, `observatoire`).
+  - Résolveur `resoudrePlanPassage()` combinant mémoire de session (`sessionStorage` : visite initiale en mode `complet` ~2,65 s, visites suivantes automatiquement condensées en mode `court` ~1,1 s à partir de `repeatStartSec`), préférence durable (`localStorage` : `auto` | `complet` | `court` | `direct`), et détection système (`prefers-reduced-motion: reduce` et `navigator.connection.saveData`).
+  - Préchargeur idempotent `prechargerPassageChateau()` déclenché au survol ou au focus des portes.
+- `source/client/src/renaissance/PassageChateauOverlay.tsx` + `passage-chateau.css` :
+  - `App.tsx` monte immédiatement la route cible (`#chambre`, `#atelier/table`, `#offres`, `#atelier`, `#univers-atelier`) **sous** le portail vidéo/washi ; durant les dernières `480 ms`, `.est-dissolution` dilate optiquement l'arche du seuil (`scale(1.14)` + fondu d'opacité) pour révéler l'interface déjà vivante sans écran noir ni saut de mise en page.
+  - Contrôles complets : `Passer ⇥` (0 ms) + touche `Échap`, pilules de bifurcation immédiate vers les 4 autres portes en plein vol, bascule de mode d'animation, bouton `🎬 Entrée complète` lors d'un retour condensé, et repli optique instantané (`.est-repli-optique`) sur événement `error` du flux vidéo.
