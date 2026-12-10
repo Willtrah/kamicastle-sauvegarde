@@ -68,3 +68,17 @@ npm run build
 
 1. Examiner la Draft PR **[#138](https://github.com/Willtrah/kamicastle-site/pull/138)** et les captures de [`preuves/`](./preuves/).
 2. *(Optionnel / Future BÊTA)* : Prolonger l'exploration vers la Grande Bibliothèque immersive en 3D (réservée à la BÊTA conformément au mandat) ou brancher une passerelle LLM serveur optionnelle derrière `planete/api.php` tout en conservant le Cerveau V2 souverain comme moteur autonome sans coût.
+
+
+---
+
+## 5. Extension Souveraine V2.1 — Signature d'Accueil « Château Vivant » & Voix 100 % Neurale de Dark Kami
+
+Suite au retour direct de Nova V sur le rendu live :
+1. **Élimination définitive de la voix SAPI5 robotique de Dark Kami** :
+   - Cause racine identifiée : `voix-kami.ts` filtrait `v.localService === true`, bloquant toutes les voix neurales du navigateur et rabattant Dark Kami sur `Microsoft Hortense / Paul Desktop` (voix SAPI5 Windows 2010).
+   - Solution souveraine livrée : forge locale de **34 fichiers MP3 100 % neuraux studio masculins (`fr-FR-RemyMultilingualNeural` -4% -6Hz, égalisés via FFmpeg)** dans `source/client/public/audio/dark-voix/*.mp3` (+ 2 répliques `fr-FR-EloiseNeural` pour Planète Kami), lus automatiquement à chaque interaction de Dark Kami (`🎬 Premier contact`, `🚪 Porte Interdite`, compliments, sieste, discussion libre, passages du Château) et déblocage prioritaire des voix `Natural / Neural` dans le navigateur.
+2. **Trône d'Accueil `🏰 Château Vivant` (`TroneChateauVivant.tsx`)** :
+   - Érigé en scène maîtresse par défaut dès l'ouverture de `kamicastle.art` (`sceneMode = 'chateau-vivant'`, avec `✿ Planète Kami` désormais toujours visible en 1 clic dans la barre de scènes).
+   - Réunit la vidéo nocturne vivante du Château de papier (`chateau-vivant-loop.mp4`, `99.1 Ko`) et ses 5 portes cinématographiques cliquables, les deux planètes face à face, la **Joute Vocale en direct `⚔️ Kami × Dark Kami`** (dialogue croisé à deux vraies voix neurales), et une barre de conversation directe.
+   - Preuve visuelle : [`preuves/06_trone_chateau_vivant_accueil.png`](./preuves/06_trone_chateau_vivant_accueil.png).
