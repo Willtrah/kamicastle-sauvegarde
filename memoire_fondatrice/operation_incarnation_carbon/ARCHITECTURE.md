@@ -1,6 +1,6 @@
 # ARCHITECTURE TECHNIQUE FINALE — OPÉRATION INCARNATION
 
-> Architecture livrée et vérifiée par **Carbon** sur `Willtrah/kamicastle-site` (branche `feat/carbon-operation-incarnation`, SHA `706a668d5ff29cd7437e0654ad9999c75db72060`).
+> Architecture livrée et vérifiée par **Carbon** sur `Willtrah/kamicastle-site` (branche `feat/carbon-operation-incarnation`, SHA `969fb9431f8a94f5c84eeae052f0da732519be53`).
 
 ---
 

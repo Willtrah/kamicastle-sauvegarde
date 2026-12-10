@@ -1,6 +1,6 @@
 # REGISTRE DES TESTS & ÉPREUVES DE VÉRITÉ — OPÉRATION INCARNATION
 
-> Toutes les épreuves exigées par les Actes I, II, V et VII ont été exécutées et validées à 100 % sur le commit **`706a668d5ff29cd7437e0654ad9999c75db72060`** (`feat/carbon-operation-incarnation`).
+> Toutes les épreuves exigées par les Actes I, II, V et VII ont été exécutées et validées à 100 % sur le commit **`969fb9431f8a94f5c84eeae052f0da732519be53`** (`feat/carbon-operation-incarnation`).
 
 ---
 

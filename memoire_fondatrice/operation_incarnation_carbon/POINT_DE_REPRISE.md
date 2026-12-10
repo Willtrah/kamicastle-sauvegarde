@@ -10,7 +10,7 @@
 - **Dépôt Code Source** : [`Willtrah/kamicastle-site`](https://github.com/Willtrah/kamicastle-site)
   - **Branche officielle** : [`feat/carbon-operation-incarnation`](https://github.com/Willtrah/kamicastle-site/tree/feat/carbon-operation-incarnation)
   - **Draft PR** : **[#138](https://github.com/Willtrah/kamicastle-site/pull/138)** (*aucune fusion dans `main`, aucun déploiement en production — en attente de validation par Nova V*)
-  - **Dernier SHA distant vérifié (`git ls-remote`)** : **`706a668d5ff29cd7437e0654ad9999c75db72060`** ([lien direct commit Acte II](https://github.com/Willtrah/kamicastle-site/commit/706a668d5ff29cd7437e0654ad9999c75db72060), succédant à l'Acte I [`253196f9ff9ea0796fe0f187870b039b7f7c6e6e`](https://github.com/Willtrah/kamicastle-site/commit/253196f9ff9ea0796fe0f187870b039b7f7c6e6e))
+  - **Dernier SHA distant vérifié (`git ls-remote`)** : **`969fb9431f8a94f5c84eeae052f0da732519be53`** ([lien direct commit final](https://github.com/Willtrah/kamicastle-site/commit/969fb9431f8a94f5c84eeae052f0da732519be53), succédant à l'Acte II [`706a668d5ff29cd7437e0654ad9999c75db72060`](https://github.com/Willtrah/kamicastle-site/commit/706a668d5ff29cd7437e0654ad9999c75db72060) et à l'Acte I [`253196f9ff9ea0796fe0f187870b039b7f7c6e6e`](https://github.com/Willtrah/kamicastle-site/commit/253196f9ff9ea0796fe0f187870b039b7f7c6e6e))
 - **Dépôt Mémoire & Coffre Permanent** : [`Willtrah/kamicastle-sauvegarde`](https://github.com/Willtrah/kamicastle-sauvegarde)
   - **Branche officielle** : [`archives/carbon-operation-incarnation`](https://github.com/Willtrah/kamicastle-sauvegarde/tree/archives/carbon-operation-incarnation)
   - **Draft PR** : **[#16](https://github.com/Willtrah/kamicastle-sauvegarde/pull/16)**

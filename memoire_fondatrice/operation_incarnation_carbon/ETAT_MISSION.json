@@ -10,7 +10,8 @@
       "branche": "feat/carbon-operation-incarnation",
       "draft_pr": "https://github.com/Willtrah/kamicastle-site/pull/138",
       "sha_acte_1": "253196f9ff9ea0796fe0f187870b039b7f7c6e6e",
-      "dernier_sha_final": "706a668d5ff29cd7437e0654ad9999c75db72060"
+      "sha_acte_2": "706a668d5ff29cd7437e0654ad9999c75db72060",
+      "dernier_sha_final": "969fb9431f8a94f5c84eeae052f0da732519be53"
     },
     "memoire_permanente": {
       "repo": "Willtrah/kamicastle-sauvegarde",

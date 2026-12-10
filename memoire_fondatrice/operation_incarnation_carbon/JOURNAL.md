@@ -50,4 +50,4 @@
   - `npx tsc --noEmit` : **0 erreur**.
   - `npm run build` (`vite build`) : **succès en 5,68 s**.
   - Capture sur le build de production (`vite preview` + Chrome headless Playwright) des preuves desktop (`1440x900`) et mobile (`390x844`) dans `preuves/`.
-- Publication GitHub de l'Acte II sur `Willtrah/kamicastle-site` (`feat/carbon-operation-incarnation` · SHA vérifié **`706a668d5ff29cd7437e0654ad9999c75db72060`**) et scellement final du coffre dans `Willtrah/kamicastle-sauvegarde` (`archives/carbon-operation-incarnation`).
+- Publication GitHub de l'Acte II, du correctif CSS `container-type: inline-size` de Dark Kami sur bureau (détecté lors de l'audit visuel Chrome `1440x900`) et du rappel mémoriel naturel sur `Willtrah/kamicastle-site` (`feat/carbon-operation-incarnation` · SHA vérifié **`969fb9431f8a94f5c84eeae052f0da732519be53`**) et scellement final du coffre dans `Willtrah/kamicastle-sauvegarde` (`archives/carbon-operation-incarnation`).
