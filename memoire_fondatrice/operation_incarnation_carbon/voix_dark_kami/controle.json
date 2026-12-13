@@ -1,0 +1,444 @@
+{
+  "prises": [
+    {
+      "fichier": "ambigu.mp3",
+      "sha256": "5c1aec9db42e3346aa1920c16ee17decc9ff386319f5d2aea3c9f0c3de9478c5",
+      "octets": 35324,
+      "duree_ms": 3455,
+      "LUFS": -17.51,
+      "dBTP": -2.89
+    },
+    {
+      "fichier": "arrivee-1.mp3",
+      "sha256": "becce1d01f4aa1ff832a8c408062d7504d2b5027eabe1e71db043158293de5f0",
+      "octets": 30284,
+      "duree_ms": 2947,
+      "LUFS": -20.8,
+      "dBTP": -3.07
+    },
+    {
+      "fichier": "arrivee-2.mp3",
+      "sha256": "7af63cdf989d16795deb09caffda9792997333cd452c066971420e52acca5594",
+      "octets": 20924,
+      "duree_ms": 2012,
+      "LUFS": -22.52,
+      "dBTP": -2.95
+    },
+    {
+      "fichier": "au-revoir-bis.mp3",
+      "sha256": "3cd626526b5728ffbf25beb6fcc083444a35f28674bb1d19224fb22fcd589f33",
+      "octets": 25244,
+      "duree_ms": 2434,
+      "LUFS": -22.07,
+      "dBTP": -3.03
+    },
+    {
+      "fichier": "au-revoir.mp3",
+      "sha256": "703905d36ada2756c504267669d4cd4fb7f79c7b4c29f3a3e20eb6de6c1b421c",
+      "octets": 33404,
+      "duree_ms": 3255,
+      "LUFS": -18.42,
+      "dBTP": -2.9
+    },
+    {
+      "fichier": "bravo.mp3",
+      "sha256": "270c5d18bc0146d033df3184511e65e52cf8c9fba487cc928432d620c4ed2f75",
+      "octets": 41804,
+      "duree_ms": 4084,
+      "LUFS": -18.08,
+      "dBTP": -2.86
+    },
+    {
+      "fichier": "clin.mp3",
+      "sha256": "02b91cf65ff93b8eb8b4ef57b5f5f9763b2d73ed2d7e221695b6b59be30b0042",
+      "octets": 31004,
+      "duree_ms": 3015,
+      "LUFS": -18.91,
+      "dBTP": -2.77
+    },
+    {
+      "fichier": "compliment-1.mp3",
+      "sha256": "4c7c8e1bafb5fe47e1e190059de213b7386cab33e154289622aff1921d2ec41c",
+      "octets": 40604,
+      "duree_ms": 3979,
+      "LUFS": -17.68,
+      "dBTP": -2.89
+    },
+    {
+      "fichier": "compliment-2.mp3",
+      "sha256": "b37a60baeee57d3fb826964b029d3d1cd3c0294e8f3cc65e400b81f8dda40fa7",
+      "octets": 30764,
+      "duree_ms": 2992,
+      "LUFS": -19.96,
+      "dBTP": -2.91
+    },
+    {
+      "fichier": "crayon-cv.mp3",
+      "sha256": "30c3db4d40f71b186851b0315c7b323d7592ee1aedfccf195c6b8b2f5ed0ec68",
+      "octets": 30524,
+      "duree_ms": 2955,
+      "LUFS": -19.66,
+      "dBTP": -2.99
+    },
+    {
+      "fichier": "duel-dark-1.mp3",
+      "sha256": "373560a248217b615da95338aba517f9a001c94f0c1f4a2ce8136a67f6f0d0e7",
+      "octets": 36044,
+      "duree_ms": 3518,
+      "LUFS": -18.37,
+      "dBTP": -2.85
+    },
+    {
+      "fichier": "duel-dark-2.mp3",
+      "sha256": "f9e849d0c39d1c04b3ccc99c791715ae10661cb2135b09b35d3d8999f5c91249",
+      "octets": 48044,
+      "duree_ms": 4708,
+      "LUFS": -18.5,
+      "dBTP": -2.8
+    },
+    {
+      "fichier": "ecoute.mp3",
+      "sha256": "70a6724a218d57c1efb11f8abba9e1c1a2dc3b8cd7accbcfb8eff8c2db280db5",
+      "octets": 26204,
+      "duree_ms": 2533,
+      "LUFS": -21.37,
+      "dBTP": -2.97
+    },
+    {
+      "fichier": "entretien-bis.mp3",
+      "sha256": "d77691f2340b187fe50229e49eb067cbb1baaedcf07ecabc9295e5d7fec98f1e",
+      "octets": 43724,
+      "duree_ms": 4293,
+      "LUFS": -18.44,
+      "dBTP": -2.81
+    },
+    {
+      "fichier": "entretien-bravo.mp3",
+      "sha256": "bfdcf2c98896b887b3ef9a2237b92219f0128b9375842f43674151f2e71e85a5",
+      "octets": 41084,
+      "duree_ms": 4020,
+      "LUFS": -18.9,
+      "dBTP": -2.65
+    },
+    {
+      "fichier": "fuite-valise.mp3",
+      "sha256": "4dd10883bf8638fb6ba5bf8d4e0152e22c55efd1e30981d34e3f1fad500c0fb4",
+      "octets": 18764,
+      "duree_ms": 1790,
+      "LUFS": -20.16,
+      "dBTP": -2.96
+    },
+    {
+      "fichier": "humour-bis.mp3",
+      "sha256": "e5e272a63473bb89f34550109f719c26915d346c9ff1870d8f4d1056b977fc99",
+      "octets": 47084,
+      "duree_ms": 4621,
+      "LUFS": -18.04,
+      "dBTP": -2.9
+    },
+    {
+      "fichier": "humour.mp3",
+      "sha256": "639221de205ad87f4853cb89857dbd6e39f4c171559c59645bfaff32f6f91111",
+      "octets": 35804,
+      "duree_ms": 3503,
+      "LUFS": -18.0,
+      "dBTP": -2.8
+    },
+    {
+      "fichier": "identite-bis.mp3",
+      "sha256": "bcdae8d2f757d77014336d6e50f9f603a9058082dabf4434d4f6db9ff2f950a9",
+      "octets": 46124,
+      "duree_ms": 4521,
+      "LUFS": -18.05,
+      "dBTP": -2.45
+    },
+    {
+      "fichier": "identite.mp3",
+      "sha256": "8f727a9c8ea5d014df488642677cfadf9a1c31293ea6aa74f6b12102d16c5508",
+      "octets": 53324,
+      "duree_ms": 5236,
+      "LUFS": -19.58,
+      "dBTP": -2.85
+    },
+    {
+      "fichier": "jaloux-bis.mp3",
+      "sha256": "4d5823ed3e42e19d8ec0d9679316ad1b11b589d72a100b843700b4c618112e6b",
+      "octets": 35084,
+      "duree_ms": 3420,
+      "LUFS": -18.36,
+      "dBTP": -2.79
+    },
+    {
+      "fichier": "jaloux.mp3",
+      "sha256": "8b1ecaed02066292446c8cf8a272215cb2f6487749e0782d0c9cf3e26e18d539",
+      "octets": 39644,
+      "duree_ms": 3866,
+      "LUFS": -17.95,
+      "dBTP": -2.92
+    },
+    {
+      "fichier": "memoire-lecture.mp3",
+      "sha256": "ef3d90b847414f8c2b12289ede0fa42513d9290977b1d7733f24802d5d27c959",
+      "octets": 17324,
+      "duree_ms": 1642,
+      "LUFS": -20.12,
+      "dBTP": -2.99
+    },
+    {
+      "fichier": "memoire-note.mp3",
+      "sha256": "33bc566e13eb629e3de0e7e7c9593339ea1c47a46fd0f81c02d9e477df3da910",
+      "octets": 30764,
+      "duree_ms": 2981,
+      "LUFS": -22.3,
+      "dBTP": -3.05
+    },
+    {
+      "fichier": "memoire-oubli.mp3",
+      "sha256": "2c149887b3d01635567b3de08b0ecc328c6e1d47852b89fac664d89e961bab19",
+      "octets": 19244,
+      "duree_ms": 1848,
+      "LUFS": -20.48,
+      "dBTP": -2.99
+    },
+    {
+      "fichier": "memoire-vide.mp3",
+      "sha256": "5c0705332bdc1a5e50b76b93fd2fb500ef8e202c5bf515c518ca09c3d06fb46a",
+      "octets": 20204,
+      "duree_ms": 1924,
+      "LUFS": -19.49,
+      "dBTP": -2.97
+    },
+    {
+      "fichier": "merci-bis.mp3",
+      "sha256": "4a85cefaff9d37ba20d573cf809f4e5cf2f82b12b5e2dfc0083d3219dde4de88",
+      "octets": 30524,
+      "duree_ms": 2955,
+      "LUFS": -22.63,
+      "dBTP": -2.95
+    },
+    {
+      "fichier": "merci.mp3",
+      "sha256": "d6bad1da4f482eb84131047c0b2d1bd77c9a4e2cee01bd92e690954980b9b47a",
+      "octets": 35324,
+      "duree_ms": 3434,
+      "LUFS": -18.02,
+      "dBTP": -2.84
+    },
+    {
+      "fichier": "passage-atelier.mp3",
+      "sha256": "2012190fd5db83c92cf0486ca4b96e3017fb222eb4ba5ef8f19fdd49b07f977f",
+      "octets": 29084,
+      "duree_ms": 2810,
+      "LUFS": -20.56,
+      "dBTP": -2.95
+    },
+    {
+      "fichier": "passage-chambre.mp3",
+      "sha256": "8d0d2eb3f6e06ccb9fd0997aa6b1623369a40b3dea8da547a8bcf39e3153ad42",
+      "octets": 38924,
+      "duree_ms": 3809,
+      "LUFS": -19.45,
+      "dBTP": -2.81
+    },
+    {
+      "fichier": "passage-chateau.mp3",
+      "sha256": "930b5e3993f7ff8c37540f8d6bc4e58488400a97c15e54e7718d15cd129e23db",
+      "octets": 34844,
+      "duree_ms": 3398,
+      "LUFS": -18.23,
+      "dBTP": -2.77
+    },
+    {
+      "fichier": "pause-bis.mp3",
+      "sha256": "eb5c3b831a4a2e5a6ef42f3038d09a2277c8001d8550c6eb03afe7874ce1f2ca",
+      "octets": 30524,
+      "duree_ms": 2958,
+      "LUFS": -20.32,
+      "dBTP": -2.96
+    },
+    {
+      "fichier": "pause-boulot.mp3",
+      "sha256": "bdfa82ea2f6db199f321599b38efebac72e75cea271aaf0798089e224d1a5974",
+      "octets": 25724,
+      "duree_ms": 2474,
+      "LUFS": -22.47,
+      "dBTP": -2.98
+    },
+    {
+      "fichier": "porte-marche.mp3",
+      "sha256": "61d05ad54f2196e5bcca8911d77e82fa34786dcd294376bf4288812e2a6d0094",
+      "octets": 43004,
+      "duree_ms": 4215,
+      "LUFS": -18.83,
+      "dBTP": -2.85
+    },
+    {
+      "fichier": "porte-partir.mp3",
+      "sha256": "2d15157283a4231378ac5bbba3db1c182d17bbb24ba45c7fdb876fb38be81110",
+      "octets": 34604,
+      "duree_ms": 3362,
+      "LUFS": -19.0,
+      "dBTP": -2.83
+    },
+    {
+      "fichier": "porte-poignee.mp3",
+      "sha256": "2cf4d5ed3fc642d9147cced08c215ea64ca4f5356d7ff8ca6781bcf9a923bdea",
+      "octets": 36284,
+      "duree_ms": 3537,
+      "LUFS": -18.36,
+      "dBTP": -2.81
+    },
+    {
+      "fichier": "porte-toc-1.mp3",
+      "sha256": "3aed8342ee80944e05709487b2ac11b18959bdab65b261bad565ab1741cc5ea1",
+      "octets": 40604,
+      "duree_ms": 3977,
+      "LUFS": -18.73,
+      "dBTP": -2.88
+    },
+    {
+      "fichier": "porte-toc-2.mp3",
+      "sha256": "abc515dbe54b6849a57c0e140624eca6971eab8157c275f648ed1529d4e57c38",
+      "octets": 36284,
+      "duree_ms": 3546,
+      "LUFS": -18.2,
+      "dBTP": -2.93
+    },
+    {
+      "fichier": "regle-sacree.mp3",
+      "sha256": "8e4f636c483b27f5bba2d2af46dac1a91a251a4fccb3e8435d7790de2ea995ac",
+      "octets": 46124,
+      "duree_ms": 4525,
+      "LUFS": -18.05,
+      "dBTP": -2.87
+    },
+    {
+      "fichier": "retour-teleporte.mp3",
+      "sha256": "7a04f92c47709b176db0d6a5d29937fc33960ef42d7428468aca51fa215579db",
+      "octets": 25004,
+      "duree_ms": 2413,
+      "LUFS": -20.08,
+      "dBTP": -2.99
+    },
+    {
+      "fichier": "reveil.mp3",
+      "sha256": "d5a7689c1980ac575824de1986e314cb14cc642167e3d945cb31951a6cdb47f5",
+      "octets": 27884,
+      "duree_ms": 2710,
+      "LUFS": -22.44,
+      "dBTP": -2.95
+    },
+    {
+      "fichier": "salut-bis.mp3",
+      "sha256": "5f8acefbb7ec6a18d997ffec26044e52297f67f0ae718f3dbb0316aaa4694e28",
+      "octets": 32444,
+      "duree_ms": 3158,
+      "LUFS": -19.02,
+      "dBTP": -2.83
+    },
+    {
+      "fichier": "salut.mp3",
+      "sha256": "2f1e0e187c2776a7266021f252095011aab2d5325b59ad9f74dd4fc237d11330",
+      "octets": 29564,
+      "duree_ms": 2861,
+      "LUFS": -20.58,
+      "dBTP": -2.96
+    },
+    {
+      "fichier": "sieste.mp3",
+      "sha256": "3a0e98fef3073ae47aef1102c539edc4c4d0c89180e5f121e691b5d35d4712b6",
+      "octets": 27884,
+      "duree_ms": 2710,
+      "LUFS": -20.74,
+      "dBTP": -2.96
+    },
+    {
+      "fichier": "soutien-bis.mp3",
+      "sha256": "e7b9b1612b7172b63ca9c78ce1a7e78a5990b47e1c5b0a6b9455ba9daee8db97",
+      "octets": 30764,
+      "duree_ms": 2989,
+      "LUFS": -22.52,
+      "dBTP": -2.88
+    },
+    {
+      "fichier": "soutien.mp3",
+      "sha256": "2d4b0e74bff6b075c66e298b2e2e08b980ad1e5161b75c9f27c9602df1fd7c71",
+      "octets": 28364,
+      "duree_ms": 2757,
+      "LUFS": -20.89,
+      "dBTP": -2.96
+    },
+    {
+      "fichier": "studio-cutout.mp3",
+      "sha256": "de67f7b8b5ed1200460cd1912fd1a8ca7a5f887e5385f2251dc6fdf4f1f02392",
+      "octets": 22844,
+      "duree_ms": 2205,
+      "LUFS": -21.92,
+      "dBTP": -2.84
+    },
+    {
+      "fichier": "studio-france.mp3",
+      "sha256": "f11ec3c4b8bbf95eb88c46905179633fa196c658370b4cbd8e9c3279b562b21d",
+      "octets": 19964,
+      "duree_ms": 1903,
+      "LUFS": -22.49,
+      "dBTP": -2.89
+    },
+    {
+      "fichier": "studio-layout.mp3",
+      "sha256": "ba0d647637f4b647a68f1b8f4a311cc38d261073f785893d4d3aa753b381d35f",
+      "octets": 19724,
+      "duree_ms": 1878,
+      "LUFS": -19.99,
+      "dBTP": -2.98
+    },
+    {
+      "fichier": "studio-mapping.mp3",
+      "sha256": "324a4afa927413b571fe1aec0ac80535b04a2d232b89dab13a2d403bf5031f30",
+      "octets": 16844,
+      "duree_ms": 1586,
+      "LUFS": -21.75,
+      "dBTP": -3.1
+    },
+    {
+      "fichier": "studio-teletravail.mp3",
+      "sha256": "edea7524398352b7a9a6c8eac24b2c91f3cec9b5c045931077c900479762e6f5",
+      "octets": 19004,
+      "duree_ms": 1809,
+      "LUFS": -21.39,
+      "dBTP": -2.9
+    },
+    {
+      "fichier": "trouve-exact.mp3",
+      "sha256": "5fee4f16b4219cc6b355d871ba24477720d910c96dadf4951de539324867b329",
+      "octets": 21644,
+      "duree_ms": 2086,
+      "LUFS": -19.17,
+      "dBTP": -2.94
+    },
+    {
+      "fichier": "trouve-proche.mp3",
+      "sha256": "25806dcc5c902095d1554f27ff5b5fdc155d1d46d983b86dfd28e9e58ea51d91",
+      "octets": 31724,
+      "duree_ms": 3085,
+      "LUFS": -18.22,
+      "dBTP": -2.9
+    },
+    {
+      "fichier": "trouve-vide.mp3",
+      "sha256": "50654499942f886b308d2f391e221bf9790a5bc2123a356243254e1057ea7129",
+      "octets": 28124,
+      "duree_ms": 2726,
+      "LUFS": -21.66,
+      "dBTP": -2.96
+    }
+  ],
+  "montage": {
+    "fichier": "Dark-Kami.mp3",
+    "sha256": "f4f10fabf751105daf24d5460c313114a360913384337c026e1f84260f550e0e",
+    "octets": 278898,
+    "duree_ms": 23142,
+    "LUFS": -19.4,
+    "dBTP": -2.85
+  }
+}
