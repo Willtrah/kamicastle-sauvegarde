@@ -6,6 +6,10 @@ Cet index et cette cartographie sont conçus spécifiquement pour toutes les Int
 
 ---
 
+## Observatoire de poche · 14 décembre 2026
+
+[Refonte mobile de Kami Castle](./memoire_fondatrice/observatoire_de_poche/README.md) · Cinq portes séparées, illustration, veille, cache de scores, code et captures de référence. [PR du site nº 141](https://github.com/Willtrah/kamicastle-site/pull/141).
+
 ## ⚡️ Résolution des Contraintes Techniques
 1. **Contrainte GitHub (< 100 Mio)** : Aucun fichier du dépôt ne dépasse 15 Mo. Les archives et dépendances binaires volumineuses ont été décantées, purgées des caches et sécurisées en local.
 2. **Contrainte Context Window / LLM (< 1 Mo - *"Text file size exceeds 1MB limit"*)** : Toutes les discussions mères et archives volumineuses ont été **fragmentées en sous-fichiers de 250 à 350 Ko** maximum avec en-têtes et sommaires, garantissant une lecture fluide et instantanée par n'importe quel modèle IA.
