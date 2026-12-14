@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-14T13:07:07.493Z",
+  "resultats": [
+    {
+      "theme": "light",
+      "route": "",
+      "blocage": 2967.5,
+      "performance": 70,
+      "accessibilite": 100,
+      "bonnesPratiques": 96,
+      "cls": 0.001622342046773951,
+      "lcp": 1792.5
+    },
+    {
+      "theme": "dark",
+      "route": "",
+      "blocage": 2760,
+      "performance": 70,
+      "accessibilite": 100,
+      "bonnesPratiques": 96,
+      "cls": 0.001622342046773951,
+      "lcp": 1684.5
+    }
+  ]
+}
