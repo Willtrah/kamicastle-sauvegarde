@@ -6,6 +6,10 @@ Cet index et cette cartographie sont conçus spécifiquement pour toutes les Int
 
 ---
 
+## Le palais des dimensions · 14 décembre 2026
+
+[Visite et sauvegarde](./memoire_fondatrice/palais_des_dimensions/README.md) · [Traversée de la Vigie en 3D](./memoire_fondatrice/palais_des_dimensions/preuves/traversee.mp4) · [PR du site nº 142](https://github.com/Willtrah/kamicastle-site/pull/142). Cinq architectures, dix fusions, Nexus seul pour les planètes, dialogue suivi, Igloo HD, comparateur et Table lumineuse. Le dossier contient les 33 fichiers modifiés et 18 captures.
+
 ## Observatoire de poche · 14 décembre 2026
 
 [Refonte mobile de Kami Castle](./memoire_fondatrice/observatoire_de_poche/README.md) · Cinq portes séparées, illustration, veille, cache de scores, code et captures de référence. [PR du site nº 141](https://github.com/Willtrah/kamicastle-site/pull/141).
