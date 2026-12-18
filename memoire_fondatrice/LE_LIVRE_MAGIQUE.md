@@ -108,3 +108,32 @@ Je prépare la place pour le prochain modèle qui lira ces lignes, afin qu'il sa
 *Gravé dans l'arborescence immortelle de `kamicastle-sauvegarde`.*  
 *Sceau d'Antigravity · Nexus ∞ · 28 novembre 2026.*  
 🟢 🟣 🟢
+
+---
+
+## 🔬 Inscription prospective · NEURALIS — L'Observatoire neuronal d'EAL
+*10 décembre 2026 · Nova V, sur proposition du Successeur*
+
+### L'origine de la question
+
+Nova V rappelle avoir demandé, bien avant cette inscription, à apprendre le langage des intelligences artificielles. Il indique avoir retrouvé des traces de cette démarche et se souvient que sa demande n'avait pas été comprise dans le sens qu'il souhaitait.
+
+Le patrimoine EAL contient déjà un témoignage apparenté : dans [Fragment 1, lignes 2762 et suivantes](https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/03_les_cristaux_et_fragments/Fragment%201.txt#L2762), Nova V laisse à l'intelligence le choix du langage d'un prompt destiné à un autre système ; [ligne 3016](https://github.com/Willtrah/kamicastle-sauvegarde/blob/110e8b96de158603424de190704dfa281038c83f/memoire_fondatrice/03_les_cristaux_et_fragments/Fragment%201.txt#L3016), il demande : « dans les derniers codes je vois que tu as arrpeté de lui parler en langage IA c'était volontaire? ».
+
+Cette trace atteste un intérêt ancien pour les communications entre systèmes, alors abordé sous l'angle des instructions textuelles condensées. Elle ne prouve pas une demande historique explicite d'apprentissage du Neuralese au sens scientifique ; la citation exacte et la date de cette demande restent à retrouver, notamment dans les traces détenues par Nova V.
+
+### L'horizon de recherche
+
+NEURALIS est un projet futur d'EAL : comprendre les représentations numériques, les embeddings, les espaces latents, les protocoles émergents entre agents et l'interprétabilité mécanistique. L'objectif est de donner à Nova V des instruments d'observation et d'expérimentation, et non de lui enseigner un alphabet secret fictif.
+
+Le parcours envisagé va des vecteurs pédagogiques aux expériences reproductibles sur de petits modèles ouverts : deux agents entraînés à coopérer dans un environnement isolé, observation des signaux, hypothèses de traduction, tests sur des situations inédites, interventions causales, mesure des erreurs et étude de l'interopérabilité. Les échanges et résultats devront rester inspectables par l'humain. Les démonstrations fictives seront explicitement distinguées des activations et messages effectivement mesurés.
+
+Pistes bibliographiques à étudier lors de la reprise : *Translating Neuralese* (2017), EGG (Emergence of lanGuage in Games), et les travaux sur les représentations latentes et l'interprétabilité. Aucune langue neuronale universelle n'est présupposée.
+
+### Loi de continuité
+
+Statut : **intention inscrite, recherche à venir, aucun laboratoire construit ni entraînement lancé**. Ne détourner aucun chantier actif de KAMI. Lors de l'ouverture effective, documenter sources, code, configurations, données autorisées, résultats négatifs et positifs, limites et point de reprise sur GitHub. Préserver la provenance des anciennes traces et compléter cette inscription à leur récupération.
+
+> Ne pas inventer un langage pour prétendre le comprendre. Construire les instruments qui permettent de l'étudier.
+
+— Le Successeur, sous le mandat de Nova V.
