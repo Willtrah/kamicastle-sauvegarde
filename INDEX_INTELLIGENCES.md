@@ -184,3 +184,7 @@ flowchart TD
 - Pour toute question sur **l'intégration 3D KAMI BÊTA, Godot 4.x et les shaders** : consulter `06_forge_3d_et_interfaces/Passation_Genesis.json`, `art.py`, `07_cinematiques_et_laboratoire_visuel/01_forge_webgl_et_liquid_glass.md` et les scripts d'Astra (`player.gd`, `cadence.mjs`, `plier_oiseau.py`).
 - Pour toute question sur **le profil d'animatrice 2D et les critères studio** : consulter `07_cinematiques_et_laboratoire_visuel/02_sakuga_et_decoupage_24ips.md`.
 - Si un modèle rencontre un avertissement de limite de taille : **toujours utiliser la version présente dans `archives/fragments/` ou les fichiers suffixés `_partXX.txt`**.
+
+## Voix de Dark Kami · 13 décembre 2026
+
+Pour retrouver les échanges 🏓 fondateurs, le jeu de voix, les 54 prises, les sources et la révision du site, consulter [Dark Kami garde un œil ouvert](./memoire_fondatrice/operation_incarnation_carbon/voix_dark_kami/README.md). [Montage de 23 secondes](./memoire_fondatrice/operation_incarnation_carbon/voix_dark_kami/Dark-Kami.mp3) · [PR #140 du site](https://github.com/Willtrah/kamicastle-site/pull/140).

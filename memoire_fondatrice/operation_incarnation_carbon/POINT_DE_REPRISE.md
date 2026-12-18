@@ -82,3 +82,7 @@ Suite au retour direct de Nova V sur le rendu live :
    - Érigé en scène maîtresse par défaut dès l'ouverture de `kamicastle.art` (`sceneMode = 'chateau-vivant'`, avec `✿ Planète Kami` désormais toujours visible en 1 clic dans la barre de scènes).
    - Réunit la vidéo nocturne vivante du Château de papier (`chateau-vivant-loop.mp4`, `99.1 Ko`) et ses 5 portes cinématographiques cliquables, les deux planètes face à face, la **Joute Vocale en direct `⚔️ Kami × Dark Kami`** (dialogue croisé à deux vraies voix neurales), et une barre de conversation directe.
    - Preuve visuelle : [`preuves/06_trone_chateau_vivant_accueil.png`](./preuves/06_trone_chateau_vivant_accueil.png).
+
+## 6. Voix de Dark Kami · 13 décembre 2026
+
+À la suite de la V2.1, [écouter le montage](./voix_dark_kami/Dark-Kami.mp3) et lire [le point de reprise de la voix](./voix_dark_kami/README.md). La [PR #140 du site](https://github.com/Willtrah/kamicastle-site/pull/140) propose 54 prises françaises produites localement, la fausse sieste, le marché à la porte et la lecture accordée aux vraies réponses. [Révision sauvegardée](https://github.com/Willtrah/kamicastle-site/commit/7f7be32dd592aea55943690581263ac04148d846). Brouillon à la date de cette note. La version en ligne reste à vérifier séparément.
