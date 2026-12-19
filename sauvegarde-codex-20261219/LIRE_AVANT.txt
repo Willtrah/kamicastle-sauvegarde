@@ -1,0 +1,21 @@
+# Sauvegarde Codex/Astra — 19 décembre 2026 (version nettoyée)
+
+Sauvegarde de discussion Codex/Astra transmise par Nova5 le 2026-12-19, déposée ici sur son ordre parmi les sauvegardes Kamicastle. Techniquement la plus riche : discussion complète, code, rapports, preuves.
+
+## Reconstitution
+```
+cat partie-*.xz.b64.txt | base64 -d > nettoyee.html.xz
+xz -d nettoyee.html.xz
+```
+Vérifier SHA256 dans MANIFESTE.json : archive xz `342806caeae7dcaf74aa20b3613b0329e79804f33b4ef4090777fbff567a917f`, HTML nettoyé `2c1cde5c8aa95d4f1c3b017d2d2df76f8f997b2293de44885cd346152f9e0ffc`.
+
+## Nettoyage avant publication (dépôt public)
+- 805 médias embarqués retirés (captures images/audio), placeholders SHA256+taille : les captures peuvent contenir des données personnelles.
+- 240 blobs base64 longs retirés, placeholders SHA256+taille.
+- Emails non-exemple, utilisateur PC, compte et serveur d'hébergement, liens temporaires retirés.
+- 59 416 UUID remplacés par empreinte courte distincte.
+- Valeurs Cookie / Bearer / Authorization retirées.
+- Scan secrets : aucune valeur réelle SCW_SECRET_KEY / CPANEL_TOKEN / FTP_PASSWORD (placeholders uniquement), re-scan final à zéro.
+
+## Limites
+Version nettoyée ≠ original octet pour octet (535 474 902 octets, SHA256 au manifeste). Texte, code, discussion préservés ; médias absents. Original local, jamais publié brut.

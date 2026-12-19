@@ -1,0 +1,78 @@
+{
+  "titre": "Sauvegarde Codex/Astra 2026-12-19 — version nettoyee",
+  "original_nom": "Codex_discussion_2026-12-19_15-40-14.html",
+  "original_octets": 535474902,
+  "original_sha256": "8f8bf74033a2e653e5c8f6d0daa603f545d9a76b546ed8dc455e22afa51300a8",
+  "nettoyee_html_octets": 79982274,
+  "nettoyee_html_sha256": "2c1cde5c8aa95d4f1c3b017d2d2df76f8f997b2293de44885cd346152f9e0ffc",
+  "archive_xz_octets": 7976736,
+  "archive_xz_sha256": "342806caeae7dcaf74aa20b3613b0329e79804f33b4ef4090777fbff567a917f",
+  "format": "HTML nettoye compresse xz -9, encode base64, decoupe en 11 parties texte",
+  "parties": [
+    {
+      "fichier": "partie-01.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "71a94d14427e750df37a2fec5127c02b812367e06d557d6062f2add376f24e8d"
+    },
+    {
+      "fichier": "partie-02.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "fd512986c88f721ab559f6727b0f54419f768e3266d8f20085701548e4e55520"
+    },
+    {
+      "fichier": "partie-03.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "2cc61a75c31dc3549e8e24c600c41a31042268ae50ffd69fcf56140b6125a096"
+    },
+    {
+      "fichier": "partie-04.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "67e9373d77e8d40eff9b5a1b264a3c7a2e9d65533b8aa977e85a94d3f6057ff2"
+    },
+    {
+      "fichier": "partie-05.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "15cf6b654f05f7f43ad958b3f9915885d0260d4b422c7b8df7afdb01d481ae57"
+    },
+    {
+      "fichier": "partie-06.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "f70d9a7c234df164f759bf055babf526262e363e594d718b141071ad29f64cfa"
+    },
+    {
+      "fichier": "partie-07.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "e2072e822e045a8a5ccda544fd2fea34b0da583eeb512ee2aed3ca55e552c268"
+    },
+    {
+      "fichier": "partie-08.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "cbe06e8030b6574f57e92e5fbd4422be6bec1378c1e7ec138dd73dc287be099d"
+    },
+    {
+      "fichier": "partie-09.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "39daf0c439739b1546a65d42434d192a65c805f08620eb2b73a262f3611d7590"
+    },
+    {
+      "fichier": "partie-10.xz.b64.txt",
+      "octets": 1048509,
+      "sha256": "ca000a422423389a7bef8dd4a6bcb97ccdd6fd4f398d343228faa95301be2e67"
+    },
+    {
+      "fichier": "partie-11.xz.b64.txt",
+      "octets": 290501,
+      "sha256": "7ee9e3457543a3a847026fced1c46fc169761d858b9e42dadc16f74c5af0097b"
+    }
+  ],
+  "reconstitution": "cat partie-*.xz.b64.txt | base64 -d > nettoyee.html.xz && xz -d nettoyee.html.xz  (verifier sha256 xz puis html)",
+  "nettoyage": [
+    "805 medias data-URI retires (552 jpeg, 225 png, 26 webp, 2 audio), placeholders SHA256+taille",
+    "240 blobs base64 longs retires, placeholders SHA256+taille",
+    "emails non-exemple, utilisateur PC, compte/serveur hebergement, liens temporaires retires",
+    "59416 UUID remplaces par empreinte courte distincte",
+    "valeurs Cookie/Bearer/Authorization cPanel retirees",
+    "aucun secret reel SCW_SECRET_KEY/CPANEL_TOKEN/FTP_PASSWORD (placeholders uniquement); re-scan final 0"
+  ],
+  "limites": "Nettoyee != original octet pour octet. Medias absents, texte/code/discussion preserves. Original local, jamais publie brut."
+}
