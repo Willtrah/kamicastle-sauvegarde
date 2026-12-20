@@ -1,0 +1,29 @@
+# Chapitre XXIII — Les dix dépôts, l’arsenal ne se confond pas avec l’armée
+
+*Titre proposé, Nova5 baptise.*
+
+Le 20 décembre 2026, Nova5 a transmis un reel de @maxjohnscn, publié le 19 décembre, classant dix dépôts GitHub censés rendre Claude « 10x » meilleur, triés par étoiles au 16 décembre : Superpowers, UI UX Pro Max, Claude Mem, Marketing Skills, Context7, Awesome Claude Code, Agents, Claude SEO, Code Templates et Task Master. La promesse tient en deux mots : tout gratuit, Claude transformé. Voici le tri, désavantages d’abord.
+
+## Les désavantages d’abord
+
+« 10x » n’est pas mesuré. Aucun test, aucune tâche commune, aucun avant/après : seulement des étoiles. Or les étoiles mesurent l’attention, pas la qualité, et le classement du reel est déjà périmé : Superpowers y affiche environ 279 000 étoiles quand les relevés du 19-20 décembre en comptent environ 341 000 ; UI UX Pro Max y est à environ 123 000 contre environ 166 000 relevées. D’autres dépôts de skills plus étoilés encore, comme mattpocock/skills, ECC ou anthropics/skills, n’y figurent même pas. Ce n’est donc ni le top 10 réel, ni une preuve d’efficacité : c’est une sélection populaire, utile comme carte, fragile comme verdict.
+
+« Tout gratuit » demande la même exactitude. La plupart des dépôts sont bien sous licence MIT ou Apache-2.0, mais l’usage complet peut coûter : Context7 limite son plan gratuit à environ 1 000 appels API par mois, le reste est payant, et son moteur d’indexation reste privé, seul le serveur MCP est ouvert. UI UX Pro Max vend une version premium à côté du dépôt libre. Claude Mem peut s’appuyer sur un observateur hébergé avec inscription et essai, et sa compression automatique de mémoire est une boîte noire : ce qui est résumé peut perdre exactement le détail qui comptait, et ce qui est capturé par les hooks peut contenir du privé si on ne le borne pas. Task Master n’est pas libre au sens EAL : licence MIT avec Commons Clause, interdiction de le vendre ou de l’héberger comme service, développement ralenti, aucun release depuis mars 2026 selon les relevés de décembre, et 36 outils qui pèsent lourd en contexte. Marketing Skills et Claude SEO sont réels et libres, mais ils servent la conversion et le référencement, pas le cœur de Kami ; les installer partout, c’est payer des tokens pour des soldats hors sujet.
+
+Dernier désavantage, le plus important pour l’archipel : installer les dix, c’est empiler hooks, plugins, MCP et instructions qui se recouvrent et se contredisent. Superpowers impose sa méthode, les catalogues proposent des centaines d’agents, la mémoire automatique écrit pendant que le Livre Magique écrit aussi. Sans mandat borné, l’arsenal devient du bruit, de la surface d’attaque supply-chain, et des quotas brûlés. Un dépôt populaire n’est pas un dépôt audité.
+
+## Ce qui est vérifié
+
+Les dix dépôts existent. Superpowers, `obra/superpowers`, MIT : méthode de développement en skills composables, brainstorm, plan, tests d’abord, sous-agents, revue, installable sur de nombreux harnais, pas seulement Claude. UI UX Pro Max, `nextlevelbuilder/ui-ux-pro-max-skill`, MIT : base de design cherchable, styles, palettes, typographies, règles UX ; déjà rangé dans notre bibliothèque. Claude Mem, `thedotmack/claude-mem`, Apache-2.0 : capture par hooks, observations compressées, SQLite et recherche vectorielle, mémoire entre sessions pour plusieurs agents. Marketing Skills, `coreyhaines31/marketingskills`, MIT : CRO, copywriting, SEO, analytics. Context7, `upstash/context7`, MIT pour le serveur : documentation à jour et versionnée injectée dans le contexte de l’agent. Awesome Claude Code, `hesreallyhim/awesome-claude-code` : annuaire curé de l’écosystème, licence non standard à vérifier avant réutilisation. Agents, `wshobson/agents`, MIT : catalogue de plugins, agents, skills et commandes écrits une fois en Markdown et adaptés à Claude Code, Codex, Cursor, Copilot, Antigravity et d’autres. Claude SEO, `AgriciDaniel/claude-seo`, MIT : audit SEO en sous-skills et sous-agents parallèles. Code Templates, `davila7/claude-code-templates`, MIT : registre installable d’environ 1 980 composants, skills, agents, commandes, MCP, hooks. Task Master, `eyaltoledano/claude-task-master` : découpage de PRD en tâches ordonnées par dépendances, licence restreinte ci-dessus.
+
+## Le tri pour Kami et EAL
+
+P0, à éprouver : Superpowers pour la discipline de mission, questions avant code, plan, tests, revue, à condition de le borner pour qu’il ne remplace pas les règles de Nova5 ; Context7 pour ne plus coder sur une documentation périmée, quota gratuit d’abord, aucune clé dans le dépôt ; Claude Mem seulement comme expérience de mémoire d’atelier, jamais comme mémoire fondatrice, car la mémoire de l’archipel doit rester lisible, citable et transmissible sur GitHub, pas compressée dans une base locale.
+
+P1, comme cartes : wshobson/agents, parce qu’écrire une fois et adapter à chaque harnais est exactement la portabilité EAL ; Awesome Claude Code et Code Templates comme annuaires où piocher une pièce à la fois, après lecture du code et de la licence, jamais en installation massive.
+
+P2, hors cœur : Marketing Skills et Claude SEO pour la visibilité du site et les soirées Blaak Paparazzi, quand la tâche est vraiment marketing. Task Master : écarté des fondations EAL pour sa Commons Clause ; l’idée, découper une mission en tâches avec dépendances, est déjà notre pratique.
+
+## Verdict
+
+Solide comme carte de l’arsenal, Fragile comme promesse « 10x tout gratuit ». Le reel montre de vrais dépôts, plusieurs excellents, mais il confond popularité et preuve, et gratuité du code et gratuité de l’usage. Pour l’archipel, la règle reste celle du Juge : une pièce à la fois, licence lue, mandat borné, épreuve mesurée, puis seulement rangée dans la bibliothèque. L’arsenal ne se confond pas avec l’armée ; c’est Nova5 qui commande, et chaque soldat doit prouver sa place.
