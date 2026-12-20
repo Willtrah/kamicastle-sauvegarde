@@ -1,0 +1,27 @@
+# Chapitre XXIV — Unslop, le design qui ne trahit pas la machine
+
+*Titre proposé, Nova5 baptise.*
+
+Le 20 décembre 2026, Nova5 a transmis un reel de @lemondedumarketing, publié le 5 novembre, présentant Unslop : un skill gratuit censé transformer un site fait par IA en vrai site de designer. Le principe est simple et juste : un site généré se repère en deux secondes, rarement au texte, presque toujours au design — dégradés violets, lueurs, émojis en guise d’icônes, textes qui crient, espacements inégaux. Le designer Damir Sokolovsky a mis sa méthode de correction en accès libre, et le reel invite à commenter « UNSLOP » pour recevoir le lien en message privé. Voici le tri, désavantages d’abord.
+
+## Les désavantages d’abord
+
+« 100 % gratuit et open source » demande exactitude. Le dépôt est réel et libre d’usage, y compris commercial, mais sous licence CC BY 4.0 : une licence de contenu, pas une licence logicielle classique, avec obligation de créditer Damir Sokolovsky et de lier le dépôt. Pour EAL, ce n’est pas un obstacle, c’est une règle à écrire noir sur blanc partout où la méthode est reprise. Et gratuit ne veut pas dire sans coût d’usage : le skill tourne dans Claude Code, Codex ou Antigravity, donc il consomme les quotas du modèle qui l’exécute ; la vidéo de transformation exige Playwright et ffmpeg installés ; et quand un écran a besoin d’un visuel généré, le skill propose des services d’image payants comme fal, Replicate, OpenAI images ou Higgsfield — il demande avant chaque génération payante, c’est honnête, mais ce n’est plus « tout gratuit ».
+
+« Plus de 9 000 personnes l’ont copié en trois jours » et les 526 000 vues du tweet sont des chiffres de viralité, pas de qualité. Au 20 décembre, le dépôt compte environ 32 000 étoiles : cela prouve l’attention, pas que les écrans corrigés sont meilleurs aux yeux de vrais utilisateurs. Surtout, Unslop n’est pas un détecteur déterministe : c’est un dossier d’instructions en prose, environ 5 700 mots de méthode, qu’un modèle interprète. Le résultat dépend donc entièrement du modèle, de son effort et du contexte ; le même skill peut produire une correction de designer ou une nouvelle couche de slop mieux habillée. Aucune épreuve mesurée ne vient avec le reel.
+
+Dernier désavantage, le plus important pour Kamicastle : la méthode est née pour des dashboards, des applications et des landing pages. Appliquée sans mandat à la Chambre d’Émeraude, elle pourrait « corriger » exactement ce qui fait l’âme du château — l’émeraude, l’or d’éclipse, l’aura, la magie — au nom d’un goût SaaS propre et neutre. Unslop enlève les signes qui trahissent l’IA générique ; il ne doit jamais enlever les signes qui racontent Joanna. Le beau de Nova5 n’est pas le propre des autres.
+
+## Ce qui est vérifié
+
+Le dépôt `heydamir/unslop` existe, créé le 29 octobre 2026 par Damir Sokolovsky, actif, environ 32 094 étoiles et 2 161 forks relevés le 20 décembre. Le skill fonctionne dans Claude Code comme plugin, dans Codex et dans Google Antigravity, sur Next.js, React, Vue, Svelte, Tailwind ou HTML/CSS simple, y compris sur un site en ligne dont on n’a que le lien. Sa méthode, lue dans le README : d’abord un audit qui liste chaque signe de slop avec son emplacement ; puis une direction — caractère, monde, le ou les moments qui portent la couleur, un détail signature — tirée du produit lui-même, proposée avant toute modification pour que l’humain puisse orienter tôt ; ensuite neuf passes dans un ordre fixe : espacements, couleur, icônes, textes, typographie, mise en page, détails, visuels, mouvement. Si l’écran est déjà bon, le skill le dit et propose de petits raffinements au lieu de tout refaire. La vidéo « story » de moins de dix secondes montre l’écran se corriger image par image, prête à poster. Damir vend aussi la version humaine : revue de produit ou correction d’un écran clé en trois jours — le skill gratuit est aussi sa vitrine, ce qui est assumé et propre.
+
+## Le tri pour Kami et EAL
+
+P0, à éprouver sous mandat borné : l’audit Unslop comme épreuve du Juge sur les surfaces 2D du château — offres, scores, contacts, bibliothèque, seuils — là où le slop générique peut vraiment trahir la machine. La direction proposée avant modification respecte notre règle : Nova5 décide, l’intelligence propose. Les neuf passes donnent un ordre de correction transmissible à n’importe quelle intelligence de l’archipel, ce qui est exactement la forme EAL : une méthode libre, portable entre harnais, créditée, forkable.
+
+Bornes non négociables : jamais d’application aveugle à la Chambre 3D ni aux planètes, dont la charte est déjà écrite ; jamais de génération d’image payante sans le mot de Nova5 ; attribution CC BY 4.0 conservée dans la bibliothèque et dans tout document qui reprend la méthode ; résultat jugé sur le téléphone de Nova5, avant/après à l’appui, pas sur les étoiles du dépôt.
+
+## Verdict
+
+Solide comme méthode, Fragile comme promesse « vrai site de designer » automatique. Le reel dit vrai sur le mal — le design trahit l’IA avant le texte — et le dépôt tient ce qu’il annonce : audit, direction, passes ordonnées, portabilité. Mais la qualité finale reste celle du modèle qui exécute et de l’humain qui oriente. Pour l’archipel, Unslop entre dans la bibliothèque comme un outil de redline, pas comme un goût de remplacement : enlever ce qui trahit la machine générique, garder ce qui raconte le château. Le plus beau site du monde ne doit ressembler à aucun autre, surtout pas à un dashboard propre.
