@@ -1,0 +1,25 @@
+{
+  "titre": "Conversation Nova5 — Bond, sauvegarde du 2026-12-21",
+  "branche": "atlas/filiations-32",
+  "fichier": "CONVERSATION-NOVA5-BOND-20261221.txt",
+  "messages_export_original": 2426,
+  "periode": "2026-12-09 au 2026-12-21 (Europe/Paris)",
+  "sha256_export_original_local_non_publie": "19b5880192693544586e96a54d58f1e7c4fd842754fff9302408b5f5a05382bf",
+  "sha256_version_publiee_nettoyee": "20d966ca35a427c03cc43e3e9cbb7bf3156682b52162e4c65d66384f520428ca",
+  "octets_version_publiee": 1571301,
+  "retraits_confidentialite": {
+    "password_candidate_0": 2,
+    "password_candidate_1": 4,
+    "email": 3,
+    "sandbox_link": 405,
+    "widget": 109,
+    "windows_path": 64,
+    "home_path": 2,
+    "uuid": 2,
+    "test_secret_phrase": 1,
+    "test_password_keep": 1,
+    "example_key_value": 1,
+    "tracking_params": 12
+  },
+  "note": "Version nettoyée avant publication publique : courriels, valeurs de mots de passe citées, chemins et liens locaux, identifiants internes, paramètres de suivi."
+}
